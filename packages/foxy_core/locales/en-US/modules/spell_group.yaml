@@ -1,0 +1,19 @@
+columns:
+  groupNumber: "Group ID"
+  memberId: "Member ID"
+  membership: "Members"
+  overlayingRules: "Stacking rule"
+  type: "Type"
+fields:
+  groupid: "Group ID"
+  id: "Group ID"
+  spellId: "Spell / group"
+  stackRule: "Stacking rule"
+showCreateDialogDescription: "Use a positive spell ID or a negative group ID to nest a spell group (e.g. -1001 for group 1001)."
+showEditDialogDescription: "Use a positive spell ID or a negative group ID to nest a spell group (e.g. -1001 for group 1001)."
+spell: "Spells"
+subTechnologyGroup: "Nested spell group"
+theActSTechnicalTeamCurrently: "This group only exists in spell_group. Save to add its stacking rule to spell_group_stack_rules."
+titles:
+  addNewGroupMembers: "Add group member"
+  editorialGroupMembers: "Edit group member"

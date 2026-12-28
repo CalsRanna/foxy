@@ -1,0 +1,22 @@
+columns:
+  biologicalId: "Creature ID"
+  biologicalName: "Creature name"
+  chatType: "Chat type"
+  comment: "Comment"
+  groupId: "Group ID"
+  lineText: "Dialogue"
+fields:
+  broadcastTextId: "Broadcast ID"
+  comment: "Comment"
+  creatureId: "Creature ID"
+  duration: "Duration (ms)"
+  emote: "Emote"
+  groupId: "Group ID"
+  language: "Language"
+  probability: "Chance (%)"
+  sound: "Sound"
+  text: "Dialogue"
+  textRange: "Range"
+  type: "Chat type"
+titles:
+  textAndPerformance: "Dialogue and presentation"

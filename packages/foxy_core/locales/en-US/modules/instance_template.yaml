@@ -1,0 +1,11 @@
+columns:
+  fatherMap: "Parent map"
+  mapName: "Map name"
+  mapNumber: "Map ID"
+  permissionToRide: "Allow mounts"
+  script: "Script"
+fields:
+  allowMount: "Allow mounts"
+  map: "Instance map"
+  parent: "Parent map"
+  script: "Script"

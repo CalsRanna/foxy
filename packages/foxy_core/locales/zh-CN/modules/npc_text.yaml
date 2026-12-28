@@ -1,0 +1,22 @@
+columns:
+  "text0": "文本 0"
+  "text1": "文本 1"
+"delay1": "延迟 1"
+"delay2": "延迟 2"
+"delay3": "延迟 3"
+"emote1": "表情 1"
+"emote2": "表情 2"
+"emote3": "表情 3"
+fields:
+  broadcast: "广播文本"
+  id: "@common.fields.entry"
+  language: "语言"
+  probability: "几率"
+  "text0": "文本 0"
+  "text1": "文本 1"
+  verifiedBuild: "验证版本"
+titles:
+  group: "组 {labelIndex}"
+  "text0": "文本 {labelIndex}-0"
+  "text1": "文本 {labelIndex}-1"
+  textLanguage: "文本 {labelIndex} · 语言"

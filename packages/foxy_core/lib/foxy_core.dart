@@ -1,3 +1,4 @@
+export 'package:foxy_core/foxy_defaults.dart';
 export 'package:foxy_core/src/activity/activity_action_type.dart';
 export 'package:foxy_core/src/activity/activity_log_details.dart';
 export 'package:foxy_core/src/activity/activity_log_entity.dart';
@@ -28,6 +29,7 @@ export 'package:foxy_core/src/event/event_bus.dart';
 export 'package:foxy_core/src/exception/foxy_exceptions.dart';
 export 'package:foxy_core/src/form/field_parser.dart';
 export 'package:foxy_core/src/form/format_util.dart';
+export 'package:foxy_core/src/l10n/foxy_texts.dart';
 export 'package:foxy_core/src/locale/apply_database_locale_changes_use_case.dart';
 export 'package:foxy_core/src/locale/database_locale_changes.dart';
 export 'package:foxy_core/src/locale/foxy_locale_editor_delegate.dart';

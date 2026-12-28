@@ -1,0 +1,21 @@
+columns:
+  "text0": "Text 0"
+  "text1": "Text 1"
+"delay1": "Delay 1"
+"delay2": "Delay 2"
+"delay3": "Delay 3"
+"emote1": "Emote 1"
+"emote2": "Emote 2"
+"emote3": "Emote 3"
+fields:
+  broadcast: "Broadcast ID"
+  language: "Language"
+  probability: "Chance"
+  "text0": "Text 0"
+  "text1": "Text 1"
+  verifiedBuild: "Build"
+titles:
+  group: "Group {labelIndex}"
+  "text0": "Text {labelIndex}-0"
+  "text1": "Text {labelIndex}-1"
+  textLanguage: "Text {labelIndex} · Language"

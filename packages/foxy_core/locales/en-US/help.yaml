@@ -1,0 +1,7 @@
+dependsOn: "Depends on {value}"
+kindOfBranchMeaning: "{value} possible meanings"
+negative: "Negative"
+references: "References {target}"
+specialValues: "Special values"
+theMeaningDependsOnOtherFields: "The meaning depends on other fields in the row."
+thisFieldIsUnusedInThis: "This field is unused in this version."

@@ -1,0 +1,106 @@
+achievement:
+  titleLangZhcn: "标题（Title_lang_zhCN）"
+areaTable:
+  areanameLangZhcn: "名称（AreaName_lang_zhCN）"
+areaTrigger:
+  map: "地图名称或编号（map）"
+broadcastText:
+  id: "编号（ID）"
+  maletextFemaletext: "文本（MaleText / FemaleText）"
+condition:
+  sourceentry: "来源编号（SourceEntry）"
+  sourcetypeorreferenceid: "来源类型（SourceTypeOrReferenceId）"
+creature:
+  name: "模板名称（name）"
+creatureLootTemplate:
+  entry: "模板编号（Entry）"
+creatureTemplate:
+  entry: "编号（entry）"
+  name: "名称（name）"
+creatureText:
+  comment: "备注（comment）"
+  creatureidName: "生物编号或名称（CreatureID / name）"
+  text: "台词（Text）"
+currencyType:
+  itemid: "物品名称（ItemID）"
+dbcFactionTemplate:
+  nameLangZhcn: "阵营名称（Name_lang_zhCN）"
+disable:
+  "commentParams0Params1": "备注或参数（comment / params_0 / params_1）"
+  sourcetype: "来源类型（sourceType）"
+dungeonAccessTemplate:
+  id: "编号（id）"
+  mapId: "地图名称或编号（map_id）"
+emoteText:
+  name: "名称（Name）"
+fishingLootTemplate:
+  areanameLangZhcn: "区域名称（AreaName_lang_zhCN）"
+gameEvent:
+  evententry: "事件编号（eventEntry）"
+  holiday: "节日编号（holiday）"
+gameTele:
+  mapMapnameLangZhcn: "地图名称或编号（map / MapName_lang_zhCN）"
+gemProperty:
+  enchantId: "附魔名称（Enchant_ID）"
+glyphProperty:
+  spellid: "法术名称（SpellID）"
+gossipMenu:
+  menuid: "编号（MenuID）"
+  "text00Text01": "文本（text0_0 / text0_1）"
+gossipMenuOption:
+  actionmenuid: "目标菜单 ID（ActionMenuID）"
+  menuid: "菜单 ID（MenuID）"
+  optiontext: "选项文本（OptionText）"
+holiday:
+  texturefilename: "纹理名称（TextureFileName）"
+instanceTemplate:
+  script: "脚本（script）"
+itemDisplayInfo:
+  "modelname0Inventoryicon0": "模型或图标（ModelName0 / InventoryIcon0）"
+itemEnchantmentTemplate:
+  ench: "附魔编号或名称（ench）"
+itemExtendedCost:
+  name: "物品名称（name）"
+itemRandomProperties:
+  nameLangZhcnName: "名称（Name_lang_zhCN / Name）"
+itemRandomSuffix:
+  nameLangZhcnInternalname: "名称（Name_lang_zhCN / InternalName）"
+itemSet:
+  nameLangZhcn: "名称（Name_lang_zhCN）"
+mailLootTemplate:
+  subjectLangZhcn: "邮件主题（Subject_lang_zhCN）"
+npcVendor:
+  entryName: "生物编号或名称（entry / name）"
+  extendedcost: "购买条件 ID（ExtendedCost）"
+  itemName: "物品编号或名称（item / name）"
+pageText:
+  text: "文本（Text）"
+playerCreateInfo:
+  labelClass: "职业（class）"
+  race: "种族（race）"
+questInfo:
+  infonameLangZhcn: "名称（InfoName_lang_zhCN）"
+questSort:
+  sortnameLangZhcn: "名称（SortName_lang_zhCN）"
+questTemplate:
+  logtitle: "标题（LogTitle）"
+scalingStatValue:
+  charlevel: "角色等级（Charlevel）"
+skillLine:
+  displaynameLangZhcn: "名称（DisplayName_lang_zhCN）"
+smartScript:
+  entryorguid: "实体编号（entryorguid）"
+spellGroup:
+  description: "描述（description）"
+  groupId: "分组编号（group_id）"
+talent:
+  "spellrank08": "法术编号或名称（SpellRank0..8）"
+trainer:
+  greeting: "问候语（Greeting）"
+  id: "编号（Id）"
+waypointData:
+  id: "路径编号（id）"
+  moveType: "移动类型（move_type）"
+  point: "点序号（point）"
+shared:
+  guid: "GUID（guid）"

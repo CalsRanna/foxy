@@ -1,0 +1,10 @@
+themeMode:
+  dark: "Dark"
+  light: "Light"
+  system: "System"
+themePreset:
+  dalaran: "Dalaran"
+  emerald: "Emerald Dream"
+  foxy: "Foxy"
+  orgrimmar: "Orgrimmar"
+  stormwind: "Stormwind"

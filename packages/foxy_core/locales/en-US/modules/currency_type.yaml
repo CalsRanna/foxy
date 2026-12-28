@@ -1,0 +1,7 @@
+columns:
+  bitIndex: "Bit index"
+  category: "Category"
+fields:
+  bitIndex: "Bit index"
+  categoryID: "Category"
+  itemID: "Currency item"

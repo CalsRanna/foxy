@@ -1,0 +1,11 @@
+columns:
+  fatherMap: "父地图"
+  mapName: "地图名称"
+  mapNumber: "地图编号"
+  permissionToRide: "允许骑乘"
+  script: "脚本"
+fields:
+  allowMount: "允许骑乘"
+  map: "副本地图"
+  parent: "父地图"
+  script: "脚本"

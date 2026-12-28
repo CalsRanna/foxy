@@ -1,0 +1,8 @@
+columns:
+  magicDescription: "Spell description"
+  sculptureType: "Glyph type"
+  spell: "Spell"
+fields:
+  glyphSlotFlags: "Glyph type"
+  spellID: "Spell"
+  spellIconID: "Spell icon"

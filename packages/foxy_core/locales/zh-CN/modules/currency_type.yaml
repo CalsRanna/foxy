@@ -1,0 +1,8 @@
+columns:
+  bitIndex: "位索引"
+  category: "分类"
+fields:
+  bitIndex: "位索引"
+  categoryID: "货币分类"
+  id: "@common.fields.entry"
+  itemID: "货币物品"

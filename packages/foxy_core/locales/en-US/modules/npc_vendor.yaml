@@ -1,0 +1,17 @@
+columns:
+  biologicalTemplateId: "Template ID"
+  conditionsOfPurchaseId: "Ext. cost ID"
+  inventoryCeiling: "Max stock"
+  itemOrList: "Item or list"
+  nameOfBusinessman: "Vendor name"
+  sortingCommodities: "Vendor slot"
+fields:
+  entry: "Template ID"
+  extendedCost: "Ext. cost ID"
+  incrtime: "Restock (s)"
+  item: "Item or list"
+  maxcount: "Max stock"
+  slot: "Vendor slot"
+  verifiedBuild: "Build"
+openTheBioTemplateToWhich: "Open creature template"
+unlimited: "Unlimited"

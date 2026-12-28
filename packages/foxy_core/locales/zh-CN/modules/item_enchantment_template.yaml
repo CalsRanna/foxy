@@ -1,0 +1,12 @@
+columns:
+  chance: "几率"
+  iD: "附魔组 ID"
+  phraseId: "词缀 ID"
+  referenceType: "引用类型"
+  threadName: "词缀名称"
+fields:
+  chance: "几率(%)"
+  ench: "随机属性词缀"
+  "ench2": "随机后缀词缀"
+  "ench3": "词缀 ID"
+  entry: "附魔组 ID"

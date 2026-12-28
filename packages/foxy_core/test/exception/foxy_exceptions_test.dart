@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
@@ -5,6 +7,49 @@ import 'package:laconic/laconic.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('List refresh failures', () {
+    for (final (itemsFail, countFails) in [
+      (true, false),
+      (false, true),
+      (true, true),
+    ]) {
+      test(
+        'localizes items=$itemsFail and count=$countFails at display time',
+        () async {
+          final records = itemsFail
+              ? Future<List<int>>.error(const FormatException())
+              : Future.value(<int>[]);
+          final count = countFails
+              ? Future<int>.error(
+                  LaconicException(
+                    'missing table',
+                    driver: 'mysql',
+                    code: '1146',
+                  ),
+                )
+              : Future.value(0);
+          try {
+            await (records, count).wait;
+            fail('Expected a failed list query');
+          } on ParallelWaitError<Object?, Object?> catch (error) {
+            final message = FoxyTexts.msg.errors.refreshFailed(
+              FoxyExceptions.describe(error),
+            );
+            for (final texts in [FoxyTexts.chinese, FoxyTexts.english]) {
+              final reason = itemsFail
+                  ? FoxyTexts.msg.errors.format
+                  : FoxyTexts.msg.errors.tableMissing;
+              expect(
+                texts.resolve(message),
+                texts.errors.refreshFailed(reason),
+              );
+            }
+          }
+        },
+      );
+    }
+  });
+
   group('FoxyExceptions.message', () {
     test('maps AgentHttpException by status code', () {
       expect(

@@ -1,0 +1,8 @@
+columns:
+  itemEnchantment: "Enchantment"
+  jewelColour: "Gem color"
+fields:
+  enchantID: "Enchantment"
+  maxcountinv: "Max held"
+  maxcountitem: "Max per item"
+  type: "Gem color"

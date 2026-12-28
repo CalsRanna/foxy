@@ -1,0 +1,22 @@
+columns:
+  femaleText: "女性文本"
+  language: "语言"
+  maleText: "男性文本"
+"delay1": "延迟 1"
+"delay2": "延迟 2"
+"delay3": "延迟 3"
+"emote1": "表情 1"
+"emote2": "表情 2"
+"emote3": "表情 3"
+fields:
+  emotesId: "表情集 ID"
+  femaleText: "女性文本"
+  flags: "标志"
+  id: "@common.fields.entry"
+  languageId: "语言"
+  maleText: "男性文本"
+  soundEntriesId: "音效编号"
+  verifiedBuild: "验证版本"
+titles:
+  emoticonConfiguration: "表情配置"
+  text: "文本内容"

@@ -1,0 +1,16 @@
+columns:
+  map: "地图"
+  orientation: "朝向"
+  xCoordinates: "X 坐标"
+  yCoordinates: "Y 坐标"
+  zCoordinates: "Z 坐标"
+fields:
+  id: "@common.fields.entry"
+  map: "地图"
+  name: "@common.fields.name"
+  orientation: "朝向"
+  positionX: "X 坐标"
+  positionY: "Y 坐标"
+  positionZ: "Z 坐标"
+titles:
+  targetCoordinates: "目标坐标"

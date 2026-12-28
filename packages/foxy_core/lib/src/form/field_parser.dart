@@ -1,3 +1,5 @@
+import 'package:foxy_core/foxy_defaults.dart';
+
 /// Numeric parsing shared by form field controllers.
 abstract final class FieldParser {
   /// Floating-point field parsing; same semantics as [parseIntField].
@@ -6,7 +8,9 @@ abstract final class FieldParser {
     if (s.isEmpty) return 0.0;
     final v = double.tryParse(s);
     if (v == null) {
-      final label = field.isEmpty ? '数值' : field;
+      final label = field.isEmpty
+          ? FoxyDefaults.metadataFieldParserLabel
+          : field;
       throw FormatException('invalid number for "$label": $text');
     }
     return v;
@@ -22,7 +26,9 @@ abstract final class FieldParser {
     if (s.isEmpty) return 0;
     final v = int.tryParse(s);
     if (v == null) {
-      final label = field.isEmpty ? '数值' : field;
+      final label = field.isEmpty
+          ? FoxyDefaults.metadataFieldParserLabel
+          : field;
       throw FormatException('invalid integer for "$label": $text');
     }
     return v;

@@ -1,0 +1,17 @@
+columns:
+  internalName: "Internal name"
+"enchanting0": "Enchant 0"
+"enchanting1": "Enchant 1"
+"enchanting2": "Enchant 2"
+"enchanting3": "Enchant 3"
+"enchanting4": "Enchant 4"
+fields:
+  internalName: "Internal name"
+titles:
+  auxiliariesAndWeights: "Enchantments and weights"
+  randomSuffixNameLocalizes: "Random suffix name translations"
+"value0": "Weight 0"
+"value1": "Weight 1"
+"value2": "Weight 2"
+"value3": "Weight 3"
+"value4": "Weight 4"

@@ -4,13 +4,15 @@
 /// `StateError('Chinese message')`, with 151 distinct Chinese messages
 /// scattered across 327 files and callers relying on string matching to
 /// infer semantics. This file converges exceptions into sealed semantic
-/// types plus English diagnostics; Chinese copy is mapped by type through
-/// [FoxyExceptions.message] — Chinese is forbidden inside exceptions.
+/// types plus English diagnostics; localized copy is mapped by type through
+/// [FoxyExceptions.describe].
 library;
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/src/l10n/foxy_texts.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:laconic/laconic.dart';
 
@@ -73,7 +75,7 @@ sealed class FoxyException implements Exception {
   String toString() => '$runtimeType: $message';
 }
 
-/// Exception → user-facing Chinese copy. The single entry point for UI
+/// Exception to localized message. The single entry point for UI
 /// error display.
 ///
 /// Adding a [FoxyException] subclass requires a matching mapping entry;
@@ -81,62 +83,75 @@ sealed class FoxyException implements Exception {
 /// behavior). Diagnostic info destined only for logs should use
 /// `error.toString()` (English) directly, not this function.
 abstract final class FoxyExceptions {
-  static String message(Object error) => switch (error) {
-    ActivityConflictException() => '记录已被修改，本次撤销未写入任何更改，请刷新后核对',
-    ActivityDatabaseException() => '无法确认该动态属于当前世界数据库，操作已停止',
-    RecordNotFoundException() => '记录不存在，可能已被其他操作修改或删除',
-    DuplicateKeyException() => '相同主键的记录已存在',
+  static final _errors = FoxyTexts.msg.errors;
+
+  static FoxyMessage describe(Object error) => switch (error) {
+    // List refreshes await (rows, count). Report the first failed query
+    // in that order, even if the count completed first.
+    ParallelWaitError(
+      errors: (AsyncError(error: final cause), _) ||
+          (_, AsyncError(error: final cause)),
+    ) =>
+      describe(cause),
+    ActivityConflictException() => _errors.activityConflict,
+    ActivityDatabaseException() => _errors.activityDatabase,
+    RecordNotFoundException() => _errors.recordNotFound,
+    DuplicateKeyException() => _errors.duplicateKey,
     DungeonAccessConflictException(:final templateId) =>
-      '该地图在此难度下已有准入模板 #$templateId',
+      _errors.dungeonConflict(templateId),
     FormationMemberConflictException(:final leaderGuid) =>
-      '该生物实例已在队长 #$leaderGuid 的编队中，请先移出原编队',
-    InvalidPrimaryKeyException() => '主键无效，请检查后重试',
-    BusyException() => '操作正在执行，请稍候',
-    LinkNotLoadedException() => '关联记录尚未加载',
-    IdExhaustedException() => '记录 ID 已用尽，无法继续新增',
-    ValidationException() => '输入不合法，请检查后重试',
-    CopyNotSupportedException() => '该操作不支持自动复制，请新增记录',
-    DatabaseNotConnectedException() => '数据库未连接，请先连接数据库',
+      _errors.formationConflict(leaderGuid),
+    InvalidPrimaryKeyException() => _errors.invalidKey,
+    BusyException() => _errors.busy,
+    LinkNotLoadedException() => _errors.linkMissing,
+    IdExhaustedException() => _errors.noIds,
+    ValidationException() => _errors.validation,
+    CopyNotSupportedException() => _errors.copyUnsupported,
+    DatabaseNotConnectedException() => _errors.disconnected,
     UpdateException(:final code) => switch (code) {
-      UpdateErrorKind.network => '无法连接更新服务器，请检查网络后重试',
-      UpdateErrorKind.invalidManifest => '更新信息无效，请稍后重试',
-      UpdateErrorKind.verification => '更新文件校验失败，请重试',
-      UpdateErrorKind.fileSystem => '更新文件写入失败，请检查磁盘空间后重试',
-      UpdateErrorKind.canceled => '更新已取消',
+      UpdateErrorKind.network => _errors.updateNetwork,
+      UpdateErrorKind.invalidManifest => _errors.updateManifest,
+      UpdateErrorKind.verification => _errors.updateVerification,
+      UpdateErrorKind.fileSystem => _errors.updateFile,
+      UpdateErrorKind.canceled => _errors.updateCanceled,
     },
     AgentHttpException(:final statusCode) => switch (statusCode) {
-      401 || 403 => 'AI 模型鉴权失败，请检查 API Key 和权限配置',
-      404 => 'AI 模型接口或模型名称不存在，请检查服务商配置',
-      429 => 'AI 模型请求过于频繁或额度不足，请稍后重试',
-      >= 500 => 'AI 模型服务暂时不可用（HTTP $statusCode），请稍后重试',
-      _ => 'AI 模型请求失败（HTTP $statusCode），请检查配置后重试',
+      401 || 403 => _errors.agentAuth,
+      404 => _errors.agentEndpoint,
+      429 => _errors.agentLimit,
+      >= 500 => _errors.agentUnavailable(statusCode),
+      _ => _errors.agentRequest(statusCode),
     },
-    AgentException() => 'AI 助手调用失败，请检查网络和模型配置后重试',
-    DbcFileException() => 'DBC 文件格式或内容无效，请检查文件后重试',
+    AgentException() => _errors.agentFailed,
+    DbcFileException() => _errors.dbcInvalid,
     LaconicException(:final driver, :final code) when driver == 'mysql' =>
       switch (code) {
-        '1062' => '相同主键的记录已存在',
-        '1205' => '数据库等待锁超时，请稍后重试',
-        '1213' => '数据库发生并发锁冲突，请重试',
-        '1264' => '输入数值超出数据库字段允许范围，请检查后重试',
-        '1366' => '字段包含数据库不支持的字符编码，请检查后重试',
-        '1406' => '输入文本超过数据库字段最大长度，请缩短后重试',
-        '1451' => '该记录正被其他数据引用，无法删除或修改',
-        '1452' => '引用的关联记录不存在，请检查外键字段后重试',
-        '1044' || '1045' || '1142' => '数据库账号权限不足，请检查连接配置',
-        '1054' => '数据库表缺少所需字段，请确认服务端为受支持的 AzerothCore 版本',
-        '1146' => '数据库缺少所需数据表，请确认所选数据库正确或先导入对应 DBC',
-        '2002' || '2003' || '2006' || '2013' => '数据库连接已断开或不可达，请检查数据库状态',
-        _ => '$error',
+        '1062' => _errors.duplicateKey,
+        '1205' => _errors.lockTimeout,
+        '1213' => _errors.lockConflict,
+        '1264' => _errors.outOfRange,
+        '1366' => _errors.encoding,
+        '1406' => _errors.tooLong,
+        '1451' => _errors.referenced,
+        '1452' => _errors.missingReference,
+        '1044' || '1045' || '1142' => _errors.permission,
+        '1054' => _errors.columnMissing,
+        '1146' => _errors.tableMissing,
+        '2002' || '2003' || '2006' || '2013' => _errors.connectionLost,
+        _ => _errors.detail('$error'),
       },
     // Internal encode/decode or argument errors and invariant violations:
     // semantically correct Dart core types.
-    ArgumentError() => '输入或参数不合法，请检查后重试',
-    StateError() => '内部状态异常，请重试',
-    FormatException() => '输入格式不正确，请检查后重试',
-    FileSystemException() => '文件系统错误，请检查路径后重试',
-    _ => '$error',
+    ArgumentError() => _errors.argument,
+    StateError() => _errors.state,
+    FormatException() => _errors.format,
+    FileSystemException() => _errors.file,
+    _ => _errors.detail('$error'),
   };
+
+  /// Compatibility for callers that still consume Chinese strings.
+  static String message(Object error) =>
+      FoxyTexts.chinese.resolve(describe(error));
 }
 
 /// DBC/auto-increment IDs exhausted or beyond the referenceable range.

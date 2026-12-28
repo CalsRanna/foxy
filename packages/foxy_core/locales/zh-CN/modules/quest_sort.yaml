@@ -1,0 +1,6 @@
+fields:
+  id: "@common.fields.entry"
+  name: "@common.fields.name"
+  sortNamelangFlags: "名称语言标志"
+titles:
+  localizeTaskCatalogueNames: "任务分类名称本地化"

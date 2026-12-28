@@ -1,0 +1,8 @@
+columns:
+  nextPageId: "下一页编号"
+  text: "文本"
+fields:
+  id: "@common.fields.entry"
+  nextPageID: "下一页文本"
+  text: "文本"
+  verifiedBuild: "验证版本"

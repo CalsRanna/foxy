@@ -1,0 +1,72 @@
+conditionEntity:
+  reference: "Reference {id}"
+conditionFieldSemantics:
+  source: "Source {label}"
+  sourceTemplate: "Source {label} Template"
+creatureFormationLinkedList:
+  failedToLoadFormation: "Failed to load formation: {reason}"
+databaseLocaleEditor:
+  buildTableChildren: "No translations yet. Click Add to create one."
+  likeZhcn: "e.g. zhCN"
+dbcLocaleFieldEditor:
+  locale: "Locale"
+dialog:
+  progress: "Progress"
+dialogUtil:
+  confirmDeleteDescription: "Delete this record? This cannot be undone."
+  copyThisRecord: "Copy this record?"
+  failed: "{action} failed: {reason}"
+  picker: "Picker"
+  "picker2": "{label} picker"
+  succeeded: "{action} succeeded"
+disableFieldSemantics:
+  disableSign: "{value} Disable sign"
+entityPicker:
+  searchError: "{label}. {reason}"
+  invalidInput: "Invalid input. {reason}"
+  searchAndSelect: "Search and select"
+enumPicker:
+  clear: "Clear"
+  nameOrValue: "Name or value"
+  noMatchingOptions: "No matching options"
+  value: "Value"
+flagPicker:
+  clear: "Clear"
+  editFlags: "Edit flags"
+  flagNameOrValue: "Flag name or value"
+  flagValue: "Flag value"
+  noMatchingFlags: "No matching flags"
+formDialog:
+  updating: "Updating"
+itemFieldSemantics:
+  subclass: "{value} Subclass"
+localePicker:
+  editTranslations: "Edit translations"
+  saveTheRecordBeforeEditingTranslations: "Save the record before editing translations"
+lootEntityPickerDelegates:
+  reference: "Reference #{reference}"
+markdown:
+  code: "Code"
+  copyCode: "Copy code"
+  couldNotCopyTheCode: "Could not copy the code"
+npcVendorEntity:
+  listOfCommodities: "Vendor list #{item}"
+npcVendorPickerSources:
+  commodityListRecord: "Vendor list #{entry} ({rows} records)"
+questFactionRewardList:
+  failedToRefreshList: "Failed to refresh list: {reason}"
+signedEntityPicker:
+  invalidInput: "Invalid input. {reason}"
+  searchAndSelect: "Search and select"
+  writeNegativeValuesAfterSelection: "Stores a negative ID"
+  writePositiveValueAfterSelection: "Stores a positive ID"
+spellFieldSemantics:
+  subclassMask: "{value} Subclass Mask"
+spellGroupEntity:
+  subTechnology: "Nested spell group #{spellId}"
+tableDisplayNames:
+  localize: "{baseLabel} localization"
+windowButton:
+  maximize: "Maximize"
+  minimize: "Minimize"
+  restore: "Restore"

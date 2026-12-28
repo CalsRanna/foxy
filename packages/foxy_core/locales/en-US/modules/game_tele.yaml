@@ -1,0 +1,14 @@
+columns:
+  map: "Map"
+  orientation: "Orientation"
+  xCoordinates: "X coordinate"
+  yCoordinates: "Y coordinate"
+  zCoordinates: "Z coordinate"
+fields:
+  map: "Map"
+  orientation: "Orientation"
+  positionX: "X coordinate"
+  positionY: "Y coordinate"
+  positionZ: "Z coordinate"
+titles:
+  targetCoordinates: "Destination"

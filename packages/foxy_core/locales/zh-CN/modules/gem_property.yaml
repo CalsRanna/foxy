@@ -1,0 +1,9 @@
+columns:
+  itemEnchantment: "物品附魔"
+  jewelColour: "宝石颜色"
+fields:
+  enchantID: "物品附魔"
+  id: "@common.fields.entry"
+  maxcountinv: "库存上限"
+  maxcountitem: "物品上限"
+  type: "宝石颜色"

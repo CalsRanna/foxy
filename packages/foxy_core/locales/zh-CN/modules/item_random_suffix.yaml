@@ -1,0 +1,19 @@
+columns:
+  internalName: "内部名称"
+"enchanting0": "附魔 0"
+"enchanting1": "附魔 1"
+"enchanting2": "附魔 2"
+"enchanting3": "附魔 3"
+"enchanting4": "附魔 4"
+fields:
+  id: "@common.fields.entry"
+  internalName: "内部名称"
+  nameLangZhCN: "@common.fields.name"
+titles:
+  auxiliariesAndWeights: "附魔与权重"
+  randomSuffixNameLocalizes: "随机后缀名称本地化"
+"value0": "权重 0"
+"value1": "权重 1"
+"value2": "权重 2"
+"value3": "权重 3"
+"value4": "权重 4"

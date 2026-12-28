@@ -1,0 +1,7 @@
+columns:
+  nextPageId: "Next page ID"
+  text: "Text"
+fields:
+  nextPageID: "Next page"
+  text: "Text"
+  verifiedBuild: "Build"

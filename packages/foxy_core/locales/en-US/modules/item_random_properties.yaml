@@ -1,0 +1,12 @@
+columns:
+  internalName: "Internal name"
+"enchanting0": "Enchant 0"
+"enchanting1": "Enchant 1"
+"enchanting2": "Enchant 2"
+"enchanting3": "Enchant 3"
+"enchanting4": "Enchant 4"
+fields:
+  name: "Internal name"
+titles:
+  auxiliaryEffect: "Enchantment effects"
+  localizationOfRandomAttributeNames: "Random property name translations"

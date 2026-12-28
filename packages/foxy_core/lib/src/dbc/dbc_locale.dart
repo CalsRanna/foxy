@@ -1,26 +1,91 @@
+import 'package:foxy_core/foxy_defaults.dart';
 import 'package:foxy_core/src/dbc/dbc_definitions.dart';
 import 'package:warcrafty/warcrafty.dart';
 
 /// DBC fixed language slots (matching warcrafty's `localeNames` order).
 class DbcLocale {
-  static const enUS = DbcLocale(index: 0, code: 'enUS', label: '美式英语');
-  static const koKR = DbcLocale(index: 1, code: 'koKR', label: '韩语');
-  static const frFR = DbcLocale(index: 2, code: 'frFR', label: '法语');
+  static const enUS = DbcLocale(
+    index: 0,
+    code: 'enUS',
+    label: FoxyDefaults.metadataDbcLocaleEnUS,
+  );
+  static const koKR = DbcLocale(
+    index: 1,
+    code: 'koKR',
+    label: FoxyDefaults.metadataDbcLocaleKoKR,
+  );
+  static const frFR = DbcLocale(
+    index: 2,
+    code: 'frFR',
+    label: FoxyDefaults.metadataDbcLocaleFrFR,
+  );
 
-  static const deDE = DbcLocale(index: 3, code: 'deDE', label: '德语');
+  static const deDE = DbcLocale(
+    index: 3,
+    code: 'deDE',
+    label: FoxyDefaults.metadataDbcLocaleDeDE,
+  );
 
-  static const zhCN = DbcLocale(index: 4, code: 'zhCN', label: '简体中文');
-  static const zhTW = DbcLocale(index: 5, code: 'zhTW', label: '繁体中文');
-  static const esES = DbcLocale(index: 6, code: 'esES', label: '西班牙语');
-  static const esMX = DbcLocale(index: 7, code: 'esMX', label: '墨西哥西班牙语');
-  static const ruRU = DbcLocale(index: 8, code: 'ruRU', label: '俄语');
-  static const jaJP = DbcLocale(index: 9, code: 'jaJP', label: '日语');
-  static const ptPT = DbcLocale(index: 10, code: 'ptPT', label: '葡萄牙语');
-  static const ptBR = DbcLocale(index: 11, code: 'ptBR', label: '巴西葡萄牙语');
-  static const itIT = DbcLocale(index: 12, code: 'itIT', label: '意大利语');
-  static const unk1 = DbcLocale(index: 13, code: 'unk1', label: '未知语言 1');
-  static const unk2 = DbcLocale(index: 14, code: 'unk2', label: '未知语言 2');
-  static const unk3 = DbcLocale(index: 15, code: 'unk3', label: '未知语言 3');
+  static const zhCN = DbcLocale(
+    index: 4,
+    code: 'zhCN',
+    label: FoxyDefaults.metadataDbcLocaleZhCN,
+  );
+  static const zhTW = DbcLocale(
+    index: 5,
+    code: 'zhTW',
+    label: FoxyDefaults.metadataDbcLocaleZhTW,
+  );
+  static const esES = DbcLocale(
+    index: 6,
+    code: 'esES',
+    label: FoxyDefaults.metadataDbcLocaleEsES,
+  );
+  static const esMX = DbcLocale(
+    index: 7,
+    code: 'esMX',
+    label: FoxyDefaults.metadataDbcLocaleEsMX,
+  );
+  static const ruRU = DbcLocale(
+    index: 8,
+    code: 'ruRU',
+    label: FoxyDefaults.metadataDbcLocaleRuRU,
+  );
+  static const jaJP = DbcLocale(
+    index: 9,
+    code: 'jaJP',
+    label: FoxyDefaults.metadataDbcLocaleJaJP,
+  );
+  static const ptPT = DbcLocale(
+    index: 10,
+    code: 'ptPT',
+    label: FoxyDefaults.metadataDbcLocalePtPT,
+  );
+  static const ptBR = DbcLocale(
+    index: 11,
+    code: 'ptBR',
+    label: FoxyDefaults.metadataDbcLocalePtBR,
+  );
+  static const itIT = DbcLocale(
+    index: 12,
+    code: 'itIT',
+    label: FoxyDefaults.metadataDbcLocaleItIT,
+  );
+  static const unk1 = DbcLocale(
+    index: 13,
+    code: 'unk1',
+    label: FoxyDefaults.metadataDbcLocaleUnk1,
+  );
+  static const unk2 = DbcLocale(
+    index: 14,
+    code: 'unk2',
+    label: FoxyDefaults.metadataDbcLocaleUnk2,
+  );
+  static const unk3 = DbcLocale(
+    index: 15,
+    code: 'unk3',
+    label: FoxyDefaults.metadataDbcLocaleUnk3,
+  );
 
   /// Fixed 16 language slots; the order is immutable.
   static const List<DbcLocale> values = [

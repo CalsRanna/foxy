@@ -1,0 +1,22 @@
+columns:
+  biologicalId: "生物 ID"
+  biologicalName: "生物名称"
+  chatType: "聊天类型"
+  comment: "备注"
+  groupId: "组 ID"
+  lineText: "台词文本"
+fields:
+  broadcastTextId: "广播文本"
+  comment: "备注"
+  creatureId: "生物模板"
+  duration: "持续时间(ms)"
+  emote: "表情"
+  groupId: "组 ID"
+  language: "语言"
+  probability: "几率(%)"
+  sound: "音效"
+  text: "台词文本"
+  textRange: "范围"
+  type: "聊天类型"
+titles:
+  textAndPerformance: "文本与表现"

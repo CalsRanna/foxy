@@ -1,0 +1,106 @@
+achievement:
+  titleLangZhcn: "Title (Title_lang_zhCN)"
+areaTable:
+  areanameLangZhcn: "Name (AreaName_lang_zhCN)"
+areaTrigger:
+  map: "Map name or ID (map)"
+broadcastText:
+  id: "ID"
+  maletextFemaletext: "Text (MaleText / FemaleText)"
+condition:
+  sourceentry: "Source entry (SourceEntry)"
+  sourcetypeorreferenceid: "Source type (SourceTypeOrReferenceId)"
+creature:
+  name: "Template name (name)"
+creatureLootTemplate:
+  entry: "Loot ID (Entry)"
+creatureTemplate:
+  entry: "ID (entry)"
+  name: "Name (name)"
+creatureText:
+  comment: "Comment (comment)"
+  creatureidName: "Creature ID or name (CreatureID / name)"
+  text: "Dialogue (Text)"
+currencyType:
+  itemid: "Item name (ItemID)"
+dbcFactionTemplate:
+  nameLangZhcn: "Faction name (Name_lang_zhCN)"
+disable:
+  "commentParams0Params1": "Comment or parameter (comment / params_0 / params_1)"
+  sourcetype: "Source type (sourceType)"
+dungeonAccessTemplate:
+  id: "ID (id)"
+  mapId: "Map name or ID (map_id)"
+emoteText:
+  name: "Name"
+fishingLootTemplate:
+  areanameLangZhcn: "Area name (AreaName_lang_zhCN)"
+gameEvent:
+  evententry: "Event ID (eventEntry)"
+  holiday: "Holiday ID (holiday)"
+gameTele:
+  mapMapnameLangZhcn: "Map name or ID (map / MapName_lang_zhCN)"
+gemProperty:
+  enchantId: "Enchantment name (Enchant_ID)"
+glyphProperty:
+  spellid: "Spell name (SpellID)"
+gossipMenu:
+  menuid: "ID (MenuID)"
+  "text00Text01": "Text (text0_0 / text0_1)"
+gossipMenuOption:
+  actionmenuid: "Target menu ID (ActionMenuID)"
+  menuid: "Menu ID (MenuID)"
+  optiontext: "Option text (OptionText)"
+holiday:
+  texturefilename: "Texture file name (TextureFileName)"
+instanceTemplate:
+  script: "Script (script)"
+itemDisplayInfo:
+  "modelname0Inventoryicon0": "Model or icon (ModelName0 / InventoryIcon0)"
+itemEnchantmentTemplate:
+  ench: "Enchantment ID or name (ench)"
+itemExtendedCost:
+  name: "Item name (name)"
+itemRandomProperties:
+  nameLangZhcnName: "Name (Name_lang_zhCN / Name)"
+itemRandomSuffix:
+  nameLangZhcnInternalname: "Name (Name_lang_zhCN / InternalName)"
+itemSet:
+  nameLangZhcn: "Name (Name_lang_zhCN)"
+mailLootTemplate:
+  subjectLangZhcn: "Mail subject (Subject_lang_zhCN)"
+npcVendor:
+  entryName: "Creature ID or name (entry / name)"
+  extendedcost: "Extended cost ID (ExtendedCost)"
+  itemName: "Item ID or name (item / name)"
+pageText:
+  text: "Text"
+playerCreateInfo:
+  labelClass: "Class (class)"
+  race: "Race (race)"
+questInfo:
+  infonameLangZhcn: "Name (InfoName_lang_zhCN)"
+questSort:
+  sortnameLangZhcn: "Name (SortName_lang_zhCN)"
+questTemplate:
+  logtitle: "Title (LogTitle)"
+scalingStatValue:
+  charlevel: "Character level (Charlevel)"
+skillLine:
+  displaynameLangZhcn: "Name (DisplayName_lang_zhCN)"
+smartScript:
+  entryorguid: "Entry or GUID (entryorguid)"
+spellGroup:
+  description: "Description (description)"
+  groupId: "Group ID (group_id)"
+talent:
+  "spellrank08": "Spell ID or name (SpellRank0..8)"
+trainer:
+  greeting: "Greeting"
+  id: "ID (Id)"
+waypointData:
+  id: "Path ID (id)"
+  moveType: "Move type (move_type)"
+  point: "Point number (point)"
+shared:
+  guid: "GUID (guid)"

@@ -1,0 +1,10 @@
+themeMode:
+  dark: "深色"
+  light: "浅色"
+  system: "跟随系统"
+themePreset:
+  dalaran: "达拉然"
+  emerald: "翡翠梦境"
+  foxy: "狐橙暖石"
+  orgrimmar: "奥格瑞玛"
+  stormwind: "暴风城"

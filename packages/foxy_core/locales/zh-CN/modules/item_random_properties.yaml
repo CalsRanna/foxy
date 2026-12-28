@@ -1,0 +1,14 @@
+columns:
+  internalName: "内部名称"
+"enchanting0": "附魔 0"
+"enchanting1": "附魔 1"
+"enchanting2": "附魔 2"
+"enchanting3": "附魔 3"
+"enchanting4": "附魔 4"
+fields:
+  id: "@common.fields.entry"
+  name: "内部名称"
+  nameLangZhCN: "@common.fields.name"
+titles:
+  auxiliaryEffect: "附魔效果"
+  localizationOfRandomAttributeNames: "随机属性名称本地化"

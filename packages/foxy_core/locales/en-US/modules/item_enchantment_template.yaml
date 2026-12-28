@@ -1,0 +1,12 @@
+columns:
+  chance: "Chance"
+  iD: "Enchant group"
+  phraseId: "Affix ID"
+  referenceType: "Ref. type"
+  threadName: "Affix name"
+fields:
+  chance: "Chance (%)"
+  ench: "Random prop."
+  "ench2": "Random suffix"
+  "ench3": "Affix ID"
+  entry: "Enchant group"

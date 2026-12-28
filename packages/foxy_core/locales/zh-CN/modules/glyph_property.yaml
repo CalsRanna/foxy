@@ -1,0 +1,9 @@
+columns:
+  magicDescription: "法术描述"
+  sculptureType: "雕文类型"
+  spell: "法术"
+fields:
+  glyphSlotFlags: "雕文类型"
+  id: "@common.fields.entry"
+  spellID: "法术"
+  spellIconID: "法术图标"
