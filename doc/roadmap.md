@@ -22,7 +22,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 
 ## 二、当前进度与贯通场景
 
-> [`v1.5.0`](../packages/foxy/CHANGELOG.md#v150) 与 [`v1.5.1`](../packages/foxy/CHANGELOG.md#v151) 已交付引用查询、数据体检与全局实体搜索。[`v1.5.2` 世界刷新实例](https://github.com/CalsRanna/foxy/releases/tag/v1.5.2) 已于 2026-12-25（北京时间）发布。[`v1.5.3` 副本入口与区域触发器](https://github.com/CalsRanna/foxy/releases/tag/v1.5.3) 已于 2026-12-27（北京时间）发布，支持副本模板、副本准入和区域触发器的编辑、引用查询与断链检查。
+> [`v1.5.0`](../packages/foxy/CHANGELOG.md#v150) 与 [`v1.5.1`](../packages/foxy/CHANGELOG.md#v151) 已交付引用查询、数据体检与全局实体搜索。[`v1.5.2` 世界刷新实例](https://github.com/CalsRanna/foxy/releases/tag/v1.5.2) 已于 2026-12-25（北京时间）发布。[`v1.5.3` 副本入口与区域触发器](https://github.com/CalsRanna/foxy/releases/tag/v1.5.3) 已于 2026-12-27（北京时间）发布，支持副本模板、副本准入和区域触发器的编辑、引用查询与断链检查。[`v1.5.4` 服主可用性补丁](https://github.com/CalsRanna/foxy/releases/tag/v1.5.4) 已于 2026-12-28（北京时间）发布，交付表单字段中文说明、MariaDB 兼容与友好报错、应用内问题反馈及一键端上手路径。
 
 用「**春节限定活动**」贯通检验各阶段成果：制作人员新增商人、限定物品与日常任务，实时预览装备 Tooltip 与对话文本，在测试服热重载验证效果，运行数据体检，最后将活动改动独立打包交付——同一时期进行的「职业平衡调整」即使改到了同一张表或同一张 DBC，也不应混入活动补丁。
 
@@ -61,7 +61,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 
 新增模块按[模块开发流程](module-workflow.md)完成代码生成与测试，并通过 [`./check.sh`](../check.sh) 检查。
 
-#### v1.5.4 · 服主可用性补丁（已实现）
+#### v1.5.4 · 服主可用性补丁（已发布）
 
 面向新手服主（一键端场景）的可用性补丁：看得懂字段、连得上库、导出后知道下一步做什么。不引入新的数据表模块。
 
@@ -69,6 +69,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 | --- | --- |
 | **表单字段中文说明** | 基于统一语义 `@FoxyFieldMeaning`（含可选 `description` 与 `negativeMeaning` / `specialValues` / `conditional` / `unused`）在表单字段标签下渲染细虚线，悬停或点击弹出说明卡片；覆盖核心 4 张主表及 P0 / P1 共 49 张高频表（366 个字段），普通选择器与无说明字段不显示多余提示，说明同时供博学者 `describe_table` 复用 |
 | **MariaDB 兼容、迁移幂等与友好报错** | `foxy.migrations` 已存在时校验版本并续跑，不再报 `Table 'foxy.migrations' already exists`；MySQL 缺列（`1054`）/ 缺表（`1146`）映射为中文错误提示；README 数据库要求写明支持 MySQL 5.7 / 8.x 与 MariaDB 10.x |
+| **应用内问题反馈** | 「设置 → 关于 Foxy」新增「问题反馈」弹窗，自动采集应用版本、系统、数据库版本、本地化与 DBC 状态及脱敏后的错误日志（不含密码、IP 与 API Key），支持预填 GitHub Issue 提交或一键复制完整内容 |
 | **服主上手路径与 GitHub Pages 单页入口** | README 增补「我有一键端」独立小节（客户端在哪个盘、MySQL 账号怎么填、连哪个库、连上后第一件事与导出后生效顺序），现有开发者路径保留不动；GitHub Pages 单页官网提供下载入口、功能概览与更新日志，仓库 homepage 指向该页面。网盘与 QQ 群按 2026-12-23 决策③暂不纳入 |
 
 ---
