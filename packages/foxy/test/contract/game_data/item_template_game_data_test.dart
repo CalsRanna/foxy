@@ -190,7 +190,9 @@ void main() {
         'foxy.dbc_item_random_suffix',
       );
       expect(
-        GameDataFieldSemantics.values['item_enchantment_template']?['ench'],
+        GameDataFieldSemantics
+            .values['item_enchantment_template']?['ench']
+            ?.reference,
         isNull,
       );
       expect(
