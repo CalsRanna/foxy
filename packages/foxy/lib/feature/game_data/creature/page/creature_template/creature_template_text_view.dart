@@ -8,6 +8,7 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -34,6 +35,9 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -69,14 +73,14 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物 ID',
+              label: context.t.modules.creatureTemplate.fields.creatureId2,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIdController,
                 placeholder: 'CreatureID',
               ),
             ),
             FoxyFormItem(
-              label: '组 ID',
+              label: context.t.modules.creatureTemplate.fields.groupId2,
               child: FoxyNumberInput<int>(
                 controller: viewModel.groupIdController,
                 placeholder: 'GroupID',
@@ -94,25 +98,25 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '聊天类型',
+              label: context.t.modules.creatureTemplate.fields.type,
               child: FoxyEnumPicker<int>(
-                title: '聊天类型',
+                title: context.t.modules.creatureTemplate.fields.type,
                 controller: viewModel.typeController,
                 options: CreatureTextConstants.chatTypes,
                 placeholder: 'Type',
               ),
             ),
             FoxyFormItem(
-              label: '语言',
+              label: context.t.modules.creatureTemplate.fields.language,
               child: FoxyEnumPicker<int>(
-                title: '语言',
+                title: context.t.modules.creatureTemplate.fields.language,
                 controller: viewModel.languageController,
                 options: GossipMenuOptionConstants.npcTextLanguages,
                 placeholder: 'Language',
               ),
             ),
             FoxyFormItem(
-              label: '几率(%)',
+              label: context.t.modules.creatureTemplate.fields.probability2,
               child: FoxyNumberInput<double>(
                 controller: viewModel.probabilityController,
                 placeholder: 'Probability',
@@ -120,11 +124,14 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             ),
           ],
         ),
-        FoxyDialog.sectionTitle(context, '文本与表现'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.creatureTemplate.textAndPerformance,
+        ),
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '台词文本',
+              label: context.t.modules.creatureTemplate.fields.text,
               fieldKey: 'Text',
               child: SignalBuilder(
                 builder: (_) {
@@ -135,13 +142,13 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
                     controller: viewModel.textController,
                     delegate: CreatureLocalePickerDelegates.creatureTextText,
                     placeholder: 'Text',
-                    title: '台词文本',
+                    title: context.t.modules.creatureTemplate.fields.text,
                   );
                 },
               ),
             ),
             FoxyFormItem(
-              label: '广播文本',
+              label: context.t.modules.creatureTemplate.fields.broadcastTextId,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.broadcastText,
                 controller: viewModel.broadcastTextIdController,
@@ -149,7 +156,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
               ),
             ),
             FoxyFormItem(
-              label: '表情',
+              label: context.t.modules.creatureTemplate.fields.emote,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.dbcEmote,
                 controller: viewModel.emoteController,
@@ -161,23 +168,23 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '范围',
+              label: context.t.modules.creatureTemplate.fields.textRange,
               child: FoxyEnumPicker<int>(
-                title: '范围',
+                title: context.t.modules.creatureTemplate.fields.textRange,
                 controller: viewModel.textRangeController,
                 options: CreatureTextConstants.textRanges,
                 placeholder: 'TextRange',
               ),
             ),
             FoxyFormItem(
-              label: '持续时间(ms)',
+              label: context.t.modules.creatureTemplate.fields.duration,
               child: FoxyNumberInput<int>(
                 controller: viewModel.durationController,
                 placeholder: 'Duration',
               ),
             ),
             FoxyFormItem(
-              label: '音效',
+              label: context.t.modules.creatureTemplate.fields.sound,
               child: FoxyNumberInput<int>(
                 controller: viewModel.soundController,
                 placeholder: 'Sound',
@@ -188,7 +195,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '备注',
+              label: context.t.modules.creatureTemplate.fields.comment,
               child: FoxyStringInput(
                 controller: viewModel.commentController,
                 placeholder: 'comment',
@@ -213,7 +220,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '组 ID',
+            label: context.t.modules.creatureTemplate.columns.groupId,
             width: 120,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
@@ -223,22 +230,24 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '聊天类型',
+            label: context.t.modules.creatureTemplate.columns.chatType,
             width: 140,
-            cell: (_, item) => Text(
-              CreatureTextConstants.chatTypes[item.type] ??
-                  item.type.toString(),
+            cell: (context, item) => Text(
+              context.t.definition(
+                CreatureTextConstants.chatTypes[item.type] ??
+                    item.type.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '几率',
+            label: context.t.modules.creatureTemplate.columns.chance,
             width: 120,
             cell: (_, item) => Text(item.probability.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '台词文本',
+            label: context.t.modules.creatureTemplate.columns.lineText,
             cell: (_, item) => Text(
               item.displayText,
               maxLines: 1,
@@ -246,7 +255,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '备注',
+            label: context.t.modules.creatureTemplate.columns.comment,
             width: 180,
             cell: (_, item) => Text(
               item.comment,
@@ -298,7 +307,9 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -309,7 +320,9 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -317,7 +330,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增生物台词',
+        title: context.t.modules.creatureTemplate.titles.addBiologicalLines,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -333,7 +346,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑生物台词',
+        title: context.t.modules.creatureTemplate.titles.editBiologicalLines,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

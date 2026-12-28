@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_distribution_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -14,14 +15,14 @@ class ScalingStatDistributionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.scalingStatDistribution.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final maxlevelInput = FoxyFormItem(
-      label: '最大等级',
+      label: context.t.modules.scalingStatDistribution.fields.maxlevel,
       child: FoxyNumberInput<int>(
         placeholder: 'Maxlevel',
         controller: viewModel.maxlevelController,
@@ -29,9 +30,9 @@ class ScalingStatDistributionView extends StatelessWidget {
     );
 
     final statId0Input = FoxyFormItem(
-      label: '属性类型 0',
+      label: context.t.modules.scalingStatDistribution.fields.statId0,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 0',
+        title: context.t.modules.scalingStatDistribution.fields.statId0,
         controller: viewModel.statId0Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -39,16 +40,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus0Input = FoxyFormItem(
-      label: '缩放系数 0',
+      label: context.t.modules.scalingStatDistribution.fields.bonus0,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus0',
         controller: viewModel.bonus0Controller,
       ),
     );
     final statId1Input = FoxyFormItem(
-      label: '属性类型 1',
+      label: context.t.modules.scalingStatDistribution.fields.statId1,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 1',
+        title: context.t.modules.scalingStatDistribution.fields.statId1,
         controller: viewModel.statId1Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -56,16 +57,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus1Input = FoxyFormItem(
-      label: '缩放系数 1',
+      label: context.t.modules.scalingStatDistribution.fields.bonus1,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus1',
         controller: viewModel.bonus1Controller,
       ),
     );
     final statId2Input = FoxyFormItem(
-      label: '属性类型 2',
+      label: context.t.modules.scalingStatDistribution.fields.statId2,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 2',
+        title: context.t.modules.scalingStatDistribution.fields.statId2,
         controller: viewModel.statId2Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -73,16 +74,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus2Input = FoxyFormItem(
-      label: '缩放系数 2',
+      label: context.t.modules.scalingStatDistribution.fields.bonus2,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus2',
         controller: viewModel.bonus2Controller,
       ),
     );
     final statId3Input = FoxyFormItem(
-      label: '属性类型 3',
+      label: context.t.modules.scalingStatDistribution.fields.statId3,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 3',
+        title: context.t.modules.scalingStatDistribution.fields.statId3,
         controller: viewModel.statId3Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -90,16 +91,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus3Input = FoxyFormItem(
-      label: '缩放系数 3',
+      label: context.t.modules.scalingStatDistribution.fields.bonus3,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus3',
         controller: viewModel.bonus3Controller,
       ),
     );
     final statId4Input = FoxyFormItem(
-      label: '属性类型 4',
+      label: context.t.modules.scalingStatDistribution.fields.statId4,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 4',
+        title: context.t.modules.scalingStatDistribution.fields.statId4,
         controller: viewModel.statId4Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -107,16 +108,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus4Input = FoxyFormItem(
-      label: '缩放系数 4',
+      label: context.t.modules.scalingStatDistribution.fields.bonus4,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus4',
         controller: viewModel.bonus4Controller,
       ),
     );
     final statId5Input = FoxyFormItem(
-      label: '属性类型 5',
+      label: context.t.modules.scalingStatDistribution.fields.statId5,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 5',
+        title: context.t.modules.scalingStatDistribution.fields.statId5,
         controller: viewModel.statId5Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -124,16 +125,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus5Input = FoxyFormItem(
-      label: '缩放系数 5',
+      label: context.t.modules.scalingStatDistribution.fields.bonus5,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus5',
         controller: viewModel.bonus5Controller,
       ),
     );
     final statId6Input = FoxyFormItem(
-      label: '属性类型 6',
+      label: context.t.modules.scalingStatDistribution.fields.statId6,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 6',
+        title: context.t.modules.scalingStatDistribution.fields.statId6,
         controller: viewModel.statId6Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -141,16 +142,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus6Input = FoxyFormItem(
-      label: '缩放系数 6',
+      label: context.t.modules.scalingStatDistribution.fields.bonus6,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus6',
         controller: viewModel.bonus6Controller,
       ),
     );
     final statId7Input = FoxyFormItem(
-      label: '属性类型 7',
+      label: context.t.modules.scalingStatDistribution.fields.statId7,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 7',
+        title: context.t.modules.scalingStatDistribution.fields.statId7,
         controller: viewModel.statId7Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -158,16 +159,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus7Input = FoxyFormItem(
-      label: '缩放系数 7',
+      label: context.t.modules.scalingStatDistribution.fields.bonus7,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus7',
         controller: viewModel.bonus7Controller,
       ),
     );
     final statId8Input = FoxyFormItem(
-      label: '属性类型 8',
+      label: context.t.modules.scalingStatDistribution.fields.statId8,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 8',
+        title: context.t.modules.scalingStatDistribution.fields.statId8,
         controller: viewModel.statId8Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -175,16 +176,16 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus8Input = FoxyFormItem(
-      label: '缩放系数 8',
+      label: context.t.modules.scalingStatDistribution.fields.bonus8,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus8',
         controller: viewModel.bonus8Controller,
       ),
     );
     final statId9Input = FoxyFormItem(
-      label: '属性类型 9',
+      label: context.t.modules.scalingStatDistribution.fields.statId9,
       child: FoxyEnumPicker<int>(
-        title: '属性类型 9',
+        title: context.t.modules.scalingStatDistribution.fields.statId9,
         controller: viewModel.statId9Controller,
         options:
             ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
@@ -192,7 +193,7 @@ class ScalingStatDistributionView extends StatelessWidget {
       ),
     );
     final bonus9Input = FoxyFormItem(
-      label: '缩放系数 9',
+      label: context.t.modules.scalingStatDistribution.fields.bonus9,
       child: FoxyNumberInput<int>(
         placeholder: 'Bonus9',
         controller: viewModel.bonus9Controller,
@@ -232,8 +233,19 @@ class ScalingStatDistributionView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '缩放属性', children: statRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context
+                  .t
+                  .modules
+                  .scalingStatDistribution
+                  .titles
+                  .zoomProperties,
+              children: statRows,
+            ),
           ],
         ),
       ),

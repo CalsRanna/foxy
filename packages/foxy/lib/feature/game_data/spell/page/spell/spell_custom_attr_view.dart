@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_custom_attr_linked
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -41,23 +42,24 @@ class _SpellCustomAttrViewState extends State<SpellCustomAttrView> {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '自定义属性',
+                  title: context.t.modules.spell.titles.customAttributes,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '编号',
+                          label: context.t.modules.spell.fields.spellId,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.spellIdController,
                             placeholder: 'spell_id',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '属性',
+                          label: context.t.modules.spell.fields.attributes,
                           child: FoxyFlagPicker(
                             controller: viewModel.attributesController,
                             flags: SpellFlags.spellCustomAttributeOptions,
-                            title: '自定义属性',
+                            title:
+                                context.t.modules.spell.titles.customAttributes,
                             placeholder: 'attributes',
                           ),
                         ),
@@ -98,7 +100,9 @@ class _SpellCustomAttrViewState extends State<SpellCustomAttrView> {
       await viewModel.initSignals(linkKey: widget.spellId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

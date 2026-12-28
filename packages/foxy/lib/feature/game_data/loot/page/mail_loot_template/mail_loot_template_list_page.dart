@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/loot/view_model/mail_loot_template_list_v
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -17,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.mailLootTemplate,
   entity: MailLootTemplateEntity,
   filters: (
-    entry: '模板编号（Entry）',
-    subject: '邮件主题（Subject_lang_zhCN）',
-    name: '物品名称（name）',
+    entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
+    subject: FoxyDefaults.filtersMailLootTemplateSubjectLangZhcn,
+    name: FoxyDefaults.filtersItemExtendedCostName,
   ),
 );
 
@@ -38,11 +40,13 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -66,17 +70,17 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.subjectController,
-        placeholder: _module.filters.subject,
+        placeholder: context.t.metadata(_module.filters.subject),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -95,7 +99,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '邮件主题',
+            label: context.t.modules.mailLootTemplate.columns.mailTheme,
             width: 180,
             cell: (_, template) => Text(
               template.subject.isNotEmpty
@@ -106,11 +110,13 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '物品/行标识',
+            label: context.t.modules.mailLootTemplate.columns.itemLineMarking,
             cell: (context, template) {
               if (template.reference > 0) {
                 return Text(
-                  '(R) 引用掉落模板 #${template.reference}',
+                  context.t.modules.mailLootTemplate.rQuoteFallingTemplate(
+                    '${template.reference}',
+                  ),
                   style: TextStyle(
                     color: FoxyTheme.colorsOf(context).mutedForeground,
                   ),
@@ -134,25 +140,26 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '引用模板',
+            label:
+                context.t.modules.mailLootTemplate.columns.referenceTemplates,
             width: 120,
             cell: (_, template) => template.reference > 0
                 ? Text(template.reference.toString())
                 : const SizedBox.shrink(),
           ),
           FoxyTableColumn.fixed(
-            label: '几率',
+            label: context.t.modules.mailLootTemplate.columns.chance,
             width: 120,
             cell: (_, template) =>
                 Text('${template.chance.toStringAsFixed(2)}%'),
           ),
           FoxyTableColumn.fixed(
-            label: '最小数量',
+            label: context.t.modules.mailLootTemplate.columns.minCount,
             width: 120,
             cell: (_, template) => Text(template.minCount.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '最大数量',
+            label: context.t.modules.mailLootTemplate.columns.maxCount,
             width: 120,
             cell: (_, template) => Text(template.maxCount.toString()),
           ),

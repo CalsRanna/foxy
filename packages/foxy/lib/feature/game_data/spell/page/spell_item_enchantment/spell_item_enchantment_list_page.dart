@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_item_enchantment_l
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.spellItemEnchantment,
   entity: SpellItemEnchantmentEntity,
-  filters: (id: '编号（ID）', name: '名称（Name_lang_zhCN）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    name: FoxyDefaults.filtersItemSetNameLangZhcn,
+  ),
 );
 
 @RoutePage()
@@ -35,11 +40,13 @@ class _SpellItemEnchantmentListPageState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -63,12 +70,12 @@ class _SpellItemEnchantmentListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -87,23 +94,23 @@ class _SpellItemEnchantmentListPageState
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (_, item) => Text(item.nameLangZhCN),
           ),
           FoxyTableColumn.fixed(
-            label: '充能',
+            label: context.t.modules.spellItemEnchantment.columns.fill,
             width: 120,
             cell: (_, item) => Text(item.charges.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '效果',
+            label: context.t.modules.spellItemEnchantment.columns.effects,
             width: 120,
-            cell: (_, item) => Text(item.effect0Label),
+            cell: (_, item) => Text(context.t.definition(item.effect0Label)),
           ),
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.key),

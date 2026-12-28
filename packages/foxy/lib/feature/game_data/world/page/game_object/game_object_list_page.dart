@@ -12,6 +12,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -20,7 +21,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.gameObject,
   entity: GameObjectEntity,
-  filters: (guid: 'GUID（guid）', templateName: '模板名称（name）'),
+  filters: (
+    guid: FoxyDefaults.filtersSharedGuid,
+    templateName: FoxyDefaults.filtersCreatureName,
+  ),
 );
 
 @RoutePage()
@@ -47,6 +51,8 @@ class _GameObjectListViewState extends State<GameObjectListView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +60,7 @@ class _GameObjectListViewState extends State<GameObjectListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -84,12 +90,12 @@ class _GameObjectListViewState extends State<GameObjectListView>
     return [
       FoxyIntFilterInput(
         controller: viewModel.guidController,
-        placeholder: _module.filters.guid,
+        placeholder: context.t.metadata(_module.filters.guid),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.templateNameController,
-        placeholder: _module.filters.templateName,
+        placeholder: context.t.metadata(_module.filters.templateName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -116,28 +122,28 @@ class _GameObjectListViewState extends State<GameObjectListView>
           ),
           if (widget.templateId == null)
             FoxyTableColumn.flex(
-              label: '模板名称',
+              label: context.t.modules.gameObject.columns.templateName,
               cell: (_, gameObject) => Text(
                 gameObject.templateName.isEmpty ? '-' : gameObject.templateName,
               ),
             ),
           FoxyTableColumn.fixed(
-            label: '地图',
+            label: context.t.modules.gameObject.columns.map,
             width: 120,
             cell: (_, gameObject) => Text(gameObject.mapId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '区域',
+            label: context.t.modules.gameObject.columns.area,
             width: 120,
             cell: (_, gameObject) => Text(gameObject.zoneId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '子区域',
+            label: context.t.modules.gameObject.columns.subregion,
             width: 120,
             cell: (_, gameObject) => Text(gameObject.areaId.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '坐标（X, Y, Z）',
+            label: context.t.modules.gameObject.columns.coordinatesXYZ,
             cell: (_, gameObject) => Text(
               '${gameObject.positionX.toStringAsFixed(2)}, '
               '${gameObject.positionY.toStringAsFixed(2)}, '
@@ -146,7 +152,7 @@ class _GameObjectListViewState extends State<GameObjectListView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '刷新时间（秒）',
+            label: context.t.modules.gameObject.columns.refreshTimeSecs,
             width: 125,
             cell: (_, gameObject) => Text(gameObject.spawnTimeSecs.toString()),
           ),
@@ -188,7 +194,9 @@ class _GameObjectListViewState extends State<GameObjectListView>
       await editor.initSignals(key: key);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -198,7 +206,9 @@ class _GameObjectListViewState extends State<GameObjectListView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: editor.formTableName,
-        title: key == null ? '新增游戏对象实例' : '编辑游戏对象实例',
+        title: key == null
+            ? context.t.modules.gameObject.titles.addAnExampleOfGameObject
+            : context.t.modules.gameObject.titles.editAnExampleOfTheObject,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: editor.submitting,

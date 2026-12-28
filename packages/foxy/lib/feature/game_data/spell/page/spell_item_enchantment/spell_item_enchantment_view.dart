@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_item_enchantment_d
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -22,21 +23,26 @@ class SpellItemEnchantmentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.spellItemEnchantment.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.spellItemEnchantment.fields.name,
       child: SignalBuilder(
         builder: (_) {
           final id = viewModel.persistedKey.value;
           return FoxyLocalePicker(
             entry: id,
             controller: viewModel.nameController,
-            title: '附魔名称本地化',
+            title: context
+                .t
+                .modules
+                .spellItemEnchantment
+                .titles
+                .localizeTheApproximationName,
             placeholder: 'Name_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellItemEnchantmentName,
             onSaved: viewModel.applyNameLocales,
@@ -45,63 +51,81 @@ class SpellItemEnchantmentView extends StatelessWidget {
       ),
     );
     final chargesInput = FoxyFormItem(
-      label: '充能次数',
+      label: context.t.modules.spellItemEnchantment.fields.charges,
       child: FoxyNumberInput<int>(
         placeholder: 'Charges',
         controller: viewModel.chargesController,
       ),
     );
 
-    final effect0Input = _effectTypeInput(0, viewModel.effect0Controller);
+    final effect0Input = _effectTypeInput(
+      context,
+      0,
+      viewModel.effect0Controller,
+    );
     final effectPointsMin0Input = _effectAmountInput(
       0,
       viewModel.effect0Controller,
       viewModel.effectPointsMin0Controller,
     );
     final effectPointsMax0Input = _clientMaximumInput(
+      context,
       0,
       viewModel.effectPointsMax0Controller,
     );
     final effectArg0Input = _effectArgumentInput(
+      context,
       0,
       viewModel.effect0Controller,
       viewModel.effectArg0Controller,
     );
 
-    final effect1Input = _effectTypeInput(1, viewModel.effect1Controller);
+    final effect1Input = _effectTypeInput(
+      context,
+      1,
+      viewModel.effect1Controller,
+    );
     final effectPointsMin1Input = _effectAmountInput(
       1,
       viewModel.effect1Controller,
       viewModel.effectPointsMin1Controller,
     );
     final effectPointsMax1Input = _clientMaximumInput(
+      context,
       1,
       viewModel.effectPointsMax1Controller,
     );
     final effectArg1Input = _effectArgumentInput(
+      context,
       1,
       viewModel.effect1Controller,
       viewModel.effectArg1Controller,
     );
 
-    final effect2Input = _effectTypeInput(2, viewModel.effect2Controller);
+    final effect2Input = _effectTypeInput(
+      context,
+      2,
+      viewModel.effect2Controller,
+    );
     final effectPointsMin2Input = _effectAmountInput(
       2,
       viewModel.effect2Controller,
       viewModel.effectPointsMin2Controller,
     );
     final effectPointsMax2Input = _clientMaximumInput(
+      context,
       2,
       viewModel.effectPointsMax2Controller,
     );
     final effectArg2Input = _effectArgumentInput(
+      context,
       2,
       viewModel.effect2Controller,
       viewModel.effectArg2Controller,
     );
 
     final itemVisualInput = FoxyFormItem(
-      label: '物品视觉',
+      label: context.t.modules.spellItemEnchantment.fields.itemVisual,
       child: FoxyEntityPicker(
         controller: viewModel.itemVisualController,
         delegate: ItemEntityPickerDelegates.itemVisuals,
@@ -109,16 +133,16 @@ class SpellItemEnchantmentView extends StatelessWidget {
       ),
     );
     final flagsInput = FoxyFormItem(
-      label: '附魔标志',
+      label: context.t.modules.spellItemEnchantment.fields.flags,
       child: FoxyFlagPicker(
         controller: viewModel.flagsController,
         flags: SpellItemEnchantmentConstants.spellItemEnchantmentFlagOptions,
-        title: '附魔标志',
+        title: context.t.modules.spellItemEnchantment.fields.flags,
         placeholder: 'Flags',
       ),
     );
     final srcItemIdInput = FoxyFormItem(
-      label: '来源宝石物品',
+      label: context.t.modules.spellItemEnchantment.fields.srcItemId,
       child: FoxyEntityPicker(
         controller: viewModel.srcItemIdController,
         delegate: ItemEntityPickerDelegates.itemTemplate,
@@ -126,7 +150,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
       ),
     );
     final conditionIdInput = FoxyFormItem(
-      label: '附魔条件',
+      label: context.t.modules.spellItemEnchantment.fields.conditionId,
       child: FoxyEntityPicker(
         controller: viewModel.conditionIdController,
         delegate: SpellEntityPickerDelegates.spellItemEnchantmentCondition,
@@ -134,7 +158,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
       ),
     );
     final requiredSkillIdInput = FoxyFormItem(
-      label: '所需技能',
+      label: context.t.modules.spellItemEnchantment.fields.requiredSkillId,
       child: FoxyEntityPicker(
         controller: viewModel.requiredSkillIdController,
         delegate: SpellEntityPickerDelegates.skillLine,
@@ -142,21 +166,21 @@ class SpellItemEnchantmentView extends StatelessWidget {
       ),
     );
     final requiredSkillRankInput = FoxyFormItem(
-      label: '所需技能等级',
+      label: context.t.modules.spellItemEnchantment.fields.requiredSkillRank,
       child: FoxyNumberInput<int>(
         placeholder: 'RequiredSkillRank',
         controller: viewModel.requiredSkillRankController,
       ),
     );
     final minLevelInput = FoxyFormItem(
-      label: '最低角色等级',
+      label: context.t.modules.spellItemEnchantment.fields.minLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'MinLevel',
         controller: viewModel.minLevelController,
       ),
     );
     final nameLangFlagsInput = FoxyFormItem(
-      label: '名称语言标志',
+      label: context.t.modules.spellItemEnchantment.fields.namelangFlags,
       child: FoxyNumberInput<int>(
         placeholder: 'Name_lang_Flags',
         controller: viewModel.nameLangFlagsController,
@@ -176,7 +200,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [idInput, nameInput, chargesInput],
@@ -184,7 +208,12 @@ class SpellItemEnchantmentView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '效果信息',
+              title: context
+                  .t
+                  .modules
+                  .spellItemEnchantment
+                  .titles
+                  .effectInformation,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -213,7 +242,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '其他',
+              title: context.t.modules.spellItemEnchantment.titles.other,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -239,21 +268,31 @@ class SpellItemEnchantmentView extends StatelessWidget {
     );
   }
 
-  String _amountLabel(int type, int slot) {
+  String _amountLabel(BuildContext context, int type, int slot) {
     return switch (type) {
-      1 => '触发几率 $slot',
-      2 => '武器伤害 $slot',
-      3 => '法术数值 $slot',
-      4 => '抗性数值 $slot',
-      5 => '属性数值 $slot',
-      6 => '武器伤害率 $slot',
-      _ => '效果数值 $slot',
+      1 => context.t.modules.spellItemEnchantment.fields.triggerProbability(
+        '$slot',
+      ),
+      2 => context.t.modules.spellItemEnchantment.fields.weaponDamage('$slot'),
+      3 => context.t.modules.spellItemEnchantment.fields.spellValue('$slot'),
+      4 => context.t.modules.spellItemEnchantment.fields.resistance('$slot'),
+      5 => context.t.modules.spellItemEnchantment.fields.attributeValue(
+        '$slot',
+      ),
+      6 => context.t.modules.spellItemEnchantment.fields.weaponDps('$slot'),
+      _ => context.t.modules.spellItemEnchantment.fields.effectValue('$slot'),
     };
   }
 
-  FoxyFormItem _clientMaximumInput(int slot, IntFieldController controller) {
+  FoxyFormItem _clientMaximumInput(
+    BuildContext context,
+    int slot,
+    IntFieldController controller,
+  ) {
     return FoxyFormItem(
-      label: '客户端效果 $slot',
+      label: context.t.modules.spellItemEnchantment.fields.clientEffects(
+        '$slot',
+      ),
       child: FoxyNumberInput<int>(
         placeholder: 'EffectPointsMax$slot',
         controller: controller,
@@ -271,7 +310,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
       builder: (context, child) {
         final type = typeController.collect();
         return FoxyFormItem(
-          label: _amountLabel(type, slot),
+          label: _amountLabel(context, type, slot),
           child: FoxyNumberInput<int>(
             placeholder: 'EffectPointsMin$slot',
             controller: amountController,
@@ -282,6 +321,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
   }
 
   Widget _effectArgumentInput(
+    BuildContext context,
     int slot,
     EnumFieldController<int> typeController,
     IntFieldControllerGroup argumentController,
@@ -292,7 +332,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
         final type = typeController.collect();
         return switch ((argumentController.editor, type)) {
           (IntegerFieldEditor.reference, _) => FoxyFormItem(
-            label: '法术 $slot',
+            label: context.t.modules.spellItemEnchantment.fields.spell('$slot'),
             child: FoxyEntityPicker(
               controller: argumentController.numberController,
               delegate: SpellEntityPickerDelegates.spell,
@@ -300,9 +340,12 @@ class SpellItemEnchantmentView extends StatelessWidget {
             ),
           ),
           (IntegerFieldEditor.enumValue, 4) => FoxyFormItem(
-            label: '抗性系别 $slot',
+            label: context.t.modules.spellItemEnchantment.fields.resistanceType(
+              '$slot',
+            ),
             child: FoxyEnumPicker<int>(
-              title: '抗性系别 $slot',
+              title: context.t.modules.spellItemEnchantment.titles
+                  .theResistanceIsDifferent('$slot'),
               controller: argumentController.enumController,
               options: SpellItemEnchantmentConstants
                   .spellItemEnchantmentSchoolOptions,
@@ -310,9 +353,10 @@ class SpellItemEnchantmentView extends StatelessWidget {
             ),
           ),
           (IntegerFieldEditor.enumValue, 5) => FoxyFormItem(
-            label: '附魔属性 $slot',
+            label: context.t.modules.spellItemEnchantment.fields.stat('$slot'),
             child: FoxyEnumPicker<int>(
-              title: '附魔属性 $slot',
+              title: context.t.modules.spellItemEnchantment.titles
+                  .auxiliaryProperties('$slot'),
               controller: argumentController.enumController,
               options:
                   SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
@@ -320,7 +364,9 @@ class SpellItemEnchantmentView extends StatelessWidget {
             ),
           ),
           _ => FoxyFormItem(
-            label: '效果参数 $slot',
+            label: context.t.modules.spellItemEnchantment.fields.parameter(
+              '$slot',
+            ),
             child: FoxyNumberInput<int>(
               placeholder: 'EffectArg$slot',
               controller: argumentController.numberController,
@@ -331,11 +377,17 @@ class SpellItemEnchantmentView extends StatelessWidget {
     );
   }
 
-  FoxyFormItem _effectTypeInput(int slot, EnumFieldController<int> controller) {
+  FoxyFormItem _effectTypeInput(
+    BuildContext context,
+    int slot,
+    EnumFieldController<int> controller,
+  ) {
     return FoxyFormItem(
-      label: '效果类型 $slot',
+      label: context.t.modules.spellItemEnchantment.fields.effectType('$slot'),
       child: FoxyEnumPicker<int>(
-        title: '效果类型 $slot',
+        title: context.t.modules.spellItemEnchantment.titles.effectType(
+          '$slot',
+        ),
         controller: controller,
         options:
             SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,

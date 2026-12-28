@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_group_linked_list_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -27,6 +28,9 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -59,14 +63,14 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '组编号',
+          label: context.t.modules.spellGroup.fields.id,
           child: FoxyNumberInput<int>(
             controller: viewModel.idController,
             placeholder: 'id',
           ),
         ),
         FoxyFormItem(
-          label: '法术/子组ID',
+          label: context.t.modules.spellGroup.fields.spellId,
           child: FoxyEntityPicker(
             delegate: SpellEntityPickerDelegates.spell,
             controller: viewModel.spellIdController,
@@ -91,19 +95,23 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '成员 ID',
+            label: context.t.modules.spellGroup.columns.memberId,
             width: 140,
             cell: (_, item) => Text(item.spellId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '类型',
+            label: context.t.modules.spellGroup.columns.type,
             width: 120,
-            cell: (_, item) => Text(item.isSubGroup ? '子法术组' : '法术'),
+            cell: (_, item) => Text(
+              item.isSubGroup
+                  ? context.t.modules.spellGroup.subTechnologyGroup
+                  : context.t.modules.spellGroup.spell,
+            ),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (_, item) => item.isSubGroup
-                ? Text(item.displayName)
+                ? Text(item.displayNameFor(context.t))
                 : FoxyIconText(
                     iconPath: item.textureFilename,
                     name: item.displayName,
@@ -141,7 +149,9 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -152,7 +162,9 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -160,8 +172,8 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增组成员',
-        description: '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
+        title: context.t.modules.spellGroup.titles.addNewGroupMembers,
+        description: context.t.modules.spellGroup.showCreateDialogDescription,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -177,8 +189,8 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑组成员',
-        description: '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
+        title: context.t.modules.spellGroup.titles.editorialGroupMembers,
+        description: context.t.modules.spellGroup.showEditDialogDescription,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

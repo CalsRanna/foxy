@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/creature/view_model/trainer_list_view_mod
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.trainer,
   entity: TrainerEntity,
-  filters: (id: '编号（Id）', greeting: '问候语（Greeting）'),
+  filters: (
+    id: FoxyDefaults.filtersTrainerId,
+    greeting: FoxyDefaults.filtersTrainerGreeting,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _TrainerListPageState extends State<TrainerListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _TrainerListPageState extends State<TrainerListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.greetingController,
-        placeholder: _module.filters.greeting,
+        placeholder: context.t.metadata(_module.filters.greeting),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,26 +92,26 @@ class _TrainerListPageState extends State<TrainerListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, trainer) => Text(trainer.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '类型',
+            label: context.t.modules.trainer.columns.type,
             width: 140,
-            cell: (_, trainer) => Text(trainer.typeLabel),
+            cell: (_, trainer) => Text(context.t.definition(trainer.typeLabel)),
           ),
           FoxyTableColumn.fixed(
-            label: '学习要求',
+            label: context.t.modules.trainer.columns.learningRequirements,
             width: 160,
             cell: (_, trainer) => Text(
-              trainer.displayRequirement,
+              trainer.displayRequirementFor(context.t),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '问候语',
+            label: context.t.modules.trainer.columns.tribute,
             cell: (_, trainer) => Text(
               trainer.displayGreeting,
               maxLines: 1,

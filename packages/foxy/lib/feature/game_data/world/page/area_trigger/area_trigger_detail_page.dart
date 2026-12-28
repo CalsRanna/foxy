@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/world/page/area_trigger/area_trigger_tele
 import 'package:foxy/feature/game_data/world/page/area_trigger/area_trigger_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/area_trigger_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,11 +33,16 @@ class _AreaTriggerDetailPageState extends State<AreaTriggerDetailPage> {
         final key = viewModel.persistedKey.value;
 
         return FoxyDetailPageLayout(
-          title: RouterMenu.areaTrigger.detailLabel,
+          title: RouterMenu.areaTrigger.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           child: FoxyTab(
-            tabs: const [Text('基本信息'), Text('传送目标'), Text('任务关联'), Text('旅店')],
+            tabs: [
+              Text(context.t.common.basicInfo),
+              Text(context.t.tabs.destination),
+              Text(context.t.tabs.questRelations),
+              Text(context.t.tabs.inn),
+            ],
             contents: [
               AreaTriggerView(viewModel: viewModel),
               AreaTriggerTeleportView(triggerId: key ?? 0),
@@ -44,7 +50,7 @@ class _AreaTriggerDetailPageState extends State<AreaTriggerDetailPage> {
               AreaTriggerTavernView(triggerId: key ?? 0),
             ],
             disabledIndexes: key == null || key <= 0 ? {1, 2, 3} : {},
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -68,7 +74,9 @@ class _AreaTriggerDetailPageState extends State<AreaTriggerDetailPage> {
       await viewModel.initSignals(key: widget.areaTriggerKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

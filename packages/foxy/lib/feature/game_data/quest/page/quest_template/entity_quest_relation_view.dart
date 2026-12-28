@@ -7,8 +7,10 @@ import 'package:foxy/feature/game_data/quest/picker/quest_entity_picker_delegate
 import 'package:foxy/feature/game_data/quest/view_model/entity_quest_relation_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -38,6 +40,9 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) {
@@ -54,12 +59,12 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
             rows: viewModel.pageItems.value,
             columns: [
               FoxyTableColumn.fixed(
-                label: '任务 ID',
+                label: context.t.modules.questTemplate.columns.questId,
                 width: 120,
                 cell: (_, row) => Text(row.questId.toString()),
               ),
               FoxyTableColumn.flex(
-                label: '任务标题',
+                label: context.t.modules.questTemplate.columns.taskTitle,
                 cell: (_, row) => Text(
                   row.questTitle.isNotEmpty ? row.questTitle : '-',
                   maxLines: 1,
@@ -67,9 +72,9 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
                 ),
               ),
               FoxyTableColumn.fixed(
-                label: '关联方式',
+                label: context.t.modules.questTemplate.columns.linkage,
                 width: 140,
-                cell: (_, row) => Text(row.roleLabel),
+                cell: (_, row) => Text(context.t.metadata(row.roleLabel)),
               ),
             ],
             onRowDoubleTap: (row) => _openQuest(row.questId),
@@ -133,7 +138,7 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增任务关联',
+        title: context.t.modules.questTemplate.titles.addTaskAssociate,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -142,7 +147,7 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
         child: FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '任务',
+              label: context.t.modules.questTemplate.fields.questId,
               child: FoxyEntityPicker(
                 delegate: QuestEntityPickerDelegates.questTemplate,
                 controller: viewModel.questIdController,
@@ -150,9 +155,9 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
               ),
             ),
             FoxyFormItem(
-              label: '关联方式',
+              label: context.t.modules.questTemplate.fields.role,
               child: FoxyEnumPicker<int>(
-                title: '关联方式',
+                title: context.t.modules.questTemplate.fields.role,
                 controller: viewModel.roleController,
                 options: EntityQuestRelationViewModel.roleOptions,
                 placeholder: 'role',

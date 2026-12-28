@@ -4,7 +4,9 @@ import 'package:foxy/feature/game_data/world/view_model/area_trigger_quest_linke
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
@@ -26,6 +28,9 @@ class _AreaTriggerQuestViewState extends State<AreaTriggerQuestView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -40,19 +45,19 @@ class _AreaTriggerQuestViewState extends State<AreaTriggerQuestView>
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '触发器',
+                      label: context.t.modules.areaTrigger.fields.id,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.idController,
                         placeholder: 'id',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '关联任务',
+                      label: context.t.modules.areaTrigger.fields.quest,
                       child: FoxyEntityPicker(
                         delegate: QuestEntityPickerDelegates.questTemplate,
                         controller: viewModel.questController,

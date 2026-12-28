@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/dialogue/picker/dialogue_locale_picker_de
 import 'package:foxy/feature/game_data/dialogue/view_model/page_text_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -17,26 +18,26 @@ class PageTextView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.pageText.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final textInput = FoxyFormItem(
-      label: '文本',
+      label: context.t.modules.pageText.fields.text,
       child: SignalBuilder(
         builder: (_) => FoxyLocalePicker(
           entry: viewModel.persistedKey.value,
           controller: viewModel.textController,
           delegate: DialogueLocalePickerDelegates.pageTextText,
           placeholder: 'Text',
-          title: '文本',
+          title: context.t.modules.pageText.fields.text,
         ),
       ),
     );
     final nextPageIdInput = FoxyFormItem(
-      label: '下一页文本',
+      label: context.t.modules.pageText.fields.nextPageID,
       child: FoxyEntityPicker(
         delegate: DialogueEntityPickerDelegates.pageText,
         placeholder: 'NextPageID',
@@ -44,7 +45,7 @@ class PageTextView extends StatelessWidget {
       ),
     );
     final verifiedBuildInput = FoxyFormItem(
-      label: '验证版本',
+      label: context.t.modules.pageText.fields.verifiedBuild,
       child: FoxyNumberInput<int>(
         placeholder: 'VerifiedBuild',
         controller: viewModel.verifiedBuildController,
@@ -64,7 +65,7 @@ class PageTextView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [

@@ -5,6 +5,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -27,38 +28,38 @@ class ItemDisplayInfoView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildBasicSection(),
-            _buildIconAndModelSection(),
-            _buildGeosetSection(),
-            _buildTextureSection(),
+            _buildBasicSection(context),
+            _buildIconAndModelSection(context),
+            _buildGeosetSection(context),
+            _buildTextureSection(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.itemDisplayInfo.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '标志',
+              label: context.t.modules.itemDisplayInfo.fields.flags,
               child: FoxyNumberInput<int>(
                 controller: viewModel.flagsController,
                 placeholder: 'Flags',
               ),
             ),
             FoxyFormItem(
-              label: '物品特效',
+              label: context.t.modules.itemDisplayInfo.fields.itemVisual,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.itemVisuals,
                 controller: viewModel.itemVisualController,
@@ -66,7 +67,7 @@ class ItemDisplayInfoView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '法术视觉',
+              label: context.t.modules.itemDisplayInfo.fields.spellVisualId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.spellVisualIdController,
                 placeholder: 'SpellVisualID',
@@ -77,14 +78,14 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '音效组',
+              label: context.t.modules.itemDisplayInfo.fields.groupSoundIndex,
               child: FoxyNumberInput<int>(
                 controller: viewModel.groupSoundIndexController,
                 placeholder: 'GroupSoundIndex',
               ),
             ),
             FoxyFormItem(
-              label: '粒子颜色',
+              label: context.t.modules.itemDisplayInfo.fields.particleColorId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.particleColorIdController,
                 placeholder: 'ParticleColorID',
@@ -96,24 +97,24 @@ class ItemDisplayInfoView extends StatelessWidget {
     );
   }
 
-  Widget _buildGeosetSection() {
+  Widget _buildGeosetSection(BuildContext context) {
     return FoxyFormSection(
-      title: '几何体与头盔',
+      title: context.t.modules.itemDisplayInfo.titles.geometryAndHelmets,
       children: [
         FoxyFormRow.detail(
           children: [
             _intField(
-              '几何组 0',
+              context.t.modules.itemDisplayInfo.value0,
               'GeosetGroup0',
               viewModel.geosetGroup0Controller,
             ),
             _intField(
-              '几何组 1',
+              context.t.modules.itemDisplayInfo.value1,
               'GeosetGroup1',
               viewModel.geosetGroup1Controller,
             ),
             _intField(
-              '几何组 2',
+              context.t.modules.itemDisplayInfo.value2,
               'GeosetGroup2',
               viewModel.geosetGroup2Controller,
             ),
@@ -122,12 +123,12 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _intField(
-              '头盔可见男',
+              context.t.modules.itemDisplayInfo.helmetSVisible,
               'HelmetGeosetVisID0',
               viewModel.helmetGeosetVisId0Controller,
             ),
             _intField(
-              '头盔可见女',
+              context.t.modules.itemDisplayInfo.theHelmetIsVisible,
               'HelmetGeosetVisID1',
               viewModel.helmetGeosetVisId1Controller,
             ),
@@ -137,35 +138,43 @@ class ItemDisplayInfoView extends StatelessWidget {
     );
   }
 
-  Widget _buildIconAndModelSection() {
+  Widget _buildIconAndModelSection(BuildContext context) {
     return FoxyFormSection(
-      title: '图标与模型',
+      title: context.t.modules.itemDisplayInfo.titles.iconsAndModels,
       children: [
         FoxyFormRow.detail(
           children: [
             _stringField(
-              '主图标',
+              context.t.modules.itemDisplayInfo.mainIcon,
               'InventoryIcon0',
               viewModel.inventoryIcon0Controller,
             ),
             _stringField(
-              '副图标',
+              context.t.modules.itemDisplayInfo.subIcon,
               'InventoryIcon1',
               viewModel.inventoryIcon1Controller,
             ),
-            _stringField('左模型', 'ModelName0', viewModel.modelName0Controller),
-            _stringField('右模型', 'ModelName1', viewModel.modelName1Controller),
+            _stringField(
+              context.t.modules.itemDisplayInfo.leftModel,
+              'ModelName0',
+              viewModel.modelName0Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.rightModel,
+              'ModelName1',
+              viewModel.modelName1Controller,
+            ),
           ],
         ),
         FoxyFormRow.detail(
           children: [
             _stringField(
-              '左模型贴图',
+              context.t.modules.itemDisplayInfo.leftModelSticker,
               'ModelTexture0',
               viewModel.modelTexture0Controller,
             ),
             _stringField(
-              '右模型贴图',
+              context.t.modules.itemDisplayInfo.rightModelTab,
               'ModelTexture1',
               viewModel.modelTexture1Controller,
             ),
@@ -175,24 +184,56 @@ class ItemDisplayInfoView extends StatelessWidget {
     );
   }
 
-  Widget _buildTextureSection() {
+  Widget _buildTextureSection(BuildContext context) {
     return FoxyFormSection(
-      title: '护甲贴图',
+      title: context.t.modules.itemDisplayInfo.titles.armourPatches,
       children: [
         FoxyFormRow.detail(
           children: [
-            _stringField('上臂贴图', 'Texture0', viewModel.texture0Controller),
-            _stringField('下臂贴图', 'Texture1', viewModel.texture1Controller),
-            _stringField('手部贴图', 'Texture2', viewModel.texture2Controller),
-            _stringField('上躯干贴图', 'Texture3', viewModel.texture3Controller),
+            _stringField(
+              context.t.modules.itemDisplayInfo.topArmMap,
+              'Texture0',
+              viewModel.texture0Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.lowerArmPap,
+              'Texture1',
+              viewModel.texture1Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.handpad,
+              'Texture2',
+              viewModel.texture2Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.aTorsoSticker,
+              'Texture3',
+              viewModel.texture3Controller,
+            ),
           ],
         ),
         FoxyFormRow.detail(
           children: [
-            _stringField('下躯干贴图', 'Texture4', viewModel.texture4Controller),
-            _stringField('上腿贴图', 'Texture5', viewModel.texture5Controller),
-            _stringField('下腿贴图', 'Texture6', viewModel.texture6Controller),
-            _stringField('脚部贴图', 'Texture7', viewModel.texture7Controller),
+            _stringField(
+              context.t.modules.itemDisplayInfo.aTorsoSticker2,
+              'Texture4',
+              viewModel.texture4Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.topLegSticker,
+              'Texture5',
+              viewModel.texture5Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.lowerLegPixmap,
+              'Texture6',
+              viewModel.texture6Controller,
+            ),
+            _stringField(
+              context.t.modules.itemDisplayInfo.footpad,
+              'Texture7',
+              viewModel.texture7Controller,
+            ),
           ],
         ),
       ],

@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/item/view_model/item_enchantment_template
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.itemEnchantmentTemplate,
   entity: ItemEnchantmentTemplateEntity,
-  filters: (entry: '编号（entry）', ench: '附魔编号或名称（ench）'),
+  filters: (
+    entry: FoxyDefaults.filtersCreatureTemplateEntry,
+    ench: FoxyDefaults.filtersItemEnchantmentTemplateEnch,
+  ),
 );
 
 @RoutePage()
@@ -35,11 +40,13 @@ class _ItemEnchantmentTemplateListPageState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -63,12 +70,12 @@ class _ItemEnchantmentTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.enchController,
-        placeholder: _module.filters.ench,
+        placeholder: context.t.metadata(_module.filters.ench),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -87,22 +94,24 @@ class _ItemEnchantmentTemplateListPageState
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '附魔组 ID',
+            label: context.t.modules.itemEnchantmentTemplate.columns.iD,
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '引用类型',
+            label:
+                context.t.modules.itemEnchantmentTemplate.columns.referenceType,
             width: 120,
-            cell: (_, item) => Text(item.referenceKindLabel),
+            cell: (_, item) =>
+                Text(context.t.metadata(item.referenceKindLabel)),
           ),
           FoxyTableColumn.fixed(
-            label: '词缀 ID',
+            label: context.t.modules.itemEnchantmentTemplate.columns.phraseId,
             width: 120,
             cell: (_, item) => Text(item.ench.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '词缀名称',
+            label: context.t.modules.itemEnchantmentTemplate.columns.threadName,
             cell: (_, item) => Text(
               item.displayName,
               maxLines: 1,
@@ -110,7 +119,7 @@ class _ItemEnchantmentTemplateListPageState
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '几率',
+            label: context.t.modules.itemEnchantmentTemplate.columns.chance,
             width: 120,
             cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
           ),

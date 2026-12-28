@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_prerequisite_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -29,6 +30,9 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -61,14 +65,14 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '事件编号',
+          label: context.t.modules.gameEvent.fields.eventEntry,
           child: FoxyNumberInput<int>(
             controller: viewModel.eventEntryController,
             placeholder: 'eventEntry',
           ),
         ),
         FoxyFormItem(
-          label: '前置事件',
+          label: context.t.modules.gameEvent.fields.prerequisiteEvent,
           child: FoxyEntityPicker(
             delegate: WorldEntityPickerDelegates.gameEvent,
             controller: viewModel.prerequisiteEventController,
@@ -93,12 +97,12 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '前置事件 ID',
+            label: context.t.modules.gameEvent.columns.preEventId,
             width: 130,
             cell: (_, item) => Text(item.prerequisiteEvent.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '前置事件描述',
+            label: context.t.modules.gameEvent.columns.preEventDescription,
             cell: (_, item) => Text(
               item.prerequisiteDescription.isEmpty
                   ? '-'
@@ -139,7 +143,9 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -150,7 +156,9 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -158,7 +166,7 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增前置事件',
+        title: context.t.modules.gameEvent.titles.addPreEvents,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -174,7 +182,7 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑前置事件',
+        title: context.t.modules.gameEvent.titles.editPreEvents,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

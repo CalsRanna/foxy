@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/page/area_table/area_table_fishing_
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -30,7 +31,10 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('钓鱼掉落')];
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.fishingLoot),
+    ];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -41,7 +45,7 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
                   ? entity.areaNameLangZhCN
                   : entity.areaNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: RouterMenu.areaTable.detailLabel,
+          title: RouterMenu.areaTable.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
@@ -55,7 +59,7 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -79,7 +83,9 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
       await viewModel.initSignals(key: widget.areaTableKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

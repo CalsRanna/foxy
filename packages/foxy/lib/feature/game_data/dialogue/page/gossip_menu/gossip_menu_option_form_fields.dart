@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/reference/picker/reference_entity_picker_
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -62,14 +63,14 @@ class GossipMenuOptionFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '选项 ID',
+              label: context.t.modules.gossipMenu.fields.optionId,
               child: FoxyNumberInput<int>(
                 controller: optionIdController,
                 placeholder: 'OptionID',
               ),
             ),
             FoxyFormItem(
-              label: '菜单 ID',
+              label: context.t.modules.gossipMenu.fields.menuId,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.gossipMenu,
                 controller: menuIdController,
@@ -77,9 +78,9 @@ class GossipMenuOptionFormFields extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '类型',
+              label: context.t.modules.gossipMenu.fields.optionType,
               child: FoxyEnumPicker<int>(
-                title: '类型',
+                title: context.t.modules.gossipMenu.fields.optionType,
                 controller: optionTypeController,
                 options: GossipMenuOptionConstants.gossipOptionTypes,
                 placeholder: 'OptionType',
@@ -90,26 +91,27 @@ class GossipMenuOptionFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '图标',
+              label: context.t.modules.gossipMenu.fields.optionIcon,
               child: FoxyEnumPicker<int>(
-                title: '图标',
+                title: context.t.modules.gossipMenu.fields.optionIcon,
                 controller: optionIconController,
                 options: GossipMenuOptionConstants.gossipOptionIcons,
                 placeholder: 'OptionIcon',
               ),
             ),
             FoxyFormItem(
-              label: '所需 NPC 标志',
+              label: context.t.modules.gossipMenu.fields.optionNpcFlag,
               child: FoxyFlagPicker(
                 controller: optionNpcFlagController,
                 flags: CreatureFlags.npcFlagOptions,
-                title: '所需 NPC 标志',
+                title: context.t.modules.gossipMenu.fields.optionNpcFlag,
                 placeholder: 'OptionNpcFlag',
               ),
             ),
             ValueListenableBuilder(
               valueListenable: optionTypeController.controller,
               builder: (context, type, child) => GossipActionField.build(
+                context,
                 optionType: type ?? optionTypeController.fallback,
                 actionMenuIdController: actionMenuIdController,
               ),
@@ -119,7 +121,7 @@ class GossipMenuOptionFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '兴趣点',
+              label: context.t.modules.gossipMenu.fields.actionPoiId,
               child: FoxyEntityPicker(
                 delegate: ReferenceEntityPickerDelegates.pointOfInterest,
                 controller: actionPoiIdController,
@@ -127,16 +129,16 @@ class GossipMenuOptionFormFields extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '需要输入文本',
+              label: context.t.modules.gossipMenu.fields.boxCoded,
               child: FoxyEnumPicker<int>(
-                title: '需要输入文本',
+                title: context.t.modules.gossipMenu.fields.boxCoded,
                 controller: boxCodedController,
                 options: GossipMenuOptionConstants.gossipBooleanOptions,
                 placeholder: 'BoxCoded',
               ),
             ),
             FoxyFormItem(
-              label: '所需铜币',
+              label: context.t.modules.gossipMenu.fields.boxMoney,
               child: FoxyNumberInput<int>(
                 controller: boxMoneyController,
                 placeholder: 'BoxMoney',
@@ -144,11 +146,14 @@ class GossipMenuOptionFormFields extends StatelessWidget {
             ),
           ],
         ),
-        FoxyDialog.sectionTitle(context, '选项与确认文本'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.gossipMenu.optionsAndConfirmationText,
+        ),
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '选项文本',
+              label: context.t.modules.gossipMenu.fields.optionText,
               child: FoxyLocalePicker(
                 entry: selectedKey?.menuId,
                 ownerKey: selectedKey,
@@ -156,11 +161,11 @@ class GossipMenuOptionFormFields extends StatelessWidget {
                 delegate:
                     DialogueLocalePickerDelegates.gossipMenuOptionOptionText,
                 placeholder: 'OptionText',
-                title: '选项文本',
+                title: context.t.modules.gossipMenu.fields.optionText,
               ),
             ),
             FoxyFormItem(
-              label: '选项广播文本',
+              label: context.t.modules.gossipMenu.fields.optionBroadcastTextId,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.broadcastText,
                 controller: optionBroadcastTextIdController,
@@ -172,18 +177,18 @@ class GossipMenuOptionFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '确认文本',
+              label: context.t.modules.gossipMenu.fields.boxText,
               child: FoxyLocalePicker(
                 entry: selectedKey?.menuId,
                 ownerKey: selectedKey,
                 controller: boxTextController,
                 delegate: DialogueLocalePickerDelegates.gossipMenuOptionBoxText,
                 placeholder: 'BoxText',
-                title: '确认文本',
+                title: context.t.modules.gossipMenu.fields.boxText,
               ),
             ),
             FoxyFormItem(
-              label: '确认广播文本',
+              label: context.t.modules.gossipMenu.fields.boxBroadcastTextId,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.broadcastText,
                 controller: boxBroadcastTextIdController,
@@ -195,7 +200,7 @@ class GossipMenuOptionFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.gossipMenu.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: verifiedBuildController,
                 placeholder: 'VerifiedBuild',

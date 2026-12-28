@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_value_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class ScalingStatValueView extends StatelessWidget {
@@ -13,14 +14,14 @@ class ScalingStatValueView extends StatelessWidget {
   Widget build(BuildContext context) {
     // Group 1: basic info
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.scalingStatValue.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final charlevelInput = FoxyFormItem(
-      label: '角色等级',
+      label: context.t.modules.scalingStatValue.fields.charlevel,
       child: FoxyNumberInput<int>(
         placeholder: 'Charlevel',
         controller: viewModel.charlevelController,
@@ -29,49 +30,49 @@ class ScalingStatValueView extends StatelessWidget {
 
     // Group 2: budget values
     final shoulderBudgetInput = FoxyFormItem(
-      label: '肩部预算',
+      label: context.t.modules.scalingStatValue.fields.shoulderBudget,
       child: FoxyNumberInput<int>(
         placeholder: 'ShoulderBudget',
         controller: viewModel.shoulderBudgetController,
       ),
     );
     final trinketBudgetInput = FoxyFormItem(
-      label: '饰品预算',
+      label: context.t.modules.scalingStatValue.fields.trinketBudget,
       child: FoxyNumberInput<int>(
         placeholder: 'TrinketBudget',
         controller: viewModel.trinketBudgetController,
       ),
     );
     final weaponBudget1HInput = FoxyFormItem(
-      label: '单手武器预算',
+      label: context.t.modules.scalingStatValue.fields.weaponBudget1H,
       child: FoxyNumberInput<int>(
         placeholder: 'WeaponBudget1H',
         controller: viewModel.weaponBudget1HController,
       ),
     );
     final rangedBudgetInput = FoxyFormItem(
-      label: '远程武器预算',
+      label: context.t.modules.scalingStatValue.fields.rangedBudget,
       child: FoxyNumberInput<int>(
         placeholder: 'RangedBudget',
         controller: viewModel.rangedBudgetController,
       ),
     );
     final primaryBudgetInput = FoxyFormItem(
-      label: '主要预算',
+      label: context.t.modules.scalingStatValue.fields.primaryBudget,
       child: FoxyNumberInput<int>(
         placeholder: 'PrimaryBudget',
         controller: viewModel.primaryBudgetController,
       ),
     );
     final tertiaryBudgetInput = FoxyFormItem(
-      label: '三级预算',
+      label: context.t.modules.scalingStatValue.fields.tertiaryBudget,
       child: FoxyNumberInput<int>(
         placeholder: 'TertiaryBudget',
         controller: viewModel.tertiaryBudgetController,
       ),
     );
     final spellPowerInput = FoxyFormItem(
-      label: '法术强度',
+      label: context.t.modules.scalingStatValue.fields.spellPower,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellPower',
         controller: viewModel.spellPowerController,
@@ -80,63 +81,63 @@ class ScalingStatValueView extends StatelessWidget {
 
     // Group 3: armor values
     final clothShoulderArmorInput = FoxyFormItem(
-      label: '布甲肩部',
+      label: context.t.modules.scalingStatValue.fields.clothShoulderArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'ClothShoulderArmor',
         controller: viewModel.clothShoulderArmorController,
       ),
     );
     final leatherShoulderArmorInput = FoxyFormItem(
-      label: '皮甲肩部',
+      label: context.t.modules.scalingStatValue.fields.leatherShoulderArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'LeatherShoulderArmor',
         controller: viewModel.leatherShoulderArmorController,
       ),
     );
     final mailShoulderArmorInput = FoxyFormItem(
-      label: '锁甲肩部',
+      label: context.t.modules.scalingStatValue.fields.mailShoulderArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'MailShoulderArmor',
         controller: viewModel.mailShoulderArmorController,
       ),
     );
     final plateShoulderArmorInput = FoxyFormItem(
-      label: '板甲肩部',
+      label: context.t.modules.scalingStatValue.fields.plateShoulderArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'PlateShoulderArmor',
         controller: viewModel.plateShoulderArmorController,
       ),
     );
     final clothCloakArmorInput = FoxyFormItem(
-      label: '布甲披风',
+      label: context.t.modules.scalingStatValue.fields.clothCloakArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'ClothCloakArmor',
         controller: viewModel.clothCloakArmorController,
       ),
     );
     final clothChestArmorInput = FoxyFormItem(
-      label: '布甲胸甲',
+      label: context.t.modules.scalingStatValue.fields.clothChestArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'ClothChestArmor',
         controller: viewModel.clothChestArmorController,
       ),
     );
     final leatherChestArmorInput = FoxyFormItem(
-      label: '皮甲胸甲',
+      label: context.t.modules.scalingStatValue.fields.leatherChestArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'LeatherChestArmor',
         controller: viewModel.leatherChestArmorController,
       ),
     );
     final mailChestArmorInput = FoxyFormItem(
-      label: '锁甲胸甲',
+      label: context.t.modules.scalingStatValue.fields.mailChestArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'MailChestArmor',
         controller: viewModel.mailChestArmorController,
       ),
     );
     final plateChestArmorInput = FoxyFormItem(
-      label: '板甲胸甲',
+      label: context.t.modules.scalingStatValue.fields.plateChestArmor,
       child: FoxyNumberInput<int>(
         placeholder: 'PlateChestArmor',
         controller: viewModel.plateChestArmorController,
@@ -145,42 +146,42 @@ class ScalingStatValueView extends StatelessWidget {
 
     // Group 4: DPS values
     final weaponDPS1HInput = FoxyFormItem(
-      label: '单手DPS',
+      label: context.t.modules.scalingStatValue.fields.weaponDPS1H,
       child: FoxyNumberInput<int>(
         placeholder: 'WeaponDPS1H',
         controller: viewModel.weaponDPS1HController,
       ),
     );
     final weaponDPS2HInput = FoxyFormItem(
-      label: '双手DPS',
+      label: context.t.modules.scalingStatValue.fields.weaponDPS2H,
       child: FoxyNumberInput<int>(
         placeholder: 'WeaponDPS2H',
         controller: viewModel.weaponDPS2HController,
       ),
     );
     final spellcasterDPS1HInput = FoxyFormItem(
-      label: '法系单手DPS',
+      label: context.t.modules.scalingStatValue.fields.spellcasterDPS1H,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellcasterDPS1H',
         controller: viewModel.spellcasterDPS1HController,
       ),
     );
     final spellcasterDPS2HInput = FoxyFormItem(
-      label: '法系双手DPS',
+      label: context.t.modules.scalingStatValue.fields.spellcasterDPS2H,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellcasterDPS2H',
         controller: viewModel.spellcasterDPS2HController,
       ),
     );
     final rangedDPSInput = FoxyFormItem(
-      label: '远程DPS',
+      label: context.t.modules.scalingStatValue.fields.rangedDPS,
       child: FoxyNumberInput<int>(
         placeholder: 'RangedDPS',
         controller: viewModel.rangedDPSController,
       ),
     );
     final wandDPSInput = FoxyFormItem(
-      label: '魔杖DPS',
+      label: context.t.modules.scalingStatValue.fields.wandDPS,
       child: FoxyNumberInput<int>(
         placeholder: 'WandDPS',
         controller: viewModel.wandDPSController,
@@ -200,13 +201,13 @@ class ScalingStatValueView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(children: [idInput, charlevelInput]),
               ],
             ),
             FoxyFormSection(
-              title: '预算值',
+              title: context.t.modules.scalingStatValue.titles.budgetValue,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -226,7 +227,7 @@ class ScalingStatValueView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '护甲值',
+              title: context.t.modules.scalingStatValue.titles.armorValue,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -248,7 +249,7 @@ class ScalingStatValueView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: 'DPS值',
+              title: context.t.modules.scalingStatValue.titles.dpsValue,
               children: [
                 FoxyFormRow.detail(
                   children: [

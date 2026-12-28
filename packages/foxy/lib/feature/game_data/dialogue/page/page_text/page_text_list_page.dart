@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/dialogue/view_model/page_text_list_view_m
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.pageText,
   entity: PageTextEntity,
-  filters: (id: '编号（ID）', text: '文本（Text）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    text: FoxyDefaults.filtersPageTextText,
+  ),
 );
 
 @RoutePage(name: 'PageTextListRoute')
@@ -33,11 +38,13 @@ class _PageTextListPageState extends State<PageTextListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _PageTextListPageState extends State<PageTextListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: _module.filters.text,
+        placeholder: context.t.metadata(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,12 +92,12 @@ class _PageTextListPageState extends State<PageTextListPage>
         rows: pages,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, pageText) => Text(pageText.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '文本',
+            label: context.t.modules.pageText.columns.text,
             cell: (_, pageText) => Text(
               pageText.displayText,
               maxLines: 1,
@@ -98,7 +105,7 @@ class _PageTextListPageState extends State<PageTextListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '下一页编号',
+            label: context.t.modules.pageText.columns.nextPageId,
             width: 120,
             cell: (_, pageText) => Text(pageText.nextPageId.toString()),
           ),

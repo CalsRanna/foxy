@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/world/view_model/dungeon_access_template_
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -29,19 +30,20 @@ class DungeonAccessTemplateView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '编号',
+                      label: context.t.modules.dungeonAccessTemplate.fields.id,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.idController,
                         placeholder: 'id',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '副本地图',
+                      label:
+                          context.t.modules.dungeonAccessTemplate.fields.mapId,
                       child: FoxyEntityPicker(
                         delegate: WorldEntityPickerDelegates.instanceTemplate,
                         controller: viewModel.mapIdController,
@@ -49,9 +51,19 @@ class DungeonAccessTemplateView extends StatelessWidget {
                       ),
                     ),
                     FoxyFormItem(
-                      label: '难度',
+                      label: context
+                          .t
+                          .modules
+                          .dungeonAccessTemplate
+                          .fields
+                          .difficulty,
                       child: FoxyEnumPicker<int>(
-                        title: '难度',
+                        title: context
+                            .t
+                            .modules
+                            .dungeonAccessTemplate
+                            .fields
+                            .difficulty,
                         options:
                             ConditionValueConfig.conditionDifficultyOptions,
                         controller: viewModel.difficultyController,
@@ -63,7 +75,12 @@ class DungeonAccessTemplateView extends StatelessWidget {
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '备注',
+                      label: context
+                          .t
+                          .modules
+                          .dungeonAccessTemplate
+                          .fields
+                          .comment,
                       child: FoxyStringInput(
                         controller: viewModel.commentController,
                         placeholder: 'comment',
@@ -74,26 +91,41 @@ class DungeonAccessTemplateView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '等级限制',
+              title: context.t.modules.dungeonAccessTemplate.titles.levelLimit,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '最低等级',
+                      label: context
+                          .t
+                          .modules
+                          .dungeonAccessTemplate
+                          .fields
+                          .minLevel,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.minLevelController,
                         placeholder: 'min_level',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '最高等级',
+                      label: context
+                          .t
+                          .modules
+                          .dungeonAccessTemplate
+                          .fields
+                          .maxLevel,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.maxLevelController,
                         placeholder: 'max_level',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '最低装等',
+                      label: context
+                          .t
+                          .modules
+                          .dungeonAccessTemplate
+                          .fields
+                          .minAvgItemLevel,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.minAvgItemLevelController,
                         placeholder: 'min_avg_item_level',

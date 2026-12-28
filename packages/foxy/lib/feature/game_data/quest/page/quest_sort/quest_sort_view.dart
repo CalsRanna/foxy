@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/quest/picker/quest_locale_picker_delegate
 import 'package:foxy/feature/game_data/quest/view_model/quest_sort_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -15,21 +16,22 @@ class QuestSortView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.questSort.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.questSort.fields.name,
       child: SignalBuilder(
         builder: (_) {
           final id = viewModel.persistedKey.value;
           return FoxyLocalePicker(
             entry: id,
             controller: viewModel.nameController,
-            title: '任务分类名称本地化',
+            title:
+                context.t.modules.questSort.titles.localizeTaskCatalogueNames,
             placeholder: 'SortName_lang_zhCN',
             delegate: QuestLocalePickerDelegates.dbcQuestSortSortName,
             onSaved: viewModel.applySortNameLocales,
@@ -38,7 +40,7 @@ class QuestSortView extends StatelessWidget {
       ),
     );
     final sortNameLangFlagsInput = FoxyFormItem(
-      label: '名称语言标志',
+      label: context.t.modules.questSort.fields.sortNamelangFlags,
       child: FoxyNumberInput<int>(
         placeholder: 'SortName_lang_Flags',
         controller: viewModel.sortNameLangFlagsController,
@@ -58,7 +60,7 @@ class QuestSortView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [idInput, nameInput, sortNameLangFlagsInput],

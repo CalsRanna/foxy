@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.
 import 'package:foxy/feature/game_data/world/repository/area_table_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
 /// Built-in data sources: creatures / game objects / quest sorts / quest
@@ -21,8 +22,9 @@ class SignedEntitySources {
   static SignedEntitySource get questSort => instance._questSort;
 
   late final _creature = SignedEntitySource(
-    title: '生物模板',
-    errorLabel: '搜索生物模板失败',
+    title: FoxyDefaults.metadataMenuCreatureTemplateTitle,
+    errorLabel:
+        FoxyDefaults.metadataCreaturePickerCouldNotSearchCreatureTemplate,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<CreatureTemplateRepository>();
       final items = await repo.getBriefCreatureTemplates(
@@ -40,8 +42,9 @@ class SignedEntitySources {
   );
 
   late final _gameObject = SignedEntitySource(
-    title: '游戏对象模板',
-    errorLabel: '搜索游戏对象模板失败',
+    title: FoxyDefaults.metadataMenuGameObjectTemplateTitle,
+    errorLabel:
+        FoxyDefaults.metadataSignedPickerCouldNotSearchGameObjectTemplate,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<GameObjectTemplateRepository>();
       final items = await repo.getBriefGameObjectTemplates(
@@ -60,8 +63,8 @@ class SignedEntitySources {
   );
 
   late final _questSort = SignedEntitySource(
-    title: '任务分类',
-    errorLabel: '搜索任务分类失败',
+    title: FoxyDefaults.metadataMenuQuestSortTitle,
+    errorLabel: FoxyDefaults.metadataSignedPickerCouldNotSearchQuestSort,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<QuestSortRepository>();
       final items = await repo.getBriefQuestSorts(
@@ -79,8 +82,8 @@ class SignedEntitySources {
   );
 
   late final _areaTable = SignedEntitySource(
-    title: '区域',
-    errorLabel: '搜索区域失败',
+    title: FoxyDefaults.metadataMenuAreaTableTitle,
+    errorLabel: FoxyDefaults.metadataSignedPickerCouldNotSearchArea,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<AreaTableRepository>();
       final items = await repo.getBriefAreaTables(

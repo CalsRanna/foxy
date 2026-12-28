@@ -4,6 +4,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat_value_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_value_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -30,11 +31,11 @@ class _ScalingStatValueDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.scalingStatValue.detailLabel,
+          title: RouterMenu.scalingStatValue.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [ScalingStatValueView(viewModel: viewModel)],
           ),
         );
@@ -59,7 +60,9 @@ class _ScalingStatValueDetailPageState
       await viewModel.initSignals(key: widget.scalingStatValueKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

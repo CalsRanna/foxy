@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -29,6 +30,9 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -83,14 +87,14 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '法术 ID',
+              label: context.t.modules.spell.fields.spell,
               child: FoxyNumberInput<int>(
                 controller: viewModel.spellController,
                 placeholder: 'spell',
               ),
             ),
             FoxyFormItem(
-              label: '区域',
+              label: context.t.modules.spell.fields.area,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.areaTable,
                 controller: viewModel.areaController,
@@ -98,9 +102,9 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: '自动施放',
+              label: context.t.modules.spell.fields.autocast,
               child: FoxyEnumPicker<int>(
-                title: '自动施放',
+                title: context.t.modules.spell.fields.autocast,
                 controller: viewModel.autocastController,
                 options: CreatureEnums.booleanOptions,
                 placeholder: 'autocast',
@@ -111,7 +115,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '开始任务',
+              label: context.t.modules.spell.fields.questStart,
               child: FoxyEntityPicker(
                 delegate: QuestEntityPickerDelegates.questTemplate,
                 controller: viewModel.questStartController,
@@ -119,11 +123,11 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: '开始任务掩码',
+              label: context.t.modules.spell.fields.questStartStatus,
               child: FoxyFlagPicker(
                 controller: viewModel.questStartStatusController,
                 flags: SpellFlags.spellAreaQuestStatusOptions,
-                title: '开始任务状态',
+                title: context.t.modules.spell.titles.otherOrganiser,
                 placeholder: 'quest_start_status',
               ),
             ),
@@ -132,7 +136,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '结束任务',
+              label: context.t.modules.spell.fields.questEnd,
               child: FoxyEntityPicker(
                 delegate: QuestEntityPickerDelegates.questTemplate,
                 controller: viewModel.questEndController,
@@ -140,11 +144,11 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: '结束任务掩码',
+              label: context.t.modules.spell.fields.questEndStatus,
               child: FoxyFlagPicker(
                 controller: viewModel.questEndStatusController,
                 flags: SpellFlags.spellAreaQuestStatusOptions,
-                title: '结束任务状态',
+                title: context.t.modules.spell.titles.otherOrganiser2,
                 placeholder: 'quest_end_status',
               ),
             ),
@@ -153,25 +157,25 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '光环',
+              label: context.t.modules.spell.fields.auraSpell,
               child: FoxyNumberInput<int>(
                 controller: viewModel.auraSpellController,
                 placeholder: 'aura_spell',
               ),
             ),
             FoxyFormItem(
-              label: '种族掩码',
+              label: context.t.modules.spell.fields.racemask,
               child: FoxyFlagPicker(
                 controller: viewModel.racemaskController,
                 flags: ItemFlags.allowableRaceOptions,
-                title: '种族掩码',
+                title: context.t.modules.spell.fields.racemask,
                 placeholder: 'racemask',
               ),
             ),
             FoxyFormItem(
-              label: '性别',
+              label: context.t.modules.spell.fields.gender,
               child: FoxyEnumPicker<int>(
-                title: '性别',
+                title: context.t.modules.spell.fields.gender,
                 controller: viewModel.genderController,
                 options: SpellEnums.spellAreaGenderOptions,
                 placeholder: 'gender',
@@ -197,38 +201,38 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '区域',
+            label: context.t.modules.spell.columns.area,
             width: 180,
             cell: (_, item) => Text(item.areaLabel),
           ),
           FoxyTableColumn.fixed(
-            label: '开始任务',
+            label: context.t.modules.spell.columns.startTheMission,
             width: 200,
             cell: (_, item) => Text(item.questStartLabel),
           ),
           FoxyTableColumn.fixed(
-            label: '结束任务',
+            label: context.t.modules.spell.columns.endOfAssignment,
             width: 200,
             cell: (_, item) => Text(item.questEndLabel),
           ),
           FoxyTableColumn.fixed(
-            label: '光环',
+            label: context.t.modules.spell.columns.aura,
             width: 120,
             cell: (_, item) => Text(item.auraSpell.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '光环名称',
+            label: context.t.modules.spell.columns.haloName,
             width: 120,
             cell: (_, item) => _buildAuraSpellCell(item),
           ),
           FoxyTableColumn.fixed(
-            label: '开始任务掩码',
+            label: context.t.modules.spell.columns.startTaskMask,
             width: 120,
-            cell: (_, item) => Text(item.questStartStatusLabel),
+            cell: (_, item) => Text(item.questStartStatusText(context.t)),
           ),
           FoxyTableColumn.flex(
-            label: '结束任务掩码',
-            cell: (_, item) => Text(item.questEndStatusLabel),
+            label: context.t.modules.spell.columns.endOfTaskMask,
+            cell: (_, item) => Text(item.questEndStatusText(context.t)),
           ),
         ],
         onRowDoubleTap: (item) async {
@@ -264,7 +268,9 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -275,7 +281,9 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -283,7 +291,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增区域施法条件',
+        title: context.t.modules.spell.titles.newAreaApplicationConditions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -299,7 +307,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑区域施法条件',
+        title: context.t.modules.spell.titles.editRegionalApplicationConditions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

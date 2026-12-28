@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/world/page/player_create_info/player_crea
 import 'package:foxy/feature/game_data/world/page/player_create_info/player_create_info_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -42,19 +43,19 @@ class _PlayerCreateInfoDetailPageState
       final key = viewModel.persistedKey.value;
       final recordName = key == null
           ? null
-          : '${PlayerCreateInfoConstants.playerRaceOptions[key.race] ?? key.race}'
+          : '${context.t.definition(PlayerCreateInfoConstants.playerRaceOptions[key.race] ?? key.race.toString())}'
                 ' · '
-                '${PlayerCreateInfoConstants.playerClassOptions[key.class_] ?? key.class_}';
-      const tabs = [
-        Text('基本信息'),
-        Text('动作按钮'),
-        Text('起始物品'),
-        Text('初始技能'),
-        Text('自定义法术'),
-        Text('登录施法'),
+                '${context.t.definition(PlayerCreateInfoConstants.playerClassOptions[key.class_] ?? key.class_.toString())}';
+      final tabs = [
+        Text(context.t.common.basicInfo),
+        Text(context.t.tabs.actionButtons),
+        Text(context.t.tabs.startingItems),
+        Text(context.t.tabs.startingSkills),
+        Text(context.t.tabs.customSpells),
+        Text(context.t.tabs.loginSpells),
       ];
       return FoxyDetailPageLayout(
-        title: RouterMenu.playerCreateInfo.detailLabel,
+        title: RouterMenu.playerCreateInfo.detailTitle(context.t),
         persistedKey: key,
         recordKey: key == null ? null : '#${key.race}:${key.class_}',
         recordName: recordName,
@@ -84,7 +85,7 @@ class _PlayerCreateInfoDetailPageState
             key,
             tabs.length,
           ),
-          disabledTooltip: '请先保存基本信息',
+          disabledTooltip: context.t.common.saveFirst,
         ),
       );
     },
@@ -107,7 +108,9 @@ class _PlayerCreateInfoDetailPageState
       await viewModel.initSignals(key: widget.playerCreateInfoKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

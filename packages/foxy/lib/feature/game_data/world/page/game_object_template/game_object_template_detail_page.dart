@@ -11,6 +11,7 @@ import 'package:foxy/feature/game_data/world/page/game_object_template/game_obje
 import 'package:foxy/feature/game_data/world/page/game_object_template/game_object_template_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -39,13 +40,24 @@ class GameObjectTemplateDetailPage extends StatefulWidget {
 
   static Map<int, String> disabledTabTooltips(
     int? entry, {
+    FoxyTexts? texts,
     GameObjectTemplateEntity? template,
   }) {
     if (entry == null || entry <= 0 || lootTemplateId(template) > 0) {
       return const {};
     }
     final isLootType = template?.type == 3 || template?.type == 25;
-    return {3: isLootType ? '请先在「基本信息」中配置掉落模板（Data1）' : '仅宝箱和鱼点类型支持对象掉落'};
+    return {
+      3: isLootType
+          ? (texts ?? FoxyTexts.chinese)
+                .modules
+                .gameObjectTemplate
+                .disabledTabTooltips
+          : (texts ?? FoxyTexts.chinese)
+                .modules
+                .gameObjectTemplate
+                .onlyTreasureBoxAndFishPoint,
+    };
   }
 
   /// Resolves `gameobject_loot_template.Entry` from [template].
@@ -71,17 +83,17 @@ class _GameObjectTemplateDetailPageState
         final template = viewModel.entity.value;
         final entry = key;
         final lootId = GameObjectTemplateDetailPage.lootTemplateId(template);
-        const tabs = [
-          Text('基本信息'),
-          Text('附加属性'),
-          Text('任务物品'),
-          Text('对象掉落'),
-          Text('SmartAI 脚本'),
-          Text('关联任务'),
-          Text('刷新实例'),
+        final tabs = [
+          Text(context.t.common.basicInfo),
+          Text(context.t.tabs.addon),
+          Text(context.t.tabs.questItems),
+          Text(context.t.tabs.objectLoot),
+          Text(context.t.tabs.smartaiScripts),
+          Text(context.t.tabs.linkedQuests),
+          Text(context.t.tabs.spawns),
         ];
         return FoxyDetailPageLayout(
-          title: RouterMenu.gameObjectTemplate.detailLabel,
+          title: RouterMenu.gameObjectTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
@@ -104,9 +116,10 @@ class _GameObjectTemplateDetailPageState
               tabs.length,
               template: template,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
             disabledTooltips: GameObjectTemplateDetailPage.disabledTabTooltips(
               key,
+              texts: context.t,
               template: template,
             ),
           ),
@@ -132,7 +145,9 @@ class _GameObjectTemplateDetailPageState
       await viewModel.initSignals(key: widget.gameObjectTemplateKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

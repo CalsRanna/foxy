@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -32,6 +33,9 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     final vm = viewModel;
 
@@ -39,30 +43,30 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '编号',
+            label: context.t.modules.questTemplate.fields.id3,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',
             ),
           ),
           FoxyFormItem(
-            label: '最大等级',
+            label: context.t.modules.questTemplate.fields.maxLevel,
             child: FoxyNumberInput<int>(
               controller: vm.maxLevelController,
               placeholder: 'MaxLevel',
             ),
           ),
           FoxyFormItem(
-            label: '允许职业',
+            label: context.t.modules.questTemplate.fields.allowableClasses,
             child: FoxyFlagPicker(
               controller: vm.allowableClassesController,
               placeholder: 'AllowableClasses',
               flags: ItemFlags.allowableClassOptions,
-              title: '允许职业',
+              title: context.t.modules.questTemplate.fields.allowableClasses,
             ),
           ),
           FoxyFormItem(
-            label: '来源法术',
+            label: context.t.modules.questTemplate.fields.sourceSpellID,
             child: FoxyEntityPicker(
               delegate: SpellEntityPickerDelegates.spell,
               controller: vm.sourceSpellIdController,
@@ -77,14 +81,14 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '前置任务',
+            label: context.t.modules.questTemplate.fields.prevQuestID,
             child: FoxyNumberInput<int>(
               controller: vm.prevQuestIdController,
               placeholder: 'PrevQuestID',
             ),
           ),
           FoxyFormItem(
-            label: '后续任务',
+            label: context.t.modules.questTemplate.fields.nextQuestID,
             child: FoxyEntityPicker(
               delegate: QuestEntityPickerDelegates.questTemplate,
               controller: vm.nextQuestIdController,
@@ -92,14 +96,14 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
             ),
           ),
           FoxyFormItem(
-            label: '互斥组',
+            label: context.t.modules.questTemplate.fields.exclusiveGroup,
             child: FoxyNumberInput<int>(
               controller: vm.exclusiveGroupController,
               placeholder: 'ExclusiveGroup',
             ),
           ),
           FoxyFormItem(
-            label: '指引目标任务',
+            label: context.t.modules.questTemplate.fields.breadcrumbForQuestId,
             child: FoxyEntityPicker(
               delegate: QuestEntityPickerDelegates.questTemplate,
               controller: vm.breadcrumbForQuestIdController,
@@ -114,7 +118,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '需要技能',
+            label: context.t.modules.questTemplate.fields.requiredSkillID,
             child: FoxyEntityPicker(
               delegate: SpellEntityPickerDelegates.skillLine,
               controller: vm.requiredSkillIdController,
@@ -122,14 +126,14 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
             ),
           ),
           FoxyFormItem(
-            label: '需要技能点数',
+            label: context.t.modules.questTemplate.fields.requiredSkillPoints,
             child: FoxyNumberInput<int>(
               controller: vm.requiredSkillPointsController,
               placeholder: 'RequiredSkillPoints',
             ),
           ),
           FoxyFormItem(
-            label: '最低声望阵营',
+            label: context.t.modules.questTemplate.fields.requiredMinRepFaction,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               controller: vm.requiredMinRepFactionController,
@@ -137,7 +141,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
             ),
           ),
           FoxyFormItem(
-            label: '最低声望值',
+            label: context.t.modules.questTemplate.fields.requiredMinRepValue,
             child: FoxyNumberInput<int>(
               controller: vm.requiredMinRepValueController,
               placeholder: 'RequiredMinRepValue',
@@ -148,7 +152,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '最高声望阵营',
+            label: context.t.modules.questTemplate.fields.requiredMaxRepFaction,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               controller: vm.requiredMaxRepFactionController,
@@ -156,7 +160,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
             ),
           ),
           FoxyFormItem(
-            label: '最高声望值',
+            label: context.t.modules.questTemplate.fields.requiredMaxRepValue,
             child: FoxyNumberInput<int>(
               controller: vm.requiredMaxRepValueController,
               placeholder: 'RequiredMaxRepValue',
@@ -170,7 +174,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '奖励邮件模板',
+            label: context.t.modules.questTemplate.fields.rewardMailTemplateID,
             child: FoxyEntityPicker(
               delegate: ReferenceEntityPickerDelegates.mailTemplate,
               controller: vm.rewardMailTemplateIdController,
@@ -178,26 +182,26 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
             ),
           ),
           FoxyFormItem(
-            label: '邮件延迟(s)',
+            label: context.t.modules.questTemplate.fields.rewardMailDelay,
             child: FoxyNumberInput<int>(
               controller: vm.rewardMailDelayController,
               placeholder: 'RewardMailDelay',
             ),
           ),
           FoxyFormItem(
-            label: '提供物品数量',
+            label: context.t.modules.questTemplate.fields.providedItemCount,
             child: FoxyNumberInput<int>(
               controller: vm.providedItemCountController,
               placeholder: 'ProvidedItemCount',
             ),
           ),
           FoxyFormItem(
-            label: '特殊标志',
+            label: context.t.modules.questTemplate.fields.specialFlags,
             child: FoxyFlagPicker(
               controller: vm.specialFlagsController,
               placeholder: 'SpecialFlags',
               flags: QuestFlags.questSpecialFlagOptions,
-              title: '任务特殊标志',
+              title: context.t.modules.questTemplate.titles.taskSpecialMarks,
             ),
           ),
         ],
@@ -217,10 +221,27 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: FoxyTheme.spacingLg,
             children: [
-              FoxyFormSection(title: '基本信息', children: basicRows),
-              FoxyFormSection(title: '任务链', children: chainRows),
-              FoxyFormSection(title: '接取条件', children: requirementRows),
-              FoxyFormSection(title: '奖励与特殊', children: rewardRows),
+              FoxyFormSection(
+                title: context.t.common.basicInfo,
+                children: basicRows,
+              ),
+              FoxyFormSection(
+                title: context.t.modules.questTemplate.titles.missionChain,
+                children: chainRows,
+              ),
+              FoxyFormSection(
+                title: context.t.modules.questTemplate.titles.accessConditions,
+                children: requirementRows,
+              ),
+              FoxyFormSection(
+                title: context
+                    .t
+                    .modules
+                    .questTemplate
+                    .titles
+                    .incentivesAndSpecialities,
+                children: rewardRows,
+              ),
             ],
           ),
         ),
@@ -253,7 +274,9 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
       await viewModel.initSignals(linkKey: widget.questId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_formation_li
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -32,13 +33,16 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) => SignalBuilder(
     builder: (_) {
       if (viewModel.refreshError.value != null) {
         return Center(
           child: FoxyButton.outline(
             onPressed: viewModel.refresh,
-            child: const Text('重新加载'),
+            child: Text(context.t.modules.creature.reload),
           ),
         );
       }
@@ -66,7 +70,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '队长实例',
+              label: context.t.modules.creature.fields.leaderGuid,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.formationLeader,
                 controller: viewModel.leaderGuidController,
@@ -74,7 +78,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
               ),
             ),
             FoxyFormItem(
-              label: '成员实例',
+              label: context.t.modules.creature.fields.memberGuid,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creature,
                 controller: viewModel.memberGuidController,
@@ -82,11 +86,11 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
               ),
             ),
             FoxyFormItem(
-              label: '编队行为',
+              label: context.t.modules.creature.fields.groupAI,
               child: FoxyFlagPicker(
                 controller: viewModel.groupAIController,
                 flags: CreatureFlags.formationOptions,
-                title: '编队行为',
+                title: context.t.modules.creature.fields.groupAI,
                 placeholder: 'groupAI',
               ),
             ),
@@ -95,14 +99,14 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '跟随距离',
+              label: context.t.modules.creature.fields.dist,
               child: FoxyNumberInput<double>(
                 controller: viewModel.distController,
                 placeholder: 'dist',
               ),
             ),
             FoxyFormItem(
-              label: '角度（°）',
+              label: context.t.modules.creature.fields.angle,
               child: FoxyNumberInput<double>(
                 controller: viewModel.angleController,
                 placeholder: 'angle',
@@ -113,14 +117,14 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '折返点 1',
+              label: context.t.modules.creature.fields.point1,
               child: FoxyNumberInput<int>(
                 controller: viewModel.point1Controller,
                 placeholder: 'point_1',
               ),
             ),
             FoxyFormItem(
-              label: '折返点 2',
+              label: context.t.modules.creature.fields.point2,
               child: FoxyNumberInput<int>(
                 controller: viewModel.point2Controller,
                 placeholder: 'point_2',
@@ -162,31 +166,31 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
             cell: (_, row) => Text(row.member.memberGuid.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '模板名称',
+            label: context.t.modules.creature.columns.templateName,
             cell: (_, row) =>
                 Text(row.templateName.isEmpty ? '-' : row.templateName),
           ),
           FoxyTableColumn.fixed(
-            label: '跟随距离',
+            label: context.t.modules.creature.columns.followDistance,
             width: 120,
             cell: (_, row) => Text(row.member.dist.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '角度',
+            label: context.t.modules.creature.columns.angle,
             width: 120,
             cell: (_, row) => Text(row.member.angle.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '编队行为',
+            label: context.t.modules.creature.columns.lineUp,
             cell: (_, row) => Text(row.member.groupAI.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '折返点 1',
+            label: context.t.modules.creature.columns.value1,
             width: 120,
             cell: (_, row) => Text(row.member.point1.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '折返点 2',
+            label: context.t.modules.creature.columns.value2,
             width: 120,
             cell: (_, row) => Text(row.member.point2.toString()),
           ),
@@ -209,7 +213,9 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
                 ),
                 onPressed: () => _remove(row.member),
                 child: Text(
-                  row.member.isLeader ? '解散编队' : '移出成员',
+                  row.member.isLeader
+                      ? context.t.modules.creature.dismissingFormations
+                      : context.t.modules.creature.outOfMembership,
                   style: TextStyle(color: color),
                 ),
               ),
@@ -227,7 +233,9 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: editing ? '编辑生物编队' : '新增生物编队',
+        title: editing
+            ? context.t.modules.creature.titles.editBiologicalFormations
+            : context.t.modules.creature.titles.addANewBiologicalFormation,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -240,15 +248,17 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
   }
 
   Future<void> _remove(CreatureFormationEntity row) async {
-    final action = row.isLeader ? '解散编队' : '移出成员';
+    final action = row.isLeader
+        ? context.t.modules.creature.dismissingFormations
+        : context.t.modules.creature.outOfMembership;
     // Explain whether the whole formation or only one membership is removed.
     // ignore: foxy_lint/table_standard_confirm_copy
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
       title: action,
       description: row.isLeader
-          ? '确定要解散队长 #${row.leaderGuid} 的编队吗？将移除整队的编队关系，不会删除生物实例。'
-          : '确定要将 #${row.memberGuid} 移出编队吗？不会删除生物实例。',
+          ? context.t.modules.creature.removeDescription('${row.leaderGuid}')
+          : context.t.modules.creature.removeDescription2('${row.memberGuid}'),
       confirmText: action,
       destructive: true,
     );
@@ -259,10 +269,19 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       } else {
         await viewModel.remove(row);
       }
-      if (mounted) DialogUtil.instance.success('$action成功');
+      if (mounted) {
+        DialogUtil.instance.successMessage(
+          FoxyTexts.msg.modules.creature.succeeded(action),
+        );
+      }
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('$action失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.modules.creature.failed(
+            action: action,
+            reason: FoxyExceptions.describe(error),
+          ),
+        );
       }
     }
   }

@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_gl
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -18,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gossipMenuOption,
   entity: GossipMenuOptionEntity,
   filters: (
-    menuId: '菜单 ID（MenuID）',
-    optionText: '选项文本（OptionText）',
-    actionMenuId: '目标菜单 ID（ActionMenuID）',
+    menuId: FoxyDefaults.filtersGossipMenuOptionMenuid,
+    optionText: FoxyDefaults.filtersGossipMenuOptionOptiontext,
+    actionMenuId: FoxyDefaults.filtersGossipMenuOptionActionmenuid,
   ),
 );
 
@@ -42,9 +44,12 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -68,17 +73,17 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.filterMenuIdController,
-        placeholder: _module.filters.menuId,
+        placeholder: context.t.metadata(_module.filters.menuId),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterOptionTextController,
-        placeholder: _module.filters.optionText,
+        placeholder: context.t.metadata(_module.filters.optionText),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.filterActionMenuIdController,
-        placeholder: _module.filters.actionMenuId,
+        placeholder: context.t.metadata(_module.filters.actionMenuId),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -96,27 +101,29 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '菜单 ID',
+            label: context.t.modules.gossipMenuOption.columns.menuId,
             width: 120,
             cell: (_, item) => Text(item.menuId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '选项 ID',
+            label: context.t.modules.gossipMenuOption.columns.optionId,
             width: 120,
             cell: (_, item) => Text(item.optionId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '类型',
+            label: context.t.modules.gossipMenuOption.columns.type,
             width: 140,
-            cell: (_, item) => Text(
-              GossipMenuOptionConstants.gossipOptionTypes[item.optionType] ??
-                  item.optionType.toString(),
+            cell: (context, item) => Text(
+              context.t.definition(
+                GossipMenuOptionConstants.gossipOptionTypes[item.optionType] ??
+                    item.optionType.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '选项文本',
+            label: context.t.modules.gossipMenuOption.columns.optionText,
             cell: (_, item) {
               final text = item.displayText;
               return Text(
@@ -127,7 +134,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '目标菜单 ID',
+            label: context.t.modules.gossipMenuOption.columns.targetMenuId,
             width: 120,
             cell: (_, item) => Text(
               item.actionMenuId > 0 ? item.actionMenuId.toString() : '-',

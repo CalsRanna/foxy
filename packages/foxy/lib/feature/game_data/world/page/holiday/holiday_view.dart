@@ -4,6 +4,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class HolidayView extends StatelessWidget {
@@ -25,45 +26,45 @@ class HolidayView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildBasicSection(),
-            _buildDurationSection(),
-            _buildCalendarFlagsSection(),
-            _buildDateSection(),
+            _buildBasicSection(context),
+            _buildDurationSection(context),
+            _buildCalendarFlagsSection(context),
+            _buildDateSection(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.holiday.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '节日名称 ID',
+              label: context.t.modules.holiday.fields.holidayNameId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.holidayNameIdController,
                 placeholder: 'HolidayNameID',
               ),
             ),
             FoxyFormItem(
-              label: '节日描述 ID',
+              label: context.t.modules.holiday.fields.holidayDescriptionId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.holidayDescriptionIdController,
                 placeholder: 'HolidayDescriptionID',
               ),
             ),
             FoxyFormItem(
-              label: '日历纹理',
+              label: context.t.modules.holiday.fields.textureFileName,
               child: FoxyStringInput(
                 controller: viewModel.textureFileNameController,
                 placeholder: 'TextureFileName',
@@ -74,28 +75,28 @@ class HolidayView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '区域',
+              label: context.t.modules.holiday.fields.region,
               child: FoxyNumberInput<int>(
                 controller: viewModel.regionController,
                 placeholder: 'Region',
               ),
             ),
             FoxyFormItem(
-              label: '循环模式',
+              label: context.t.modules.holiday.fields.looping,
               child: FoxyNumberInput<int>(
                 controller: viewModel.loopingController,
                 placeholder: 'Looping',
               ),
             ),
             FoxyFormItem(
-              label: '优先级',
+              label: context.t.modules.holiday.fields.priority,
               child: FoxyNumberInput<int>(
                 controller: viewModel.priorityController,
                 placeholder: 'Priority',
               ),
             ),
             FoxyFormItem(
-              label: '筛选类型',
+              label: context.t.modules.holiday.fields.calendarFilterType,
               child: FoxyNumberInput<int>(
                 controller: viewModel.calendarFilterTypeController,
                 placeholder: 'CalendarFilterType',
@@ -106,7 +107,7 @@ class HolidayView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '标志',
+              label: context.t.modules.holiday.fields.flags,
               child: FoxyNumberInput<int>(
                 controller: viewModel.flagsController,
                 placeholder: 'Flags',
@@ -118,97 +119,281 @@ class HolidayView extends StatelessWidget {
     );
   }
 
-  Widget _buildCalendarFlagsSection() {
+  Widget _buildCalendarFlagsSection(BuildContext context) {
     return FoxyFormSection(
-      title: '日历标志',
+      title: context.t.modules.holiday.titles.organisation,
       children: [
         _intRow([
-          ('标志 0', 'CalendarFlags0', viewModel.calendarFlags0Controller),
-          ('标志 1', 'CalendarFlags1', viewModel.calendarFlags1Controller),
-          ('标志 2', 'CalendarFlags2', viewModel.calendarFlags2Controller),
-          ('标志 3', 'CalendarFlags3', viewModel.calendarFlags3Controller),
+          (
+            context.t.modules.holiday.flags0,
+            'CalendarFlags0',
+            viewModel.calendarFlags0Controller,
+          ),
+          (
+            context.t.modules.holiday.flags1,
+            'CalendarFlags1',
+            viewModel.calendarFlags1Controller,
+          ),
+          (
+            context.t.modules.holiday.flags2,
+            'CalendarFlags2',
+            viewModel.calendarFlags2Controller,
+          ),
+          (
+            context.t.modules.holiday.flags3,
+            'CalendarFlags3',
+            viewModel.calendarFlags3Controller,
+          ),
         ]),
         _intRow([
-          ('标志 4', 'CalendarFlags4', viewModel.calendarFlags4Controller),
-          ('标志 5', 'CalendarFlags5', viewModel.calendarFlags5Controller),
-          ('标志 6', 'CalendarFlags6', viewModel.calendarFlags6Controller),
-          ('标志 7', 'CalendarFlags7', viewModel.calendarFlags7Controller),
+          (
+            context.t.modules.holiday.flags4,
+            'CalendarFlags4',
+            viewModel.calendarFlags4Controller,
+          ),
+          (
+            context.t.modules.holiday.flags5,
+            'CalendarFlags5',
+            viewModel.calendarFlags5Controller,
+          ),
+          (
+            context.t.modules.holiday.flags6,
+            'CalendarFlags6',
+            viewModel.calendarFlags6Controller,
+          ),
+          (
+            context.t.modules.holiday.flags7,
+            'CalendarFlags7',
+            viewModel.calendarFlags7Controller,
+          ),
         ]),
         _intRow([
-          ('标志 8', 'CalendarFlags8', viewModel.calendarFlags8Controller),
-          ('标志 9', 'CalendarFlags9', viewModel.calendarFlags9Controller),
+          (
+            context.t.modules.holiday.flags8,
+            'CalendarFlags8',
+            viewModel.calendarFlags8Controller,
+          ),
+          (
+            context.t.modules.holiday.flags9,
+            'CalendarFlags9',
+            viewModel.calendarFlags9Controller,
+          ),
         ]),
       ],
     );
   }
 
-  Widget _buildDateSection() {
+  Widget _buildDateSection(BuildContext context) {
     return FoxyFormSection(
-      title: '触发日期编码',
+      title: context.t.modules.holiday.titles.triggerDateEncoding,
       children: [
         _intRow([
-          ('日期 0', 'Date0', viewModel.date0Controller),
-          ('日期 1', 'Date1', viewModel.date1Controller),
-          ('日期 2', 'Date2', viewModel.date2Controller),
-          ('日期 3', 'Date3', viewModel.date3Controller),
+          (
+            context.t.modules.holiday.value0,
+            'Date0',
+            viewModel.date0Controller,
+          ),
+          (
+            context.t.modules.holiday.value1,
+            'Date1',
+            viewModel.date1Controller,
+          ),
+          (
+            context.t.modules.holiday.value2,
+            'Date2',
+            viewModel.date2Controller,
+          ),
+          (
+            context.t.modules.holiday.value3,
+            'Date3',
+            viewModel.date3Controller,
+          ),
         ]),
         _intRow([
-          ('日期 4', 'Date4', viewModel.date4Controller),
-          ('日期 5', 'Date5', viewModel.date5Controller),
-          ('日期 6', 'Date6', viewModel.date6Controller),
-          ('日期 7', 'Date7', viewModel.date7Controller),
+          (
+            context.t.modules.holiday.value4,
+            'Date4',
+            viewModel.date4Controller,
+          ),
+          (
+            context.t.modules.holiday.value5,
+            'Date5',
+            viewModel.date5Controller,
+          ),
+          (
+            context.t.modules.holiday.value6,
+            'Date6',
+            viewModel.date6Controller,
+          ),
+          (
+            context.t.modules.holiday.value7,
+            'Date7',
+            viewModel.date7Controller,
+          ),
         ]),
         _intRow([
-          ('日期 8', 'Date8', viewModel.date8Controller),
-          ('日期 9', 'Date9', viewModel.date9Controller),
-          ('日期 10', 'Date10', viewModel.date10Controller),
-          ('日期 11', 'Date11', viewModel.date11Controller),
+          (
+            context.t.modules.holiday.value8,
+            'Date8',
+            viewModel.date8Controller,
+          ),
+          (
+            context.t.modules.holiday.value9,
+            'Date9',
+            viewModel.date9Controller,
+          ),
+          (
+            context.t.modules.holiday.value10,
+            'Date10',
+            viewModel.date10Controller,
+          ),
+          (
+            context.t.modules.holiday.value11,
+            'Date11',
+            viewModel.date11Controller,
+          ),
         ]),
         _intRow([
-          ('日期 12', 'Date12', viewModel.date12Controller),
-          ('日期 13', 'Date13', viewModel.date13Controller),
-          ('日期 14', 'Date14', viewModel.date14Controller),
-          ('日期 15', 'Date15', viewModel.date15Controller),
+          (
+            context.t.modules.holiday.value12,
+            'Date12',
+            viewModel.date12Controller,
+          ),
+          (
+            context.t.modules.holiday.value13,
+            'Date13',
+            viewModel.date13Controller,
+          ),
+          (
+            context.t.modules.holiday.value14,
+            'Date14',
+            viewModel.date14Controller,
+          ),
+          (
+            context.t.modules.holiday.value15,
+            'Date15',
+            viewModel.date15Controller,
+          ),
         ]),
         _intRow([
-          ('日期 16', 'Date16', viewModel.date16Controller),
-          ('日期 17', 'Date17', viewModel.date17Controller),
-          ('日期 18', 'Date18', viewModel.date18Controller),
-          ('日期 19', 'Date19', viewModel.date19Controller),
+          (
+            context.t.modules.holiday.value16,
+            'Date16',
+            viewModel.date16Controller,
+          ),
+          (
+            context.t.modules.holiday.value17,
+            'Date17',
+            viewModel.date17Controller,
+          ),
+          (
+            context.t.modules.holiday.value18,
+            'Date18',
+            viewModel.date18Controller,
+          ),
+          (
+            context.t.modules.holiday.value19,
+            'Date19',
+            viewModel.date19Controller,
+          ),
         ]),
         _intRow([
-          ('日期 20', 'Date20', viewModel.date20Controller),
-          ('日期 21', 'Date21', viewModel.date21Controller),
-          ('日期 22', 'Date22', viewModel.date22Controller),
-          ('日期 23', 'Date23', viewModel.date23Controller),
+          (
+            context.t.modules.holiday.value20,
+            'Date20',
+            viewModel.date20Controller,
+          ),
+          (
+            context.t.modules.holiday.value21,
+            'Date21',
+            viewModel.date21Controller,
+          ),
+          (
+            context.t.modules.holiday.value22,
+            'Date22',
+            viewModel.date22Controller,
+          ),
+          (
+            context.t.modules.holiday.value23,
+            'Date23',
+            viewModel.date23Controller,
+          ),
         ]),
         _intRow([
-          ('日期 24', 'Date24', viewModel.date24Controller),
-          ('日期 25', 'Date25', viewModel.date25Controller),
+          (
+            context.t.modules.holiday.value24,
+            'Date24',
+            viewModel.date24Controller,
+          ),
+          (
+            context.t.modules.holiday.value25,
+            'Date25',
+            viewModel.date25Controller,
+          ),
         ]),
       ],
     );
   }
 
-  Widget _buildDurationSection() {
+  Widget _buildDurationSection(BuildContext context) {
     return FoxyFormSection(
-      title: '阶段持续小时',
+      title: context.t.modules.holiday.titles.periodDurationHours,
       children: [
         _intRow([
-          ('时长 0', 'Duration0', viewModel.duration0Controller),
-          ('时长 1', 'Duration1', viewModel.duration1Controller),
-          ('时长 2', 'Duration2', viewModel.duration2Controller),
-          ('时长 3', 'Duration3', viewModel.duration3Controller),
+          (
+            context.t.modules.holiday.value02,
+            'Duration0',
+            viewModel.duration0Controller,
+          ),
+          (
+            context.t.modules.holiday.value110,
+            'Duration1',
+            viewModel.duration1Controller,
+          ),
+          (
+            context.t.modules.holiday.value26,
+            'Duration2',
+            viewModel.duration2Controller,
+          ),
+          (
+            context.t.modules.holiday.value32,
+            'Duration3',
+            viewModel.duration3Controller,
+          ),
         ]),
         _intRow([
-          ('时长 4', 'Duration4', viewModel.duration4Controller),
-          ('时长 5', 'Duration5', viewModel.duration5Controller),
-          ('时长 6', 'Duration6', viewModel.duration6Controller),
-          ('时长 7', 'Duration7', viewModel.duration7Controller),
+          (
+            context.t.modules.holiday.value42,
+            'Duration4',
+            viewModel.duration4Controller,
+          ),
+          (
+            context.t.modules.holiday.value52,
+            'Duration5',
+            viewModel.duration5Controller,
+          ),
+          (
+            context.t.modules.holiday.value62,
+            'Duration6',
+            viewModel.duration6Controller,
+          ),
+          (
+            context.t.modules.holiday.value72,
+            'Duration7',
+            viewModel.duration7Controller,
+          ),
         ]),
         _intRow([
-          ('时长 8', 'Duration8', viewModel.duration8Controller),
-          ('时长 9', 'Duration9', viewModel.duration9Controller),
+          (
+            context.t.modules.holiday.value82,
+            'Duration8',
+            viewModel.duration8Controller,
+          ),
+          (
+            context.t.modules.holiday.value92,
+            'Duration9',
+            viewModel.duration9Controller,
+          ),
         ]),
       ],
     );

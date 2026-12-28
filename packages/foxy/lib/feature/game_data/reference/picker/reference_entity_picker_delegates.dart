@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/reference/entity/char_title_entity.dart';
 import 'package:foxy/feature/game_data/reference/entity/cinematic_sequence_entity.dart';
 import 'package:foxy/feature/game_data/reference/entity/light_entity.dart';
@@ -26,7 +27,9 @@ import 'package:foxy/feature/game_data/reference/repository/taxi_path_repository
 import 'package:foxy/feature/game_data/reference/repository/vehicle_repository.dart';
 import 'package:foxy/feature/game_data/reference/repository/zone_intro_music_repository.dart';
 import 'package:foxy/feature/game_data/reference/repository/zone_music_repository.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 
@@ -78,20 +81,22 @@ class ReferenceEntityPickerDelegates {
       instance._zoneMusic;
 
   late final _charTitle = FoxyEntityPickerDelegate<BriefCharTitleEntity>(
-    title: '称号',
-    errorLabel: '搜索称号失败',
+    title: FoxyDefaults.metadataCreaturePickerTitle,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchTitle,
     filters: const [
-      FoxyEntityPickerFilter.integer('称号ID'),
-      FoxyEntityPickerFilter('称号名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerDesignationId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataReferencePickerTitle),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefCharTitleEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefCharTitleEntity t) => t.nameLangZhCN,
       ),
     ],
@@ -108,9 +113,14 @@ class ReferenceEntityPickerDelegates {
 
   late final _cinematicSequence =
       FoxyEntityPickerDelegate<BriefCinematicSequenceEntity>(
-        title: '过场动画序列',
-        errorLabel: '搜索过场动画序列失败',
-        filters: const [FoxyEntityPickerFilter.integer('序列 ID')],
+        title: FoxyDefaults.metadataReferencePickerAnimatedSequences,
+        errorLabel:
+            FoxyDefaults.metadataReferencePickerCouldNotSearchAnimatedSequences,
+        filters: const [
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataReferencePickerSerialId,
+          ),
+        ],
         columns: [
           FoxyEntityPickerColumn(
             header: 'ID',
@@ -118,12 +128,12 @@ class ReferenceEntityPickerDelegates {
             text: (BriefCinematicSequenceEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '声音 ID',
+            header: FoxyDefaults.metadataReferencePickerSoundId,
             width: 160,
             text: (BriefCinematicSequenceEntity row) => row.soundId.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '首个镜头 ID',
+            header: FoxyDefaults.metadataReferencePickerFirstId,
             text: (BriefCinematicSequenceEntity row) => row.camera0.toString(),
           ),
         ],
@@ -142,34 +152,38 @@ class ReferenceEntityPickerDelegates {
       );
 
   late final _light = FoxyEntityPickerDelegate<BriefLightEntity>(
-    title: '光照',
-    errorLabel: '搜索光照失败',
+    title: FoxyDefaults.metadataReferencePickerLight,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchLight,
     filters: const [
-      FoxyEntityPickerFilter.integer('光照 ID'),
-      FoxyEntityPickerFilter('地图名称或编号'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerLightId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyDefaults.metadataReferencePickerMapNameOrNumber,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefLightEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '地图',
+        header: FoxyDefaults.metadataCreatureMapId,
         width: 160,
         text: (BriefLightEntity value) =>
             value.mapName.isEmpty ? '-' : value.mapName,
       ),
       FoxyEntityPickerColumn(
-        header: '坐标 X',
+        header: FoxyDefaults.metadataReferencePickerCoordinateX,
         text: (BriefLightEntity value) => value.gameCoords0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '坐标 Y',
+        header: FoxyDefaults.metadataReferencePickerCoordinateY,
         text: (BriefLightEntity value) => value.gameCoords1.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '坐标 Z',
+        header: FoxyDefaults.metadataReferencePickerCoordinateZ,
         text: (BriefLightEntity value) => value.gameCoords2.toString(),
       ),
     ],
@@ -185,29 +199,31 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _liquidType = FoxyEntityPickerDelegate<BriefLiquidTypeEntity>(
-    title: '液体类型',
-    errorLabel: '搜索液体类型失败',
+    title: FoxyDefaults.metadataReferencePickerLiquidType,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchLiquidType,
     filters: const [
-      FoxyEntityPickerFilter.integer('液体类型 ID'),
-      FoxyEntityPickerFilter('名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerLiquidTypeId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefLiquidTypeEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefLiquidTypeEntity value) => value.name,
       ),
       FoxyEntityPickerColumn(
-        header: '类别',
+        header: FoxyDefaults.metadataReferencePickerLabelClass,
         width: 120,
         text: (BriefLiquidTypeEntity value) => value.soundBank.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '法术 ID',
+        header: FoxyDefaults.metadataReferencePickerSpellId,
         width: 120,
         text: (BriefLiquidTypeEntity value) => value.spellId.toString(),
       ),
@@ -225,30 +241,49 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _lock = FoxyEntityPickerDelegate<BriefLockEntity>(
-    title: '锁',
-    errorLabel: '搜索锁失败',
-    filters: const [FoxyEntityPickerFilter.integer('锁ID')],
+    title: FoxyDefaults.metadataReferencePickerLock,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchLock,
+    filters: const [
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerLockId,
+      ),
+    ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefLockEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '类型',
+        header: FoxyDefaults.metadataCreaturePickerType,
         width: 120,
-        text: (BriefLockEntity t) =>
-            LockConstants.keyTypes[t.type0] ?? t.type0.toString(),
+        cell: (BriefLockEntity t) => Builder(
+          builder: (context) => Text(
+            context.t.definition(
+              LockConstants.keyTypes[t.type0] ?? t.type0.toString(),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ),
       FoxyEntityPickerColumn(
-        header: '索引',
+        header: FoxyDefaults.metadataReferencePickerLabelIndex,
         width: 120,
-        text: (BriefLockEntity t) => t.type0 == 2
-            ? LockConstants.lockTypes[t.index0] ?? t.index0.toString()
-            : t.index0.toString(),
+        cell: (BriefLockEntity t) => Builder(
+          builder: (context) => Text(
+            context.t.definition(
+              t.type0 == 2
+                  ? LockConstants.lockTypes[t.index0] ?? t.index0.toString()
+                  : t.index0.toString(),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ),
       FoxyEntityPickerColumn(
-        header: '所需技能等级',
+        header: FoxyDefaults.metadataReferencePickerLevelOfSkillsRequired,
         text: (BriefLockEntity t) => t.skill0.toString(),
       ),
     ],
@@ -263,24 +298,26 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _mailTemplate = FoxyEntityPickerDelegate<BriefMailTemplateEntity>(
-    title: '邮件模板',
-    errorLabel: '搜索邮件模板失败',
+    title: FoxyDefaults.metadataMailLootTemplateEntry,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchMailTemplate,
     filters: const [
-      FoxyEntityPickerFilter.integer('邮件模板 ID'),
-      FoxyEntityPickerFilter('邮件主题'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerMailTemplateId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataReferencePickerMailTheme),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefMailTemplateEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '主题',
+        header: FoxyDefaults.metadataReferencePickerTheme,
         text: (BriefMailTemplateEntity t) => t.subjectLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: '正文',
+        header: FoxyDefaults.metadataReferencePickerText,
         text: (BriefMailTemplateEntity t) => t.bodyLangZhCN,
       ),
     ],
@@ -297,24 +334,24 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _map = FoxyEntityPickerDelegate<BriefMapInfoEntity>(
-    title: '地图',
-    errorLabel: '搜索地图失败',
+    title: FoxyDefaults.metadataCreatureMapId,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchMap,
     filters: const [
-      FoxyEntityPickerFilter.integer('地图ID'),
-      FoxyEntityPickerFilter('地图名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataReferencePickerMapId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataReferencePickerMapName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefMapInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefMapInfoEntity t) => t.mapNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: '类型',
+        header: FoxyDefaults.metadataCreaturePickerType,
         width: 120,
         text: (BriefMapInfoEntity t) => t.instanceType.toString(),
       ),
@@ -336,24 +373,24 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _playerCreateMap = FoxyEntityPickerDelegate<BriefMapInfoEntity>(
-    title: '出生地图',
-    errorLabel: '搜索出生地图失败',
+    title: FoxyDefaults.metadataReferencePickerMapOfBirth,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchMapOfBirth,
     filters: const [
-      FoxyEntityPickerFilter.integer('地图ID'),
-      FoxyEntityPickerFilter('地图名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataReferencePickerMapId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataReferencePickerMapName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefMapInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefMapInfoEntity t) => t.mapNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: '类型',
+        header: FoxyDefaults.metadataCreaturePickerType,
         width: 120,
         text: (BriefMapInfoEntity t) => t.instanceType.toString(),
       ),
@@ -373,11 +410,13 @@ class ReferenceEntityPickerDelegates {
 
   late final _pointOfInterest =
       FoxyEntityPickerDelegate<BriefPointOfInterestEntity>(
-        title: '兴趣点',
-        errorLabel: '搜索兴趣点失败',
+        title: FoxyDefaults.metadataGossipMenuOptionActionPoiId,
+        errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchInterest,
         filters: const [
-          FoxyEntityPickerFilter.integer('兴趣点 ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataReferencePickerInterestId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -386,7 +425,7 @@ class ReferenceEntityPickerDelegates {
             text: (BriefPointOfInterestEntity entity) => entity.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefPointOfInterestEntity entity) => entity.displayName,
           ),
         ],
@@ -412,22 +451,27 @@ class ReferenceEntityPickerDelegates {
 
   late final _soundAmbience =
       FoxyEntityPickerDelegate<BriefSoundAmbienceEntity>(
-        title: '环境声音',
-        errorLabel: '搜索环境声音失败',
-        filters: const [FoxyEntityPickerFilter.integer('环境声音 ID')],
+        title: FoxyDefaults.metadataReferencePickerEnvironmentalSound,
+        errorLabel: FoxyDefaults
+            .metadataReferencePickerCouldNotSearchEnvironmentalSound,
+        filters: const [
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataReferencePickerEnvironmentalSoundId,
+          ),
+        ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefSoundAmbienceEntity value) => value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '日间声音',
+            header: FoxyDefaults.metadataReferencePickerDaytimeSounds,
             text: (BriefSoundAmbienceEntity value) =>
                 value.ambienceId0.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '夜间声音',
+            header: FoxyDefaults.metadataReferencePickerNightSounds,
             text: (BriefSoundAmbienceEntity value) =>
                 value.ambienceId1.toString(),
           ),
@@ -447,26 +491,29 @@ class ReferenceEntityPickerDelegates {
 
   late final _soundProviderPreferences =
       FoxyEntityPickerDelegate<BriefSoundProviderPreferencesEntity>(
-        title: '声音提供器偏好',
-        errorLabel: '搜索声音提供器偏好失败',
+        title: FoxyDefaults.metadataReferencePickerSoundProviderPreferences,
+        errorLabel: FoxyDefaults
+            .metadataReferencePickerCouldNotSearchSoundProviderPreferences,
         filters: const [
-          FoxyEntityPickerFilter.integer('偏好 ID'),
-          FoxyEntityPickerFilter('描述'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataReferencePickerPreferredId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerDescription),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefSoundProviderPreferencesEntity value) =>
                 value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '描述',
+            header: FoxyDefaults.metadataItemPickerDescription,
             text: (BriefSoundProviderPreferencesEntity value) =>
                 value.description,
           ),
           FoxyEntityPickerColumn(
-            header: '标志',
+            header: FoxyDefaults.metadataItemPickerFlags,
             width: 120,
             text: (BriefSoundProviderPreferencesEntity value) =>
                 value.flags.toString(),
@@ -493,9 +540,11 @@ class ReferenceEntityPickerDelegates {
       );
 
   late final _taxiPath = FoxyEntityPickerDelegate<BriefTaxiPathEntity>(
-    title: '飞行路径',
-    errorLabel: '搜索飞行路径失败',
-    filters: const [FoxyEntityPickerFilter.integer('路径 ID')],
+    title: FoxyDefaults.metadataReferencePickerFlightPath,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchFlightPath,
+    filters: const [
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerPathId),
+    ],
     columns: [
       FoxyEntityPickerColumn(
         header: 'ID',
@@ -503,15 +552,15 @@ class ReferenceEntityPickerDelegates {
         text: (BriefTaxiPathEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '起点',
+        header: FoxyDefaults.metadataReferencePickerStartingPoint,
         text: (BriefTaxiPathEntity row) => row.fromTaxiNode.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '终点',
+        header: FoxyDefaults.metadataReferencePickerEndpoint,
         text: (BriefTaxiPathEntity row) => row.toTaxiNode.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '费用',
+        header: FoxyDefaults.metadataReferencePickerCosts,
         text: (BriefTaxiPathEntity row) => row.cost.toString(),
       ),
     ],
@@ -527,22 +576,26 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _vehicle = FoxyEntityPickerDelegate<BriefVehicleEntity>(
-    title: '载具',
-    errorLabel: '搜索载具失败',
-    filters: const [FoxyEntityPickerFilter.integer('载具ID')],
+    title: FoxyDefaults.metadataReferencePickerVehicle,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchVehicle,
+    filters: const [
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerVehicleId,
+      ),
+    ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefVehicleEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '标志',
+        header: FoxyDefaults.metadataItemPickerFlags,
         width: 120,
         text: (BriefVehicleEntity t) => t.flags.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '转向速度',
+        header: FoxyDefaults.metadataReferencePickerTurnSpeed,
         text: (BriefVehicleEntity t) => t.turnSpeed.toString(),
       ),
     ],
@@ -559,24 +612,27 @@ class ReferenceEntityPickerDelegates {
 
   late final _zoneIntroMusic =
       FoxyEntityPickerDelegate<BriefZoneIntroMusicEntity>(
-        title: '区域进入音乐',
-        errorLabel: '搜索区域进入音乐失败',
+        title: FoxyDefaults.metadataReferencePickerAreaIntoMusic,
+        errorLabel:
+            FoxyDefaults.metadataReferencePickerCouldNotSearchAreaIntoMusic,
         filters: const [
-          FoxyEntityPickerFilter.integer('进入音乐 ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataReferencePickerEnterMusicId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefZoneIntroMusicEntity value) => value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefZoneIntroMusicEntity value) => value.name,
           ),
           FoxyEntityPickerColumn(
-            header: '声音 ID',
+            header: FoxyDefaults.metadataReferencePickerSoundId,
             width: 120,
             text: (BriefZoneIntroMusicEntity value) => value.soundId.toString(),
           ),
@@ -601,29 +657,31 @@ class ReferenceEntityPickerDelegates {
       );
 
   late final _zoneMusic = FoxyEntityPickerDelegate<BriefZoneMusicEntity>(
-    title: '区域音乐',
-    errorLabel: '搜索区域音乐失败',
+    title: FoxyDefaults.metadataReferencePickerRegionalMusic,
+    errorLabel: FoxyDefaults.metadataReferencePickerCouldNotSearchRegionalMusic,
     filters: const [
-      FoxyEntityPickerFilter.integer('音乐 ID'),
-      FoxyEntityPickerFilter('集合名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataReferencePickerMusicId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataReferencePickerPoolName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefZoneMusicEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefZoneMusicEntity value) => value.setName,
       ),
       FoxyEntityPickerColumn(
-        header: '日间声音',
+        header: FoxyDefaults.metadataReferencePickerDaytimeSounds,
         width: 120,
         text: (BriefZoneMusicEntity value) => value.sounds0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '夜间声音',
+        header: FoxyDefaults.metadataReferencePickerNightSounds,
         width: 120,
         text: (BriefZoneMusicEntity value) => value.sounds1.toString(),
       ),

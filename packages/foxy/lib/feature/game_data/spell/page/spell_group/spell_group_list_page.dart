@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_group_stack_rule_l
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.spellGroup,
   entity: SpellGroupStackRuleEntity,
-  filters: (groupId: '分组编号（group_id）', description: '描述（description）'),
+  filters: (
+    groupId: FoxyDefaults.filtersSpellGroupGroupId,
+    description: FoxyDefaults.filtersSpellGroupDescription,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.groupIdController,
-        placeholder: _module.filters.groupId,
+        placeholder: context.t.metadata(_module.filters.groupId),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: _module.filters.description,
+        placeholder: context.t.metadata(_module.filters.description),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,22 +92,22 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '组编号',
+            label: context.t.modules.spellGroup.columns.groupNumber,
             width: 120,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '成员数',
+            label: context.t.modules.spellGroup.columns.membership,
             width: 120,
             cell: (_, item) => Text(item.memberCount.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '叠加规则',
+            label: context.t.modules.spellGroup.columns.overlayingRules,
             width: 160,
-            cell: (_, item) => Text(item.stackRuleLabel),
+            cell: (_, item) => Text(context.t.definition(item.stackRuleLabel)),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.description.isNotEmpty ? item.description : '-',
               maxLines: 1,

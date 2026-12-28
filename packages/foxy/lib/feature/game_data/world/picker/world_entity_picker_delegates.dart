@@ -27,6 +27,7 @@ import 'package:foxy/feature/game_data/world/repository/holiday_repository.dart'
 import 'package:foxy/feature/game_data/world/repository/instance_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/pool_template_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
@@ -78,25 +79,28 @@ class WorldEntityPickerDelegates {
 
   late final _instanceTemplate =
       FoxyEntityPickerDelegate<BriefInstanceTemplateEntity>(
-        title: '副本模板',
-        errorLabel: '搜索副本模板失败',
+        title: FoxyDefaults.metadataMenuInstanceTemplateTitle,
+        errorLabel:
+            FoxyDefaults.metadataWorldPickerCouldNotSearchInstanceTemplate,
         filters: const [
-          FoxyEntityPickerFilter('地图名称或编号'),
-          FoxyEntityPickerFilter('脚本'),
+          FoxyEntityPickerFilter(
+            FoxyDefaults.metadataReferencePickerMapNameOrNumber,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataWorldPickerScript),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '地图编号',
+            header: FoxyDefaults.metadataWorldPickerMapNumber,
             width: 120,
             text: (BriefInstanceTemplateEntity row) => row.map.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '地图名称',
+            header: FoxyDefaults.metadataReferencePickerMapName,
             text: (BriefInstanceTemplateEntity row) =>
                 row.mapName.isEmpty ? '-' : row.mapName,
           ),
           FoxyEntityPickerColumn(
-            header: '脚本',
+            header: FoxyDefaults.metadataWorldPickerScript,
             text: (BriefInstanceTemplateEntity row) =>
                 row.script.isEmpty ? '-' : row.script,
           ),
@@ -122,27 +126,31 @@ class WorldEntityPickerDelegates {
       );
 
   late final _achievement = FoxyEntityPickerDelegate<BriefAchievementEntity>(
-    title: '成就',
-    errorLabel: '搜索成就失败',
+    title: FoxyDefaults.metadataMenuAchievementTitle,
+    errorLabel: FoxyDefaults.metadataWorldPickerCouldNotSearchAchievements,
     filters: const [
-      FoxyEntityPickerFilter.integer('成就 ID'),
-      FoxyEntityPickerFilter('成就名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataWorldPickerAchievementsId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyDefaults.metadataWorldPickerTitleOfAccomplishment,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefAchievementEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         cell: (BriefAchievementEntity value) => FoxyIconText(
           iconPath: value.textureFilename,
           name: value.titleLangZhCN,
         ),
       ),
       FoxyEntityPickerColumn(
-        header: '说明',
+        header: FoxyDefaults.metadataWorldPickerAnnotations,
         text: (BriefAchievementEntity value) => value.descriptionLangZhCN,
       ),
     ],
@@ -166,24 +174,27 @@ class WorldEntityPickerDelegates {
 
   late final _achievementCategory =
       FoxyEntityPickerDelegate<BriefAchievementCategoryEntity>(
-        title: '成就分类',
-        errorLabel: '搜索成就分类失败',
+        title: FoxyDefaults.metadataAchievementCategory,
+        errorLabel: FoxyDefaults
+            .metadataWorldPickerCouldNotSearchClassificationOfAccomplishmen,
         filters: const [
-          FoxyEntityPickerFilter.integer('分类 ID'),
-          FoxyEntityPickerFilter('分类名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerCategoryId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerCategoryName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefAchievementCategoryEntity value) => value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefAchievementCategoryEntity value) => value.nameLangZhCN,
           ),
           FoxyEntityPickerColumn(
-            header: '父分类',
+            header: FoxyDefaults.metadataAchievementCategoryParent,
             width: 120,
             text: (BriefAchievementCategoryEntity value) =>
                 value.parent.toString(),
@@ -210,24 +221,24 @@ class WorldEntityPickerDelegates {
       );
 
   late final _areaTable = FoxyEntityPickerDelegate<BriefAreaTableEntity>(
-    title: '区域',
-    errorLabel: '搜索区域失败',
+    title: FoxyDefaults.metadataMenuAreaTableTitle,
+    errorLabel: FoxyDefaults.metadataSignedPickerCouldNotSearchArea,
     filters: const [
-      FoxyEntityPickerFilter.integer('区域ID'),
-      FoxyEntityPickerFilter('区域名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataWorldPickerAreaId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataWorldPickerAreaName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefAreaTableEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefAreaTableEntity t) => t.areaNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: '地区编号',
+        header: FoxyDefaults.metadataWorldPickerAreaNumber,
         width: 120,
         text: (BriefAreaTableEntity t) => t.continentId.toString(),
       ),
@@ -244,24 +255,24 @@ class WorldEntityPickerDelegates {
   );
 
   late final _dbcFaction = FoxyEntityPickerDelegate<BriefDbcFactionEntity>(
-    title: '阵营',
-    errorLabel: '搜索阵营失败',
+    title: FoxyDefaults.metadataMenuDbcFactionTitle,
+    errorLabel: FoxyDefaults.metadataWorldPickerCouldNotSearchFaction,
     filters: const [
-      FoxyEntityPickerFilter.integer('阵营ID'),
-      FoxyEntityPickerFilter('阵营名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataWorldPickerCampId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataWorldPickerGroupName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefDbcFactionEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefDbcFactionEntity t) => t.nameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: '描述',
+        header: FoxyDefaults.metadataItemPickerDescription,
         text: (BriefDbcFactionEntity t) => t.descriptionLangZhCN,
       ),
     ],
@@ -278,24 +289,27 @@ class WorldEntityPickerDelegates {
 
   late final _dbcFactionTemplate =
       FoxyEntityPickerDelegate<BriefDbcFactionTemplateEntity>(
-        title: '阵营模板',
-        errorLabel: '搜索阵营模板失败',
+        title: FoxyDefaults.metadataMenuDbcFactionTemplateTitle,
+        errorLabel:
+            FoxyDefaults.metadataWorldPickerCouldNotSearchFactionTemplate,
         filters: const [
-          FoxyEntityPickerFilter.integer('模板 ID'),
-          FoxyEntityPickerFilter('阵营名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataLootPickerTemplateId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataWorldPickerGroupName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '模板 ID',
+            header: FoxyDefaults.metadataLootPickerTemplateId,
             width: 120,
             text: (BriefDbcFactionTemplateEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '阵营名称',
+            header: FoxyDefaults.metadataWorldPickerGroupName,
             text: (BriefDbcFactionTemplateEntity t) => t.displayName,
           ),
           FoxyEntityPickerColumn(
-            header: '组 / 友好 / 敌对',
+            header: FoxyDefaults.metadataWorldPickerGroupFriendlyHostile,
             width: 140,
             text: (BriefDbcFactionTemplateEntity t) =>
                 '${t.factionGroup} / ${t.friendGroup} / ${t.enemyGroup}',
@@ -323,9 +337,14 @@ class WorldEntityPickerDelegates {
 
   late final _destructibleModelData =
       FoxyEntityPickerDelegate<BriefDestructibleModelDataEntity>(
-        title: '可破坏模型数据',
-        errorLabel: '搜索可破坏模型数据失败',
-        filters: const [FoxyEntityPickerFilter.integer('模型数据 ID')],
+        title: FoxyDefaults.metadataWorldPickerDisruptableModelData,
+        errorLabel:
+            FoxyDefaults.metadataWorldPickerCouldNotSearchDisruptableModelData,
+        filters: const [
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataWorldPickerModelDataId,
+          ),
+        ],
         columns: [
           FoxyEntityPickerColumn(
             header: 'ID',
@@ -333,17 +352,17 @@ class WorldEntityPickerDelegates {
             text: (BriefDestructibleModelDataEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '状态 1 WMO',
+            header: FoxyDefaults.metadataWorldPickerStatus1Wmo,
             text: (BriefDestructibleModelDataEntity row) =>
                 row.state1Wmo.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '状态 2 WMO',
+            header: FoxyDefaults.metadataWorldPickerStatus2Wmo,
             text: (BriefDestructibleModelDataEntity row) =>
                 row.state2Wmo.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '状态 3 WMO',
+            header: FoxyDefaults.metadataWorldPickerStatus3Wmo,
             text: (BriefDestructibleModelDataEntity row) =>
                 row.state3Wmo.toString(),
           ),
@@ -363,26 +382,28 @@ class WorldEntityPickerDelegates {
       );
 
   late final _gameEvent = FoxyEntityPickerDelegate<BriefGameEventEntity>(
-    title: '世界事件',
-    errorLabel: '搜索世界事件失败',
+    title: FoxyDefaults.metadataMenuGameEventTitle,
+    errorLabel: FoxyDefaults.metadataWorldPickerCouldNotSearchGameEvents,
     filters: const [
-      FoxyEntityPickerFilter.integer('事件编号'),
-      FoxyEntityPickerFilter('事件描述'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataWorldPickerEventId),
+      FoxyEntityPickerFilter(
+        FoxyDefaults.metadataWorldPickerSynchronisingFolder,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefGameEventEntity t) => t.eventEntry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '节日 ID',
+        header: FoxyDefaults.metadataWorldPickerHolidayId,
         width: 120,
         text: (BriefGameEventEntity t) =>
             t.holiday == 0 ? '-' : t.holiday.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '描述',
+        header: FoxyDefaults.metadataItemPickerDescription,
         text: (BriefGameEventEntity t) => t.description,
       ),
     ],
@@ -401,11 +422,11 @@ class WorldEntityPickerDelegates {
   );
 
   late final _gameObject = FoxyEntityPickerDelegate<BriefGameObjectEntity>(
-    title: '游戏对象实例',
-    errorLabel: '搜索游戏对象实例失败',
+    title: FoxyDefaults.metadataMenuGameObjectTitle,
+    errorLabel: FoxyDefaults.metadataWorldPickerCouldNotSearchGameObjectSpawn,
     filters: const [
       FoxyEntityPickerFilter.integer('GUID'),
-      FoxyEntityPickerFilter('模板名称'),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerTemplateName),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -414,16 +435,16 @@ class WorldEntityPickerDelegates {
         text: (spawn) => spawn.guid.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '模板名称',
+        header: FoxyDefaults.metadataCreaturePickerTemplateName,
         text: (spawn) => spawn.templateName.isEmpty ? '-' : spawn.templateName,
       ),
       FoxyEntityPickerColumn(
-        header: '地图',
+        header: FoxyDefaults.metadataCreatureMapId,
         width: 120,
         text: (spawn) => spawn.mapId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '坐标（X, Y, Z）',
+        header: FoxyDefaults.metadataCreaturePickerCoordinatesXYZ,
         text: (spawn) =>
             '${spawn.positionX.toStringAsFixed(2)}, '
             '${spawn.positionY.toStringAsFixed(2)}, '
@@ -443,11 +464,14 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectArtKit =
       FoxyEntityPickerDelegate<BriefGameObjectArtKitEntity>(
-        title: '游戏对象外观套件',
-        errorLabel: '搜索游戏对象外观套件失败',
+        title: FoxyDefaults.metadataWorldPickerAppearancePackageForGameObjects,
+        errorLabel:
+            FoxyDefaults.metadataWorldPickerCouldNotSearchAppearancePackageFor,
         filters: const [
-          FoxyEntityPickerFilter.integer('外观套件 ID'),
-          FoxyEntityPickerFilter('资源路径'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataWorldPickerAppearancePackageId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataWorldPickerResourcePath),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -456,11 +480,11 @@ class WorldEntityPickerDelegates {
             text: (BriefGameObjectArtKitEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '纹理',
+            header: FoxyDefaults.metadataWorldPickerTexture,
             text: (BriefGameObjectArtKitEntity row) => row.textureVariation0,
           ),
           FoxyEntityPickerColumn(
-            header: '附加模型',
+            header: FoxyDefaults.metadataWorldPickerAttachModel,
             text: (BriefGameObjectArtKitEntity row) => row.attachModel0,
           ),
         ],
@@ -486,11 +510,12 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectDisplayInfo =
       FoxyEntityPickerDelegate<BriefGameObjectDisplayInfoEntity>(
-        title: '游戏对象显示信息',
-        errorLabel: '搜索游戏对象显示信息失败',
+        title: FoxyDefaults.metadataWorldPickerShowInformationForGameObjects,
+        errorLabel:
+            FoxyDefaults.metadataWorldPickerCouldNotSearchShowInformationFor,
         filters: const [
-          FoxyEntityPickerFilter.integer('显示 ID'),
-          FoxyEntityPickerFilter('模型名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataItemPickerShowId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerModelName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -499,7 +524,7 @@ class WorldEntityPickerDelegates {
             text: (BriefGameObjectDisplayInfoEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '模型名称',
+            header: FoxyDefaults.metadataCreaturePickerModelName,
             text: (BriefGameObjectDisplayInfoEntity row) => row.modelName,
           ),
         ],
@@ -525,24 +550,27 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectTemplate =
       FoxyEntityPickerDelegate<BriefGameObjectTemplateEntity>(
-        title: '游戏对象模板',
-        errorLabel: '搜索游戏对象模板失败',
+        title: FoxyDefaults.metadataMenuGameObjectTemplateTitle,
+        errorLabel:
+            FoxyDefaults.metadataSignedPickerCouldNotSearchGameObjectTemplate,
         filters: const [
-          FoxyEntityPickerFilter.integer('游戏对象模板 ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataWorldPickerGameObjectTemplateId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefGameObjectTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefGameObjectTemplateEntity t) => t.displayName,
           ),
           FoxyEntityPickerColumn(
-            header: '类型',
+            header: FoxyDefaults.metadataCreaturePickerType,
             width: 120,
             text: (BriefGameObjectTemplateEntity t) => t.type.toString(),
           ),
@@ -568,8 +596,8 @@ class WorldEntityPickerDelegates {
       );
 
   late final _holiday = FoxyEntityPickerDelegate<BriefHolidayEntity>(
-    title: '节日',
-    errorLabel: '搜索节日失败',
+    title: FoxyDefaults.metadataMenuHolidayTitle,
+    errorLabel: FoxyDefaults.metadataWorldPickerCouldNotSearchHolidays,
     filters: const [FoxyEntityPickerFilter.integer('ID')],
     columns: [
       FoxyEntityPickerColumn(
@@ -578,12 +606,12 @@ class WorldEntityPickerDelegates {
         text: (BriefHolidayEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称 ID',
+        header: FoxyDefaults.metadataWorldPickerNameId,
         width: 120,
         text: (BriefHolidayEntity row) => row.holidayNameId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '纹理',
+        header: FoxyDefaults.metadataWorldPickerTexture,
         text: (BriefHolidayEntity row) => row.textureFileName,
       ),
     ],
@@ -599,25 +627,27 @@ class WorldEntityPickerDelegates {
   );
 
   late final _poolTemplate = FoxyEntityPickerDelegate<BriefPoolTemplateEntity>(
-    title: '刷新池',
-    errorLabel: '搜索刷新池失败',
+    title: FoxyDefaults.metadataMenuPoolTemplateTitle,
+    errorLabel: FoxyDefaults.metadataWorldPickerCouldNotSearchSpawnPool,
     filters: const [
-      FoxyEntityPickerFilter.integer('刷新池 ID'),
-      FoxyEntityPickerFilter('描述'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataWorldPickerRefreshPoolId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerDescription),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefPoolTemplateEntity t) => t.entry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '上限',
+        header: FoxyDefaults.metadataWorldPickerUpperLimit,
         width: 120,
         text: (BriefPoolTemplateEntity t) => t.maxLimit.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '描述',
+        header: FoxyDefaults.metadataItemPickerDescription,
         text: (BriefPoolTemplateEntity t) => t.description,
       ),
     ],

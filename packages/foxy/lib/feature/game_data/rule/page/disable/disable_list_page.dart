@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/rule/view_model/disable_list_view_model.d
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -18,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.disable,
   entity: DisableEntity,
   filters: (
-    sourceType: '来源类型（sourceType）',
-    entry: '编号（entry）',
-    comment: '备注或参数（comment / params_0 / params_1）',
+    sourceType: FoxyDefaults.filtersDisableSourcetype,
+    entry: FoxyDefaults.filtersCreatureTemplateEntry,
+    comment: FoxyDefaults.filtersDisableCommentParams0Params1,
   ),
 );
 
@@ -38,11 +40,13 @@ class _DisableListPageState extends State<DisableListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -66,17 +70,17 @@ class _DisableListPageState extends State<DisableListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.sourceTypeController,
-        placeholder: _module.filters.sourceType,
+        placeholder: context.t.metadata(_module.filters.sourceType),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: _module.filters.comment,
+        placeholder: context.t.metadata(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -95,27 +99,29 @@ class _DisableListPageState extends State<DisableListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '禁用类型',
+            label: context.t.modules.disable.columns.disableType,
             width: 160,
-            cell: (_, item) => Text(
-              DisableConstants.sourceTypes[item.sourceType] ??
-                  item.sourceType.toString(),
+            cell: (context, item) => Text(
+              context.t.definition(
+                DisableConstants.sourceTypes[item.sourceType] ??
+                    item.sourceType.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '目标 ID',
+            label: context.t.modules.disable.columns.objectiveId,
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '标志',
+            label: context.t.modules.disable.columns.flags,
             width: 120,
             cell: (_, item) => Text(item.flags.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '参数 0',
+            label: context.t.modules.disable.columns.parameters0,
             width: 140,
             cell: (_, item) => Text(
               item.params0,
@@ -124,7 +130,7 @@ class _DisableListPageState extends State<DisableListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '参数 1',
+            label: context.t.modules.disable.columns.parameters1,
             width: 140,
             cell: (_, item) => Text(
               item.params1,
@@ -133,7 +139,7 @@ class _DisableListPageState extends State<DisableListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '备注',
+            label: context.t.modules.disable.columns.comment,
             cell: (_, item) => Text(
               item.comment,
               maxLines: 1,

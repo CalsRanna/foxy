@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -28,6 +29,9 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +69,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '物体 GUID',
+              label: context.t.modules.poolTemplate.fields.guid2,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.gameObject,
                 controller: viewModel.guidController,
@@ -73,14 +77,14 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
               ),
             ),
             FoxyFormItem(
-              label: '刷新池 ID',
+              label: context.t.modules.poolTemplate.fields.poolEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.poolEntryController,
                 placeholder: 'pool_entry',
               ),
             ),
             FoxyFormItem(
-              label: '权重几率(%)',
+              label: context.t.modules.poolTemplate.fields.chance,
               child: FoxyNumberInput<double>(
                 controller: viewModel.chanceController,
                 placeholder: 'chance',
@@ -91,7 +95,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '描述',
+              label: context.t.modules.poolTemplate.fields.description,
               child: FoxyStringInput(
                 controller: viewModel.descriptionController,
                 placeholder: 'description',
@@ -117,12 +121,12 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '物体 GUID',
+            label: context.t.modules.poolTemplate.columns.objectGuid,
             width: 120,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '物体模板',
+            label: context.t.modules.poolTemplate.columns.objectTemplate,
             width: 220,
             cell: (_, item) => Text(
               item.gameObjectName.isEmpty ? '-' : item.gameObjectName,
@@ -131,13 +135,16 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '权重几率',
+            label: context.t.modules.poolTemplate.columns.strengthProbability,
             width: 120,
-            cell: (_, item) =>
-                Text(item.chance == 0 ? '均分 (0)' : item.chance.toString()),
+            cell: (_, item) => Text(
+              item.chance == 0
+                  ? context.t.modules.poolTemplate.value
+                  : item.chance.toString(),
+            ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.description.isEmpty ? '-' : item.description,
               maxLines: 1,
@@ -176,7 +183,9 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -187,7 +196,9 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -195,7 +206,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增物体成员',
+        title: context.t.modules.poolTemplate.titles.membershipOfNewObjects,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -211,7 +222,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑物体成员',
+        title: context.t.modules.poolTemplate.titles.editObjectMembers,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegate
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -29,6 +30,9 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -69,21 +73,21 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物ID',
+              label: context.t.modules.creatureTemplate.fields.creatureID3,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIDController,
                 placeholder: 'CreatureID',
               ),
             ),
             FoxyFormItem(
-              label: '索引',
+              label: context.t.modules.creatureTemplate.fields.labelIndex,
               child: FoxyNumberInput<int>(
                 controller: viewModel.indexController,
                 placeholder: 'Index',
               ),
             ),
             FoxyFormItem(
-              label: '法术',
+              label: context.t.modules.creatureTemplate.fields.spell,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellController,
@@ -95,7 +99,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.creatureTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -121,19 +125,19 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '索引',
+            label: context.t.modules.creatureTemplate.columns.labelIndex,
             width: 120,
             cell: (_, spell) => Text(spell.index.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '法术名称',
+            label: context.t.modules.creatureTemplate.columns.magicName,
             cell: (_, spell) => FoxyIconText(
               iconPath: spell.textureFilename,
               name: spell.displayName,
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '验证版本',
+            label: context.t.modules.creatureTemplate.columns.build,
             width: 120,
             cell: (_, spell) => Text(spell.verifiedBuild.toString()),
           ),
@@ -175,7 +179,9 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -187,7 +193,9 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -195,7 +203,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增生物法术',
+        title: context.t.modules.creatureTemplate.titles.addBioMagic,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -212,7 +220,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑生物法术',
+        title: context.t.modules.creatureTemplate.titles.editBioMethodology,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_faction_reward_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class QuestFactionRewardView extends StatelessWidget {
@@ -13,7 +14,7 @@ class QuestFactionRewardView extends StatelessWidget {
   Widget build(BuildContext context) {
     /// Basic
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.questFactionReward.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
@@ -21,70 +22,70 @@ class QuestFactionRewardView extends StatelessWidget {
     );
 
     final difficulty0Input = FoxyFormItem(
-      label: '难度 0',
+      label: context.t.modules.questFactionReward.fields.difficulty0,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty0',
         controller: viewModel.difficulty0Controller,
       ),
     );
     final difficulty1Input = FoxyFormItem(
-      label: '难度 1',
+      label: context.t.modules.questFactionReward.fields.difficulty1,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty1',
         controller: viewModel.difficulty1Controller,
       ),
     );
     final difficulty2Input = FoxyFormItem(
-      label: '难度 2',
+      label: context.t.modules.questFactionReward.fields.difficulty2,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty2',
         controller: viewModel.difficulty2Controller,
       ),
     );
     final difficulty3Input = FoxyFormItem(
-      label: '难度 3',
+      label: context.t.modules.questFactionReward.fields.difficulty3,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty3',
         controller: viewModel.difficulty3Controller,
       ),
     );
     final difficulty4Input = FoxyFormItem(
-      label: '难度 4',
+      label: context.t.modules.questFactionReward.fields.difficulty4,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty4',
         controller: viewModel.difficulty4Controller,
       ),
     );
     final difficulty5Input = FoxyFormItem(
-      label: '难度 5',
+      label: context.t.modules.questFactionReward.fields.difficulty5,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty5',
         controller: viewModel.difficulty5Controller,
       ),
     );
     final difficulty6Input = FoxyFormItem(
-      label: '难度 6',
+      label: context.t.modules.questFactionReward.fields.difficulty6,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty6',
         controller: viewModel.difficulty6Controller,
       ),
     );
     final difficulty7Input = FoxyFormItem(
-      label: '难度 7',
+      label: context.t.modules.questFactionReward.fields.difficulty7,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty7',
         controller: viewModel.difficulty7Controller,
       ),
     );
     final difficulty8Input = FoxyFormItem(
-      label: '难度 8',
+      label: context.t.modules.questFactionReward.fields.difficulty8,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty8',
         controller: viewModel.difficulty8Controller,
       ),
     );
     final difficulty9Input = FoxyFormItem(
-      label: '难度 9',
+      label: context.t.modules.questFactionReward.fields.difficulty9,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty9',
         controller: viewModel.difficulty9Controller,
@@ -129,8 +130,15 @@ class QuestFactionRewardView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '声望奖励值', children: difficultyRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title:
+                  context.t.modules.questFactionReward.titles.honourRewardValue,
+              children: difficultyRows,
+            ),
           ],
         ),
       ),

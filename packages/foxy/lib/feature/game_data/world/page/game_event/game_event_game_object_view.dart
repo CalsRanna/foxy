@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_game_object_l
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -29,6 +30,9 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -61,14 +65,14 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '事件编号',
+          label: context.t.modules.gameEvent.fields.eventEntry,
           child: FoxyNumberInput<int>(
             controller: viewModel.eventEntryController,
             placeholder: 'eventEntry',
           ),
         ),
         FoxyFormItem(
-          label: '物体 GUID',
+          label: context.t.modules.gameEvent.fields.guid2,
           child: FoxyEntityPicker(
             delegate: WorldEntityPickerDelegates.gameObject,
             controller: viewModel.guidController,
@@ -93,21 +97,25 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '物体 GUID',
+            label: context.t.modules.gameEvent.columns.objectGuid,
             width: 130,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '触发行为',
+            label: context.t.modules.gameEvent.columns.triggerBehavior,
             width: 150,
             cell: (_, item) => Text(
               item.eventEntry >= 0
-                  ? '期间刷新 (+${item.eventEntry})'
-                  : '期间隐藏 (${item.eventEntry})',
+                  ? context.t.modules.gameEvent.periodUpdate(
+                      '${item.eventEntry}',
+                    )
+                  : context.t.modules.gameEvent.periodHide(
+                      '${item.eventEntry}',
+                    ),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '物体模板',
+            label: context.t.modules.gameEvent.columns.objectTemplate,
             cell: (_, item) => Text(
               item.gameObjectName.isEmpty ? '-' : item.gameObjectName,
               maxLines: 1,
@@ -146,7 +154,9 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -157,7 +167,9 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -165,8 +177,10 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增事件物体',
-        description: '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
+        title: context.t.modules.gameEvent.titles.addAnEventObject,
+        description: context.t.modules.gameEvent.showCreateDialogDescription2(
+          '${widget.eventEntry}',
+        ),
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -182,8 +196,10 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑事件物体',
-        description: '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
+        title: context.t.modules.gameEvent.titles.editEventObject,
+        description: context.t.modules.gameEvent.showEditDialogDescription2(
+          '${widget.eventEntry}',
+        ),
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/world/page/pool_template/pool_quest_view.
 import 'package:foxy/feature/game_data/world/page/pool_template/pool_template_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/pool_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -33,19 +34,19 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [
-      Text('基本信息'),
-      Text('生物成员'),
-      Text('物体成员'),
-      Text('子池成员'),
-      Text('任务成员'),
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.creatures),
+      Text(context.t.tabs.objects),
+      Text(context.t.tabs.subpools),
+      Text(context.t.tabs.quests),
     ];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final poolEntry = key ?? 0;
         return FoxyDetailPageLayout(
-          title: RouterMenu.poolTemplate.detailLabel,
+          title: RouterMenu.poolTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
@@ -65,7 +66,7 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -89,7 +90,9 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
       await viewModel.initSignals(key: widget.poolTemplateKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

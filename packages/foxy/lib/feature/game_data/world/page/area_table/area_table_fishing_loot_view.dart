@@ -5,6 +5,8 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/view_model/fishing_loot_template_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -32,6 +34,9 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
@@ -47,11 +52,13 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
           rows: viewModel.items.value,
           columns: [
             FoxyTableColumn.flex(
-              label: '物品/行标识',
+              label: context.t.modules.areaTable.columns.itemLineMarking,
               cell: (context, item) {
                 if (item.reference > 0) {
                   return Text(
-                    '(R) 引用掉落模板 #${item.reference}',
+                    context.t.modules.areaTable.rQuoteFallingTemplate(
+                      '${item.reference}',
+                    ),
                     style: TextStyle(
                       color: FoxyTheme.colorsOf(context).mutedForeground,
                     ),
@@ -75,23 +82,23 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
               },
             ),
             FoxyTableColumn.fixed(
-              label: '引用模板',
+              label: context.t.modules.areaTable.columns.referenceTemplates,
               width: 120,
               cell: (_, item) =>
                   Text(item.reference > 0 ? item.reference.toString() : '-'),
             ),
             FoxyTableColumn.fixed(
-              label: '几率',
+              label: context.t.modules.areaTable.columns.chance,
               width: 120,
               cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
             ),
             FoxyTableColumn.fixed(
-              label: '组 ID',
+              label: context.t.modules.areaTable.columns.groupId,
               width: 120,
               cell: (_, item) => Text(item.groupId.toString()),
             ),
             FoxyTableColumn.fixed(
-              label: '数量范围',
+              label: context.t.modules.areaTable.columns.numberRange,
               width: 120,
               cell: (_, item) => Text('${item.minCount} - ${item.maxCount}'),
             ),

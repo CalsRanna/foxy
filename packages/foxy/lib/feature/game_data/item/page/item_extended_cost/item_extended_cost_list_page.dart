@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/item/view_model/item_extended_cost_list_v
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.itemExtendedCost,
   entity: ItemExtendedCostEntity,
-  filters: (id: '编号（ID）', itemName: '物品名称（name）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    itemName: FoxyDefaults.filtersItemExtendedCostName,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.itemNameController,
-        placeholder: _module.filters.itemName,
+        placeholder: context.t.metadata(_module.filters.itemName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -112,29 +119,29 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '荣誉点数',
+            label: context.t.modules.itemExtendedCost.columns.honours,
             width: 120,
             cell: (_, item) => Text(item.honorPoints.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '竞技场点数',
+            label: context.t.modules.itemExtendedCost.columns.numberOfArenas,
             width: 120,
             cell: (_, item) => Text(item.arenaPoints.toString()),
           ),
-          _buildItemColumn('物品0', 0),
+          _buildItemColumn(context.t.modules.itemExtendedCost.item0, 0),
           FoxyTableColumn.fixed(
-            label: '数量0',
+            label: context.t.modules.itemExtendedCost.columns.count0,
             width: 120,
             cell: (_, item) => Text(item.displayItemCount(0)),
           ),
-          _buildItemColumn('物品1', 1),
+          _buildItemColumn(context.t.modules.itemExtendedCost.item1, 1),
           FoxyTableColumn.fixed(
-            label: '数量1',
+            label: context.t.modules.itemExtendedCost.columns.count1,
             width: 120,
             cell: (_, item) => Text(item.displayItemCount(1)),
           ),

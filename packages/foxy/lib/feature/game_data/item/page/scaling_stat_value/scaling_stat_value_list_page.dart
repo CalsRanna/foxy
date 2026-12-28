@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/item/entity/scaling_stat_value_entity.dar
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_value_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -15,7 +17,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.scalingStatValue,
   entity: ScalingStatValueEntity,
-  filters: (id: '编号（ID）', charlevel: '角色等级（Charlevel）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    charlevel: FoxyDefaults.filtersScalingStatValueCharlevel,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.charlevelController,
-        placeholder: _module.filters.charlevel,
+        placeholder: context.t.metadata(_module.filters.charlevel),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,36 +92,41 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '角色等级',
+            label: context.t.modules.scalingStatValue.columns.roleLevel,
             cell: (_, item) => Text(item.charlevel.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '主要预算',
+            label: context.t.modules.scalingStatValue.columns.mainBudget,
             cell: (_, item) => Text(item.primaryBudget.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '三级预算',
+            label: context.t.modules.scalingStatValue.columns.levelIiiBudget,
             cell: (_, item) => Text(item.tertiaryBudget.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '肩部预算',
+            label: context.t.modules.scalingStatValue.columns.shoulderBudget,
             cell: (_, item) => Text(item.shoulderBudget.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '饰品预算',
+            label: context.t.modules.scalingStatValue.columns.apparelBudget,
             cell: (_, item) => Text(item.trinketBudget.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '单手武器预算',
+            label: context.t.modules.scalingStatValue.columns.singleArmBudget,
             cell: (_, item) => Text(item.weaponBudget1H.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '远程武器预算',
+            label: context
+                .t
+                .modules
+                .scalingStatValue
+                .columns
+                .longRangeWeaponsBudget,
             cell: (_, item) => Text(item.rangedBudget.toString()),
           ),
         ],

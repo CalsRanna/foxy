@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/spell/picker/spell_locale_picker_delegate
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -24,7 +25,7 @@ class SpellView extends StatelessWidget {
     final vm = viewModel;
 
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.spell.fields.id,
       child: FoxyNumberInput<int>(
         controller: vm.idController,
         placeholder: 'ID',
@@ -33,14 +34,14 @@ class SpellView extends StatelessWidget {
 
     // === Basic text (main form shows zhCN; globe button edits 16 languages) ===
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.spell.fields.namelangzhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.nameLangZhCNController,
-            title: '法术名称本地化',
+            title: context.t.modules.spell.titles.localizationOfMagicNames,
             placeholder: 'Name_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellName,
             onSaved: vm.applyNameLocales,
@@ -49,14 +50,15 @@ class SpellView extends StatelessWidget {
       ),
     );
     final subtextInput = FoxyFormItem(
-      label: '子名称',
+      label: context.t.modules.spell.fields.nameSubtextlangzhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.nameSubtextLangZhCNController,
-            title: '法术副标题本地化',
+            title:
+                context.t.modules.spell.titles.localizationOfTechnicalSubtitles,
             placeholder: 'NameSubtext_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellNameSubtext,
             onSaved: vm.applyNameSubtextLocales,
@@ -65,14 +67,14 @@ class SpellView extends StatelessWidget {
       ),
     );
     final descriptionInput = FoxyFormItem(
-      label: '描述',
+      label: context.t.modules.spell.fields.descriptionlangzhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.descriptionLangZhCNController,
-            title: '法术描述本地化',
+            title: context.t.modules.spell.titles.theoremIsLocalized,
             placeholder: 'Description_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellDescription,
             onSaved: vm.applyDescriptionLocales,
@@ -81,14 +83,14 @@ class SpellView extends StatelessWidget {
       ),
     );
     final auraDescriptionInput = FoxyFormItem(
-      label: '光环描述',
+      label: context.t.modules.spell.fields.auraDescriptionlangzhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.auraDescriptionLangZhCNController,
-            title: '光环描述本地化',
+            title: context.t.modules.spell.titles.haloDescriptionLocalize,
             placeholder: 'AuraDescription_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellAuraDescription,
             onSaved: vm.applyAuraDescriptionLocales,
@@ -97,28 +99,28 @@ class SpellView extends StatelessWidget {
       ),
     );
     final nameLangFlagsInput = FoxyFormItem(
-      label: '名称语言标志',
+      label: context.t.modules.spell.fields.namelangFlags,
       child: FoxyNumberInput<int>(
         controller: vm.nameLangFlagsController,
         placeholder: 'Name_lang_Flags',
       ),
     );
     final nameSubtextLangFlagsInput = FoxyFormItem(
-      label: '子名称语言',
+      label: context.t.modules.spell.fields.nameSubtextlangFlags,
       child: FoxyNumberInput<int>(
         controller: vm.nameSubtextLangFlagsController,
         placeholder: 'NameSubtext_lang_Flags',
       ),
     );
     final descriptionLangFlagsInput = FoxyFormItem(
-      label: '描述语言标志',
+      label: context.t.modules.spell.fields.descriptionlangFlags,
       child: FoxyNumberInput<int>(
         controller: vm.descriptionLangFlagsController,
         placeholder: 'Description_lang_Flags',
       ),
     );
     final auraDescriptionLangFlagsInput = FoxyFormItem(
-      label: '光环描述语言',
+      label: context.t.modules.spell.fields.auraDescriptionlangFlags,
       child: FoxyNumberInput<int>(
         controller: vm.auraDescriptionLangFlagsController,
         placeholder: 'AuraDescription_lang_Flags',
@@ -127,7 +129,7 @@ class SpellView extends StatelessWidget {
 
     // === Icon/visual ===
     final spellIconIDInput = FoxyFormItem(
-      label: '图标',
+      label: context.t.modules.spell.fields.spellIconID,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellIcon,
         controller: vm.spellIconIDController,
@@ -135,7 +137,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final activeIconIDInput = FoxyFormItem(
-      label: '激活图标',
+      label: context.t.modules.spell.fields.activeIconID,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellIcon,
         controller: vm.activeIconIDController,
@@ -143,14 +145,14 @@ class SpellView extends StatelessWidget {
       ),
     );
     final spellVisualID0Input = FoxyFormItem(
-      label: '视觉 0',
+      label: context.t.modules.spell.fields.spellVisualID0,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellVisualID0',
         controller: vm.spellVisualID0Controller,
       ),
     );
     final spellVisualID1Input = FoxyFormItem(
-      label: '视觉 1',
+      label: context.t.modules.spell.fields.spellVisualID1,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellVisualID1',
         controller: vm.spellVisualID1Controller,
@@ -159,52 +161,52 @@ class SpellView extends StatelessWidget {
 
     // === Category/type ===
     final categoryInput = FoxyFormItem(
-      label: '分类',
+      label: context.t.modules.spell.fields.category,
       child: FoxyNumberInput<int>(
         placeholder: 'Category',
         controller: vm.categoryController,
       ),
     );
     final schoolMaskInput = FoxyFormItem(
-      label: '法术学派掩码',
+      label: context.t.modules.spell.fields.schoolMask,
       child: FoxyFlagPicker(
         controller: vm.schoolMaskFlagController,
         flags: SpellFlags.spellSchoolMaskOptions,
-        title: '法术学派掩码',
+        title: context.t.modules.spell.fields.schoolMask,
         placeholder: 'SchoolMask',
       ),
     );
     final mechanicInput = FoxyFormItem(
-      label: '机制',
+      label: context.t.modules.spell.fields.mechanic,
       child: FoxyEnumPicker<int>(
-        title: '机制',
+        title: context.t.modules.spell.fields.mechanic,
         controller: vm.mechanicController,
         options: SpellEnums.spellMechanicOptions,
         placeholder: 'Mechanic',
       ),
     );
     final defenseTypeInput = FoxyFormItem(
-      label: '伤害类型',
+      label: context.t.modules.spell.fields.defenseType,
       child: FoxyEnumPicker<int>(
-        title: '伤害类型',
+        title: context.t.modules.spell.fields.defenseType,
         controller: vm.defenseTypeController,
         options: SpellEnums.spellDmgClassOptions,
         placeholder: 'DefenseType',
       ),
     );
     final dispelTypeInput = FoxyFormItem(
-      label: '驱散类型',
+      label: context.t.modules.spell.fields.dispelType,
       child: FoxyEnumPicker<int>(
-        title: '驱散类型',
+        title: context.t.modules.spell.fields.dispelType,
         controller: vm.dispelTypeController,
         options: SpellEnums.spellDispelTypeOptions,
         placeholder: 'DispelType',
       ),
     );
     final preventionTypeInput = FoxyFormItem(
-      label: '防止类型',
+      label: context.t.modules.spell.fields.preventionType,
       child: FoxyEnumPicker<int>(
-        title: '防止类型',
+        title: context.t.modules.spell.fields.preventionType,
         controller: vm.preventionTypeController,
         options: SpellEnums.spellPreventionTypeOptions,
         placeholder: 'PreventionType',
@@ -213,7 +215,7 @@ class SpellView extends StatelessWidget {
 
     // === Casting params ===
     final castingTimeIndexInput = FoxyFormItem(
-      label: '施法时间',
+      label: context.t.modules.spell.fields.castingTimeIndex,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellCastTime,
         controller: vm.castingTimeIndexController,
@@ -221,7 +223,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final durationIndexInput = FoxyFormItem(
-      label: '持续时间',
+      label: context.t.modules.spell.fields.durationIndex,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellDuration,
         controller: vm.durationIndexController,
@@ -229,7 +231,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final rangeIndexInput = FoxyFormItem(
-      label: '施法范围',
+      label: context.t.modules.spell.fields.rangeIndex,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellRange,
         controller: vm.rangeIndexController,
@@ -237,7 +239,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final spellDescriptionVariableIDInput = FoxyFormItem(
-      label: '描述变量',
+      label: context.t.modules.spell.fields.descriptionVariablesID,
       child: FoxyNumberInput<int>(
         placeholder: 'DescriptionVariablesID',
         controller: vm.spellDescriptionVariableIDController,
@@ -246,28 +248,28 @@ class SpellView extends StatelessWidget {
 
     // === Ranks ===
     final baseLevelInput = FoxyFormItem(
-      label: '基础等级',
+      label: context.t.modules.spell.fields.baseLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'BaseLevel',
         controller: vm.baseLevelController,
       ),
     );
     final spellLevelInput = FoxyFormItem(
-      label: '法术等级',
+      label: context.t.modules.spell.fields.spellLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellLevel',
         controller: vm.spellLevelController,
       ),
     );
     final maxLevelInput = FoxyFormItem(
-      label: '最高等级',
+      label: context.t.modules.spell.fields.maxLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'MaxLevel',
         controller: vm.maxLevelController,
       ),
     );
     final spellDifficultyIDInput = FoxyFormItem(
-      label: '难度ID',
+      label: context.t.modules.spell.fields.difficulty,
       child: FoxyNumberInput<int>(
         placeholder: 'Difficulty',
         controller: vm.spellDifficultyIDController,
@@ -276,28 +278,28 @@ class SpellView extends StatelessWidget {
 
     // === Cooldown/recovery ===
     final startRecoveryCategoryInput = FoxyFormItem(
-      label: '公共冷却分类',
+      label: context.t.modules.spell.fields.startRecoveryCategory,
       child: FoxyNumberInput<int>(
         placeholder: 'StartRecoveryCategory',
         controller: vm.startRecoveryCategoryController,
       ),
     );
     final startRecoveryTimeInput = FoxyFormItem(
-      label: '公共冷却(ms)',
+      label: context.t.modules.spell.fields.startRecoveryTime,
       child: FoxyNumberInput<int>(
         placeholder: 'StartRecoveryTime',
         controller: vm.startRecoveryTimeController,
       ),
     );
     final recoveryTimeInput = FoxyFormItem(
-      label: '冷却时间(ms)',
+      label: context.t.modules.spell.fields.recoveryTime,
       child: FoxyNumberInput<int>(
         placeholder: 'RecoveryTime',
         controller: vm.recoveryTimeController,
       ),
     );
     final categoryRecoveryTimeInput = FoxyFormItem(
-      label: '分类冷却(ms)',
+      label: context.t.modules.spell.fields.categoryRecoveryTime,
       child: FoxyNumberInput<int>(
         placeholder: 'CategoryRecoveryTime',
         controller: vm.categoryRecoveryTimeController,
@@ -306,32 +308,32 @@ class SpellView extends StatelessWidget {
 
     // === Targets ===
     final targetCreatureTypeInput = FoxyFormItem(
-      label: '目标生物类型',
+      label: context.t.modules.spell.fields.targetCreatureType,
       child: FoxyFlagPicker(
         controller: vm.targetCreatureTypeController,
         flags: SpellFlags.targetCreatureTypeMaskOptions,
-        title: '目标生物类型',
+        title: context.t.modules.spell.fields.targetCreatureType,
         placeholder: 'TargetCreatureType',
       ),
     );
     final targetsInput = FoxyFormItem(
-      label: '目标限制',
+      label: context.t.modules.spell.fields.targets,
       child: FoxyFlagPicker(
         controller: vm.targetsController,
         flags: SpellFlags.spellCastTargetFlagsOptions,
-        title: '目标限制',
+        title: context.t.modules.spell.fields.targets,
         placeholder: 'Targets',
       ),
     );
     final maxTargetsInput = FoxyFormItem(
-      label: '最大目标数',
+      label: context.t.modules.spell.fields.maxTargets,
       child: FoxyNumberInput<int>(
         placeholder: 'MaxTargets',
         controller: vm.maxTargetsController,
       ),
     );
     final maxTargetLevelInput = FoxyFormItem(
-      label: '最大目标等级',
+      label: context.t.modules.spell.fields.maxTargetLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'MaxTargetLevel',
         controller: vm.maxTargetLevelController,
@@ -340,32 +342,32 @@ class SpellView extends StatelessWidget {
 
     // === States ===
     final casterAuraStateInput = FoxyFormItem(
-      label: '施法者状态',
+      label: context.t.modules.spell.fields.casterAuraState,
       child: FoxyEnumPicker<int>(
-        title: '施法者状态',
+        title: context.t.modules.spell.fields.casterAuraState,
         controller: vm.casterAuraStateController,
         options: SpellEnums.auraStateTypeOptions,
         placeholder: 'CasterAuraState',
       ),
     );
     final targetAuraStateInput = FoxyFormItem(
-      label: '目标状态',
+      label: context.t.modules.spell.fields.targetAuraState,
       child: FoxyEnumPicker<int>(
-        title: '目标状态',
+        title: context.t.modules.spell.fields.targetAuraState,
         controller: vm.targetAuraStateController,
         options: SpellEnums.auraStateTypeOptions,
         placeholder: 'TargetAuraState',
       ),
     );
     final spellMissileIDInput = FoxyFormItem(
-      label: '弹道',
+      label: context.t.modules.spell.fields.spellMissileID,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellMissileID',
         controller: vm.spellMissileIDController,
       ),
     );
     final speedInput = FoxyFormItem(
-      label: '弹道速度',
+      label: context.t.modules.spell.fields.speed,
       child: FoxyNumberInput<double>(
         placeholder: 'Speed',
         controller: vm.speedController,
@@ -374,14 +376,14 @@ class SpellView extends StatelessWidget {
 
     // === Requirements ===
     final requiredAreasIDInput = FoxyFormItem(
-      label: '需求区域组',
+      label: context.t.modules.spell.fields.requiredAreasID,
       child: FoxyNumberInput<int>(
         controller: vm.requiredAreasIDController,
         placeholder: 'RequiredAreasID',
       ),
     );
     final requiresSpellFocusInput = FoxyFormItem(
-      label: '需求法术焦点',
+      label: context.t.modules.spell.fields.requiresSpellFocus,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellFocusObject,
         placeholder: 'RequiresSpellFocus',
@@ -389,69 +391,69 @@ class SpellView extends StatelessWidget {
       ),
     );
     final facingCasterFlagsInput = FoxyFormItem(
-      label: '施法朝向',
+      label: context.t.modules.spell.fields.facingCasterFlags,
       child: FoxyFlagPicker(
         controller: vm.facingCasterFlagsController,
         flags: SpellFlags.spellFacingFlagsOptions,
-        title: '施法朝向',
+        title: context.t.modules.spell.fields.facingCasterFlags,
         placeholder: 'FacingCasterFlags',
       ),
     );
 
     // === Power cost ===
     final powerDisplayIDInput = FoxyFormItem(
-      label: '资源显示',
+      label: context.t.modules.spell.fields.powerDisplayID,
       child: FoxyNumberInput<int>(
         placeholder: 'PowerDisplayID',
         controller: vm.powerDisplayIDController,
       ),
     );
     final powerTypeInput = FoxyFormItem(
-      label: '资源类型',
+      label: context.t.modules.spell.fields.powerType,
       child: FoxyEnumPicker<int>(
-        title: '资源类型',
+        title: context.t.modules.spell.fields.powerType,
         controller: vm.powerTypeController,
         options: SpellEnums.spellPowerTypeOptions,
         placeholder: 'PowerType',
       ),
     );
     final runeCostIDInput = FoxyFormItem(
-      label: '符文消耗',
+      label: context.t.modules.spell.fields.runeCostID,
       child: FoxyNumberInput<int>(
         placeholder: 'RuneCostID',
         controller: vm.runeCostIDController,
       ),
     );
     final manaCostInput = FoxyFormItem(
-      label: '基础消耗',
+      label: context.t.modules.spell.fields.manaCost,
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCost',
         controller: vm.manaCostController,
       ),
     );
     final manaCostPctInput = FoxyFormItem(
-      label: '消耗比例(%)',
+      label: context.t.modules.spell.fields.manaCostPct,
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCostPct',
         controller: vm.manaCostPctController,
       ),
     );
     final manaCostPerLevelInput = FoxyFormItem(
-      label: '每级消耗',
+      label: context.t.modules.spell.fields.manaCostPerLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCostPerLevel',
         controller: vm.manaCostPerLevelController,
       ),
     );
     final manaPerSecondInput = FoxyFormItem(
-      label: '每秒消耗',
+      label: context.t.modules.spell.fields.manaPerSecond,
       child: FoxyNumberInput<int>(
         placeholder: 'ManaPerSecond',
         controller: vm.manaPerSecondController,
       ),
     );
     final manaPerSecondPerLevelInput = FoxyFormItem(
-      label: '每秒每级消耗',
+      label: context.t.modules.spell.fields.manaPerSecondPerLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'ManaPerSecondPerLevel',
         controller: vm.manaPerSecondPerLevelController,
@@ -460,124 +462,124 @@ class SpellView extends StatelessWidget {
 
     // === Flags (all attribute flags) ===
     final interruptFlagsInput = FoxyFormItem(
-      label: '打断标志',
+      label: context.t.modules.spell.fields.interruptFlags,
       child: FoxyFlagPicker(
         controller: vm.interruptFlagsController,
         flags: SpellFlags.spellInterruptFlagsOptions,
-        title: '打断标志',
+        title: context.t.modules.spell.fields.interruptFlags,
         placeholder: 'InterruptFlags',
       ),
     );
     final auraInterruptFlagsInput = FoxyFormItem(
-      label: '光环打断标志',
+      label: context.t.modules.spell.fields.auraInterruptFlags,
       child: FoxyFlagPicker(
         controller: vm.auraInterruptFlagsController,
         flags: SpellFlags.spellAuraInterruptFlagsOptions,
-        title: '光环打断标志',
+        title: context.t.modules.spell.fields.auraInterruptFlags,
         placeholder: 'AuraInterruptFlags',
       ),
     );
     final channelInterruptFlagsInput = FoxyFormItem(
-      label: '引导打断标志',
+      label: context.t.modules.spell.fields.channelInterruptFlags,
       child: FoxyFlagPicker(
         controller: vm.channelInterruptFlagsController,
         flags: SpellFlags.spellChannelInterruptFlagsOptions,
-        title: '引导打断标志',
+        title: context.t.modules.spell.fields.channelInterruptFlags,
         placeholder: 'ChannelInterruptFlags',
       ),
     );
     final attributesInput = FoxyFormItem(
-      label: '属性',
+      label: context.t.modules.spell.fields.attributes,
       child: FoxyFlagPicker(
         controller: vm.attributesController,
         flags: SpellFlags.spellAttr0Options,
-        title: '属性 (Attributes)',
+        title: context.t.modules.spell.titles.value,
         placeholder: 'Attributes',
       ),
     );
     final attributesExInput = FoxyFormItem(
-      label: '属性Ex',
+      label: context.t.modules.spell.fields.attributesEx,
       child: FoxyFlagPicker(
         controller: vm.attributesExController,
         flags: SpellFlags.spellAttr1Options,
-        title: '属性Ex (AttributesEx)',
+        title: context.t.modules.spell.titles.value2,
         placeholder: 'AttributesEx',
       ),
     );
     final attributesExBInput = FoxyFormItem(
-      label: '属性ExB',
+      label: context.t.modules.spell.fields.attributesExB,
       child: FoxyFlagPicker(
         controller: vm.attributesExBController,
         flags: SpellFlags.spellAttr2Options,
-        title: '属性ExB (AttributesExB)',
+        title: context.t.modules.spell.titles.value3,
         placeholder: 'AttributesExB',
       ),
     );
     final attributesExCInput = FoxyFormItem(
-      label: '属性ExC',
+      label: context.t.modules.spell.fields.attributesExC,
       child: FoxyFlagPicker(
         controller: vm.attributesExCController,
         flags: SpellFlags.spellAttr3Options,
-        title: '属性ExC (AttributesExC)',
+        title: context.t.modules.spell.titles.value4,
         placeholder: 'AttributesExC',
       ),
     );
     final attributesExDInput = FoxyFormItem(
-      label: '属性ExD',
+      label: context.t.modules.spell.fields.attributesExD,
       child: FoxyFlagPicker(
         controller: vm.attributesExDController,
         flags: SpellFlags.spellAttr4Options,
-        title: '属性ExD (AttributesExD)',
+        title: context.t.modules.spell.titles.value5,
         placeholder: 'AttributesExD',
       ),
     );
     final attributesExEInput = FoxyFormItem(
-      label: '属性ExE',
+      label: context.t.modules.spell.fields.attributesExE,
       child: FoxyFlagPicker(
         controller: vm.attributesExEController,
         flags: SpellFlags.spellAttr5Options,
-        title: '属性ExE (AttributesExE)',
+        title: context.t.modules.spell.titles.value6,
         placeholder: 'AttributesExE',
       ),
     );
     final attributesExFInput = FoxyFormItem(
-      label: '属性ExF',
+      label: context.t.modules.spell.fields.attributesExF,
       child: FoxyFlagPicker(
         controller: vm.attributesExFController,
         flags: SpellFlags.spellAttr6Options,
-        title: '属性ExF (AttributesExF)',
+        title: context.t.modules.spell.titles.value7,
         placeholder: 'AttributesExF',
       ),
     );
     final attributesExGInput = FoxyFormItem(
-      label: '属性ExG',
+      label: context.t.modules.spell.fields.attributesExG,
       child: FoxyFlagPicker(
         controller: vm.attributesExGController,
         flags: SpellFlags.spellAttr7Options,
-        title: '属性ExG (AttributesExG)',
+        title: context.t.modules.spell.titles.value8,
         placeholder: 'AttributesExG',
       ),
     );
 
     // === Procs ===
     final procTypeMaskInput = FoxyFormItem(
-      label: '触发标志',
+      label: context.t.modules.spell.fields.procTypeMask,
       child: FoxyFlagPicker(
         controller: vm.procTypeMaskController,
         flags: SpellFlags.spellProcFlagsOptions,
-        title: '触发标志',
+        title: context.t.modules.spell.fields.procTypeMask,
         placeholder: 'ProcTypeMask',
       ),
     );
     final procChanceInput = FoxyFormItem(
-      label: '触发几率(%)',
+      label: context.t.modules.spell.fields.procChance,
       child: FoxyNumberInput<int>(
         placeholder: 'ProcChance',
         controller: vm.procChanceController,
       ),
     );
     final procChargesInput = FoxyFormItem(
-      label: '触发次数',
+      label: context.t.modules.spell.fields.procCharges,
       child: FoxyNumberInput<int>(
         placeholder: 'ProcCharges',
         controller: vm.procChargesController,
@@ -586,9 +588,9 @@ class SpellView extends StatelessWidget {
 
     // === Spell-family mask ===
     final spellClassSetInput = FoxyFormItem(
-      label: '法术族',
+      label: context.t.modules.spell.fields.spellClassSet,
       child: FoxyEnumPicker<int>(
-        title: '法术族',
+        title: context.t.modules.spell.fields.spellClassSet,
         controller: vm.spellClassSetController,
         options: SpellEnums.spellFamilyNameOptions,
         placeholder: 'SpellClassSet',
@@ -600,16 +602,16 @@ class SpellView extends StatelessWidget {
 
     // === Equip restrictions ===
     final equippedItemClassInput = FoxyFormItem(
-      label: '装备类型',
+      label: context.t.modules.spell.fields.equippedItemClass,
       child: FoxyEnumPicker<int>(
-        title: '装备类型',
+        title: context.t.modules.spell.fields.equippedItemClass,
         controller: vm.equippedItemClassController,
         options: SpellEnums.spellItemClassOptions,
         placeholder: 'EquippedItemClass',
       ),
     );
     final equippedItemSubclassInput = FoxyFormItem(
-      label: '装备子类',
+      label: context.t.modules.spell.fields.subcaOfEquip,
       fieldKey: 'EquippedItemSubclass',
       child: ValueListenableBuilder(
         valueListenable: vm.equippedItemClassController.controller,
@@ -627,18 +629,19 @@ class SpellView extends StatelessWidget {
           return FoxyFlagPicker(
             controller: controller,
             flags: flags,
-            title: '装备子类（0 不限）',
+            title:
+                context.t.modules.spell.titles.subcategoryOfEquipment0OpenEnded,
             placeholder: 'EquippedItemSubclass',
           );
         },
       ),
     );
     final equippedItemInvTypesInput = FoxyFormItem(
-      label: '装备栏位',
+      label: context.t.modules.spell.fields.equippedItemInvTypes,
       child: FoxyFlagPicker(
         controller: vm.equippedItemInvTypesController,
         flags: SpellFlags.inventoryTypeOptions,
-        title: '装备栏位',
+        title: context.t.modules.spell.fields.equippedItemInvTypes,
         placeholder: 'EquippedItemInvTypes',
       ),
     );
@@ -682,29 +685,29 @@ class SpellView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '分类掩码 0',
+            label: context.t.modules.spell.fields.spellClassMask0,
             child: FoxyFlagPicker(
               controller: vm.spellClassMask0Controller,
               flags: SpellFlags.spellClassMaskBits,
-              title: '分类掩码 0',
+              title: context.t.modules.spell.fields.spellClassMask0,
               placeholder: 'SpellClassMask0',
             ),
           ),
           FoxyFormItem(
-            label: '分类掩码 1',
+            label: context.t.modules.spell.fields.spellClassMask1,
             child: FoxyFlagPicker(
               controller: vm.spellClassMask1Controller,
               flags: SpellFlags.spellClassMaskBits,
-              title: '分类掩码 1',
+              title: context.t.modules.spell.fields.spellClassMask1,
               placeholder: 'SpellClassMask1',
             ),
           ),
           FoxyFormItem(
-            label: '分类掩码 2',
+            label: context.t.modules.spell.fields.spellClassMask2,
             child: FoxyFlagPicker(
               controller: vm.spellClassMask2Controller,
               flags: SpellFlags.spellClassMaskBits,
-              title: '分类掩码 2',
+              title: context.t.modules.spell.fields.spellClassMask2,
               placeholder: 'SpellClassMask2',
             ),
           ),
@@ -847,37 +850,55 @@ class SpellView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '图标视觉', children: visualRows),
-            FoxyFormSection(title: '分类类型', children: categoryRows),
             FoxyFormSection(
-              title: '施法与冷却',
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.spell.titles.iconVisual,
+              children: visualRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.spell.titles.categoryType,
+              children: categoryRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.spell.titles.doItAndCoolIt,
               children: [...castingRows, ...recoveryRows],
             ),
             FoxyFormSection(
-              title: '目标与状态',
+              title: context.t.modules.spell.titles.objectiveAndStatus,
               children: [...targetRows, ...stateRows],
             ),
             FoxyFormSection(
-              title: '施法需求',
+              title: context.t.modules.spell.titles.lawEnforcementNeeds,
               children: [...requiredRows, ...equipRows],
             ),
-            FoxyFormSection(title: '资源消耗', children: powerRows),
-            FoxyFormSection(title: '标志位', children: attributeFlagRows),
-            FoxyFormSection(title: '触发', children: procRows),
+            FoxyFormSection(
+              title: context.t.modules.spell.titles.resourceConsumption,
+              children: powerRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.spell.titles.marker,
+              children: attributeFlagRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.spell.titles.trigger,
+              children: procRows,
+            ),
             SpellEffectSectionView(
               viewModel: viewModel,
-              title: '效果 0',
+              title: context.t.modules.spell.titles.effects0,
               index: 0,
             ),
             SpellEffectSectionView(
               viewModel: viewModel,
-              title: '效果 1',
+              title: context.t.modules.spell.titles.effects1,
               index: 1,
             ),
             SpellEffectSectionView(
               viewModel: viewModel,
-              title: '效果 2',
+              title: context.t.modules.spell.titles.effects2,
               index: 2,
             ),
             SpellReagentSectionView(viewModel: viewModel),

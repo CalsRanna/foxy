@@ -11,6 +11,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -51,19 +52,21 @@ class SmartScriptView extends StatelessWidget {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '基本信息',
+                  title: context.t.common.basicInfo,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         _numberItem(
-                          '实体编号',
+                          context.t.modules.smartScript.entityNumber,
                           'entryorguid',
                           viewModel.entryOrGuidController,
                         ),
                         FoxyFormItem(
-                          label: '源类型',
+                          label:
+                              context.t.modules.smartScript.fields.sourceType,
                           child: FoxyEnumPicker<int>(
-                            title: '源类型',
+                            title:
+                                context.t.modules.smartScript.fields.sourceType,
                             controller: viewModel.sourceTypeController,
                             options: SmartScriptConstants.sourceTypes,
                             placeholder: 'source_type',
@@ -71,7 +74,7 @@ class SmartScriptView extends StatelessWidget {
                         ),
                         _numberItem('ID', 'id', viewModel.idController),
                         _numberItem(
-                          '链接事件 ID',
+                          context.t.modules.smartScript.linkEventId,
                           'link',
                           viewModel.linkController,
                         ),
@@ -80,7 +83,7 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '备注',
+                          label: context.t.modules.smartScript.fields.comment,
                           child: FoxyStringInput(
                             controller: viewModel.commentController,
                             placeholder: 'comment',
@@ -91,14 +94,15 @@ class SmartScriptView extends StatelessWidget {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '事件参数',
+                  title: context.t.modules.smartScript.titles.eventParameters,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '事件类型',
+                          label: context.t.modules.smartScript.fields.eventType,
                           child: FoxyEnumPicker<int>(
-                            title: '事件类型',
+                            title:
+                                context.t.modules.smartScript.fields.eventType,
                             controller: viewModel.eventTypeController,
                             options: SmartScriptConstants.eventTypesForSource(
                               viewModel.selectedSourceType.value,
@@ -107,25 +111,37 @@ class SmartScriptView extends StatelessWidget {
                           ),
                         ),
                         FoxyFormItem(
-                          label: '阶段掩码',
+                          label: context
+                              .t
+                              .modules
+                              .smartScript
+                              .fields
+                              .eventPhaseMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.eventPhaseMaskController,
                             flags: SmartScriptConstants.eventPhaseFlagItems,
-                            title: '事件阶段掩码',
+                            title: context
+                                .t
+                                .modules
+                                .smartScript
+                                .titles
+                                .eventPhaseMask,
                             placeholder: 'event_phase_mask',
                           ),
                         ),
                         _numberItem(
-                          '触发几率',
+                          context.t.modules.smartScript.triggerProbability,
                           'event_chance',
                           viewModel.eventChanceController,
                         ),
                         FoxyFormItem(
-                          label: '事件标志',
+                          label:
+                              context.t.modules.smartScript.fields.eventFlags,
                           child: FoxyFlagPicker(
                             controller: viewModel.eventFlagsController,
                             flags: SmartScriptConstants.eventFlagItems,
-                            title: '事件标志',
+                            title:
+                                context.t.modules.smartScript.fields.eventFlags,
                             placeholder: 'event_flags',
                           ),
                         ),
@@ -134,21 +150,25 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _parameterItem(
+                          context,
                           'event_param1',
                           eventConfig.param1,
                           viewModel.eventParam1Controller,
                         ),
                         _parameterItem(
+                          context,
                           'event_param2',
                           eventConfig.param2,
                           viewModel.eventParam2Controller,
                         ),
                         _parameterItem(
+                          context,
                           'event_param3',
                           eventConfig.param3,
                           viewModel.eventParam3Controller,
                         ),
                         _parameterItem(
+                          context,
                           'event_param4',
                           eventConfig.param4,
                           viewModel.eventParam4Controller,
@@ -158,11 +178,13 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _parameterItem(
+                          context,
                           'event_param5',
                           eventConfig.param5,
                           viewModel.eventParam5Controller,
                         ),
                         _parameterItem(
+                          context,
                           'event_param6',
                           eventConfig.param6,
                           viewModel.eventParam6Controller,
@@ -172,30 +194,35 @@ class SmartScriptView extends StatelessWidget {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '动作参数',
+                  title: context.t.modules.smartScript.titles.actionParameters,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '动作类型',
+                          label:
+                              context.t.modules.smartScript.fields.actionType,
                           child: FoxyEnumPicker<int>(
-                            title: '动作类型',
+                            title:
+                                context.t.modules.smartScript.fields.actionType,
                             controller: viewModel.actionTypeController,
                             options: SmartScriptConstants.actionTypes,
                             placeholder: 'action_type',
                           ),
                         ),
                         _parameterItem(
+                          context,
                           'action_param1',
                           actionConfig.param1,
                           viewModel.actionParam1Controller,
                         ),
                         _parameterItem(
+                          context,
                           'action_param2',
                           actionConfig.param2,
                           viewModel.actionParam2Controller,
                         ),
                         _parameterItem(
+                          context,
                           'action_param3',
                           actionConfig.param3,
                           viewModel.actionParam3Controller,
@@ -205,16 +232,19 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _parameterItem(
+                          context,
                           'action_param4',
                           actionConfig.param4,
                           viewModel.actionParam4Controller,
                         ),
                         _parameterItem(
+                          context,
                           'action_param5',
                           actionConfig.param5,
                           viewModel.actionParam5Controller,
                         ),
                         _parameterItem(
+                          context,
                           'action_param6',
                           actionConfig.param6,
                           viewModel.actionParam6Controller,
@@ -224,30 +254,35 @@ class SmartScriptView extends StatelessWidget {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '目标参数',
+                  title: context.t.modules.smartScript.titles.targetParameters,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '目标类型',
+                          label:
+                              context.t.modules.smartScript.fields.targetType,
                           child: FoxyEnumPicker<int>(
-                            title: '目标类型',
+                            title:
+                                context.t.modules.smartScript.fields.targetType,
                             controller: viewModel.targetTypeController,
                             options: SmartScriptConstants.targetTypes,
                             placeholder: 'target_type',
                           ),
                         ),
                         _parameterItem(
+                          context,
                           'target_param1',
                           targetConfig.param1,
                           viewModel.targetParam1Controller,
                         ),
                         _parameterItem(
+                          context,
                           'target_param2',
                           targetConfig.param2,
                           viewModel.targetParam2Controller,
                         ),
                         _parameterItem(
+                          context,
                           'target_param3',
                           targetConfig.param3,
                           viewModel.targetParam3Controller,
@@ -257,22 +292,23 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _parameterItem(
+                          context,
                           'target_param4',
                           targetConfig.param4,
                           viewModel.targetParam4Controller,
                         ),
                         _doubleItem(
-                          'X 坐标',
+                          context.t.modules.smartScript.xCoordinates,
                           'target_x',
                           viewModel.targetXController,
                         ),
                         _doubleItem(
-                          'Y 坐标',
+                          context.t.modules.smartScript.yCoordinates,
                           'target_y',
                           viewModel.targetYController,
                         ),
                         _doubleItem(
-                          'Z 坐标',
+                          context.t.modules.smartScript.zCoordinates,
                           'target_z',
                           viewModel.targetZController,
                         ),
@@ -281,7 +317,7 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _doubleItem(
-                          '朝向',
+                          context.t.modules.smartScript.orientation,
                           'target_o',
                           viewModel.targetOController,
                         ),
@@ -323,6 +359,7 @@ class SmartScriptView extends StatelessWidget {
   }
 
   Widget _parameterEditor(
+    BuildContext context,
     String column,
     IntegerFieldSpec<SmartParameterReference> spec,
     IntFieldControllerGroup controllers,
@@ -333,7 +370,7 @@ class SmartScriptView extends StatelessWidget {
         placeholder: column,
       ),
       IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
-        title: spec.label,
+        title: context.t.fieldDefinition(spec.label),
         controller: controllers.enumController,
         options: options,
         placeholder: column,
@@ -341,7 +378,7 @@ class SmartScriptView extends StatelessWidget {
       IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
         controller: controllers.flagController,
         flags: flags,
-        title: spec.label,
+        title: context.t.fieldDefinition(spec.label),
         placeholder: column,
       ),
       IntegerReferenceFieldSpec(:final reference) => switch (reference) {
@@ -430,13 +467,14 @@ class SmartScriptView extends StatelessWidget {
   }
 
   FoxyFormItem _parameterItem(
+    BuildContext context,
     String column,
     IntegerFieldSpec<SmartParameterReference> spec,
     IntFieldControllerGroup controllers,
   ) {
     return FoxyFormItem(
-      label: spec.label,
-      child: _parameterEditor(column, spec, controllers),
+      label: context.t.fieldDefinition(spec.label),
+      child: _parameterEditor(context, column, spec, controllers),
     );
   }
 

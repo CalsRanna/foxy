@@ -5,7 +5,9 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
@@ -29,6 +31,9 @@ class _AreaTriggerTeleportViewState extends State<AreaTriggerTeleportView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -43,26 +48,26 @@ class _AreaTriggerTeleportViewState extends State<AreaTriggerTeleportView>
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '触发器',
+                      label: context.t.modules.areaTrigger.fields.id,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.idController,
                         placeholder: 'ID',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '名称',
+                      label: context.t.modules.areaTrigger.fields.name,
                       child: FoxyStringInput(
                         controller: viewModel.nameController,
                         placeholder: 'Name',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '目标地图',
+                      label: context.t.modules.areaTrigger.fields.targetMap,
                       child: FoxyEntityPicker(
                         delegate: ReferenceEntityPickerDelegates.map,
                         controller: viewModel.targetMapController,
@@ -74,33 +79,41 @@ class _AreaTriggerTeleportViewState extends State<AreaTriggerTeleportView>
               ],
             ),
             FoxyFormSection(
-              title: '目标坐标',
+              title: context.t.modules.areaTrigger.titles.targetCoordinates,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: 'X 坐标',
+                      label:
+                          context.t.modules.areaTrigger.fields.targetPositionX,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.targetPositionXController,
                         placeholder: 'target_position_x',
                       ),
                     ),
                     FoxyFormItem(
-                      label: 'Y 坐标',
+                      label:
+                          context.t.modules.areaTrigger.fields.targetPositionY,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.targetPositionYController,
                         placeholder: 'target_position_y',
                       ),
                     ),
                     FoxyFormItem(
-                      label: 'Z 坐标',
+                      label:
+                          context.t.modules.areaTrigger.fields.targetPositionZ,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.targetPositionZController,
                         placeholder: 'target_position_z',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '朝向',
+                      label: context
+                          .t
+                          .modules
+                          .areaTrigger
+                          .fields
+                          .targetOrientation,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.targetOrientationController,
                         placeholder: 'target_orientation',

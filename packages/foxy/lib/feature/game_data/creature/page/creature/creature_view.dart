@@ -7,9 +7,11 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -20,7 +22,7 @@ class CreatureDialogForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fields = _CreatureFields(viewModel);
+    final fields = _CreatureFields(viewModel, context.t);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +37,10 @@ class CreatureDialogForm extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [fields.positionX, fields.positionY, fields.positionZ],
         ),
-        FoxyDialog.sectionTitle(context, '刷新与移动'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.creature.refreshAndMove,
+        ),
         FoxyFormRow.dialog(
           children: [fields.phaseMask, fields.spawnMask, fields.spawnTimeSecs],
         ),
@@ -49,7 +54,10 @@ class CreatureDialogForm extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [fields.currentWaypoint, fields.curHealth, fields.curMana],
         ),
-        FoxyDialog.sectionTitle(context, '实例覆盖'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.creature.exampleOverwrite,
+        ),
         FoxyFormRow.dialog(
           children: [fields.npcFlag, fields.unitFlags, fields.dynamicFlags],
         ),
@@ -66,7 +74,7 @@ class CreatureView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fields = _CreatureFields(viewModel);
+    final fields = _CreatureFields(viewModel, context.t);
     return FoxyDetailFormScope(
       viewModel: viewModel,
       loading: viewModel.loading,
@@ -81,7 +89,7 @@ class CreatureView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -110,7 +118,7 @@ class CreatureView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '刷新与移动',
+              title: context.t.modules.creature.titles.refreshAndMove,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -130,7 +138,7 @@ class CreatureView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '实例覆盖',
+              title: context.t.modules.creature.titles.exampleOverwrite,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -152,12 +160,13 @@ class CreatureView extends StatelessWidget {
 }
 
 class _CreatureFields {
+  final FoxyTexts texts;
   final CreatureDetailViewModel viewModel;
 
-  const _CreatureFields(this.viewModel);
+  const _CreatureFields(this.viewModel, this.texts);
 
   FoxyFormItem get areaId => FoxyFormItem(
-    label: '子区域',
+    label: texts.modules.creature.fields.areaId,
     child: FoxyEntityPicker(
       delegate: WorldEntityPickerDelegates.areaTable,
       controller: viewModel.areaIdController,
@@ -166,9 +175,9 @@ class _CreatureFields {
   );
 
   FoxyFormItem get createObject => FoxyFormItem(
-    label: '创建对象',
+    label: texts.modules.creature.fields.createObject,
     child: FoxyEnumPicker<int>(
-      title: '创建对象',
+      title: texts.modules.creature.fields.createObject,
       options: CreatureEnums.booleanOptions,
       controller: viewModel.createObjectController,
       placeholder: 'CreateObject',
@@ -176,7 +185,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get curHealth => FoxyFormItem(
-    label: '当前生命值',
+    label: texts.modules.creature.fields.curHealth,
     child: FoxyNumberInput<int>(
       controller: viewModel.curHealthController,
       placeholder: 'curhealth',
@@ -184,7 +193,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get curMana => FoxyFormItem(
-    label: '当前法力值',
+    label: texts.modules.creature.fields.curMana,
     child: FoxyNumberInput<int>(
       controller: viewModel.curManaController,
       placeholder: 'curmana',
@@ -192,7 +201,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get currentWaypoint => FoxyFormItem(
-    label: '当前路径点',
+    label: texts.modules.creature.fields.currentWaypoint,
     child: FoxyNumberInput<int>(
       controller: viewModel.currentWaypointController,
       placeholder: 'currentwaypoint',
@@ -200,9 +209,9 @@ class _CreatureFields {
   );
 
   FoxyFormItem get dynamicFlags => FoxyFormItem(
-    label: '动态标志',
+    label: texts.modules.creature.fields.dynamicFlags,
     child: FoxyFlagPicker(
-      title: '动态标志',
+      title: texts.modules.creature.fields.dynamicFlags,
       flags: CreatureFlags.dynamicFlagOptions,
       controller: viewModel.dynamicFlagsController,
       placeholder: 'dynamicflags',
@@ -210,7 +219,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get equipmentId => FoxyFormItem(
-    label: '装备编号',
+    label: texts.modules.creature.fields.equipmentId,
     child: FoxyNumberInput<int>(
       controller: viewModel.equipmentIdController,
       placeholder: 'equipment_id',
@@ -226,7 +235,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get id => FoxyFormItem(
-    label: '生物模板',
+    label: texts.modules.creature.fields.id,
     child: FoxyEntityPicker(
       delegate: CreatureEntityPickerDelegates.creatureTemplate,
       controller: viewModel.idController,
@@ -235,7 +244,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get mapId => FoxyFormItem(
-    label: '地图',
+    label: texts.modules.creature.fields.mapId,
     child: FoxyEntityPicker(
       delegate: ReferenceEntityPickerDelegates.map,
       controller: viewModel.mapIdController,
@@ -244,9 +253,9 @@ class _CreatureFields {
   );
 
   FoxyFormItem get movementType => FoxyFormItem(
-    label: '移动方式',
+    label: texts.modules.creature.fields.movementType,
     child: FoxyEnumPicker<int>(
-      title: '移动方式',
+      title: texts.modules.creature.fields.movementType,
       options: CreatureEnums.movementTypeOptions,
       controller: viewModel.movementTypeController,
       placeholder: 'MovementType',
@@ -254,9 +263,9 @@ class _CreatureFields {
   );
 
   FoxyFormItem get npcFlag => FoxyFormItem(
-    label: 'NPC 标志',
+    label: texts.modules.creature.fields.npcFlag,
     child: FoxyFlagPicker(
-      title: 'NPC 标志',
+      title: texts.modules.creature.fields.npcFlag,
       flags: CreatureFlags.npcFlagOptions,
       controller: viewModel.npcFlagController,
       placeholder: 'npcflag',
@@ -264,7 +273,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get orientation => FoxyFormItem(
-    label: '朝向（弧度）',
+    label: texts.modules.creature.fields.orientation,
     child: FoxyNumberInput<double>(
       controller: viewModel.orientationController,
       placeholder: 'orientation',
@@ -272,7 +281,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get phaseMask => FoxyFormItem(
-    label: '相位掩码',
+    label: texts.modules.creature.fields.phaseMask,
     child: FoxyNumberInput<int>(
       controller: viewModel.phaseMaskController,
       placeholder: 'phaseMask',
@@ -280,7 +289,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get positionX => FoxyFormItem(
-    label: '坐标 X',
+    label: texts.modules.creature.fields.positionX,
     child: FoxyNumberInput<double>(
       controller: viewModel.positionXController,
       placeholder: 'position_x',
@@ -288,7 +297,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get positionY => FoxyFormItem(
-    label: '坐标 Y',
+    label: texts.modules.creature.fields.positionY,
     child: FoxyNumberInput<double>(
       controller: viewModel.positionYController,
       placeholder: 'position_y',
@@ -296,7 +305,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get positionZ => FoxyFormItem(
-    label: '坐标 Z',
+    label: texts.modules.creature.fields.positionZ,
     child: FoxyNumberInput<double>(
       controller: viewModel.positionZController,
       placeholder: 'position_z',
@@ -304,7 +313,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get scriptName => FoxyFormItem(
-    label: '脚本名',
+    label: texts.modules.creature.fields.scriptName,
     child: FoxyStringInput(
       controller: viewModel.scriptNameController,
       placeholder: 'ScriptName',
@@ -312,7 +321,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get spawnComment => FoxyFormItem(
-    label: '备注',
+    label: texts.modules.creature.fields.spawnComment,
     child: FoxyStringInput(
       controller: viewModel.spawnCommentController,
       placeholder: 'Comment',
@@ -320,9 +329,9 @@ class _CreatureFields {
   );
 
   FoxyFormItem get spawnMask => FoxyFormItem(
-    label: '刷新难度',
+    label: texts.modules.creature.fields.spawnMask,
     child: FoxyFlagPicker(
-      title: '刷新难度',
+      title: texts.modules.creature.fields.spawnMask,
       flags: ConditionValueConfig.conditionSpawnMaskFlags,
       controller: viewModel.spawnMaskController,
       placeholder: 'spawnMask',
@@ -330,7 +339,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get spawnTimeSecs => FoxyFormItem(
-    label: '刷新秒数',
+    label: texts.modules.creature.fields.spawnTimeSecs,
     child: FoxyNumberInput<int>(
       controller: viewModel.spawnTimeSecsController,
       placeholder: 'spawntimesecs',
@@ -338,9 +347,9 @@ class _CreatureFields {
   );
 
   FoxyFormItem get unitFlags => FoxyFormItem(
-    label: '单位标志',
+    label: texts.modules.creature.fields.unitFlags,
     child: FoxyFlagPicker(
-      title: '单位标志',
+      title: texts.modules.creature.fields.unitFlags,
       flags: CreatureFlags.unitFlagOptions,
       controller: viewModel.unitFlagsController,
       placeholder: 'unit_flags',
@@ -348,7 +357,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get wanderDistance => FoxyFormItem(
-    label: '游荡距离',
+    label: texts.modules.creature.fields.wanderDistance,
     child: FoxyNumberInput<double>(
       controller: viewModel.wanderDistanceController,
       placeholder: 'wander_distance',
@@ -356,7 +365,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get zoneId => FoxyFormItem(
-    label: '区域',
+    label: texts.modules.creature.fields.zoneId,
     child: FoxyEntityPicker(
       delegate: WorldEntityPickerDelegates.areaTable,
       controller: viewModel.zoneIdController,

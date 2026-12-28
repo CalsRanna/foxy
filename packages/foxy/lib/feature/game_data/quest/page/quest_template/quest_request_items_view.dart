@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/quest/view_model/quest_request_items_link
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -29,6 +30,9 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     final vm = viewModel;
 
@@ -36,14 +40,14 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '编号',
+            label: context.t.modules.questTemplate.fields.id3,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',
             ),
           ),
           FoxyFormItem(
-            label: '验证版本',
+            label: context.t.modules.questTemplate.fields.verifiedBuild,
             child: FoxyNumberInput<int>(
               controller: vm.verifiedBuildController,
               placeholder: 'VerifiedBuild',
@@ -57,7 +61,7 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '完成表情',
+            label: context.t.modules.questTemplate.fields.emoteOnComplete,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emoteOnCompleteController,
@@ -65,7 +69,7 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
             ),
           ),
           FoxyFormItem(
-            label: '未完成表情',
+            label: context.t.modules.questTemplate.fields.emoteOnIncomplete,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emoteOnIncompleteController,
@@ -73,14 +77,14 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
             ),
           ),
           FoxyFormItem(
-            label: '完成文本',
+            label: context.t.modules.questTemplate.fields.completionText,
             child: SignalBuilder(
               builder: (_) => FoxyLocalePicker(
                 entry: vm.editingKey.value,
                 controller: vm.completionTextController,
                 delegate: QuestLocalePickerDelegates.questRequestItems,
                 placeholder: 'CompletionText',
-                title: '完成文本',
+                title: context.t.modules.questTemplate.fields.completionText,
               ),
             ),
           ),
@@ -101,8 +105,19 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: FoxyTheme.spacingLg,
             children: [
-              FoxyFormSection(title: '基本信息', children: basicRows),
-              FoxyFormSection(title: '表情与完成文本', children: emoteTextRows),
+              FoxyFormSection(
+                title: context.t.common.basicInfo,
+                children: basicRows,
+              ),
+              FoxyFormSection(
+                title: context
+                    .t
+                    .modules
+                    .questTemplate
+                    .titles
+                    .emoticonsAndFinishedText,
+                children: emoteTextRows,
+              ),
             ],
           ),
         ),
@@ -135,7 +150,9 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
       await viewModel.initSignals(linkKey: widget.questId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

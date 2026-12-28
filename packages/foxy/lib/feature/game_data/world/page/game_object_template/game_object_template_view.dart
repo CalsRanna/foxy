@@ -12,6 +12,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -45,40 +46,66 @@ class GameObjectTemplateView extends StatelessWidget {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '基本信息',
+                  title: context.t.common.basicInfo,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '编号',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .entry2,
                           child: FoxyNumberInput<int>(
                             placeholder: 'entry',
                             controller: viewModel.entryController,
                           ),
                         ),
                         FoxyFormItem(
-                          label: '名称',
+                          label:
+                              context.t.modules.gameObjectTemplate.fields.name,
                           child: FoxyLocalePicker(
                             entry: savedEntry,
                             controller: viewModel.nameController,
                             delegate: WorldLocalePickerDelegates.gameObjectName,
                             placeholder: 'name',
-                            title: '名称',
+                            title: context
+                                .t
+                                .modules
+                                .gameObjectTemplate
+                                .fields
+                                .name,
                           ),
                         ),
                         FoxyFormItem(
-                          label: '读条显示文本',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .castBarCaption,
                           child: FoxyLocalePicker(
                             entry: savedEntry,
                             controller: viewModel.castBarCaptionController,
                             delegate:
                                 WorldLocalePickerDelegates.gameObjectCaption,
                             placeholder: 'castBarCaption',
-                            title: '读条显示文本',
+                            title: context
+                                .t
+                                .modules
+                                .gameObjectTemplate
+                                .fields
+                                .castBarCaption,
                           ),
                         ),
                         FoxyFormItem(
-                          label: '鼠标形状',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .iconName,
                           child: FoxyStringInput(
                             controller: viewModel.iconNameController,
                             placeholder: 'IconName',
@@ -89,21 +116,37 @@ class GameObjectTemplateView extends StatelessWidget {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '类型与外观',
+                  title: context
+                      .t
+                      .modules
+                      .gameObjectTemplate
+                      .titles
+                      .typeAndAppearance,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '类型',
+                          label:
+                              context.t.modules.gameObjectTemplate.fields.type,
                           child: FoxyEnumPicker<int>(
-                            title: '类型',
+                            title: context
+                                .t
+                                .modules
+                                .gameObjectTemplate
+                                .fields
+                                .type,
                             controller: viewModel.typeController,
                             options: GameObjectConstants.gameObjectTypeOptions,
                             placeholder: 'type',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '外观模型',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .displayId,
                           child: FoxyEntityPicker(
                             delegate: WorldEntityPickerDelegates
                                 .gameObjectDisplayInfo,
@@ -112,14 +155,16 @@ class GameObjectTemplateView extends StatelessWidget {
                           ),
                         ),
                         FoxyFormItem(
-                          label: '尺寸',
+                          label:
+                              context.t.modules.gameObjectTemplate.fields.size,
                           child: FoxyNumberInput<double>(
                             placeholder: 'size',
                             controller: viewModel.sizeController,
                           ),
                         ),
                         FoxyFormItem(
-                          label: '未知字段',
+                          label:
+                              context.t.modules.gameObjectTemplate.fields.unk1,
                           child: FoxyStringInput(
                             controller: viewModel.unk1Controller,
                             placeholder: 'unk1',
@@ -130,60 +175,61 @@ class GameObjectTemplateView extends StatelessWidget {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '动态数据',
+                  title:
+                      context.t.modules.gameObjectTemplate.titles.dynamicData,
                   children: [
                     FoxyFormRow.detail(
                       children: [
-                        _dataInput(0, viewModel.data0Controller),
-                        _dataInput(1, viewModel.data1Controller),
-                        _dataInput(2, viewModel.data2Controller),
-                        _dataInput(3, viewModel.data3Controller),
+                        _dataInput(context, 0, viewModel.data0Controller),
+                        _dataInput(context, 1, viewModel.data1Controller),
+                        _dataInput(context, 2, viewModel.data2Controller),
+                        _dataInput(context, 3, viewModel.data3Controller),
                       ],
                     ),
                     FoxyFormRow.detail(
                       children: [
-                        _dataInput(4, viewModel.data4Controller),
-                        _dataInput(5, viewModel.data5Controller),
-                        _dataInput(6, viewModel.data6Controller),
-                        _dataInput(7, viewModel.data7Controller),
+                        _dataInput(context, 4, viewModel.data4Controller),
+                        _dataInput(context, 5, viewModel.data5Controller),
+                        _dataInput(context, 6, viewModel.data6Controller),
+                        _dataInput(context, 7, viewModel.data7Controller),
                       ],
                     ),
                     FoxyFormRow.detail(
                       children: [
-                        _dataInput(8, viewModel.data8Controller),
-                        _dataInput(9, viewModel.data9Controller),
-                        _dataInput(10, viewModel.data10Controller),
-                        _dataInput(11, viewModel.data11Controller),
+                        _dataInput(context, 8, viewModel.data8Controller),
+                        _dataInput(context, 9, viewModel.data9Controller),
+                        _dataInput(context, 10, viewModel.data10Controller),
+                        _dataInput(context, 11, viewModel.data11Controller),
                       ],
                     ),
                     FoxyFormRow.detail(
                       children: [
-                        _dataInput(12, viewModel.data12Controller),
-                        _dataInput(13, viewModel.data13Controller),
-                        _dataInput(14, viewModel.data14Controller),
-                        _dataInput(15, viewModel.data15Controller),
+                        _dataInput(context, 12, viewModel.data12Controller),
+                        _dataInput(context, 13, viewModel.data13Controller),
+                        _dataInput(context, 14, viewModel.data14Controller),
+                        _dataInput(context, 15, viewModel.data15Controller),
                       ],
                     ),
                     FoxyFormRow.detail(
                       children: [
-                        _dataInput(16, viewModel.data16Controller),
-                        _dataInput(17, viewModel.data17Controller),
-                        _dataInput(18, viewModel.data18Controller),
-                        _dataInput(19, viewModel.data19Controller),
+                        _dataInput(context, 16, viewModel.data16Controller),
+                        _dataInput(context, 17, viewModel.data17Controller),
+                        _dataInput(context, 18, viewModel.data18Controller),
+                        _dataInput(context, 19, viewModel.data19Controller),
                       ],
                     ),
                     FoxyFormRow.detail(
                       children: [
-                        _dataInput(20, viewModel.data20Controller),
-                        _dataInput(21, viewModel.data21Controller),
-                        _dataInput(22, viewModel.data22Controller),
-                        _dataInput(23, viewModel.data23Controller),
+                        _dataInput(context, 20, viewModel.data20Controller),
+                        _dataInput(context, 21, viewModel.data21Controller),
+                        _dataInput(context, 22, viewModel.data22Controller),
+                        _dataInput(context, 23, viewModel.data23Controller),
                       ],
                     ),
                   ],
                 ),
                 FoxyFormSection(
-                  title: 'AI与脚本',
+                  title: context.t.modules.gameObjectTemplate.titles.aiScript,
                   children: [
                     FoxyFormRow.detail(
                       children: [
@@ -195,14 +241,24 @@ class GameObjectTemplateView extends StatelessWidget {
                           ),
                         ),
                         FoxyFormItem(
-                          label: '脚本',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .scriptName,
                           child: FoxyStringInput(
                             controller: viewModel.scriptNameController,
                             placeholder: 'ScriptName',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '验证版本',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .verifiedBuild,
                           child: FoxyNumberInput<int>(
                             placeholder: 'VerifiedBuild',
                             controller: viewModel.verifiedBuildController,
@@ -221,6 +277,7 @@ class GameObjectTemplateView extends StatelessWidget {
   }
 
   Widget _dataEditor(
+    BuildContext context,
     IntegerFieldSpec<GameObjectDataReference> spec,
     IntFieldControllerGroup controllers,
     int index,
@@ -232,7 +289,7 @@ class GameObjectTemplateView extends StatelessWidget {
         placeholder: column,
       ),
       IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
-        title: spec.label,
+        title: context.t.fieldDefinition(spec.label),
         controller: controllers.enumController,
         options: options,
         placeholder: column,
@@ -240,7 +297,7 @@ class GameObjectTemplateView extends StatelessWidget {
       IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
         controller: controllers.flagController,
         flags: flags,
-        title: spec.label,
+        title: context.t.fieldDefinition(spec.label),
         placeholder: column,
       ),
       IntegerReferenceFieldSpec(:final reference) => switch (reference) {
@@ -329,14 +386,18 @@ class GameObjectTemplateView extends StatelessWidget {
     };
   }
 
-  FoxyFormItem _dataInput(int index, IntFieldControllerGroup controllers) {
+  FoxyFormItem _dataInput(
+    BuildContext context,
+    int index,
+    IntFieldControllerGroup controllers,
+  ) {
     final spec = GameObjectConstants.dataFieldSpec(
       viewModel.selectedType.value,
       index,
     );
     return FoxyFormItem(
-      label: spec.label,
-      child: _dataEditor(spec, controllers, index),
+      label: context.t.fieldDefinition(spec.label),
+      child: _dataEditor(context, spec, controllers, index),
     );
   }
 

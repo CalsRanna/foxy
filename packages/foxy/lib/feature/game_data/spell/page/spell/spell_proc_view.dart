@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_proc_linked_detail
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -28,6 +29,9 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -45,30 +49,30 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '基础过滤',
+                  title: context.t.modules.spell.titles.baseFilter,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '法术编号',
+                          label: context.t.modules.spell.fields.spellId2,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.spellIdController,
                             placeholder: 'SpellId',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '法术学派掩码',
+                          label: context.t.modules.spell.fields.schoolMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.schoolMaskController,
                             flags: SpellFlags.spellSchoolMaskOptions,
-                            title: '法术学派掩码',
+                            title: context.t.modules.spell.fields.schoolMask,
                             placeholder: 'SchoolMask',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '法术族',
+                          label: context.t.modules.spell.fields.spellFamilyName,
                           child: FoxyEnumPicker<int>(
-                            title: '法术族',
+                            title: context.t.modules.spell.fields.spellClassSet,
                             controller: viewModel.spellFamilyNameController,
                             options: SpellEnums.spellFamilyNameOptions,
                             placeholder: 'SpellFamilyName',
@@ -79,29 +83,35 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '法术族掩码 0',
+                          label:
+                              context.t.modules.spell.fields.spellFamilyMask0,
                           child: FoxyFlagPicker(
                             controller: viewModel.spellFamilyMask0Controller,
                             flags: SpellFlags.spellClassMaskBits,
-                            title: '法术族掩码 0',
+                            title:
+                                context.t.modules.spell.fields.spellFamilyMask0,
                             placeholder: 'SpellFamilyMask0',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '法术族掩码 1',
+                          label:
+                              context.t.modules.spell.fields.spellFamilyMask1,
                           child: FoxyFlagPicker(
                             controller: viewModel.spellFamilyMask1Controller,
                             flags: SpellFlags.spellClassMaskBits,
-                            title: '法术族掩码 1',
+                            title:
+                                context.t.modules.spell.fields.spellFamilyMask1,
                             placeholder: 'SpellFamilyMask1',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '法术族掩码 2',
+                          label:
+                              context.t.modules.spell.fields.spellFamilyMask2,
                           child: FoxyFlagPicker(
                             controller: viewModel.spellFamilyMask2Controller,
                             flags: SpellFlags.spellClassMaskBits,
-                            title: '法术族掩码 2',
+                            title:
+                                context.t.modules.spell.fields.spellFamilyMask2,
                             placeholder: 'SpellFamilyMask2',
                           ),
                         ),
@@ -110,43 +120,44 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '触发条件',
+                  title: context.t.modules.spell.titles.triggerCondition,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '触发标志',
+                          label: context.t.modules.spell.fields.procFlags,
                           child: FoxyFlagPicker(
                             controller: viewModel.procFlagsController,
                             flags: SpellFlags.spellProcFlagsOptions,
-                            title: '触发标志',
+                            title: context.t.modules.spell.fields.procTypeMask,
                             placeholder: 'ProcFlags',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '法术类型掩码',
+                          label: context.t.modules.spell.fields.spellTypeMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.spellTypeMaskController,
                             flags: SpellFlags.spellProcTypeMaskOptions,
-                            title: '法术类型掩码',
+                            title: context.t.modules.spell.fields.spellTypeMask,
                             placeholder: 'SpellTypeMask',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '施法阶段掩码',
+                          label: context.t.modules.spell.fields.spellPhaseMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.spellPhaseMaskController,
                             flags: SpellFlags.spellProcPhaseMaskOptions,
-                            title: '施法阶段掩码',
+                            title:
+                                context.t.modules.spell.fields.spellPhaseMask,
                             placeholder: 'SpellPhaseMask',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '命中结果掩码',
+                          label: context.t.modules.spell.fields.hitMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.hitMaskController,
                             flags: SpellFlags.spellProcHitMaskOptions,
-                            title: '命中结果掩码',
+                            title: context.t.modules.spell.fields.hitMask,
                             placeholder: 'HitMask',
                           ),
                         ),
@@ -155,21 +166,28 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '触发属性掩码',
+                          label: context.t.modules.spell.fields.attributesMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.attributesMaskController,
                             flags: SpellFlags.spellProcAttributesMaskOptions,
-                            title: '触发属性掩码',
+                            title:
+                                context.t.modules.spell.fields.attributesMask,
                             placeholder: 'AttributesMask',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '禁用效果掩码',
+                          label:
+                              context.t.modules.spell.fields.disableEffectsMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.disableEffectsMaskController,
                             flags:
                                 SpellFlags.spellProcDisableEffectsMaskOptions,
-                            title: '禁用效果掩码',
+                            title: context
+                                .t
+                                .modules
+                                .spell
+                                .fields
+                                .disableEffectsMask,
                             placeholder: 'DisableEffectsMask',
                           ),
                         ),
@@ -178,33 +196,33 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '几率与冷却',
+                  title: context.t.modules.spell.titles.chancesAndCooling,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '每分钟触发',
+                          label: context.t.modules.spell.fields.procsPerMinute,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.procsPerMinuteController,
                             placeholder: 'ProcsPerMinute',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '固定几率(%)',
+                          label: context.t.modules.spell.fields.chance2,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.chanceController,
                             placeholder: 'Chance',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '内置冷却(ms)',
+                          label: context.t.modules.spell.fields.cooldown,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.cooldownController,
                             placeholder: 'Cooldown',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '充能次数',
+                          label: context.t.modules.spell.fields.charges,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.chargesController,
                             placeholder: 'Charges',
@@ -247,7 +265,9 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
       await viewModel.initSignals(linkKey: widget.spellId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

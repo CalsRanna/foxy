@@ -12,6 +12,7 @@ import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_
 import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_view.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -42,19 +43,19 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final questId = key ?? 0;
-        const tabs = [
-          Text('基本信息'),
-          Text('附加属性'),
-          Text('接取表情'),
-          Text('交付对话'),
-          Text('奖励对话'),
-          Text('接取 NPC'),
-          Text('交付 NPC'),
-          Text('接取物体'),
-          Text('交付物体'),
+        final tabs = [
+          Text(context.t.common.basicInfo),
+          Text(context.t.tabs.addon),
+          Text(context.t.tabs.offerEmotes),
+          Text(context.t.tabs.completionDialogue),
+          Text(context.t.tabs.rewardDialogue),
+          Text(context.t.tabs.fetchingNpc),
+          Text(context.t.tabs.deliveryNpc),
+          Text(context.t.tabs.startingObjects),
+          Text(context.t.tabs.endingObjects),
         ];
         return FoxyDetailPageLayout(
-          title: RouterMenu.questTemplate.detailLabel,
+          title: RouterMenu.questTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.logTitle,
@@ -78,7 +79,7 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -102,7 +103,9 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
       await viewModel.initSignals(key: widget.questTemplateKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

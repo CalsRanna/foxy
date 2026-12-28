@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/spell/picker/spell_locale_picker_delegate
 import 'package:foxy/feature/game_data/spell/view_model/skill_line_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -17,14 +18,14 @@ class SkillLineView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.skillLine.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final categoryIdInput = FoxyFormItem(
-      label: '分类',
+      label: context.t.modules.skillLine.fields.categoryId,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.skillLineCategory,
         controller: viewModel.categoryIdController,
@@ -32,7 +33,7 @@ class SkillLineView extends StatelessWidget {
       ),
     );
     final skillCostsIdInput = FoxyFormItem(
-      label: '成本',
+      label: context.t.modules.skillLine.fields.skillCostsID,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.skillCostsData,
         placeholder: 'SkillCostsID',
@@ -40,7 +41,7 @@ class SkillLineView extends StatelessWidget {
       ),
     );
     final spellIconIdInput = FoxyFormItem(
-      label: '图标',
+      label: context.t.modules.skillLine.fields.spellIconId,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spellIcon,
         controller: viewModel.spellIconIdController,
@@ -48,7 +49,7 @@ class SkillLineView extends StatelessWidget {
       ),
     );
     final canLinkInput = FoxyFormItem(
-      label: '可链接',
+      label: context.t.modules.skillLine.fields.canLink,
       child: FoxyNumberInput<int>(
         placeholder: 'CanLink',
         controller: viewModel.canLinkController,
@@ -58,14 +59,14 @@ class SkillLineView extends StatelessWidget {
     // === Localized text (main form shows zhCN; globe button edits 16
     // languages) ===
     final displayNameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.skillLine.fields.displayNameLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = viewModel.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: viewModel.displayNameLangZhCNController,
-            title: '技能线名称本地化',
+            title: context.t.modules.skillLine.titles.localizationOfSkillLines,
             placeholder: 'DisplayName_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSkillLineDisplayName,
             onSaved: viewModel.applyDisplayNameLocales,
@@ -74,14 +75,14 @@ class SkillLineView extends StatelessWidget {
       ),
     );
     final descriptionInput = FoxyFormItem(
-      label: '描述',
+      label: context.t.modules.skillLine.fields.descriptionLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = viewModel.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: viewModel.descriptionLangZhCNController,
-            title: '技能线描述本地化',
+            title: context.t.modules.skillLine.titles.localizationOfSkillLines2,
             placeholder: 'Description_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSkillLineDescription,
             onSaved: viewModel.applyDescriptionLocales,
@@ -90,14 +91,15 @@ class SkillLineView extends StatelessWidget {
       ),
     );
     final alternateVerbInput = FoxyFormItem(
-      label: '备选动词',
+      label: context.t.modules.skillLine.fields.alternateVerbLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = viewModel.persistedKey.value;
           return FoxyLocalePicker(
             entry: entry,
             controller: viewModel.alternateVerbLangZhCNController,
-            title: '备选动词本地化',
+            title:
+                context.t.modules.skillLine.titles.alternativeVerbLocalisation,
             placeholder: 'AlternateVerb_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSkillLineAlternateVerb,
             onSaved: viewModel.applyAlternateVerbLocales,
@@ -106,21 +108,21 @@ class SkillLineView extends StatelessWidget {
       ),
     );
     final displayNameLangFlagsInput = FoxyFormItem(
-      label: '名称语言标志',
+      label: context.t.modules.skillLine.fields.displayNamelangFlags,
       child: FoxyNumberInput<int>(
         placeholder: 'DisplayName_lang_Flags',
         controller: viewModel.displayNameLangFlagsController,
       ),
     );
     final descriptionLangFlagsInput = FoxyFormItem(
-      label: '描述语言标志',
+      label: context.t.modules.skillLine.fields.descriptionlangFlags,
       child: FoxyNumberInput<int>(
         placeholder: 'Description_lang_Flags',
         controller: viewModel.descriptionLangFlagsController,
       ),
     );
     final alternateVerbLangFlagsInput = FoxyFormItem(
-      label: '动词语言标志',
+      label: context.t.modules.skillLine.fields.alternateVerblangFlags,
       child: FoxyNumberInput<int>(
         placeholder: 'AlternateVerb_lang_Flags',
         controller: viewModel.alternateVerbLangFlagsController,
@@ -140,7 +142,7 @@ class SkillLineView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -154,7 +156,7 @@ class SkillLineView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '本地化文本',
+              title: context.t.modules.skillLine.titles.localisedText,
               children: [
                 FoxyFormRow.detail(
                   children: [descriptionInput, alternateVerbInput],

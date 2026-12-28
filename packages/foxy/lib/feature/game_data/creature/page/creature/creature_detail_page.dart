@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -33,9 +34,16 @@ class CreatureDetailPage extends StatefulWidget {
     return {for (var index = 1; index < tabCount; index++) index};
   }
 
-  static Map<int, String> disabledTabTooltips(int? id, {required int pathId}) {
+  static Map<int, String> disabledTabTooltips(
+    int? id, {
+    FoxyTexts? texts,
+    required int pathId,
+  }) {
     if (id == null || id <= 0) return const {};
-    return {if (pathId <= 0) 3: '请先在「附加属性」中配置路径编号'};
+    return {
+      if (pathId <= 0)
+        3: (texts ?? FoxyTexts.chinese).modules.creature.disabledTabTooltips,
+    };
   }
 }
 
@@ -49,14 +57,17 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
   ReadonlySignal<String?> get dialogError => addon.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => addon.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
-    const tabs = [
-      Text('基本信息'),
-      Text('附加属性'),
-      Text('移动覆盖'),
-      Text('路径点'),
-      Text('生物编队'),
-      Text('SmartAI 脚本'),
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.addon),
+      Text(context.t.tabs.movementOverrides),
+      Text(context.t.tabs.waypoints),
+      Text(context.t.tabs.creatureFormation),
+      Text(context.t.tabs.smartaiScripts),
     ];
     return SignalBuilder(
       builder: (_) {
@@ -65,10 +76,14 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
             ? addon.entity.value?.pathId ?? 0
             : 0;
         return FoxyDetailPageLayout(
-          title: RouterMenu.creature.detailLabel,
+          title: RouterMenu.creature.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          recordName: key == null ? null : '模板 #${viewModel.entity.value?.id}',
+          recordName: key == null
+              ? null
+              : context.t.modules.creature.template(
+                  '${viewModel.entity.value?.id}',
+                ),
           child: FoxyTab(
             tabs: tabs,
             contents: [
@@ -90,9 +105,10 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
               tabs.length,
               pathId: pathId,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
             disabledTooltips: CreatureDetailPage.disabledTabTooltips(
               key,
+              texts: context.t,
               pathId: pathId,
             ),
           ),
@@ -123,7 +139,9 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
       await viewModel.initSignals(key: widget.creatureKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/item/page/item_template/milling_loot_temp
 import 'package:foxy/feature/game_data/item/page/item_template/prospecting_loot_template_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,14 +33,19 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('开启掉落'), Text('选矿掉落'), Text('研磨掉落')];
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.itemLoot),
+      Text(context.t.tabs.prospectingLoot),
+      Text(context.t.tabs.millingLoot),
+    ];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final template = viewModel.entity.value;
         final entry = key ?? 0;
         return FoxyDetailPageLayout(
-          title: RouterMenu.itemTemplate.detailLabel,
+          title: RouterMenu.itemTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
@@ -58,7 +64,7 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -82,7 +88,9 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
       await viewModel.initSignals(key: widget.itemTemplateKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

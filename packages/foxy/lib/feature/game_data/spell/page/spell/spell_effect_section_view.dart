@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.
 import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -27,10 +28,11 @@ class SpellEffectSectionView extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => _buildEffectSection(title, index);
+  Widget build(BuildContext context) =>
+      _buildEffectSection(context, title, index);
 
   /// Builds the reactive effect section
-  Widget _buildEffectSection(String title, int i) {
+  Widget _buildEffectSection(BuildContext context, String title, int i) {
     return SignalBuilder(
       builder: (_) {
         final effectValue = switch (i) {
@@ -196,30 +198,30 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: '类型',
+                  label: context.t.modules.spell.fields.type,
                   child: FoxyEnumPicker<int>(
-                    title: '$title · 类型',
+                    title: context.t.modules.spell.titles.type(title),
                     controller: effCtrl,
                     options: SpellEnums.spellEffectOptions,
                     placeholder: 'Effect$i',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '基础值',
+                  label: context.t.modules.spell.fields.baseValue,
                   child: FoxyNumberInput<int>(
                     placeholder: 'EffectBasePoints$i',
                     controller: basePointsCtrl,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '波动值',
+                  label: context.t.modules.spell.fields.volatile,
                   child: FoxyNumberInput<int>(
                     placeholder: 'EffectDieSides$i',
                     controller: dieSidesCtrl,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '每级加成',
+                  label: context.t.modules.spell.fields.addEachGrade,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectRealPointsPerLevel$i',
                     controller: pointsPerLevelCtrl,
@@ -230,32 +232,32 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: '机制',
+                  label: context.t.modules.spell.fields.mechanisms,
                   child: FoxyEnumPicker<int>(
-                    title: '$title · 机制',
+                    title: context.t.modules.spell.titles.mechanisms(title),
                     controller: mechanicCtrl,
                     options: SpellEnums.spellMechanicOptions,
                     placeholder: 'EffectMechanic$i',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '连锁目标',
+                  label: context.t.modules.spell.fields.serialTarget,
                   child: FoxyNumberInput<int>(
                     placeholder: 'EffectChainTargets$i',
                     controller: chainTargetsCtrl,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '光环',
+                  label: context.t.modules.spell.fields.aura,
                   child: FoxyEnumPicker<int>(
-                    title: '$title · 光环',
+                    title: context.t.modules.spell.titles.halo(title),
                     controller: auraCtrl,
                     options: SpellEnums.spellAuraTypeOptions,
                     placeholder: 'EffectAura$i',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '光环周期(ms)',
+                  label: context.t.modules.spell.fields.value,
                   child: FoxyNumberInput<int>(
                     placeholder: 'EffectAuraPeriod$i',
                     controller: auraPeriodCtrl,
@@ -266,25 +268,25 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: '目标A',
+                  label: context.t.modules.spell.fields.goalA,
                   child: FoxyEnumPicker<int>(
-                    title: '$title · 目标A',
+                    title: context.t.modules.spell.titles.objectiveA(title),
                     controller: targetACtrl,
                     options: SpellEnums.spellImplicitTargetOptions,
                     placeholder: 'ImplicitTargetA$i',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '目标B',
+                  label: context.t.modules.spell.fields.targetB,
                   child: FoxyEnumPicker<int>(
-                    title: '$title · 目标B',
+                    title: context.t.modules.spell.titles.objectiveB(title),
                     controller: targetBCtrl,
                     options: SpellEnums.spellImplicitTargetOptions,
                     placeholder: 'ImplicitTargetB$i',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '半径',
+                  label: context.t.modules.spell.fields.radius,
                   child: FoxyNumberInput<int>(
                     placeholder: 'EffectRadiusIndex$i',
                     controller: radiusCtrl,
@@ -295,20 +297,20 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: misc.label,
+                  label: context.t.fieldDefinition(misc.label),
                   fieldKey: 'EffectMiscValue$i',
                   child: _MiscValueInput(
-                    title: '$title · ${misc.label}',
+                    title: '$title · ${context.t.fieldDefinition(misc.label)}',
                     placeholder: 'EffectMiscValue$i',
                     group: miscValueGroup,
                     spec: misc,
                   ),
                 ),
                 FoxyFormItem(
-                  label: miscB.label,
+                  label: context.t.fieldDefinition(miscB.label),
                   fieldKey: 'EffectMiscValueB$i',
                   child: _MiscValueInput(
-                    title: '$title · ${miscB.label}',
+                    title: '$title · ${context.t.fieldDefinition(miscB.label)}',
                     placeholder: 'EffectMiscValueB$i',
                     group: miscValueBGroup,
                     spec: miscB,
@@ -319,28 +321,28 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: '效果值倍率',
+                  label: context.t.modules.spell.fields.effectMult,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectAmplitude$i',
                     controller: amplitudeCtrl,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '效果伤害倍率',
+                  label: context.t.modules.spell.fields.effInMultip,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectChainAmplitude$i',
                     controller: chainAmpCtrl,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '效果加成倍率',
+                  label: context.t.modules.spell.fields.multEffect,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectBonusCoefficient$i',
                     controller: bonusCoefCtrl,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '每连击点加成',
+                  label: context.t.modules.spell.fields.adToEaPoOfCo,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectPointsPerCombo$i',
                     controller: comboCtrl,
@@ -351,7 +353,7 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: '制造物品',
+                  label: context.t.modules.spell.fields.manufaArticl,
                   child: FoxyEntityPicker(
                     delegate: ItemEntityPickerDelegates.itemTemplate,
                     controller: itemTypeCtrl,
@@ -359,7 +361,7 @@ class SpellEffectSectionView extends StatelessWidget {
                   ),
                 ),
                 FoxyFormItem(
-                  label: '触发法术',
+                  label: context.t.modules.spell.fields.triggerMagic,
                   child: FoxyEntityPicker(
                     delegate: SpellEntityPickerDelegates.spell,
                     placeholder: 'EffectTriggerSpell$i',
@@ -372,11 +374,13 @@ class SpellEffectSectionView extends StatelessWidget {
               children: [
                 for (var part = 0; part < maskControllers.length; part++)
                   FoxyFormItem(
-                    label: '分类掩码${'ABC'[part]}',
+                    label: context.t.modules.spell.fields.mask('ABC'[part]),
                     child: FoxyFlagPicker(
                       controller: maskControllers[part],
                       flags: SpellFlags.spellClassMaskBits,
-                      title: '分类掩码${'ABC'[part]}',
+                      title: context.t.modules.spell.titles.classMask(
+                        'ABC'[part],
+                      ),
                       placeholder: '$maskPrefix$part',
                     ),
                   ),

@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/creature/entity/creature_text_entity.dart
 import 'package:foxy/feature/game_data/creature/view_model/creature_text_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.creatureText,
   entity: CreatureTextEntity,
   filters: (
-    creature: '生物编号或名称（CreatureID / name）',
-    text: '台词（Text）',
-    comment: '备注（comment）',
+    creature: FoxyDefaults.filtersCreatureTextCreatureidName,
+    text: FoxyDefaults.filtersCreatureTextText,
+    comment: FoxyDefaults.filtersCreatureTextComment,
   ),
 );
 
@@ -37,11 +39,13 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -65,17 +69,17 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
     return [
       FoxyStringInput(
         controller: viewModel.creatureController,
-        placeholder: _module.filters.creature,
+        placeholder: context.t.metadata(_module.filters.creature),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: _module.filters.text,
+        placeholder: context.t.metadata(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: _module.filters.comment,
+        placeholder: context.t.metadata(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -94,12 +98,12 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '生物 ID',
+            label: context.t.modules.creatureText.columns.biologicalId,
             width: 120,
             cell: (_, item) => Text(item.creatureId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '生物名称',
+            label: context.t.modules.creatureText.columns.biologicalName,
             width: 180,
             cell: (_, item) => Text(
               item.displayCreatureName.isNotEmpty
@@ -110,7 +114,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '组 ID',
+            label: context.t.modules.creatureText.columns.groupId,
             width: 120,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
@@ -120,17 +124,19 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '聊天类型',
+            label: context.t.modules.creatureText.columns.chatType,
             width: 140,
-            cell: (_, item) => Text(
-              CreatureTextConstants.chatTypes[item.type] ??
-                  item.type.toString(),
+            cell: (context, item) => Text(
+              context.t.definition(
+                CreatureTextConstants.chatTypes[item.type] ??
+                    item.type.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '台词文本',
+            label: context.t.modules.creatureText.columns.lineText,
             cell: (_, item) => Text(
               item.displayText,
               maxLines: 1,
@@ -138,7 +144,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '备注',
+            label: context.t.modules.creatureText.columns.comment,
             width: 200,
             cell: (_, item) => Text(
               item.comment,

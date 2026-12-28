@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_npc_vendor_li
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -28,6 +29,9 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +69,14 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '事件编号',
+              label: context.t.modules.gameEvent.fields.eventEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.eventEntryController,
                 placeholder: 'eventEntry',
               ),
             ),
             FoxyFormItem(
-              label: '商人 GUID',
+              label: context.t.modules.gameEvent.fields.guid3,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creature,
                 controller: viewModel.guidController,
@@ -80,7 +84,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
               ),
             ),
             FoxyFormItem(
-              label: '商品排序',
+              label: context.t.modules.gameEvent.fields.slot,
               child: FoxyNumberInput<int>(
                 controller: viewModel.slotController,
                 placeholder: 'slot',
@@ -91,7 +95,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '出售物品',
+              label: context.t.modules.gameEvent.fields.item,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.itemTemplate,
                 controller: viewModel.itemController,
@@ -99,14 +103,14 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
               ),
             ),
             FoxyFormItem(
-              label: '库存上限',
+              label: context.t.modules.gameEvent.fields.maxcount,
               child: FoxyNumberInput<int>(
                 controller: viewModel.maxcountController,
                 placeholder: 'maxcount',
               ),
             ),
             FoxyFormItem(
-              label: '补货间隔(s)',
+              label: context.t.modules.gameEvent.fields.incrtime,
               child: FoxyNumberInput<int>(
                 controller: viewModel.incrtimeController,
                 placeholder: 'incrtime',
@@ -117,7 +121,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '购买条件 ID',
+              label: context.t.modules.gameEvent.fields.extendedCost,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.itemExtendedCost,
                 controller: viewModel.extendedCostController,
@@ -144,12 +148,12 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '商人 GUID',
+            label: context.t.modules.gameEvent.columns.businessmanGuid,
             width: 120,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '商人名称',
+            label: context.t.modules.gameEvent.columns.nameOfBusinessman,
             width: 180,
             cell: (_, item) => Text(
               item.creatureName.isEmpty ? '-' : item.creatureName,
@@ -158,7 +162,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '物品',
+            label: context.t.modules.gameEvent.columns.item,
             cell: (_, item) => Text(
               item.itemName.isNotEmpty
                   ? '${item.itemName} (#${item.item})'
@@ -168,13 +172,16 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '库存上限',
+            label: context.t.modules.gameEvent.columns.inventoryCeiling,
             width: 120,
-            cell: (_, item) =>
-                Text(item.maxcount == 0 ? '无限' : item.maxcount.toString()),
+            cell: (_, item) => Text(
+              item.maxcount == 0
+                  ? context.t.modules.gameEvent.unlimited
+                  : item.maxcount.toString(),
+            ),
           ),
           FoxyTableColumn.fixed(
-            label: '购买条件 ID',
+            label: context.t.modules.gameEvent.columns.conditionsOfPurchaseId,
             width: 120,
             cell: (_, item) => Text(
               item.extendedCost == 0 ? '-' : item.extendedCost.toString(),
@@ -212,7 +219,9 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -223,7 +232,9 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -231,7 +242,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增事件商品',
+        title: context.t.modules.gameEvent.titles.newEventCommodity,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -247,7 +258,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑事件商品',
+        title: context.t.modules.gameEvent.titles.editEventCommodities,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

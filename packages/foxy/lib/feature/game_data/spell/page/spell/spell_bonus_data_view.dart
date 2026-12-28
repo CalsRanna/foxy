@@ -4,6 +4,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -40,19 +41,19 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '法术加成',
+                  title: context.t.modules.spell.titles.addMagic,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '编号',
+                          label: context.t.modules.spell.fields.entry,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.entryController,
                             placeholder: 'entry',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '备注',
+                          label: context.t.modules.spell.fields.comments,
                           child: FoxyStringInput(
                             controller: viewModel.commentsController,
                             placeholder: 'comments',
@@ -63,28 +64,28 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '直接法强系数',
+                          label: context.t.modules.spell.fields.directBonus,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.directBonusController,
                             placeholder: 'direct_bonus',
                           ),
                         ),
                         FoxyFormItem(
-                          label: 'DOT 法强系数',
+                          label: context.t.modules.spell.fields.dotBonus,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.dotBonusController,
                             placeholder: 'dot_bonus',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '直接攻强系数',
+                          label: context.t.modules.spell.fields.apBonus,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.apBonusController,
                             placeholder: 'ap_bonus',
                           ),
                         ),
                         FoxyFormItem(
-                          label: 'DOT 攻强系数',
+                          label: context.t.modules.spell.fields.apDotBonus,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.apDotBonusController,
                             placeholder: 'ap_dot_bonus',
@@ -127,7 +128,9 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
       await viewModel.initSignals(linkKey: widget.spellId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

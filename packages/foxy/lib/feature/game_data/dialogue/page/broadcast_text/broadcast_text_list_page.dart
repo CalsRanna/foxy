@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/dialogue/view_model/broadcast_text_list_v
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,7 +19,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.broadcastText,
   entity: BroadcastTextEntity,
-  filters: (id: '编号（ID）', text: '文本（MaleText / FemaleText）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    text: FoxyDefaults.filtersBroadcastTextMaletextFemaletext,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: _module.filters.text,
+        placeholder: context.t.metadata(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,22 +93,24 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '语言',
+            label: context.t.modules.broadcastText.columns.language,
             width: 140,
-            cell: (_, item) => Text(
-              GossipMenuOptionConstants.npcTextLanguages[item.languageId] ??
-                  item.languageId.toString(),
+            cell: (context, item) => Text(
+              context.t.definition(
+                GossipMenuOptionConstants.npcTextLanguages[item.languageId] ??
+                    item.languageId.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '男性文本',
+            label: context.t.modules.broadcastText.columns.maleText,
             cell: (_, item) => Text(
               item.displayMaleText,
               maxLines: 1,
@@ -109,7 +118,7 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '女性文本',
+            label: context.t.modules.broadcastText.columns.femaleText,
             cell: (_, item) => Text(
               item.displayFemaleText,
               maxLines: 1,

@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -30,6 +31,9 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -69,21 +73,21 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.skillLine.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '技能线',
+              label: context.t.modules.skillLine.fields.skillLine,
               child: FoxyNumberInput<int>(
                 controller: viewModel.skillLineController,
                 placeholder: 'SkillLine',
               ),
             ),
             FoxyFormItem(
-              label: '法术',
+              label: context.t.modules.skillLine.fields.spell,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellController,
@@ -95,23 +99,23 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '获得方式',
+              label: context.t.modules.skillLine.fields.acquireMethod,
               child: FoxyEnumPicker<int>(
-                title: '获得方式',
+                title: context.t.modules.skillLine.fields.acquireMethod,
                 controller: viewModel.acquireMethodController,
                 options: SkillLineConstants.skillAcquireMethodOptions,
                 placeholder: 'AcquireMethod',
               ),
             ),
             FoxyFormItem(
-              label: '最低技能等级',
+              label: context.t.modules.skillLine.fields.minSkillLineRank,
               child: FoxyNumberInput<int>(
                 placeholder: 'MinSkillLineRank',
                 controller: viewModel.minSkillLineRankController,
               ),
             ),
             FoxyFormItem(
-              label: '取代法术',
+              label: context.t.modules.skillLine.fields.supercededBySpell,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.supercededBySpellController,
@@ -123,20 +127,20 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '种族掩码',
+              label: context.t.modules.skillLine.fields.raceMask,
               child: FoxyFlagPicker(
                 controller: viewModel.raceMaskController,
                 flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                title: '种族掩码',
+                title: context.t.modules.skillLine.fields.raceMask,
                 placeholder: 'RaceMask',
               ),
             ),
             FoxyFormItem(
-              label: '职业掩码',
+              label: context.t.modules.skillLine.fields.classMask,
               child: FoxyFlagPicker(
                 controller: viewModel.classMaskController,
                 flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                title: '职业掩码',
+                title: context.t.modules.skillLine.fields.classMask,
                 placeholder: 'ClassMask',
               ),
             ),
@@ -145,37 +149,41 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '排除种族',
+              label: context.t.modules.skillLine.fields.excludeRace,
               child: FoxyFlagPicker(
                 controller: viewModel.excludeRaceController,
                 flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                title: '排除种族',
+                title: context.t.modules.skillLine.fields.excludeRace,
                 placeholder: 'ExcludeRace',
               ),
             ),
             FoxyFormItem(
-              label: '排除职业',
+              label: context.t.modules.skillLine.fields.excludeClass,
               child: FoxyFlagPicker(
                 controller: viewModel.excludeClassController,
                 flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                title: '排除职业',
+                title: context.t.modules.skillLine.fields.excludeClass,
                 placeholder: 'ExcludeClass',
               ),
             ),
           ],
         ),
-        FoxyDialog.sectionTitle(context, '等级上限与点数'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.skillLine.levelCapsAndPoints,
+        ),
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '变绿技能等级',
+              label: context.t.modules.skillLine.fields.trivialSkillLineRankLow,
               child: FoxyNumberInput<int>(
                 placeholder: 'TrivialSkillLineRankLow',
                 controller: viewModel.trivialSkillLineRankLowController,
               ),
             ),
             FoxyFormItem(
-              label: '变灰技能等级',
+              label:
+                  context.t.modules.skillLine.fields.trivialSkillLineRankHigh,
               child: FoxyNumberInput<int>(
                 placeholder: 'TrivialSkillLineRankHigh',
                 controller: viewModel.trivialSkillLineRankHighController,
@@ -186,14 +194,14 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '角色点数 0',
+              label: context.t.modules.skillLine.fields.characterPoints0,
               child: FoxyNumberInput<int>(
                 placeholder: 'CharacterPoints0',
                 controller: viewModel.characterPoints0Controller,
               ),
             ),
             FoxyFormItem(
-              label: '角色点数 1',
+              label: context.t.modules.skillLine.fields.characterPoints1,
               child: FoxyNumberInput<int>(
                 placeholder: 'CharacterPoints1',
                 controller: viewModel.characterPoints1Controller,
@@ -219,33 +227,35 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '获得方式',
+            label: context.t.modules.skillLine.columns.access,
             width: 120,
             cell: (_, item) => Text(
-              SkillLineConstants.skillAcquireMethodOptions[item
-                      .acquireMethod] ??
-                  item.acquireMethod.toString(),
+              context.t.definition(
+                SkillLineConstants.skillAcquireMethodOptions[item
+                        .acquireMethod] ??
+                    item.acquireMethod.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '最低技能等级',
+            label: context.t.modules.skillLine.columns.minimumSkillLevel,
             width: 140,
             cell: (_, item) => Text(item.minSkillLineRank.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '法术',
+            label: context.t.modules.skillLine.columns.spell,
             cell: (_, item) => FoxyIconText(
               iconPath: item.textureFilename,
               name: item.displaySpellName,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.displaySpellDescription,
               maxLines: 1,
@@ -290,7 +300,9 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -301,7 +313,9 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -309,7 +323,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增关联法术',
+        title: context.t.modules.skillLine.titles.addAssociationTrick,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -325,7 +339,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑关联法术',
+        title: context.t.modules.skillLine.titles.editAssociation,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

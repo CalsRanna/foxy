@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/quest/entity/quest_faction_reward_entity.
 import 'package:foxy/feature/game_data/quest/view_model/quest_faction_reward_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -15,7 +17,7 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.questFactionReward,
   entity: QuestFactionRewardEntity,
-  filters: (id: '编号（ID）'),
+  filters: (id: FoxyDefaults.filtersBroadcastTextId),
 );
 
 @RoutePage()
@@ -33,11 +35,13 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,7 +65,7 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -82,48 +86,98 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
         rows: rewards,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 0',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId0,
             cell: (_, item) => Text(item.difficulty0.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 1',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId1,
             cell: (_, item) => Text(item.difficulty1.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 2',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId2,
             cell: (_, item) => Text(item.difficulty2.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 3',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId3,
             cell: (_, item) => Text(item.difficulty3.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 4',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId4,
             cell: (_, item) => Text(item.difficulty4.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 5',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId5,
             cell: (_, item) => Text(item.difficulty5.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 6',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId6,
             cell: (_, item) => Text(item.difficulty6.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 7',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId7,
             cell: (_, item) => Text(item.difficulty7.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 8',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId8,
             cell: (_, item) => Text(item.difficulty8.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 9',
+            label: context
+                .t
+                .modules
+                .questFactionReward
+                .columns
+                .conditionDifficultyId9,
             cell: (_, item) => Text(item.difficulty9.toString()),
           ),
         ],

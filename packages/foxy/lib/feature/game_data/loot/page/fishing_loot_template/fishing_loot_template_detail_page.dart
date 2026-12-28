@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.
 import 'package:foxy/feature/game_data/loot/page/fishing_loot_template/fishing_loot_template_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/fishing_loot_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -36,11 +37,11 @@ class _FishingLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.fishingLootTemplate.detailLabel,
+          title: RouterMenu.fishingLootTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [FishingLootTemplateView(viewModel: viewModel)],
           ),
         );
@@ -70,7 +71,9 @@ class _FishingLootTemplateDetailPageState
       }
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/item/entity/scaling_stat_distribution_ent
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_distribution_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -16,7 +18,7 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.scalingStatDistribution,
   entity: ScalingStatDistributionEntity,
-  filters: (id: '编号（ID）'),
+  filters: (id: FoxyDefaults.filtersBroadcastTextId),
 );
 
 @RoutePage()
@@ -35,11 +37,13 @@ class _ScalingStatDistributionListPageState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -85,7 +89,7 @@ class _ScalingStatDistributionListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -170,12 +174,17 @@ class _ScalingStatDistributionListPageState
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '属性分布',
+            label: context
+                .t
+                .modules
+                .scalingStatDistribution
+                .columns
+                .propertiesDistribution,
             cell: (context, item) => LayoutBuilder(
               builder: (context, constraints) =>
                   _buildStatBadges(item, constraints.maxWidth),
@@ -213,5 +222,5 @@ class _ScalingStatDistributionListPageState
   }
 
   String _statLabel(int statId, int bonus) =>
-      '${ScalingStatDistributionConstants.scalingStatDistributionStatOptions[statId] ?? statId}($bonus)';
+      '${context.t.definition(ScalingStatDistributionConstants.scalingStatDistributionStatOptions[statId] ?? statId.toString())}($bonus)';
 }

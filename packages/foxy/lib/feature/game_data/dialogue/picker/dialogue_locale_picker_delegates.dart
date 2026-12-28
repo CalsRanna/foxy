@@ -83,10 +83,13 @@ class DialogueLocalePickerDelegates {
 
   late final _broadcastTextFemaleText = _broadcastTextField(
     'femaleText',
-    '女性文本',
+    FoxyDefaults.metadataBroadcastTextFemaleText,
   );
 
-  late final _broadcastTextMaleText = _broadcastTextField('maleText', '男性文本');
+  late final _broadcastTextMaleText = _broadcastTextField(
+    'maleText',
+    FoxyDefaults.metadataBroadcastTextMaleText,
+  );
 
   late final _dbcEmotesTextDataText =
       DbcLocaleFieldEditorDelegate.forRepository(
@@ -99,7 +102,10 @@ class DialogueLocalePickerDelegates {
 
   late final _gossipMenuOptionBoxText = CompositeKeyLocaleEditorDelegate(
     fields: ['locale', 'boxText'],
-    fieldLabels: ['语言', '确认文本'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataDialoguePickerConfirmText,
+    ],
     onLoad: (key) =>
         _loadGossipMenuOptionLocaleRows(key as GossipMenuOptionKey),
     onSave: (key, changes) => _saveGossipMenuOptionLocaleField(
@@ -111,7 +117,10 @@ class DialogueLocalePickerDelegates {
 
   late final _gossipMenuOptionOptionText = CompositeKeyLocaleEditorDelegate(
     fields: ['locale', 'optionText'],
-    fieldLabels: ['语言', '选项文本'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataGossipMenuOptionOptionText,
+    ],
     onLoad: (key) =>
         _loadGossipMenuOptionLocaleRows(key as GossipMenuOptionKey),
     onSave: (key, changes) => _saveGossipMenuOptionLocaleField(
@@ -121,41 +130,92 @@ class DialogueLocalePickerDelegates {
     ),
   );
 
-  late final _npcTextText00 = _npcTextField('text00', '文本0-0');
+  late final _npcTextText00 = _npcTextField(
+    'text00',
+    FoxyDefaults.metadataDialoguePickerValue0,
+  );
 
-  late final _npcTextText01 = _npcTextField('text01', '文本0-1');
+  late final _npcTextText01 = _npcTextField(
+    'text01',
+    FoxyDefaults.metadataDialoguePickerValue1,
+  );
 
-  late final _npcTextText10 = _npcTextField('text10', '文本1-0');
+  late final _npcTextText10 = _npcTextField(
+    'text10',
+    FoxyDefaults.metadataDialoguePickerValue02,
+  );
 
-  late final _npcTextText11 = _npcTextField('text11', '文本1-1');
+  late final _npcTextText11 = _npcTextField(
+    'text11',
+    FoxyDefaults.metadataDialoguePickerValue12,
+  );
 
-  late final _npcTextText20 = _npcTextField('text20', '文本2-0');
+  late final _npcTextText20 = _npcTextField(
+    'text20',
+    FoxyDefaults.metadataDialoguePickerValue03,
+  );
 
-  late final _npcTextText21 = _npcTextField('text21', '文本2-1');
+  late final _npcTextText21 = _npcTextField(
+    'text21',
+    FoxyDefaults.metadataDialoguePickerValue13,
+  );
 
-  late final _npcTextText30 = _npcTextField('text30', '文本3-0');
+  late final _npcTextText30 = _npcTextField(
+    'text30',
+    FoxyDefaults.metadataDialoguePickerValue04,
+  );
 
-  late final _npcTextText31 = _npcTextField('text31', '文本3-1');
+  late final _npcTextText31 = _npcTextField(
+    'text31',
+    FoxyDefaults.metadataDialoguePickerValue14,
+  );
 
-  late final _npcTextText40 = _npcTextField('text40', '文本4-0');
+  late final _npcTextText40 = _npcTextField(
+    'text40',
+    FoxyDefaults.metadataDialoguePickerValue05,
+  );
 
-  late final _npcTextText41 = _npcTextField('text41', '文本4-1');
+  late final _npcTextText41 = _npcTextField(
+    'text41',
+    FoxyDefaults.metadataDialoguePickerValue15,
+  );
 
-  late final _npcTextText50 = _npcTextField('text50', '文本5-0');
+  late final _npcTextText50 = _npcTextField(
+    'text50',
+    FoxyDefaults.metadataDialoguePickerValue06,
+  );
 
-  late final _npcTextText51 = _npcTextField('text51', '文本5-1');
+  late final _npcTextText51 = _npcTextField(
+    'text51',
+    FoxyDefaults.metadataDialoguePickerValue16,
+  );
 
-  late final _npcTextText60 = _npcTextField('text60', '文本6-0');
+  late final _npcTextText60 = _npcTextField(
+    'text60',
+    FoxyDefaults.metadataDialoguePickerValue07,
+  );
 
-  late final _npcTextText61 = _npcTextField('text61', '文本6-1');
+  late final _npcTextText61 = _npcTextField(
+    'text61',
+    FoxyDefaults.metadataDialoguePickerValue17,
+  );
 
-  late final _npcTextText70 = _npcTextField('text70', '文本7-0');
+  late final _npcTextText70 = _npcTextField(
+    'text70',
+    FoxyDefaults.metadataDialoguePickerValue08,
+  );
 
-  late final _npcTextText71 = _npcTextField('text71', '文本7-1');
+  late final _npcTextText71 = _npcTextField(
+    'text71',
+    FoxyDefaults.metadataDialoguePickerValue18,
+  );
 
   late final _pageTextText = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'text'],
-    fieldLabels: ['语言', '文本'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataDialoguePickerText2,
+    ],
     onLoad: _loadPageTextLocaleRows,
     onSave: (entry, changes) async {
       final repo = GetIt.instance.get<PageTextLocaleRepository>();
@@ -208,7 +268,7 @@ class DialogueLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: ['语言', label],
+      fieldLabels: [FoxyDefaults.metadataCreatureTextLanguage, label],
       onLoad: _loadBroadcastTextLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<BroadcastTextLocaleRepository>();
@@ -404,7 +464,7 @@ class DialogueLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: ['语言', label],
+      fieldLabels: [FoxyDefaults.metadataCreatureTextLanguage, label],
       onLoad: _loadNpcTextLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<NpcTextLocaleRepository>();

@@ -11,6 +11,7 @@ import 'package:foxy/feature/game_data/spell/page/spell/spell_rank_view.dart';
 import 'package:foxy/feature/game_data/spell/page/spell/spell_view.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -46,18 +47,18 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
             : (spell.nameLangZhCN.isNotEmpty
                   ? spell.nameLangZhCN
                   : spell.nameLangEnUS);
-        const tabs = [
-          Text('基本信息'),
-          Text('加成系数'),
-          Text('自定义属性'),
-          Text('触发配置'),
-          Text('区域施法条件'),
-          Text('关联法术'),
-          Text('法术等阶'),
-          Text('法术掉落'),
+        final tabs = [
+          Text(context.t.common.basicInfo),
+          Text(context.t.tabs.bonusCoefficients),
+          Text(context.t.tabs.customAttributes),
+          Text(context.t.tabs.procSettings),
+          Text(context.t.tabs.areaRequirements),
+          Text(context.t.tabs.linkedSpells),
+          Text(context.t.tabs.spellRanks),
+          Text(context.t.tabs.spellLoot),
         ];
         return FoxyDetailPageLayout(
-          title: RouterMenu.spell.detailLabel,
+          title: RouterMenu.spell.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
@@ -77,7 +78,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -101,7 +102,9 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
       await viewModel.initSignals(key: widget.spellKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

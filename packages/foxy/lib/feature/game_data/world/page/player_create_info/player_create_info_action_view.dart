@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/world/view_model/player_create_info_actio
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -32,6 +33,9 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +105,9 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
   Widget _buildDialog(BuildContext dialogContext, {required bool isEditing}) {
     return FoxyFormDialog(
       tableName: viewModel.formTableName,
-      title: isEditing ? '编辑动作' : '新增动作',
+      title: isEditing
+          ? context.t.modules.playerCreateInfo.titles.editActions
+          : context.t.modules.playerCreateInfo.titles.addAction,
       actions: FoxyFormDialog.saveActions(
         context: dialogContext,
         submitting: viewModel.submitting,
@@ -115,25 +121,25 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
           FoxyFormRow.dialog(
             children: [
               FoxyFormItem(
-                label: '种族',
+                label: context.t.modules.playerCreateInfo.fields.race,
                 child: FoxyEnumPicker<int>(
-                  title: '种族',
+                  title: context.t.modules.playerCreateInfo.fields.race,
                   controller: viewModel.raceController,
                   options: PlayerCreateInfoConstants.playerRaceOptions,
                   placeholder: 'race',
                 ),
               ),
               FoxyFormItem(
-                label: '职业',
+                label: context.t.modules.playerCreateInfo.fields.labelClass,
                 child: FoxyEnumPicker<int>(
-                  title: '职业',
+                  title: context.t.modules.playerCreateInfo.fields.labelClass,
                   controller: viewModel.classController,
                   options: PlayerCreateInfoConstants.playerClassOptions,
                   placeholder: 'class',
                 ),
               ),
               FoxyFormItem(
-                label: '按钮',
+                label: context.t.modules.playerCreateInfo.fields.button,
                 child: FoxyNumberInput<int>(
                   placeholder: 'button',
                   controller: viewModel.buttonController,
@@ -144,9 +150,9 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
           FoxyFormRow.dialog(
             children: [
               FoxyFormItem(
-                label: '类型',
+                label: context.t.modules.playerCreateInfo.fields.type,
                 child: FoxyEnumPicker<int>(
-                  title: '类型',
+                  title: context.t.modules.playerCreateInfo.fields.type,
                   controller: viewModel.typeController,
                   options:
                       PlayerCreateInfoConstants.playerActionButtonTypeOptions,
@@ -154,7 +160,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
                 ),
               ),
               FoxyFormItem(
-                label: '动作',
+                label: context.t.modules.playerCreateInfo.fields.actions,
                 child: SignalBuilder(builder: (_) => _buildActionInput()),
               ),
             ],
@@ -173,16 +179,16 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
       rows: actions,
       columns: [
         FoxyTableColumn.fixed(
-          label: '按钮',
+          label: context.t.modules.playerCreateInfo.columns.button,
           width: 120,
           cell: (_, item) => Text(item.button.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '类型',
-          cell: (_, item) => Text(item.typeLabel),
+          label: context.t.modules.playerCreateInfo.columns.type,
+          cell: (_, item) => Text(context.t.definition(item.typeLabel)),
         ),
         FoxyTableColumn.flex(
-          label: '动作',
+          label: context.t.modules.playerCreateInfo.columns.actions,
           cell: (_, item) => Text(item.actionLabel),
         ),
       ],
@@ -216,7 +222,9 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -227,7 +235,9 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;

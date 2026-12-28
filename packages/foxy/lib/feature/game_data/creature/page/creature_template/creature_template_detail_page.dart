@@ -24,6 +24,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_template_det
 import 'package:foxy/feature/game_data/quest/page/quest_template/entity_quest_relation_view.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -58,15 +59,32 @@ class CreatureTemplateDetailPage extends StatefulWidget {
 
   static Map<int, String> disabledTabTooltips(
     int? entry, {
+    FoxyTexts? texts,
     required int pathId,
     CreatureTemplateEntity? template,
   }) {
     if (entry == null || entry <= 0) return const {};
     return {
-      if (pathId <= 0) 2: '请先在「附加属性」中配置路径编号',
-      if ((template?.lootId ?? 0) <= 0) 12: '请先在「基本信息」中配置击杀掉落模板',
-      if ((template?.pickpocketLoot ?? 0) <= 0) 13: '请先在「基本信息」中配置偷窃掉落模板',
-      if ((template?.skinLoot ?? 0) <= 0) 14: '请先在「基本信息」中配置剥皮掉落模板',
+      if (pathId <= 0)
+        2: (texts ?? FoxyTexts.chinese)
+            .modules
+            .creatureTemplate
+            .disabledTabTooltips,
+      if ((template?.lootId ?? 0) <= 0)
+        12: (texts ?? FoxyTexts.chinese)
+            .modules
+            .creatureTemplate
+            .disabledTabTooltips2,
+      if ((template?.pickpocketLoot ?? 0) <= 0)
+        13: (texts ?? FoxyTexts.chinese)
+            .modules
+            .creatureTemplate
+            .disabledTabTooltips3,
+      if ((template?.skinLoot ?? 0) <= 0)
+        14: (texts ?? FoxyTexts.chinese)
+            .modules
+            .creatureTemplate
+            .disabledTabTooltips4,
     };
   }
 }
@@ -82,27 +100,30 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
   ReadonlySignal<String?> get dialogError => addon.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => addon.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
-    const tabs = [
-      Text('基本信息'),
-      Text('附加属性'),
-      Text('路径点'),
-      Text('外观模型'),
-      Text('移动方式'),
-      Text('击杀声望'),
-      Text('抗性'),
-      Text('生物法术'),
-      Text('装备模板'),
-      Text('任务物品'),
-      Text('商人'),
-      Text('训练师'),
-      Text('击杀掉落'),
-      Text('偷窃掉落'),
-      Text('剥皮掉落'),
-      Text('生物台词'),
-      Text('SmartAI 脚本'),
-      Text('关联任务'),
-      Text('刷新实例'),
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.addon),
+      Text(context.t.tabs.waypoints),
+      Text(context.t.tabs.models),
+      Text(context.t.tabs.movement),
+      Text(context.t.tabs.killReputation),
+      Text(context.t.tabs.resistances),
+      Text(context.t.tabs.creatureSpells),
+      Text(context.t.tabs.equipment),
+      Text(context.t.tabs.questItems),
+      Text(context.t.tabs.vendor),
+      Text(context.t.tabs.trainer),
+      Text(context.t.tabs.killLoot),
+      Text(context.t.tabs.pickpocketingLoot),
+      Text(context.t.tabs.skinningLoot),
+      Text(context.t.tabs.creatureText),
+      Text(context.t.tabs.smartaiScripts),
+      Text(context.t.tabs.linkedQuests),
+      Text(context.t.tabs.spawns),
     ];
     return SignalBuilder(
       builder: (_) {
@@ -113,7 +134,7 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
         final template = viewModel.entity.value;
         final creatureId = key ?? 0;
         return FoxyDetailPageLayout(
-          title: RouterMenu.creatureTemplate.detailLabel,
+          title: RouterMenu.creatureTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
@@ -163,9 +184,10 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
               pathId: pathId,
               template: template,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
             disabledTooltips: CreatureTemplateDetailPage.disabledTabTooltips(
               key,
+              texts: context.t,
               pathId: pathId,
               template: template,
             ),
@@ -197,7 +219,9 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
       await viewModel.initSignals(key: widget.creatureTemplateKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

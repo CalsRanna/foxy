@@ -4,6 +4,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction_template/dbc_faction_template_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -37,14 +38,14 @@ class _DbcFactionTemplateDetailPageState
         final entity = viewModel.entity.value;
         final recordName = entity == null || entity.faction == 0
             ? null
-            : '阵营 #${entity.faction}';
+            : context.t.modules.dbcFactionTemplate.array('${entity.faction}');
         return FoxyDetailPageLayout(
-          title: RouterMenu.dbcFactionTemplate.detailLabel,
+          title: RouterMenu.dbcFactionTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [DbcFactionTemplateView(viewModel: viewModel)],
           ),
         );
@@ -75,7 +76,9 @@ class _DbcFactionTemplateDetailPageState
       }
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

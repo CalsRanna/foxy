@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/item/view_model/glyph_property_list_view_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,7 +19,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.glyphProperty,
   entity: GlyphPropertyEntity,
-  filters: (id: '编号（ID）', spellName: '法术名称（SpellID）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    spellName: FoxyDefaults.filtersGlyphPropertySpellid,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.spellNameController,
-        placeholder: _module.filters.spellName,
+        placeholder: context.t.metadata(_module.filters.spellName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,19 +93,19 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '法术',
+            label: context.t.modules.glyphProperty.columns.spell,
             cell: (_, item) => FoxyIconText(
               iconPath: item.textureFilename,
               name: item.displaySpellName.isEmpty ? '-' : item.displaySpellName,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '法术描述',
+            label: context.t.modules.glyphProperty.columns.magicDescription,
             cell: (_, item) => Text(
               item.displaySpellDescription,
               maxLines: 1,
@@ -106,12 +113,14 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '雕文类型',
+            label: context.t.modules.glyphProperty.columns.sculptureType,
             width: 120,
             cell: (_, item) => Text(
-              GlyphPropertyConstants.glyphPropertySlotTypeOptions[item
-                      .glyphSlotFlags] ??
-                  item.glyphSlotFlags.toString(),
+              context.t.definition(
+                GlyphPropertyConstants.glyphPropertySlotTypeOptions[item
+                        .glyphSlotFlags] ??
+                    item.glyphSlotFlags.toString(),
+              ),
             ),
           ),
         ],

@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
 import 'package:foxy/feature/game_data/rule/view_model/condition_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,8 +18,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.condition,
   entity: ConditionEntity,
   filters: (
-    sourceTypeOrReferenceId: '来源类型（SourceTypeOrReferenceId）',
-    sourceEntry: '来源编号（SourceEntry）',
+    sourceTypeOrReferenceId:
+        FoxyDefaults.filtersConditionSourcetypeorreferenceid,
+    sourceEntry: FoxyDefaults.filtersConditionSourceentry,
   ),
 );
 
@@ -35,11 +38,13 @@ class _ConditionListPageState extends State<ConditionListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -63,12 +68,14 @@ class _ConditionListPageState extends State<ConditionListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.sourceTypeOrReferenceIdController,
-        placeholder: _module.filters.sourceTypeOrReferenceId,
+        placeholder: context.t.metadata(
+          _module.filters.sourceTypeOrReferenceId,
+        ),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.sourceEntryController,
-        placeholder: _module.filters.sourceEntry,
+        placeholder: context.t.metadata(_module.filters.sourceEntry),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -87,24 +94,26 @@ class _ConditionListPageState extends State<ConditionListPage>
         rows: conditions,
         columns: [
           FoxyTableColumn.fixed(
-            label: '来源条目',
+            label: context.t.modules.condition.columns.sourceEntry,
             width: 120,
             cell: (_, condition) => Text(condition.sourceEntry.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '来源类型',
-            cell: (_, condition) => Text(condition.sourceTypeLabel),
+            label: context.t.modules.condition.columns.sourceType,
+            cell: (_, condition) => Text(condition.sourceTypeText(context.t)),
           ),
           FoxyTableColumn.flex(
-            label: '条件类型',
-            cell: (_, condition) => Text(condition.conditionTypeLabel),
+            label: context.t.modules.condition.columns.condition,
+            cell: (_, condition) =>
+                Text(condition.conditionTypeText(context.t)),
           ),
           FoxyTableColumn.flex(
-            label: '参数1',
-            cell: (_, condition) => Text(condition.conditionValue1Label),
+            label: context.t.modules.condition.columns.parameters1,
+            cell: (_, condition) =>
+                Text(condition.conditionValue1Text(context.t)),
           ),
           FoxyTableColumn.flex(
-            label: '说明',
+            label: context.t.modules.condition.columns.annotations,
             cell: (_, condition) => Text(
               condition.comment,
               maxLines: 1,

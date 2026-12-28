@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_de
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -32,7 +33,7 @@ class CreatureAddonView extends StatelessWidget {
             spacing: FoxyTheme.spacingLg,
             children: [
               FoxyFormSection(
-                title: '基本信息',
+                title: context.t.common.basicInfo,
                 children: [
                   FoxyFormRow.detail(
                     children: [
@@ -44,7 +45,7 @@ class CreatureAddonView extends StatelessWidget {
                         ),
                       ),
                       FoxyFormItem(
-                        label: '路径编号',
+                        label: context.t.modules.creature.fields.pathId,
                         child: FoxyEntityPicker(
                           delegate: CreatureEntityPickerDelegates.waypointData,
                           controller: viewModel.pathIdController,
@@ -52,7 +53,7 @@ class CreatureAddonView extends StatelessWidget {
                         ),
                       ),
                       FoxyFormItem(
-                        label: '坐骑编号',
+                        label: context.t.modules.creature.fields.mount,
                         child: FoxyEntityPicker(
                           delegate:
                               CreatureEntityPickerDelegates.creatureDisplayInfo,
@@ -61,7 +62,7 @@ class CreatureAddonView extends StatelessWidget {
                         ),
                       ),
                       FoxyFormItem(
-                        label: '表情',
+                        label: context.t.modules.creature.fields.emote,
                         child: FoxyEntityPicker(
                           delegate: DialogueEntityPickerDelegates.dbcEmote,
                           controller: viewModel.emoteController,
@@ -73,9 +74,19 @@ class CreatureAddonView extends StatelessWidget {
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: '可见距离类型',
+                        label: context
+                            .t
+                            .modules
+                            .creature
+                            .fields
+                            .visibilityDistanceType,
                         child: FoxyEnumPicker<int>(
-                          title: '可见距离类型',
+                          title: context
+                              .t
+                              .modules
+                              .creature
+                              .fields
+                              .visibilityDistanceType,
                           controller:
                               viewModel.visibilityDistanceTypeController,
                           options: CreatureEnums.visibilityDistanceTypeOptions,
@@ -87,26 +98,26 @@ class CreatureAddonView extends StatelessWidget {
                 ],
               ),
               FoxyFormSection(
-                title: '覆盖数据',
+                title: context.t.modules.creature.titles.overwriteData,
                 children: [
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: '姿态覆盖',
+                        label: context.t.modules.creature.fields.bytes1,
                         child: FoxyNumberInput<int>(
                           controller: viewModel.bytes1Controller,
                           placeholder: 'bytes1',
                         ),
                       ),
                       FoxyFormItem(
-                        label: '武器收纳覆盖',
+                        label: context.t.modules.creature.fields.bytes2,
                         child: FoxyNumberInput<int>(
                           controller: viewModel.bytes2Controller,
                           placeholder: 'bytes2',
                         ),
                       ),
                       FoxyFormItem(
-                        label: '光环列表',
+                        label: context.t.modules.creature.fields.auras,
                         child: FoxyStringInput(
                           controller: viewModel.aurasController,
                           placeholder: 'auras',

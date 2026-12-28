@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -27,31 +28,31 @@ class DbcFactionTemplateView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildBasicSection(),
-            _buildGroupSection(),
-            _buildEnemiesSection(),
-            _buildFriendsSection(),
+            _buildBasicSection(context),
+            _buildGroupSection(context),
+            _buildEnemiesSection(context),
+            _buildFriendsSection(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.dbcFactionTemplate.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '关联阵营',
+              label: context.t.modules.dbcFactionTemplate.fields.faction,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.factionController,
@@ -59,9 +60,14 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '模板标志',
+              label: context.t.modules.dbcFactionTemplate.fields.flags,
               child: FoxyFlagPicker(
-                title: '阵营模板标志',
+                title: context
+                    .t
+                    .modules
+                    .dbcFactionTemplate
+                    .titles
+                    .arrayTemplateMark,
                 controller: viewModel.flagsController,
                 flags: FactionConstants.factionTemplateFlags,
                 placeholder: 'Flags',
@@ -73,14 +79,14 @@ class DbcFactionTemplateView extends StatelessWidget {
     );
   }
 
-  Widget _buildEnemiesSection() {
+  Widget _buildEnemiesSection(BuildContext context) {
     return FoxyFormSection(
-      title: '显式敌对阵营',
+      title: context.t.modules.dbcFactionTemplate.titles.prominentHostileCamp,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '敌对阵营 0',
+              label: context.t.modules.dbcFactionTemplate.fields.enemies0,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.enemies0Controller,
@@ -88,7 +94,7 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '敌对阵营 1',
+              label: context.t.modules.dbcFactionTemplate.fields.enemies1,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.enemies1Controller,
@@ -96,7 +102,7 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '敌对阵营 2',
+              label: context.t.modules.dbcFactionTemplate.fields.enemies2,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.enemies2Controller,
@@ -104,7 +110,7 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '敌对阵营 3',
+              label: context.t.modules.dbcFactionTemplate.fields.enemies3,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.enemies3Controller,
@@ -117,14 +123,14 @@ class DbcFactionTemplateView extends StatelessWidget {
     );
   }
 
-  Widget _buildFriendsSection() {
+  Widget _buildFriendsSection(BuildContext context) {
     return FoxyFormSection(
-      title: '显式友好阵营',
+      title: context.t.modules.dbcFactionTemplate.titles.prominentFriendlyCamp,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '友好阵营 0',
+              label: context.t.modules.dbcFactionTemplate.fields.friend0,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.friend0Controller,
@@ -132,7 +138,7 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '友好阵营 1',
+              label: context.t.modules.dbcFactionTemplate.fields.friend1,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.friend1Controller,
@@ -140,7 +146,7 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '友好阵营 2',
+              label: context.t.modules.dbcFactionTemplate.fields.friend2,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.friend2Controller,
@@ -148,7 +154,7 @@ class DbcFactionTemplateView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '友好阵营 3',
+              label: context.t.modules.dbcFactionTemplate.fields.friend3,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.friend3Controller,
@@ -161,34 +167,34 @@ class DbcFactionTemplateView extends StatelessWidget {
     );
   }
 
-  Widget _buildGroupSection() {
+  Widget _buildGroupSection(BuildContext context) {
     return FoxyFormSection(
-      title: '阵营分组掩码',
+      title: context.t.modules.dbcFactionTemplate.titles.groupMask,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '所属阵营组',
+              label: context.t.modules.dbcFactionTemplate.fields.factionGroup,
               child: FoxyFlagPicker(
-                title: '所属阵营组',
+                title: context.t.modules.dbcFactionTemplate.fields.factionGroup,
                 controller: viewModel.factionGroupController,
                 flags: FactionConstants.factionMasks,
                 placeholder: 'FactionGroup',
               ),
             ),
             FoxyFormItem(
-              label: '友好阵营组',
+              label: context.t.modules.dbcFactionTemplate.fields.friendGroup,
               child: FoxyFlagPicker(
-                title: '友好阵营组',
+                title: context.t.modules.dbcFactionTemplate.fields.friendGroup,
                 controller: viewModel.friendGroupController,
                 flags: FactionConstants.factionMasks,
                 placeholder: 'FriendGroup',
               ),
             ),
             FoxyFormItem(
-              label: '敌对阵营组',
+              label: context.t.modules.dbcFactionTemplate.fields.enemyGroup,
               child: FoxyFlagPicker(
-                title: '敌对阵营组',
+                title: context.t.modules.dbcFactionTemplate.fields.enemyGroup,
                 controller: viewModel.enemyGroupController,
                 flags: FactionConstants.factionMasks,
                 placeholder: 'EnemyGroup',

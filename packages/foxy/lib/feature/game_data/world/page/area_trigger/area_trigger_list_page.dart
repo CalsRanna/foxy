@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/area_trigger_list_view_m
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.areaTrigger,
   entity: AreaTriggerEntity,
-  filters: (entry: '编号（entry）', map: '地图名称或编号（map）'),
+  filters: (
+    entry: FoxyDefaults.filtersCreatureTemplateEntry,
+    map: FoxyDefaults.filtersAreaTriggerMap,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _AreaTriggerListPageState extends State<AreaTriggerListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _AreaTriggerListPageState extends State<AreaTriggerListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: _module.filters.map,
+        placeholder: context.t.metadata(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,31 +93,31 @@ class _AreaTriggerListPageState extends State<AreaTriggerListPage>
         columns: [
           FoxyTableColumn.fixed(
             width: 120,
-            label: '编号',
+            label: context.t.common.fields.entry,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '地图',
+            label: context.t.modules.areaTrigger.columns.map,
             cell: (_, item) => Text(item.mapName.isEmpty ? '-' : item.mapName),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: 'X 坐标',
+            label: context.t.modules.areaTrigger.columns.xCoordinates,
             cell: (_, item) => Text(item.x.toStringAsFixed(2)),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: 'Y 坐标',
+            label: context.t.modules.areaTrigger.columns.yCoordinates,
             cell: (_, item) => Text(item.y.toStringAsFixed(2)),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: 'Z 坐标',
+            label: context.t.modules.areaTrigger.columns.zCoordinates,
             cell: (_, item) => Text(item.z.toStringAsFixed(2)),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '半径',
+            label: context.t.modules.areaTrigger.columns.radius,
             cell: (_, item) => Text(item.radius.toStringAsFixed(2)),
           ),
         ],

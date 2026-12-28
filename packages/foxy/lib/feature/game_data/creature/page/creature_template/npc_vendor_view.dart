@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/creature/page/creature_template/npc_vendo
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_linked_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -24,6 +25,9 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -76,14 +80,17 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '商品排序',
+            label:
+                context.t.modules.creatureTemplate.columns.sortingCommodities,
             width: 120,
             cell: (_, vendor) => Text(vendor.slot.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '物品或列表',
+            label: context.t.modules.creatureTemplate.columns.itemOrList,
             cell: (context, vendor) {
-              if (vendor.item < 0) return Text(vendor.displayName);
+              if (vendor.item < 0) {
+                return Text(vendor.displayNameFor(context.t));
+              }
               final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
                 vendor.itemQuality,
@@ -96,19 +103,27 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.fixed(
-            label: '库存上限',
+            label: context.t.modules.creatureTemplate.columns.inventoryCeiling,
             width: 120,
-            cell: (_, vendor) =>
-                Text(vendor.maxcount == 0 ? '无限' : vendor.maxcount.toString()),
+            cell: (_, vendor) => Text(
+              vendor.maxcount == 0
+                  ? context.t.modules.creatureTemplate.unlimited
+                  : vendor.maxcount.toString(),
+            ),
           ),
           FoxyTableColumn.fixed(
-            label: '补货间隔(s)',
+            label: context.t.modules.creatureTemplate.columns.value,
             width: 120,
             cell: (_, vendor) =>
                 Text(vendor.incrtime == 0 ? '-' : '${vendor.incrtime}s'),
           ),
           FoxyTableColumn.fixed(
-            label: '购买条件 ID',
+            label: context
+                .t
+                .modules
+                .creatureTemplate
+                .columns
+                .conditionsOfPurchaseId,
             width: 120,
             cell: (_, vendor) => Text(
               vendor.extendedCost == 0 ? '-' : vendor.extendedCost.toString(),
@@ -148,7 +163,9 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -159,7 +176,9 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -167,7 +186,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增商品',
+        title: context.t.modules.creatureTemplate.titles.newCommodities,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -183,7 +202,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑商品',
+        title: context.t.modules.creatureTemplate.titles.editCommodities,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

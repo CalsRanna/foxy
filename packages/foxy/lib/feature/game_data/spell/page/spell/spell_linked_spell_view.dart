@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_linked_spell_linke
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -28,6 +29,9 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '触发法术',
+              label: context.t.modules.spell.fields.spellTrigger,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellTriggerController,
@@ -75,7 +79,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
               ),
             ),
             FoxyFormItem(
-              label: '效果法术',
+              label: context.t.modules.spell.fields.spellEffect,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellEffectController,
@@ -83,9 +87,9 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
               ),
             ),
             FoxyFormItem(
-              label: '类型',
+              label: context.t.modules.spell.fields.type,
               child: FoxyEnumPicker<int>(
-                title: '类型',
+                title: context.t.modules.spell.fields.type,
                 controller: viewModel.typeController,
                 options: SpellEnums.spellLinkedTypeOptions,
                 placeholder: 'type',
@@ -96,7 +100,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '备注',
+              label: context.t.modules.spell.fields.comment,
               child: FoxyStringInput(
                 controller: viewModel.commentController,
                 placeholder: 'comment',
@@ -137,21 +141,21 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '关联法术',
+            label: context.t.modules.spell.columns.linkedSpells,
             width: 120,
             cell: (_, item) => Text(item.spellEffect.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '法术名称',
+            label: context.t.modules.spell.columns.magicName,
             cell: (_, item) => _buildEffectSpellCell(item),
           ),
           FoxyTableColumn.fixed(
-            label: '类型',
+            label: context.t.modules.spell.columns.type,
             width: 120,
-            cell: (_, item) => Text(item.typeLabel),
+            cell: (_, item) => Text(context.t.definition(item.typeLabel)),
           ),
           FoxyTableColumn.flex(
-            label: '备注',
+            label: context.t.modules.spell.columns.comment,
             cell: (_, item) => Text(item.comment),
           ),
         ],
@@ -192,7 +196,9 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -203,7 +209,9 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -211,7 +219,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增关联法术',
+        title: context.t.modules.spell.titles.addAssociationTrick,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -227,7 +235,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑关联法术',
+        title: context.t.modules.spell.titles.editAssociation,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

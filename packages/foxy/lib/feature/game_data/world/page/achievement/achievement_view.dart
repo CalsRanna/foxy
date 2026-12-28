@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/picker/world_locale_picker_delegate
 import 'package:foxy/feature/game_data/world/view_model/achievement_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -33,34 +34,34 @@ class AchievementView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildBasicInfoCard(),
-            _buildLocaleTextCard(),
-            _buildOtherCard(),
+            _buildBasicInfoCard(context),
+            _buildLocaleTextCard(context),
+            _buildOtherCard(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicInfoCard() {
+  Widget _buildBasicInfoCard(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.achievement.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final factionInput = FoxyFormItem(
-      label: '阵营',
+      label: context.t.modules.achievement.fields.faction,
       child: FoxyEnumPicker<int>(
-        title: '阵营',
+        title: context.t.modules.achievement.fields.faction,
         controller: viewModel.factionController,
         options: AchievementConstants.achievementFactionOptions,
         placeholder: 'Faction',
       ),
     );
     final instanceIdInput = FoxyFormItem(
-      label: '限制地图',
+      label: context.t.modules.achievement.fields.instanceID,
       child: FoxyEntityPicker(
         placeholder: 'Instance_ID',
         controller: viewModel.instanceIdController,
@@ -68,7 +69,7 @@ class AchievementView extends StatelessWidget {
       ),
     );
     final supercedesInput = FoxyFormItem(
-      label: '前置成就',
+      label: context.t.modules.achievement.fields.supercedes,
       child: FoxyEntityPicker(
         placeholder: 'Supercedes',
         controller: viewModel.supercedesController,
@@ -77,7 +78,7 @@ class AchievementView extends StatelessWidget {
     );
 
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [idInput, factionInput, instanceIdInput, supercedesInput],
@@ -86,21 +87,22 @@ class AchievementView extends StatelessWidget {
     );
   }
 
-  Widget _buildLocaleTextCard() {
+  Widget _buildLocaleTextCard(BuildContext context) {
     return FoxyFormSection(
-      title: '本地化文本',
+      title: context.t.modules.achievement.titles.localisedText,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '标题',
+              label: context.t.modules.achievement.fields.titleLangZhCN,
               child: SignalBuilder(
                 builder: (_) {
                   final id = viewModel.persistedKey.value;
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.titleLangZhCNController,
-                    title: '标题本地化',
+                    title:
+                        context.t.modules.achievement.titles.localizingTitles,
                     placeholder: 'Title_lang_zhCN',
                     delegate: WorldLocalePickerDelegates.dbcAchievementTitle,
                     onSaved: viewModel.applyTitleLocales,
@@ -109,14 +111,19 @@ class AchievementView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '描述',
+              label: context.t.modules.achievement.fields.descriptionLangZhCN,
               child: SignalBuilder(
                 builder: (_) {
                   final id = viewModel.persistedKey.value;
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.descriptionLangZhCNController,
-                    title: '描述本地化',
+                    title: context
+                        .t
+                        .modules
+                        .achievement
+                        .titles
+                        .localizeDescription,
                     placeholder: 'Description_lang_zhCN',
                     delegate:
                         WorldLocalePickerDelegates.dbcAchievementDescription,
@@ -126,14 +133,19 @@ class AchievementView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '奖励',
+              label: context.t.modules.achievement.fields.rewardLangZhCN,
               child: SignalBuilder(
                 builder: (_) {
                   final id = viewModel.persistedKey.value;
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.rewardLangZhCNController,
-                    title: '奖励文本本地化',
+                    title: context
+                        .t
+                        .modules
+                        .achievement
+                        .titles
+                        .incentiveLocalizationOfText,
                     placeholder: 'Reward_lang_zhCN',
                     delegate: WorldLocalePickerDelegates.dbcAchievementReward,
                     onSaved: viewModel.applyRewardLocales,
@@ -147,9 +159,9 @@ class AchievementView extends StatelessWidget {
     );
   }
 
-  Widget _buildOtherCard() {
+  Widget _buildOtherCard(BuildContext context) {
     final categoryInput = FoxyFormItem(
-      label: '成就分类',
+      label: context.t.modules.achievement.fields.category,
       child: FoxyEntityPicker(
         placeholder: 'Category',
         controller: viewModel.categoryController,
@@ -157,30 +169,30 @@ class AchievementView extends StatelessWidget {
       ),
     );
     final pointsInput = FoxyFormItem(
-      label: '点数',
+      label: context.t.modules.achievement.fields.points,
       child: FoxyNumberInput<int>(
         placeholder: 'Points',
         controller: viewModel.pointsController,
       ),
     );
     final uiOrderInput = FoxyFormItem(
-      label: '排序',
+      label: context.t.modules.achievement.fields.uiorder,
       child: FoxyNumberInput<int>(
         placeholder: 'Ui_order',
         controller: viewModel.uiOrderController,
       ),
     );
     final flagsInput = FoxyFormItem(
-      label: '成就标志',
+      label: context.t.modules.achievement.fields.flags2,
       child: FoxyFlagPicker(
         placeholder: 'Flags',
         controller: viewModel.flagsController,
         flags: AchievementConstants.achievementFlagOptions,
-        title: '成就标志',
+        title: context.t.modules.achievement.fields.flags2,
       ),
     );
     final iconIdInput = FoxyFormItem(
-      label: '成就图标',
+      label: context.t.modules.achievement.fields.iconID,
       child: FoxyEntityPicker(
         placeholder: 'IconID',
         controller: viewModel.iconIdController,
@@ -188,14 +200,14 @@ class AchievementView extends StatelessWidget {
       ),
     );
     final minimumCriteriaInput = FoxyFormItem(
-      label: '最少条件数',
+      label: context.t.modules.achievement.fields.minimumcriteria,
       child: FoxyNumberInput<int>(
         placeholder: 'Minimum_criteria',
         controller: viewModel.minimumCriteriaController,
       ),
     );
     final sharesCriteriaInput = FoxyFormItem(
-      label: '共享条件成就',
+      label: context.t.modules.achievement.fields.sharescriteria,
       child: FoxyEntityPicker(
         placeholder: 'Shares_criteria',
         controller: viewModel.sharesCriteriaController,
@@ -204,7 +216,7 @@ class AchievementView extends StatelessWidget {
     );
 
     return FoxyFormSection(
-      title: '其他',
+      title: context.t.modules.achievement.titles.other,
       children: [
         FoxyFormRow.detail(
           children: [categoryInput, pointsInput, uiOrderInput, flagsInput],

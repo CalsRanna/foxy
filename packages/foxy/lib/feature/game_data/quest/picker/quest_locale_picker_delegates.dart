@@ -68,7 +68,10 @@ class QuestLocalePickerDelegates {
 
   late final _questOfferReward = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'rewardText'],
-    fieldLabels: ['语言', '奖励文本'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataQuestPickerIncentiveText,
+    ],
     onLoad: _loadQuestOfferRewardLocaleRows,
     onSave: (entry, changes) async {
       final repo = GetIt.instance.get<QuestOfferRewardLocaleRepository>();
@@ -118,7 +121,10 @@ class QuestLocalePickerDelegates {
 
   late final _questRequestItems = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'completionText'],
-    fieldLabels: ['语言', '完成文本'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataQuestPickerFinishText,
+    ],
     onLoad: _loadQuestRequestItemsLocaleRows,
     onSave: (entry, changes) async {
       final repo = GetIt.instance.get<QuestRequestItemsLocaleRepository>();
@@ -168,36 +174,48 @@ class QuestLocalePickerDelegates {
 
   late final _questTemplateCompletedText = _questTemplateField(
     'completedText',
-    '完成文本',
+    FoxyDefaults.metadataQuestPickerFinishText,
   );
 
-  late final _questTemplateDetails = _questTemplateField('details', '详情');
+  late final _questTemplateDetails = _questTemplateField(
+    'details',
+    FoxyDefaults.metadataQuestPickerDetails,
+  );
 
-  late final _questTemplateEndText = _questTemplateField('endText', '结束文本');
+  late final _questTemplateEndText = _questTemplateField(
+    'endText',
+    FoxyDefaults.metadataQuestPickerEndText,
+  );
 
-  late final _questTemplateObjectives = _questTemplateField('objectives', '目标');
+  late final _questTemplateObjectives = _questTemplateField(
+    'objectives',
+    FoxyDefaults.metadataQuestPickerObjective,
+  );
 
   late final _questTemplateObjectiveText1 = _questTemplateField(
     'objectiveText1',
-    '目标文本1',
+    FoxyDefaults.metadataQuestPickerValue1,
   );
 
   late final _questTemplateObjectiveText2 = _questTemplateField(
     'objectiveText2',
-    '目标文本2',
+    FoxyDefaults.metadataQuestPickerValue2,
   );
 
   late final _questTemplateObjectiveText3 = _questTemplateField(
     'objectiveText3',
-    '目标文本3',
+    FoxyDefaults.metadataQuestPickerValue3,
   );
 
   late final _questTemplateObjectiveText4 = _questTemplateField(
     'objectiveText4',
-    '目标文本4',
+    FoxyDefaults.metadataQuestPickerValue4,
   );
 
-  late final _questTemplateTitle = _questTemplateField('title', '标题');
+  late final _questTemplateTitle = _questTemplateField(
+    'title',
+    FoxyDefaults.metadataQuestPickerTitle,
+  );
 
   QuestLocalePickerDelegates._();
 
@@ -303,7 +321,7 @@ class QuestLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: ['语言', label],
+      fieldLabels: [FoxyDefaults.metadataCreatureTextLanguage, label],
       onLoad: _loadQuestTemplateLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<QuestTemplateLocaleRepository>();

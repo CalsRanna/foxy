@@ -31,7 +31,9 @@ import 'package:foxy/feature/game_data/item/repository/item_template_repository.
 import 'package:foxy/feature/game_data/item/repository/item_visuals_repository.dart';
 import 'package:foxy/feature/game_data/item/repository/scaling_stat_distribution_repository.dart';
 import 'package:foxy/feature/game_data/item/repository/totem_category_repository.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -93,24 +95,27 @@ class ItemEntityPickerDelegates {
 
   late final _currencyCategory =
       FoxyEntityPickerDelegate<BriefCurrencyCategoryEntity>(
-        title: '货币分类',
-        errorLabel: '搜索货币分类失败',
+        title: FoxyDefaults.metadataCurrencyTypeCategoryId,
+        errorLabel:
+            FoxyDefaults.metadataItemPickerCouldNotSearchCurrencyClassification,
         filters: const [
-          FoxyEntityPickerFilter.integer('分类 ID'),
-          FoxyEntityPickerFilter('分类名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerCategoryId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerCategoryName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefCurrencyCategoryEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefCurrencyCategoryEntity row) => row.nameLangZhCN,
           ),
           FoxyEntityPickerColumn(
-            header: '标志',
+            header: FoxyDefaults.metadataItemPickerFlags,
             width: 120,
             text: (BriefCurrencyCategoryEntity row) => row.flags.toString(),
           ),
@@ -136,11 +141,11 @@ class ItemEntityPickerDelegates {
       );
 
   late final _gemProperty = FoxyEntityPickerDelegate<BriefGemPropertyEntity>(
-    title: '宝石属性',
-    errorLabel: '搜索宝石属性失败',
+    title: FoxyDefaults.metadataMenuGemPropertyTitle,
+    errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchGemProperties,
     filters: const [
       FoxyEntityPickerFilter.integer('ID'),
-      FoxyEntityPickerFilter('附魔名称'),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerAuxiliaryName),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -149,7 +154,7 @@ class ItemEntityPickerDelegates {
         text: (BriefGemPropertyEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '附魔',
+        header: FoxyDefaults.metadataItemPickerEnchanting,
         text: (BriefGemPropertyEntity row) => row.displayEnchantName.isNotEmpty
             ? row.displayEnchantName
             : row.enchantId.toString(),
@@ -175,36 +180,43 @@ class ItemEntityPickerDelegates {
 
   late final _glyphProperty =
       FoxyEntityPickerDelegate<BriefGlyphPropertyEntity>(
-        title: '雕文属性',
-        errorLabel: '搜索雕文属性失败',
+        title: FoxyDefaults.metadataMenuGlyphPropertyTitle,
+        errorLabel:
+            FoxyDefaults.metadataItemPickerCouldNotSearchGlyphProperties,
         filters: const [
-          FoxyEntityPickerFilter.integer('雕文 ID'),
-          FoxyEntityPickerFilter('法术名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerSculptureId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerMagicName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefGlyphPropertyEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '法术',
+            header: FoxyDefaults.metadataMenuSpellTitle,
             cell: (BriefGlyphPropertyEntity t) => FoxyIconText(
               iconPath: t.textureFilename,
               name: t.displaySpellName,
             ),
           ),
           FoxyEntityPickerColumn(
-            header: '类型',
+            header: FoxyDefaults.metadataCreaturePickerType,
             width: 120,
-            text: (BriefGlyphPropertyEntity t) {
-              final label = GlyphPropertyConstants
-                  .glyphPropertySlotTypeOptions[t.glyphSlotFlags];
-              return label ?? t.glyphSlotFlags.toString();
-            },
+            cell: (BriefGlyphPropertyEntity t) => Builder(
+              builder: (context) {
+                final label = GlyphPropertyConstants
+                    .glyphPropertySlotTypeOptions[t.glyphSlotFlags];
+                return Text(
+                  context.t.definition(label ?? t.glyphSlotFlags.toString()),
+                );
+              },
+            ),
           ),
           FoxyEntityPickerColumn(
-            header: '图标 ID',
+            header: FoxyDefaults.metadataItemPickerIconId,
             text: (BriefGlyphPropertyEntity t) => t.spellIconId.toString(),
           ),
         ],
@@ -229,35 +241,35 @@ class ItemEntityPickerDelegates {
 
   late final _handEquippableDbcItem =
       FoxyEntityPickerDelegate<BriefDbcItemEntity>(
-        title: '可持握物品',
-        errorLabel: '搜索可持握物品失败',
+        title: FoxyDefaults.metadataItemPickerPossession,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchPossession,
         filters: const [
-          FoxyEntityPickerFilter.integer('物品 ID'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataItemPickerItemId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '物品 ID',
+            header: FoxyDefaults.metadataItemPickerItemId,
             width: 120,
             text: (BriefDbcItemEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名称',
+            header: FoxyDefaults.metadataItemPickerItemName,
             text: (BriefDbcItemEntity t) =>
                 t.displayItemName.isEmpty ? '-' : t.displayItemName,
           ),
           FoxyEntityPickerColumn(
-            header: '类 / 子类',
+            header: FoxyDefaults.metadataItemPickerClassSubclass,
             width: 120,
             text: (BriefDbcItemEntity t) => '${t.classId} / ${t.subclassId}',
           ),
           FoxyEntityPickerColumn(
-            header: '装备位置',
+            header: FoxyDefaults.metadataDbcItemInventoryType,
             width: 120,
             text: (BriefDbcItemEntity t) => t.inventoryType.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '显示 ID',
+            header: FoxyDefaults.metadataItemPickerShowId,
             width: 120,
             text: (BriefDbcItemEntity t) => t.displayInfoId.toString(),
           ),
@@ -283,24 +295,26 @@ class ItemEntityPickerDelegates {
 
   late final _itemDisplayInfo =
       FoxyEntityPickerDelegate<BriefItemDisplayInfoEntity>(
-        title: '物品显示信息',
-        errorLabel: '搜索显示信息失败',
+        title: FoxyDefaults.metadataItemPickerShowInformationForItems,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchValue,
         filters: const [
-          FoxyEntityPickerFilter.integer('显示信息ID'),
-          FoxyEntityPickerFilter('模型名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerShowInfoid,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerModelName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefItemDisplayInfoEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '模型名称',
+            header: FoxyDefaults.metadataCreaturePickerModelName,
             text: (BriefItemDisplayInfoEntity t) => t.modelName0,
           ),
           FoxyEntityPickerColumn(
-            header: '图标',
+            header: FoxyDefaults.metadataGossipMenuOptionOptionIcon,
             cell: (BriefItemDisplayInfoEntity t) {
               final icon = t.inventoryIcon0.trim();
               if (icon.isEmpty) return const SizedBox.shrink();
@@ -324,30 +338,37 @@ class ItemEntityPickerDelegates {
 
   late final _itemExtendedCost =
       FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>(
-        title: '扩展购买条件',
-        errorLabel: '搜索扩展购买条件失败',
-        filters: const [FoxyEntityPickerFilter.integer('编号')],
+        title: FoxyDefaults.metadataMenuItemExtendedCostTitle,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchExtendedCost,
+        filters: const [
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+        ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefItemExtendedCostEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '荣誉点数',
+            header: FoxyDefaults.metadataItemPickerHonours,
             width: 120,
             text: (BriefItemExtendedCostEntity t) => t.honorPoints.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '竞技场点数',
+            header: FoxyDefaults.metadataItemPickerNumberOfArenas,
             width: 120,
             text: (BriefItemExtendedCostEntity t) => t.arenaPoints.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '竞技场赛制',
-            text: (BriefItemExtendedCostEntity t) =>
-                ItemExtendedCostConstants.arenaSlotOptions[t.arenaBracket] ??
-                t.arenaBracket.toString(),
+            header: FoxyDefaults.metadataItemExtendedCostArenaBracket,
+            cell: (BriefItemExtendedCostEntity t) => Builder(
+              builder: (context) => Text(
+                context.t.definition(
+                  ItemExtendedCostConstants.arenaSlotOptions[t.arenaBracket] ??
+                      t.arenaBracket.toString(),
+                ),
+              ),
+            ),
           ),
         ],
         idOf: (BriefItemExtendedCostEntity t) => t.id,
@@ -366,11 +387,12 @@ class ItemEntityPickerDelegates {
 
   late final _itemLimitCategory =
       FoxyEntityPickerDelegate<BriefItemLimitCategoryEntity>(
-        title: '物品限制类别',
-        errorLabel: '搜索物品限制类别失败',
+        title: FoxyDefaults.metadataItemTemplateItemLimitCategory,
+        errorLabel: FoxyDefaults
+            .metadataItemPickerCouldNotSearchItemsRestrictedCategory,
         filters: const [
           FoxyEntityPickerFilter.integer('ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -379,11 +401,11 @@ class ItemEntityPickerDelegates {
             text: (BriefItemLimitCategoryEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefItemLimitCategoryEntity row) => row.name,
           ),
           FoxyEntityPickerColumn(
-            header: '数量',
+            header: FoxyDefaults.metadataItemPickerCount,
             width: 120,
             text: (BriefItemLimitCategoryEntity row) => row.quantity.toString(),
           ),
@@ -410,20 +432,21 @@ class ItemEntityPickerDelegates {
 
   late final _itemPurchaseGroup =
       FoxyEntityPickerDelegate<BriefItemPurchaseGroupEntity>(
-        title: '物品购买组',
-        errorLabel: '搜索物品购买组失败',
+        title: FoxyDefaults.metadataItemExtendedCostItemPurchaseGroup,
+        errorLabel:
+            FoxyDefaults.metadataItemPickerCouldNotSearchItemsPurchaseGroup,
         filters: const [
-          FoxyEntityPickerFilter.integer('编号'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefItemPurchaseGroupEntity group) => group.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefItemPurchaseGroupEntity group) => group.nameLangZhCN,
           ),
         ],
@@ -449,20 +472,22 @@ class ItemEntityPickerDelegates {
 
   late final _itemRandomProperties =
       FoxyEntityPickerDelegate<BriefItemRandomPropertiesEntity>(
-        title: '随机属性',
-        errorLabel: '搜索随机属性失败',
+        title: FoxyDefaults.metadataMenuItemRandomPropertiesTitle,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchRandomProperty,
         filters: const [
-          FoxyEntityPickerFilter.integer('属性ID'),
-          FoxyEntityPickerFilter('属性名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerPropertiesId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerPropertiesName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefItemRandomPropertiesEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefItemRandomPropertiesEntity t) =>
                 t.nameLangZhCN.isNotEmpty ? t.nameLangZhCN : t.name,
           ),
@@ -489,25 +514,27 @@ class ItemEntityPickerDelegates {
 
   late final _itemRandomSuffix =
       FoxyEntityPickerDelegate<BriefItemRandomSuffixEntity>(
-        title: '随机后缀',
-        errorLabel: '搜索随机后缀失败',
+        title: FoxyDefaults.metadataMenuItemRandomSuffixTitle,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchRandomSuffix,
         filters: const [
-          FoxyEntityPickerFilter.integer('后缀ID'),
-          FoxyEntityPickerFilter('后缀名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerSuffixId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerSuffixName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefItemRandomSuffixEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefItemRandomSuffixEntity t) =>
                 t.nameLangZhCN.isNotEmpty ? t.nameLangZhCN : t.internalName,
           ),
           FoxyEntityPickerColumn(
-            header: '内部名称',
+            header: FoxyDefaults.metadataItemPickerInternalName,
             text: (BriefItemRandomSuffixEntity t) => t.internalName,
           ),
         ],
@@ -526,11 +553,11 @@ class ItemEntityPickerDelegates {
       );
 
   late final _itemSet = FoxyEntityPickerDelegate<BriefItemSetEntity>(
-    title: '物品套装',
-    errorLabel: '搜索物品套装失败',
+    title: FoxyDefaults.metadataItemPickerPackageOfArticles,
+    errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchPackageOfArticles,
     filters: const [
-      FoxyEntityPickerFilter.integer('套装 ID'),
-      FoxyEntityPickerFilter('名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataItemPickerPackageId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -539,7 +566,7 @@ class ItemEntityPickerDelegates {
         text: (BriefItemSetEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefItemSetEntity row) => row.nameLangZhCN,
       ),
     ],
@@ -555,20 +582,20 @@ class ItemEntityPickerDelegates {
   );
 
   late final _itemTemplate = FoxyEntityPickerDelegate<BriefItemTemplateEntity>(
-    title: '物品',
-    errorLabel: '搜索失败',
+    title: FoxyDefaults.metadataCreatureQuestItemItemId,
+    errorLabel: FoxyDefaults.metadataItemPickerSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer('编号'),
-      FoxyEntityPickerFilter('名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefItemTemplateEntity t) => t.entry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         cell: (BriefItemTemplateEntity t) => Builder(
           builder: (context) => FoxyIconText(
             iconPath: t.inventoryIcon,
@@ -578,12 +605,12 @@ class ItemEntityPickerDelegates {
         ),
       ),
       FoxyEntityPickerColumn(
-        header: '物品等级',
+        header: FoxyDefaults.metadataItemPickerItemLevel,
         width: 120,
         text: (BriefItemTemplateEntity t) => t.itemLevel.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '需求等级',
+        header: FoxyDefaults.metadataItemPickerReqLevel,
         width: 120,
         text: (BriefItemTemplateEntity t) => t.requiredLevel.toString(),
       ),
@@ -601,8 +628,9 @@ class ItemEntityPickerDelegates {
   );
 
   late final _itemVisuals = FoxyEntityPickerDelegate<BriefItemVisualsEntity>(
-    title: '物品视觉',
-    errorLabel: '搜索物品视觉失败',
+    title: FoxyDefaults.metadataItemPickerObjectVisualization,
+    errorLabel:
+        FoxyDefaults.metadataItemPickerCouldNotSearchObjectVisualization,
     filters: const [FoxyEntityPickerFilter.integer('ID')],
     columns: [
       FoxyEntityPickerColumn(
@@ -611,23 +639,23 @@ class ItemEntityPickerDelegates {
         text: (BriefItemVisualsEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '槽位 0',
+        header: FoxyDefaults.metadataItemPickerSlots0,
         text: (BriefItemVisualsEntity row) => row.slot0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '槽位 1',
+        header: FoxyDefaults.metadataItemPickerSlots1,
         text: (BriefItemVisualsEntity row) => row.slot1.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '槽位 2',
+        header: FoxyDefaults.metadataItemPickerSlots2,
         text: (BriefItemVisualsEntity row) => row.slot2.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '槽位 3',
+        header: FoxyDefaults.metadataItemPickerSlots3,
         text: (BriefItemVisualsEntity row) => row.slot3.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '槽位 4',
+        header: FoxyDefaults.metadataItemPickerSlots4,
         text: (BriefItemVisualsEntity row) => row.slot4.toString(),
       ),
     ],
@@ -643,28 +671,30 @@ class ItemEntityPickerDelegates {
   );
 
   late final _randomPropertyGroup = _itemEnchantmentGroupDelegate(
-    title: '随机属性组',
+    title: FoxyDefaults.metadataItemPickerRandomPropertiesGroup,
     kind: ItemEnchantmentKind.randomProperty,
   );
 
   late final _randomSuffixGroup = _itemEnchantmentGroupDelegate(
-    title: '随机后缀组',
+    title: FoxyDefaults.metadataItemPickerRandomSuffixGroup,
     kind: ItemEnchantmentKind.randomSuffix,
   );
 
   late final _scalingStatDistribution =
       FoxyEntityPickerDelegate<BriefScalingStatDistributionEntity>(
-        title: '装备属性分配',
-        errorLabel: '搜索缩放分布失败',
-        filters: const [FoxyEntityPickerFilter.integer('编号')],
+        title: FoxyDefaults.metadataMenuScalingStatDistributionTitle,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchValue2,
+        filters: const [
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+        ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefScalingStatDistributionEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '属性分布',
+            header: FoxyDefaults.metadataItemPickerPropertiesDistribution,
             text: (BriefScalingStatDistributionEntity t) => t.displayStats,
           ),
         ],
@@ -684,11 +714,11 @@ class ItemEntityPickerDelegates {
 
   late final _totemCategory =
       FoxyEntityPickerDelegate<BriefTotemCategoryEntity>(
-        title: '图腾类别',
-        errorLabel: '搜索图腾类别失败',
+        title: FoxyDefaults.metadataItemTemplateTotemCategory,
+        errorLabel: FoxyDefaults.metadataItemPickerCouldNotSearchTotemCategory,
         filters: const [
           FoxyEntityPickerFilter.integer('ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -697,7 +727,7 @@ class ItemEntityPickerDelegates {
             text: (BriefTotemCategoryEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefTotemCategoryEntity row) => row.name,
           ),
         ],
@@ -728,16 +758,23 @@ class ItemEntityPickerDelegates {
     required ItemEnchantmentKind kind,
   }) => FoxyEntityPickerDelegate<BriefItemEnchantmentTemplateEntity>(
     title: title,
-    errorLabel: '搜索$title失败',
-    filters: const [FoxyEntityPickerFilter.integer('组 ID')],
+    errorLabel: switch (kind) {
+      ItemEnchantmentKind.randomProperty =>
+        FoxyDefaults.metadataItemPickerSearchPropertyGroupFailed,
+      ItemEnchantmentKind.randomSuffix =>
+        FoxyDefaults.metadataItemPickerSearchSuffixGroupFailed,
+    },
+    filters: const [
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataItemPickerGroupId),
+    ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '组 ID',
+        header: FoxyDefaults.metadataItemPickerGroupId,
         width: 160,
         text: (BriefItemEnchantmentTemplateEntity row) => row.entry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '有效附魔数',
+        header: FoxyDefaults.metadataItemPickerItSEffective,
         text: (BriefItemEnchantmentTemplateEntity row) =>
             row.itemCount.toString(),
       ),

@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_list_view
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.gossipMenu,
   entity: GossipMenuEntity,
-  filters: (menuId: '编号（MenuID）', text: '文本（text0_0 / text0_1）'),
+  filters: (
+    menuId: FoxyDefaults.filtersGossipMenuMenuid,
+    text: FoxyDefaults.filtersGossipMenuText00Text01,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.menuIdController,
-        placeholder: _module.filters.menuId,
+        placeholder: context.t.metadata(_module.filters.menuId),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: _module.filters.text,
+        placeholder: context.t.metadata(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,17 +92,17 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.menuId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '文本编号',
+            label: context.t.modules.gossipMenu.columns.textNumbering,
             width: 120,
             cell: (_, item) => Text(item.textId.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '文本',
+            label: context.t.modules.gossipMenu.columns.text,
             cell: (_, item) =>
                 Text(item.text, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),

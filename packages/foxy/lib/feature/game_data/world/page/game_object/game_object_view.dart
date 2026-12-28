@@ -6,9 +6,11 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -19,7 +21,7 @@ class GameObjectDialogForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fields = _GameObjectFields(viewModel);
+    final fields = _GameObjectFields(viewModel, context.t);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,7 +33,10 @@ class GameObjectDialogForm extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [fields.mapId, fields.zoneId, fields.areaId],
         ),
-        FoxyDialog.sectionTitle(context, '位置与旋转'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.gameObject.positionRotate,
+        ),
         FoxyFormRow.dialog(
           children: [fields.positionX, fields.positionY, fields.positionZ],
         ),
@@ -39,7 +44,10 @@ class GameObjectDialogForm extends StatelessWidget {
           children: [fields.rotation0, fields.rotation1, fields.rotation2],
         ),
         FoxyFormRow.dialog(children: [fields.rotation3, fields.orientation]),
-        FoxyDialog.sectionTitle(context, '刷新与脚本'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.gameObject.refreshAndScript,
+        ),
         FoxyFormRow.dialog(
           children: [fields.phaseMask, fields.spawnMask, fields.spawnTimeSecs],
         ),
@@ -56,7 +64,7 @@ class GameObjectView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fields = _GameObjectFields(viewModel);
+    final fields = _GameObjectFields(viewModel, context.t);
     return FoxyDetailFormScope(
       viewModel: viewModel,
       loading: viewModel.loading,
@@ -71,7 +79,7 @@ class GameObjectView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -92,7 +100,7 @@ class GameObjectView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '位置与旋转',
+              title: context.t.modules.gameObject.titles.positionRotate,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -113,7 +121,7 @@ class GameObjectView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '刷新与脚本',
+              title: context.t.modules.gameObject.titles.refreshAndScript,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -133,12 +141,13 @@ class GameObjectView extends StatelessWidget {
 }
 
 class _GameObjectFields {
+  final FoxyTexts texts;
   final GameObjectDetailViewModel viewModel;
 
-  const _GameObjectFields(this.viewModel);
+  const _GameObjectFields(this.viewModel, this.texts);
 
   FoxyFormItem get animProgress => FoxyFormItem(
-    label: '动画进度',
+    label: texts.modules.gameObject.fields.animProgress,
     child: FoxyNumberInput<int>(
       controller: viewModel.animProgressController,
       placeholder: 'animprogress',
@@ -146,7 +155,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get areaId => FoxyFormItem(
-    label: '子区域',
+    label: texts.modules.gameObject.fields.areaId,
     child: FoxyEntityPicker(
       delegate: WorldEntityPickerDelegates.areaTable,
       controller: viewModel.areaIdController,
@@ -163,7 +172,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get id => FoxyFormItem(
-    label: '游戏对象模板',
+    label: texts.modules.gameObject.fields.id,
     child: FoxyEntityPicker(
       delegate: WorldEntityPickerDelegates.gameObjectTemplate,
       controller: viewModel.idController,
@@ -172,7 +181,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get mapId => FoxyFormItem(
-    label: '地图',
+    label: texts.modules.gameObject.fields.mapId,
     child: FoxyEntityPicker(
       delegate: ReferenceEntityPickerDelegates.map,
       controller: viewModel.mapIdController,
@@ -181,7 +190,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get orientation => FoxyFormItem(
-    label: '朝向（弧度）',
+    label: texts.modules.gameObject.fields.orientation,
     child: FoxyNumberInput<double>(
       controller: viewModel.orientationController,
       placeholder: 'orientation',
@@ -189,7 +198,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get phaseMask => FoxyFormItem(
-    label: '相位掩码',
+    label: texts.modules.gameObject.fields.phaseMask,
     child: FoxyNumberInput<int>(
       controller: viewModel.phaseMaskController,
       placeholder: 'phaseMask',
@@ -197,7 +206,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get positionX => FoxyFormItem(
-    label: '坐标 X',
+    label: texts.modules.gameObject.fields.positionX,
     child: FoxyNumberInput<double>(
       controller: viewModel.positionXController,
       placeholder: 'position_x',
@@ -205,7 +214,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get positionY => FoxyFormItem(
-    label: '坐标 Y',
+    label: texts.modules.gameObject.fields.positionY,
     child: FoxyNumberInput<double>(
       controller: viewModel.positionYController,
       placeholder: 'position_y',
@@ -213,7 +222,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get positionZ => FoxyFormItem(
-    label: '坐标 Z',
+    label: texts.modules.gameObject.fields.positionZ,
     child: FoxyNumberInput<double>(
       controller: viewModel.positionZController,
       placeholder: 'position_z',
@@ -221,7 +230,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get rotation0 => FoxyFormItem(
-    label: '旋转 X',
+    label: texts.modules.gameObject.fields.rotation0,
     child: FoxyNumberInput<double>(
       controller: viewModel.rotation0Controller,
       placeholder: 'rotation0',
@@ -229,7 +238,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get rotation1 => FoxyFormItem(
-    label: '旋转 Y',
+    label: texts.modules.gameObject.fields.rotation1,
     child: FoxyNumberInput<double>(
       controller: viewModel.rotation1Controller,
       placeholder: 'rotation1',
@@ -237,7 +246,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get rotation2 => FoxyFormItem(
-    label: '旋转 Z',
+    label: texts.modules.gameObject.fields.rotation2,
     child: FoxyNumberInput<double>(
       controller: viewModel.rotation2Controller,
       placeholder: 'rotation2',
@@ -245,7 +254,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get rotation3 => FoxyFormItem(
-    label: '旋转 W',
+    label: texts.modules.gameObject.fields.rotation3,
     child: FoxyNumberInput<double>(
       controller: viewModel.rotation3Controller,
       placeholder: 'rotation3',
@@ -253,7 +262,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get scriptName => FoxyFormItem(
-    label: '脚本名',
+    label: texts.modules.gameObject.fields.scriptName,
     child: FoxyStringInput(
       controller: viewModel.scriptNameController,
       placeholder: 'ScriptName',
@@ -261,7 +270,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get spawnComment => FoxyFormItem(
-    label: '备注',
+    label: texts.modules.gameObject.fields.spawnComment,
     child: FoxyStringInput(
       controller: viewModel.spawnCommentController,
       placeholder: 'Comment',
@@ -269,9 +278,9 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get spawnMask => FoxyFormItem(
-    label: '刷新难度',
+    label: texts.modules.gameObject.fields.spawnMask,
     child: FoxyFlagPicker(
-      title: '刷新难度',
+      title: texts.modules.gameObject.fields.spawnMask,
       flags: ConditionValueConfig.conditionSpawnMaskFlags,
       controller: viewModel.spawnMaskController,
       placeholder: 'spawnMask',
@@ -279,7 +288,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get spawnTimeSecs => FoxyFormItem(
-    label: '刷新秒数',
+    label: texts.modules.gameObject.fields.spawnTimeSecs,
     child: FoxyNumberInput<int>(
       controller: viewModel.spawnTimeSecsController,
       placeholder: 'spawntimesecs',
@@ -287,9 +296,9 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get state => FoxyFormItem(
-    label: '对象状态',
+    label: texts.modules.gameObject.fields.state,
     child: FoxyEnumPicker<int>(
-      title: '对象状态',
+      title: texts.modules.gameObject.fields.state,
       options: GameObjectConstants.stateOptions,
       controller: viewModel.stateController,
       placeholder: 'state',
@@ -297,7 +306,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get zoneId => FoxyFormItem(
-    label: '区域',
+    label: texts.modules.gameObject.fields.zoneId,
     child: FoxyEntityPicker(
       delegate: WorldEntityPickerDelegates.areaTable,
       controller: viewModel.zoneIdController,

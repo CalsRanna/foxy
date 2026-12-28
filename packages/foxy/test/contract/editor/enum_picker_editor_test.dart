@@ -18,6 +18,7 @@ import 'package:foxy/feature/game_data/spell/page/spell/spell_view.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -34,6 +35,85 @@ void main() {
   });
 
   tearDown(() => GetIt.instance.reset());
+
+  testWidgets(
+    'item labels, quality and pagination update without changing the draft',
+    (tester) async {
+      GetIt.instance.registerSingleton<ItemTemplateRepository>(
+        _ItemRepository(),
+      );
+      final vm = ItemTemplateDetailViewModel();
+      await vm.initSignals();
+      vm.qualityController.init(4);
+      vm.nameController.init('Handmade');
+      final language = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(language.dispose);
+      await _pumpEditor(
+        tester,
+        ValueListenableBuilder(
+          valueListenable: language,
+          child: Column(
+            children: [
+              Expanded(child: ItemTemplateView(viewModel: vm)),
+              const FoxyPagination(total: 21),
+            ],
+          ),
+          builder: (_, texts, child) =>
+              FoxyTextScope(texts: texts, child: child!),
+        ),
+      );
+      expect(find.text('共 21 条'), findsOneWidget);
+      expect(
+        tester.widget<FoxyEnumPicker<int>>(_picker('品质')).options[4],
+        '史诗',
+      );
+      expect(_picker('材质'), findsOneWidget);
+      language.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(find.text('21 results'), findsOneWidget);
+      expect(_picker('Material'), findsOneWidget);
+      expect(find.text('Basic info'), findsOneWidget);
+      expect(
+        tester.widget<FoxyEnumPicker<int>>(_picker('Quality')).options[4],
+        'Epic',
+      );
+      language.value = FoxyTexts.community('en-US', {
+        'modules/item_template.yaml':
+            'fields:\n  quality: Rarity\n  material: Substance',
+        'common.yaml': 'basicInfo: Overview',
+        'game/item.yaml': 'quality:\n  "4": Extraordinary\n  "99": Unknown',
+      });
+      await tester.pumpAndSettle();
+      expect(_picker('Substance'), findsOneWidget);
+      expect(find.text('Overview'), findsOneWidget);
+      final options = tester
+          .widget<FoxyEnumPicker<int>>(_picker('Rarity'))
+          .options;
+      expect(options.keys, orderedEquals(ItemEnums.itemQualityOptions.keys));
+      expect(options[4], 'Extraordinary');
+      language.value = FoxyTexts.community('de-DE', {
+        'common.yaml': 'fields:\n  name: Name',
+        'modules/item_template.yaml':
+            'fields:\n  quality: Gegenstandsqualitätsstufe\n  name: 这个物品的完整名称',
+      });
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        language.value.invalid,
+        unorderedEquals([
+          'modules.itemTemplate.fields.quality',
+          'modules.itemTemplate.fields.name',
+        ]),
+      );
+      expect(language.value.modules.itemTemplate.fields.name, 'Name');
+      expect(_picker('品质'), findsOneWidget);
+      expect(vm.qualityController.collect(), 4);
+      expect(vm.nameController.collect(), 'Handmade');
+      expect(find.text('共 21 条'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      vm.dispose();
+    },
+  );
 
   testWidgets('learning item triggers update without changing drafts', (
     tester,

@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.da
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -15,7 +17,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.playerCreateInfo,
   entity: PlayerCreateInfoEntity,
-  filters: (race: '种族（race）', class_: '职业（class）'),
+  filters: (
+    race: FoxyDefaults.filtersPlayerCreateInfoRace,
+    class_: FoxyDefaults.filtersPlayerCreateInfoLabelClass,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.raceController,
-        placeholder: _module.filters.race,
+        placeholder: context.t.metadata(_module.filters.race),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.classController,
-        placeholder: _module.filters.class_,
+        placeholder: context.t.metadata(_module.filters.class_),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,26 +92,26 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
         rows: infos,
         columns: [
           FoxyTableColumn.fixed(
-            label: '种族',
+            label: context.t.modules.playerCreateInfo.columns.race,
             width: 120,
-            cell: (_, info) => Text(info.raceLabel),
+            cell: (_, info) => Text(context.t.definition(info.raceLabel)),
           ),
           FoxyTableColumn.fixed(
-            label: '职业',
+            label: context.t.modules.playerCreateInfo.columns.labelClass,
             width: 120,
-            cell: (_, info) => Text(info.classLabel),
+            cell: (_, info) => Text(context.t.definition(info.classLabel)),
           ),
           FoxyTableColumn.flex(
-            label: '地图',
+            label: context.t.modules.playerCreateInfo.columns.map,
             cell: (_, info) => Text(info.mapName.isEmpty ? '-' : info.mapName),
           ),
           FoxyTableColumn.flex(
-            label: '区域',
+            label: context.t.modules.playerCreateInfo.columns.area,
             cell: (_, info) =>
                 Text(info.zoneName.isEmpty ? '-' : info.zoneName),
           ),
           FoxyTableColumn.flex(
-            label: '坐标',
+            label: context.t.modules.playerCreateInfo.columns.coordinates,
             cell: (_, info) => Text(
               '${info.positionX.toStringAsFixed(2)}, '
               '${info.positionY.toStringAsFixed(2)}, '

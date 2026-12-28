@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/creature/picker/npc_vendor_picker_sources
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -42,7 +43,7 @@ class NpcVendorFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物模板 ID',
+              label: context.t.modules.creatureTemplate.fields.entry4,
               child: useCreaturePicker
                   ? FoxyEntityPicker(
                       delegate: CreatureEntityPickerDelegates.creatureTemplate,
@@ -55,14 +56,14 @@ class NpcVendorFormFields extends StatelessWidget {
                     ),
             ),
             FoxyFormItem(
-              label: '商品排序',
+              label: context.t.modules.creatureTemplate.fields.slot,
               child: FoxyNumberInput<int>(
                 controller: slotController,
                 placeholder: 'slot',
               ),
             ),
             FoxyFormItem(
-              label: '物品或列表',
+              label: context.t.modules.creatureTemplate.fields.item3,
               child: FoxySignedEntityPicker(
                 positiveSource: NpcVendorPickerSources.item,
                 negativeSource: NpcVendorPickerSources.vendorList,
@@ -75,21 +76,21 @@ class NpcVendorFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '库存上限',
+              label: context.t.modules.creatureTemplate.fields.maxcount,
               child: FoxyNumberInput<int>(
                 controller: maxcountController,
                 placeholder: 'maxcount',
               ),
             ),
             FoxyFormItem(
-              label: '补货间隔(s)',
+              label: context.t.modules.creatureTemplate.fields.incrtime,
               child: FoxyNumberInput<int>(
                 controller: incrtimeController,
                 placeholder: 'incrtime',
               ),
             ),
             FoxyFormItem(
-              label: '购买条件 ID',
+              label: context.t.modules.creatureTemplate.fields.extendedCost,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.itemExtendedCost,
                 controller: extendedCostController,
@@ -101,7 +102,7 @@ class NpcVendorFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.creatureTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: verifiedBuildController,
                 placeholder: 'VerifiedBuild',

@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/quest/entity/quest_template_entity.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_info_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_template_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
 /// Entity picker delegates for the `quest` game-data domain.
@@ -16,20 +17,22 @@ class QuestEntityPickerDelegates {
       instance._questTemplate;
 
   late final _questInfo = FoxyEntityPickerDelegate<BriefQuestInfoEntity>(
-    title: '任务类型',
-    errorLabel: '搜索任务类型失败',
+    title: FoxyDefaults.metadataMenuQuestInfoTitle,
+    errorLabel: FoxyDefaults.metadataQuestPickerCouldNotSearchQuestType,
     filters: const [
-      FoxyEntityPickerFilter.integer('任务类型 ID'),
-      FoxyEntityPickerFilter('信息名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataQuestPickerTaskTypeId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataQuestPickerCanNotOpenMessage),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefQuestInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefQuestInfoEntity t) => t.infoNameLangZhCN,
       ),
     ],
@@ -46,20 +49,20 @@ class QuestEntityPickerDelegates {
 
   late final _questTemplate =
       FoxyEntityPickerDelegate<BriefQuestTemplateEntity>(
-        title: '任务',
-        errorLabel: '搜索任务失败',
+        title: FoxyDefaults.metadataCreatureQuestEnderQuest,
+        errorLabel: FoxyDefaults.metadataQuestPickerCouldNotSearchQuest,
         filters: const [
-          FoxyEntityPickerFilter.integer('编号'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefQuestTemplateEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefQuestTemplateEntity t) => t.displayTitle,
           ),
         ],

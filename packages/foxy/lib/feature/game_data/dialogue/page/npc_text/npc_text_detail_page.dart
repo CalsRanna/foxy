@@ -4,6 +4,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/page/npc_text/npc_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/npc_text_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,12 +33,12 @@ class _NpcTextDetailPageState extends State<NpcTextDetailPage> {
             ? null
             : (entity.text00.isNotEmpty ? entity.text00 : entity.text01);
         return FoxyDetailPageLayout(
-          title: RouterMenu.npcText.detailLabel,
+          title: RouterMenu.npcText.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [NpcTextView(viewModel: viewModel)],
           ),
         );
@@ -62,7 +63,9 @@ class _NpcTextDetailPageState extends State<NpcTextDetailPage> {
       await viewModel.initSignals(key: widget.npcTextKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

@@ -11,6 +11,7 @@ import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_l
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -20,7 +21,11 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.waypointData,
   entity: WaypointDataPointEntity,
-  filters: (id: '路径编号（id）', point: '点序号（point）', moveType: '移动类型（move_type）'),
+  filters: (
+    id: FoxyDefaults.filtersWaypointDataId,
+    point: FoxyDefaults.filtersWaypointDataPoint,
+    moveType: FoxyDefaults.filtersWaypointDataMoveType,
+  ),
 );
 
 @RoutePage()
@@ -47,6 +52,8 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +61,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -84,17 +91,17 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.pointController,
-        placeholder: _module.filters.point,
+        placeholder: context.t.metadata(_module.filters.point),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.moveTypeController,
-        placeholder: _module.filters.moveType,
+        placeholder: context.t.metadata(_module.filters.moveType),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -116,17 +123,17 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
         columns: [
           if (widget.pathId == null)
             FoxyTableColumn.fixed(
-              label: '路径 ID',
+              label: context.t.modules.waypointData.columns.pathId,
               width: 120,
               cell: (_, item) => Text(item.id.toString()),
             ),
           FoxyTableColumn.fixed(
-            label: '点序号',
+            label: context.t.modules.waypointData.columns.pointNumber,
             width: 120,
             cell: (_, item) => Text(item.point.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '坐标 (X, Y, Z)',
+            label: context.t.modules.waypointData.columns.value,
             cell: (_, item) => Text(
               '${item.positionX.toStringAsFixed(2)}, '
               '${item.positionY.toStringAsFixed(2)}, '
@@ -136,19 +143,22 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '移动方式',
+            label: context.t.modules.waypointData.columns.movement,
             width: 120,
-            cell: (_, item) => Text(
-              WaypointConstants.moveTypes[item.moveType] ?? '${item.moveType}',
+            cell: (context, item) => Text(
+              context.t.definition(
+                WaypointConstants.moveTypes[item.moveType] ??
+                    '${item.moveType}',
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '停留 (ms)',
+            label: context.t.modules.waypointData.columns.value2,
             width: 120,
             cell: (_, item) => Text(item.delay.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '动作',
+            label: context.t.modules.waypointData.columns.actions,
             width: 120,
             cell: (_, item) => Text(item.action.toString()),
           ),
@@ -195,7 +205,9 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
       }
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return;
     }
@@ -204,7 +216,9 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: editor.formTableName,
-        title: key == null ? '新增路径点' : '编辑路径点',
+        title: key == null
+            ? context.t.modules.waypointData.titles.addPathPoint
+            : context.t.modules.waypointData.titles.editPathPoints,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: editor.submitting,

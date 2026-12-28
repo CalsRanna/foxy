@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/pool_template_list_view_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.poolTemplate,
   entity: PoolTemplateEntity,
-  filters: (entry: '编号（entry）', description: '描述（description）'),
+  filters: (
+    entry: FoxyDefaults.filtersCreatureTemplateEntry,
+    description: FoxyDefaults.filtersSpellGroupDescription,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: _module.filters.description,
+        placeholder: context.t.metadata(_module.filters.description),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,18 +92,21 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '刷新上限',
+            label: context.t.modules.poolTemplate.columns.refreshCaps,
             width: 120,
-            cell: (_, item) =>
-                Text(item.maxLimit == 0 ? '无限' : item.maxLimit.toString()),
+            cell: (_, item) => Text(
+              item.maxLimit == 0
+                  ? context.t.modules.poolTemplate.unlimited
+                  : item.maxLimit.toString(),
+            ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.description.isEmpty ? '-' : item.description,
               maxLines: 1,

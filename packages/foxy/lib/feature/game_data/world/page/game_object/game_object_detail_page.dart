@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/world/page/game_object/game_object_view.d
 import 'package:foxy/feature/game_data/world/view_model/game_object_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,19 +33,26 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
   ReadonlySignal<String?> get dialogError => addon.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => addon.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('附加属性'), Text('SmartAI 脚本')];
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.addon),
+      Text(context.t.tabs.smartaiScripts),
+    ];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final templateId = viewModel.entity.value?.id;
         return FoxyDetailPageLayout(
-          title: RouterMenu.gameObject.detailLabel,
+          title: RouterMenu.gameObject.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: key == null || templateId == null
               ? null
-              : '模板 #$templateId',
+              : context.t.modules.gameObject.template('$templateId'),
           child: FoxyTab(
             tabs: tabs,
             contents: [
@@ -56,7 +64,7 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
               EntitySmartScriptView(entryOrGuid: -(key ?? 0), sourceType: 1),
             ],
             disabledIndexes: key == null || key <= 0 ? {1, 2} : {},
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -85,7 +93,9 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
       await viewModel.initSignals(key: widget.gameObjectKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

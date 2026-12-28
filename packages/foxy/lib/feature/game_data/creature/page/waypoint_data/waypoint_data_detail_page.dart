@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entit
 import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -29,11 +30,11 @@ class _WaypointDataDetailPageState extends State<WaypointDataDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.waypointData.detailLabel,
+          title: RouterMenu.waypointData.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#${key.id}:${key.point}',
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [WaypointDataView(viewModel: viewModel)],
           ),
         );
@@ -58,7 +59,9 @@ class _WaypointDataDetailPageState extends State<WaypointDataDetailPage> {
       await viewModel.initSignals(key: widget.waypointDataPointKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

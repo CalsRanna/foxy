@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/reference/picker/reference_entity_picker_
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -28,7 +29,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '下一个任务',
+            label: context.t.modules.questTemplate.fields.rewardNextQuest,
             child: FoxyEntityPicker(
               delegate: QuestEntityPickerDelegates.questTemplate,
               placeholder: 'RewardNextQuest',
@@ -36,25 +37,26 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '经验奖励档位',
+            label: context.t.modules.questTemplate.fields.rewardXPDifficulty,
             child: FoxyEnumPicker<int>(
-              title: '经验奖励档位',
+              title: context.t.modules.questTemplate.fields.rewardXPDifficulty,
               controller: vm.rewardXpDifficultyController,
               options: QuestEnums.questRewardDifficultyOptions,
               placeholder: 'RewardXPDifficulty',
             ),
           ),
           FoxyFormItem(
-            label: '铜币收支',
+            label: context.t.modules.questTemplate.fields.rewardMoney,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardMoney',
               controller: vm.rewardMoneyController,
             ),
           ),
           FoxyFormItem(
-            label: '金钱奖励档位',
+            label: context.t.modules.questTemplate.fields.rewardMoneyDifficulty,
             child: FoxyEnumPicker<int>(
-              title: '金钱奖励档位',
+              title:
+                  context.t.modules.questTemplate.fields.rewardMoneyDifficulty,
               controller: vm.rewardMoneyDifficultyController,
               options: QuestEnums.questRewardDifficultyOptions,
               placeholder: 'RewardMoneyDifficulty',
@@ -65,7 +67,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '展示法术',
+            label: context.t.modules.questTemplate.fields.rewardDisplaySpell,
             child: FoxyEntityPicker(
               delegate: SpellEntityPickerDelegates.spell,
               placeholder: 'RewardDisplaySpell',
@@ -73,7 +75,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '法术奖励',
+            label: context.t.modules.questTemplate.fields.rewardSpell,
             child: FoxyEntityPicker(
               delegate: SpellEntityPickerDelegates.spell,
               placeholder: 'RewardSpell',
@@ -81,14 +83,14 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '荣誉奖励',
+            label: context.t.modules.questTemplate.fields.rewardHonor,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardHonor',
               controller: vm.rewardHonorController,
             ),
           ),
           FoxyFormItem(
-            label: '荣誉击杀数',
+            label: context.t.modules.questTemplate.fields.rewardKillHonor,
             child: FoxyNumberInput<double>(
               placeholder: 'RewardKillHonor',
               controller: vm.rewardKillHonorController,
@@ -99,7 +101,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '奖励头衔',
+            label: context.t.modules.questTemplate.fields.rewardTitle,
             child: FoxyEntityPicker(
               delegate: ReferenceEntityPickerDelegates.charTitle,
               controller: vm.rewardTitleController,
@@ -107,14 +109,14 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '奖励天赋',
+            label: context.t.modules.questTemplate.fields.rewardTalents,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardTalents',
               controller: vm.rewardTalentsController,
             ),
           ),
           FoxyFormItem(
-            label: '竞技场点数',
+            label: context.t.modules.questTemplate.fields.rewardArenaPoints,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardArenaPoints',
               controller: vm.rewardArenaPointsController,
@@ -129,7 +131,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '奖励物品 1',
+            label: context.t.modules.questTemplate.fields.rewardItem1,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardItem1',
@@ -137,14 +139,14 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '奖励数量 1',
+            label: context.t.modules.questTemplate.fields.rewardAmount1,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardAmount1',
               controller: vm.rewardAmount1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '奖励物品 2',
+            label: context.t.modules.questTemplate.fields.rewardItem2,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardItem2',
@@ -152,7 +154,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '奖励数量 2',
+            label: context.t.modules.questTemplate.fields.rewardAmount2,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardAmount2',
               controller: vm.rewardAmount2Controller,
@@ -163,7 +165,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '奖励物品 3',
+            label: context.t.modules.questTemplate.fields.rewardItem3,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardItem3',
@@ -171,14 +173,14 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '奖励数量 3',
+            label: context.t.modules.questTemplate.fields.rewardAmount3,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardAmount3',
               controller: vm.rewardAmount3Controller,
             ),
           ),
           FoxyFormItem(
-            label: '奖励物品 4',
+            label: context.t.modules.questTemplate.fields.rewardItem4,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardItem4',
@@ -186,7 +188,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '奖励数量 4',
+            label: context.t.modules.questTemplate.fields.rewardAmount4,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardAmount4',
               controller: vm.rewardAmount4Controller,
@@ -197,7 +199,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '可选奖励 1',
+            label: context.t.modules.questTemplate.fields.rewardChoiceItemID1,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardChoiceItemID1',
@@ -205,14 +207,19 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '可选数量 1',
+            label: context
+                .t
+                .modules
+                .questTemplate
+                .fields
+                .rewardChoiceItemQuantity1,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardChoiceItemQuantity1',
               controller: vm.rewardChoiceItemQuantity1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '可选奖励 2',
+            label: context.t.modules.questTemplate.fields.rewardChoiceItemID2,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardChoiceItemID2',
@@ -220,7 +227,12 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '可选数量 2',
+            label: context
+                .t
+                .modules
+                .questTemplate
+                .fields
+                .rewardChoiceItemQuantity2,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardChoiceItemQuantity2',
               controller: vm.rewardChoiceItemQuantity2Controller,
@@ -231,7 +243,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '可选奖励 3',
+            label: context.t.modules.questTemplate.fields.rewardChoiceItemID3,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardChoiceItemID3',
@@ -239,14 +251,19 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '可选数量 3',
+            label: context
+                .t
+                .modules
+                .questTemplate
+                .fields
+                .rewardChoiceItemQuantity3,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardChoiceItemQuantity3',
               controller: vm.rewardChoiceItemQuantity3Controller,
             ),
           ),
           FoxyFormItem(
-            label: '可选奖励 4',
+            label: context.t.modules.questTemplate.fields.rewardChoiceItemID4,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardChoiceItemID4',
@@ -254,7 +271,12 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '可选数量 4',
+            label: context
+                .t
+                .modules
+                .questTemplate
+                .fields
+                .rewardChoiceItemQuantity4,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardChoiceItemQuantity4',
               controller: vm.rewardChoiceItemQuantity4Controller,
@@ -265,7 +287,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '可选奖励 5',
+            label: context.t.modules.questTemplate.fields.rewardChoiceItemID5,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardChoiceItemID5',
@@ -273,14 +295,19 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '可选数量 5',
+            label: context
+                .t
+                .modules
+                .questTemplate
+                .fields
+                .rewardChoiceItemQuantity5,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardChoiceItemQuantity5',
               controller: vm.rewardChoiceItemQuantity5Controller,
             ),
           ),
           FoxyFormItem(
-            label: '可选奖励 6',
+            label: context.t.modules.questTemplate.fields.rewardChoiceItemID6,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RewardChoiceItemID6',
@@ -288,7 +315,12 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '可选数量 6',
+            label: context
+                .t
+                .modules
+                .questTemplate
+                .fields
+                .rewardChoiceItemQuantity6,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardChoiceItemQuantity6',
               controller: vm.rewardChoiceItemQuantity6Controller,
@@ -303,7 +335,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '声望阵营 1',
+            label: context.t.modules.questTemplate.fields.rewardFactionID1,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RewardFactionID1',
@@ -311,14 +343,15 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '档位 1 (-9~9)',
+            label: context.t.modules.questTemplate.fields.rewardFactionValue1,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionValue1',
               controller: vm.rewardFactionValue1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '覆盖 1 (×100)',
+            label:
+                context.t.modules.questTemplate.fields.rewardFactionOverride1,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionOverride1',
               controller: vm.rewardFactionOverride1Controller,
@@ -329,7 +362,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '声望阵营 2',
+            label: context.t.modules.questTemplate.fields.rewardFactionID2,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RewardFactionID2',
@@ -337,14 +370,15 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '档位 2 (-9~9)',
+            label: context.t.modules.questTemplate.fields.rewardFactionValue2,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionValue2',
               controller: vm.rewardFactionValue2Controller,
             ),
           ),
           FoxyFormItem(
-            label: '覆盖 2 (×100)',
+            label:
+                context.t.modules.questTemplate.fields.rewardFactionOverride2,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionOverride2',
               controller: vm.rewardFactionOverride2Controller,
@@ -355,7 +389,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '声望阵营 3',
+            label: context.t.modules.questTemplate.fields.rewardFactionID3,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RewardFactionID3',
@@ -363,14 +397,15 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '档位 3 (-9~9)',
+            label: context.t.modules.questTemplate.fields.rewardFactionValue3,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionValue3',
               controller: vm.rewardFactionValue3Controller,
             ),
           ),
           FoxyFormItem(
-            label: '覆盖 3 (×100)',
+            label:
+                context.t.modules.questTemplate.fields.rewardFactionOverride3,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionOverride3',
               controller: vm.rewardFactionOverride3Controller,
@@ -381,7 +416,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '声望阵营 4',
+            label: context.t.modules.questTemplate.fields.rewardFactionID4,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RewardFactionID4',
@@ -389,14 +424,15 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '档位 4 (-9~9)',
+            label: context.t.modules.questTemplate.fields.rewardFactionValue4,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionValue4',
               controller: vm.rewardFactionValue4Controller,
             ),
           ),
           FoxyFormItem(
-            label: '覆盖 4 (×100)',
+            label:
+                context.t.modules.questTemplate.fields.rewardFactionOverride4,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionOverride4',
               controller: vm.rewardFactionOverride4Controller,
@@ -407,7 +443,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '声望阵营 5',
+            label: context.t.modules.questTemplate.fields.rewardFactionID5,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RewardFactionID5',
@@ -415,14 +451,15 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '档位 5 (-9~9)',
+            label: context.t.modules.questTemplate.fields.rewardFactionValue5,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionValue5',
               controller: vm.rewardFactionValue5Controller,
             ),
           ),
           FoxyFormItem(
-            label: '覆盖 5 (×100)',
+            label:
+                context.t.modules.questTemplate.fields.rewardFactionOverride5,
             child: FoxyNumberInput<int>(
               placeholder: 'RewardFactionOverride5',
               controller: vm.rewardFactionOverride5Controller,
@@ -437,23 +474,23 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '日志描述',
+            label: context.t.modules.questTemplate.fields.logDescription,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.logDescriptionController,
               delegate: QuestLocalePickerDelegates.questTemplateObjectives,
               placeholder: 'LogDescription',
-              title: '日志描述',
+              title: context.t.modules.questTemplate.fields.logDescription,
             ),
           ),
           FoxyFormItem(
-            label: '任务描述',
+            label: context.t.modules.questTemplate.fields.questDescription,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.questDescriptionController,
               delegate: QuestLocalePickerDelegates.questTemplateDetails,
               placeholder: 'QuestDescription',
-              title: '任务描述',
+              title: context.t.modules.questTemplate.fields.questDescription,
             ),
           ),
         ],
@@ -461,23 +498,23 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '区域描述',
+            label: context.t.modules.questTemplate.fields.areaDescription,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.areaDescriptionController,
               delegate: QuestLocalePickerDelegates.questTemplateEndText,
               placeholder: 'AreaDescription',
-              title: '区域描述',
+              title: context.t.modules.questTemplate.fields.areaDescription,
             ),
           ),
           FoxyFormItem(
-            label: '完成日志',
+            label: context.t.modules.questTemplate.fields.questCompletionLog,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.questCompletionLogController,
               delegate: QuestLocalePickerDelegates.questTemplateCompletedText,
               placeholder: 'QuestCompletionLog',
-              title: '完成日志',
+              title: context.t.modules.questTemplate.fields.questCompletionLog,
             ),
           ),
         ],
@@ -485,43 +522,43 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '目标文本 1',
+            label: context.t.modules.questTemplate.fields.objectiveText1,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.objectiveText1Controller,
               delegate: QuestLocalePickerDelegates.questTemplateObjectiveText1,
               placeholder: 'ObjectiveText1',
-              title: '目标文本 1',
+              title: context.t.modules.questTemplate.fields.objectiveText1,
             ),
           ),
           FoxyFormItem(
-            label: '目标文本 2',
+            label: context.t.modules.questTemplate.fields.objectiveText2,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.objectiveText2Controller,
               delegate: QuestLocalePickerDelegates.questTemplateObjectiveText2,
               placeholder: 'ObjectiveText2',
-              title: '目标文本 2',
+              title: context.t.modules.questTemplate.fields.objectiveText2,
             ),
           ),
           FoxyFormItem(
-            label: '目标文本 3',
+            label: context.t.modules.questTemplate.fields.objectiveText3,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.objectiveText3Controller,
               delegate: QuestLocalePickerDelegates.questTemplateObjectiveText3,
               placeholder: 'ObjectiveText3',
-              title: '目标文本 3',
+              title: context.t.modules.questTemplate.fields.objectiveText3,
             ),
           ),
           FoxyFormItem(
-            label: '目标文本 4',
+            label: context.t.modules.questTemplate.fields.objectiveText4,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.objectiveText4Controller,
               delegate: QuestLocalePickerDelegates.questTemplateObjectiveText4,
               placeholder: 'ObjectiveText4',
-              title: '目标文本 4',
+              title: context.t.modules.questTemplate.fields.objectiveText4,
             ),
           ),
         ],
@@ -533,7 +570,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: 'POI大陆',
+            label: context.t.modules.questTemplate.fields.pOIContinent,
             child: FoxyEntityPicker(
               delegate: ReferenceEntityPickerDelegates.map,
               placeholder: 'POIContinent',
@@ -555,7 +592,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: 'POI优先级',
+            label: context.t.modules.questTemplate.fields.pOIPriority,
             child: FoxyNumberInput<int>(
               placeholder: 'POIPriority',
               controller: vm.poiPriorityController,
@@ -566,14 +603,14 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '未知 0',
+            label: context.t.modules.questTemplate.fields.unknown0,
             child: FoxyNumberInput<int>(
               placeholder: 'Unknown0',
               controller: vm.unknown0Controller,
             ),
           ),
           FoxyFormItem(
-            label: '验证版本',
+            label: context.t.modules.questTemplate.fields.verifiedBuild,
             child: FoxyNumberInput<int>(
               controller: vm.verifiedBuildController,
               placeholder: 'VerifiedBuild',
@@ -587,11 +624,26 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        FoxyFormSection(title: '基础奖励', children: basicRewardRows),
-        FoxyFormSection(title: '奖励物品', children: rewardItemRows),
-        FoxyFormSection(title: '奖励声望', children: rewardFactionRows),
-        FoxyFormSection(title: '任务文本', children: textRows),
-        FoxyFormSection(title: '位置与其他', children: miscRows),
+        FoxyFormSection(
+          title: context.t.modules.questTemplate.titles.basicIncentives,
+          children: basicRewardRows,
+        ),
+        FoxyFormSection(
+          title: context.t.modules.questTemplate.titles.incentives,
+          children: rewardItemRows,
+        ),
+        FoxyFormSection(
+          title: context.t.modules.questTemplate.titles.incentivesForPrestige,
+          children: rewardFactionRows,
+        ),
+        FoxyFormSection(
+          title: context.t.modules.questTemplate.titles.taskText,
+          children: textRows,
+        ),
+        FoxyFormSection(
+          title: context.t.modules.questTemplate.titles.positionsAndOther,
+          children: miscRows,
+        ),
       ],
     );
   }

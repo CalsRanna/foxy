@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_template_lis
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.creatureTemplate,
   entity: CreatureTemplateEntity,
-  filters: (entry: '编号（entry）', name: '名称（name）'),
+  filters: (
+    entry: FoxyDefaults.filtersCreatureTemplateEntry,
+    name: FoxyDefaults.filtersCreatureTemplateName,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _CreatureTemplateListPageState extends State<CreatureTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _CreatureTemplateListPageState extends State<CreatureTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,25 +93,25 @@ class _CreatureTemplateListPageState extends State<CreatureTemplateListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, template) => Text(template.entry.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (_, template) => Text(template.displayName),
           ),
           FoxyTableColumn.flex(
-            label: '称号',
+            label: context.t.modules.creatureTemplate.columns.title,
             cell: (_, template) => Text(template.displaySubName),
           ),
           FoxyTableColumn.fixed(
-            label: '最低等级',
+            label: context.t.modules.creatureTemplate.columns.minLevel,
             width: 120,
             cell: (_, template) => Text(template.minLevel.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '最高等级',
+            label: context.t.modules.creatureTemplate.columns.maxLevel,
             width: 120,
             cell: (_, template) => Text(template.maxLevel.toString()),
           ),

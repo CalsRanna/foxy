@@ -6,6 +6,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -29,34 +30,42 @@ class ItemRandomPropertiesView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
-          children: [_buildBasicSection(), _buildEnchantmentSection()],
+          children: [
+            _buildBasicSection(context),
+            _buildEnchantmentSection(context),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.itemRandomProperties.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '名称',
+              label: context.t.modules.itemRandomProperties.fields.nameLangZhCN,
               child: SignalBuilder(
                 builder: (_) {
                   final id = viewModel.persistedKey.value;
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.nameLangZhCNController,
-                    title: '随机属性名称本地化',
+                    title: context
+                        .t
+                        .modules
+                        .itemRandomProperties
+                        .titles
+                        .localizationOfRandomAttributeNames,
                     placeholder: 'Name_lang_zhCN',
                     delegate:
                         ItemLocalePickerDelegates.dbcItemRandomPropertiesName,
@@ -66,7 +75,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '内部名称',
+              label: context.t.modules.itemRandomProperties.fields.name,
               child: FoxyStringInput(
                 controller: viewModel.nameController,
                 placeholder: 'Name',
@@ -78,29 +87,29 @@ class ItemRandomPropertiesView extends StatelessWidget {
     );
   }
 
-  Widget _buildEnchantmentSection() {
+  Widget _buildEnchantmentSection(BuildContext context) {
     return FoxyFormSection(
-      title: '附魔效果',
+      title: context.t.modules.itemRandomProperties.titles.auxiliaryEffect,
       children: [
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              '附魔 0',
+              context.t.modules.itemRandomProperties.enchanting0,
               'Enchantment0',
               viewModel.enchantment0Controller,
             ),
             _enchantmentField(
-              '附魔 1',
+              context.t.modules.itemRandomProperties.enchanting1,
               'Enchantment1',
               viewModel.enchantment1Controller,
             ),
             _enchantmentField(
-              '附魔 2',
+              context.t.modules.itemRandomProperties.enchanting2,
               'Enchantment2',
               viewModel.enchantment2Controller,
             ),
             _enchantmentField(
-              '附魔 3',
+              context.t.modules.itemRandomProperties.enchanting3,
               'Enchantment3',
               viewModel.enchantment3Controller,
             ),
@@ -109,7 +118,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              '附魔 4',
+              context.t.modules.itemRandomProperties.enchanting4,
               'Enchantment4',
               viewModel.enchantment4Controller,
             ),

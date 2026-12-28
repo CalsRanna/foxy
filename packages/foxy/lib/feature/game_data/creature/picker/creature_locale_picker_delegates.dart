@@ -24,13 +24,22 @@ class CreatureLocalePickerDelegates {
   static DatabaseLocaleEditorDelegate get trainerGreeting =>
       instance._trainerGreeting;
 
-  late final _creatureTemplateName = _creatureTemplateField('name', '名称');
+  late final _creatureTemplateName = _creatureTemplateField(
+    'name',
+    FoxyDefaults.metadataCreaturePickerName,
+  );
 
-  late final _creatureTemplateTitle = _creatureTemplateField('title', '称号');
+  late final _creatureTemplateTitle = _creatureTemplateField(
+    'title',
+    FoxyDefaults.metadataCreaturePickerTitle,
+  );
 
   late final _creatureTextText = CompositeKeyLocaleEditorDelegate(
     fields: ['locale', 'text'],
-    fieldLabels: ['语言', '台词文本'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataCreaturePickerLineText,
+    ],
     onLoad: (key) => _loadCreatureTextLocaleRows(key as CreatureTextKey),
     onSave: (key, changes) =>
         _saveCreatureTextLocaleRows(key as CreatureTextKey, changes),
@@ -38,7 +47,10 @@ class CreatureLocalePickerDelegates {
 
   late final _trainerGreeting = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'greetingLang'],
-    fieldLabels: ['语言', '问候语'],
+    fieldLabels: [
+      FoxyDefaults.metadataCreatureTextLanguage,
+      FoxyDefaults.metadataCreaturePickerTribute,
+    ],
     onLoad: _loadTrainerLocaleRows,
     onSave: (entry, changes) async {
       final repo = GetIt.instance.get<TrainerLocaleRepository>();
@@ -90,7 +102,7 @@ class CreatureLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: ['语言', label],
+      fieldLabels: [FoxyDefaults.metadataCreatureTextLanguage, label],
       onLoad: _loadCreatureTemplateLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<CreatureTemplateLocaleRepository>();

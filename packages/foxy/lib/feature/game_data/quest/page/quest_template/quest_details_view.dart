@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/quest/view_model/quest_details_linked_det
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -28,20 +29,23 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     final vm = viewModel;
     final basicRows = [
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '编号',
+            label: context.t.modules.questTemplate.fields.id3,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',
             ),
           ),
           FoxyFormItem(
-            label: '验证版本',
+            label: context.t.modules.questTemplate.fields.verifiedBuild,
             child: FoxyNumberInput<int>(
               controller: vm.verifiedBuildController,
               placeholder: 'VerifiedBuild',
@@ -55,7 +59,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '表情 1',
+            label: context.t.modules.questTemplate.fields.emote1,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote1Controller,
@@ -63,14 +67,14 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 1(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay1,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay1Controller,
               placeholder: 'EmoteDelay1',
             ),
           ),
           FoxyFormItem(
-            label: '表情 2',
+            label: context.t.modules.questTemplate.fields.emote2,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote2Controller,
@@ -78,7 +82,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 2(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay2,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay2Controller,
               placeholder: 'EmoteDelay2',
@@ -89,7 +93,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '表情 3',
+            label: context.t.modules.questTemplate.fields.emote3,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote3Controller,
@@ -97,14 +101,14 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 3(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay3,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay3Controller,
               placeholder: 'EmoteDelay3',
             ),
           ),
           FoxyFormItem(
-            label: '表情 4',
+            label: context.t.modules.questTemplate.fields.emote4,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote4Controller,
@@ -112,7 +116,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 4(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay4,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay4Controller,
               placeholder: 'EmoteDelay4',
@@ -137,8 +141,14 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: FoxyTheme.spacingLg,
               children: [
-                FoxyFormSection(title: '基本信息', children: basicRows),
-                FoxyFormSection(title: '接取表情', children: emoteRows),
+                FoxyFormSection(
+                  title: context.t.common.basicInfo,
+                  children: basicRows,
+                ),
+                FoxyFormSection(
+                  title: context.t.modules.questTemplate.titles.offerEmotes,
+                  children: emoteRows,
+                ),
               ],
             ),
           );
@@ -172,7 +182,9 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
       await viewModel.initSignals(linkKey: widget.questId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

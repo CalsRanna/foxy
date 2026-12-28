@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_object_quest_item_l
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -28,6 +29,9 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -86,12 +90,12 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
         },
         columns: [
           FoxyTableColumn.fixed(
-            label: '索引',
+            label: context.t.modules.gameObjectTemplate.columns.labelIndex,
             width: 120,
             cell: (_, item) => Text(item.idx.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '物品名称',
+            label: context.t.modules.gameObjectTemplate.columns.itemName,
             cell: (context, item) => FoxyIconText(
               iconPath: item.itemIcon,
               name: item.displayName,
@@ -102,7 +106,7 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '验证版本',
+            label: context.t.modules.gameObjectTemplate.columns.build,
             width: 120,
             cell: (_, item) => Text(item.verifiedBuild.toString()),
           ),
@@ -120,21 +124,22 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '游戏对象编号',
+              label:
+                  context.t.modules.gameObjectTemplate.fields.gameObjectEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.gameObjectEntryController,
                 placeholder: 'GameObjectEntry',
               ),
             ),
             FoxyFormItem(
-              label: '索引',
+              label: context.t.modules.gameObjectTemplate.fields.idx,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idxController,
                 placeholder: 'Idx',
               ),
             ),
             FoxyFormItem(
-              label: '物品',
+              label: context.t.modules.gameObjectTemplate.fields.itemId,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.itemTemplate,
                 controller: viewModel.itemIdController,
@@ -146,7 +151,7 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.gameObjectTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -170,7 +175,9 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -181,7 +188,9 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -189,7 +198,7 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增任务物品',
+        title: context.t.modules.gameObjectTemplate.titles.newTaskItems,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -207,7 +216,7 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑任务物品',
+        title: context.t.modules.gameObjectTemplate.titles.editTaskItems,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

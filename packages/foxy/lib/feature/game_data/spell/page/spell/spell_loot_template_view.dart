@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -31,6 +32,9 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +74,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.spell.fields.entry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.entryController,
                 placeholder: 'Entry',
@@ -81,7 +85,9 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
               builder: (_, value, _) {
                 final hasReference = (int.tryParse(value.text.trim()) ?? 0) > 0;
                 return FoxyFormItem(
-                  label: hasReference ? '引用行标识' : '物品',
+                  label: hasReference
+                      ? context.t.modules.spell.fields.item
+                      : context.t.modules.spell.fields.item2,
                   child: hasReference
                       ? FoxyNumberInput<int>(
                           controller: viewModel.itemController,
@@ -96,7 +102,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
               },
             ),
             FoxyFormItem(
-              label: '引用模板',
+              label: context.t.modules.spell.fields.reference,
               child: FoxyEntityPicker(
                 delegate: LootEntityPickerDelegates.referenceLoot,
                 controller: viewModel.referenceController,
@@ -108,27 +114,27 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '几率(%)',
+              label: context.t.modules.spell.fields.chance,
               child: FoxyNumberInput<double>(
                 controller: viewModel.chanceController,
                 placeholder: 'Chance',
               ),
             ),
             FoxyFormItem(
-              label: '需要任务',
+              label: context.t.modules.spell.fields.questRequired,
               child: FoxyEnumPicker<int>(
-                title: '需要任务',
+                title: context.t.modules.spell.fields.questRequired,
                 controller: viewModel.questRequiredController,
                 options: CreatureEnums.booleanOptions,
                 placeholder: 'QuestRequired',
               ),
             ),
             FoxyFormItem(
-              label: '掉落模式',
+              label: context.t.modules.spell.fields.lootMode,
               child: FoxyFlagPicker(
                 controller: viewModel.lootModeController,
                 flags: CreatureFlags.lootModeFlagOptions,
-                title: '掉落模式',
+                title: context.t.modules.spell.fields.lootMode,
                 placeholder: 'LootMode',
               ),
             ),
@@ -137,21 +143,21 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '组ID',
+              label: context.t.modules.spell.fields.groupId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.groupIdController,
                 placeholder: 'GroupId',
               ),
             ),
             FoxyFormItem(
-              label: '最小数量',
+              label: context.t.modules.spell.fields.minCount,
               child: FoxyNumberInput<int>(
                 controller: viewModel.minCountController,
                 placeholder: 'MinCount',
               ),
             ),
             FoxyFormItem(
-              label: '最大数量',
+              label: context.t.modules.spell.fields.maxCount,
               child: FoxyNumberInput<int>(
                 controller: viewModel.maxCountController,
                 placeholder: 'MaxCount',
@@ -162,7 +168,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '备注',
+              label: context.t.modules.spell.fields.comment,
               child: FoxyStringInput(
                 controller: viewModel.commentController,
                 placeholder: 'Comment',
@@ -188,14 +194,14 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '物品ID',
+            label: context.t.modules.spell.columns.itemId,
             width: 120,
             cell: (_, item) => Text(
               item.reference != 0 ? '${item.item} (R)' : item.item.toString(),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '物品名称',
+            label: context.t.modules.spell.columns.itemName,
             cell: (context, item) {
               final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
@@ -203,7 +209,9 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
               );
               return item.reference != 0
                   ? Text(
-                      '引用掉落模板 #${item.reference}',
+                      context.t.modules.spell.quoteDropTemplate(
+                        '${item.reference}',
+                      ),
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),
@@ -216,22 +224,26 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '几率',
+            label: context.t.modules.spell.columns.chance,
             width: 120,
             cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
           ),
           FoxyTableColumn.fixed(
-            label: '数量',
+            label: context.t.modules.spell.columns.count,
             width: 120,
             cell: (_, item) => Text('${item.minCount}-${item.maxCount}'),
           ),
           FoxyTableColumn.fixed(
-            label: '任务',
+            label: context.t.modules.spell.columns.quest,
             width: 120,
-            cell: (_, item) => Text(item.questRequired ? '是' : '否'),
+            cell: (_, item) => Text(
+              item.questRequired
+                  ? context.t.modules.spell.yes
+                  : context.t.modules.spell.no,
+            ),
           ),
           FoxyTableColumn.fixed(
-            label: '组',
+            label: context.t.modules.spell.columns.group,
             width: 120,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
@@ -273,7 +285,9 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -284,7 +298,9 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -292,7 +308,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增法术掉落',
+        title: context.t.modules.spell.titles.addANewSpellToDrop,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -308,7 +324,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑法术掉落',
+        title: context.t.modules.spell.titles.theEditingTrickFell,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

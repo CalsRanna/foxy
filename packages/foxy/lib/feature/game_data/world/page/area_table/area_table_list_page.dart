@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/area_table_list_view_mod
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.areaTable,
   entity: AreaTableEntity,
-  filters: (id: '编号（ID）', name: '名称（AreaName_lang_zhCN）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    name: FoxyDefaults.filtersAreaTableAreanameLangZhcn,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _AreaTableListPageState extends State<AreaTableListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _AreaTableListPageState extends State<AreaTableListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,30 +92,30 @@ class _AreaTableListPageState extends State<AreaTableListPage>
         rows: areas,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (_, item) => Text(item.areaNameLangZhCN),
           ),
           FoxyTableColumn.flex(
-            label: '大陆',
+            label: context.t.modules.areaTable.columns.continental,
             cell: (_, item) => Text(item.mapName.isEmpty ? '-' : item.mapName),
           ),
           FoxyTableColumn.fixed(
-            label: '最低海拔',
+            label: context.t.modules.areaTable.columns.lowestAltitude,
             width: 120,
             cell: (_, item) => Text(item.minElevation.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '区域音乐',
+            label: context.t.modules.areaTable.columns.regionalMusic,
             cell: (_, item) =>
                 Text(item.zoneMusicName.isEmpty ? '-' : item.zoneMusicName),
           ),
           FoxyTableColumn.fixed(
-            label: '探索等级',
+            label: context.t.modules.areaTable.columns.exploreLevel,
             width: 120,
             cell: (_, item) => Text(item.explorationLevel.toString()),
           ),

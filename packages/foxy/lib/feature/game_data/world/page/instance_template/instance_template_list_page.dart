@@ -8,6 +8,8 @@ import 'package:foxy/feature/game_data/world/entity/instance_template_entity.dar
 import 'package:foxy/feature/game_data/world/view_model/instance_template_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.instanceTemplate,
   entity: InstanceTemplateEntity,
-  filters: (map: '地图名称或编号（map）', script: '脚本（script）'),
+  filters: (
+    map: FoxyDefaults.filtersAreaTriggerMap,
+    script: FoxyDefaults.filtersInstanceTemplateScript,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _InstanceTemplateListPageState extends State<InstanceTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _InstanceTemplateListPageState extends State<InstanceTemplateListPage>
     return [
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: _module.filters.map,
+        placeholder: context.t.metadata(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.scriptController,
-        placeholder: _module.filters.script,
+        placeholder: context.t.metadata(_module.filters.script),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -87,28 +94,30 @@ class _InstanceTemplateListPageState extends State<InstanceTemplateListPage>
         columns: [
           FoxyTableColumn.fixed(
             width: 120,
-            label: '地图编号',
+            label: context.t.modules.instanceTemplate.columns.mapNumber,
             cell: (_, item) => Text(item.map.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '地图名称',
+            label: context.t.modules.instanceTemplate.columns.mapName,
             cell: (_, item) => Text(item.mapName.isEmpty ? '-' : item.mapName),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '父地图',
+            label: context.t.modules.instanceTemplate.columns.fatherMap,
             cell: (_, item) => Text(item.parent.toString()),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '允许骑乘',
+            label: context.t.modules.instanceTemplate.columns.permissionToRide,
             cell: (_, item) => Text(
-              CreatureEnums.booleanOptions[item.allowMount] ??
-                  item.allowMount.toString(),
+              context.t.definition(
+                CreatureEnums.booleanOptions[item.allowMount] ??
+                    item.allowMount.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '脚本',
+            label: context.t.modules.instanceTemplate.columns.script,
             cell: (_, item) => Text(item.script.isEmpty ? '-' : item.script),
           ),
         ],

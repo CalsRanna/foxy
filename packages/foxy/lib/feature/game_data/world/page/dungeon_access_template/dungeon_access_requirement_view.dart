@@ -8,6 +8,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -37,6 +38,9 @@ class _DungeonAccessRequirementViewState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -75,23 +79,39 @@ class _DungeonAccessRequirementViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '准入模板',
+              label: context
+                  .t
+                  .modules
+                  .dungeonAccessTemplate
+                  .fields
+                  .dungeonAccessId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.dungeonAccessIdController,
                 placeholder: 'dungeon_access_id',
               ),
             ),
             FoxyFormItem(
-              label: '条件类型',
+              label: context
+                  .t
+                  .modules
+                  .dungeonAccessTemplate
+                  .fields
+                  .requirementType,
               child: FoxyEnumPicker<int>(
-                title: '条件类型',
+                title: context
+                    .t
+                    .modules
+                    .dungeonAccessTemplate
+                    .fields
+                    .requirementType,
                 options: DungeonAccessConstants.requirementTypes,
                 controller: viewModel.requirementTypeController,
                 placeholder: 'requirement_type',
               ),
             ),
             FoxyFormItem(
-              label: '条件目标',
+              label:
+                  context.t.modules.dungeonAccessTemplate.fields.requirementId,
               fieldKey: 'requirement_id',
               child: ValueListenableBuilder<int?>(
                 valueListenable: viewModel.requirementTypeController.controller,
@@ -123,25 +143,26 @@ class _DungeonAccessRequirementViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '适用阵营',
+              label: context.t.modules.dungeonAccessTemplate.fields.faction,
               child: FoxyEnumPicker<int>(
-                title: '适用阵营',
+                title: context.t.modules.dungeonAccessTemplate.fields.faction,
                 options: DungeonAccessConstants.factions,
                 controller: viewModel.factionController,
                 placeholder: 'faction',
               ),
             ),
             FoxyFormItem(
-              label: '优先级',
+              label: context.t.modules.dungeonAccessTemplate.fields.priority,
               child: FoxyNumberInput<int>(
                 controller: viewModel.priorityController,
                 placeholder: 'priority',
               ),
             ),
             FoxyFormItem(
-              label: '仅检查队长',
+              label: context.t.modules.dungeonAccessTemplate.fields.leaderOnly,
               child: FoxyEnumPicker<int>(
-                title: '仅检查队长',
+                title:
+                    context.t.modules.dungeonAccessTemplate.fields.leaderOnly,
                 options: CreatureEnums.booleanOptions,
                 controller: viewModel.leaderOnlyController,
                 placeholder: 'leader_only',
@@ -152,7 +173,12 @@ class _DungeonAccessRequirementViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '提示文本',
+              label: context
+                  .t
+                  .modules
+                  .dungeonAccessTemplate
+                  .fields
+                  .requirementNote,
               child: FoxyStringInput(
                 controller: viewModel.requirementNoteController,
                 placeholder: 'requirement_note',
@@ -163,7 +189,7 @@ class _DungeonAccessRequirementViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '备注',
+              label: context.t.modules.dungeonAccessTemplate.fields.comment,
               child: FoxyStringInput(
                 controller: viewModel.commentController,
                 placeholder: 'comment',
@@ -190,40 +216,51 @@ class _DungeonAccessRequirementViewState
         columns: [
           FoxyTableColumn.fixed(
             width: 120,
-            label: '条件类型',
-            cell: (_, item) => Text(
-              DungeonAccessConstants.requirementTypes[item.requirementType] ??
-                  item.requirementType.toString(),
+            label: context.t.modules.dungeonAccessTemplate.columns.condition,
+            cell: (context, item) => Text(
+              context.t.definition(
+                DungeonAccessConstants.requirementTypes[item.requirementType] ??
+                    item.requirementType.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '目标编号',
+            label: context.t.modules.dungeonAccessTemplate.columns.targetNumber,
             cell: (_, item) => Text(item.requirementId.toString()),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '适用阵营',
-            cell: (_, item) => Text(
-              DungeonAccessConstants.factions[item.faction] ??
-                  item.faction.toString(),
+            label: context.t.modules.dungeonAccessTemplate.columns.appliedCamps,
+            cell: (context, item) => Text(
+              context.t.definition(
+                DungeonAccessConstants.factions[item.faction] ??
+                    item.faction.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '优先级',
+            label: context.t.modules.dungeonAccessTemplate.columns.priority,
             cell: (_, item) => Text(item.priority?.toString() ?? '-'),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '仅检查队长',
+            label: context
+                .t
+                .modules
+                .dungeonAccessTemplate
+                .columns
+                .justCheckTheCaptain,
             cell: (_, item) => Text(
-              CreatureEnums.booleanOptions[item.leaderOnly] ??
-                  item.leaderOnly.toString(),
+              context.t.definition(
+                CreatureEnums.booleanOptions[item.leaderOnly] ??
+                    item.leaderOnly.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '备注',
+            label: context.t.modules.dungeonAccessTemplate.columns.comment,
             cell: (_, item) =>
                 Text(item.comment?.isNotEmpty == true ? item.comment! : '-'),
           ),
@@ -259,7 +296,9 @@ class _DungeonAccessRequirementViewState
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -270,7 +309,9 @@ class _DungeonAccessRequirementViewState
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -278,7 +319,8 @@ class _DungeonAccessRequirementViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增准入条件',
+        title:
+            context.t.modules.dungeonAccessTemplate.titles.newAccessConditions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -294,7 +336,8 @@ class _DungeonAccessRequirementViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑准入条件',
+        title:
+            context.t.modules.dungeonAccessTemplate.titles.editAccessConditions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

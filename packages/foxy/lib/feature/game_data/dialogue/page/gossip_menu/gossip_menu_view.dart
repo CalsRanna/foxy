@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_de
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -14,14 +15,14 @@ class GossipMenuView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menuIdInput = FoxyFormItem(
-      label: '菜单 ID',
+      label: context.t.modules.gossipMenu.fields.menuId,
       child: FoxyNumberInput<int>(
         controller: viewModel.menuIdController,
         placeholder: 'MenuID',
       ),
     );
     final textIdInput = FoxyFormItem(
-      label: '文本编号',
+      label: context.t.modules.gossipMenu.fields.textId,
       child: FoxyEntityPicker(
         delegate: DialogueEntityPickerDelegates.npcText,
         controller: viewModel.textIdController,
@@ -42,7 +43,7 @@ class GossipMenuView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(children: [menuIdInput, textIdInput]),
               ],

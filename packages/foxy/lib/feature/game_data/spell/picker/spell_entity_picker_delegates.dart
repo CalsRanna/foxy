@@ -27,6 +27,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/talent_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/talent_tab_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
@@ -78,22 +79,24 @@ class SpellEntityPickerDelegates {
 
   late final _skillCostsData =
       FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>(
-        title: '技能成本',
-        errorLabel: '搜索技能成本失败',
-        filters: const [FoxyEntityPickerFilter.integer('编号')],
+        title: FoxyDefaults.metadataSkillRaceClassInfoSkillCostIndex,
+        errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchSkillsCosts,
+        filters: const [
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+        ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefSkillCostsDataEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '成本 ID',
+            header: FoxyDefaults.metadataSpellPickerCostId,
             width: 120,
             text: (BriefSkillCostsDataEntity t) => t.skillCostsId.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '成本 0 / 1 / 2',
+            header: FoxyDefaults.metadataSpellPickerValue2,
             text: (BriefSkillCostsDataEntity t) =>
                 '${t.cost0} / ${t.cost1} / ${t.cost2}',
           ),
@@ -112,25 +115,27 @@ class SpellEntityPickerDelegates {
       );
 
   late final _skillLine = FoxyEntityPickerDelegate<BriefSkillLineEntity>(
-    title: '技能线',
-    errorLabel: '搜索技能线失败',
+    title: FoxyDefaults.metadataMenuSkillLineTitle,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchSkillLine,
     filters: const [
-      FoxyEntityPickerFilter.integer('技能线 ID'),
-      FoxyEntityPickerFilter('技能线名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataSpellPickerSkillsLineId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataSpellPickerSkillsLineName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefSkillLineEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         cell: (BriefSkillLineEntity t) =>
             FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
       ),
       FoxyEntityPickerColumn(
-        header: '分类',
+        header: FoxyDefaults.metadataSpellPickerCategory,
         width: 120,
         text: (BriefSkillLineEntity t) =>
             t.displayCategoryName.isEmpty ? '-' : t.displayCategoryName,
@@ -149,20 +154,23 @@ class SpellEntityPickerDelegates {
 
   late final _skillLineCategory =
       FoxyEntityPickerDelegate<BriefSkillLineCategoryEntity>(
-        title: '技能线分类',
-        errorLabel: '搜索技能线分类失败',
+        title: FoxyDefaults.metadataSpellPickerSkillsLineClassification,
+        errorLabel: FoxyDefaults
+            .metadataSpellPickerCouldNotSearchSkillsLineClassification,
         filters: const [
-          FoxyEntityPickerFilter.integer('分类 ID'),
-          FoxyEntityPickerFilter('分类名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataItemPickerCategoryId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerCategoryName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefSkillLineCategoryEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefSkillLineCategoryEntity t) => t.nameLangZhCN,
           ),
         ],
@@ -187,17 +195,19 @@ class SpellEntityPickerDelegates {
       );
 
   late final _skillTiers = FoxyEntityPickerDelegate<BriefSkillTiersEntity>(
-    title: '技能等级',
-    errorLabel: '搜索技能等级失败',
-    filters: const [FoxyEntityPickerFilter.integer('编号')],
+    title: FoxyDefaults.metadataSkillRaceClassInfoSkillTierId,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchSkillsLevel,
+    filters: const [
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+    ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefSkillTiersEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '等级上限 (0–3)',
+        header: FoxyDefaults.metadataSpellPickerValue,
         text: (BriefSkillTiersEntity t) =>
             '${t.value0} / ${t.value1} / ${t.value2} / ${t.value3}',
       ),
@@ -214,31 +224,31 @@ class SpellEntityPickerDelegates {
   );
 
   late final _spell = FoxyEntityPickerDelegate<BriefSpellEntity>(
-    title: '法术',
-    errorLabel: '搜索法术失败',
+    title: FoxyDefaults.metadataMenuSpellTitle,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchSpell,
     filters: const [
-      FoxyEntityPickerFilter.integer('编号'),
-      FoxyEntityPickerFilter('名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefSpellEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         width: 200,
         cell: (BriefSpellEntity t) =>
             FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
       ),
       FoxyEntityPickerColumn(
-        header: '子名称',
+        header: FoxyDefaults.metadataSpellPickerSubname,
         width: 120,
         text: (BriefSpellEntity t) => t.displaySubtext,
       ),
       FoxyEntityPickerColumn(
-        header: '描述',
+        header: FoxyDefaults.metadataItemPickerDescription,
         text: (BriefSpellEntity t) => t.displayDescription,
       ),
     ],
@@ -263,27 +273,31 @@ class SpellEntityPickerDelegates {
 
   late final _spellCastTime =
       FoxyEntityPickerDelegate<BriefSpellCastTimeEntity>(
-        title: '施法时间',
-        errorLabel: '搜索施法时间失败',
-        filters: const [FoxyEntityPickerFilter.integer('施法时间 ID')],
+        title: FoxyDefaults.metadataSpellCastingTimeIndex,
+        errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchLawtime,
+        filters: const [
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataSpellPickerTimeOfApplicationId,
+          ),
+        ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '基础时间(ms)',
+            header: FoxyDefaults.metadataSpellPickerValue3,
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.base.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '每级变化(ms)',
+            header: FoxyDefaults.metadataSpellPickerValue4,
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.perLevel.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '最短时间(ms)',
+            header: FoxyDefaults.metadataSpellPickerValue5,
             text: (BriefSpellCastTimeEntity t) => t.minimum.toString(),
           ),
         ],
@@ -301,27 +315,31 @@ class SpellEntityPickerDelegates {
 
   late final _spellDuration =
       FoxyEntityPickerDelegate<BriefSpellDurationEntity>(
-        title: '持续时间',
-        errorLabel: '搜索持续时间失败',
-        filters: const [FoxyEntityPickerFilter.integer('持续时间ID')],
+        title: FoxyDefaults.metadataSpellDurationIndex,
+        errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchDuration,
+        filters: const [
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataSpellPickerDurationId,
+          ),
+        ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefSpellDurationEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '持续时间(ms)',
+            header: FoxyDefaults.metadataSpellPickerValue6,
             width: 120,
             text: (BriefSpellDurationEntity t) => t.duration.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '每级增加(ms)',
+            header: FoxyDefaults.metadataSpellPickerValue7,
             width: 120,
             text: (BriefSpellDurationEntity t) => t.durationPerLevel.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '最大持续时间(ms)',
+            header: FoxyDefaults.metadataSpellPickerValue8,
             text: (BriefSpellDurationEntity t) => t.maxDuration.toString(),
           ),
         ],
@@ -339,11 +357,14 @@ class SpellEntityPickerDelegates {
 
   late final _spellFocusObject =
       FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>(
-        title: '法术焦点对象',
-        errorLabel: '搜索法术焦点对象失败',
+        title: FoxyDefaults.metadataSpellPickerArtisticFocusObject,
+        errorLabel:
+            FoxyDefaults.metadataSpellPickerCouldNotSearchArtisticFocusObject,
         filters: const [
-          FoxyEntityPickerFilter.integer('焦点 ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataSpellPickerFocusId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -352,7 +373,7 @@ class SpellEntityPickerDelegates {
             text: (BriefSpellFocusObjectEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefSpellFocusObjectEntity row) => row.displayName,
           ),
         ],
@@ -377,20 +398,20 @@ class SpellEntityPickerDelegates {
       );
 
   late final _spellIcon = FoxyEntityPickerDelegate<BriefSpellIconEntity>(
-    title: '技能图标',
-    errorLabel: '搜索图标失败',
+    title: FoxyDefaults.metadataSkillLineSpellIconId,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchIcon,
     filters: const [
-      FoxyEntityPickerFilter.integer('图标ID'),
-      FoxyEntityPickerFilter('文件名'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataSpellPickerIconId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataSpellPickerFilename),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefSpellIconEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '图标文件',
+        header: FoxyDefaults.metadataSpellPickerIconFile,
         cell: (entity) => FoxyIconText(
           iconPath: entity.textureFilename,
           name: entity.textureFilename,
@@ -410,11 +431,12 @@ class SpellEntityPickerDelegates {
 
   late final _spellItemEnchantment =
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentEntity>(
-        title: '物品附魔',
-        errorLabel: '搜索物品附魔失败',
+        title: FoxyDefaults.metadataMenuSpellItemEnchantmentTitle,
+        errorLabel:
+            FoxyDefaults.metadataSpellPickerCouldNotSearchItemEnchantment,
         filters: const [
           FoxyEntityPickerFilter.integer('ID'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -423,7 +445,7 @@ class SpellEntityPickerDelegates {
             text: (BriefSpellItemEnchantmentEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '名称',
+            header: FoxyDefaults.metadataCreaturePickerName,
             text: (BriefSpellItemEnchantmentEntity row) => row.nameLangZhCN,
           ),
         ],
@@ -449,8 +471,9 @@ class SpellEntityPickerDelegates {
 
   late final _spellItemEnchantmentCondition =
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>(
-        title: '附魔条件',
-        errorLabel: '搜索附魔条件失败',
+        title: FoxyDefaults.metadataSpellItemEnchantmentConditionId,
+        errorLabel:
+            FoxyDefaults.metadataSpellPickerCouldNotSearchADemonicCondition,
         filters: const [FoxyEntityPickerFilter.integer('ID')],
         columns: [
           FoxyEntityPickerColumn(
@@ -478,29 +501,29 @@ class SpellEntityPickerDelegates {
       );
 
   late final _spellRange = FoxyEntityPickerDelegate<BriefSpellRangeEntity>(
-    title: '技能射程',
-    errorLabel: '搜索射程失败',
+    title: FoxyDefaults.metadataSpellPickerSkillRange,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchValue,
     filters: const [
-      FoxyEntityPickerFilter.integer('射程ID'),
-      FoxyEntityPickerFilter('射程名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataSpellPickerRangeId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataSpellPickerRangeName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefSpellRangeEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefSpellRangeEntity t) => t.displayNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: '最小射程',
+        header: FoxyDefaults.metadataSpellPickerMinimalRange,
         width: 120,
         text: (BriefSpellRangeEntity t) => t.rangeMin0.toStringAsFixed(1),
       ),
       FoxyEntityPickerColumn(
-        header: '最大射程',
+        header: FoxyDefaults.metadataSpellPickerMaximumRange,
         width: 120,
         text: (BriefSpellRangeEntity t) => t.rangeMax0.toStringAsFixed(1),
       ),
@@ -517,33 +540,33 @@ class SpellEntityPickerDelegates {
   );
 
   late final _talent = FoxyEntityPickerDelegate<BriefTalentEntity>(
-    title: '天赋',
-    errorLabel: '搜索天赋失败',
+    title: FoxyDefaults.metadataMenuTalentTitle,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchTalents,
     filters: const [
-      FoxyEntityPickerFilter.integer('天赋 ID'),
-      FoxyEntityPickerFilter('法术 ID 或名称'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataSpellPickerTalentId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataSpellPickerMagicIdOrName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefTalentEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '法术名称',
+        header: FoxyDefaults.metadataItemPickerMagicName,
         cell: (BriefTalentEntity row) => FoxyIconText(
           iconPath: row.textureFilename,
           name: row.displaySpellName,
         ),
       ),
       FoxyEntityPickerColumn(
-        header: '天赋页',
+        header: FoxyDefaults.metadataTalentTabId,
         width: 120,
         text: (BriefTalentEntity row) =>
             row.displayTabName.isEmpty ? '-' : row.displayTabName,
       ),
       FoxyEntityPickerColumn(
-        header: '层 / 列',
+        header: FoxyDefaults.metadataSpellPickerLayerColumn,
         width: 120,
         text: (BriefTalentEntity row) => '${row.tierId} / ${row.columnIndex}',
       ),
@@ -560,35 +583,37 @@ class SpellEntityPickerDelegates {
   );
 
   late final _talentTab = FoxyEntityPickerDelegate<BriefTalentTabEntity>(
-    title: '天赋页',
-    errorLabel: '搜索天赋页失败',
+    title: FoxyDefaults.metadataTalentTabId,
+    errorLabel: FoxyDefaults.metadataSpellPickerCouldNotSearchTalentPage,
     filters: const [
-      FoxyEntityPickerFilter.integer('天赋页 ID'),
-      FoxyEntityPickerFilter('天赋页名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataSpellPickerTalentPageId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataSpellPickerTalentPageName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefTalentTabEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         cell: (BriefTalentTabEntity row) =>
             FoxyIconText(iconPath: row.textureFilename, name: row.nameLangZhCN),
       ),
       FoxyEntityPickerColumn(
-        header: '职业掩码',
+        header: FoxyDefaults.metadataSkillLineAbilityClassMask,
         width: 120,
         text: (BriefTalentTabEntity row) => row.classMask.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '分类',
+        header: FoxyDefaults.metadataSpellPickerCategory,
         width: 120,
         text: (BriefTalentTabEntity row) => row.categoryEnumId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '页序',
+        header: FoxyDefaults.metadataSpellPickerPageOrder,
         width: 120,
         text: (BriefTalentTabEntity row) => row.orderIndex.toString(),
       ),

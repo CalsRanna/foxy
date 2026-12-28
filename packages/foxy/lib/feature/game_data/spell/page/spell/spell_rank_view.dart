@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_rank_linked_list_v
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -25,6 +26,9 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +67,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '首阶法术',
+              label: context.t.modules.spell.fields.firstSpellId,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.firstSpellIdController,
@@ -71,7 +75,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: '当前法术',
+              label: context.t.modules.spell.fields.spellId3,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellIdController,
@@ -79,7 +83,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: '法术等阶',
+              label: context.t.modules.spell.fields.rank,
               child: FoxyNumberInput<int>(
                 controller: viewModel.rankController,
                 placeholder: 'rank',
@@ -105,7 +109,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.flex(
-            label: '首阶法术',
+            label: context.t.modules.spell.columns.firstSteps,
             cell: (_, item) {
               final firstDisplay = item.firstSpellSubtext.isNotEmpty
                   ? '${item.firstSpellName} - ${item.firstSpellSubtext}'
@@ -117,7 +121,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.flex(
-            label: '当前法术',
+            label: context.t.modules.spell.columns.currentSpell,
             cell: (_, item) {
               final spellDisplay = item.spellSubtext.isNotEmpty
                   ? '${item.spellName} - ${item.spellSubtext}'
@@ -129,7 +133,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.fixed(
-            label: '法术等阶',
+            label: context.t.modules.spell.columns.spellRanks,
             width: 120,
             cell: (_, item) => Text(item.rank.toString()),
           ),
@@ -167,7 +171,9 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -178,7 +184,9 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -186,7 +194,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增法术等阶',
+        title: context.t.modules.spell.titles.addAnEquivalenceOfMagic,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -202,7 +210,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑法术等阶',
+        title: context.t.modules.spell.titles.editLegalEquivalence,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

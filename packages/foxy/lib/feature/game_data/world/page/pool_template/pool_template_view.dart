@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/world/view_model/pool_template_detail_vie
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class PoolTemplateView extends StatelessWidget {
@@ -25,26 +26,26 @@ class PoolTemplateView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '编号',
+                      label: context.t.modules.poolTemplate.fields.entry2,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.entryController,
                         placeholder: 'entry',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '刷新上限',
+                      label: context.t.modules.poolTemplate.fields.maxLimit,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.maxLimitController,
                         placeholder: 'max_limit',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '描述',
+                      label: context.t.modules.poolTemplate.fields.description,
                       child: FoxyStringInput(
                         controller: viewModel.descriptionController,
                         placeholder: 'description',

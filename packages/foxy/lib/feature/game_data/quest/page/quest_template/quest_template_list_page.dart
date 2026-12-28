@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/quest/view_model/quest_template_list_view
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.questTemplate,
   entity: QuestTemplateEntity,
-  filters: (id: '编号（ID）', title: '标题（LogTitle）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    title: FoxyDefaults.filtersQuestTemplateLogtitle,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.titleController,
-        placeholder: _module.filters.title,
+        placeholder: context.t.metadata(_module.filters.title),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,12 +92,12 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '标题',
+            label: context.t.modules.questTemplate.columns.title,
             cell: (_, item) => Text(
               item.displayTitle,
               maxLines: 1,
@@ -98,7 +105,7 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.displayDescription,
               maxLines: 1,
@@ -106,12 +113,12 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '等级',
+            label: context.t.modules.questTemplate.columns.level,
             width: 120,
             cell: (_, item) => Text(item.questLevel.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '最低等级',
+            label: context.t.modules.questTemplate.columns.minLevel,
             width: 120,
             cell: (_, item) => Text(item.minLevel.toString()),
           ),

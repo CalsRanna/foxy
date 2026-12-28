@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/quest/view_model/creature_quest_ender_lin
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -25,6 +26,9 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +67,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物编号',
+              label: context.t.modules.questTemplate.fields.id,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creatureTemplate,
                 controller: viewModel.idController,
@@ -71,7 +75,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
               ),
             ),
             FoxyFormItem(
-              label: '任务编号',
+              label: context.t.modules.questTemplate.fields.quest,
               child: FoxyNumberInput<int>(
                 controller: viewModel.questController,
                 placeholder: 'quest',
@@ -97,12 +101,12 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (_, item) => Text(
               item.displayName,
               maxLines: 1,
@@ -143,7 +147,9 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -154,7 +160,9 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -162,7 +170,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增交付 NPC',
+        title: context.t.modules.questTemplate.titles.addDeliveryNpc,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -178,7 +186,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑交付 NPC',
+        title: context.t.modules.questTemplate.titles.editDeliveryToNpc,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

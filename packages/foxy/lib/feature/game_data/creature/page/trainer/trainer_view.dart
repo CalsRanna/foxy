@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/creature/view_model/trainer_detail_view_m
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -19,16 +20,16 @@ class TrainerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.trainer.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'Id',
         controller: viewModel.idController,
       ),
     );
     final typeInput = FoxyFormItem(
-      label: '类型',
+      label: context.t.modules.trainer.fields.type,
       child: FoxyEnumPicker<int>(
-        title: '训练师类型',
+        title: context.t.modules.trainer.titles.typeOfTrainee,
         controller: viewModel.typeController,
         options: TrainerConstants.trainerTypeOptions,
         placeholder: 'Type',
@@ -36,21 +37,21 @@ class TrainerView extends StatelessWidget {
     );
     final requirementInput = _buildRequirementInput();
     final verifiedBuildInput = FoxyFormItem(
-      label: '验证版本',
+      label: context.t.modules.trainer.fields.verifiedBuild,
       child: FoxyNumberInput<int>(
         placeholder: 'VerifiedBuild',
         controller: viewModel.verifiedBuildController,
       ),
     );
     final greetingInput = FoxyFormItem(
-      label: '问候语',
+      label: context.t.modules.trainer.fields.greeting,
       child: SignalBuilder(
         builder: (_) => FoxyLocalePicker(
           entry: viewModel.persistedKey.value,
           controller: viewModel.greetingController,
           delegate: CreatureLocalePickerDelegates.trainerGreeting,
           placeholder: 'Greeting',
-          title: '问候语',
+          title: context.t.modules.trainer.fields.greeting,
         ),
       ),
     );
@@ -68,7 +69,7 @@ class TrainerView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -92,7 +93,9 @@ class TrainerView extends StatelessWidget {
       listenable: viewModel.typeController.controller,
       builder: (context, child) {
         final type = viewModel.typeController.collect();
-        final label = TrainerConstants.requirementLabel(type);
+        final label = context.t.fieldDefinition(
+          TrainerConstants.requirementLabel(type),
+        );
         if (type == 0 || type == 3) {
           return FoxyFormItem(
             label: label,

@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -27,6 +28,9 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -67,21 +71,21 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物ID',
+              label: context.t.modules.creatureTemplate.fields.creatureEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureEntryController,
                 placeholder: 'CreatureEntry',
               ),
             ),
             FoxyFormItem(
-              label: '索引',
+              label: context.t.modules.creatureTemplate.fields.idx,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idxController,
                 placeholder: 'Idx',
               ),
             ),
             FoxyFormItem(
-              label: '物品',
+              label: context.t.modules.creatureTemplate.fields.itemId,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.itemTemplate,
                 controller: viewModel.itemIdController,
@@ -93,7 +97,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.creatureTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -119,12 +123,12 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '索引',
+            label: context.t.modules.creatureTemplate.columns.labelIndex,
             width: 120,
             cell: (_, questItem) => Text(questItem.idx.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '物品名称',
+            label: context.t.modules.creatureTemplate.columns.itemName,
             cell: (context, questItem) => FoxyIconText(
               iconPath: questItem.itemIcon,
               name: questItem.displayName,
@@ -135,7 +139,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '验证版本',
+            label: context.t.modules.creatureTemplate.columns.build,
             width: 120,
             cell: (_, questItem) => Text(questItem.verifiedBuild.toString()),
           ),
@@ -183,7 +187,9 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -195,7 +201,9 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -203,7 +211,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增任务物品',
+        title: context.t.modules.creatureTemplate.titles.newTaskItems,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -220,7 +228,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑任务物品',
+        title: context.t.modules.creatureTemplate.titles.editTaskItems,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

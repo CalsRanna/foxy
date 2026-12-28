@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -29,30 +30,36 @@ class PlayerCreateInfoView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '种族',
+                      label: context.t.modules.playerCreateInfo.fields.race,
                       child: FoxyEnumPicker<int>(
-                        title: '种族',
+                        title: context.t.modules.playerCreateInfo.fields.race,
                         controller: viewModel.raceController,
                         options: PlayerCreateInfoConstants.playerRaceOptions,
                         placeholder: 'race',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '职业',
+                      label:
+                          context.t.modules.playerCreateInfo.fields.labelClass,
                       child: FoxyEnumPicker<int>(
-                        title: '职业',
+                        title: context
+                            .t
+                            .modules
+                            .playerCreateInfo
+                            .fields
+                            .labelClass,
                         controller: viewModel.classController,
                         options: PlayerCreateInfoConstants.playerClassOptions,
                         placeholder: 'class',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '地图',
+                      label: context.t.modules.playerCreateInfo.fields.map,
                       child: FoxyEntityPicker(
                         placeholder: 'map',
                         controller: viewModel.mapController,
@@ -61,7 +68,7 @@ class PlayerCreateInfoView extends StatelessWidget {
                       ),
                     ),
                     FoxyFormItem(
-                      label: '区域',
+                      label: context.t.modules.playerCreateInfo.fields.zone,
                       child: FoxyEntityPicker(
                         placeholder: 'zone',
                         controller: viewModel.zoneController,
@@ -73,28 +80,32 @@ class PlayerCreateInfoView extends StatelessWidget {
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: 'X坐标',
+                      label:
+                          context.t.modules.playerCreateInfo.fields.positionx,
                       child: FoxyNumberInput<double>(
                         placeholder: 'position_x',
                         controller: viewModel.positionXController,
                       ),
                     ),
                     FoxyFormItem(
-                      label: 'Y坐标',
+                      label:
+                          context.t.modules.playerCreateInfo.fields.positiony,
                       child: FoxyNumberInput<double>(
                         placeholder: 'position_y',
                         controller: viewModel.positionYController,
                       ),
                     ),
                     FoxyFormItem(
-                      label: 'Z坐标',
+                      label:
+                          context.t.modules.playerCreateInfo.fields.positionz,
                       child: FoxyNumberInput<double>(
                         placeholder: 'position_z',
                         controller: viewModel.positionZController,
                       ),
                     ),
                     FoxyFormItem(
-                      label: '朝向',
+                      label:
+                          context.t.modules.playerCreateInfo.fields.orientation,
                       child: FoxyNumberInput<double>(
                         placeholder: 'orientation',
                         controller: viewModel.orientationController,

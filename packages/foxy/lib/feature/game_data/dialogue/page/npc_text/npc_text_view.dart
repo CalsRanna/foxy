@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/dialogue/view_model/npc_text_detail_view_
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -32,8 +33,9 @@ class NpcTextView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildMetaSection(),
+            _buildMetaSection(context),
             _buildEntrySection(
+              context,
               index: 0,
               text0Controller: viewModel.text00Controller,
               text1Controller: viewModel.text01Controller,
@@ -50,6 +52,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em05Controller,
             ),
             _buildEntrySection(
+              context,
               index: 1,
               text0Controller: viewModel.text10Controller,
               text1Controller: viewModel.text11Controller,
@@ -66,6 +69,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em15Controller,
             ),
             _buildEntrySection(
+              context,
               index: 2,
               text0Controller: viewModel.text20Controller,
               text1Controller: viewModel.text21Controller,
@@ -82,6 +86,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em25Controller,
             ),
             _buildEntrySection(
+              context,
               index: 3,
               text0Controller: viewModel.text30Controller,
               text1Controller: viewModel.text31Controller,
@@ -98,6 +103,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em35Controller,
             ),
             _buildEntrySection(
+              context,
               index: 4,
               text0Controller: viewModel.text40Controller,
               text1Controller: viewModel.text41Controller,
@@ -114,6 +120,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em45Controller,
             ),
             _buildEntrySection(
+              context,
               index: 5,
               text0Controller: viewModel.text50Controller,
               text1Controller: viewModel.text51Controller,
@@ -130,6 +137,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em55Controller,
             ),
             _buildEntrySection(
+              context,
               index: 6,
               text0Controller: viewModel.text60Controller,
               text1Controller: viewModel.text61Controller,
@@ -146,6 +154,7 @@ class NpcTextView extends StatelessWidget {
               emote2Controller: viewModel.em65Controller,
             ),
             _buildEntrySection(
+              context,
               index: 7,
               text0Controller: viewModel.text70Controller,
               text1Controller: viewModel.text71Controller,
@@ -167,7 +176,8 @@ class NpcTextView extends StatelessWidget {
     );
   }
 
-  Widget _buildEntrySection({
+  Widget _buildEntrySection(
+    BuildContext context, {
     required int index,
     required StringFieldController text0Controller,
     required StringFieldController text1Controller,
@@ -184,29 +194,29 @@ class NpcTextView extends StatelessWidget {
     required IntFieldController emote2Controller,
   }) {
     return FoxyFormSection(
-      title: '组 $index',
+      title: context.t.modules.npcText.titles.group('$index'),
       children: [
         FoxyFormRow.detail(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             FoxyFormItem(
-              label: '语言',
+              label: context.t.modules.npcText.fields.language,
               child: FoxyEnumPicker<int>(
-                title: '文本 $index · 语言',
+                title: context.t.modules.npcText.titles.textLanguage('$index'),
                 controller: languageController,
                 options: GossipMenuOptionConstants.npcTextLanguages,
                 placeholder: 'lang$index',
               ),
             ),
             FoxyFormItem(
-              label: '几率',
+              label: context.t.modules.npcText.fields.probability,
               child: FoxyNumberInput<double>(
                 controller: probabilityController,
                 placeholder: 'Probability$index',
               ),
             ),
             FoxyFormItem(
-              label: '广播文本',
+              label: context.t.modules.npcText.fields.broadcast,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.broadcastText,
                 controller: broadcastController,
@@ -219,7 +229,7 @@ class NpcTextView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             FoxyFormItem(
-              label: '文本 0',
+              label: context.t.modules.npcText.fields.text0,
               fieldKey: 'text${index}_0',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
@@ -227,12 +237,12 @@ class NpcTextView extends StatelessWidget {
                   controller: text0Controller,
                   delegate: text0Delegate,
                   placeholder: 'text${index}_0',
-                  title: '文本 $index-0',
+                  title: context.t.modules.npcText.titles.text0('$index'),
                 ),
               ),
             ),
             FoxyFormItem(
-              label: '文本 1',
+              label: context.t.modules.npcText.fields.text1,
               fieldKey: 'text${index}_1',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
@@ -240,7 +250,7 @@ class NpcTextView extends StatelessWidget {
                   controller: text1Controller,
                   delegate: text1Delegate,
                   placeholder: 'text${index}_1',
-                  title: '文本 $index-1',
+                  title: context.t.modules.npcText.titles.text1('$index'),
                 ),
               ),
             ),
@@ -248,37 +258,61 @@ class NpcTextView extends StatelessWidget {
         ),
         FoxyFormRow.detail(
           children: [
-            _delayField('延迟 1', 'em${index}_0', delay0Controller),
-            _emoteField('表情 1', 'em${index}_1', emote0Controller),
-            _delayField('延迟 2', 'em${index}_2', delay1Controller),
-            _emoteField('表情 2', 'em${index}_3', emote1Controller),
+            _delayField(
+              context.t.modules.npcText.delay1,
+              'em${index}_0',
+              delay0Controller,
+            ),
+            _emoteField(
+              context.t.modules.npcText.emote1,
+              'em${index}_1',
+              emote0Controller,
+            ),
+            _delayField(
+              context.t.modules.npcText.delay2,
+              'em${index}_2',
+              delay1Controller,
+            ),
+            _emoteField(
+              context.t.modules.npcText.emote2,
+              'em${index}_3',
+              emote1Controller,
+            ),
           ],
         ),
         FoxyFormRow.detail(
           children: [
-            _delayField('延迟 3', 'em${index}_4', delay2Controller),
-            _emoteField('表情 3', 'em${index}_5', emote2Controller),
+            _delayField(
+              context.t.modules.npcText.delay3,
+              'em${index}_4',
+              delay2Controller,
+            ),
+            _emoteField(
+              context.t.modules.npcText.emote3,
+              'em${index}_5',
+              emote2Controller,
+            ),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildMetaSection() {
+  Widget _buildMetaSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.npcText.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.npcText.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',

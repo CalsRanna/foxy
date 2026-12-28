@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/broadcast_text_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/dbc_emote_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/emote_text_data_entity.dart';
@@ -12,7 +13,9 @@ import 'package:foxy/feature/game_data/dialogue/repository/emote_text_repository
 import 'package:foxy/feature/game_data/dialogue/repository/gossip_menu_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/npc_text_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/page_text_repository.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 
@@ -43,28 +46,38 @@ class DialogueEntityPickerDelegates {
 
   late final _broadcastText =
       FoxyEntityPickerDelegate<BriefBroadcastTextEntity>(
-        title: '广播文本',
-        errorLabel: '搜索广播文本失败',
+        title: FoxyDefaults.metadataMenuBroadcastTextTitle,
+        errorLabel:
+            FoxyDefaults.metadataDialoguePickerCouldNotSearchBroadcastText,
         filters: const [
-          FoxyEntityPickerFilter.integer('广播文本ID'),
-          FoxyEntityPickerFilter('文本内容'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataDialoguePickerBroadcastingTextId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefBroadcastTextEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '文本',
+            header: FoxyDefaults.metadataDialoguePickerText2,
             text: (BriefBroadcastTextEntity t) => t.displayText,
           ),
           FoxyEntityPickerColumn(
-            header: '语言',
+            header: FoxyDefaults.metadataCreatureTextLanguage,
             width: 140,
-            text: (BriefBroadcastTextEntity t) =>
-                GossipMenuOptionConstants.npcTextLanguages[t.languageId] ??
-                t.languageId.toString(),
+            cell: (BriefBroadcastTextEntity t) => Builder(
+              builder: (context) => Text(
+                context.t.definition(
+                  GossipMenuOptionConstants.npcTextLanguages[t.languageId] ??
+                      t.languageId.toString(),
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ),
         ],
         idOf: (BriefBroadcastTextEntity t) => t.id,
@@ -81,24 +94,27 @@ class DialogueEntityPickerDelegates {
       );
 
   late final _dbcEmote = FoxyEntityPickerDelegate<BriefDbcEmoteEntity>(
-    title: '生物表情',
-    errorLabel: '搜索生物表情失败',
+    title: FoxyDefaults.metadataDialoguePickerBiologicalExpression,
+    errorLabel:
+        FoxyDefaults.metadataDialoguePickerCouldNotSearchBiologicalExpression,
     filters: const [
-      FoxyEntityPickerFilter.integer('表情 ID'),
-      FoxyEntityPickerFilter('斜杠命令'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataDialoguePickerEmoticonsId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerSlashCommand),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefDbcEmoteEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '命令',
+        header: FoxyDefaults.metadataDialoguePickerCommand,
         text: (BriefDbcEmoteEntity t) => t.slashCommand,
       ),
       FoxyEntityPickerColumn(
-        header: '动画 ID',
+        header: FoxyDefaults.metadataDialoguePickerAnimationId,
         width: 120,
         text: (BriefDbcEmoteEntity t) => t.animId.toString(),
       ),
@@ -115,24 +131,26 @@ class DialogueEntityPickerDelegates {
   );
 
   late final _emote = FoxyEntityPickerDelegate<BriefEmoteTextEntity>(
-    title: '表情',
-    errorLabel: '搜索表情失败',
+    title: FoxyDefaults.metadataCreatureAddonEmote,
+    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchEmote,
     filters: const [
-      FoxyEntityPickerFilter.integer('表情ID'),
-      FoxyEntityPickerFilter('表情名称'),
+      FoxyEntityPickerFilter.integer(
+        FoxyDefaults.metadataDialoguePickerEmoticonId,
+      ),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerEmoticonName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefEmoteTextEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称',
+        header: FoxyDefaults.metadataCreaturePickerName,
         text: (BriefEmoteTextEntity t) => t.name,
       ),
       FoxyEntityPickerColumn(
-        header: '表情编号',
+        header: FoxyDefaults.metadataDialoguePickerEmoticons,
         width: 120,
         text: (BriefEmoteTextEntity t) => t.emoteId.toString(),
       ),
@@ -150,20 +168,23 @@ class DialogueEntityPickerDelegates {
 
   late final _emoteTextData =
       FoxyEntityPickerDelegate<BriefEmoteTextDataEntity>(
-        title: '表情文本内容',
-        errorLabel: '搜索表情文本内容失败',
+        title: FoxyDefaults.metadataDialoguePickerEmoticonTextContents,
+        errorLabel: FoxyDefaults
+            .metadataDialoguePickerCouldNotSearchEmoticonTextContents,
         filters: const [
-          FoxyEntityPickerFilter.integer('文本 ID'),
-          FoxyEntityPickerFilter('文本内容'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataDialoguePickerTextId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '编号',
+            header: FoxyDefaults.metadataCreaturePickerId,
             width: 120,
             text: (BriefEmoteTextDataEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '文本',
+            header: FoxyDefaults.metadataDialoguePickerText2,
             text: (BriefEmoteTextDataEntity t) => t.textLangZhCN,
           ),
         ],
@@ -181,25 +202,25 @@ class DialogueEntityPickerDelegates {
       );
 
   late final _gossipMenu = FoxyEntityPickerDelegate<BriefGossipMenuEntity>(
-    title: '对话菜单',
-    errorLabel: '搜索对话菜单失败',
+    title: FoxyDefaults.metadataMenuGossipMenuTitle,
+    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchGossipMenu,
     filters: const [
-      FoxyEntityPickerFilter.integer('菜单ID'),
-      FoxyEntityPickerFilter('文本内容'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataDialoguePickerMenuId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '菜单ID',
+        header: FoxyDefaults.metadataDialoguePickerMenuId,
         width: 120,
         text: (BriefGossipMenuEntity t) => t.menuId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '文本ID',
+        header: FoxyDefaults.metadataDialoguePickerTextId2,
         width: 120,
         text: (BriefGossipMenuEntity t) => t.textId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '文本内容',
+        header: FoxyDefaults.metadataDialoguePickerText,
         text: (BriefGossipMenuEntity t) => t.text,
       ),
     ],
@@ -215,11 +236,11 @@ class DialogueEntityPickerDelegates {
   );
 
   late final _npcText = FoxyEntityPickerDelegate<BriefNpcTextEntity>(
-    title: 'NPC 文本',
-    errorLabel: '搜索NPC文本失败',
+    title: FoxyDefaults.metadataMenuNpcTextTitle,
+    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchValue,
     filters: const [
       FoxyEntityPickerFilter.integer('ID'),
-      FoxyEntityPickerFilter('文本内容'),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -228,7 +249,7 @@ class DialogueEntityPickerDelegates {
         text: (BriefNpcTextEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '文本（text0_0 / text0_1）',
+        header: FoxyDefaults.filtersGossipMenuText00Text01,
         text: (BriefNpcTextEntity t) => t.displayText,
       ),
     ],
@@ -244,20 +265,20 @@ class DialogueEntityPickerDelegates {
   );
 
   late final _pageText = FoxyEntityPickerDelegate<BriefPageTextEntity>(
-    title: '页面文本',
-    errorLabel: '搜索页面文本失败',
+    title: FoxyDefaults.metadataMenuPageTextTitle,
+    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchPageText,
     filters: const [
-      FoxyEntityPickerFilter.integer('编号'),
-      FoxyEntityPickerFilter('文本'),
+      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText2),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: '编号',
+        header: FoxyDefaults.metadataCreaturePickerId,
         width: 120,
         text: (BriefPageTextEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '文本',
+        header: FoxyDefaults.metadataDialoguePickerText2,
         text: (BriefPageTextEntity t) => t.displayText,
       ),
     ],

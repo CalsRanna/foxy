@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_template_mov
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -31,6 +32,9 @@ class _CreatureTemplateMovementViewState
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -48,21 +52,32 @@ class _CreatureTemplateMovementViewState
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '移动方式',
+                  title: context.t.modules.creatureTemplate.titles.movement,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '生物 ID',
+                          label: context
+                              .t
+                              .modules
+                              .creatureTemplate
+                              .fields
+                              .creatureId2,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.creatureIdController,
                             placeholder: 'CreatureId',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '地面移动',
+                          label:
+                              context.t.modules.creatureTemplate.fields.ground,
                           child: FoxyEnumPicker<int>(
-                            title: '地面移动',
+                            title: context
+                                .t
+                                .modules
+                                .creatureTemplate
+                                .fields
+                                .ground,
                             controller: viewModel.groundController,
                             options:
                                 CreatureEnums.creatureGroundMovementOptions,
@@ -70,18 +85,25 @@ class _CreatureTemplateMovementViewState
                           ),
                         ),
                         FoxyFormItem(
-                          label: '允许游泳',
+                          label: context.t.modules.creatureTemplate.fields.swim,
                           child: FoxyEnumPicker<int>(
-                            title: '允许游泳',
+                            title:
+                                context.t.modules.creatureTemplate.fields.swim,
                             controller: viewModel.swimController,
                             options: CreatureEnums.booleanOptions,
                             placeholder: 'Swim',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '飞行模式',
+                          label:
+                              context.t.modules.creatureTemplate.fields.flight,
                           child: FoxyEnumPicker<int>(
-                            title: '飞行模式',
+                            title: context
+                                .t
+                                .modules
+                                .creatureTemplate
+                                .fields
+                                .flight,
                             controller: viewModel.flightController,
                             options:
                                 CreatureEnums.creatureFlightMovementOptions,
@@ -93,27 +115,41 @@ class _CreatureTemplateMovementViewState
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '定身不可移动',
+                          label:
+                              context.t.modules.creatureTemplate.fields.rooted,
                           child: FoxyEnumPicker<int>(
-                            title: '定身不可移动',
+                            title: context
+                                .t
+                                .modules
+                                .creatureTemplate
+                                .fields
+                                .rooted,
                             controller: viewModel.rootedController,
                             options: CreatureEnums.booleanOptions,
                             placeholder: 'Rooted',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '追击移动',
+                          label:
+                              context.t.modules.creatureTemplate.fields.chase,
                           child: FoxyEnumPicker<int>(
-                            title: '追击移动',
+                            title:
+                                context.t.modules.creatureTemplate.fields.chase,
                             controller: viewModel.chaseController,
                             options: CreatureEnums.creatureChaseMovementOptions,
                             placeholder: 'Chase',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '随机移动',
+                          label:
+                              context.t.modules.creatureTemplate.fields.random,
                           child: FoxyEnumPicker<int>(
-                            title: '随机移动',
+                            title: context
+                                .t
+                                .modules
+                                .creatureTemplate
+                                .fields
+                                .random,
                             controller: viewModel.randomController,
                             options:
                                 CreatureEnums.creatureRandomMovementOptions,
@@ -121,7 +157,12 @@ class _CreatureTemplateMovementViewState
                           ),
                         ),
                         FoxyFormItem(
-                          label: '交互停顿时长',
+                          label: context
+                              .t
+                              .modules
+                              .creatureTemplate
+                              .fields
+                              .interactionPauseTimer,
                           child: FoxyNumberInput<int>(
                             controller:
                                 viewModel.interactionPauseTimerController,
@@ -165,7 +206,9 @@ class _CreatureTemplateMovementViewState
       await viewModel.initSignals(linkKey: widget.creatureId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

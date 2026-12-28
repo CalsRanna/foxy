@@ -4,7 +4,9 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -28,6 +30,9 @@ class _AreaTriggerTavernViewState extends State<AreaTriggerTavernView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -42,28 +47,28 @@ class _AreaTriggerTavernViewState extends State<AreaTriggerTavernView>
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '触发器',
+                      label: context.t.modules.areaTrigger.fields.id,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.idController,
                         placeholder: 'id',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '名称',
+                      label: context.t.modules.areaTrigger.fields.name,
                       child: FoxyStringInput(
                         controller: viewModel.nameController,
                         placeholder: 'name',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '适用阵营',
+                      label: context.t.modules.areaTrigger.fields.faction,
                       child: FoxyEnumPicker<int>(
-                        title: '适用阵营',
+                        title: context.t.modules.areaTrigger.fields.faction,
                         options: AreaTableConstants.areaTeamOptions,
                         controller: viewModel.factionController,
                         placeholder: 'faction',

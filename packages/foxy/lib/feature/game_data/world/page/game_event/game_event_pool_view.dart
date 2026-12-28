@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_pool_linked_l
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -27,6 +28,9 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -59,14 +63,14 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '事件编号',
+          label: context.t.modules.gameEvent.fields.eventEntry,
           child: FoxyNumberInput<int>(
             controller: viewModel.eventEntryController,
             placeholder: 'eventEntry',
           ),
         ),
         FoxyFormItem(
-          label: '刷新池',
+          label: context.t.modules.gameEvent.fields.poolEntry,
           child: FoxyEntityPicker(
             delegate: WorldEntityPickerDelegates.poolTemplate,
             controller: viewModel.poolEntryController,
@@ -91,21 +95,25 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '刷新池 ID',
+            label: context.t.modules.gameEvent.columns.refreshPoolId,
             width: 120,
             cell: (_, item) => Text(item.poolEntry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '触发行为',
+            label: context.t.modules.gameEvent.columns.triggerBehavior,
             width: 150,
             cell: (_, item) => Text(
               item.eventEntry >= 0
-                  ? '期间启用 (+${item.eventEntry})'
-                  : '期间停用 (${item.eventEntry})',
+                  ? context.t.modules.gameEvent.enableDuringPeriod(
+                      '${item.eventEntry}',
+                    )
+                  : context.t.modules.gameEvent.disablePeriod(
+                      '${item.eventEntry}',
+                    ),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '刷新池描述',
+            label: context.t.modules.gameEvent.columns.refreshPoolDescription,
             cell: (_, item) => Text(
               item.poolDescription.isEmpty ? '-' : item.poolDescription,
               maxLines: 1,
@@ -144,7 +152,9 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -155,7 +165,9 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -163,8 +175,10 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增事件刷新池',
-        description: '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
+        title: context.t.modules.gameEvent.titles.newEventRefreshPool,
+        description: context.t.modules.gameEvent.showCreateDialogDescription3(
+          '${widget.eventEntry}',
+        ),
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -180,8 +194,10 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑事件刷新池',
-        description: '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
+        title: context.t.modules.gameEvent.titles.editEventRefreshPool,
+        description: context.t.modules.gameEvent.showEditDialogDescription3(
+          '${widget.eventEntry}',
+        ),
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/loot/view_model/fishing_loot_template_lis
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -17,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.fishingLootTemplate,
   entity: FishingLootTemplateEntity,
   filters: (
-    entry: '模板编号（Entry）',
-    areaName: '区域名称（AreaName_lang_zhCN）',
-    name: '物品名称（name）',
+    entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
+    areaName: FoxyDefaults.filtersFishingLootTemplateAreanameLangZhcn,
+    name: FoxyDefaults.filtersItemExtendedCostName,
   ),
 );
 
@@ -39,11 +41,13 @@ class _FishingLootTemplateListPageState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -67,17 +71,17 @@ class _FishingLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.areaNameController,
-        placeholder: _module.filters.areaName,
+        placeholder: context.t.metadata(_module.filters.areaName),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -96,7 +100,7 @@ class _FishingLootTemplateListPageState
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '区域',
+            label: context.t.modules.fishingLootTemplate.columns.area,
             width: 180,
             cell: (_, template) => Text(
               template.areaName.isNotEmpty
@@ -107,11 +111,14 @@ class _FishingLootTemplateListPageState
             ),
           ),
           FoxyTableColumn.flex(
-            label: '物品/行标识',
+            label:
+                context.t.modules.fishingLootTemplate.columns.itemLineMarking,
             cell: (context, template) {
               if (template.reference > 0) {
                 return Text(
-                  '(R) 引用掉落模板 #${template.reference}',
+                  context.t.modules.fishingLootTemplate.rQuoteFallingTemplate(
+                    '${template.reference}',
+                  ),
                   style: TextStyle(
                     color: FoxyTheme.colorsOf(context).mutedForeground,
                   ),
@@ -135,25 +142,30 @@ class _FishingLootTemplateListPageState
             },
           ),
           FoxyTableColumn.fixed(
-            label: '引用模板',
+            label: context
+                .t
+                .modules
+                .fishingLootTemplate
+                .columns
+                .referenceTemplates,
             width: 120,
             cell: (_, template) => Text(
               template.reference > 0 ? template.reference.toString() : '-',
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '几率',
+            label: context.t.modules.fishingLootTemplate.columns.chance,
             width: 120,
             cell: (_, template) =>
                 Text('${template.chance.toStringAsFixed(2)}%'),
           ),
           FoxyTableColumn.fixed(
-            label: '最小数量',
+            label: context.t.modules.fishingLootTemplate.columns.minCount,
             width: 120,
             cell: (_, template) => Text(template.minCount.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '最大数量',
+            label: context.t.modules.fishingLootTemplate.columns.maxCount,
             width: 120,
             cell: (_, template) => Text(template.maxCount.toString()),
           ),

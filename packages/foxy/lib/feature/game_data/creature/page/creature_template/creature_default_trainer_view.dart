@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_default_trai
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -30,6 +31,9 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -45,19 +49,30 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
             spacing: FoxyTheme.spacingLg,
             children: [
               FoxyFormSection(
-                title: '默认训练师绑定',
+                title: context
+                    .t
+                    .modules
+                    .creatureTemplate
+                    .titles
+                    .defaultTrainerBinding,
                 children: [
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: '生物编号',
+                        label: context
+                            .t
+                            .modules
+                            .creatureTemplate
+                            .fields
+                            .creatureId,
                         child: FoxyNumberInput<int>(
                           controller: viewModel.creatureIdController,
                           placeholder: 'CreatureId',
                         ),
                       ),
                       FoxyFormItem(
-                        label: '训练师',
+                        label:
+                            context.t.modules.creatureTemplate.fields.trainerId,
                         child: FoxyEntityPicker(
                           delegate: CreatureEntityPickerDelegates.trainer,
                           controller: viewModel.trainerIdController,
@@ -100,7 +115,9 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
       await viewModel.initSignals(linkKey: widget.creatureId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

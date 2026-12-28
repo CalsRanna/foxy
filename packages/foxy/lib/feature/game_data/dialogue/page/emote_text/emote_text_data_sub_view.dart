@@ -9,6 +9,7 @@ import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_detail_vie
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -44,19 +45,19 @@ class _EmoteTextDataDialogForm extends StatelessWidget {
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '编号',
+          label: context.t.modules.emoteText.fields.id,
           child: FoxyNumberInput<int>(
             placeholder: 'ID',
             controller: viewModel.idController,
           ),
         ),
         FoxyFormItem(
-          label: '文本内容',
+          label: context.t.modules.emoteText.fields.textLangZhCN,
           child: SignalBuilder(
             builder: (_) => FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: viewModel.textLangZhCNController,
-              title: '表情文本本地化',
+              title: context.t.modules.emoteText.titles.localizeEmoticonText,
               placeholder: 'Text_lang_zhCN',
               delegate: DialogueLocalePickerDelegates.dbcEmotesTextDataText,
               onSaved: viewModel.applyTextLocales,
@@ -64,7 +65,7 @@ class _EmoteTextDataDialogForm extends StatelessWidget {
           ),
         ),
         FoxyFormItem(
-          label: '语言标志',
+          label: context.t.modules.emoteText.fields.textlangFlags,
           child: FoxyNumberInput<int>(
             placeholder: 'Text_lang_Flags',
             controller: viewModel.textLangFlagsController,
@@ -106,18 +107,18 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
             rows: rows,
             columns: [
               FoxyTableColumn.fixed(
-                label: '槽位',
+                label: context.t.modules.emoteText.columns.slots,
                 width: 140,
                 cell: (_, row) => Text('EmoteText${row.slotIndex}'),
               ),
               FoxyTableColumn.fixed(
-                label: '文本 ID',
+                label: context.t.modules.emoteText.columns.textId,
                 width: 120,
                 cell: (_, row) =>
                     Text(row.dataId > 0 ? row.dataId.toString() : '-'),
               ),
               FoxyTableColumn.flex(
-                label: '中文文本',
+                label: context.t.modules.emoteText.columns.chineseText,
                 cell: (_, row) {
                   final text = row.data?.textLangZhCN ?? '';
                   return Text(
@@ -128,7 +129,7 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
                 },
               ),
               FoxyTableColumn.flex(
-                label: '英文文本',
+                label: context.t.modules.emoteText.columns.english,
                 cell: (_, row) {
                   final text = row.data?.textLangEnUS ?? '';
                   return Text(
@@ -182,13 +183,17 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
 
   Future<void> _clearSlot(_EmoteTextSlotRow row) async {
     if (_hasUnsavedMainChanges()) {
-      DialogUtil.instance.error('基本信息存在未保存修改，请先保存或还原后再清空槽位。');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.modules.emoteText.clearSlot,
+      );
       return;
     }
     final confirmed = await DialogUtil.instance.confirmDelete();
     if (!confirmed || !mounted) return;
     if (_hasUnsavedMainChanges()) {
-      DialogUtil.instance.error('基本信息存在未保存修改，请先保存或还原后再清空槽位。');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.modules.emoteText.clearSlot,
+      );
       return;
     }
     _submitting.value = true;
@@ -202,14 +207,18 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
         await widget.emoteTextViewModel.destroySlotData(row.dataId);
       }
       if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
+      DialogUtil.instance.successMessage(
+        FoxyTexts.msg.modules.emoteText.deleteSuccess,
+      );
       await _refresh();
     } catch (error) {
       if (!parentPersisted && !widget.emoteTextViewModel.isDisposed) {
         widget.emoteTextViewModel.setSlotId(row.slotIndex, previousSlotId);
       }
       if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.deleteFailed(FoxyExceptions.describe(error)),
+      );
     } finally {
       if (mounted) _submitting.value = false;
     }
@@ -233,7 +242,9 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
   Future<void> _openSlotDialog(_EmoteTextSlotRow row) async {
     final isNew = row.dataId <= 0 || row.data == null;
     if (isNew && _hasUnsavedMainChanges()) {
-      DialogUtil.instance.error('基本信息存在未保存修改，请先保存或还原后再新增槽位文本。');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.modules.emoteText.openSlotDialog,
+      );
       return;
     }
     final detailViewModel = GetIt.instance.get<EmoteTextDataDetailViewModel>();
@@ -242,7 +253,9 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
     } catch (error) {
       detailViewModel.dispose();
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) {
@@ -255,8 +268,12 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
       builder: (dialogContext) => FoxyFormDialog(
         tableName: detailViewModel.formTableName,
         title: isNew
-            ? '新建 EmoteText${row.slotIndex} 文本'
-            : '编辑 EmoteText${row.slotIndex} 文本',
+            ? context.t.modules.emoteText.titles.openSlotDialogTitle(
+                '${row.slotIndex}',
+              )
+            : context.t.modules.emoteText.titles.openSlotDialogTitle2(
+                '${row.slotIndex}',
+              ),
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: detailViewModel.submitting,
@@ -320,16 +337,18 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
       _queryVersion.value++;
     } catch (error) {
       if (token != _loadToken || !mounted) return;
-      _showRefreshError('加载失败：${FoxyExceptions.message(error)}');
+      _showRefreshError(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     } finally {
       if (token == _loadToken && mounted) _loading.value = false;
     }
   }
 
-  void _showRefreshError(String message) {
+  void _showRefreshError(FoxyMessage message) {
     final binding = WidgetsBinding.instance;
     binding.addPostFrameCallback((_) {
-      if (mounted) DialogUtil.instance.error(message);
+      if (mounted) DialogUtil.instance.errorMessage(message);
     });
     binding.ensureVisualUpdate();
   }

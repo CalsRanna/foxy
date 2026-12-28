@@ -11,6 +11,8 @@ import 'package:foxy/feature/game_data/loot/view_model/skinning_loot_template_gl
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -18,7 +20,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.skinningLootTemplate,
   entity: SkinningLootTemplateEntity,
-  filters: (entry: '模板编号（Entry）', name: '物品名称（name）'),
+  filters: (
+    entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
+    name: FoxyDefaults.filtersItemExtendedCostName,
+  ),
 );
 
 @RoutePage()
@@ -40,9 +45,12 @@ class _SkinningLootTemplateListPageState
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -66,12 +74,12 @@ class _SkinningLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.filterEntryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterNameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -87,7 +95,7 @@ class _SkinningLootTemplateListPageState
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
         rows: viewModel.items.value,
-        columns: SharedLootTemplateDetailView.buildColumns(),
+        columns: SharedLootTemplateDetailView.buildColumns(context),
         onRowDoubleTap: (row) => _navigateToDetail(key: row.key),
         onRowSecondaryTapDownWithDetails: (row, details) {
           FoxyContextMenu.showRecordActions(

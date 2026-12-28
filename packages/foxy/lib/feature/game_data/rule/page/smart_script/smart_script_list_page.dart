@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,7 +19,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.smartScript,
   entity: SmartScriptEntity,
-  filters: (entryOrGuid: '实体编号（entryorguid）', comment: '备注（comment）'),
+  filters: (
+    entryOrGuid: FoxyDefaults.filtersSmartScriptEntryorguid,
+    comment: FoxyDefaults.filtersCreatureTextComment,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryOrGuidController,
-        placeholder: _module.filters.entryOrGuid,
+        placeholder: context.t.metadata(_module.filters.entryOrGuid),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: _module.filters.comment,
+        placeholder: context.t.metadata(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,47 +93,50 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.modules.smartScript.entityNumber,
             width: 120,
             cell: (_, script) => Text(script.entryOrGuid.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: 'ID',
+            label: context.t.modules.smartScript.columns.serialNumber,
             width: 120,
             cell: (_, script) => Text(script.id.toString()),
           ),
-          FoxyTableColumn.fixed(
-            label: '事件类型',
-            width: 120,
-            cell: (_, script) => Text(
-              SmartScriptConstants.eventTypes[script.eventType] ??
-                  script.eventType.toString(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          FoxyTableColumn.fixed(
-            label: '动作类型',
-            width: 120,
-            cell: (_, script) => Text(
-              SmartScriptConstants.actionTypes[script.actionType] ??
-                  script.actionType.toString(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          FoxyTableColumn.fixed(
-            label: '目标类型',
-            width: 120,
-            cell: (_, script) => Text(
-              SmartScriptConstants.targetTypes[script.targetType] ??
-                  script.targetType.toString(),
+          FoxyTableColumn.flex(
+            label: context.t.modules.smartScript.columns.eventType,
+            cell: (context, script) => Text(
+              context.t.definition(
+                SmartScriptConstants.eventTypes[script.eventType] ??
+                    script.eventType.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '备注',
+            label: context.t.modules.smartScript.columns.actionType,
+            cell: (context, script) => Text(
+              context.t.definition(
+                SmartScriptConstants.actionTypes[script.actionType] ??
+                    script.actionType.toString(),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          FoxyTableColumn.flex(
+            label: context.t.modules.smartScript.columns.targetType,
+            cell: (context, script) => Text(
+              context.t.definition(
+                SmartScriptConstants.targetTypes[script.targetType] ??
+                    script.targetType.toString(),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          FoxyTableColumn.flex(
+            label: context.t.modules.smartScript.columns.comment,
             cell: (_, script) => Text(
               script.comment,
               maxLines: 1,

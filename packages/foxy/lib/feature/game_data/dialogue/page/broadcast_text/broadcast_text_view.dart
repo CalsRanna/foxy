@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/dialogue/view_model/broadcast_text_detail
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -31,46 +32,46 @@ class BroadcastTextView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildBasicSection(),
-            _buildTextSection(),
-            _buildEmoteSection(),
+            _buildBasicSection(context),
+            _buildTextSection(context),
+            _buildEmoteSection(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.broadcastText.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '语言',
+              label: context.t.modules.broadcastText.fields.languageId,
               child: FoxyEnumPicker<int>(
-                title: '语言',
+                title: context.t.modules.broadcastText.fields.languageId,
                 controller: viewModel.languageIdController,
                 options: GossipMenuOptionConstants.npcTextLanguages,
                 placeholder: 'LanguageID',
               ),
             ),
             FoxyFormItem(
-              label: '音效编号',
+              label: context.t.modules.broadcastText.fields.soundEntriesId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.soundEntriesIdController,
                 placeholder: 'SoundEntriesId',
               ),
             ),
             FoxyFormItem(
-              label: '标志',
+              label: context.t.modules.broadcastText.fields.flags,
               child: FoxyNumberInput<int>(
                 controller: viewModel.flagsController,
                 placeholder: 'Flags',
@@ -81,14 +82,14 @@ class BroadcastTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '表情集 ID',
+              label: context.t.modules.broadcastText.fields.emotesId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.emotesIdController,
                 placeholder: 'EmotesID',
               ),
             ),
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.broadcastText.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -100,36 +101,60 @@ class BroadcastTextView extends StatelessWidget {
     );
   }
 
-  Widget _buildEmoteSection() {
+  Widget _buildEmoteSection(BuildContext context) {
     return FoxyFormSection(
-      title: '表情配置',
+      title: context.t.modules.broadcastText.titles.emoticonConfiguration,
       children: [
         FoxyFormRow.detail(
           children: [
-            _emoteField('表情 1', 'EmoteID1', viewModel.emoteId1Controller),
-            _delayField('延迟 1', 'EmoteDelay1', viewModel.emoteDelay1Controller),
-            _emoteField('表情 2', 'EmoteID2', viewModel.emoteId2Controller),
-            _delayField('延迟 2', 'EmoteDelay2', viewModel.emoteDelay2Controller),
+            _emoteField(
+              context.t.modules.broadcastText.emote1,
+              'EmoteID1',
+              viewModel.emoteId1Controller,
+            ),
+            _delayField(
+              context.t.modules.broadcastText.delay1,
+              'EmoteDelay1',
+              viewModel.emoteDelay1Controller,
+            ),
+            _emoteField(
+              context.t.modules.broadcastText.emote2,
+              'EmoteID2',
+              viewModel.emoteId2Controller,
+            ),
+            _delayField(
+              context.t.modules.broadcastText.delay2,
+              'EmoteDelay2',
+              viewModel.emoteDelay2Controller,
+            ),
           ],
         ),
         FoxyFormRow.detail(
           children: [
-            _emoteField('表情 3', 'EmoteID3', viewModel.emoteId3Controller),
-            _delayField('延迟 3', 'EmoteDelay3', viewModel.emoteDelay3Controller),
+            _emoteField(
+              context.t.modules.broadcastText.emote3,
+              'EmoteID3',
+              viewModel.emoteId3Controller,
+            ),
+            _delayField(
+              context.t.modules.broadcastText.delay3,
+              'EmoteDelay3',
+              viewModel.emoteDelay3Controller,
+            ),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildTextSection() {
+  Widget _buildTextSection(BuildContext context) {
     return FoxyFormSection(
-      title: '文本内容',
+      title: context.t.modules.broadcastText.titles.text,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '男性文本',
+              label: context.t.modules.broadcastText.fields.maleText,
               fieldKey: 'MaleText',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
@@ -137,12 +162,12 @@ class BroadcastTextView extends StatelessWidget {
                   controller: viewModel.maleTextController,
                   delegate: DialogueLocalePickerDelegates.broadcastTextMaleText,
                   placeholder: 'MaleText',
-                  title: '男性文本',
+                  title: context.t.modules.broadcastText.fields.maleText,
                 ),
               ),
             ),
             FoxyFormItem(
-              label: '女性文本',
+              label: context.t.modules.broadcastText.fields.femaleText,
               fieldKey: 'FemaleText',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
@@ -151,7 +176,7 @@ class BroadcastTextView extends StatelessWidget {
                   delegate:
                       DialogueLocalePickerDelegates.broadcastTextFemaleText,
                   placeholder: 'FemaleText',
-                  title: '女性文本',
+                  title: context.t.modules.broadcastText.fields.femaleText,
                 ),
               ),
             ),

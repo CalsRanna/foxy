@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/spell/view_model/spell_enchant_proc_data_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -30,6 +31,9 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -47,37 +51,67 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '附魔触发配置',
+                  title: context
+                      .t
+                      .modules
+                      .spellItemEnchantment
+                      .titles
+                      .auxiliaryTriggerConfiguration,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '附魔编号',
+                          label: context
+                              .t
+                              .modules
+                              .spellItemEnchantment
+                              .fields
+                              .entry,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.entryController,
                             placeholder: 'entry',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '自定几率(%)',
+                          label: context
+                              .t
+                              .modules
+                              .spellItemEnchantment
+                              .fields
+                              .customChance,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.customChanceController,
                             placeholder: 'customChance',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '每分钟触发',
+                          label: context
+                              .t
+                              .modules
+                              .spellItemEnchantment
+                              .fields
+                              .ppmChance,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.ppmChanceController,
                             placeholder: 'PPMChance',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '命中结果掩码',
+                          label: context
+                              .t
+                              .modules
+                              .spellItemEnchantment
+                              .fields
+                              .procEx,
                           child: FoxyFlagPicker(
                             controller: viewModel.procExController,
                             flags: SpellFlags.spellProcHitMaskOptions,
-                            title: '命中结果掩码',
+                            title: context
+                                .t
+                                .modules
+                                .spellItemEnchantment
+                                .fields
+                                .procEx,
                             placeholder: 'procEx',
                           ),
                         ),
@@ -86,11 +120,21 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '附魔触发属性',
+                          label: context
+                              .t
+                              .modules
+                              .spellItemEnchantment
+                              .fields
+                              .attributeMask,
                           child: FoxyFlagPicker(
                             controller: viewModel.attributeMaskController,
                             flags: SpellFlags.enchantProcAttributeMaskOptions,
-                            title: '附魔触发属性',
+                            title: context
+                                .t
+                                .modules
+                                .spellItemEnchantment
+                                .fields
+                                .attributeMask,
                             placeholder: 'attributeMask',
                           ),
                         ),
@@ -131,7 +175,9 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
       await viewModel.initSignals(linkKey: widget.enchantmentId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

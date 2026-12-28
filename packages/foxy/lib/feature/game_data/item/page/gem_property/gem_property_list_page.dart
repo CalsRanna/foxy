@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/item/view_model/gem_property_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,7 +19,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.gemProperty,
   entity: GemPropertyEntity,
-  filters: (id: '编号（ID）', enchantName: '附魔名称（Enchant_ID）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    enchantName: FoxyDefaults.filtersGemPropertyEnchantId,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.enchantNameController,
-        placeholder: _module.filters.enchantName,
+        placeholder: context.t.metadata(_module.filters.enchantName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,12 +93,12 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '物品附魔',
+            label: context.t.modules.gemProperty.columns.itemEnchantment,
             cell: (_, item) => Text(
               item.displayEnchantName.isNotEmpty
                   ? item.displayEnchantName
@@ -101,10 +108,12 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '宝石颜色',
+            label: context.t.modules.gemProperty.columns.jewelColour,
             cell: (_, item) => Text(
-              GemPropertyConstants.gemPropertyColorOptions[item.type] ??
-                  item.type.toString(),
+              context.t.definition(
+                GemPropertyConstants.gemPropertyColorOptions[item.type] ??
+                    item.type.toString(),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

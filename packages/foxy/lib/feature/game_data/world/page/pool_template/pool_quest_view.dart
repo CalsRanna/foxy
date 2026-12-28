@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -27,6 +28,9 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +68,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '任务',
+              label: context.t.modules.poolTemplate.fields.entry,
               child: FoxyEntityPicker(
                 delegate: QuestEntityPickerDelegates.questTemplate,
                 controller: viewModel.entryController,
@@ -72,14 +76,14 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: '刷新池 ID',
+              label: context.t.modules.poolTemplate.fields.poolEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.poolEntryController,
                 placeholder: 'pool_entry',
               ),
             ),
             FoxyFormItem(
-              label: '描述',
+              label: context.t.modules.poolTemplate.fields.description,
               child: FoxyStringInput(
                 controller: viewModel.descriptionController,
                 placeholder: 'description',
@@ -105,12 +109,12 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '任务 ID',
+            label: context.t.modules.poolTemplate.columns.questId,
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '任务名称',
+            label: context.t.modules.poolTemplate.columns.taskName,
             width: 260,
             cell: (_, item) => Text(
               item.questTitle.isEmpty ? '-' : item.questTitle,
@@ -119,7 +123,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
             ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.description.isEmpty ? '-' : item.description,
               maxLines: 1,
@@ -158,7 +162,9 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -169,7 +175,9 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -177,7 +185,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增任务成员',
+        title: context.t.modules.poolTemplate.titles.newTaskMembers,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -193,7 +201,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑任务成员',
+        title: context.t.modules.poolTemplate.titles.editTaskMember,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

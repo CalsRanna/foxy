@@ -9,6 +9,7 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -25,82 +26,82 @@ class CreatureTemplateView extends StatelessWidget {
   Widget build(BuildContext context) {
     /// Basic
     final entryInput = FoxyFormItem(
-      label: '模板编号',
+      label: context.t.modules.creatureTemplate.fields.entry3,
       child: FoxyNumberInput<int>(
         controller: viewModel.entryController,
         placeholder: 'entry',
       ),
     );
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.creatureTemplate.fields.name,
       child: FoxyLocalePicker(
         entry: viewModel.persistedKey.value,
         controller: viewModel.nameController,
         delegate: CreatureLocalePickerDelegates.creatureTemplateName,
         placeholder: 'name',
-        title: '名称',
+        title: context.t.modules.creatureTemplate.fields.name,
       ),
     );
     final subNameInput = FoxyFormItem(
-      label: '称号',
+      label: context.t.modules.creatureTemplate.fields.subName,
       child: FoxyLocalePicker(
         entry: viewModel.persistedKey.value,
         controller: viewModel.subNameController,
         delegate: CreatureLocalePickerDelegates.creatureTemplateTitle,
         placeholder: 'subname',
-        title: '称号',
+        title: context.t.modules.creatureTemplate.fields.subName,
       ),
     );
     final iconNameInput = FoxyFormItem(
-      label: '鼠标悬停图标',
+      label: context.t.modules.creatureTemplate.fields.iconName,
       child: FoxyStringInput(
         controller: viewModel.iconNameController,
         placeholder: 'IconName',
       ),
     );
     final minLevelInput = FoxyFormItem(
-      label: '最低等级',
+      label: context.t.modules.creatureTemplate.fields.minLevel,
       child: FoxyNumberInput<int>(
         controller: viewModel.minLevelController,
         placeholder: 'minlevel',
       ),
     );
     final maxLevelInput = FoxyFormItem(
-      label: '最高等级',
+      label: context.t.modules.creatureTemplate.fields.maxLevel,
       child: FoxyNumberInput<int>(
         controller: viewModel.maxLevelController,
         placeholder: 'maxlevel',
       ),
     );
     final unitClassInput = FoxyFormItem(
-      label: '单位职业',
+      label: context.t.modules.creatureTemplate.fields.unitClass,
       child: FoxyEnumPicker<int>(
-        title: '单位职业',
+        title: context.t.modules.creatureTemplate.fields.unitClass,
         controller: viewModel.unitClassController,
         options: CreatureEnums.unitClassOptions,
         placeholder: 'unit_class',
       ),
     );
     final rankInput = FoxyFormItem(
-      label: '稀有等级',
+      label: context.t.modules.creatureTemplate.fields.rank,
       child: FoxyEnumPicker<int>(
-        title: '稀有等级',
+        title: context.t.modules.creatureTemplate.fields.rank,
         controller: viewModel.rankController,
         options: CreatureEnums.rankOptions,
         placeholder: 'rank',
       ),
     );
     final racialLeaderInput = FoxyFormItem(
-      label: '种族领袖',
+      label: context.t.modules.creatureTemplate.fields.racialLeader,
       child: FoxyEnumPicker<int>(
-        title: '种族领袖',
+        title: context.t.modules.creatureTemplate.fields.racialLeader,
         controller: viewModel.racialLeaderController,
         options: CreatureEnums.booleanOptions,
         placeholder: 'RacialLeader',
       ),
     );
     final factionInput = FoxyFormItem(
-      label: '阵营模板',
+      label: context.t.modules.creatureTemplate.fields.faction,
       child: FoxyEntityPicker(
         delegate: WorldEntityPickerDelegates.dbcFactionTemplate,
         controller: viewModel.factionController,
@@ -108,34 +109,34 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final familyInput = FoxyFormItem(
-      label: '生物族群',
+      label: context.t.modules.creatureTemplate.fields.family,
       child: FoxyEnumPicker<int>(
-        title: '生物族群',
+        title: context.t.modules.creatureTemplate.fields.family,
         controller: viewModel.familyController,
         options: CreatureEnums.creatureFamilyOptions,
         placeholder: 'family',
       ),
     );
     final typeInput = FoxyFormItem(
-      label: '生物类型',
+      label: context.t.modules.creatureTemplate.fields.type2,
       child: FoxyEnumPicker<int>(
-        title: '生物类型',
+        title: context.t.modules.creatureTemplate.fields.type2,
         controller: viewModel.typeController,
         options: CreatureEnums.creatureTypeOptions,
         placeholder: 'type',
       ),
     );
     final regenerateHealthInput = FoxyFormItem(
-      label: '自动回复生命',
+      label: context.t.modules.creatureTemplate.fields.regenHealth,
       child: FoxyEnumPicker<int>(
-        title: '自动回复生命',
+        title: context.t.modules.creatureTemplate.fields.regenHealth,
         controller: viewModel.regenHealthController,
         options: CreatureEnums.booleanOptions,
         placeholder: 'RegenHealth',
       ),
     );
     final petSpellDataIdInput = FoxyFormItem(
-      label: '宠物法术数据',
+      label: context.t.modules.creatureTemplate.fields.petSpellDataId,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureSpellData,
         controller: viewModel.petSpellDataIdController,
@@ -143,7 +144,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final vehicleIdInput = FoxyFormItem(
-      label: '载具数据',
+      label: context.t.modules.creatureTemplate.fields.vehicleId,
       child: FoxyEntityPicker(
         delegate: ReferenceEntityPickerDelegates.vehicle,
         controller: viewModel.vehicleIdController,
@@ -151,7 +152,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final gossipMenuIdInput = FoxyFormItem(
-      label: '对话菜单',
+      label: context.t.modules.creatureTemplate.fields.gossipMenuId,
       child: FoxyEntityPicker(
         delegate: DialogueEntityPickerDelegates.gossipMenu,
         controller: viewModel.gossipMenuIdController,
@@ -172,9 +173,9 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// Type/faction inputs
     final expInput = FoxyFormItem(
-      label: '属性资料片',
+      label: context.t.modules.creatureTemplate.fields.exp,
       child: FoxyEnumPicker<int>(
-        title: '属性资料片',
+        title: context.t.modules.creatureTemplate.fields.exp,
         controller: viewModel.expController,
         options: CreatureEnums.expansionOptions,
         placeholder: 'exp',
@@ -193,156 +194,156 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// Flag
     final npcFlagInput = FoxyFormItem(
-      label: 'NPC 功能标志',
+      label: context.t.modules.creatureTemplate.fields.npcFlag,
       child: FoxyFlagPicker(
         controller: viewModel.npcFlagController,
         flags: CreatureFlags.npcFlagOptions,
-        title: 'NPC 功能标志',
+        title: context.t.modules.creatureTemplate.fields.npcFlag,
         placeholder: 'npcflag',
       ),
     );
     final typeFlagInput = FoxyFormItem(
-      label: '生物类型标志',
+      label: context.t.modules.creatureTemplate.fields.typeFlags,
       child: FoxyFlagPicker(
         controller: viewModel.typeFlagsController,
         flags: CreatureFlags.creatureTypeFlagOptions,
-        title: '生物类型标志',
+        title: context.t.modules.creatureTemplate.fields.typeFlags,
         placeholder: 'type_flags',
       ),
     );
     final dynamicFlagInput = FoxyFormItem(
-      label: '动态状态标志',
+      label: context.t.modules.creatureTemplate.fields.dynamicFlags,
       child: FoxyFlagPicker(
         controller: viewModel.dynamicFlagsController,
         flags: CreatureFlags.dynamicFlagOptions,
-        title: '动态状态标志',
+        title: context.t.modules.creatureTemplate.fields.dynamicFlags,
         placeholder: 'dynamicflags',
       ),
     );
     final extraFlagInput = FoxyFormItem(
-      label: '服务端标志',
+      label: context.t.modules.creatureTemplate.fields.flagsExtra,
       child: FoxyFlagPicker(
         controller: viewModel.flagsExtraController,
         flags: CreatureFlags.flagsExtraOptions,
-        title: '服务端额外标志',
+        title: context.t.modules.creatureTemplate.titles.serviceendExtraMarker,
         placeholder: 'flags_extra',
       ),
     );
     final unitFlagInput = FoxyFormItem(
-      label: '单位标志',
+      label: context.t.modules.creatureTemplate.fields.unitFlags,
       child: FoxyFlagPicker(
         controller: viewModel.unitFlagsController,
         flags: CreatureFlags.unitFlagOptions,
-        title: '单位标志',
+        title: context.t.modules.creatureTemplate.fields.unitFlags,
         placeholder: 'unit_flags',
       ),
     );
     final unitFlag2Input = FoxyFormItem(
-      label: '单位标志 2',
+      label: context.t.modules.creatureTemplate.fields.unitFlags2,
       child: FoxyFlagPicker(
         controller: viewModel.unitFlags2Controller,
         flags: CreatureFlags.unitFlag2Options,
-        title: '单位标志 2',
+        title: context.t.modules.creatureTemplate.fields.unitFlags2,
         placeholder: 'unit_flags2',
       ),
     );
 
     /// Modifier
     final damageSchoolInput = FoxyFormItem(
-      label: '近战伤害学派',
+      label: context.t.modules.creatureTemplate.fields.damageSchool,
       child: FoxyEnumPicker<int>(
-        title: '近战伤害学派',
+        title: context.t.modules.creatureTemplate.fields.damageSchool,
         controller: viewModel.damageSchoolController,
         options: CreatureEnums.damageSchoolOptions,
         placeholder: 'dmgschool',
       ),
     );
     final damageModifierInput = FoxyFormItem(
-      label: '伤害倍率',
+      label: context.t.modules.creatureTemplate.fields.damageModifier,
       child: FoxyNumberInput<double>(
         controller: viewModel.damageModifierController,
         placeholder: 'DamageModifier',
       ),
     );
     final armorModifierInput = FoxyFormItem(
-      label: '护甲倍率',
+      label: context.t.modules.creatureTemplate.fields.armorModifier,
       child: FoxyNumberInput<double>(
         controller: viewModel.armorModifierController,
         placeholder: 'ArmorModifier',
       ),
     );
     final baseAttackTimeInput = FoxyFormItem(
-      label: '近战间隔(ms)',
+      label: context.t.modules.creatureTemplate.fields.baseAttackTime,
       child: FoxyNumberInput<int>(
         controller: viewModel.baseAttackTimeController,
         placeholder: 'BaseAttackTime',
       ),
     );
     final baseVarianceInput = FoxyFormItem(
-      label: '近战伤害浮动',
+      label: context.t.modules.creatureTemplate.fields.baseVariance,
       child: FoxyNumberInput<double>(
         controller: viewModel.baseVarianceController,
         placeholder: 'BaseVariance',
       ),
     );
     final rangeAttackTimeInput = FoxyFormItem(
-      label: '远程间隔(ms)',
+      label: context.t.modules.creatureTemplate.fields.rangeAttackTime,
       child: FoxyNumberInput<int>(
         controller: viewModel.rangeAttackTimeController,
         placeholder: 'RangeAttackTime',
       ),
     );
     final rangeVarianceInput = FoxyFormItem(
-      label: '远程伤害浮动',
+      label: context.t.modules.creatureTemplate.fields.rangeVariance,
       child: FoxyNumberInput<double>(
         controller: viewModel.rangeVarianceController,
         placeholder: 'RangeVariance',
       ),
     );
     final healthModifierInput = FoxyFormItem(
-      label: '生命值倍率',
+      label: context.t.modules.creatureTemplate.fields.healthModifier,
       child: FoxyNumberInput<double>(
         controller: viewModel.healthModifierController,
         placeholder: 'HealthModifier',
       ),
     );
     final manaModifierInput = FoxyFormItem(
-      label: '法力值倍率',
+      label: context.t.modules.creatureTemplate.fields.manaModifier,
       child: FoxyNumberInput<double>(
         controller: viewModel.manaModifierController,
         placeholder: 'ManaModifier',
       ),
     );
     final experienceModifierInput = FoxyFormItem(
-      label: '经验值倍率',
+      label: context.t.modules.creatureTemplate.fields.experienceModifier,
       child: FoxyNumberInput<double>(
         controller: viewModel.experienceModifierController,
         placeholder: 'ExperienceModifier',
       ),
     );
     final speedWalkInput = FoxyFormItem(
-      label: '行走速度倍率',
+      label: context.t.modules.creatureTemplate.fields.speedWalk,
       child: FoxyNumberInput<double>(
         controller: viewModel.speedWalkController,
         placeholder: 'speed_walk',
       ),
     );
     final speedRunInput = FoxyFormItem(
-      label: '奔跑速度倍率',
+      label: context.t.modules.creatureTemplate.fields.speedRun,
       child: FoxyNumberInput<double>(
         controller: viewModel.speedRunController,
         placeholder: 'speed_run',
       ),
     );
     final speedSwimInput = FoxyFormItem(
-      label: '游泳速度倍率',
+      label: context.t.modules.creatureTemplate.fields.speedSwim,
       child: FoxyNumberInput<double>(
         controller: viewModel.speedSwimController,
         placeholder: 'speed_swim',
       ),
     );
     final speedFlightInput = FoxyFormItem(
-      label: '飞行速度倍率',
+      label: context.t.modules.creatureTemplate.fields.speedFlight,
       child: FoxyNumberInput<double>(
         controller: viewModel.speedFlightController,
         placeholder: 'speed_flight',
@@ -378,21 +379,21 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// Loot
     final minGoldInput = FoxyFormItem(
-      label: '最小金钱掉落',
+      label: context.t.modules.creatureTemplate.fields.minGold,
       child: FoxyNumberInput<int>(
         controller: viewModel.minGoldController,
         placeholder: 'mingold',
       ),
     );
     final maxGoldInput = FoxyFormItem(
-      label: '最大金钱掉落',
+      label: context.t.modules.creatureTemplate.fields.maxGold,
       child: FoxyNumberInput<int>(
         controller: viewModel.maxGoldController,
         placeholder: 'maxgold',
       ),
     );
     final lootInput = FoxyFormItem(
-      label: '击杀掉落模板',
+      label: context.t.modules.creatureTemplate.fields.lootId,
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.creatureLoot,
         controller: viewModel.lootIdController,
@@ -400,7 +401,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final pickpocketLootInput = FoxyFormItem(
-      label: '偷窃掉落模板',
+      label: context.t.modules.creatureTemplate.fields.pickpocketLoot,
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.pickpocketLoot,
         controller: viewModel.pickpocketLootController,
@@ -408,7 +409,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final skinLootInput = FoxyFormItem(
-      label: '剥皮掉落模板',
+      label: context.t.modules.creatureTemplate.fields.skinLoot,
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.skinningLoot,
         controller: viewModel.skinLootController,
@@ -418,7 +419,7 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// Movement-stat inputs
     final movementIdInput = FoxyFormItem(
-      label: '生物移动信息',
+      label: context.t.modules.creatureTemplate.fields.movementId,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureMovementInfo,
         controller: viewModel.movementIdController,
@@ -426,23 +427,23 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final movementTypeInput = FoxyFormItem(
-      label: '默认移动方式',
+      label: context.t.modules.creatureTemplate.fields.movementType,
       child: FoxyEnumPicker<int>(
-        title: '默认移动方式',
+        title: context.t.modules.creatureTemplate.fields.movementType,
         controller: viewModel.movementTypeController,
         options: CreatureEnums.movementTypeOptions,
         placeholder: 'MovementType',
       ),
     );
     final hoverHeightInput = FoxyFormItem(
-      label: '悬浮高度',
+      label: context.t.modules.creatureTemplate.fields.hoverHeight,
       child: FoxyNumberInput<double>(
         controller: viewModel.hoverHeightController,
         placeholder: 'HoverHeight',
       ),
     );
     final detectionRangeInput = FoxyFormItem(
-      label: '仇恨探测范围',
+      label: context.t.modules.creatureTemplate.fields.detectionRange,
       child: FoxyNumberInput<double>(
         controller: viewModel.detectionRangeController,
         placeholder: 'detection_range',
@@ -471,7 +472,7 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// Immunity inputs
     final creatureImmunitiesIdInput = FoxyFormItem(
-      label: '生物免疫配置',
+      label: context.t.modules.creatureTemplate.fields.creatureImmunitiesId,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureImmunity,
         controller: viewModel.creatureImmunitiesIdController,
@@ -491,7 +492,7 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// Difficulty/script inputs
     final killCredit1Input = FoxyFormItem(
-      label: '击杀目标 1',
+      label: context.t.modules.creatureTemplate.fields.killCredit1,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureTemplate,
         controller: viewModel.killCredit1Controller,
@@ -499,7 +500,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final killCredit2input = FoxyFormItem(
-      label: '击杀目标 2',
+      label: context.t.modules.creatureTemplate.fields.killCredit2,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureTemplate,
         controller: viewModel.killCredit2Controller,
@@ -507,7 +508,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final difficultyEntry1Input = FoxyFormItem(
-      label: '难度模板 1',
+      label: context.t.modules.creatureTemplate.fields.difficultyEntry1,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureTemplate,
         controller: viewModel.difficultyEntry1Controller,
@@ -515,7 +516,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final difficultyEntry2Input = FoxyFormItem(
-      label: '难度模板 2',
+      label: context.t.modules.creatureTemplate.fields.difficultyEntry2,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureTemplate,
         controller: viewModel.difficultyEntry2Controller,
@@ -523,7 +524,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final difficultyEntry3Input = FoxyFormItem(
-      label: '难度模板 3',
+      label: context.t.modules.creatureTemplate.fields.difficultyEntry3,
       child: FoxyEntityPicker(
         delegate: CreatureEntityPickerDelegates.creatureTemplate,
         controller: viewModel.difficultyEntry3Controller,
@@ -531,21 +532,21 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final aiNameInput = FoxyFormItem(
-      label: 'AI 名称',
+      label: context.t.modules.creatureTemplate.fields.aiName,
       child: FoxyStringInput(
         controller: viewModel.aiNameController,
         placeholder: 'AIName',
       ),
     );
     final scriptNameInput = FoxyFormItem(
-      label: '脚本名称',
+      label: context.t.modules.creatureTemplate.fields.scriptName,
       child: FoxyStringInput(
         controller: viewModel.scriptNameController,
         placeholder: 'ScriptName',
       ),
     );
     final verifiedBuildInput = FoxyFormItem(
-      label: '客户端构建号',
+      label: context.t.modules.creatureTemplate.fields.verifiedBuild2,
       child: FoxyNumberInput<int>(
         controller: viewModel.verifiedBuildController,
         placeholder: 'VerifiedBuild',
@@ -587,13 +588,44 @@ class CreatureTemplateView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '类型与阵营', children: typeRows),
-            FoxyFormSection(title: '战斗属性', children: combatRows),
-            FoxyFormSection(title: '移动属性', children: movementRows),
-            FoxyFormSection(title: '标志与免疫', children: flagImmuneRows),
-            FoxyFormSection(title: '掉落', children: lootRows),
-            FoxyFormSection(title: '难度与脚本', children: difficultyScriptRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.creatureTemplate.titles.typeAndCamp,
+              children: typeRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.creatureTemplate.titles.combatProperties,
+              children: combatRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.creatureTemplate.titles.moveProperties,
+              children: movementRows,
+            ),
+            FoxyFormSection(
+              title: context
+                  .t
+                  .modules
+                  .creatureTemplate
+                  .titles
+                  .markingAndImmunization,
+              children: flagImmuneRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.creatureTemplate.titles.drop,
+              children: lootRows,
+            ),
+            FoxyFormSection(
+              title: context
+                  .t
+                  .modules
+                  .creatureTemplate
+                  .titles
+                  .difficultyAndScripts,
+              children: difficultyScriptRows,
+            ),
           ],
         ),
       ),

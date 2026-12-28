@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_creature_ques
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -30,6 +31,9 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -62,14 +66,14 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '事件编号',
+          label: context.t.modules.gameEvent.fields.eventEntry,
           child: FoxyNumberInput<int>(
             controller: viewModel.eventEntryController,
             placeholder: 'eventEntry',
           ),
         ),
         FoxyFormItem(
-          label: '生物模板',
+          label: context.t.modules.gameEvent.fields.id,
           child: FoxyEntityPicker(
             delegate: CreatureEntityPickerDelegates.creatureTemplate,
             controller: viewModel.idController,
@@ -77,7 +81,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
           ),
         ),
         FoxyFormItem(
-          label: '任务',
+          label: context.t.modules.gameEvent.fields.quest,
           child: FoxyEntityPicker(
             delegate: QuestEntityPickerDelegates.questTemplate,
             controller: viewModel.questController,
@@ -102,7 +106,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '生物模板',
+            label: context.t.modules.gameEvent.columns.creatureTemplate,
             width: 240,
             cell: (_, item) => Text(
               item.creatureName.isNotEmpty
@@ -113,12 +117,12 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '任务 ID',
+            label: context.t.modules.gameEvent.columns.questId,
             width: 120,
             cell: (_, item) => Text(item.quest.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '任务名称',
+            label: context.t.modules.gameEvent.columns.taskName,
             cell: (_, item) => Text(
               item.questTitle.isEmpty ? '-' : item.questTitle,
               maxLines: 1,
@@ -157,7 +161,9 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -168,7 +174,9 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -176,7 +184,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增生物任务',
+        title: context.t.modules.gameEvent.titles.newBiologicalTask,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -192,7 +200,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑生物任务',
+        title: context.t.modules.gameEvent.titles.editBiologicalTasks,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

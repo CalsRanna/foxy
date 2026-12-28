@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/loot/view_model/disenchant_loot_template_
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -25,20 +26,22 @@ class DisenchantLootTemplateView extends StatelessWidget {
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
       onSave: viewModel.persist,
-      child: SignalBuilder(builder: (_) => _buildBody()),
+      child: SignalBuilder(builder: (_) => _buildBody(context)),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
     final entryInput = FoxyFormItem(
-      label: '分解模板 ID',
+      label: context.t.modules.disenchantLootTemplate.fields.entry,
       child: FoxyNumberInput<int>(
         placeholder: 'Entry',
         controller: viewModel.entryController,
       ),
     );
     final itemInput = FoxyFormItem(
-      label: viewModel.hasReference.value ? '引用行标识' : '掉落物品',
+      label: viewModel.hasReference.value
+          ? context.t.modules.disenchantLootTemplate.fields.item
+          : context.t.modules.disenchantLootTemplate.fields.item2,
       child: viewModel.hasReference.value
           ? FoxyNumberInput<int>(
               placeholder: 'Item',
@@ -51,7 +54,7 @@ class DisenchantLootTemplateView extends StatelessWidget {
             ),
     );
     final referenceInput = FoxyFormItem(
-      label: '引用模板 ID',
+      label: context.t.modules.disenchantLootTemplate.fields.reference,
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.referenceLoot,
         placeholder: 'Reference',
@@ -59,53 +62,53 @@ class DisenchantLootTemplateView extends StatelessWidget {
       ),
     );
     final chanceInput = FoxyFormItem(
-      label: '掉落几率(%)',
+      label: context.t.modules.disenchantLootTemplate.fields.chance,
       child: FoxyNumberInput<double>(
         placeholder: 'Chance',
         controller: viewModel.chanceController,
       ),
     );
     final questRequiredInput = FoxyFormItem(
-      label: '需要任务',
+      label: context.t.modules.disenchantLootTemplate.fields.questRequired,
       child: FoxyEnumPicker<int>(
-        title: '需要任务',
+        title: context.t.modules.disenchantLootTemplate.fields.questRequired,
         controller: viewModel.questRequiredController,
         options: CreatureEnums.booleanOptions,
         placeholder: 'QuestRequired',
       ),
     );
     final lootModeInput = FoxyFormItem(
-      label: '掉落模式',
+      label: context.t.modules.disenchantLootTemplate.fields.lootMode,
       child: FoxyFlagPicker(
         placeholder: 'LootMode',
         controller: viewModel.lootModeController,
         flags: CreatureFlags.lootModeFlagOptions,
-        title: '掉落模式',
+        title: context.t.modules.disenchantLootTemplate.fields.lootMode,
       ),
     );
     final groupIdInput = FoxyFormItem(
-      label: '组 ID',
+      label: context.t.modules.disenchantLootTemplate.fields.groupId,
       child: FoxyNumberInput<int>(
         placeholder: 'GroupId',
         controller: viewModel.groupIdController,
       ),
     );
     final minCountInput = FoxyFormItem(
-      label: '最小数量',
+      label: context.t.modules.disenchantLootTemplate.fields.minCount,
       child: FoxyNumberInput<int>(
         placeholder: 'MinCount',
         controller: viewModel.minCountController,
       ),
     );
     final maxCountInput = FoxyFormItem(
-      label: '最大数量',
+      label: context.t.modules.disenchantLootTemplate.fields.maxCount,
       child: FoxyNumberInput<int>(
         placeholder: 'MaxCount',
         controller: viewModel.maxCountController,
       ),
     );
     final commentInput = FoxyFormItem(
-      label: '备注',
+      label: context.t.modules.disenchantLootTemplate.fields.comment,
       child: FoxyStringInput(
         controller: viewModel.commentController,
         placeholder: 'Comment',
@@ -119,7 +122,7 @@ class DisenchantLootTemplateView extends StatelessWidget {
         spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormSection(
-            title: '基本信息',
+            title: context.t.common.basicInfo,
             children: [
               FoxyFormRow.detail(
                 children: [entryInput, itemInput, referenceInput, chanceInput],

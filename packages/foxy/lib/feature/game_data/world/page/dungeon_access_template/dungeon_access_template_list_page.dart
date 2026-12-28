@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/dungeon_access_template_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,7 +19,11 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.dungeonAccessTemplate,
   entity: DungeonAccessTemplateEntity,
-  filters: (id: '编号（id）', map: '地图名称或编号（map_id）', comment: '备注（comment）'),
+  filters: (
+    id: FoxyDefaults.filtersDungeonAccessTemplateId,
+    map: FoxyDefaults.filtersDungeonAccessTemplateMapId,
+    comment: FoxyDefaults.filtersCreatureTextComment,
+  ),
 );
 
 @RoutePage()
@@ -36,11 +42,13 @@ class _DungeonAccessTemplateListPageState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -64,17 +72,17 @@ class _DungeonAccessTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: _module.filters.map,
+        placeholder: context.t.metadata(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: _module.filters.comment,
+        placeholder: context.t.metadata(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -94,39 +102,51 @@ class _DungeonAccessTemplateListPageState
         columns: [
           FoxyTableColumn.fixed(
             width: 120,
-            label: '编号',
+            label: context.t.common.fields.entry,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '地图',
+            label: context.t.modules.dungeonAccessTemplate.columns.map,
             cell: (_, item) => Text(item.mapName.isEmpty ? '-' : item.mapName),
           ),
           FoxyTableColumn.fixed(
             width: 160,
-            label: '难度',
+            label: context
+                .t
+                .modules
+                .dungeonAccessTemplate
+                .columns
+                .conditionDifficultyId,
             cell: (_, item) => Text(
-              ConditionValueConfig.conditionDifficultyOptions[item
-                      .difficulty] ??
-                  item.difficulty.toString(),
+              context.t.definition(
+                ConditionValueConfig.conditionDifficultyOptions[item
+                        .difficulty] ??
+                    item.difficulty.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '最低等级',
+            label: context.t.modules.dungeonAccessTemplate.columns.minLevel,
             cell: (_, item) => Text(item.minLevel?.toString() ?? '-'),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '最高等级',
+            label: context.t.modules.dungeonAccessTemplate.columns.maxLevel,
             cell: (_, item) => Text(item.maxLevel?.toString() ?? '-'),
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: '最低装等',
+            label: context
+                .t
+                .modules
+                .dungeonAccessTemplate
+                .columns
+                .minimumEquivalent,
             cell: (_, item) => Text(item.minAvgItemLevel?.toString() ?? '-'),
           ),
           FoxyTableColumn.flex(
-            label: '备注',
+            label: context.t.modules.dungeonAccessTemplate.columns.comment,
             cell: (_, item) =>
                 Text(item.comment?.isNotEmpty == true ? item.comment! : '-'),
           ),

@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_opt
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -30,17 +31,20 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.gossipMenu.detailLabel,
+          title: RouterMenu.gossipMenu.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#${key.menuId}:${key.textId}',
           child: FoxyTab(
-            tabs: const [Text('基本信息'), Text('选项')],
+            tabs: [
+              Text(context.t.common.basicInfo),
+              Text(context.t.tabs.options),
+            ],
             contents: [
               GossipMenuView(viewModel: viewModel),
               GossipMenuOptionView(menuId: key?.menuId ?? 0),
             ],
             disabledIndexes: key == null ? const {1} : const {},
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -64,7 +68,9 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
       await viewModel.initSignals(key: widget.gossipMenuKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

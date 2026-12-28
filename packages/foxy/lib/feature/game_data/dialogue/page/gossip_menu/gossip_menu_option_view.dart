@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_opt
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_linked_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -26,6 +27,9 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -89,20 +93,22 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
         rows: options,
         columns: [
           FoxyTableColumn.fixed(
-            label: '选项 ID',
+            label: context.t.modules.gossipMenu.columns.optionId,
             width: 120,
             cell: (_, o) => Text(o.optionId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '图标',
+            label: context.t.modules.gossipMenu.columns.icon,
             width: 120,
-            cell: (_, o) => Text(
-              GossipMenuOptionConstants.gossipOptionIcons[o.optionIcon] ??
-                  o.optionIcon.toString(),
+            cell: (context, o) => Text(
+              context.t.definition(
+                GossipMenuOptionConstants.gossipOptionIcons[o.optionIcon] ??
+                    o.optionIcon.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '文本',
+            label: context.t.modules.gossipMenu.columns.text,
             cell: (_, o) => Text(
               o.displayText,
               maxLines: 1,
@@ -110,20 +116,22 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '类型',
+            label: context.t.modules.gossipMenu.columns.type,
             width: 120,
-            cell: (_, o) => Text(
-              GossipMenuOptionConstants.gossipOptionTypes[o.optionType] ??
-                  o.optionType.toString(),
+            cell: (context, o) => Text(
+              context.t.definition(
+                GossipMenuOptionConstants.gossipOptionTypes[o.optionType] ??
+                    o.optionType.toString(),
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '所需 NPC 标志',
+            label: context.t.modules.gossipMenu.columns.requiredNpcLogo,
             width: 120,
-            cell: (_, o) => Text(o.optionNpcFlagLabel),
+            cell: (_, o) => Text(o.optionNpcFlagText(context.t)),
           ),
           FoxyTableColumn.fixed(
-            label: '目标菜单 ID',
+            label: context.t.modules.gossipMenu.columns.targetMenuId,
             width: 120,
             cell: (_, o) => Text(o.actionMenuId.toString()),
           ),
@@ -154,7 +162,9 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       await viewModel.create(showForm: false);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -162,7 +172,7 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增选项',
+        title: context.t.modules.gossipMenu.titles.newOptions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -178,7 +188,9 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       await viewModel.edit(key, showForm: false);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -186,7 +198,7 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑选项',
+        title: context.t.modules.gossipMenu.titles.editOptions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

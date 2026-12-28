@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/game_tele_list_view_mode
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -17,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameTele,
   entity: GameTeleEntity,
   filters: (
-    id: '编号（id）',
-    name: '名称（name）',
-    map: '地图名称或编号（map / MapName_lang_zhCN）',
+    id: FoxyDefaults.filtersDungeonAccessTemplateId,
+    name: FoxyDefaults.filtersCreatureTemplateName,
+    map: FoxyDefaults.filtersGameTeleMapMapnameLangZhcn,
   ),
 );
 
@@ -37,11 +39,13 @@ class _GameTeleListPageState extends State<GameTeleListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -65,17 +69,17 @@ class _GameTeleListPageState extends State<GameTeleListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: _module.filters.map,
+        placeholder: context.t.metadata(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -94,17 +98,17 @@ class _GameTeleListPageState extends State<GameTeleListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (_, item) =>
                 Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
           FoxyTableColumn.fixed(
-            label: '地图',
+            label: context.t.modules.gameTele.columns.map,
             width: 180,
             cell: (_, item) => Text(
               item.mapName.isEmpty ? '-' : item.mapName,
@@ -113,22 +117,22 @@ class _GameTeleListPageState extends State<GameTeleListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: 'X 坐标',
+            label: context.t.modules.gameTele.columns.xCoordinates,
             width: 120,
             cell: (_, item) => Text(item.positionX.toStringAsFixed(2)),
           ),
           FoxyTableColumn.fixed(
-            label: 'Y 坐标',
+            label: context.t.modules.gameTele.columns.yCoordinates,
             width: 120,
             cell: (_, item) => Text(item.positionY.toStringAsFixed(2)),
           ),
           FoxyTableColumn.fixed(
-            label: 'Z 坐标',
+            label: context.t.modules.gameTele.columns.zCoordinates,
             width: 120,
             cell: (_, item) => Text(item.positionZ.toStringAsFixed(2)),
           ),
           FoxyTableColumn.fixed(
-            label: '朝向',
+            label: context.t.modules.gameTele.columns.orientation,
             width: 120,
             cell: (_, item) => Text(item.orientation.toStringAsFixed(2)),
           ),

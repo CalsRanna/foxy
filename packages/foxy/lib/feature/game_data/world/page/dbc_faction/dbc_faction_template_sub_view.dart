@@ -5,6 +5,8 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/entity/dbc_faction_template_entity.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -34,6 +36,9 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
@@ -49,12 +54,12 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
           rows: viewModel.items.value,
           columns: [
             FoxyTableColumn.fixed(
-              label: '模板编号',
+              label: context.t.modules.dbcFaction.columns.templateNumbering,
               width: 120,
               cell: (_, item) => Text(item.id.toString()),
             ),
             FoxyTableColumn.flex(
-              label: '阵营组',
+              label: context.t.modules.dbcFaction.columns.group,
               cell: (_, item) => Text(
                 _maskSummary(item.factionGroup, FactionConstants.factionMasks),
                 maxLines: 1,
@@ -62,7 +67,7 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
               ),
             ),
             FoxyTableColumn.flex(
-              label: '友好组',
+              label: context.t.modules.dbcFaction.columns.friendshipGroup,
               cell: (_, item) => Text(
                 _maskSummary(item.friendGroup, FactionConstants.factionMasks),
                 maxLines: 1,
@@ -70,7 +75,7 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
               ),
             ),
             FoxyTableColumn.flex(
-              label: '敌对组',
+              label: context.t.modules.dbcFaction.columns.hostileGroup,
               cell: (_, item) => Text(
                 _maskSummary(item.enemyGroup, FactionConstants.factionMasks),
                 maxLines: 1,
@@ -78,7 +83,7 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
               ),
             ),
             FoxyTableColumn.fixed(
-              label: '标志',
+              label: context.t.modules.dbcFaction.columns.flags,
               width: 120,
               cell: (_, item) => Text(item.flags.toString()),
             ),
@@ -133,9 +138,11 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
     if (mask == 0) return '-';
     final labels = [
       for (final item in options)
-        if ((mask & item.value) != 0) item.label,
+        if ((mask & item.value) != 0) context.t.definition(item.label),
     ];
-    return labels.isEmpty ? mask.toString() : labels.join('、');
+    return labels.isEmpty
+        ? mask.toString()
+        : labels.join(context.t.common.listSeparator);
   }
 
   void _openDetail({int? key}) {

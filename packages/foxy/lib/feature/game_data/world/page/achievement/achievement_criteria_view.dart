@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -32,6 +33,9 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -67,21 +71,21 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.achievement.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '成就 ID',
+              label: context.t.modules.achievement.fields.achievementId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.achievementIdController,
                 placeholder: 'Achievement_ID',
               ),
             ),
             FoxyFormItem(
-              label: '条件类型',
+              label: context.t.modules.achievement.fields.type,
               child: FoxyNumberInput<int>(
                 controller: viewModel.typeController,
                 placeholder: 'Type',
@@ -92,21 +96,21 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '目标资源',
+              label: context.t.modules.achievement.fields.assetId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.assetIdController,
                 placeholder: 'Asset_ID',
               ),
             ),
             FoxyFormItem(
-              label: '数量',
+              label: context.t.modules.achievement.fields.quantity,
               child: FoxyNumberInput<int>(
                 controller: viewModel.quantityController,
                 placeholder: 'Quantity',
               ),
             ),
             FoxyFormItem(
-              label: '排序',
+              label: context.t.modules.achievement.fields.uiOrder,
               child: FoxyNumberInput<int>(
                 controller: viewModel.uiOrderController,
                 placeholder: 'Ui_order',
@@ -117,21 +121,26 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '条件标志',
+              label: context.t.modules.achievement.fields.flags,
               child: FoxyFlagPicker(
                 controller: viewModel.flagsController,
                 flags: AchievementConstants.achievementCriteriaFlagOptions,
-                title: '条件标志',
+                title: context.t.modules.achievement.fields.flags,
                 placeholder: 'Flags',
               ),
             ),
             FoxyFormItem(
-              label: '描述',
+              label: context.t.modules.achievement.fields.descriptionLangZhCN,
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
                   entry: viewModel.editingKey.value?.id,
                   controller: viewModel.descriptionLangZhCNController,
-                  title: '成就条件描述本地化',
+                  title: context
+                      .t
+                      .modules
+                      .achievement
+                      .titles
+                      .localizationOfTheConditionOfAchievement,
                   placeholder: 'Description_lang_zhCN',
                   delegate: WorldLocalePickerDelegates
                       .dbcAchievementCriteriaDescription,
@@ -140,7 +149,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
               ),
             ),
             FoxyFormItem(
-              label: '语言标志',
+              label: context.t.modules.achievement.fields.descriptionLangFlags,
               child: FoxyNumberInput<int>(
                 controller: viewModel.descriptionLangFlagsController,
                 placeholder: 'Description_lang_Flags',
@@ -148,18 +157,21 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
           ],
         ),
-        FoxyDialog.sectionTitle(context, '附加条件与计时'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.achievement.conditionsAttachedAndTiming,
+        ),
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '条件 1 类型',
+              label: context.t.modules.achievement.fields.startEvent,
               child: FoxyNumberInput<int>(
                 controller: viewModel.startEventController,
                 placeholder: 'Start_event',
               ),
             ),
             FoxyFormItem(
-              label: '条件 1 值',
+              label: context.t.modules.achievement.fields.startAsset,
               child: FoxyNumberInput<int>(
                 controller: viewModel.startAssetController,
                 placeholder: 'Start_asset',
@@ -170,14 +182,14 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '条件 2 类型',
+              label: context.t.modules.achievement.fields.failEvent,
               child: FoxyNumberInput<int>(
                 controller: viewModel.failEventController,
                 placeholder: 'Fail_event',
               ),
             ),
             FoxyFormItem(
-              label: '条件 2 值',
+              label: context.t.modules.achievement.fields.failAsset,
               child: FoxyNumberInput<int>(
                 controller: viewModel.failAssetController,
                 placeholder: 'Fail_asset',
@@ -188,21 +200,21 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '计时触发类型',
+              label: context.t.modules.achievement.fields.timerStartEvent,
               child: FoxyNumberInput<int>(
                 controller: viewModel.timerStartEventController,
                 placeholder: 'Timer_start_event',
               ),
             ),
             FoxyFormItem(
-              label: '计时触发源 ID',
+              label: context.t.modules.achievement.fields.timerAssetId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.timerAssetIdController,
                 placeholder: 'Timer_asset_ID',
               ),
             ),
             FoxyFormItem(
-              label: '计时时长',
+              label: context.t.modules.achievement.fields.timerTime,
               child: FoxyNumberInput<int>(
                 controller: viewModel.timerTimeController,
                 placeholder: 'Timer_time',
@@ -227,27 +239,27 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '类型',
+            label: context.t.modules.achievement.columns.type,
             width: 120,
             cell: (_, item) => Text(item.type.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '目标资源',
+            label: context.t.modules.achievement.columns.targetResources,
             width: 120,
             cell: (_, item) => Text(item.assetId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '数量',
+            label: context.t.modules.achievement.columns.count,
             width: 120,
             cell: (_, item) => Text(item.quantity.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.descriptionLangZhCN.isNotEmpty
                   ? item.descriptionLangZhCN
@@ -257,7 +269,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '排序',
+            label: context.t.modules.achievement.columns.sort,
             width: 120,
             cell: (_, item) => Text(item.uiOrder.toString()),
           ),
@@ -297,7 +309,9 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -308,7 +322,9 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -316,7 +332,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增达成条件',
+        title: context.t.modules.achievement.titles.addReachingConditions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -332,7 +348,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑达成条件',
+        title: context.t.modules.achievement.titles.editCondition,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

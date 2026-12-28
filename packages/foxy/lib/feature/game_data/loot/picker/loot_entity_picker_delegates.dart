@@ -11,7 +11,9 @@ import 'package:foxy/feature/game_data/loot/repository/game_object_loot_template
 import 'package:foxy/feature/game_data/loot/repository/pickpocketing_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/reference_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/skinning_loot_template_repository.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
@@ -39,22 +41,30 @@ class LootEntityPickerDelegates {
 
   late final _creatureLoot =
       FoxyEntityPickerDelegate<BriefCreatureLootTemplateEntity>(
-        title: '击杀掉落',
-        errorLabel: '搜索掉落模板失败',
+        title: FoxyDefaults.metadataLootPickerKillLoot,
+        errorLabel: FoxyDefaults.metadataLootPickerCouldNotSearchLootTemplates,
         filters: const [
-          FoxyEntityPickerFilter.integer('掉落编号'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataLootPickerLootId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '掉落编号',
+            header: FoxyDefaults.metadataLootPickerLootId,
             width: 120,
             text: (BriefCreatureLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名',
+            header: FoxyDefaults.metadataLootPickerItemName,
             cell: (BriefCreatureLootTemplateEntity t) {
-              if (t.reference != 0) return Text('引用 #${t.reference}');
+              if (t.reference != 0) {
+                return Builder(
+                  builder: (context) => Text(
+                    context.t.shared.lootEntityPickerDelegates.reference(
+                      '${t.reference}',
+                    ),
+                  ),
+                );
+              }
               return Builder(
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
@@ -90,23 +100,34 @@ class LootEntityPickerDelegates {
 
   late final _disenchantLoot =
       FoxyEntityPickerDelegate<BriefDisenchantLootTemplateEntity>(
-        title: '分解掉落模板',
-        errorLabel: '搜索分解掉落模板失败',
+        title: FoxyDefaults.metadataItemTemplateDisenchantId,
+        errorLabel: FoxyDefaults
+            .metadataLootPickerCouldNotSearchDisassembleFallingTemplates,
         filters: const [
-          FoxyEntityPickerFilter.integer('模板 ID'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataLootPickerTemplateId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '模板 ID',
+            header: FoxyDefaults.metadataLootPickerTemplateId,
             width: 160,
             text: (BriefDisenchantLootTemplateEntity row) =>
                 row.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名',
+            header: FoxyDefaults.metadataLootPickerItemName,
             cell: (BriefDisenchantLootTemplateEntity row) {
-              if (row.reference != 0) return Text('引用 #${row.reference}');
+              if (row.reference != 0) {
+                return Builder(
+                  builder: (context) => Text(
+                    context.t.shared.lootEntityPickerDelegates.reference(
+                      '${row.reference}',
+                    ),
+                  ),
+                );
+              }
               return Builder(
                 builder: (context) => FoxyIconText(
                   iconPath: row.itemIcon,
@@ -139,22 +160,30 @@ class LootEntityPickerDelegates {
 
   late final _gameObjectLoot =
       FoxyEntityPickerDelegate<BriefGameObjectLootTemplateEntity>(
-        title: '游戏对象掉落模板',
-        errorLabel: '搜索掉落模板失败',
+        title: FoxyDefaults.metadataLootPickerGameObjectDropTemplate,
+        errorLabel: FoxyDefaults.metadataLootPickerCouldNotSearchLootTemplates,
         filters: const [
-          FoxyEntityPickerFilter.integer('掉落编号'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataLootPickerLootId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '掉落编号',
+            header: FoxyDefaults.metadataLootPickerLootId,
             width: 120,
             text: (BriefGameObjectLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名',
+            header: FoxyDefaults.metadataLootPickerItemName,
             cell: (BriefGameObjectLootTemplateEntity t) {
-              if (t.reference != 0) return Text('引用 #${t.reference}');
+              if (t.reference != 0) {
+                return Builder(
+                  builder: (context) => Text(
+                    context.t.shared.lootEntityPickerDelegates.reference(
+                      '${t.reference}',
+                    ),
+                  ),
+                );
+              }
               return Builder(
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
@@ -190,23 +219,31 @@ class LootEntityPickerDelegates {
 
   late final _pickpocketLoot =
       FoxyEntityPickerDelegate<BriefPickpocketingLootTemplateEntity>(
-        title: '偷窃掉落',
-        errorLabel: '搜索掉落模板失败',
+        title: FoxyDefaults.metadataMenuPickpocketingLootTemplateTitle,
+        errorLabel: FoxyDefaults.metadataLootPickerCouldNotSearchLootTemplates,
         filters: const [
-          FoxyEntityPickerFilter.integer('掉落编号'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataLootPickerLootId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '掉落编号',
+            header: FoxyDefaults.metadataLootPickerLootId,
             width: 120,
             text: (BriefPickpocketingLootTemplateEntity t) =>
                 t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名',
+            header: FoxyDefaults.metadataLootPickerItemName,
             cell: (BriefPickpocketingLootTemplateEntity t) {
-              if (t.reference != 0) return Text('引用 #${t.reference}');
+              if (t.reference != 0) {
+                return Builder(
+                  builder: (context) => Text(
+                    context.t.shared.lootEntityPickerDelegates.reference(
+                      '${t.reference}',
+                    ),
+                  ),
+                );
+              }
               return Builder(
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
@@ -242,22 +279,32 @@ class LootEntityPickerDelegates {
 
   late final _referenceLoot =
       FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>(
-        title: '引用掉落模板',
-        errorLabel: '搜索引用掉落模板失败',
+        title: FoxyDefaults.metadataMenuReferenceLootTemplateTitle,
+        errorLabel: FoxyDefaults.metadataLootPickerCouldNotSearchReferenceLoot,
         filters: const [
-          FoxyEntityPickerFilter.integer('模板 ID'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(
+            FoxyDefaults.metadataLootPickerTemplateId,
+          ),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '模板 ID',
+            header: FoxyDefaults.metadataLootPickerTemplateId,
             width: 160,
             text: (BriefReferenceLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名',
+            header: FoxyDefaults.metadataLootPickerItemName,
             cell: (BriefReferenceLootTemplateEntity t) {
-              if (t.reference != 0) return Text('引用 #${t.reference}');
+              if (t.reference != 0) {
+                return Builder(
+                  builder: (context) => Text(
+                    context.t.shared.lootEntityPickerDelegates.reference(
+                      '${t.reference}',
+                    ),
+                  ),
+                );
+              }
               return Builder(
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
@@ -290,22 +337,30 @@ class LootEntityPickerDelegates {
 
   late final _skinningLoot =
       FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>(
-        title: '剥皮掉落',
-        errorLabel: '搜索掉落模板失败',
+        title: FoxyDefaults.metadataMenuSkinningLootTemplateTitle,
+        errorLabel: FoxyDefaults.metadataLootPickerCouldNotSearchLootTemplates,
         filters: const [
-          FoxyEntityPickerFilter.integer('掉落编号'),
-          FoxyEntityPickerFilter('物品名称'),
+          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataLootPickerLootId),
+          FoxyEntityPickerFilter(FoxyDefaults.metadataItemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: '掉落编号',
+            header: FoxyDefaults.metadataLootPickerLootId,
             width: 120,
             text: (BriefSkinningLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '物品名',
+            header: FoxyDefaults.metadataLootPickerItemName,
             cell: (BriefSkinningLootTemplateEntity t) {
-              if (t.reference != 0) return Text('引用 #${t.reference}');
+              if (t.reference != 0) {
+                return Builder(
+                  builder: (context) => Text(
+                    context.t.shared.lootEntityPickerDelegates.reference(
+                      '${t.reference}',
+                    ),
+                  ),
+                );
+              }
               return Builder(
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,

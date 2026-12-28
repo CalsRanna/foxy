@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu_option/gossip_menu_option_detail_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -35,12 +36,12 @@ class _GossipMenuOptionDetailPageState
             ? entity.optionText
             : null;
         return FoxyDetailPageLayout(
-          title: RouterMenu.gossipMenuOption.detailLabel,
+          title: RouterMenu.gossipMenuOption.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#${key.menuId}:${key.optionId}',
           recordName: recordName,
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [GossipMenuOptionDetailView(viewModel: viewModel)],
           ),
         );
@@ -65,7 +66,9 @@ class _GossipMenuOptionDetailPageState
       await viewModel.initSignals(key: widget.gossipMenuOptionKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

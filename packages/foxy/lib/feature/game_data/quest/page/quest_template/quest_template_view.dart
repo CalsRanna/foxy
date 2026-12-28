@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/quest/view_model/quest_template_detail_vi
 import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -30,26 +31,26 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '编号',
+            label: context.t.modules.questTemplate.fields.id3,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',
             ),
           ),
           FoxyFormItem(
-            label: '日志标题',
+            label: context.t.modules.questTemplate.fields.logTitle,
             child: FoxyLocalePicker(
               entry: viewModel.persistedKey.value,
               controller: vm.logTitleController,
               delegate: QuestLocalePickerDelegates.questTemplateTitle,
               placeholder: 'LogTitle',
-              title: '日志标题',
+              title: context.t.modules.questTemplate.fields.logTitle,
             ),
           ),
           FoxyFormItem(
-            label: '完成方式',
+            label: context.t.modules.questTemplate.fields.questType,
             child: FoxyEnumPicker<int>(
-              title: '完成方式',
+              title: context.t.modules.questTemplate.fields.questType,
               controller: vm.questTypeController,
               options: QuestEnums.questMethodOptions,
               placeholder: 'QuestType',
@@ -60,33 +61,33 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '任务等级',
+            label: context.t.modules.questTemplate.fields.questLevel,
             child: FoxyNumberInput<int>(
               placeholder: 'QuestLevel',
               controller: vm.questLevelController,
             ),
           ),
           FoxyFormItem(
-            label: '最低等级',
+            label: context.t.modules.questTemplate.fields.minLevel,
             child: FoxyNumberInput<int>(
               placeholder: 'MinLevel',
               controller: vm.minLevelController,
             ),
           ),
           FoxyFormItem(
-            label: '建议组人数',
+            label: context.t.modules.questTemplate.fields.suggestedGroupNum,
             child: FoxyNumberInput<int>(
               placeholder: 'SuggestedGroupNum',
               controller: vm.suggestedGroupNumController,
             ),
           ),
           FoxyFormItem(
-            label: '标志',
+            label: context.t.modules.questTemplate.fields.flags,
             child: FoxyFlagPicker(
               placeholder: 'Flags',
               controller: vm.flagsController,
               flags: QuestFlags.questFlagOptions,
-              title: '任务标志',
+              title: context.t.modules.questTemplate.titles.taskMarker,
             ),
           ),
         ],
@@ -94,7 +95,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '区域或分类',
+            label: context.t.modules.questTemplate.fields.questSortID,
             // AzerothCore convention: QuestSortID positive = area
             // (AreaTable), negative = quest sort (QuestSort).
             child: FoxySignedEntityPicker(
@@ -105,7 +106,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '任务类型',
+            label: context.t.modules.questTemplate.fields.questInfoID,
             child: FoxyEntityPicker(
               delegate: QuestEntityPickerDelegates.questInfo,
               controller: vm.questInfoIdController,
@@ -113,7 +114,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '起始物品',
+            label: context.t.modules.questTemplate.fields.startItem,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'StartItem',
@@ -121,7 +122,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '任务时限(s)',
+            label: context.t.modules.questTemplate.fields.timeAllowed,
             child: FoxyNumberInput<int>(
               placeholder: 'TimeAllowed',
               controller: vm.timeAllowedController,
@@ -136,12 +137,12 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '允许种族',
+            label: context.t.modules.questTemplate.fields.allowableRaces,
             child: FoxyFlagPicker(
               placeholder: 'AllowableRaces',
               controller: vm.allowableRacesController,
               flags: ItemFlags.allowableRaceOptions,
-              title: '允许种族',
+              title: context.t.modules.questTemplate.fields.allowableRaces,
             ),
           ),
         ],
@@ -149,7 +150,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '需要阵营 1',
+            label: context.t.modules.questTemplate.fields.requiredFactionId1,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RequiredFactionId1',
@@ -157,14 +158,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '所需声望 1',
+            label: context.t.modules.questTemplate.fields.requiredFactionValue1,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredFactionValue1',
               controller: vm.requiredFactionValue1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '需要阵营 2',
+            label: context.t.modules.questTemplate.fields.requiredFactionId2,
             child: FoxyEntityPicker(
               delegate: WorldEntityPickerDelegates.dbcFaction,
               placeholder: 'RequiredFactionId2',
@@ -172,7 +173,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '所需声望 2',
+            label: context.t.modules.questTemplate.fields.requiredFactionValue2,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredFactionValue2',
               controller: vm.requiredFactionValue2Controller,
@@ -187,7 +188,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '生物或物体 1',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGo1,
             child: FoxySignedEntityPicker(
               controller: vm.requiredNpcOrGo1Controller,
               placeholder: 'RequiredNpcOrGo1',
@@ -196,14 +197,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '需要数量 1',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGoCount1,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredNpcOrGoCount1',
               controller: vm.requiredNpcOrGoCount1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '生物或物体 2',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGo2,
             child: FoxySignedEntityPicker(
               controller: vm.requiredNpcOrGo2Controller,
               placeholder: 'RequiredNpcOrGo2',
@@ -212,7 +213,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '需要数量 2',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGoCount2,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredNpcOrGoCount2',
               controller: vm.requiredNpcOrGoCount2Controller,
@@ -223,7 +224,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '生物或物体 3',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGo3,
             child: FoxySignedEntityPicker(
               controller: vm.requiredNpcOrGo3Controller,
               placeholder: 'RequiredNpcOrGo3',
@@ -232,14 +233,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '需要数量 3',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGoCount3,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredNpcOrGoCount3',
               controller: vm.requiredNpcOrGoCount3Controller,
             ),
           ),
           FoxyFormItem(
-            label: '生物或物体 4',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGo4,
             child: FoxySignedEntityPicker(
               controller: vm.requiredNpcOrGo4Controller,
               placeholder: 'RequiredNpcOrGo4',
@@ -248,7 +249,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '需要数量 4',
+            label: context.t.modules.questTemplate.fields.requiredNpcOrGoCount4,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredNpcOrGoCount4',
               controller: vm.requiredNpcOrGoCount4Controller,
@@ -259,7 +260,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '需要物品 1',
+            label: context.t.modules.questTemplate.fields.requiredItemId1,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RequiredItemId1',
@@ -267,14 +268,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '物品数量 1',
+            label: context.t.modules.questTemplate.fields.requiredItemCount1,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredItemCount1',
               controller: vm.requiredItemCount1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '需要物品 2',
+            label: context.t.modules.questTemplate.fields.requiredItemId2,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RequiredItemId2',
@@ -282,7 +283,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '物品数量 2',
+            label: context.t.modules.questTemplate.fields.requiredItemCount2,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredItemCount2',
               controller: vm.requiredItemCount2Controller,
@@ -293,7 +294,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '需要物品 3',
+            label: context.t.modules.questTemplate.fields.requiredItemId3,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RequiredItemId3',
@@ -301,14 +302,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '物品数量 3',
+            label: context.t.modules.questTemplate.fields.requiredItemCount3,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredItemCount3',
               controller: vm.requiredItemCount3Controller,
             ),
           ),
           FoxyFormItem(
-            label: '需要物品 4',
+            label: context.t.modules.questTemplate.fields.requiredItemId4,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RequiredItemId4',
@@ -316,7 +317,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '物品数量 4',
+            label: context.t.modules.questTemplate.fields.requiredItemCount4,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredItemCount4',
               controller: vm.requiredItemCount4Controller,
@@ -327,7 +328,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '需要物品 5',
+            label: context.t.modules.questTemplate.fields.requiredItemId5,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RequiredItemId5',
@@ -335,14 +336,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '物品数量 5',
+            label: context.t.modules.questTemplate.fields.requiredItemCount5,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredItemCount5',
               controller: vm.requiredItemCount5Controller,
             ),
           ),
           FoxyFormItem(
-            label: '需要物品 6',
+            label: context.t.modules.questTemplate.fields.requiredItemId6,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'RequiredItemId6',
@@ -350,7 +351,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '物品数量 6',
+            label: context.t.modules.questTemplate.fields.requiredItemCount6,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredItemCount6',
               controller: vm.requiredItemCount6Controller,
@@ -361,7 +362,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '需击杀玩家数',
+            label: context.t.modules.questTemplate.fields.requiredPlayerKills,
             child: FoxyNumberInput<int>(
               placeholder: 'RequiredPlayerKills',
               controller: vm.requiredPlayerKillsController,
@@ -376,7 +377,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '掉落物品 1',
+            label: context.t.modules.questTemplate.fields.itemDrop1,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'ItemDrop1',
@@ -384,14 +385,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '掉落数量 1',
+            label: context.t.modules.questTemplate.fields.itemDropQuantity1,
             child: FoxyNumberInput<int>(
               placeholder: 'ItemDropQuantity1',
               controller: vm.itemDropQuantity1Controller,
             ),
           ),
           FoxyFormItem(
-            label: '掉落物品 2',
+            label: context.t.modules.questTemplate.fields.itemDrop2,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'ItemDrop2',
@@ -399,7 +400,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '掉落数量 2',
+            label: context.t.modules.questTemplate.fields.itemDropQuantity2,
             child: FoxyNumberInput<int>(
               placeholder: 'ItemDropQuantity2',
               controller: vm.itemDropQuantity2Controller,
@@ -410,7 +411,7 @@ class QuestTemplateView extends StatelessWidget {
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '掉落物品 3',
+            label: context.t.modules.questTemplate.fields.itemDrop3,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'ItemDrop3',
@@ -418,14 +419,14 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '掉落数量 3',
+            label: context.t.modules.questTemplate.fields.itemDropQuantity3,
             child: FoxyNumberInput<int>(
               placeholder: 'ItemDropQuantity3',
               controller: vm.itemDropQuantity3Controller,
             ),
           ),
           FoxyFormItem(
-            label: '掉落物品 4',
+            label: context.t.modules.questTemplate.fields.itemDrop4,
             child: FoxyEntityPicker(
               delegate: ItemEntityPickerDelegates.itemTemplate,
               placeholder: 'ItemDrop4',
@@ -433,7 +434,7 @@ class QuestTemplateView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: '掉落数量 4',
+            label: context.t.modules.questTemplate.fields.itemDropQuantity4,
             child: FoxyNumberInput<int>(
               placeholder: 'ItemDropQuantity4',
               controller: vm.itemDropQuantity4Controller,
@@ -455,10 +456,22 @@ class QuestTemplateView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '接取条件', children: acceptConditionRows),
-            FoxyFormSection(title: '任务目标', children: objectiveRows),
-            FoxyFormSection(title: '任务掉落', children: itemDropRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.questTemplate.titles.accessConditions,
+              children: acceptConditionRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.questTemplate.titles.missionObjective,
+              children: objectiveRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.questTemplate.titles.missionSDown,
+              children: itemDropRows,
+            ),
             QuestTemplateRewardSectionView(viewModel: viewModel),
           ],
         ),

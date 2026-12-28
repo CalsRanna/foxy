@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.
 import 'package:foxy/feature/game_data/item/view_model/currency_type_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -14,14 +15,14 @@ class CurrencyTypeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.currencyType.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final itemIdInput = FoxyFormItem(
-      label: '货币物品',
+      label: context.t.modules.currencyType.fields.itemID,
       child: FoxyEntityPicker(
         placeholder: 'ItemID',
         controller: viewModel.itemIdController,
@@ -29,7 +30,7 @@ class CurrencyTypeView extends StatelessWidget {
       ),
     );
     final categoryIdInput = FoxyFormItem(
-      label: '货币分类',
+      label: context.t.modules.currencyType.fields.categoryID,
       child: FoxyEntityPicker(
         placeholder: 'CategoryID',
         controller: viewModel.categoryIdController,
@@ -37,7 +38,7 @@ class CurrencyTypeView extends StatelessWidget {
       ),
     );
     final bitIndexInput = FoxyFormItem(
-      label: '位索引',
+      label: context.t.modules.currencyType.fields.bitIndex,
       child: FoxyNumberInput<int>(
         placeholder: 'BitIndex',
         controller: viewModel.bitIndexController,
@@ -57,7 +58,7 @@ class CurrencyTypeView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [

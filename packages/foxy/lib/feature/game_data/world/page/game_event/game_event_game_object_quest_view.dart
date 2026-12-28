@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_game_object_q
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -31,6 +32,9 @@ class _GameEventGameObjectQuestViewState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -63,14 +67,14 @@ class _GameEventGameObjectQuestViewState
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '事件编号',
+          label: context.t.modules.gameEvent.fields.eventEntry,
           child: FoxyNumberInput<int>(
             controller: viewModel.eventEntryController,
             placeholder: 'eventEntry',
           ),
         ),
         FoxyFormItem(
-          label: '物体模板',
+          label: context.t.modules.gameEvent.fields.id2,
           child: FoxyEntityPicker(
             delegate: WorldEntityPickerDelegates.gameObjectTemplate,
             controller: viewModel.idController,
@@ -78,7 +82,7 @@ class _GameEventGameObjectQuestViewState
           ),
         ),
         FoxyFormItem(
-          label: '任务',
+          label: context.t.modules.gameEvent.fields.quest,
           child: FoxyEntityPicker(
             delegate: QuestEntityPickerDelegates.questTemplate,
             controller: viewModel.questController,
@@ -103,7 +107,7 @@ class _GameEventGameObjectQuestViewState
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '物体模板',
+            label: context.t.modules.gameEvent.columns.objectTemplate,
             width: 240,
             cell: (_, item) => Text(
               item.gameObjectName.isNotEmpty
@@ -114,12 +118,12 @@ class _GameEventGameObjectQuestViewState
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '任务 ID',
+            label: context.t.modules.gameEvent.columns.questId,
             width: 120,
             cell: (_, item) => Text(item.quest.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '任务名称',
+            label: context.t.modules.gameEvent.columns.taskName,
             cell: (_, item) => Text(
               item.questTitle.isEmpty ? '-' : item.questTitle,
               maxLines: 1,
@@ -158,7 +162,9 @@ class _GameEventGameObjectQuestViewState
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -169,7 +175,9 @@ class _GameEventGameObjectQuestViewState
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -177,7 +185,7 @@ class _GameEventGameObjectQuestViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增物体任务',
+        title: context.t.modules.gameEvent.titles.newObjectTask,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -193,7 +201,7 @@ class _GameEventGameObjectQuestViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑物体任务',
+        title: context.t.modules.gameEvent.titles.editObjectTasks,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/creature/repository/trainer_locale_reposi
 import 'package:foxy/feature/game_data/creature/repository/trainer_repository.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_default_trainer_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_trainer_linked_list_view_model.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 
@@ -77,6 +78,17 @@ void main() {
       expect(brief.typeLabel, '专业技能训练师');
       expect(brief.displayGreeting, '你好');
       expect(brief.displayRequirement, '炼金术');
+      final en = FoxyTexts.english;
+      expect(brief.displayRequirementFor(en), '炼金术');
+      const warrior = BriefTrainerEntity(type: 0, requirement: 1);
+      const human = BriefTrainerEntity(type: 1, requirement: 1);
+      expect(warrior.displayRequirementFor(en), 'Warrior');
+      expect(human.displayRequirementFor(en), 'Human');
+      const raw = BriefTrainerEntity(
+        requirement: 1,
+        requirementSpellName: '战士',
+      );
+      expect(raw.displayRequirementFor(en), '战士');
       expect(TrainerDetailPage.disabledTabIndexes(null, 2), {1});
       expect(TrainerDetailPage.disabledTabIndexes(0, 2), {1});
       expect(TrainerDetailPage.disabledTabIndexes(1, 2), isEmpty);

@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -28,6 +29,9 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +69,14 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '训练师 ID',
+              label: context.t.modules.trainer.fields.trainerId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.trainerIdController,
                 placeholder: 'TrainerId',
               ),
             ),
             FoxyFormItem(
-              label: '技能',
+              label: context.t.modules.trainer.fields.spellId,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellIdController,
@@ -80,7 +84,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
               ),
             ),
             FoxyFormItem(
-              label: '铜币花费',
+              label: context.t.modules.trainer.fields.moneyCost,
               child: FoxyNumberInput<int>(
                 controller: viewModel.moneyCostController,
                 placeholder: 'MoneyCost',
@@ -88,18 +92,21 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             ),
           ],
         ),
-        FoxyDialog.sectionTitle(context, '需求条件'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.modules.trainer.requirements,
+        ),
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '需要等级',
+              label: context.t.modules.trainer.fields.reqLevel,
               child: FoxyNumberInput<int>(
                 controller: viewModel.reqLevelController,
                 placeholder: 'ReqLevel',
               ),
             ),
             FoxyFormItem(
-              label: '需要技能线',
+              label: context.t.modules.trainer.fields.reqSkillLine,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.skillLine,
                 controller: viewModel.reqSkillLineController,
@@ -107,7 +114,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
               ),
             ),
             FoxyFormItem(
-              label: '需要技能等级',
+              label: context.t.modules.trainer.fields.reqSkillRank,
               child: FoxyNumberInput<int>(
                 controller: viewModel.reqSkillRankController,
                 placeholder: 'ReqSkillRank',
@@ -118,7 +125,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '前置技能 1',
+              label: context.t.modules.trainer.fields.reqAbility1,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.reqAbility1Controller,
@@ -126,7 +133,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
               ),
             ),
             FoxyFormItem(
-              label: '前置技能 2',
+              label: context.t.modules.trainer.fields.reqAbility2,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.reqAbility2Controller,
@@ -134,7 +141,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
               ),
             ),
             FoxyFormItem(
-              label: '前置技能 3',
+              label: context.t.modules.trainer.fields.reqAbility3,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.reqAbility3Controller,
@@ -146,7 +153,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.trainer.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -172,12 +179,12 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '技能ID',
+            label: context.t.modules.trainer.columns.skillId,
             width: 120,
             cell: (_, trainer) => Text(trainer.spellId.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '技能名称',
+            label: context.t.modules.trainer.columns.skillsName,
             cell: (_, trainer) {
               final displayName = trainer.spellSubtext.isNotEmpty
                   ? '${trainer.spellName} - ${trainer.spellSubtext}'
@@ -189,17 +196,17 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '铜币花费',
+            label: context.t.modules.trainer.columns.costOfCopper,
             width: 120,
             cell: (_, trainer) => Text(trainer.moneyCost.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '技能线 ID',
+            label: context.t.modules.trainer.columns.skillsLineId,
             width: 120,
             cell: (_, trainer) => Text(trainer.reqSkillLine.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '技能线名称',
+            label: context.t.modules.trainer.columns.skillsLineName,
             width: 160,
             cell: (_, trainer) => trainer.reqSkillLine <= 0
                 ? const Text('-')
@@ -209,7 +216,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
                   ),
           ),
           FoxyTableColumn.fixed(
-            label: '等级要求',
+            label: context.t.modules.trainer.columns.levelRequirements,
             width: 120,
             cell: (_, trainer) => Text(trainer.reqLevel.toString()),
           ),
@@ -245,7 +252,9 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -256,7 +265,9 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -264,7 +275,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增训练师技能',
+        title: context.t.modules.trainer.titles.newTrainerSkills,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -280,7 +291,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑训练师技能',
+        title: context.t.modules.trainer.titles.editorialTrainerSkills,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_seasonal_ques
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -33,6 +34,9 @@ class _GameEventSeasonalQuestRelationViewState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +69,14 @@ class _GameEventSeasonalQuestRelationViewState
     return FoxyFormRow.dialog(
       children: [
         FoxyFormItem(
-          label: '事件编号',
+          label: context.t.modules.gameEvent.fields.eventEntry,
           child: FoxyNumberInput<int>(
             controller: viewModel.eventEntryController,
             placeholder: 'eventEntry',
           ),
         ),
         FoxyFormItem(
-          label: '任务',
+          label: context.t.modules.gameEvent.fields.questId,
           child: FoxyEntityPicker(
             delegate: QuestEntityPickerDelegates.questTemplate,
             controller: viewModel.questIdController,
@@ -97,12 +101,12 @@ class _GameEventSeasonalQuestRelationViewState
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '任务 ID',
+            label: context.t.modules.gameEvent.columns.questId,
             width: 120,
             cell: (_, item) => Text(item.questId.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '任务名称',
+            label: context.t.modules.gameEvent.columns.taskName,
             cell: (_, item) => Text(
               item.questTitle.isEmpty ? '-' : item.questTitle,
               maxLines: 1,
@@ -141,7 +145,9 @@ class _GameEventSeasonalQuestRelationViewState
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -152,7 +158,9 @@ class _GameEventSeasonalQuestRelationViewState
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -160,7 +168,7 @@ class _GameEventSeasonalQuestRelationViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增季节任务',
+        title: context.t.modules.gameEvent.titles.additionalSeasonalTasks,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -176,7 +184,7 @@ class _GameEventSeasonalQuestRelationViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑季节任务',
+        title: context.t.modules.gameEvent.titles.editSeasonTasks,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

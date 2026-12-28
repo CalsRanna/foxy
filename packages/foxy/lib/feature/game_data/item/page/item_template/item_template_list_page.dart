@@ -10,6 +10,8 @@ import 'package:foxy/feature/game_data/item/view_model/item_template_list_view_m
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -17,7 +19,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.itemTemplate,
   entity: ItemTemplateEntity,
-  filters: (entry: '编号（entry）', name: '名称（name）'),
+  filters: (
+    entry: FoxyDefaults.filtersCreatureTemplateEntry,
+    name: FoxyDefaults.filtersCreatureTemplateName,
+  ),
 );
 
 @RoutePage()
@@ -34,11 +39,13 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -62,12 +69,12 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,12 +93,12 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '名称',
+            label: context.t.common.fields.name,
             cell: (context, item) {
               final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
@@ -105,30 +112,37 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '类别',
-            width: 120,
-            cell: (_, item) => Text(ItemHelpers.getItemClassName(item.classId)),
-          ),
-          FoxyTableColumn.fixed(
-            label: '子类别',
+            label: context.t.modules.itemTemplate.columns.labelClass,
             width: 120,
             cell: (_, item) => Text(
-              ItemHelpers.getItemSubclassName(item.classId, item.subclass),
+              context.t.definition(ItemHelpers.getItemClassName(item.classId)),
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '装备部位',
+            label: context.t.modules.itemTemplate.columns.subclass,
             width: 120,
-            cell: (_, item) =>
-                Text(ItemHelpers.getItemInventoryTypeName(item.inventoryType)),
+            cell: (_, item) => Text(
+              context.t.definition(
+                ItemHelpers.getItemSubclassName(item.classId, item.subclass),
+              ),
+            ),
           ),
           FoxyTableColumn.fixed(
-            label: '物品等级',
+            label: context.t.modules.itemTemplate.columns.slot,
+            width: 120,
+            cell: (_, item) => Text(
+              context.t.definition(
+                ItemHelpers.getItemInventoryTypeName(item.inventoryType),
+              ),
+            ),
+          ),
+          FoxyTableColumn.fixed(
+            label: context.t.modules.itemTemplate.columns.itemLevel,
             width: 120,
             cell: (_, item) => Text(item.itemLevel.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '需求等级',
+            label: context.t.modules.itemTemplate.columns.reqLevel,
             width: 120,
             cell: (_, item) => Text(item.requiredLevel.toString()),
           ),

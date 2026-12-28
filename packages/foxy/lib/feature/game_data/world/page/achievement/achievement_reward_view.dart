@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/world/view_model/achievement_reward_linke
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -33,6 +34,9 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -51,19 +55,20 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '称号与物品奖励',
+                  title:
+                      context.t.modules.achievement.titles.titleAndItemAwards,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '成就编号',
+                          label: context.t.modules.achievement.fields.id2,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.idController,
                             placeholder: 'ID',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '联盟称号',
+                          label: context.t.modules.achievement.fields.titleA,
                           child: FoxyEntityPicker(
                             delegate: ReferenceEntityPickerDelegates.charTitle,
                             controller: viewModel.titleAController,
@@ -71,7 +76,7 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                           ),
                         ),
                         FoxyFormItem(
-                          label: '部落称号',
+                          label: context.t.modules.achievement.fields.titleH,
                           child: FoxyEntityPicker(
                             delegate: ReferenceEntityPickerDelegates.charTitle,
                             controller: viewModel.titleHController,
@@ -79,7 +84,7 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                           ),
                         ),
                         FoxyFormItem(
-                          label: '奖励物品',
+                          label: context.t.modules.achievement.fields.itemId,
                           child: FoxyEntityPicker(
                             delegate: ItemEntityPickerDelegates.itemTemplate,
                             controller: viewModel.itemIdController,
@@ -91,12 +96,12 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                   ],
                 ),
                 FoxyFormSection(
-                  title: '奖励邮件',
+                  title: context.t.modules.achievement.titles.rewardMail,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '发件生物',
+                          label: context.t.modules.achievement.fields.sender,
                           child: FoxyEntityPicker(
                             delegate:
                                 CreatureEntityPickerDelegates.creatureTemplate,
@@ -105,7 +110,12 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                           ),
                         ),
                         FoxyFormItem(
-                          label: '邮件模板',
+                          label: context
+                              .t
+                              .modules
+                              .achievement
+                              .fields
+                              .mailTemplateId,
                           child: FoxyEntityPicker(
                             delegate:
                                 ReferenceEntityPickerDelegates.mailTemplate,
@@ -114,25 +124,25 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                           ),
                         ),
                         FoxyFormItem(
-                          label: '邮件主题',
+                          label: context.t.modules.achievement.fields.subject,
                           child: FoxyLocalePicker(
                             entry: entry,
                             controller: viewModel.subjectController,
                             delegate: WorldLocalePickerDelegates
                                 .achievementRewardSubject,
                             placeholder: 'Subject',
-                            title: '邮件主题',
+                            title: context.t.modules.achievement.fields.subject,
                           ),
                         ),
                         FoxyFormItem(
-                          label: '邮件正文',
+                          label: context.t.modules.achievement.fields.body,
                           child: FoxyLocalePicker(
                             entry: entry,
                             controller: viewModel.bodyController,
                             delegate: WorldLocalePickerDelegates
                                 .achievementRewardBody,
                             placeholder: 'Body',
-                            title: '邮件正文',
+                            title: context.t.modules.achievement.fields.body,
                           ),
                         ),
                       ],
@@ -172,7 +182,9 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
       await viewModel.initSignals(linkKey: widget.achievementId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

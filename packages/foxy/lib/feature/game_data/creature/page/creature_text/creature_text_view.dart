@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_de
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -31,20 +32,20 @@ class CreatureTextView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
-          children: [_buildBasicSection(), _buildTextSection()],
+          children: [_buildBasicSection(context), _buildTextSection(context)],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '生物模板',
+              label: context.t.modules.creatureText.fields.creatureId,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creatureTemplate,
                 controller: viewModel.creatureIdController,
@@ -52,7 +53,7 @@ class CreatureTextView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '组 ID',
+              label: context.t.modules.creatureText.fields.groupId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.groupIdController,
                 placeholder: 'GroupID',
@@ -66,9 +67,9 @@ class CreatureTextView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '聊天类型',
+              label: context.t.modules.creatureText.fields.type,
               child: FoxyEnumPicker<int>(
-                title: '聊天类型',
+                title: context.t.modules.creatureText.fields.type,
                 controller: viewModel.typeController,
                 options: CreatureTextConstants.chatTypes,
                 placeholder: 'Type',
@@ -79,32 +80,32 @@ class CreatureTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '语言',
+              label: context.t.modules.creatureText.fields.language,
               child: FoxyEnumPicker<int>(
-                title: '语言',
+                title: context.t.modules.creatureText.fields.language,
                 controller: viewModel.languageController,
                 options: GossipMenuOptionConstants.npcTextLanguages,
                 placeholder: 'Language',
               ),
             ),
             FoxyFormItem(
-              label: '几率(%)',
+              label: context.t.modules.creatureText.fields.probability,
               child: FoxyNumberInput<double>(
                 controller: viewModel.probabilityController,
                 placeholder: 'Probability',
               ),
             ),
             FoxyFormItem(
-              label: '范围',
+              label: context.t.modules.creatureText.fields.textRange,
               child: FoxyEnumPicker<int>(
-                title: '范围',
+                title: context.t.modules.creatureText.fields.textRange,
                 controller: viewModel.textRangeController,
                 options: CreatureTextConstants.textRanges,
                 placeholder: 'TextRange',
               ),
             ),
             FoxyFormItem(
-              label: '持续时间(ms)',
+              label: context.t.modules.creatureText.fields.duration,
               child: FoxyNumberInput<int>(
                 controller: viewModel.durationController,
                 placeholder: 'Duration',
@@ -116,14 +117,14 @@ class CreatureTextView extends StatelessWidget {
     );
   }
 
-  Widget _buildTextSection() {
+  Widget _buildTextSection(BuildContext context) {
     return FoxyFormSection(
-      title: '文本与表现',
+      title: context.t.modules.creatureText.titles.textAndPerformance,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '台词文本',
+              label: context.t.modules.creatureText.fields.text,
               fieldKey: 'Text',
               child: SignalBuilder(
                 builder: (_) {
@@ -134,13 +135,13 @@ class CreatureTextView extends StatelessWidget {
                     controller: viewModel.textController,
                     delegate: CreatureLocalePickerDelegates.creatureTextText,
                     placeholder: 'Text',
-                    title: '台词文本',
+                    title: context.t.modules.creatureText.fields.text,
                   );
                 },
               ),
             ),
             FoxyFormItem(
-              label: '广播文本',
+              label: context.t.modules.creatureText.fields.broadcastTextId,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.broadcastText,
                 controller: viewModel.broadcastTextIdController,
@@ -148,7 +149,7 @@ class CreatureTextView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '表情',
+              label: context.t.modules.creatureText.fields.emote,
               child: FoxyEntityPicker(
                 delegate: DialogueEntityPickerDelegates.dbcEmote,
                 controller: viewModel.emoteController,
@@ -156,7 +157,7 @@ class CreatureTextView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '音效',
+              label: context.t.modules.creatureText.fields.sound,
               child: FoxyNumberInput<int>(
                 controller: viewModel.soundController,
                 placeholder: 'Sound',
@@ -167,7 +168,7 @@ class CreatureTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '备注',
+              label: context.t.modules.creatureText.fields.comment,
               child: FoxyStringInput(
                 controller: viewModel.commentController,
                 placeholder: 'comment',

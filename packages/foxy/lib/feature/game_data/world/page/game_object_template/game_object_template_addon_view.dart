@@ -5,8 +5,10 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,6 +34,9 @@ class _GameObjectTemplateAddonViewState
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyDetailFormScope(
       viewModel: viewModel,
@@ -47,19 +52,21 @@ class _GameObjectTemplateAddonViewState
             spacing: FoxyTheme.spacingLg,
             children: [
               FoxyFormSection(
-                title: '基本信息',
+                title: context.t.common.basicInfo,
                 children: [
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: '编号',
+                        label:
+                            context.t.modules.gameObjectTemplate.fields.entry2,
                         child: FoxyNumberInput<int>(
                           placeholder: 'entry',
                           controller: viewModel.entryController,
                         ),
                       ),
                       FoxyFormItem(
-                        label: '阵营模板',
+                        label:
+                            context.t.modules.gameObjectTemplate.fields.faction,
                         child: FoxyEntityPicker(
                           delegate:
                               WorldEntityPickerDelegates.dbcFactionTemplate,
@@ -68,11 +75,17 @@ class _GameObjectTemplateAddonViewState
                         ),
                       ),
                       FoxyFormItem(
-                        label: '标志位',
+                        label:
+                            context.t.modules.gameObjectTemplate.fields.flags,
                         child: FoxyFlagPicker(
                           controller: viewModel.flagsController,
                           flags: GameObjectConstants.gameObjectFlagItems,
-                          title: '游戏对象标志位',
+                          title: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .titles
+                              .gameObjectMarker,
                           placeholder: 'flags',
                         ),
                       ),
@@ -81,19 +94,26 @@ class _GameObjectTemplateAddonViewState
                 ],
               ),
               FoxyFormSection(
-                title: '金钱与装饰',
+                title: context
+                    .t
+                    .modules
+                    .gameObjectTemplate
+                    .titles
+                    .moneyAndDecoration,
                 children: [
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: '最小铜币',
+                        label:
+                            context.t.modules.gameObjectTemplate.fields.mingold,
                         child: FoxyNumberInput<int>(
                           placeholder: 'mingold',
                           controller: viewModel.minGoldController,
                         ),
                       ),
                       FoxyFormItem(
-                        label: '最大铜币',
+                        label:
+                            context.t.modules.gameObjectTemplate.fields.maxgold,
                         child: FoxyNumberInput<int>(
                           placeholder: 'maxgold',
                           controller: viewModel.maxGoldController,
@@ -140,7 +160,7 @@ class _GameObjectTemplateAddonViewState
 
   FoxyFormItem _artKitInput(int index, IntFieldController controller) {
     return FoxyFormItem(
-      label: '外观套件 $index',
+      label: context.t.modules.gameObjectTemplate.fields.display('$index'),
       child: FoxyEntityPicker(
         delegate: WorldEntityPickerDelegates.gameObjectArtKit,
         controller: controller,
@@ -154,7 +174,9 @@ class _GameObjectTemplateAddonViewState
       await viewModel.initSignals(linkKey: widget.gameObjectId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

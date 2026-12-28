@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/page/achievement/achievement_reward
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/achievement_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -31,7 +32,11 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('达成条件'), Text('成就奖励')];
+    final tabs = [
+      Text(context.t.common.basicInfo),
+      Text(context.t.tabs.criteria),
+      Text(context.t.tabs.rewards),
+    ];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -43,7 +48,7 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
                   ? entity.titleLangZhCN
                   : entity.titleLangEnUS);
         return FoxyDetailPageLayout(
-          title: RouterMenu.achievement.detailLabel,
+          title: RouterMenu.achievement.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
@@ -58,7 +63,7 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -82,7 +87,9 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
       await viewModel.initSignals(key: widget.achievementKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -29,6 +30,9 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -69,21 +73,21 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物 ID',
+              label: context.t.modules.creatureTemplate.fields.creatureID,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIDController,
                 placeholder: 'CreatureID',
               ),
             ),
             FoxyFormItem(
-              label: '模板 ID',
+              label: context.t.modules.creatureTemplate.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.creatureTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -94,7 +98,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '主手武器',
+              label: context.t.modules.creatureTemplate.fields.itemID1,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.handEquippableDbcItem,
                 controller: viewModel.itemID1Controller,
@@ -102,7 +106,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               ),
             ),
             FoxyFormItem(
-              label: '副手武器',
+              label: context.t.modules.creatureTemplate.fields.itemID2,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.handEquippableDbcItem,
                 controller: viewModel.itemID2Controller,
@@ -110,7 +114,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               ),
             ),
             FoxyFormItem(
-              label: '远程武器',
+              label: context.t.modules.creatureTemplate.fields.itemID3,
               child: FoxyEntityPicker(
                 delegate: ItemEntityPickerDelegates.handEquippableDbcItem,
                 controller: viewModel.itemID3Controller,
@@ -142,7 +146,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
             cell: (_, equip) => Text(equip.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '主手武器',
+            label: context.t.modules.creatureTemplate.columns.masterWeapon,
             cell: (context, equip) {
               if (equip.itemID1 == 0) return Text(equip.displayName1);
               return FoxyIconText(
@@ -156,7 +160,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
             },
           ),
           FoxyTableColumn.flex(
-            label: '副手武器',
+            label: context.t.modules.creatureTemplate.columns.secondHandWeapons,
             cell: (context, equip) {
               if (equip.itemID2 == 0) return Text(equip.displayName2);
               return FoxyIconText(
@@ -170,7 +174,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
             },
           ),
           FoxyTableColumn.flex(
-            label: '远程武器',
+            label: context.t.modules.creatureTemplate.columns.longRangeWeapons,
             cell: (context, equip) {
               if (equip.itemID3 == 0) return Text(equip.displayName3);
               return FoxyIconText(
@@ -184,7 +188,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '验证版本',
+            label: context.t.modules.creatureTemplate.columns.build,
             width: 120,
             cell: (_, equip) => Text(equip.verifiedBuild.toString()),
           ),
@@ -232,7 +236,9 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -244,7 +250,9 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -252,7 +260,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增装备模板',
+        title: context.t.modules.creatureTemplate.titles.newDeviceTemplate,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -269,7 +277,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑装备模板',
+        title: context.t.modules.creatureTemplate.titles.editDeviceTemplate,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -10,6 +10,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -44,92 +45,102 @@ class ConditionView extends StatelessWidget {
           );
 
           final sourceModeItem = FoxyFormItem(
-            label: '来源模式',
+            label: context.t.modules.condition.fields.sourceMode,
             child: FoxyEnumPicker<int>(
-              title: '来源模式',
+              title: context.t.modules.condition.fields.sourceMode,
               controller: viewModel.sourceModeController,
               options: ConditionDetailViewModel.modeOptions,
               placeholder: 'SourceTypeOrReferenceId',
             ),
           );
           final sourceTypeOrReferenceItem = FoxyFormItem(
-            label: referenceTemplate ? '引用模板 ID' : '来源类型',
+            label: referenceTemplate
+                ? context.t.modules.condition.fields.sourceReferenceId
+                : context.t.modules.condition.fields.sourceReferenceId2,
             child: referenceTemplate
                 ? FoxyNumberInput<int>(
                     controller: viewModel.sourceReferenceIdController,
                     placeholder: 'SourceTypeOrReferenceId',
                   )
                 : FoxyEnumPicker<int>(
-                    title: '来源类型',
+                    title:
+                        context.t.modules.condition.fields.sourceReferenceId2,
                     controller: viewModel.sourceTypeController,
                     options: ConditionSourceTypes.conditionSourceTypeOptions,
                     placeholder: 'SourceTypeOrReferenceId',
                   ),
           );
           final elseGroupItem = _numberItem(
-            '逻辑分组',
+            context.t.modules.condition.logicalGrouping,
             'ElseGroup',
             viewModel.elseGroupController,
           );
           final conditionModeItem = FoxyFormItem(
-            label: '条件模式',
+            label: context.t.modules.condition.fields.conditionMode,
             child: FoxyEnumPicker<int>(
-              title: '条件模式',
+              title: context.t.modules.condition.fields.conditionMode,
               controller: viewModel.conditionModeController,
               options: ConditionDetailViewModel.modeOptions,
               placeholder: 'ConditionTypeOrReference',
             ),
           );
           final conditionTypeOrReferenceItem = FoxyFormItem(
-            label: referenceCondition ? '引用条件 ID' : '条件类型',
+            label: referenceCondition
+                ? context.t.modules.condition.fields.conditionReferenceId
+                : context.t.modules.condition.fields.conditionReferenceId2,
             child: referenceCondition
                 ? FoxyNumberInput<int>(
                     controller: viewModel.conditionReferenceIdController,
                     placeholder: 'ConditionTypeOrReference',
                   )
                 : FoxyEnumPicker<int>(
-                    title: '条件类型',
+                    title: context
+                        .t
+                        .modules
+                        .condition
+                        .fields
+                        .conditionReferenceId2,
                     controller: viewModel.conditionTypeController,
                     options: ConditionTypes.conditionTypeOptions,
                     placeholder: 'ConditionTypeOrReference',
                   ),
           );
           final negativeConditionItem = FoxyFormItem(
-            label: '否定条件',
+            label: context.t.modules.condition.fields.negativeCondition,
             child: FoxyEnumPicker<int>(
-              title: '否定条件',
+              title: context.t.modules.condition.fields.negativeCondition,
               controller: viewModel.negativeConditionController,
               options: ConditionValueConfig.conditionBooleanOptions,
               placeholder: 'NegativeCondition',
             ),
           );
           final errorTypeItem = FoxyFormItem(
-            label: '法术失败类型',
+            label: context.t.modules.condition.fields.errorType,
             child: FoxyEnumPicker<int>(
-              title: '法术失败类型',
+              title: context.t.modules.condition.fields.errorType,
               controller: viewModel.errorTypeController,
               options: ConditionErrorTypes.conditionErrorTypeOptions,
               placeholder: 'ErrorType',
             ),
           );
           final errorTextIdItem = FoxyFormItem(
-            label: '自定义错误',
+            label: context.t.modules.condition.fields.errorTextId,
             child: FoxyEnumPicker<int>(
-              title: '自定义错误',
+              title: context.t.modules.condition.fields.errorTextId,
               controller: viewModel.errorTextIdController,
               options: ConditionErrorTypes.conditionCustomErrorOptions,
               placeholder: 'ErrorTextId',
             ),
           );
           final scriptNameItem = FoxyFormItem(
-            label: '脚本名称',
+            label: context.t.modules.condition.fields.scriptName,
             child: FoxyStringInput(
               controller: viewModel.scriptNameController,
               placeholder: 'ScriptName',
             ),
           );
           final commentItem = FoxyFormItem(
-            label: '备注',
+            label: context.t.modules.condition.fields.comment,
             child: FoxyStringInput(
               controller: viewModel.commentController,
               placeholder: 'Comment',
@@ -143,7 +154,7 @@ class ConditionView extends StatelessWidget {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '基本信息',
+                  title: context.t.common.basicInfo,
                   children: [
                     if (referenceTemplate)
                       FoxyFormRow.detail(
@@ -158,18 +169,22 @@ class ConditionView extends StatelessWidget {
                         children: [
                           sourceModeItem,
                           sourceTypeOrReferenceItem,
-                          _sourceGroupItem(sourceType),
-                          _sourceEntryItem(sourceType, sourceGroup),
+                          _sourceGroupItem(context, sourceType),
+                          _sourceEntryItem(context, sourceType, sourceGroup),
                         ],
                       ),
                       FoxyFormRow.detail(
-                        children: [_sourceIdItem(sourceType), elseGroupItem],
+                        children: [
+                          _sourceIdItem(context, sourceType),
+                          elseGroupItem,
+                        ],
                       ),
                     ],
                   ],
                 ),
                 FoxyFormSection(
-                  title: '条件信息',
+                  title:
+                      context.t.modules.condition.titles.conditionalInformation,
                   children: [
                     if (referenceTemplate || referenceCondition)
                       FoxyFormRow.detail(
@@ -185,11 +200,22 @@ class ConditionView extends StatelessWidget {
                           conditionModeItem,
                           conditionTypeOrReferenceItem,
                           FoxyFormItem(
-                            label: '条件目标',
+                            label: context
+                                .t
+                                .modules
+                                .condition
+                                .fields
+                                .conditionTarget,
                             child: FoxyEnumPicker<int>(
-                              title: '条件目标',
+                              title: context
+                                  .t
+                                  .modules
+                                  .condition
+                                  .fields
+                                  .conditionTarget,
                               controller: viewModel.conditionTargetController,
                               options: _targetOptions(
+                                context,
                                 sourceType,
                                 referenceTemplate: referenceTemplate,
                               ),
@@ -202,16 +228,19 @@ class ConditionView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _valueItem(
+                          context,
                           'ConditionValue1',
                           valueConfig.value1,
                           viewModel.conditionValue1Controller,
                         ),
                         _valueItem(
+                          context,
                           'ConditionValue2',
                           valueConfig.value2,
                           viewModel.conditionValue2Controller,
                         ),
                         _valueItem(
+                          context,
                           'ConditionValue3',
                           valueConfig.value3,
                           viewModel.conditionValue3Controller,
@@ -221,7 +250,7 @@ class ConditionView extends StatelessWidget {
                   ],
                 ),
                 FoxyFormSection(
-                  title: '错误与脚本',
+                  title: context.t.modules.condition.titles.errorsAndScripts,
                   children: [
                     if (referenceTemplate)
                       FoxyFormRow.detail(
@@ -272,7 +301,11 @@ class ConditionView extends StatelessWidget {
     );
   }
 
-  FoxyFormItem _sourceEntryItem(int sourceType, int sourceGroup) {
+  FoxyFormItem _sourceEntryItem(
+    BuildContext context,
+    int sourceType,
+    int sourceGroup,
+  ) {
     Widget entryPicker<T>(FoxyEntityPickerDelegate<T> delegate) {
       return FoxyEntityPicker<T>(
         controller: viewModel.sourceEntryController,
@@ -282,16 +315,19 @@ class ConditionView extends StatelessWidget {
     }
 
     final label = switch (sourceType) {
-      >= 1 && <= 12 || 28 => '物品/引用',
-      13 || 17 || 18 || 21 || 24 => '法术 ID',
-      14 => 'NPC 文本 ID',
-      15 => '选项 ID',
-      16 || 20 || 29 => '生物 Entry',
-      19 => '任务 ID',
+      >= 1 && <= 12 || 28 => context.t.modules.condition.articlesReferences,
+      13 || 17 || 18 || 21 || 24 => context.t.modules.condition.spellId,
+      14 => context.t.modules.condition.npcTextId,
+      15 => context.t.modules.condition.optionId,
+      16 || 20 || 29 => context.t.modules.condition.creatureId,
+      19 => context.t.modules.condition.questId,
       22 => 'SmartAI/GUID',
-      23 => '物品 ID',
-      30 => sourceGroup == 0 ? '生物 Entry' : '游戏对象',
-      _ => '来源条目',
+      23 => context.t.modules.condition.itemId,
+      30 =>
+        sourceGroup == 0
+            ? context.t.modules.condition.creatureId
+            : context.t.modules.condition.gameObject,
+      _ => context.t.modules.condition.sourceEntry,
     };
     // Dispatch by source type to the concrete-row-type picker; no erasure.
     final editor = switch (sourceType) {
@@ -319,28 +355,31 @@ class ConditionView extends StatelessWidget {
     return FoxyFormItem(label: label, child: editor);
   }
 
-  FoxyFormItem _sourceGroupItem(int sourceType) {
+  FoxyFormItem _sourceGroupItem(BuildContext context, int sourceType) {
     if (sourceType == 30) {
       return FoxyFormItem(
-        label: '对象类型',
+        label: context.t.modules.condition.fields.sourceGroup,
         child: FoxyEnumPicker<int>(
-          title: '对象类型',
+          title: context.t.modules.condition.fields.sourceGroup,
           controller: viewModel.sourceGroupController.enumController,
-          options: const {0: '生物', 1: '游戏对象'},
+          options: {
+            0: context.t.modules.condition.creature,
+            1: context.t.modules.condition.gameObject,
+          },
           placeholder: 'SourceGroup',
         ),
       );
     }
     final label = switch (sourceType) {
-      >= 1 && <= 12 || 28 => '掉落模板',
-      13 => '效果掩码',
-      14 => '对话菜单 ID',
-      15 => '对话菜单 ID',
-      18 || 21 => '生物 Entry',
-      20 => '来源组 (0)',
-      22 => 'SmartAI 事件',
-      23 => '商人生物',
-      _ => '来源组',
+      >= 1 && <= 12 || 28 => context.t.modules.condition.lootTemplates,
+      13 => context.t.modules.condition.effectMask,
+      14 => context.t.modules.condition.dialogueMenuId,
+      15 => context.t.modules.condition.dialogueMenuId,
+      18 || 21 => context.t.modules.condition.creatureId,
+      20 => context.t.modules.condition.value,
+      22 => context.t.modules.condition.conditionSourceTypeSmartEvent,
+      23 => context.t.modules.condition.businessmanBiologicals,
+      _ => context.t.modules.condition.sourceGroup,
     };
     return _numberItem(
       label,
@@ -349,12 +388,12 @@ class ConditionView extends StatelessWidget {
     );
   }
 
-  FoxyFormItem _sourceIdItem(int sourceType) {
+  FoxyFormItem _sourceIdItem(BuildContext context, int sourceType) {
     if (sourceType == 22) {
       return FoxyFormItem(
-        label: 'SmartAI 类型',
+        label: context.t.modules.condition.fields.sourceId,
         child: FoxyEnumPicker<int>(
-          title: 'SmartAI 类型',
+          title: context.t.modules.condition.fields.sourceId,
           controller: viewModel.sourceIdController.enumController,
           options: SmartScriptConstants.sourceTypes,
           placeholder: 'SourceId',
@@ -362,23 +401,31 @@ class ConditionView extends StatelessWidget {
       );
     }
     return _numberItem(
-      sourceType == 30 ? '生成 GUID' : '来源 ID',
+      sourceType == 30
+          ? context.t.modules.condition.generateGuid
+          : context.t.modules.condition.sourceId,
       'SourceId',
       viewModel.sourceIdController.numberController,
     );
   }
 
   Map<int, String> _targetOptions(
+    BuildContext context,
     int sourceType, {
     required bool referenceTemplate,
   }) {
     final count = referenceTemplate || sourceType < 0
         ? 1
         : ConditionSourceTypes.targetCount(sourceType);
-    return {0: '目标 0', if (count > 1) 1: '目标 1', if (count > 2) 2: '目标 2'};
+    return {
+      0: context.t.modules.condition.objective0,
+      if (count > 1) 1: context.t.modules.condition.objective1,
+      if (count > 2) 2: context.t.modules.condition.objective2,
+    };
   }
 
   Widget _valueEditor(
+    BuildContext context,
     String column,
     IntegerFieldSpec<ConditionValueReference> spec,
     IntFieldControllerGroup controllers,
@@ -389,7 +436,7 @@ class ConditionView extends StatelessWidget {
         placeholder: column,
       ),
       IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
-        title: spec.label,
+        title: context.t.fieldDefinition(spec.label),
         controller: controllers.enumController,
         options: options,
         placeholder: column,
@@ -397,7 +444,7 @@ class ConditionView extends StatelessWidget {
       IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
         controller: controllers.flagController,
         flags: flags,
-        title: spec.label,
+        title: context.t.fieldDefinition(spec.label),
         placeholder: column,
       ),
       IntegerReferenceFieldSpec(:final reference) => switch (reference) {
@@ -461,13 +508,14 @@ class ConditionView extends StatelessWidget {
   }
 
   FoxyFormItem _valueItem(
+    BuildContext context,
     String column,
     IntegerFieldSpec<ConditionValueReference> spec,
     IntFieldControllerGroup controllers,
   ) {
     return FoxyFormItem(
-      label: spec.label,
-      child: _valueEditor(column, spec, controllers),
+      label: context.t.fieldDefinition(spec.label),
+      child: _valueEditor(context, column, spec, controllers),
     );
   }
 }

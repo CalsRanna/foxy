@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -39,28 +40,33 @@ class DisableView extends StatelessWidget {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '基本信息',
+                  title: context.t.common.basicInfo,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: '禁用类型',
+                          label: context.t.modules.disable.fields.sourceType,
                           child: FoxyEnumPicker<int>(
-                            title: '禁用类型',
+                            title: context.t.modules.disable.fields.sourceType,
                             controller: viewModel.sourceTypeController,
                             options: DisableConstants.sourceTypes,
                             placeholder: 'sourceType',
                           ),
                         ),
                         FoxyFormItem(
-                          label: _entryLabel(sourceType),
+                          label: _entryLabel(context, sourceType),
                           child: _buildEntryField(sourceType),
                         ),
                         FoxyFormItem(
-                          label: '标志',
+                          label: context.t.modules.disable.fields.flags,
                           child: flagOptions.isNotEmpty
                               ? FoxyFlagPicker(
-                                  title: '禁用标志',
+                                  title: context
+                                      .t
+                                      .modules
+                                      .disable
+                                      .titles
+                                      .disableSign,
                                   controller:
                                       viewModel.flagsController.flagController,
                                   flags: flagOptions,
@@ -78,21 +84,25 @@ class DisableView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: sourceType == 0 ? '地图列表' : '参数 0',
+                          label: sourceType == 0
+                              ? context.t.modules.disable.fields.params0
+                              : context.t.modules.disable.fields.params02,
                           child: FoxyStringInput(
                             controller: viewModel.params0Controller,
                             placeholder: 'params_0',
                           ),
                         ),
                         FoxyFormItem(
-                          label: sourceType == 0 ? '区域列表' : '参数 1',
+                          label: sourceType == 0
+                              ? context.t.modules.disable.fields.params1
+                              : context.t.modules.disable.fields.params12,
                           child: FoxyStringInput(
                             controller: viewModel.params1Controller,
                             placeholder: 'params_1',
                           ),
                         ),
                         FoxyFormItem(
-                          label: '备注',
+                          label: context.t.modules.disable.fields.comment,
                           child: FoxyStringInput(
                             controller: viewModel.commentController,
                             placeholder: 'comment',
@@ -149,16 +159,17 @@ class DisableView extends StatelessWidget {
     };
   }
 
-  String _entryLabel(int sourceType) => switch (sourceType) {
-    0 => '法术 ID',
-    1 => '任务 ID',
-    2 || 6 || 8 => '地图 ID',
-    3 => '战场 ID',
-    4 => '成就条件 ID',
-    5 => '户外 PVP ID',
-    7 => '游戏对象 ID',
-    9 => '游戏事件 ID',
-    10 => '物品 Entry',
-    _ => '目标 ID',
-  };
+  String _entryLabel(BuildContext context, int sourceType) =>
+      switch (sourceType) {
+        0 => context.t.modules.disable.spellId,
+        1 => context.t.modules.disable.questId,
+        2 || 6 || 8 => context.t.modules.disable.mapId,
+        3 => context.t.modules.disable.fieldId,
+        4 => context.t.modules.disable.conditionsOfAchievementId,
+        5 => context.t.modules.disable.outdoorPvpId,
+        7 => context.t.modules.disable.gameObjectId,
+        9 => context.t.modules.disable.gameEventId,
+        10 => context.t.modules.disable.entry,
+        _ => context.t.modules.disable.objectiveId,
+      };
 }

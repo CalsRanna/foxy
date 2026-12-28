@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/spell/view_model/skill_race_class_info_li
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -29,6 +30,9 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -64,21 +68,21 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.skillLine.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '技能线',
+              label: context.t.modules.skillLine.fields.skillId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.skillIdController,
                 placeholder: 'SkillID',
               ),
             ),
             FoxyFormItem(
-              label: '最低等级',
+              label: context.t.modules.skillLine.fields.minLevel,
               child: FoxyNumberInput<int>(
                 controller: viewModel.minLevelController,
                 placeholder: 'MinLevel',
@@ -89,25 +93,25 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '种族掩码',
+              label: context.t.modules.skillLine.fields.raceMask,
               child: FoxyFlagPicker(
                 controller: viewModel.raceMaskController,
                 flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                title: '种族掩码',
+                title: context.t.modules.skillLine.fields.raceMask,
                 placeholder: 'RaceMask',
               ),
             ),
             FoxyFormItem(
-              label: '职业掩码',
+              label: context.t.modules.skillLine.fields.classMask,
               child: FoxyFlagPicker(
                 controller: viewModel.classMaskController,
                 flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                title: '职业掩码',
+                title: context.t.modules.skillLine.fields.classMask,
                 placeholder: 'ClassMask',
               ),
             ),
             FoxyFormItem(
-              label: '标志',
+              label: context.t.modules.skillLine.fields.flags,
               child: FoxyNumberInput<int>(
                 controller: viewModel.flagsController,
                 placeholder: 'Flags',
@@ -118,7 +122,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '技能等级',
+              label: context.t.modules.skillLine.fields.skillTierId,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.skillTiers,
                 controller: viewModel.skillTierIdController,
@@ -126,7 +130,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
               ),
             ),
             FoxyFormItem(
-              label: '技能成本',
+              label: context.t.modules.skillLine.fields.skillCostIndex,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.skillCostsData,
                 controller: viewModel.skillCostIndexController,
@@ -152,48 +156,50 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '种族掩码',
+            label: context.t.modules.skillLine.columns.raceMask,
             cell: (_, item) => Text(
               item.raceMask == 0
-                  ? '全部'
+                  ? context.t.modules.skillLine.all
                   : FlagItem.maskLabel(
                       item.raceMask,
                       PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+                      translate: context.t.definition,
                     ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '职业掩码',
+            label: context.t.modules.skillLine.columns.classMask,
             cell: (_, item) => Text(
               item.classMask == 0
-                  ? '全部'
+                  ? context.t.modules.skillLine.all
                   : FlagItem.maskLabel(
                       item.classMask,
                       PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+                      translate: context.t.definition,
                     ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '最低等级',
+            label: context.t.modules.skillLine.columns.minLevel,
             width: 120,
             cell: (_, item) => Text(item.minLevel.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '技能等级 ID',
+            label: context.t.modules.skillLine.columns.skillLevelId,
             width: 120,
             cell: (_, item) => Text(item.skillTierId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '成本 ID',
+            label: context.t.modules.skillLine.columns.costId,
             width: 120,
             cell: (_, item) => Text(item.skillCostIndex.toString()),
           ),
@@ -233,7 +239,9 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -244,7 +252,9 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -252,7 +262,12 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增种族与职业限制',
+        title: context
+            .t
+            .modules
+            .skillLine
+            .titles
+            .newRacialAndProfessionalRestrictions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -268,7 +283,12 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑种族与职业限制',
+        title: context
+            .t
+            .modules
+            .skillLine
+            .titles
+            .editEthnicAndProfessionalLimitations,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

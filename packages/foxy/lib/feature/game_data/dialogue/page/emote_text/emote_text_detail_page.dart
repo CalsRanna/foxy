@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/dialogue/page/emote_text/emote_text_data_
 import 'package:foxy/feature/game_data/dialogue/page/emote_text/emote_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -31,12 +32,12 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('文本内容')];
+    final tabs = [Text(context.t.common.basicInfo), Text(context.t.tabs.text)];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.emoteText.detailLabel,
+          title: RouterMenu.emoteText.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.name,
@@ -58,7 +59,7 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
               key,
               tabs.length,
             ),
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -82,7 +83,9 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
       await viewModel.initSignals(key: widget.emoteTextKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

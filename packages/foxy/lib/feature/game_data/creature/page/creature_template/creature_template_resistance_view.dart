@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_template_res
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -30,6 +31,9 @@ class _CreatureTemplateResistanceViewState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -70,23 +74,23 @@ class _CreatureTemplateResistanceViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物ID',
+              label: context.t.modules.creatureTemplate.fields.creatureID3,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIDController,
                 placeholder: 'CreatureID',
               ),
             ),
             FoxyFormItem(
-              label: '抗性类型',
+              label: context.t.modules.creatureTemplate.fields.school,
               child: FoxyEnumPicker<int>(
-                title: '抗性类型',
+                title: context.t.modules.creatureTemplate.fields.school,
                 controller: viewModel.schoolController,
                 options: CreatureEnums.resistanceSchoolOptions,
                 placeholder: 'School',
               ),
             ),
             FoxyFormItem(
-              label: '抗性值',
+              label: context.t.modules.creatureTemplate.fields.resistance,
               child: FoxyNumberInput<int>(
                 controller: viewModel.resistanceController,
                 placeholder: 'Resistance',
@@ -97,7 +101,7 @@ class _CreatureTemplateResistanceViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.creatureTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -123,18 +127,22 @@ class _CreatureTemplateResistanceViewState
         rows: items,
         columns: [
           FoxyTableColumn.flex(
-            label: '抗性类型',
+            label: context.t.modules.creatureTemplate.columns.typeOfResistance,
             cell: (_, resistance) => Text(
-              CreatureEnums.resistanceSchoolOptions[resistance.school] ??
-                  '未知 (${resistance.school})',
+              context.t.definition(
+                CreatureEnums.resistanceSchoolOptions[resistance.school] ??
+                    context.t.modules.creatureTemplate.unknown(
+                      '${resistance.school}',
+                    ),
+              ),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '抗性值',
+            label: context.t.modules.creatureTemplate.columns.resistance,
             cell: (_, resistance) => Text(resistance.resistance.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '验证版本',
+            label: context.t.modules.creatureTemplate.columns.build,
             width: 120,
             cell: (_, resistance) => Text(resistance.verifiedBuild.toString()),
           ),
@@ -182,7 +190,9 @@ class _CreatureTemplateResistanceViewState
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -194,7 +204,9 @@ class _CreatureTemplateResistanceViewState
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -202,7 +214,7 @@ class _CreatureTemplateResistanceViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增抗性',
+        title: context.t.modules.creatureTemplate.titles.addResistance,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -219,7 +231,7 @@ class _CreatureTemplateResistanceViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑抗性',
+        title: context.t.modules.creatureTemplate.titles.editResistance,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

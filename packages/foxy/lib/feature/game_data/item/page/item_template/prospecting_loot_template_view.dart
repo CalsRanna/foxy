@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -35,6 +36,9 @@ class _ProspectingLootTemplateViewState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +78,7 @@ class _ProspectingLootTemplateViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '物品ID',
+              label: context.t.modules.itemTemplate.fields.entry2,
               child: FoxyNumberInput<int>(
                 controller: viewModel.entryController,
                 placeholder: 'Entry',
@@ -85,7 +89,9 @@ class _ProspectingLootTemplateViewState
               builder: (_, value, _) {
                 final hasReference = (int.tryParse(value.text.trim()) ?? 0) > 0;
                 return FoxyFormItem(
-                  label: hasReference ? '引用行标识' : '掉落物品',
+                  label: hasReference
+                      ? context.t.modules.itemTemplate.fields.item
+                      : context.t.modules.itemTemplate.fields.item2,
                   child: hasReference
                       ? FoxyNumberInput<int>(
                           controller: viewModel.itemController,
@@ -100,7 +106,7 @@ class _ProspectingLootTemplateViewState
               },
             ),
             FoxyFormItem(
-              label: '引用模板 ID',
+              label: context.t.modules.itemTemplate.fields.reference,
               child: FoxyEntityPicker(
                 delegate: LootEntityPickerDelegates.referenceLoot,
                 controller: viewModel.referenceController,
@@ -112,27 +118,27 @@ class _ProspectingLootTemplateViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '掉落几率(%)',
+              label: context.t.modules.itemTemplate.fields.chance,
               child: FoxyNumberInput<double>(
                 controller: viewModel.chanceController,
                 placeholder: 'Chance',
               ),
             ),
             FoxyFormItem(
-              label: '需要任务',
+              label: context.t.modules.itemTemplate.fields.questRequired,
               child: FoxyEnumPicker<int>(
-                title: '需要任务',
+                title: context.t.modules.itemTemplate.fields.questRequired,
                 controller: viewModel.questRequiredController,
                 options: CreatureEnums.booleanOptions,
                 placeholder: 'QuestRequired',
               ),
             ),
             FoxyFormItem(
-              label: '掉落模式',
+              label: context.t.modules.itemTemplate.fields.lootMode,
               child: FoxyFlagPicker(
                 controller: viewModel.lootModeController,
                 flags: CreatureFlags.lootModeFlagOptions,
-                title: '掉落模式',
+                title: context.t.modules.itemTemplate.fields.lootMode,
                 placeholder: 'LootMode',
               ),
             ),
@@ -141,21 +147,21 @@ class _ProspectingLootTemplateViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '组ID',
+              label: context.t.modules.itemTemplate.fields.groupId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.groupIdController,
                 placeholder: 'GroupId',
               ),
             ),
             FoxyFormItem(
-              label: '最小数量',
+              label: context.t.modules.itemTemplate.fields.minCount,
               child: FoxyNumberInput<int>(
                 controller: viewModel.minCountController,
                 placeholder: 'MinCount',
               ),
             ),
             FoxyFormItem(
-              label: '最大数量',
+              label: context.t.modules.itemTemplate.fields.maxCount,
               child: FoxyNumberInput<int>(
                 controller: viewModel.maxCountController,
                 placeholder: 'MaxCount',
@@ -166,7 +172,7 @@ class _ProspectingLootTemplateViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '备注',
+              label: context.t.modules.itemTemplate.fields.comment,
               child: FoxyStringInput(
                 controller: viewModel.commentController,
                 placeholder: 'Comment',
@@ -192,14 +198,14 @@ class _ProspectingLootTemplateViewState
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '物品ID',
+            label: context.t.modules.itemTemplate.columns.itemId,
             width: 120,
             cell: (_, loot) => Text(
               loot.reference != 0 ? '${loot.item} (R)' : loot.item.toString(),
             ),
           ),
           FoxyTableColumn.flex(
-            label: '物品名称',
+            label: context.t.modules.itemTemplate.columns.itemName,
             cell: (context, loot) {
               final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
@@ -207,7 +213,9 @@ class _ProspectingLootTemplateViewState
               );
               return loot.reference != 0
                   ? Text(
-                      '引用掉落模板 #${loot.reference}',
+                      context.t.modules.itemTemplate.quoteDropTemplate(
+                        '${loot.reference}',
+                      ),
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),
@@ -220,22 +228,26 @@ class _ProspectingLootTemplateViewState
             },
           ),
           FoxyTableColumn.fixed(
-            label: '几率',
+            label: context.t.modules.itemTemplate.columns.chance,
             width: 120,
             cell: (_, loot) => Text('${loot.chance.toStringAsFixed(2)}%'),
           ),
           FoxyTableColumn.fixed(
-            label: '数量',
+            label: context.t.modules.itemTemplate.columns.count,
             width: 120,
             cell: (_, loot) => Text('${loot.minCount}-${loot.maxCount}'),
           ),
           FoxyTableColumn.fixed(
-            label: '任务',
+            label: context.t.modules.itemTemplate.columns.quest,
             width: 120,
-            cell: (_, loot) => Text(loot.questRequired ? '是' : '否'),
+            cell: (_, loot) => Text(
+              loot.questRequired
+                  ? context.t.modules.itemTemplate.yes
+                  : context.t.modules.itemTemplate.no,
+            ),
           ),
           FoxyTableColumn.fixed(
-            label: '组',
+            label: context.t.modules.itemTemplate.columns.group,
             width: 120,
             cell: (_, loot) => Text(loot.groupId.toString()),
           ),
@@ -276,7 +288,9 @@ class _ProspectingLootTemplateViewState
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -287,7 +301,9 @@ class _ProspectingLootTemplateViewState
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -295,7 +311,7 @@ class _ProspectingLootTemplateViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增掉落',
+        title: context.t.modules.itemTemplate.titles.addDrop,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -311,7 +327,7 @@ class _ProspectingLootTemplateViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑掉落',
+        title: context.t.modules.itemTemplate.titles.editFall,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

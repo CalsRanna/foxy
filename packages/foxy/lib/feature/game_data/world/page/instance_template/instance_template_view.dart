@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/reference/picker/reference_entity_picker_
 import 'package:foxy/feature/game_data/world/view_model/instance_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -28,12 +29,12 @@ class InstanceTemplateView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '副本地图',
+                      label: context.t.modules.instanceTemplate.fields.map,
                       child: FoxyEntityPicker(
                         delegate: ReferenceEntityPickerDelegates.map,
                         controller: viewModel.mapController,
@@ -41,7 +42,7 @@ class InstanceTemplateView extends StatelessWidget {
                       ),
                     ),
                     FoxyFormItem(
-                      label: '父地图',
+                      label: context.t.modules.instanceTemplate.fields.parent,
                       child: FoxyEntityPicker(
                         delegate: ReferenceEntityPickerDelegates.map,
                         controller: viewModel.parentController,
@@ -49,9 +50,15 @@ class InstanceTemplateView extends StatelessWidget {
                       ),
                     ),
                     FoxyFormItem(
-                      label: '允许骑乘',
+                      label:
+                          context.t.modules.instanceTemplate.fields.allowMount,
                       child: FoxyEnumPicker<int>(
-                        title: '允许骑乘',
+                        title: context
+                            .t
+                            .modules
+                            .instanceTemplate
+                            .fields
+                            .allowMount,
                         options: CreatureEnums.booleanOptions,
                         controller: viewModel.allowMountController,
                         placeholder: 'allowMount',
@@ -62,7 +69,7 @@ class InstanceTemplateView extends StatelessWidget {
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '脚本',
+                      label: context.t.modules.instanceTemplate.fields.script,
                       child: FoxyStringInput(
                         controller: viewModel.scriptController,
                         placeholder: 'script',

@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_detail_view_m
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -27,27 +28,30 @@ class GameEventView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
-          children: [_buildBasicSection(), _buildScheduleSection()],
+          children: [
+            _buildBasicSection(context),
+            _buildScheduleSection(context),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '事件编号',
+              label: context.t.modules.gameEvent.fields.eventEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.eventEntryController,
                 placeholder: 'eventEntry',
               ),
             ),
             FoxyFormItem(
-              label: '关联节日',
+              label: context.t.modules.gameEvent.fields.holiday,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.holiday,
                 controller: viewModel.holidayController,
@@ -55,16 +59,16 @@ class GameEventView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '节日阶段',
+              label: context.t.modules.gameEvent.fields.holidayStage,
               child: FoxyNumberInput<int>(
                 controller: viewModel.holidayStageController,
                 placeholder: 'holidayStage',
               ),
             ),
             FoxyFormItem(
-              label: '事件类型',
+              label: context.t.modules.gameEvent.fields.worldEvent,
               child: FoxyEnumPicker<int>(
-                title: '事件类型',
+                title: context.t.modules.gameEvent.fields.worldEvent,
                 controller: viewModel.worldEventController,
                 options: GameEventConstants.worldEventTypes,
                 placeholder: 'world_event',
@@ -75,16 +79,16 @@ class GameEventView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '公告模式',
+              label: context.t.modules.gameEvent.fields.announce,
               child: FoxyEnumPicker<int>(
-                title: '公告模式',
+                title: context.t.modules.gameEvent.fields.announce,
                 controller: viewModel.announceController,
                 options: GameEventConstants.announceModes,
                 placeholder: 'announce',
               ),
             ),
             FoxyFormItem(
-              label: '事件描述',
+              label: context.t.modules.gameEvent.fields.description,
               child: FoxyStringInput(
                 controller: viewModel.descriptionController,
                 placeholder: 'description',
@@ -96,35 +100,35 @@ class GameEventView extends StatelessWidget {
     );
   }
 
-  Widget _buildScheduleSection() {
+  Widget _buildScheduleSection(BuildContext context) {
     return FoxyFormSection(
-      title: '时间与周期',
+      title: context.t.modules.gameEvent.titles.timeAndCycle,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '开始时间',
+              label: context.t.modules.gameEvent.fields.startTime,
               child: FoxyStringInput(
                 controller: viewModel.startTimeController,
                 placeholder: 'start_time',
               ),
             ),
             FoxyFormItem(
-              label: '结束时间',
+              label: context.t.modules.gameEvent.fields.endTime,
               child: FoxyStringInput(
                 controller: viewModel.endTimeController,
                 placeholder: 'end_time',
               ),
             ),
             FoxyFormItem(
-              label: '周期 (分)',
+              label: context.t.modules.gameEvent.fields.occurence,
               child: FoxyNumberInput<int>(
                 controller: viewModel.occurenceController,
                 placeholder: 'occurence',
               ),
             ),
             FoxyFormItem(
-              label: '时长 (分)',
+              label: context.t.modules.gameEvent.fields.length,
               child: FoxyNumberInput<int>(
                 controller: viewModel.lengthController,
                 placeholder: 'length',

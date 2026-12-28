@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_detail_vie
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -15,21 +16,21 @@ class EmoteTextView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.emoteText.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.emoteText.fields.name,
       child: FoxyStringInput(
         controller: viewModel.nameController,
         placeholder: 'Name',
       ),
     );
     final emoteIdInput = FoxyFormItem(
-      label: '动作表情',
+      label: context.t.modules.emoteText.fields.emoteID,
       child: FoxyEntityPicker(
         placeholder: 'EmoteID',
         controller: viewModel.emoteIdController,
@@ -37,7 +38,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText0Input = FoxyFormItem(
-      label: '表情文本 0',
+      label: context.t.modules.emoteText.fields.emoteText0,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText0',
         controller: viewModel.emoteText0Controller,
@@ -45,7 +46,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText1Input = FoxyFormItem(
-      label: '表情文本 1',
+      label: context.t.modules.emoteText.fields.emoteText1,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText1',
         controller: viewModel.emoteText1Controller,
@@ -53,7 +54,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText2Input = FoxyFormItem(
-      label: '表情文本 2',
+      label: context.t.modules.emoteText.fields.emoteText2,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText2',
         controller: viewModel.emoteText2Controller,
@@ -61,7 +62,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText3Input = FoxyFormItem(
-      label: '表情文本 3',
+      label: context.t.modules.emoteText.fields.emoteText3,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText3',
         controller: viewModel.emoteText3Controller,
@@ -69,7 +70,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText4Input = FoxyFormItem(
-      label: '表情文本 4',
+      label: context.t.modules.emoteText.fields.emoteText4,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText4',
         controller: viewModel.emoteText4Controller,
@@ -77,7 +78,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText5Input = FoxyFormItem(
-      label: '表情文本 5',
+      label: context.t.modules.emoteText.fields.emoteText5,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText5',
         controller: viewModel.emoteText5Controller,
@@ -85,7 +86,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText6Input = FoxyFormItem(
-      label: '表情文本 6',
+      label: context.t.modules.emoteText.fields.emoteText6,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText6',
         controller: viewModel.emoteText6Controller,
@@ -93,7 +94,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText7Input = FoxyFormItem(
-      label: '表情文本 7',
+      label: context.t.modules.emoteText.fields.emoteText7,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText7',
         controller: viewModel.emoteText7Controller,
@@ -101,7 +102,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText8Input = FoxyFormItem(
-      label: '表情文本 8',
+      label: context.t.modules.emoteText.fields.emoteText8,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText8',
         controller: viewModel.emoteText8Controller,
@@ -109,7 +110,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText9Input = FoxyFormItem(
-      label: '表情文本 9',
+      label: context.t.modules.emoteText.fields.emoteText9,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText9',
         controller: viewModel.emoteText9Controller,
@@ -117,7 +118,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText10Input = FoxyFormItem(
-      label: '表情文本 10',
+      label: context.t.modules.emoteText.fields.emoteText10,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText10',
         controller: viewModel.emoteText10Controller,
@@ -125,7 +126,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText11Input = FoxyFormItem(
-      label: '表情文本 11',
+      label: context.t.modules.emoteText.fields.emoteText11,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText11',
         controller: viewModel.emoteText11Controller,
@@ -133,7 +134,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText12Input = FoxyFormItem(
-      label: '表情文本 12',
+      label: context.t.modules.emoteText.fields.emoteText12,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText12',
         controller: viewModel.emoteText12Controller,
@@ -141,7 +142,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText13Input = FoxyFormItem(
-      label: '表情文本 13',
+      label: context.t.modules.emoteText.fields.emoteText13,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText13',
         controller: viewModel.emoteText13Controller,
@@ -149,7 +150,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText14Input = FoxyFormItem(
-      label: '表情文本 14',
+      label: context.t.modules.emoteText.fields.emoteText14,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText14',
         controller: viewModel.emoteText14Controller,
@@ -157,7 +158,7 @@ class EmoteTextView extends StatelessWidget {
       ),
     );
     final emoteText15Input = FoxyFormItem(
-      label: '表情文本 15',
+      label: context.t.modules.emoteText.fields.emoteText15,
       child: FoxyEntityPicker(
         placeholder: 'EmoteText15',
         controller: viewModel.emoteText15Controller,
@@ -215,8 +216,14 @@ class EmoteTextView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '表情文本', children: emoteTextRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.emoteText.titles.emoteText,
+              children: emoteTextRows,
+            ),
           ],
         ),
       ),

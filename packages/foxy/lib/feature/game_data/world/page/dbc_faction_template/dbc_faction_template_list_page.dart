@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_lis
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,7 +19,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.dbcFactionTemplate,
   entity: DbcFactionTemplateEntity,
-  filters: (id: '编号（ID）', name: '阵营名称（Name_lang_zhCN）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    name: FoxyDefaults.filtersDbcFactionTemplateNameLangZhcn,
+  ),
 );
 
 @RoutePage()
@@ -35,11 +40,13 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -63,12 +70,12 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -87,12 +94,12 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '阵营名称',
+            label: context.t.modules.dbcFactionTemplate.columns.groupName,
             cell: (_, item) => Text(
               item.displayName.isEmpty ? '-' : item.displayName,
               maxLines: 1,
@@ -100,7 +107,7 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '所属组',
+            label: context.t.modules.dbcFactionTemplate.columns.organisation,
             width: 120,
             cell: (_, item) => Text(
               _maskLabel(item.factionGroup),
@@ -109,7 +116,7 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '友好组',
+            label: context.t.modules.dbcFactionTemplate.columns.friendshipGroup,
             width: 120,
             cell: (_, item) => Text(
               _maskLabel(item.friendGroup),
@@ -118,7 +125,7 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '敌对组',
+            label: context.t.modules.dbcFactionTemplate.columns.hostileGroup,
             width: 120,
             cell: (_, item) => Text(
               _maskLabel(item.enemyGroup),
@@ -150,7 +157,11 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
 
   String _maskLabel(int mask) {
     if (mask == 0) return '-';
-    return FlagItem.maskLabel(mask, FactionConstants.factionMasks);
+    return FlagItem.maskLabel(
+      mask,
+      FactionConstants.factionMasks,
+      translate: context.t.definition,
+    );
   }
 
   void _navigateToDetail({int? key}) {

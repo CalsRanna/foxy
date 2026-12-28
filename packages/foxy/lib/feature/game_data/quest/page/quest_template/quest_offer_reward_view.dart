@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/quest/view_model/quest_offer_reward_linke
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -28,6 +29,9 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     final vm = viewModel;
 
@@ -35,14 +39,14 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '编号',
+            label: context.t.modules.questTemplate.fields.id3,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',
             ),
           ),
           FoxyFormItem(
-            label: '验证版本',
+            label: context.t.modules.questTemplate.fields.verifiedBuild,
             child: FoxyNumberInput<int>(
               controller: vm.verifiedBuildController,
               placeholder: 'VerifiedBuild',
@@ -56,7 +60,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '表情 1',
+            label: context.t.modules.questTemplate.fields.emote1,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote1Controller,
@@ -64,14 +68,14 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 1(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay1,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay1Controller,
               placeholder: 'EmoteDelay1',
             ),
           ),
           FoxyFormItem(
-            label: '表情 2',
+            label: context.t.modules.questTemplate.fields.emote2,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote2Controller,
@@ -79,7 +83,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 2(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay2,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay2Controller,
               placeholder: 'EmoteDelay2',
@@ -90,7 +94,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '表情 3',
+            label: context.t.modules.questTemplate.fields.emote3,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote3Controller,
@@ -98,14 +102,14 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 3(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay3,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay3Controller,
               placeholder: 'EmoteDelay3',
             ),
           ),
           FoxyFormItem(
-            label: '表情 4',
+            label: context.t.modules.questTemplate.fields.emote4,
             child: FoxyEntityPicker(
               delegate: DialogueEntityPickerDelegates.dbcEmote,
               controller: vm.emote4Controller,
@@ -113,7 +117,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
             ),
           ),
           FoxyFormItem(
-            label: '延迟 4(ms)',
+            label: context.t.modules.questTemplate.fields.emoteDelay4,
             child: FoxyNumberInput<int>(
               controller: vm.emoteDelay4Controller,
               placeholder: 'EmoteDelay4',
@@ -124,14 +128,14 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: '奖励文本',
+            label: context.t.modules.questTemplate.fields.rewardText,
             child: SignalBuilder(
               builder: (_) => FoxyLocalePicker(
                 entry: vm.editingKey.value,
                 controller: vm.rewardTextController,
                 delegate: QuestLocalePickerDelegates.questOfferReward,
                 placeholder: 'RewardText',
-                title: '奖励文本',
+                title: context.t.modules.questTemplate.fields.rewardText,
               ),
             ),
           ),
@@ -152,8 +156,19 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: FoxyTheme.spacingLg,
             children: [
-              FoxyFormSection(title: '基本信息', children: basicRows),
-              FoxyFormSection(title: '表情与奖励文本', children: emoteRows),
+              FoxyFormSection(
+                title: context.t.common.basicInfo,
+                children: basicRows,
+              ),
+              FoxyFormSection(
+                title: context
+                    .t
+                    .modules
+                    .questTemplate
+                    .titles
+                    .emoticonsAndRewardText,
+                children: emoteRows,
+              ),
             ],
           ),
         ),
@@ -186,7 +201,9 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
       await viewModel.initSignals(linkKey: widget.questId);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

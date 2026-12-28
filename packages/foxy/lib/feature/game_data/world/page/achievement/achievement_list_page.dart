@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/achievement_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.achievement,
   entity: AchievementEntity,
-  filters: (id: '编号（ID）', title: '标题（Title_lang_zhCN）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    title: FoxyDefaults.filtersAchievementTitleLangZhcn,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _AchievementListPageState extends State<AchievementListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _AchievementListPageState extends State<AchievementListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.titleController,
-        placeholder: _module.filters.title,
+        placeholder: context.t.metadata(_module.filters.title),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,19 +92,19 @@ class _AchievementListPageState extends State<AchievementListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '标题',
+            label: context.t.modules.achievement.columns.title,
             cell: (_, item) => FoxyIconText(
               iconPath: item.textureFilename,
               name: item.titleLangZhCN,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.descriptionLangZhCN,
               maxLines: 1,
@@ -105,7 +112,7 @@ class _AchievementListPageState extends State<AchievementListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '奖励',
+            label: context.t.modules.achievement.columns.awards,
             cell: (_, item) => Text(
               item.rewardLangZhCN,
               maxLines: 1,

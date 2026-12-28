@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegate
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -21,7 +22,7 @@ class SpellReagentSectionView extends StatelessWidget {
     final vm = viewModel;
     // === Totems/casting materials ===
     final requiredTotemCategoryID0Input = FoxyFormItem(
-      label: '图腾 0 类型',
+      label: context.t.modules.spell.fields.requiredTotemCategoryID0,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.totemCategory,
         placeholder: 'RequiredTotemCategoryID0',
@@ -29,7 +30,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final totem0Input = FoxyFormItem(
-      label: '图腾 0',
+      label: context.t.modules.spell.fields.totem0,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Totem0',
@@ -37,7 +38,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final requiredTotemCategoryID1Input = FoxyFormItem(
-      label: '图腾 1 类型',
+      label: context.t.modules.spell.fields.requiredTotemCategoryID1,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.totemCategory,
         placeholder: 'RequiredTotemCategoryID1',
@@ -45,7 +46,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final totem1Input = FoxyFormItem(
-      label: '图腾 1',
+      label: context.t.modules.spell.fields.totem1,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Totem1',
@@ -53,7 +54,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagent0Input = FoxyFormItem(
-      label: '施法材料 0',
+      label: context.t.modules.spell.fields.reagent0,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent0',
@@ -61,14 +62,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount0Input = FoxyFormItem(
-      label: '材料 0 数量',
+      label: context.t.modules.spell.fields.reagentCount0,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount0',
         controller: vm.reagentCount0Controller,
       ),
     );
     final reagent1Input = FoxyFormItem(
-      label: '施法材料 1',
+      label: context.t.modules.spell.fields.reagent1,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent1',
@@ -76,14 +77,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount1Input = FoxyFormItem(
-      label: '材料 1 数量',
+      label: context.t.modules.spell.fields.reagentCount1,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount1',
         controller: vm.reagentCount1Controller,
       ),
     );
     final reagent2Input = FoxyFormItem(
-      label: '施法材料 2',
+      label: context.t.modules.spell.fields.reagent2,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent2',
@@ -91,14 +92,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount2Input = FoxyFormItem(
-      label: '材料 2 数量',
+      label: context.t.modules.spell.fields.reagentCount2,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount2',
         controller: vm.reagentCount2Controller,
       ),
     );
     final reagent3Input = FoxyFormItem(
-      label: '施法材料 3',
+      label: context.t.modules.spell.fields.reagent3,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent3',
@@ -106,14 +107,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount3Input = FoxyFormItem(
-      label: '材料 3 数量',
+      label: context.t.modules.spell.fields.reagentCount3,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount3',
         controller: vm.reagentCount3Controller,
       ),
     );
     final reagent4Input = FoxyFormItem(
-      label: '施法材料 4',
+      label: context.t.modules.spell.fields.reagent4,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent4',
@@ -121,14 +122,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount4Input = FoxyFormItem(
-      label: '材料 4 数量',
+      label: context.t.modules.spell.fields.reagentCount4,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount4',
         controller: vm.reagentCount4Controller,
       ),
     );
     final reagent5Input = FoxyFormItem(
-      label: '施法材料 5',
+      label: context.t.modules.spell.fields.reagent5,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent5',
@@ -136,14 +137,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount5Input = FoxyFormItem(
-      label: '材料 5 数量',
+      label: context.t.modules.spell.fields.reagentCount5,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount5',
         controller: vm.reagentCount5Controller,
       ),
     );
     final reagent6Input = FoxyFormItem(
-      label: '施法材料 6',
+      label: context.t.modules.spell.fields.reagent6,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent6',
@@ -151,14 +152,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount6Input = FoxyFormItem(
-      label: '材料 6 数量',
+      label: context.t.modules.spell.fields.reagentCount6,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount6',
         controller: vm.reagentCount6Controller,
       ),
     );
     final reagent7Input = FoxyFormItem(
-      label: '施法材料 7',
+      label: context.t.modules.spell.fields.reagent7,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent7',
@@ -166,7 +167,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final reagentCount7Input = FoxyFormItem(
-      label: '材料 7 数量',
+      label: context.t.modules.spell.fields.reagentCount7,
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount7',
         controller: vm.reagentCount7Controller,
@@ -175,7 +176,7 @@ class SpellReagentSectionView extends StatelessWidget {
 
     // === Other advanced props ===
     final casterAuraSpellInput = FoxyFormItem(
-      label: '自身光环法术',
+      label: context.t.modules.spell.fields.casterAuraSpell,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spell,
         placeholder: 'CasterAuraSpell',
@@ -183,14 +184,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final cumulativeAuraInput = FoxyFormItem(
-      label: '最大叠加层数',
+      label: context.t.modules.spell.fields.cumulativeAura,
       child: FoxyNumberInput<int>(
         placeholder: 'CumulativeAura',
         controller: vm.cumulativeAuraController,
       ),
     );
     final minFactionIDInput = FoxyFormItem(
-      label: '最低声望阵营',
+      label: context.t.modules.spell.fields.minFactionID,
       child: FoxyEntityPicker(
         delegate: WorldEntityPickerDelegates.dbcFaction,
         placeholder: 'MinFactionID',
@@ -198,23 +199,23 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final minReputationInput = FoxyFormItem(
-      label: '最低声望等级',
+      label: context.t.modules.spell.fields.minReputation,
       child: FoxyEnumPicker<int>(
-        title: '最低声望等级',
+        title: context.t.modules.spell.fields.minReputation,
         controller: vm.minReputationController,
         options: SpellEnums.spellReputationRankOptions,
         placeholder: 'MinReputation',
       ),
     );
     final spellPriorityInput = FoxyFormItem(
-      label: '法术优先级',
+      label: context.t.modules.spell.fields.spellPriority,
       child: FoxyNumberInput<int>(
         placeholder: 'SpellPriority',
         controller: vm.spellPriorityController,
       ),
     );
     final modalNextSpellInput = FoxyFormItem(
-      label: '后续关联法术',
+      label: context.t.modules.spell.fields.modalNextSpell,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spell,
         placeholder: 'ModalNextSpell',
@@ -222,14 +223,14 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final requiredAuraVisionInput = FoxyFormItem(
-      label: '需求光环视野',
+      label: context.t.modules.spell.fields.requiredAuraVision,
       child: FoxyNumberInput<int>(
         placeholder: 'RequiredAuraVision',
         controller: vm.requiredAuraVisionController,
       ),
     );
     final targetAuraSpellInput = FoxyFormItem(
-      label: '目标光环法术',
+      label: context.t.modules.spell.fields.targetAuraSpell,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spell,
         placeholder: 'TargetAuraSpell',
@@ -237,68 +238,68 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final stanceBarOrderInput = FoxyFormItem(
-      label: '姿态栏顺序',
+      label: context.t.modules.spell.fields.stanceBarOrder,
       child: FoxyNumberInput<int>(
         placeholder: 'StanceBarOrder',
         controller: vm.stanceBarOrderController,
       ),
     );
     final shapeshiftMask0Input = FoxyFormItem(
-      label: '变形低32位',
+      label: context.t.modules.spell.fields.shapeshiftMask0,
       child: FoxyFlagPicker(
         controller: vm.shapeshiftMask0Controller,
         flags: SpellFlags.shapeshiftFormMaskOptions,
-        title: '变形掩码',
+        title: context.t.modules.spell.titles.transformMask,
         placeholder: 'ShapeshiftMask0',
       ),
     );
     final shapeshiftMask1Input = FoxyFormItem(
-      label: '变形高32位',
+      label: context.t.modules.spell.fields.shapeshiftMask1,
       child: FoxyFlagPicker(
         controller: vm.shapeshiftMask1Controller,
         flags: SpellFlags.spellClassMaskBits,
-        title: '变形掩码高32位',
+        title: context.t.modules.spell.titles.deformationMask32BitHigh,
         placeholder: 'ShapeshiftMask1',
       ),
     );
     final shapeshiftExclude0Input = FoxyFormItem(
-      label: '排除低32位',
+      label: context.t.modules.spell.fields.shapeshiftExclude0,
       child: FoxyFlagPicker(
         controller: vm.shapeshiftExclude0Controller,
         flags: SpellFlags.shapeshiftFormMaskOptions,
-        title: '变形排除',
+        title: context.t.modules.spell.titles.deformExclusion,
         placeholder: 'ShapeshiftExclude0',
       ),
     );
     final shapeshiftExclude1Input = FoxyFormItem(
-      label: '排除高32位',
+      label: context.t.modules.spell.fields.shapeshiftExclude1,
       child: FoxyFlagPicker(
         controller: vm.shapeshiftExclude1Controller,
         flags: SpellFlags.spellClassMaskBits,
-        title: '变形排除高32位',
+        title: context.t.modules.spell.titles.deformationExcludes32Bits,
         placeholder: 'ShapeshiftExclude1',
       ),
     );
     final excludeCasterAuraStateInput = FoxyFormItem(
-      label: '排除自身状态',
+      label: context.t.modules.spell.fields.excludeCasterAuraState,
       child: FoxyEnumPicker<int>(
-        title: '排除自身状态',
+        title: context.t.modules.spell.fields.excludeCasterAuraState,
         controller: vm.excludeCasterAuraStateController,
         options: SpellEnums.auraStateTypeOptions,
         placeholder: 'ExcludeCasterAuraState',
       ),
     );
     final excludeTargetAuraStateInput = FoxyFormItem(
-      label: '排除目标状态',
+      label: context.t.modules.spell.fields.excludeTargetAuraState,
       child: FoxyEnumPicker<int>(
-        title: '排除目标状态',
+        title: context.t.modules.spell.fields.excludeTargetAuraState,
         controller: vm.excludeTargetAuraStateController,
         options: SpellEnums.auraStateTypeOptions,
         placeholder: 'ExcludeTargetAuraState',
       ),
     );
     final excludeCasterAuraSpellInput = FoxyFormItem(
-      label: '排除自身法术',
+      label: context.t.modules.spell.fields.excludeCasterAuraSpell,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spell,
         controller: vm.excludeCasterAuraSpellController,
@@ -306,7 +307,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final excludeTargetAuraSpellInput = FoxyFormItem(
-      label: '排除目标法术',
+      label: context.t.modules.spell.fields.excludeTargetAuraSpell,
       child: FoxyEntityPicker(
         delegate: SpellEntityPickerDelegates.spell,
         controller: vm.excludeTargetAuraSpellController,
@@ -400,10 +401,13 @@ class SpellReagentSectionView extends StatelessWidget {
       spacing: FoxyTheme.spacingLg,
       children: [
         FoxyFormSection(
-          title: '图腾与材料',
+          title: context.t.modules.spell.titles.totemsAndMaterials,
           children: [...totemRows, ...reagentRows],
         ),
-        FoxyFormSection(title: '其他高级属性', children: otherRows),
+        FoxyFormSection(
+          title: context.t.modules.spell.titles.otherAdvancedProperties,
+          children: otherRows,
+        ),
       ],
     );
   }

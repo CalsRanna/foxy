@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.
 import 'package:foxy/feature/game_data/quest/picker/quest_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -27,59 +28,61 @@ class ItemTemplateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fields = context.t.modules.itemTemplate.fields;
+
     /// ==================== Card 1: Basic info ====================
     final entryInput = FoxyFormItem(
-      label: '编号',
+      label: fields.entry,
       child: FoxyNumberInput<int>(
         controller: viewModel.entryController,
         placeholder: 'entry',
       ),
     );
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: fields.name,
       child: FoxyLocalePicker(
         entry: viewModel.persistedKey.value,
         controller: viewModel.nameController,
         delegate: ItemLocalePickerDelegates.itemName,
         placeholder: 'name',
-        title: '名称',
+        title: fields.name,
       ),
     );
     final descriptionInput = FoxyFormItem(
-      label: '描述',
+      label: fields.description,
       child: FoxyLocalePicker(
         entry: viewModel.persistedKey.value,
         controller: viewModel.descriptionController,
         delegate: ItemLocalePickerDelegates.itemDescription,
         placeholder: 'description',
-        title: '描述',
+        title: fields.description,
       ),
     );
     final qualityInput = FoxyFormItem(
-      label: '品质',
+      label: fields.quality,
       child: FoxyEnumPicker<int>(
-        title: '品质',
+        title: fields.quality,
         controller: viewModel.qualityController,
-        options: ItemEnums.itemQualityOptions,
+        options: context.t.game.item.quality,
         placeholder: 'Quality',
       ),
     );
     final classInput = FoxyFormItem(
-      label: '类别',
+      label: context.t.modules.itemTemplate.fields.className,
       child: FoxyEnumPicker<int>(
-        title: '类别',
+        title: context.t.modules.itemTemplate.fields.className,
         controller: viewModel.classNameController,
         options: ItemEnums.itemClassOptions,
         placeholder: 'class',
       ),
     );
     final subclassInput = FoxyFormItem(
-      label: '子类别',
+      label: context.t.modules.itemTemplate.fields.subclass,
       fieldKey: 'subclass',
       child: ListenableBuilder(
         listenable: viewModel.classNameController.controller,
         builder: (context, child) => FoxyEnumPicker<int>(
-          title: '子类别',
+          title: context.t.modules.itemTemplate.fields.subclass,
           controller: viewModel.subclassController,
           options: _currentSubclassOptions,
           placeholder: 'subclass',
@@ -87,23 +90,23 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final soundOverrideSubclassInput = FoxyFormItem(
-      label: '声音覆盖',
+      label: context.t.modules.itemTemplate.fields.soundOverrideSubclass,
       child: FoxyNumberInput<int>(
         placeholder: 'SoundOverrideSubclass',
         controller: viewModel.soundOverrideSubclassController,
       ),
     );
     final materialInput = FoxyFormItem(
-      label: '材质',
+      label: context.t.modules.itemTemplate.fields.material,
       child: FoxyEnumPicker<int>(
-        title: '材质',
+        title: context.t.modules.itemTemplate.fields.material,
         controller: viewModel.materialController,
         options: ItemEnums.itemMaterialOptions,
         placeholder: 'Material',
       ),
     );
     final displayIdInput = FoxyFormItem(
-      label: '外观模型',
+      label: context.t.modules.itemTemplate.fields.displayId,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemDisplayInfo,
         controller: viewModel.displayIdController,
@@ -111,27 +114,27 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final inventoryTypeInput = FoxyFormItem(
-      label: '装备部位',
+      label: context.t.modules.itemTemplate.fields.inventoryType,
       child: FoxyEnumPicker<int>(
-        title: '装备部位',
+        title: context.t.modules.itemTemplate.fields.inventoryType,
         controller: viewModel.inventoryTypeController,
         options: ItemEnums.itemInventoryTypeOptions,
         placeholder: 'InventoryType',
       ),
     );
     final sheathInput = FoxyFormItem(
-      label: '武器收纳方式',
+      label: context.t.modules.itemTemplate.fields.sheath,
       child: FoxyEnumPicker<int>(
-        title: '武器收纳方式',
+        title: context.t.modules.itemTemplate.fields.sheath,
         controller: viewModel.sheathController,
         options: ItemEnums.itemSheathOptions,
         placeholder: 'sheath',
       ),
     );
     final bondingInput = FoxyFormItem(
-      label: '绑定类型',
+      label: context.t.modules.itemTemplate.fields.bonding,
       child: FoxyEnumPicker<int>(
-        title: '绑定类型',
+        title: context.t.modules.itemTemplate.fields.bonding,
         controller: viewModel.bondingController,
         options: ItemEnums.itemBondingOptions,
         placeholder: 'bonding',
@@ -162,7 +165,7 @@ class ItemTemplateView extends StatelessWidget {
 
     /// =============== Card 2: Set/price/container/misc ===============
     final itemsetInput = FoxyFormItem(
-      label: '套装',
+      label: context.t.modules.itemTemplate.fields.itemset,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemSet,
         placeholder: 'itemset',
@@ -170,7 +173,7 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final randomPropertyInput = FoxyFormItem(
-      label: '随机属性',
+      label: context.t.modules.itemTemplate.fields.randomProperty,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.randomPropertyGroup,
         controller: viewModel.randomPropertyController,
@@ -178,7 +181,7 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final randomSuffixInput = FoxyFormItem(
-      label: '随机后缀',
+      label: context.t.modules.itemTemplate.fields.randomSuffix,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.randomSuffixGroup,
         controller: viewModel.randomSuffixController,
@@ -186,49 +189,49 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final maxDurabilityInput = FoxyFormItem(
-      label: '最大耐久',
+      label: context.t.modules.itemTemplate.fields.maxDurability,
       child: FoxyNumberInput<int>(
         placeholder: 'MaxDurability',
         controller: viewModel.maxDurabilityController,
       ),
     );
     final buyPriceInput = FoxyFormItem(
-      label: '购买价格',
+      label: context.t.modules.itemTemplate.fields.buyPrice,
       child: FoxyNumberInput<int>(
         placeholder: 'BuyPrice',
         controller: viewModel.buyPriceController,
       ),
     );
     final sellPriceInput = FoxyFormItem(
-      label: '出售价格',
+      label: context.t.modules.itemTemplate.fields.sellPrice,
       child: FoxyNumberInput<int>(
         placeholder: 'SellPrice',
         controller: viewModel.sellPriceController,
       ),
     );
     final buyCountInput = FoxyFormItem(
-      label: '每次购买数量',
+      label: context.t.modules.itemTemplate.fields.buyCount,
       child: FoxyNumberInput<int>(
         placeholder: 'BuyCount',
         controller: viewModel.buyCountController,
       ),
     );
     final maxcountInput = FoxyFormItem(
-      label: '持有上限',
+      label: context.t.modules.itemTemplate.fields.maxcount,
       child: FoxyNumberInput<int>(
         placeholder: 'maxcount',
         controller: viewModel.maxcountController,
       ),
     );
     final stackableInput = FoxyFormItem(
-      label: '每格堆叠上限',
+      label: context.t.modules.itemTemplate.fields.stackable,
       child: FoxyNumberInput<int>(
         placeholder: 'stackable',
         controller: viewModel.stackableController,
       ),
     );
     final totemCategoryInput = FoxyFormItem(
-      label: '图腾类别',
+      label: context.t.modules.itemTemplate.fields.totemCategory,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.totemCategory,
         placeholder: 'TotemCategory',
@@ -236,32 +239,32 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final foodTypeInput = FoxyFormItem(
-      label: '食物类型',
+      label: context.t.modules.itemTemplate.fields.foodType,
       child: FoxyEnumPicker<int>(
-        title: '食物类型',
+        title: context.t.modules.itemTemplate.fields.foodType,
         controller: viewModel.foodTypeController,
         options: ItemEnums.itemFoodTypeOptions,
         placeholder: 'FoodType',
       ),
     );
     final bagFamilyInput = FoxyFormItem(
-      label: '背包类别',
+      label: context.t.modules.itemTemplate.fields.bagFamily,
       child: FoxyFlagPicker(
         controller: viewModel.bagFamilyController,
         flags: ItemFlags.itemBagFamilyOptions,
-        title: '背包类别',
+        title: context.t.modules.itemTemplate.fields.bagFamily,
         placeholder: 'BagFamily',
       ),
     );
     final containerSlotsInput = FoxyFormItem(
-      label: '容器槽位',
+      label: context.t.modules.itemTemplate.fields.containerSlots,
       child: FoxyNumberInput<int>(
         placeholder: 'ContainerSlots',
         controller: viewModel.containerSlotsController,
       ),
     );
     final itemLimitCategoryInput = FoxyFormItem(
-      label: '限制类别',
+      label: context.t.modules.itemTemplate.fields.itemLimitCategory,
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.itemLimitCategory,
         placeholder: 'ItemLimitCategory',
@@ -269,7 +272,7 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final startquestInput = FoxyFormItem(
-      label: '起始任务',
+      label: context.t.modules.itemTemplate.fields.startquest,
       child: FoxyEntityPicker(
         delegate: QuestEntityPickerDelegates.questTemplate,
         controller: viewModel.startquestController,
@@ -277,14 +280,14 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final durationInput = FoxyFormItem(
-      label: '持续时间(s)',
+      label: context.t.modules.itemTemplate.fields.duration,
       child: FoxyNumberInput<int>(
         placeholder: 'duration',
         controller: viewModel.durationController,
       ),
     );
     final disenchantIdInput = FoxyFormItem(
-      label: '分解ID',
+      label: context.t.modules.itemTemplate.fields.disenchantID,
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.disenchantLoot,
         placeholder: 'DisenchantID',
@@ -292,14 +295,14 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final minMoneyLootInput = FoxyFormItem(
-      label: '最小金钱',
+      label: context.t.modules.itemTemplate.fields.minMoneyLoot,
       child: FoxyNumberInput<int>(
         placeholder: 'minMoneyLoot',
         controller: viewModel.minMoneyLootController,
       ),
     );
     final maxMoneyLootInput = FoxyFormItem(
-      label: '最大金钱',
+      label: context.t.modules.itemTemplate.fields.maxMoneyLoot,
       child: FoxyNumberInput<int>(
         placeholder: 'maxMoneyLoot',
         controller: viewModel.maxMoneyLootController,
@@ -337,29 +340,29 @@ class ItemTemplateView extends StatelessWidget {
 
     /// ==================== Card 3: Flags ====================
     final flagsInput = FoxyFormItem(
-      label: '物品标志',
+      label: context.t.modules.itemTemplate.fields.flags,
       child: FoxyFlagPicker(
         controller: viewModel.flagsController,
         flags: ItemFlags.itemFlagOptions,
-        title: '物品标志',
+        title: context.t.modules.itemTemplate.fields.flags,
         placeholder: 'Flags',
       ),
     );
     final flagsExtraInput = FoxyFormItem(
-      label: '额外标志',
+      label: context.t.modules.itemTemplate.fields.flagsExtra,
       child: FoxyFlagPicker(
         controller: viewModel.flagsExtraController,
         flags: ItemFlags.itemFlagsExtraOptions,
-        title: '额外标志',
+        title: context.t.modules.itemTemplate.fields.flagsExtra,
         placeholder: 'FlagsExtra',
       ),
     );
     final flagsCustomInput = FoxyFormItem(
-      label: '自定义标志',
+      label: context.t.modules.itemTemplate.fields.flagsCustom,
       child: FoxyFlagPicker(
         controller: viewModel.flagsCustomController,
         flags: ItemFlags.itemFlagsCustomOptions,
-        title: '自定义标志',
+        title: context.t.modules.itemTemplate.fields.flagsCustom,
         placeholder: 'flagsCustom',
       ),
     );
@@ -382,11 +385,31 @@ class ItemTemplateView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '套装与随机', children: setRows),
-            FoxyFormSection(title: '价格与数量', children: pricingRows),
-            FoxyFormSection(title: '容器与杂项', children: containerMiscRows),
-            FoxyFormSection(title: '标志', children: flagsRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.itemTemplate.titles.packageAndRandom,
+              children: setRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.itemTemplate.titles.pricesAndQuantities,
+              children: pricingRows,
+            ),
+            FoxyFormSection(
+              title: context
+                  .t
+                  .modules
+                  .itemTemplate
+                  .titles
+                  .packagingsAndMiscellaneous,
+              children: containerMiscRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.itemTemplate.titles.flags,
+              children: flagsRows,
+            ),
             ItemTemplateCombatSectionView(viewModel: viewModel),
             // Save/cancel buttons
           ],

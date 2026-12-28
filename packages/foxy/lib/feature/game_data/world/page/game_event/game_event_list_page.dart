@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_list_view_mod
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -18,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameEvent,
   entity: GameEventEntity,
   filters: (
-    eventEntry: '事件编号（eventEntry）',
-    description: '描述（description）',
-    holiday: '节日编号（holiday）',
+    eventEntry: FoxyDefaults.filtersGameEventEvententry,
+    description: FoxyDefaults.filtersSpellGroupDescription,
+    holiday: FoxyDefaults.filtersGameEventHoliday,
   ),
 );
 
@@ -38,11 +40,13 @@ class _GameEventListPageState extends State<GameEventListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -66,17 +70,17 @@ class _GameEventListPageState extends State<GameEventListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.eventEntryController,
-        placeholder: _module.filters.eventEntry,
+        placeholder: context.t.metadata(_module.filters.eventEntry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: _module.filters.description,
+        placeholder: context.t.metadata(_module.filters.description),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.holidayController,
-        placeholder: _module.filters.holiday,
+        placeholder: context.t.metadata(_module.filters.holiday),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -95,12 +99,12 @@ class _GameEventListPageState extends State<GameEventListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.eventEntry.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '事件描述',
+            label: context.t.modules.gameEvent.columns.synchronisingFolder,
             cell: (_, item) => Text(
               item.description.isEmpty ? '-' : item.description,
               maxLines: 1,
@@ -108,27 +112,29 @@ class _GameEventListPageState extends State<GameEventListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '节日 ID',
+            label: context.t.modules.gameEvent.columns.holidayId,
             width: 120,
             cell: (_, item) =>
                 Text(item.holiday == 0 ? '-' : '${item.holiday}'),
           ),
           FoxyTableColumn.fixed(
-            label: '周期 (分)',
+            label: context.t.modules.gameEvent.columns.value,
             width: 120,
             cell: (_, item) => Text(item.occurence.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '时长 (分)',
+            label: context.t.modules.gameEvent.columns.value2,
             width: 120,
             cell: (_, item) => Text(item.length.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '事件类型',
+            label: context.t.modules.gameEvent.columns.eventType,
             width: 150,
-            cell: (_, item) => Text(
-              GameEventConstants.worldEventTypes[item.worldEvent] ??
-                  '${item.worldEvent}',
+            cell: (context, item) => Text(
+              context.t.definition(
+                GameEventConstants.worldEventTypes[item.worldEvent] ??
+                    '${item.worldEvent}',
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

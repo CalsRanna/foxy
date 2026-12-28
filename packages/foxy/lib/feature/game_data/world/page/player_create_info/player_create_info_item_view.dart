@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -33,6 +34,9 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) => SignalBuilder(
@@ -86,22 +90,22 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
       rows: items,
       columns: [
         FoxyTableColumn.fixed(
-          label: '种族',
+          label: context.t.modules.playerCreateInfo.columns.race,
           width: 120,
-          cell: (_, item) => Text(item.raceLabel),
+          cell: (_, item) => Text(context.t.definition(item.raceLabel)),
         ),
         FoxyTableColumn.fixed(
-          label: '职业',
+          label: context.t.modules.playerCreateInfo.columns.labelClass,
           width: 120,
-          cell: (_, item) => Text(item.classLabel),
+          cell: (_, item) => Text(context.t.definition(item.classLabel)),
         ),
         FoxyTableColumn.fixed(
-          label: '物品ID',
+          label: context.t.modules.playerCreateInfo.columns.itemId,
           width: 120,
           cell: (_, item) => Text(item.itemId.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '物品名称',
+          label: context.t.modules.playerCreateInfo.columns.itemName,
           cell: (context, item) => FoxyIconText(
             iconPath: item.itemIcon,
             name: item.displayName,
@@ -109,11 +113,14 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
           ),
         ),
         FoxyTableColumn.fixed(
-          label: '数量',
+          label: context.t.modules.playerCreateInfo.columns.count,
           width: 120,
           cell: (_, item) => Text(item.amount.toString()),
         ),
-        FoxyTableColumn.flex(label: '备注', cell: (_, item) => Text(item.note)),
+        FoxyTableColumn.flex(
+          label: context.t.modules.playerCreateInfo.columns.comment,
+          cell: (_, item) => Text(item.note),
+        ),
       ],
       onRowDoubleTap: (item) => _showEditDialog(item),
       onRowSecondaryTapDownWithDetails: (item, details) {
@@ -137,7 +144,9 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -148,7 +157,9 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -160,7 +171,9 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: isEditing ? '编辑起始物品' : '新增起始物品',
+        title: isEditing
+            ? context.t.modules.playerCreateInfo.titles.editStartItem
+            : context.t.modules.playerCreateInfo.titles.addStartItem,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -174,9 +187,9 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
             FoxyFormRow.dialog(
               children: [
                 FoxyFormItem(
-                  label: '种族',
+                  label: context.t.modules.playerCreateInfo.fields.race,
                   child: FoxyEnumPicker<int>(
-                    title: '种族',
+                    title: context.t.modules.playerCreateInfo.fields.race,
                     controller: viewModel.raceController,
                     options:
                         PlayerCreateInfoConstants.playerCreateItemRaceOptions,
@@ -184,9 +197,9 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
                   ),
                 ),
                 FoxyFormItem(
-                  label: '职业',
+                  label: context.t.modules.playerCreateInfo.fields.labelClass,
                   child: FoxyEnumPicker<int>(
-                    title: '职业',
+                    title: context.t.modules.playerCreateInfo.fields.labelClass,
                     controller: viewModel.classController,
                     options:
                         PlayerCreateInfoConstants.playerCreateItemClassOptions,
@@ -194,7 +207,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
                   ),
                 ),
                 FoxyFormItem(
-                  label: '物品ID',
+                  label: context.t.modules.playerCreateInfo.fields.itemid,
                   child: FoxyEntityPicker(
                     placeholder: 'itemid',
                     controller: viewModel.itemIdController,
@@ -206,14 +219,14 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
             FoxyFormRow.dialog(
               children: [
                 FoxyFormItem(
-                  label: '数量',
+                  label: context.t.modules.playerCreateInfo.fields.amount,
                   child: FoxyNumberInput<int>(
                     placeholder: 'amount',
                     controller: viewModel.amountController,
                   ),
                 ),
                 FoxyFormItem(
-                  label: '备注',
+                  label: context.t.modules.playerCreateInfo.fields.note,
                   child: FoxyStringInput(
                     controller: viewModel.noteController,
                     placeholder: 'Note',

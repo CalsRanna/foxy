@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/view_model/dbc_faction_detail_view_
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -31,37 +32,38 @@ class DbcFactionView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            _buildBasicSection(),
-            _buildParentSection(),
-            _buildReputationSection(),
+            _buildBasicSection(context),
+            _buildParentSection(context),
+            _buildReputationSection(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildBasicSection() {
+  Widget _buildBasicSection(BuildContext context) {
     return FoxyFormSection(
-      title: '基本信息',
+      title: context.t.common.basicInfo,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '编号',
+              label: context.t.modules.dbcFaction.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',
               ),
             ),
             FoxyFormItem(
-              label: '名称',
+              label: context.t.modules.dbcFaction.fields.nameLangZhCN,
               child: SignalBuilder(
                 builder: (_) {
                   final id = viewModel.persistedKey.value;
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.nameLangZhCNController,
-                    title: '阵营名称本地化',
+                    title:
+                        context.t.modules.dbcFaction.titles.localizeCampNames,
                     placeholder: 'Name_lang_zhCN',
                     delegate: WorldLocalePickerDelegates.dbcFactionName,
                     onSaved: viewModel.applyNameLocales,
@@ -70,7 +72,7 @@ class DbcFactionView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '父阵营',
+              label: context.t.modules.dbcFaction.fields.parentFactionId,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.dbcFaction,
                 controller: viewModel.parentFactionIdController,
@@ -78,7 +80,7 @@ class DbcFactionView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '声望索引',
+              label: context.t.modules.dbcFaction.fields.reputationIndex,
               child: FoxyNumberInput<int>(
                 controller: viewModel.reputationIndexController,
                 placeholder: 'ReputationIndex',
@@ -89,14 +91,15 @@ class DbcFactionView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '阵营描述',
+              label: context.t.modules.dbcFaction.fields.descriptionLangZhCN,
               child: SignalBuilder(
                 builder: (_) {
                   final id = viewModel.persistedKey.value;
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.descriptionLangZhCNController,
-                    title: '阵营描述本地化',
+                    title:
+                        context.t.modules.dbcFaction.titles.localizationOfCamps,
                     placeholder: 'Description_lang_zhCN',
                     delegate: WorldLocalePickerDelegates.dbcFactionDescription,
                     onSaved: viewModel.applyDescriptionLocales,
@@ -110,35 +113,35 @@ class DbcFactionView extends StatelessWidget {
     );
   }
 
-  Widget _buildParentSection() {
+  Widget _buildParentSection(BuildContext context) {
     return FoxyFormSection(
-      title: '父阵营联动',
+      title: context.t.modules.dbcFaction.titles.fatherCamping,
       children: [
         FoxyFormRow.detail(
           children: [
             FoxyFormItem(
-              label: '声望转入系数',
+              label: context.t.modules.dbcFaction.fields.parentFactionMod0,
               child: FoxyNumberInput<double>(
                 controller: viewModel.parentFactionMod0Controller,
                 placeholder: 'ParentFactionMod0',
               ),
             ),
             FoxyFormItem(
-              label: '声望转出系数',
+              label: context.t.modules.dbcFaction.fields.parentFactionMod1,
               child: FoxyNumberInput<double>(
                 controller: viewModel.parentFactionMod1Controller,
                 placeholder: 'ParentFactionMod1',
               ),
             ),
             FoxyFormItem(
-              label: '转入声望上限',
+              label: context.t.modules.dbcFaction.fields.parentFactionCap0,
               child: FoxyNumberInput<int>(
                 controller: viewModel.parentFactionCap0Controller,
                 placeholder: 'ParentFactionCap0',
               ),
             ),
             FoxyFormItem(
-              label: '转出声望上限',
+              label: context.t.modules.dbcFaction.fields.parentFactionCap1,
               child: FoxyNumberInput<int>(
                 controller: viewModel.parentFactionCap1Controller,
                 placeholder: 'ParentFactionCap1',
@@ -150,11 +153,12 @@ class DbcFactionView extends StatelessWidget {
     );
   }
 
-  Widget _buildReputationSection() {
+  Widget _buildReputationSection(BuildContext context) {
     return FoxyFormSection(
-      title: '初始声望配置',
+      title: context.t.modules.dbcFaction.titles.initialRevealConfiguration,
       children: [
         _reputationRow(
+          context,
           0,
           raceController: viewModel.reputationRaceMask0Controller,
           classController: viewModel.reputationClassMask0Controller,
@@ -162,6 +166,7 @@ class DbcFactionView extends StatelessWidget {
           flagsController: viewModel.reputationFlags0Controller,
         ),
         _reputationRow(
+          context,
           1,
           raceController: viewModel.reputationRaceMask1Controller,
           classController: viewModel.reputationClassMask1Controller,
@@ -169,6 +174,7 @@ class DbcFactionView extends StatelessWidget {
           flagsController: viewModel.reputationFlags1Controller,
         ),
         _reputationRow(
+          context,
           2,
           raceController: viewModel.reputationRaceMask2Controller,
           classController: viewModel.reputationClassMask2Controller,
@@ -176,6 +182,7 @@ class DbcFactionView extends StatelessWidget {
           flagsController: viewModel.reputationFlags2Controller,
         ),
         _reputationRow(
+          context,
           3,
           raceController: viewModel.reputationRaceMask3Controller,
           classController: viewModel.reputationClassMask3Controller,
@@ -187,6 +194,7 @@ class DbcFactionView extends StatelessWidget {
   }
 
   Widget _reputationRow(
+    BuildContext context,
     int slot, {
     required TextBackedFieldController<int> raceController,
     required TextBackedFieldController<int> classController,
@@ -194,28 +202,28 @@ class DbcFactionView extends StatelessWidget {
     required TextBackedFieldController<int> flagsController,
   }) {
     final raceLabel = switch (slot) {
-      0 => '种族掩码 0',
-      1 => '种族掩码 1',
-      2 => '种族掩码 2',
-      _ => '种族掩码 3',
+      0 => context.t.modules.dbcFaction.raceMask0,
+      1 => context.t.modules.dbcFaction.raceMask1,
+      2 => context.t.modules.dbcFaction.raceMask2,
+      _ => context.t.modules.dbcFaction.raceMask3,
     };
     final classLabel = switch (slot) {
-      0 => '职业掩码 0',
-      1 => '职业掩码 1',
-      2 => '职业掩码 2',
-      _ => '职业掩码 3',
+      0 => context.t.modules.dbcFaction.classMask0,
+      1 => context.t.modules.dbcFaction.classMask1,
+      2 => context.t.modules.dbcFaction.classMask2,
+      _ => context.t.modules.dbcFaction.classMask3,
     };
     final baseLabel = switch (slot) {
-      0 => '基础声望 0',
-      1 => '基础声望 1',
-      2 => '基础声望 2',
-      _ => '基础声望 3',
+      0 => context.t.modules.dbcFaction.value0,
+      1 => context.t.modules.dbcFaction.value1,
+      2 => context.t.modules.dbcFaction.value2,
+      _ => context.t.modules.dbcFaction.value3,
     };
     final flagsLabel = switch (slot) {
-      0 => '声望标志 0',
-      1 => '声望标志 1',
-      2 => '声望标志 2',
-      _ => '声望标志 3',
+      0 => context.t.modules.dbcFaction.value02,
+      1 => context.t.modules.dbcFaction.value12,
+      2 => context.t.modules.dbcFaction.value22,
+      _ => context.t.modules.dbcFaction.value32,
     };
     return FoxyFormRow.detail(
       children: [

@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/page/dungeon_access_template/dungeo
 import 'package:foxy/feature/game_data/world/page/dungeon_access_template/dungeon_access_template_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/dungeon_access_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -35,18 +36,21 @@ class _DungeonAccessTemplateDetailPageState
         final key = viewModel.persistedKey.value;
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.dungeonAccessTemplate.detailLabel,
+          title: RouterMenu.dungeonAccessTemplate.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: entity?.comment,
           child: FoxyTab(
-            tabs: const [Text('基本信息'), Text('准入条件')],
+            tabs: [
+              Text(context.t.common.basicInfo),
+              Text(context.t.tabs.requirements),
+            ],
             contents: [
               DungeonAccessTemplateView(viewModel: viewModel),
               DungeonAccessRequirementView(dungeonAccessId: key ?? 0),
             ],
             disabledIndexes: key == null || key <= 0 ? {1} : {},
-            disabledTooltip: '请先保存基本信息',
+            disabledTooltip: context.t.common.saveFirst,
           ),
         );
       },
@@ -70,7 +74,9 @@ class _DungeonAccessTemplateDetailPageState
       await viewModel.initSignals(key: widget.dungeonAccessTemplateKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }

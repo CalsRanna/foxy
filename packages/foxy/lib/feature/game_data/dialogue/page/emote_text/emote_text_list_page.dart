@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_list_view_
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.emoteText,
   entity: EmoteTextEntity,
-  filters: (id: '编号（ID）', name: '名称（Name）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    name: FoxyDefaults.filtersEmoteTextName,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _EmoteTextListPageState extends State<EmoteTextListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _EmoteTextListPageState extends State<EmoteTextListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,13 +92,16 @@ class _EmoteTextListPageState extends State<EmoteTextListPage>
         rows: emotes,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
-          FoxyTableColumn.flex(label: '名称', cell: (_, item) => Text(item.name)),
+          FoxyTableColumn.flex(
+            label: context.t.common.fields.name,
+            cell: (_, item) => Text(item.name),
+          ),
           FoxyTableColumn.fixed(
-            label: '表情编号',
+            label: context.t.modules.emoteText.columns.emoticons,
             width: 120,
             cell: (_, item) => Text(item.emoteId.toString()),
           ),

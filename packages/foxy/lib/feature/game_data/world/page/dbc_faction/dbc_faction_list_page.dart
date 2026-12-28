@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/world/view_model/dbc_faction_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.dbcFaction,
   entity: DbcFactionEntity,
-  filters: (id: '编号（ID）', name: '名称（Name_lang_zhCN）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    name: FoxyDefaults.filtersItemSetNameLangZhcn,
+  ),
 );
 
 @RoutePage()
@@ -33,11 +38,13 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: _module.filters.name,
+        placeholder: context.t.metadata(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -85,12 +92,12 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '阵营名称',
+            label: context.t.modules.dbcFaction.columns.groupName,
             width: 240,
             cell: (_, item) => Text(
               item.nameLangZhCN.isEmpty ? '-' : item.nameLangZhCN,
@@ -99,7 +106,7 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: '描述',
+            label: context.t.common.fields.description,
             cell: (_, item) => Text(
               item.descriptionLangZhCN.isEmpty ? '-' : item.descriptionLangZhCN,
               maxLines: 1,

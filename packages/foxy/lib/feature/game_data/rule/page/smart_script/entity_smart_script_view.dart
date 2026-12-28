@@ -5,6 +5,8 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
 import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -37,6 +39,9 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
@@ -52,42 +57,45 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
           rows: viewModel.items.value,
           columns: [
             FoxyTableColumn.fixed(
-              label: '序号',
+              label: context.t.modules.smartScript.columns.serialNumber,
               width: 120,
               cell: (_, item) => Text('${item.id} (${item.link})'),
             ),
-            FoxyTableColumn.fixed(
-              label: '事件',
-              width: 180,
-              cell: (_, item) => Text(
-                SmartScriptConstants.eventTypes[item.eventType] ??
-                    item.eventType.toString(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            FoxyTableColumn.fixed(
-              label: '动作',
-              width: 180,
-              cell: (_, item) => Text(
-                SmartScriptConstants.actionTypes[item.actionType] ??
-                    item.actionType.toString(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            FoxyTableColumn.fixed(
-              label: '目标',
-              width: 160,
-              cell: (_, item) => Text(
-                SmartScriptConstants.targetTypes[item.targetType] ??
-                    item.targetType.toString(),
+            FoxyTableColumn.flex(
+              label: context.t.modules.smartScript.columns.events,
+              cell: (context, item) => Text(
+                context.t.definition(
+                  SmartScriptConstants.eventTypes[item.eventType] ??
+                      item.eventType.toString(),
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             FoxyTableColumn.flex(
-              label: '备注',
+              label: context.t.modules.smartScript.columns.actions,
+              cell: (context, item) => Text(
+                context.t.definition(
+                  SmartScriptConstants.actionTypes[item.actionType] ??
+                      item.actionType.toString(),
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            FoxyTableColumn.flex(
+              label: context.t.modules.smartScript.columns.objective,
+              cell: (context, item) => Text(
+                context.t.definition(
+                  SmartScriptConstants.targetTypes[item.targetType] ??
+                      item.targetType.toString(),
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            FoxyTableColumn.flex(
+              label: context.t.modules.smartScript.columns.comment,
               cell: (_, item) => Text(
                 item.comment.isNotEmpty ? item.comment : '-',
                 maxLines: 1,

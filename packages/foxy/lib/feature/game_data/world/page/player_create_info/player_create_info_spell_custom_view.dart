@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/world/view_model/player_create_info_spell
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -37,6 +38,9 @@ class _PlayerCreateInfoSpellCustomViewState
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) => SignalBuilder(
@@ -90,29 +94,29 @@ class _PlayerCreateInfoSpellCustomViewState
       rows: spells,
       columns: [
         FoxyTableColumn.fixed(
-          label: '种族掩码',
+          label: context.t.modules.playerCreateInfo.columns.raceMask,
           width: 120,
-          cell: (_, item) => Text(item.raceMaskLabel),
+          cell: (_, item) => Text(item.raceMaskText(context.t)),
         ),
         FoxyTableColumn.fixed(
-          label: '职业掩码',
+          label: context.t.modules.playerCreateInfo.columns.classMask,
           width: 120,
-          cell: (_, item) => Text(item.classMaskLabel),
+          cell: (_, item) => Text(item.classMaskText(context.t)),
         ),
         FoxyTableColumn.fixed(
-          label: '法术',
+          label: context.t.modules.playerCreateInfo.columns.spell,
           width: 120,
           cell: (_, item) => Text(item.spell.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '法术名称',
+          label: context.t.modules.playerCreateInfo.columns.magicName,
           cell: (_, item) => FoxyIconText(
             iconPath: item.textureFilename,
             name: item.spellName,
           ),
         ),
         FoxyTableColumn.flex(
-          label: '备注',
+          label: context.t.modules.playerCreateInfo.columns.comment,
           cell: (_, item) => Text(item.note.isEmpty ? '-' : item.note),
         ),
       ],
@@ -138,7 +142,9 @@ class _PlayerCreateInfoSpellCustomViewState
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -149,7 +155,9 @@ class _PlayerCreateInfoSpellCustomViewState
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -161,7 +169,9 @@ class _PlayerCreateInfoSpellCustomViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: isEditing ? '编辑自定义法术' : '新增自定义法术',
+        title: isEditing
+            ? context.t.modules.playerCreateInfo.titles.editCustomMagic
+            : context.t.modules.playerCreateInfo.titles.addCustomMagic,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -175,25 +185,25 @@ class _PlayerCreateInfoSpellCustomViewState
             FoxyFormRow.dialog(
               children: [
                 FoxyFormItem(
-                  label: '种族掩码',
+                  label: context.t.modules.playerCreateInfo.fields.raceMask,
                   child: FoxyFlagPicker(
                     controller: viewModel.raceMaskController,
                     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                    title: '种族掩码',
+                    title: context.t.modules.playerCreateInfo.fields.raceMask,
                     placeholder: 'racemask',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '职业掩码',
+                  label: context.t.modules.playerCreateInfo.fields.classMask,
                   child: FoxyFlagPicker(
                     controller: viewModel.classMaskController,
                     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                    title: '职业掩码',
+                    title: context.t.modules.playerCreateInfo.fields.classMask,
                     placeholder: 'classmask',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '法术',
+                  label: context.t.modules.playerCreateInfo.fields.spell,
                   child: FoxyEntityPicker(
                     placeholder: 'Spell',
                     controller: viewModel.spellController,
@@ -205,7 +215,7 @@ class _PlayerCreateInfoSpellCustomViewState
             FoxyFormRow.dialog(
               children: [
                 FoxyFormItem(
-                  label: '备注',
+                  label: context.t.modules.playerCreateInfo.fields.note,
                   child: FoxyStringInput(
                     controller: viewModel.noteController,
                     placeholder: 'Note',

@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/spell/view_model/talent_list_view_model.d
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -16,7 +18,10 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.talent,
   entity: TalentEntity,
-  filters: (id: '编号（ID）', spell: '法术编号或名称（SpellRank0..8）'),
+  filters: (
+    id: FoxyDefaults.filtersBroadcastTextId,
+    spell: FoxyDefaults.filtersTalentSpellrank08,
+  ),
 );
 
 @RoutePage()
@@ -32,11 +37,13 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -60,12 +67,12 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: _module.filters.id,
+        placeholder: context.t.metadata(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.spellController,
-        placeholder: _module.filters.spell,
+        placeholder: context.t.metadata(_module.filters.spell),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -84,12 +91,12 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: context.t.common.fields.entry,
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '天赋页',
+            label: context.t.modules.talent.columns.talentPage,
             width: 160,
             cell: (_, item) => FoxyIconText(
               iconPath: item.tabTextureFilename,
@@ -97,24 +104,24 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '层',
+            label: context.t.modules.talent.columns.layer,
             width: 120,
             cell: (_, item) => Text(item.tierId.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '列',
+            label: context.t.modules.talent.columns.columns,
             width: 120,
             cell: (_, item) => Text(item.columnIndex.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '法术',
+            label: context.t.modules.talent.columns.spell,
             cell: (_, item) => FoxyIconText(
               iconPath: item.textureFilename,
               name: item.displaySpellName,
             ),
           ),
           FoxyTableColumn.flex(
-            label: '法术描述',
+            label: context.t.modules.talent.columns.magicDescription,
             cell: (_, item) => Text(
               item.displaySpellDescription,
               maxLines: 1,

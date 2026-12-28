@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_addon_linked_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -26,7 +27,7 @@ class GameObjectAddonView extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
-              title: '基本信息',
+              title: context.t.common.basicInfo,
               children: [
                 FoxyFormRow.detail(
                   children: [
@@ -38,16 +39,23 @@ class GameObjectAddonView extends StatelessWidget {
                       ),
                     ),
                     FoxyFormItem(
-                      label: '隐形类型',
+                      label:
+                          context.t.modules.gameObject.fields.invisibilityType,
                       child: FoxyEnumPicker<int>(
-                        title: '隐形类型',
+                        title: context
+                            .t
+                            .modules
+                            .gameObject
+                            .fields
+                            .invisibilityType,
                         options: GameObjectConstants.invisibilityTypeOptions,
                         controller: viewModel.invisibilityTypeController,
                         placeholder: 'invisibilityType',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '隐形值',
+                      label:
+                          context.t.modules.gameObject.fields.invisibilityValue,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.invisibilityValueController,
                         placeholder: 'invisibilityValue',
@@ -58,33 +66,37 @@ class GameObjectAddonView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: '父级旋转',
+              title: context.t.modules.gameObject.titles.parentRotate,
               children: [
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: '旋转 X',
+                      label:
+                          context.t.modules.gameObject.fields.parentRotation0,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.parentRotation0Controller,
                         placeholder: 'parent_rotation0',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '旋转 Y',
+                      label:
+                          context.t.modules.gameObject.fields.parentRotation1,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.parentRotation1Controller,
                         placeholder: 'parent_rotation1',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '旋转 Z',
+                      label:
+                          context.t.modules.gameObject.fields.parentRotation2,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.parentRotation2Controller,
                         placeholder: 'parent_rotation2',
                       ),
                     ),
                     FoxyFormItem(
-                      label: '旋转 W',
+                      label:
+                          context.t.modules.gameObject.fields.parentRotation3,
                       child: FoxyNumberInput<double>(
                         controller: viewModel.parentRotation3Controller,
                         placeholder: 'parent_rotation3',

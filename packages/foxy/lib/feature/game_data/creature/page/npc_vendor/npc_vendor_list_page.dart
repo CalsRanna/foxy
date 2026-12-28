@@ -9,6 +9,8 @@ import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_global_lis
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -19,9 +21,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.npcVendor,
   entity: NpcVendorEntity,
   filters: (
-    entry: '生物编号或名称（entry / name）',
-    item: '物品编号或名称（item / name）',
-    extendedCost: '购买条件 ID（ExtendedCost）',
+    entry: FoxyDefaults.filtersNpcVendorEntryName,
+    item: FoxyDefaults.filtersNpcVendorItemName,
+    extendedCost: FoxyDefaults.filtersNpcVendorExtendedcost,
   ),
 );
 
@@ -42,9 +44,12 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: _module.menu.label,
+      title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -68,17 +73,17 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
     return [
       FoxyStringInput(
         controller: viewModel.filterEntryController,
-        placeholder: _module.filters.entry,
+        placeholder: context.t.metadata(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterItemController,
-        placeholder: _module.filters.item,
+        placeholder: context.t.metadata(_module.filters.item),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.filterExtendedCostController,
-        placeholder: _module.filters.extendedCost,
+        placeholder: context.t.metadata(_module.filters.extendedCost),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -96,26 +101,26 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '生物模板 ID',
+            label: context.t.modules.npcVendor.columns.biologicalTemplateId,
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '商人名称',
+            label: context.t.modules.npcVendor.columns.nameOfBusinessman,
             width: 180,
             cell: (_, item) => Text(
               item.displayCreatureName.isEmpty ? '-' : item.displayCreatureName,
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '商品排序',
+            label: context.t.modules.npcVendor.columns.sortingCommodities,
             width: 120,
             cell: (_, item) => Text(item.slot.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '物品或列表',
+            label: context.t.modules.npcVendor.columns.itemOrList,
             cell: (context, item) {
-              if (item.item < 0) return Text(item.displayName);
+              if (item.item < 0) return Text(item.displayNameFor(context.t));
               final color = FoxyTheme.itemQualityColorOf(
                 context,
                 item.itemQuality,
@@ -134,13 +139,16 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '库存上限',
+            label: context.t.modules.npcVendor.columns.inventoryCeiling,
             width: 120,
-            cell: (_, item) =>
-                Text(item.maxcount == 0 ? '无限' : item.maxcount.toString()),
+            cell: (_, item) => Text(
+              item.maxcount == 0
+                  ? context.t.modules.npcVendor.unlimited
+                  : item.maxcount.toString(),
+            ),
           ),
           FoxyTableColumn.fixed(
-            label: '购买条件 ID',
+            label: context.t.modules.npcVendor.columns.conditionsOfPurchaseId,
             width: 120,
             cell: (_, item) => Text(
               item.extendedCost > 0 ? item.extendedCost.toString() : '-',
@@ -162,7 +170,9 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
                   size: FoxyTheme.iconSizeMd,
                 ),
                 onPressed: () => _openCreature(item.entry),
-                child: const Text('打开所属生物模板'),
+                child: Text(
+                  context.t.modules.npcVendor.openTheBioTemplateToWhich,
+                ),
               ),
             ],
           );

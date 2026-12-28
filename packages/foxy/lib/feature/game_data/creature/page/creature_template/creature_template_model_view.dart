@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_template_mod
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -29,6 +30,9 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -64,21 +68,22 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '生物 ID',
+              label: context.t.modules.creatureTemplate.fields.creatureID,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIDController,
                 placeholder: 'CreatureID',
               ),
             ),
             FoxyFormItem(
-              label: '索引',
+              label: context.t.modules.creatureTemplate.fields.idx,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idxController,
                 placeholder: 'Idx',
               ),
             ),
             FoxyFormItem(
-              label: '显示模型',
+              label:
+                  context.t.modules.creatureTemplate.fields.creatureDisplayID,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creatureDisplayInfo,
                 controller: viewModel.creatureDisplayIDController,
@@ -90,21 +95,21 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: '缩放比例',
+              label: context.t.modules.creatureTemplate.fields.displayScale,
               child: FoxyNumberInput<double>(
                 controller: viewModel.displayScaleController,
                 placeholder: 'DisplayScale',
               ),
             ),
             FoxyFormItem(
-              label: '权重概率',
+              label: context.t.modules.creatureTemplate.fields.probability,
               child: FoxyNumberInput<double>(
                 controller: viewModel.probabilityController,
                 placeholder: 'Probability',
               ),
             ),
             FoxyFormItem(
-              label: '验证版本',
+              label: context.t.modules.creatureTemplate.fields.verifiedBuild,
               child: FoxyNumberInput<int>(
                 controller: viewModel.verifiedBuildController,
                 placeholder: 'VerifiedBuild',
@@ -129,17 +134,17 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '索引',
+            label: context.t.modules.creatureTemplate.columns.labelIndex,
             width: 120,
             cell: (_, item) => Text(item.idx.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '显示 ID',
+            label: context.t.modules.creatureTemplate.columns.showId,
             width: 120,
             cell: (_, item) => Text(item.creatureDisplayID.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '模型名称',
+            label: context.t.modules.creatureTemplate.columns.modelName,
             cell: (_, item) => Text(
               item.modelName.isNotEmpty ? item.modelName : '-',
               maxLines: 1,
@@ -147,17 +152,18 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '缩放比例',
+            label: context.t.modules.creatureTemplate.columns.scale,
             width: 120,
             cell: (_, item) => Text(item.displayScale.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '权重概率',
+            label:
+                context.t.modules.creatureTemplate.columns.probabilityOfWeights,
             width: 120,
             cell: (_, item) => Text(item.probability.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '验证版本',
+            label: context.t.modules.creatureTemplate.columns.build,
             width: 120,
             cell: (_, item) => Text(item.verifiedBuild.toString()),
           ),
@@ -197,7 +203,9 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -208,7 +216,9 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
@@ -216,7 +226,7 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '新增外观模型',
+        title: context.t.modules.creatureTemplate.titles.newAppearanceModel,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -232,7 +242,7 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: '编辑外观模型',
+        title: context.t.modules.creatureTemplate.titles.editSkinModel,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

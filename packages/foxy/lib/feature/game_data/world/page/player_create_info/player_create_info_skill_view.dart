@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -33,6 +34,9 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 
   @override
   Widget build(BuildContext context) => SignalBuilder(
@@ -86,20 +90,20 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
       rows: rows,
       columns: [
         FoxyTableColumn.flex(
-          label: '种族掩码',
-          cell: (_, row) => Text(row.raceMaskLabel),
+          label: context.t.modules.playerCreateInfo.columns.raceMask,
+          cell: (_, row) => Text(row.raceMaskText(context.t)),
         ),
         FoxyTableColumn.flex(
-          label: '职业掩码',
-          cell: (_, row) => Text(row.classMaskLabel),
+          label: context.t.modules.playerCreateInfo.columns.classMask,
+          cell: (_, row) => Text(row.classMaskText(context.t)),
         ),
         FoxyTableColumn.fixed(
-          label: '技能',
+          label: context.t.modules.playerCreateInfo.columns.skill,
           width: 120,
           cell: (_, row) => Text(row.skill.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '技能名称',
+          label: context.t.modules.playerCreateInfo.columns.skillsName,
           cell: (_, row) => row.skill <= 0
               ? const Text('-')
               : FoxyIconText(
@@ -108,12 +112,12 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
                 ),
         ),
         FoxyTableColumn.fixed(
-          label: '阶数',
+          label: context.t.modules.playerCreateInfo.columns.order,
           width: 120,
           cell: (_, row) => Text(row.rank.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '备注',
+          label: context.t.modules.playerCreateInfo.columns.comment,
           cell: (_, row) => Text(row.comment.isEmpty ? '-' : row.comment),
         ),
       ],
@@ -139,7 +143,9 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
       return true;
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+        );
       }
       return false;
     }
@@ -150,11 +156,13 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
       await viewModel.create();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.createFailed(FoxyExceptions.describe(error)),
+      );
       return;
     }
     if (!mounted) return;
-    _showDialog('新增技能');
+    _showDialog(context.t.modules.playerCreateInfo.newSkills);
   }
 
   void _showDialog(String title) {
@@ -176,25 +184,25 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
             FoxyFormRow.dialog(
               children: [
                 FoxyFormItem(
-                  label: '种族掩码',
+                  label: context.t.modules.playerCreateInfo.fields.raceMask,
                   child: FoxyFlagPicker(
                     controller: viewModel.raceMaskController,
                     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                    title: '种族掩码',
+                    title: context.t.modules.playerCreateInfo.fields.raceMask,
                     placeholder: 'raceMask',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '职业掩码',
+                  label: context.t.modules.playerCreateInfo.fields.classMask,
                   child: FoxyFlagPicker(
                     controller: viewModel.classMaskController,
                     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                    title: '职业掩码',
+                    title: context.t.modules.playerCreateInfo.fields.classMask,
                     placeholder: 'classMask',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '技能',
+                  label: context.t.modules.playerCreateInfo.fields.skill,
                   child: FoxyEntityPicker(
                     controller: viewModel.skillController,
                     delegate: SpellEntityPickerDelegates.skillLine,
@@ -206,14 +214,14 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
             FoxyFormRow.dialog(
               children: [
                 FoxyFormItem(
-                  label: '阶数',
+                  label: context.t.modules.playerCreateInfo.fields.rank,
                   child: FoxyNumberInput<int>(
                     controller: viewModel.rankController,
                     placeholder: 'rank',
                   ),
                 ),
                 FoxyFormItem(
-                  label: '备注',
+                  label: context.t.modules.playerCreateInfo.fields.comment,
                   child: FoxyStringInput(
                     controller: viewModel.commentController,
                     placeholder: 'comment',
@@ -230,6 +238,6 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
   Future<void> _showEditDialog(BriefPlayerCreateInfoSkillEntity entity) async {
     if (!await _load(entity.key)) return;
     if (!mounted) return;
-    _showDialog('编辑技能');
+    _showDialog(context.t.modules.playerCreateInfo.editorialSkills);
   }
 }

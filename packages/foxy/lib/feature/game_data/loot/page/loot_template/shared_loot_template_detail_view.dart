@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/loot/view_model/loot_template_form.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -29,20 +30,22 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
       onSave: viewModel.persist,
-      child: SignalBuilder(builder: (_) => _buildBody()),
+      child: SignalBuilder(builder: (_) => _buildBody(context)),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
     final entryInput = FoxyFormItem(
-      label: '掉落模板 ID',
+      label: context.t.modules.lootTemplate.fields.entry,
       child: FoxyNumberInput<int>(
         placeholder: 'Entry',
         controller: viewModel.entryController,
       ),
     );
     final itemInput = FoxyFormItem(
-      label: viewModel.hasReference.value ? '引用行标识' : '掉落物品',
+      label: viewModel.hasReference.value
+          ? context.t.modules.lootTemplate.fields.item
+          : context.t.modules.lootTemplate.fields.item2,
       child: viewModel.hasReference.value
           ? FoxyNumberInput<int>(
               placeholder: 'Item',
@@ -55,7 +58,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
             ),
     );
     final referenceInput = FoxyFormItem(
-      label: '引用模板 ID',
+      label: context.t.modules.lootTemplate.fields.reference,
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.referenceLoot,
         placeholder: 'Reference',
@@ -63,53 +66,53 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       ),
     );
     final chanceInput = FoxyFormItem(
-      label: '掉落几率(%)',
+      label: context.t.modules.lootTemplate.fields.chance,
       child: FoxyNumberInput<double>(
         placeholder: 'Chance',
         controller: viewModel.chanceController,
       ),
     );
     final questRequiredInput = FoxyFormItem(
-      label: '需要任务',
+      label: context.t.modules.lootTemplate.fields.questRequired,
       child: FoxyEnumPicker<int>(
-        title: '需要任务',
+        title: context.t.modules.lootTemplate.fields.questRequired,
         controller: viewModel.questRequiredController,
         options: CreatureEnums.booleanOptions,
         placeholder: 'QuestRequired',
       ),
     );
     final lootModeInput = FoxyFormItem(
-      label: '掉落模式',
+      label: context.t.modules.lootTemplate.fields.lootMode,
       child: FoxyFlagPicker(
         placeholder: 'LootMode',
         controller: viewModel.lootModeController,
         flags: CreatureFlags.lootModeFlagOptions,
-        title: '掉落模式',
+        title: context.t.modules.lootTemplate.fields.lootMode,
       ),
     );
     final groupIdInput = FoxyFormItem(
-      label: '组 ID',
+      label: context.t.modules.lootTemplate.fields.groupId,
       child: FoxyNumberInput<int>(
         placeholder: 'GroupId',
         controller: viewModel.groupIdController,
       ),
     );
     final minCountInput = FoxyFormItem(
-      label: '最小数量',
+      label: context.t.modules.lootTemplate.fields.minCount,
       child: FoxyNumberInput<int>(
         placeholder: 'MinCount',
         controller: viewModel.minCountController,
       ),
     );
     final maxCountInput = FoxyFormItem(
-      label: '最大数量',
+      label: context.t.modules.lootTemplate.fields.maxCount,
       child: FoxyNumberInput<int>(
         placeholder: 'MaxCount',
         controller: viewModel.maxCountController,
       ),
     );
     final commentInput = FoxyFormItem(
-      label: '备注',
+      label: context.t.modules.lootTemplate.fields.comment,
       child: FoxyStringInput(
         controller: viewModel.commentController,
         placeholder: 'Comment',
@@ -123,7 +126,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
         spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormSection(
-            title: '基本信息',
+            title: context.t.common.basicInfo,
             children: [
               FoxyFormRow.detail(
                 children: [entryInput, itemInput, referenceInput, chanceInput],
@@ -142,19 +145,21 @@ class SharedLootTemplateDetailView extends StatelessWidget {
   }
 
   static List<FoxyTableColumn<LootTemplateRow<K>>>
-  buildColumns<K extends Object>() {
+  buildColumns<K extends Object>(BuildContext context) {
     return [
       FoxyTableColumn.fixed(
-        label: '模板 ID',
+        label: context.t.modules.lootTemplate.columns.templateId,
         width: 120,
         cell: (_, row) => Text(row.entry.toString()),
       ),
       FoxyTableColumn.flex(
-        label: '物品/行标识',
+        label: context.t.modules.lootTemplate.columns.itemLineMarking,
         cell: (context, row) {
           if (row.reference > 0) {
             return Text(
-              '(R) 引用掉落模板 #${row.reference}',
+              context.t.modules.lootTemplate.rQuoteFallingTemplate(
+                '${row.reference}',
+              ),
               style: TextStyle(
                 color: FoxyTheme.colorsOf(context).mutedForeground,
               ),
@@ -172,23 +177,23 @@ class SharedLootTemplateDetailView extends StatelessWidget {
         },
       ),
       FoxyTableColumn.fixed(
-        label: '引用模板',
+        label: context.t.modules.lootTemplate.columns.referenceTemplates,
         width: 120,
         cell: (_, row) =>
             Text(row.reference > 0 ? row.reference.toString() : '-'),
       ),
       FoxyTableColumn.fixed(
-        label: '几率',
+        label: context.t.modules.lootTemplate.columns.chance,
         width: 120,
         cell: (_, row) => Text('${row.chance.toStringAsFixed(2)}%'),
       ),
       FoxyTableColumn.fixed(
-        label: '组 ID',
+        label: context.t.modules.lootTemplate.columns.groupId,
         width: 120,
         cell: (_, row) => Text(row.groupId.toString()),
       ),
       FoxyTableColumn.fixed(
-        label: '数量范围',
+        label: context.t.modules.lootTemplate.columns.numberRange,
         width: 120,
         cell: (_, row) => Text('${row.minCount} - ${row.maxCount}'),
       ),

@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/item/view_model/glyph_property_detail_vie
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -17,7 +18,7 @@ class GlyphPropertyView extends StatelessWidget {
   Widget build(BuildContext context) {
     /// Basic
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.glyphProperty.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
@@ -26,7 +27,7 @@ class GlyphPropertyView extends StatelessWidget {
 
     /// Property
     final spellIdInput = FoxyFormItem(
-      label: '法术',
+      label: context.t.modules.glyphProperty.fields.spellID,
       child: FoxyEntityPicker(
         placeholder: 'SpellID',
         controller: viewModel.spellIdController,
@@ -34,16 +35,16 @@ class GlyphPropertyView extends StatelessWidget {
       ),
     );
     final glyphSlotFlagsInput = FoxyFormItem(
-      label: '雕文类型',
+      label: context.t.modules.glyphProperty.fields.glyphSlotFlags,
       child: FoxyEnumPicker<int>(
-        title: '雕文类型',
+        title: context.t.modules.glyphProperty.fields.glyphSlotFlags,
         controller: viewModel.glyphSlotFlagsController,
         options: GlyphPropertyConstants.glyphPropertySlotTypeOptions,
         placeholder: 'GlyphSlotFlags',
       ),
     );
     final spellIconIdInput = FoxyFormItem(
-      label: '法术图标',
+      label: context.t.modules.glyphProperty.fields.spellIconID,
       child: FoxyEntityPicker(
         placeholder: 'SpellIconID',
         controller: viewModel.spellIconIdController,
@@ -74,7 +75,12 @@ class GlyphPropertyView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
-          children: [FoxyFormSection(title: '基本信息', children: propertyRows)],
+          children: [
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: propertyRows,
+            ),
+          ],
         ),
       ),
     );

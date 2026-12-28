@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/picker/world_locale_picker_delegate
 import 'package:foxy/feature/game_data/world/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -22,21 +23,21 @@ class AreaTableView extends StatelessWidget {
   Widget build(BuildContext context) {
     /// Basic
     final idInput = FoxyFormItem(
-      label: '编号',
+      label: context.t.modules.areaTable.fields.id,
       child: FoxyNumberInput<int>(
         placeholder: 'ID',
         controller: viewModel.idController,
       ),
     );
     final nameInput = FoxyFormItem(
-      label: '名称',
+      label: context.t.modules.areaTable.fields.name,
       child: SignalBuilder(
         builder: (_) {
           final id = viewModel.persistedKey.value;
           return FoxyLocalePicker(
             entry: id,
             controller: viewModel.nameController,
-            title: '区域名称本地化',
+            title: context.t.modules.areaTable.titles.localizationOfAreaNames,
             placeholder: 'AreaName_lang_zhCN',
             delegate: WorldLocalePickerDelegates.dbcAreaTableAreaName,
             onSaved: viewModel.applyAreaNameLocales,
@@ -45,7 +46,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final continentIdInput = FoxyFormItem(
-      label: '地图',
+      label: context.t.modules.areaTable.fields.continentID,
       child: FoxyEntityPicker(
         placeholder: 'ContinentID',
         controller: viewModel.continentIdController,
@@ -53,7 +54,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final parentAreaIdInput = FoxyFormItem(
-      label: '父级区域',
+      label: context.t.modules.areaTable.fields.parentAreaID,
       child: FoxyEntityPicker(
         placeholder: 'ParentAreaID',
         controller: viewModel.parentAreaIdController,
@@ -61,39 +62,39 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final areaBitInput = FoxyFormItem(
-      label: '探索位索引',
+      label: context.t.modules.areaTable.fields.areaBit,
       child: FoxyNumberInput<int>(
         placeholder: 'AreaBit',
         controller: viewModel.areaBitController,
       ),
     );
     final flagsInput = FoxyFormItem(
-      label: '区域标志',
+      label: context.t.modules.areaTable.fields.flags,
       child: FoxyFlagPicker(
         placeholder: 'Flags',
         controller: viewModel.flagsController,
         flags: AreaTableConstants.areaFlagOptions,
-        title: '区域标志',
+        title: context.t.modules.areaTable.fields.flags,
       ),
     );
     final factionGroupMaskInput = FoxyFormItem(
-      label: '区域阵营',
+      label: context.t.modules.areaTable.fields.factionGroupMask,
       child: FoxyEnumPicker<int>(
-        title: '区域阵营',
+        title: context.t.modules.areaTable.fields.factionGroupMask,
         controller: viewModel.factionGroupMaskController,
         options: AreaTableConstants.areaTeamOptions,
         placeholder: 'FactionGroupMask',
       ),
     );
     final explorationLevelInput = FoxyFormItem(
-      label: '探索等级',
+      label: context.t.modules.areaTable.fields.explorationLevel,
       child: FoxyNumberInput<int>(
         placeholder: 'ExplorationLevel',
         controller: viewModel.explorationLevelController,
       ),
     );
     final areaNameLangFlagsInput = FoxyFormItem(
-      label: '名称语言标志',
+      label: context.t.modules.areaTable.fields.areaNamelangFlags,
       child: FoxyNumberInput<int>(
         placeholder: 'AreaName_lang_Flags',
         controller: viewModel.areaNameLangFlagsController,
@@ -102,14 +103,14 @@ class AreaTableView extends StatelessWidget {
 
     /// Sound
     final ambientMultiplierInput = FoxyFormItem(
-      label: '环境系数',
+      label: context.t.modules.areaTable.fields.ambientmultiplier,
       child: FoxyNumberInput<double>(
         placeholder: 'Ambient_multiplier',
         controller: viewModel.ambientMultiplierController,
       ),
     );
     final ambienceIdInput = FoxyFormItem(
-      label: '环境声音',
+      label: context.t.modules.areaTable.fields.ambienceID,
       child: FoxyEntityPicker(
         placeholder: 'AmbienceID',
         controller: viewModel.ambienceIdController,
@@ -117,7 +118,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final zoneMusicInput = FoxyFormItem(
-      label: '区域音乐',
+      label: context.t.modules.areaTable.fields.zoneMusic,
       child: FoxyEntityPicker(
         placeholder: 'ZoneMusic',
         controller: viewModel.zoneMusicController,
@@ -125,7 +126,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final introSoundInput = FoxyFormItem(
-      label: '进入音乐',
+      label: context.t.modules.areaTable.fields.introSound,
       child: FoxyEntityPicker(
         placeholder: 'IntroSound',
         controller: viewModel.introSoundController,
@@ -133,7 +134,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final soundProviderPrefInput = FoxyFormItem(
-      label: '声音偏好',
+      label: context.t.modules.areaTable.fields.soundProviderPref,
       child: FoxyEntityPicker(
         placeholder: 'SoundProviderPref',
         controller: viewModel.soundProviderPrefController,
@@ -141,7 +142,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final soundProviderPrefUnderwaterInput = FoxyFormItem(
-      label: '水下声音偏好',
+      label: context.t.modules.areaTable.fields.soundProviderPrefUnderwater,
       child: FoxyEntityPicker(
         placeholder: 'SoundProviderPrefUnderwater',
         controller: viewModel.soundProviderPrefUnderwaterController,
@@ -149,7 +150,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final lightIdInput = FoxyFormItem(
-      label: '光照',
+      label: context.t.modules.areaTable.fields.lightID,
       child: FoxyEntityPicker(
         placeholder: 'LightID',
         controller: viewModel.lightIdController,
@@ -157,7 +158,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final minElevationInput = FoxyFormItem(
-      label: '最低海拔',
+      label: context.t.modules.areaTable.fields.minElevation,
       child: FoxyNumberInput<double>(
         placeholder: 'MinElevation',
         controller: viewModel.minElevationController,
@@ -166,7 +167,7 @@ class AreaTableView extends StatelessWidget {
 
     /// Liquid
     final liquidTypeId0Input = FoxyFormItem(
-      label: '水覆盖',
+      label: context.t.modules.areaTable.fields.liquidTypeID0,
       child: FoxyEntityPicker(
         placeholder: 'LiquidTypeID0',
         controller: viewModel.liquidTypeId0Controller,
@@ -174,7 +175,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final liquidTypeId1Input = FoxyFormItem(
-      label: '海洋覆盖',
+      label: context.t.modules.areaTable.fields.liquidTypeID1,
       child: FoxyEntityPicker(
         placeholder: 'LiquidTypeID1',
         controller: viewModel.liquidTypeId1Controller,
@@ -182,7 +183,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final liquidTypeId2Input = FoxyFormItem(
-      label: '岩浆覆盖',
+      label: context.t.modules.areaTable.fields.liquidTypeID2,
       child: FoxyEntityPicker(
         placeholder: 'LiquidTypeID2',
         controller: viewModel.liquidTypeId2Controller,
@@ -190,7 +191,7 @@ class AreaTableView extends StatelessWidget {
       ),
     );
     final liquidTypeId3Input = FoxyFormItem(
-      label: '软泥覆盖',
+      label: context.t.modules.areaTable.fields.liquidTypeID3,
       child: FoxyEntityPicker(
         placeholder: 'LiquidTypeID3',
         controller: viewModel.liquidTypeId3Controller,
@@ -258,9 +259,18 @@ class AreaTableView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxyTheme.spacingLg,
           children: [
-            FoxyFormSection(title: '基本信息', children: basicRows),
-            FoxyFormSection(title: '环境与音效', children: soundRows),
-            FoxyFormSection(title: '液体类型', children: liquidRows),
+            FoxyFormSection(
+              title: context.t.common.basicInfo,
+              children: basicRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.areaTable.titles.environmentAndSound,
+              children: soundRows,
+            ),
+            FoxyFormSection(
+              title: context.t.modules.areaTable.titles.liquidType,
+              children: liquidRows,
+            ),
           ],
         ),
       ),

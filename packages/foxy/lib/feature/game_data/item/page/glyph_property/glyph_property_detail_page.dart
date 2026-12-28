@@ -4,6 +4,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/glyph_property/glyph_property_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/glyph_property_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -29,11 +30,11 @@ class _GlyphPropertyDetailPageState extends State<GlyphPropertyDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: RouterMenu.glyphProperty.detailLabel,
+          title: RouterMenu.glyphProperty.detailTitle(context.t),
           persistedKey: key,
           recordKey: key == null ? null : '#$key',
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
+            tabs: [Text(context.t.common.basicInfo)],
             contents: [GlyphPropertyView(viewModel: viewModel)],
           ),
         );
@@ -58,7 +59,9 @@ class _GlyphPropertyDetailPageState extends State<GlyphPropertyDetailPage> {
       await viewModel.initSignals(key: widget.glyphPropertyKey);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 }
