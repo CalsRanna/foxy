@@ -61,15 +61,15 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 
 新增模块按[模块开发流程](module-workflow.md)完成代码生成与测试，并通过 [`./check.sh`](../check.sh) 检查。
 
-#### v1.5.4 · 服主可用性补丁
+#### v1.5.4 · 服主可用性补丁（已实现）
 
 面向新手服主（一键端场景）的可用性补丁：看得懂字段、连得上库、导出后知道下一步做什么。不引入新的数据表模块。
 
 | 交付 | 验收场景 |
 | --- | --- |
-| **表单字段中文说明** | 把 `@FoxyFieldMeaning` 语义从 `GameDataFieldSemantics` 渲染为表单字段旁的说明气泡，覆盖世界库与 DBC 表单；悬停或点击可见，未标注语义的字段不显示空气泡，文案只取自既有语义、不新增硬编码映射 |
-| **MariaDB 兼容与迁移幂等** | `foxy.migrations` 已存在时校验版本并续跑，不再报 `Table 'foxy.migrations' already exists`；README 数据库要求写明支持 MySQL 5.7 / 8.x 与 MariaDB 10.x |
-| **服主上手路径与 GitHub Pages 单页入口** | README 增补「我有一键端」独立小节（客户端在哪个盘、MySQL 账号怎么填、连哪个库、连上后第一件事与导出后生效顺序），现有开发者路径保留不动；GitHub Pages 单页官网提供下载入口、截图、SHA-256 校验值与更新日志，仓库 homepage 指向该页面。网盘与 QQ 群按 2026-12-23 决策③暂不纳入 |
+| **表单字段中文说明** | 基于统一语义 `@FoxyFieldMeaning`（含可选 `description` 与 `negativeMeaning` / `specialValues` / `conditional` / `unused`）在表单字段标签下渲染细虚线，悬停或点击弹出说明卡片；覆盖核心 4 张主表及 P0 / P1 共 49 张高频表（366 个字段），普通选择器与无说明字段不显示多余提示，说明同时供博学者 `describe_table` 复用 |
+| **MariaDB 兼容、迁移幂等与友好报错** | `foxy.migrations` 已存在时校验版本并续跑，不再报 `Table 'foxy.migrations' already exists`；MySQL 缺列（`1054`）/ 缺表（`1146`）映射为中文错误提示；README 数据库要求写明支持 MySQL 5.7 / 8.x 与 MariaDB 10.x |
+| **服主上手路径与 GitHub Pages 单页入口** | README 增补「我有一键端」独立小节（客户端在哪个盘、MySQL 账号怎么填、连哪个库、连上后第一件事与导出后生效顺序），现有开发者路径保留不动；GitHub Pages 单页官网提供下载入口、功能概览与更新日志，仓库 homepage 指向该页面。网盘与 QQ 群按 2026-12-23 决策③暂不纳入 |
 
 ---
 
@@ -137,7 +137,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 | --- | --- |
 | **全量中英双语（`zh_CN` / `en_US`）** | 基于 `v1.6` 铺设的 ARB 骨架，完成全部存量页面、表单、表显示名、错误提示、体检报告、`@FoxyFieldMeaning`、`foxy_game` 游戏语义与博学者系统提示的双语化；中英两种语言等权，切换 `en_US` 后核心路径无残留中文硬编码 |
 | **跨平台发行流水线** | 扩展 `.github/workflows/release.yml` 产出 Windows ZIP、macOS DMG/ZIP 与 Linux tar.gz，三端验证启动、建连、体检与导出流程 |
-| **社区门面与文档体系** | 中英双主 `README.md` 与 `README_zh.md`，两种语言等权（不设英文主、中文副）；补充高质量截图/动图、操作指南与示例项目，对接 AzerothCore 官方 Wiki 与开源社区；中文分发以 GitHub Pages 单页官网为入口（下载入口、截图、SHA-256 校验值与更新日志），网盘与 QQ 群暂不纳入；新增 issue 模板（操作系统、端来源、核心版本、`data/error.log`）、PR 模板与 `CONTRIBUTING.md`；Nightly 每日构建对普通用户折叠降级，下载区默认只展示稳定版 |
+| **社区门面与文档体系** | 中英双主 `README.md` 与 `README_zh.md`，两种语言等权（不设英文主、中文副）；补充高质量截图/动图、操作指南与示例项目，对接 AzerothCore 官方 Wiki 与开源社区；中文分发以 GitHub Pages 单页官网为入口（下载入口、功能概览与更新日志），网盘与 QQ 群暂不纳入；新增 issue 模板（操作系统、端来源、核心版本、`data/error.log`）、PR 模板与 `CONTRIBUTING.md`；Nightly 每日构建对普通用户折叠降级，下载区默认只展示稳定版 |
 
 ---
 
