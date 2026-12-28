@@ -7,7 +7,7 @@ class Migration202608090000 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '专业技能',
         'description': '管理专业技能的定义，配置技能名称、描述与图标的多语言文本，并维护专业技能关联的职业法术能力列表。',

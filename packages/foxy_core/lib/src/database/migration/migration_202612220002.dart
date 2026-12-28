@@ -7,7 +7,7 @@ class Migration202612220002 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '游戏对象实例',
         'description': '按游戏对象模板 ID 查找刷新点，编辑坐标、旋转、刷新时间与附加属性。',

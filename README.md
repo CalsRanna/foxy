@@ -111,7 +111,7 @@ packages/foxy/lib/
 
 - Flutter 3.47.x stable 与 Dart SDK `^3.13.0`。CI 使用 Flutter 3.47.8。
 - macOS 端构建需 macOS 12.0+(Flutter 3.47 与 file_selector_macos 0.9.5+2 起要求)与 Xcode,原生插件统一使用 Swift Package Manager,无需安装 CocoaPods
-- MySQL 5.7+ / 8.x（建议 utf8mb4，账号需有权限创建和迁移对应渠道的 Foxy 元数据库）
+- MySQL 5.7 / 8.x 或 MariaDB 10.x（建议 utf8mb4，账号需有权限创建和迁移对应渠道的 Foxy 元数据库）
 
 ### Docker 准备本地数据库与 DBC
 

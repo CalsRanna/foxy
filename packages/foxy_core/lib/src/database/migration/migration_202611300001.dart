@@ -7,7 +7,7 @@ class Migration202611300001 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '随机属性',
         'description':

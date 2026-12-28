@@ -7,7 +7,7 @@ class Migration202604260001 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '生物',
         'description': 'NPC 与怪物的模板定义，控制生物的外观、属性、战斗数值和行为模式。',

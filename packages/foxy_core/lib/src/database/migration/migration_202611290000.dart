@@ -7,7 +7,7 @@ class Migration202611290000 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '训练师',
         'description': '管理独立的训练师模板与本地化问候语，维护训练师教授的技能列表，供生物通过默认训练师关联复用。',

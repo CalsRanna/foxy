@@ -7,7 +7,7 @@ class Migration202611300004 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '节日',
         'description': '管理 Holidays.dbc 客户端日历节日配置，维护阶段时长、触发日期编码与日历纹理。',

@@ -88,12 +88,12 @@ void main() {
     () async {
       final schemata = await Database.instance.laconic
           .table('information_schema.schemata')
-          .select(['default_collation_name'])
+          .select(['default_collation_name as collation'])
           .where('schema_name', Database.foxySchema)
           .get();
       expect(schemata, hasLength(1), reason: 'MigrationRunner 应已建库 foxy');
       expect(
-        schemata.first.toMap()['DEFAULT_COLLATION_NAME'] as String,
+        schemata.first.toMap()['collation'] as String,
         startsWith('utf8mb4'),
       );
 

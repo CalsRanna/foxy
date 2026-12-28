@@ -7,7 +7,7 @@ class Migration202604270000 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '关联掉落',
         'description': '定义参考掉落模板，用于配置生物或物体的掉落列表，包括掉落物品、几率、数量范围和任务要求。',

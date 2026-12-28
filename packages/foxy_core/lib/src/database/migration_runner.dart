@@ -55,6 +55,37 @@ class MigrationRunner {
     }
   }
 
+  Future<void> _ensureMigrationsTable() async {
+    final tableCount = await laconic
+        .table('information_schema.tables')
+        .where('table_schema', Database.foxySchema)
+        .where('table_name', 'migrations')
+        .where('table_type', 'BASE TABLE')
+        .count();
+    if (tableCount == 0) {
+      await laconic.statement(
+        'create table if not exists foxy.migrations ('
+        'name varchar(191) not null primary key, '
+        'applied_at timestamp default current_timestamp'
+        ') default charset=utf8mb4 collate=utf8mb4_unicode_ci',
+      );
+      return;
+    }
+
+    final nameColumnCount = await laconic
+        .table('information_schema.columns')
+        .where('table_schema', Database.foxySchema)
+        .where('table_name', 'migrations')
+        .where('column_name', 'name')
+        .count();
+    if (nameColumnCount == 0) {
+      throw StateError(
+        'Incompatible ${Database.foxySchema}.migrations table: '
+        'missing required "name" column.',
+      );
+    }
+  }
+
   /// Unifies the foxy database and all its tables to utf8mb4 (idempotent,
   /// run on every startup).
   ///
@@ -87,6 +118,7 @@ class MigrationRunner {
         .table('information_schema.tables')
         .select(['table_name as name'])
         .where('table_schema', Database.foxySchema)
+        .where('table_type', 'BASE TABLE')
         .whereNotLike('table_collation', 'utf8mb4%')
         .get();
     for (final row in rows) {
@@ -108,12 +140,7 @@ class MigrationRunner {
       'create database if not exists ${Database.foxySchema} '
       'character set utf8mb4 collate utf8mb4_unicode_ci',
     );
-    await laconic.statement(
-      'create table if not exists foxy.migrations ('
-      'name varchar(200) not null primary key, '
-      'applied_at timestamp default current_timestamp'
-      ') default charset=utf8mb4 collate=utf8mb4_unicode_ci',
-    );
+    await _ensureMigrationsTable();
     // Legacy self-healing: databases created before this fix may already
     // be latin1/utf8 (non-mb4). This must run before migrations — the
     // non-ASCII-inserting migrations come first in the list and would
@@ -155,13 +182,52 @@ class MigrationRunner {
       Migration202612250000(),
     ];
 
+    final knownNames = {for (final migration in migrations) migration.name};
+    final unknownVersions = applied.difference(knownNames);
+    if (unknownVersions.isNotEmpty) {
+      LoggerUtil.instance.w(
+        'Found unrecognized migration versions in '
+        '${Database.foxySchema}.migrations: '
+        '${(unknownVersions.toList()..sort()).join(', ')}',
+      );
+    }
+
     for (final migration in migrations) {
       if (applied.contains(migration.name)) continue;
 
       await migration.migrate(laconic);
-      await laconic.table('foxy.migrations').insert([
+      await laconic.table('foxy.migrations').insertOrIgnore([
         {'name': migration.name},
       ]);
     }
+  }
+
+  /// Inserts seed rows into `foxy.features` only for `router_menu` values
+  /// that do not already exist, keeping seed migrations idempotent on retries
+  /// or resumed upgrades.
+  static Future<void> insertFeaturesIfMissing(
+    Laconic laconic,
+    List<Map<String, Object?>> rows,
+  ) async {
+    if (rows.isEmpty) return;
+    final routerMenus = [
+      for (final row in rows)
+        if (row['router_menu'] case final String menu) menu,
+    ];
+    final Set<String> existing = routerMenus.isEmpty
+        ? const <String>{}
+        : (await laconic
+                      .table('foxy.features')
+                      .whereIn('router_menu', routerMenus)
+                      .pluck('router_menu')
+                  as List<dynamic>)
+              .whereType<String>()
+              .toSet();
+    final missing = [
+      for (final row in rows)
+        if (!existing.contains(row['router_menu'])) row,
+    ];
+    if (missing.isEmpty) return;
+    await laconic.table('foxy.features').insert(missing);
   }
 }

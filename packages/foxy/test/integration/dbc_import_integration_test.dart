@@ -71,10 +71,10 @@ void main() {
   Future<List<String>> foxyTables() async {
     final rows = await Database.instance.laconic
         .table('information_schema.tables')
-        .select(['table_name'])
+        .select(['table_name as name'])
         .where('table_schema', Database.foxySchema)
         .get();
-    return rows.map((row) => row.toMap()['TABLE_NAME'] as String).toList();
+    return rows.map((row) => row.toMap()['name'] as String).toList();
   }
 
   /// A rejected import must leave the live table untouched and must not leave

@@ -55,6 +55,7 @@ void main() {
           'migration_202612220001',
           'migration_202612220002',
           'migration_202612220003',
+          'migration_202612250000',
         ]),
       );
     });
@@ -171,6 +172,84 @@ void main() {
         expect(driver.appliedMigrations, orderedEquals(versions));
       },
     );
+
+    test('Existing foxy.migrations table skips table creation and resumes unapplied versions', () async {
+      final preApplied = versions.take(4).toList();
+      final driver = _FakeDriver(
+        migrationsTableExists: true,
+        initialAppliedMigrations: preApplied,
+      );
+      await MigrationRunner(Laconic(driver)).run();
+
+      expect(
+        driver.sqlLog.where(
+          (sql) =>
+              sql.toLowerCase().contains('create table') &&
+              sql.toLowerCase().contains('migrations'),
+        ),
+        isEmpty,
+      );
+      expect(driver.appliedMigrations, orderedEquals(versions));
+    });
+
+    test(
+      'Existing foxy.migrations table without the name column fails fast',
+      () async {
+        final driver = _FakeDriver(
+          migrationsTableExists: true,
+          migrationsHasNameColumn: false,
+        );
+
+        await expectLater(
+          MigrationRunner(Laconic(driver)).run(),
+          throwsStateError,
+        );
+        expect(driver.appliedMigrations, isEmpty);
+      },
+    );
+
+    test('Unknown future versions in foxy.migrations are preserved while pending versions resume', () async {
+      const futureVersion = 'migration_209901010000';
+      final driver = _FakeDriver(
+        migrationsTableExists: true,
+        initialAppliedMigrations: [versions.first, futureVersion],
+      );
+      await MigrationRunner(Laconic(driver)).run();
+
+      expect(driver.appliedMigrations, contains(futureVersion));
+      expect(driver.appliedMigrations, containsAll(versions));
+      expect(
+        driver.appliedMigrations.where((name) => name == versions.first),
+        hasLength(1),
+      );
+    });
+
+    test('Seed migrations skip existing router_menu rows and unique index migration removes duplicates', () async {
+      final driver = _FakeDriver(
+        migrationsTableExists: true,
+        initialAppliedMigrations: ['migration_202604260000'],
+        existingFeatureRows: [
+          {'id': 1, 'router_menu': 'creatureTemplate'},
+          {'id': 2, 'router_menu': 'itemTemplate'},
+          {'id': 3, 'router_menu': 'itemTemplate'},
+        ],
+      );
+      await MigrationRunner(Laconic(driver)).run();
+
+      final featureMenus = driver.existingFeatureRows
+          .map((row) => row['router_menu'])
+          .toList();
+      expect(
+        featureMenus.where((menu) => menu == 'creatureTemplate'),
+        hasLength(1),
+      );
+      expect(
+        featureMenus.where((menu) => menu == 'itemTemplate'),
+        hasLength(1),
+      );
+      expect(driver.deletedFeatureIds, [3]);
+      expect(driver.appliedMigrations, orderedEquals(versions));
+    });
   });
 }
 
@@ -185,17 +264,36 @@ final class _FakeDriver implements DatabaseDriver {
   /// exists.
   final bool hasEntityIdColumn;
 
+  /// Simulates whether `foxy.migrations` already exists before startup.
+  bool migrationsTableExists;
+
+  /// Simulates whether an existing `foxy.migrations` table contains `name`.
+  final bool migrationsHasNameColumn;
+
   /// Simulates the legacy non-utf8mb4 table list scanned by the bootstrap
   /// _ensureUtf8mb4.
   final List<String> latin1Tables;
+
   final sqlLog = <String>[];
   final appliedMigrations = <String>[];
+  final existingFeatureRows = <Map<String, Object?>>[];
+  final deletedFeatureIds = <Object?>[];
+  int _nextFeatureId = 100;
 
   _FakeDriver({
     this.failOnSql,
     this.hasEntityIdColumn = false,
+    this.migrationsTableExists = false,
+    this.migrationsHasNameColumn = true,
     this.latin1Tables = const [],
-  });
+    List<String> initialAppliedMigrations = const [],
+    List<Map<String, Object?>> existingFeatureRows = const [],
+  }) {
+    appliedMigrations.addAll(initialAppliedMigrations);
+    this.existingFeatureRows.addAll([
+      for (final row in existingFeatureRows) Map<String, Object?>.of(row),
+    ]);
+  }
 
   @override
   Future<int> affectingStatement(
@@ -204,7 +302,7 @@ final class _FakeDriver implements DatabaseDriver {
   ]) async {
     sqlLog.add(sql);
     _maybeFail(sql);
-    _recordInsert(sql, params);
+    _recordWrite(sql, params);
     return 1;
   }
 
@@ -218,6 +316,7 @@ final class _FakeDriver implements DatabaseDriver {
   ]) async {
     sqlLog.add(sql);
     _maybeFail(sql);
+    _recordWrite(sql, params);
     return 1;
   }
 
@@ -228,15 +327,9 @@ final class _FakeDriver implements DatabaseDriver {
   ]) async {
     sqlLog.add(sql);
     _maybeFail(sql);
-    if (sql.contains('migrations')) {
-      // Applied-migration list: pluck fetches all names in one call.
-      return [
-        for (final name in appliedMigrations)
-          LaconicResult.fromMap({'name': name}),
-      ];
-    }
-    if (sql.contains('information_schema')) {
-      if (sql.contains('schemata')) {
+    final lower = sql.toLowerCase();
+    if (lower.contains('information_schema')) {
+      if (lower.contains('schemata')) {
         // SCHEMATA probe: legacy non-utf8mb4 tables mean the database still
         // defaults to latin1; otherwise it is already utf8mb4. Result keys
         // follow the query aliases, not the server's information_schema
@@ -249,7 +342,7 @@ final class _FakeDriver implements DatabaseDriver {
           }),
         ];
       }
-      if (sql.contains('table_collation')) {
+      if (lower.contains('table_collation')) {
         // The bootstrap _ensureUtf8mb4 table scan (filter pushed into SQL):
         // only legacy non-utf8mb4 tables are returned.
         return [
@@ -257,17 +350,54 @@ final class _FakeDriver implements DatabaseDriver {
             LaconicResult.fromMap({'name': table}),
         ];
       }
+      if (lower.contains('information_schema.tables') &&
+          params.contains('migrations')) {
+        return [
+          LaconicResult.fromMap({'aggregate': migrationsTableExists ? 1 : 0}),
+        ];
+      }
+      if (lower.contains('information_schema.columns') &&
+          params.contains('migrations') &&
+          params.contains('name')) {
+        return [
+          LaconicResult.fromMap({
+            'aggregate': migrationsTableExists && migrationsHasNameColumn
+                ? 1
+                : 0,
+          }),
+        ];
+      }
       // The columns probe (202607190000) follows config; the tables probe
       // (202608030000) always returns "table missing" → the migration
       // idles.
       final count =
-          sql.contains('columns') &&
+          lower.contains('columns') &&
               params.contains('entity_id') &&
               hasEntityIdColumn
           ? 1
           : 0;
       return [
         LaconicResult.fromMap({'aggregate': count}),
+      ];
+    }
+    if (lower.contains('foxy.migrations')) {
+      // Applied-migration list: pluck fetches all names in one call.
+      return [
+        for (final name in appliedMigrations)
+          LaconicResult.fromMap({'name': name}),
+      ];
+    }
+    if (lower.contains('foxy.features')) {
+      if (lower.contains('router_menu in')) {
+        final requested = params.toSet();
+        return [
+          for (final row in existingFeatureRows)
+            if (requested.contains(row['router_menu']))
+              LaconicResult.fromMap({'router_menu': row['router_menu']}),
+        ];
+      }
+      return [
+        for (final row in existingFeatureRows) LaconicResult.fromMap(row),
       ];
     }
     return const [];
@@ -277,7 +407,7 @@ final class _FakeDriver implements DatabaseDriver {
   Future<void> statement(String sql, [List<Object?> params = const []]) async {
     sqlLog.add(sql);
     _maybeFail(sql);
-    _recordInsert(sql, params);
+    _recordWrite(sql, params);
   }
 
   @override
@@ -289,12 +419,57 @@ final class _FakeDriver implements DatabaseDriver {
     }
   }
 
-  /// laconic routes inserts without auto-increment columns through
-  /// [statement]; both paths are recorded.
-  void _recordInsert(String sql, List<Object?> params) {
-    if (sql.toLowerCase().contains('migrations') &&
-        sql.toLowerCase().contains('insert')) {
-      appliedMigrations.add(params.first.toString());
+  /// Records writes against `foxy.migrations` and `foxy.features` so tests
+  /// can assert resume, deduplication, and idempotency behavior.
+  void _recordWrite(String sql, List<Object?> params) {
+    final lower = sql.toLowerCase();
+    if (lower.contains('create table') && lower.contains('migrations')) {
+      migrationsTableExists = true;
+      return;
+    }
+    if (lower.contains('migrations') && lower.contains('insert')) {
+      final version = params.first.toString();
+      if (!lower.contains('insert ignore') ||
+          !appliedMigrations.contains(version)) {
+        appliedMigrations.add(version);
+      }
+      return;
+    }
+    if (lower.contains('insert into foxy.features')) {
+      final columnsMatch = RegExp(
+        r'insert into foxy\.features \(([^)]+)\)',
+        caseSensitive: false,
+      ).firstMatch(sql);
+      if (columnsMatch != null) {
+        final columns = columnsMatch[1]!
+            .split(',')
+            .map((column) => column.trim())
+            .toList();
+        final menuIndex = columns.indexOf('router_menu');
+        if (menuIndex >= 0 && columns.isNotEmpty) {
+          for (
+            var offset = 0;
+            offset + columns.length <= params.length;
+            offset += columns.length
+          ) {
+            existingFeatureRows.add({
+              'id': _nextFeatureId++,
+              'router_menu': params[offset + menuIndex],
+            });
+          }
+        }
+      }
+      return;
+    }
+    if (lower.contains('delete from foxy.features')) {
+      if (lower.contains('id in')) {
+        deletedFeatureIds.addAll(params);
+        existingFeatureRows.removeWhere((row) => params.contains(row['id']));
+      } else if (lower.contains('router_menu =')) {
+        existingFeatureRows.removeWhere(
+          (row) => params.contains(row['router_menu']),
+        );
+      }
     }
   }
 }

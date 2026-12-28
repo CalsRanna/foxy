@@ -7,7 +7,7 @@ class Migration202605010000 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '成就',
         'description': '管理成就系统的完整定义，包括成就标题、描述、奖励文本、分类和图标等配置信息。',

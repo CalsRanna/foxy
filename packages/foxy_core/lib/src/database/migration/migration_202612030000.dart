@@ -14,7 +14,7 @@ class Migration202612030000 implements Migration {
         .where('router_menu', 'emoteTextData')
         .delete();
 
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': 'NPC 商人',
         'description': '按生物、物品或扩展价格全局检索与维护 npc_vendor 售卖列表，并可直达所属生物。',

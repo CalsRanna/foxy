@@ -7,7 +7,7 @@ class Migration202611300003 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '阵营',
         'description': '管理 Faction.dbc 阵营声望体系，配置种族/职业初始声望、声望标志与父阵营联动。',

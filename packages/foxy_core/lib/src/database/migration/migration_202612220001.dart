@@ -7,7 +7,7 @@ class Migration202612220001 implements Migration {
 
   @override
   Future<void> migrate(Laconic laconic) async {
-    await laconic.table('foxy.features').insert([
+    await MigrationRunner.insertFeaturesIfMissing(laconic, [
       {
         'name': '生物实例',
         'description': '按 GUID、模板、地图或区域查找生物刷新点，编辑坐标、刷新时间与附加属性。',
