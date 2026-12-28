@@ -15,6 +15,8 @@ void main() {
     defineReflectiveTests(LayerDependencyPickerDelegateTest);
     defineReflectiveTests(LayerDependencyPlatformTest);
     defineReflectiveTests(LayerDependencySharedTest);
+    defineReflectiveTests(LayerDependencyL10nImportTest);
+    defineReflectiveTests(LayerDependencyL10nRoleTest);
     defineReflectiveTests(LayerDependencyGameDataTest);
   });
 }
@@ -180,6 +182,67 @@ import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dar
 export 'package:foxy/feature/game_data_tools/model/report.dart';
 ''',
       [lint(0, 64), error(_uriDoesNotExist(), 7, 56)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyL10nImportTest extends AnalysisRuleTest {
+  @override
+  String get testFileName =>
+      'feature/shell/page/component/feedback_dialog.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_allowedL10nImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 61)],
+    );
+  }
+
+  void test_storageImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/shell/storage/agent_session_store.dart';
+''',
+      [lint(0, 69), error(_uriDoesNotExist(), 7, 61)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyL10nRoleTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'shared/l10n/l10n_strings.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_allowedL10nImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 61)],
+    );
+  }
+
+  void test_sharedUiImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+''',
+      [lint(0, 56), error(_uriDoesNotExist(), 7, 48)],
     );
   }
 }

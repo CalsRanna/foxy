@@ -66,6 +66,7 @@ String? foxyRoleOf(String path) {
     if (segments.length >= 3) {
       return switch (segments[1]) {
         'form' => 'shared/form',
+        'l10n' => 'shared/l10n',
         'platform' => 'shared/platform',
         'state' => 'shared/state',
         'ui' => 'shared/ui',
