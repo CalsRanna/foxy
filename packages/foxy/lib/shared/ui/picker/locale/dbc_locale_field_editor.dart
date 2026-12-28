@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -35,7 +36,7 @@ class DbcLocaleFieldEditor extends StatefulWidget {
   /// load failure.
   static Future<List<DbcLocaleFieldValue>?> show(
     BuildContext context, {
-    required String title,
+    required String Function() title,
     required int entry,
     required DbcLocaleFieldDefinition field,
     required Future<List<DbcLocaleFieldValue>> Function() onLoad,
@@ -51,18 +52,23 @@ class DbcLocaleFieldEditor extends StatefulWidget {
         stackTrace: s,
       );
       if (!context.mounted) return null;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(e)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(e)),
+      );
       return null;
     }
     if (!context.mounted) return null;
     return DialogUtil.show<List<DbcLocaleFieldValue>>(
       context: context,
-      builder: (_) => DbcLocaleFieldEditor(
-        title: title,
-        entry: entry,
-        field: field,
-        initialValues: values,
-        onSave: onSave,
+      builder: DialogUtil.localizedPickerBuilder(
+        context,
+        (_) => DbcLocaleFieldEditor(
+          title: title(),
+          entry: entry,
+          field: field,
+          initialValues: values,
+          onSave: onSave,
+        ),
       ),
     );
   }
@@ -85,12 +91,14 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         FoxyButton.outline(
           enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           enabled: !_saving,
           onPressed: _save,
-          child: Text(_saving ? '保存中' : '保存'),
+          child: Text(
+            _saving ? context.t.common.saving : context.t.common.save,
+          ),
         ),
       ],
       child: FoxyDialog.panel(
@@ -133,10 +141,13 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
-          const SizedBox(width: _localeColumnWidth, child: Text('语言编号')),
+          SizedBox(
+            width: _localeColumnWidth,
+            child: Text(context.t.shared.dbcLocaleFieldEditor.locale),
+          ),
           Expanded(
             child: Text(
-              widget.field.label,
+              context.t.metadata(widget.field.label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -184,7 +195,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      locale.label,
+                      context.t.metadata(locale.label),
                       style: labelStyle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -196,7 +207,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
                 child: ShadInput(
                   controller: _controllers[index],
                   enabled: !_saving,
-                  placeholder: Text(locale.label),
+                  placeholder: Text(context.t.metadata(locale.label)),
                 ),
               ),
             ],
@@ -219,7 +230,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       ];
       await widget.onSave(values);
       if (mounted) {
-        DialogUtil.instance.success('保存成功');
+        DialogUtil.instance.successMessage(FoxyTexts.msg.common.saveSuccess);
         Navigator.of(context).pop(values);
       }
     } catch (e, s) {
@@ -229,7 +240,9 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         error: e,
         stackTrace: s,
       );
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(e)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.saveFailed(FoxyExceptions.describe(e)),
+      );
     } finally {
       if (mounted) {
         setState(() => _saving = false);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -171,7 +172,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   @override
   Widget build(BuildContext context) {
     return FoxyDialog(
-      title: widget.formTitle ?? widget.delegate.title,
+      title: widget.formTitle ?? context.t.metadata(widget.delegate.title),
       scrollable: false,
       actions: [
         if (_total > 0) ...[
@@ -186,12 +187,12 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         ],
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
-          child: const Text('确定'),
+          child: Text(context.t.common.confirm),
         ),
       ],
       child: Column(
@@ -238,7 +239,9 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
             (entry) => FoxyDialog.filterInput(
               controller: entry.$2,
               autofocus: entry.$1 == 0,
-              placeholder: widget.delegate.filters[entry.$1].placeholder,
+              placeholder: context.t.metadata(
+                widget.delegate.filters[entry.$1].placeholder,
+              ),
               onSubmitted: _doSearch,
             ),
           )
@@ -254,7 +257,9 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       loading: _loading,
       queryVersion: _queryVersion,
       rows: _items,
-      emptyText: widget.delegate.emptyText ?? '暂无数据',
+      emptyText: widget.delegate.emptyText == null
+          ? context.t.common.noData
+          : context.t.metadata(widget.delegate.emptyText!),
       keyOf: widget.delegate.idOf,
       selectedKey: _userSelected ? _selectedId : null,
       onRowTap: (item) {
@@ -271,13 +276,13 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         for (int i = 0; i < columns.length; i++)
           if (columns[i].width != null)
             FoxyTableColumn<T>.fixed(
-              label: columns[i].header,
+              label: context.t.metadata(columns[i].header),
               width: columns[i].width!,
               cell: (context, item) => _columnCell(columns[i], item),
             )
           else
             FoxyTableColumn<T>.flex(
-              label: columns[i].header,
+              label: context.t.metadata(columns[i].header),
               cell: (context, item) => _columnCell(columns[i], item),
             ),
       ],
@@ -342,15 +347,18 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
     } catch (e) {
       LoggerUtil.instance.e('Failed to search entities of type $T: $e');
       if (!mounted || seq != _searchSeq) return;
-      // The UI only shows user copy mapped by FoxyExceptions.message; raw
+      // The UI only shows user copy mapped by FoxyExceptions.describe; raw
       // exception strings go to the log.
       setState(() {
         _loading = false;
         _selectedId = null;
         _userSelected = false;
       });
-      DialogUtil.instance.error(
-        '${widget.delegate.errorLabel}：${FoxyExceptions.message(e)}',
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shared.entityPicker.searchError(
+          label: FoxyTexts.metadataMessage(widget.delegate.errorLabel),
+          reason: FoxyExceptions.describe(e),
+        ),
       );
     }
   }
@@ -368,7 +376,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       trailing: FoxyIconButton.ghost(
         icon: HugeIcons.strokeRoundedSearch01,
         size: FoxyIconButtonSize.xs,
-        semanticLabel: '搜索选择',
+        semanticLabel: context.t.shared.entityPicker.searchAndSelect,
         foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
       ),
@@ -385,19 +393,25 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       currentId = widget.controller.collect();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('输入错误：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shared.entityPicker.invalidInput(
+          FoxyExceptions.describe(error),
+        ),
+      );
       return;
     }
     if (!mounted) return;
     _dialogOpen = true;
     try {
-      final formTitle = DialogUtil.formPickerTitle(context);
       final result = await DialogUtil.show<int>(
         context: context,
-        builder: (context) => _EntityPickerDialog<T>(
-          formTitle: formTitle,
-          delegate: widget.delegate,
-          initialValue: widget.delegate.prefillId ? currentId : 0,
+        builder: DialogUtil.formPickerBuilder(
+          context,
+          (formTitle) => _EntityPickerDialog<T>(
+            formTitle: formTitle,
+            delegate: widget.delegate,
+            initialValue: widget.delegate.prefillId ? currentId : 0,
+          ),
         ),
       );
       if (!mounted) return;

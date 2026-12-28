@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -85,7 +86,7 @@ class FoxyStringInput extends StatelessWidget {
               : FoxyIconButton.ghost(
                   icon: HugeIcons.strokeRoundedCancel01,
                   size: FoxyIconButtonSize.xs,
-                  semanticLabel: '清除',
+                  semanticLabel: context.t.common.clear,
                   foregroundColor: colors.mutedForeground,
                   onPressed: () {
                     textController.clear();

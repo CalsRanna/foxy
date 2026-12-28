@@ -1,10 +1,12 @@
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+
 /// User-selected application color theme preset persisted in `config.yaml`.
 enum FoxyThemePreset {
-  foxy('foxy', '狐橙暖石'),
-  stormwind('stormwind', '暴风城'),
-  orgrimmar('orgrimmar', '奥格瑞玛'),
-  emerald('emerald', '翡翠梦境'),
-  dalaran('dalaran', '达拉然');
+  foxy('foxy', FoxyUiDefaults.uiDefaultsThemePresetFoxy),
+  stormwind('stormwind', FoxyUiDefaults.uiDefaultsThemePresetStormwind),
+  orgrimmar('orgrimmar', FoxyUiDefaults.uiDefaultsThemePresetOrgrimmar),
+  emerald('emerald', FoxyUiDefaults.uiDefaultsThemePresetEmerald),
+  dalaran('dalaran', FoxyUiDefaults.uiDefaultsThemePresetDalaran);
 
   final String configValue;
   final String label;

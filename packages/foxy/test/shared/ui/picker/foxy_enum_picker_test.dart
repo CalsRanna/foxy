@@ -4,13 +4,63 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
+  testWidgets(
+    'An open enum picker re-applies its submitted query to each edition',
+    (tester) async {
+      final controller = EnumFieldController<int>(fallback: 0)..init(4);
+      final edition = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(edition.dispose);
+      await tester.pumpWidget(
+        ValueListenableBuilder(
+          valueListenable: edition,
+          builder: (_, texts, child) =>
+              FoxyTextScope(texts: texts, child: child!),
+          child: ShadApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => FoxyEnumPicker<int>(
+                  controller: controller,
+                  title: context.t.modules.itemTemplate.fields.quality,
+                  options: context.t.game.item.quality,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await _open(tester);
+      await tester.enterText(_search, 'epic');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
+      await tester.pumpAndSettle();
+      expect(find.text('无匹配选项'), findsOneWidget);
+      edition.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(ShadDialog),
+          matching: find.text('Epic'),
+        ),
+        findsOneWidget,
+      );
+      edition.value = FoxyTexts.community('en-US', {
+        'game/item.yaml': 'quality:\n  "4": Extraordinary',
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('无匹配选项'), findsOneWidget);
+      expect(controller.collect(), 4);
+      await _dispose(tester, controller);
+    },
+  );
+
   testWidgets(
     'An uninitialized picker displays a placeholder without committing the fallback',
     (tester) async {

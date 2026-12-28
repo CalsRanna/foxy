@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 
 /// Builds trailing header actions for [FoxyDetailPageLayout] given the current
 /// detail-page context.
@@ -143,7 +144,11 @@ class _FoxyNewRecordBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    return FoxyBadge.tinted('新建', color: colors.primary);
+    return FoxyBadge.tinted(
+      FoxyUiLabels.maybeOf(context)?.newRecord ??
+          FoxyUiDefaults.commonNewRecord,
+      color: colors.primary,
+    );
   }
 }
 

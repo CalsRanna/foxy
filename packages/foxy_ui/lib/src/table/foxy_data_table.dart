@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/layout/foxy_loading_indicator.dart';
 import 'package:foxy_ui/src/theme/foxy_color_scheme.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
@@ -55,7 +57,7 @@ class FoxyDataTable<T> extends StatefulWidget {
   final int? queryVersion;
 
   /// Message shown when [rows] is empty and [loading] is false.
-  final String emptyText;
+  final String? emptyText;
 
   const FoxyDataTable({
     super.key,
@@ -68,7 +70,7 @@ class FoxyDataTable<T> extends StatefulWidget {
     this.selectedKey,
     this.loading = false,
     this.queryVersion,
-    this.emptyText = '暂无数据',
+    this.emptyText,
   });
 
   @override
@@ -306,7 +308,9 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
                         ),
                       ),
                       Text(
-                        widget.emptyText,
+                        widget.emptyText ??
+                            FoxyUiLabels.maybeOf(context)?.noData ??
+                            FoxyUiDefaults.commonNoData,
                         style: TextStyle(
                           color: colorScheme.mutedForeground,
                           fontSize: FoxyTheme.fontSizeBody,

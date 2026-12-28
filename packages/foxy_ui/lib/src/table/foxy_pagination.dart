@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
@@ -25,19 +27,21 @@ class FoxyPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final labels = FoxyUiLabels.maybeOf(context);
     // Ensure count is at least 1.
     final count = max(1, (total / pageSize).ceil());
     final canGoLeft = page > 1;
     final canGoRight = page < count;
     final left = _FoxyPaginationTile(
       disabled: !canGoLeft,
-      semanticLabel: '上一页',
+      semanticLabel:
+          labels?.previous ?? FoxyUiDefaults.commonPaginationPrevious,
       onClick: canGoLeft ? () => change(-1, count) : null,
       child: const Icon(HugeIcons.strokeRoundedArrowLeft01),
     );
     final right = _FoxyPaginationTile(
       disabled: !canGoRight,
-      semanticLabel: '下一页',
+      semanticLabel: labels?.next ?? FoxyUiDefaults.commonPaginationNext,
       onClick: canGoRight ? () => change(1, count) : null,
       child: const Icon(HugeIcons.strokeRoundedArrowRight01),
     );
@@ -121,7 +125,7 @@ class FoxyPagination extends StatelessWidget {
       }
       if (lower > 2) {
         final less = _FoxyPaginationTile(
-          semanticLabel: '向前跳页',
+          semanticLabel: labels?.back ?? FoxyUiDefaults.commonPaginationBack,
           onClick: () => change(-3, count),
           child: const Icon(HugeIcons.strokeRoundedMoreHorizontal),
         );
@@ -129,7 +133,8 @@ class FoxyPagination extends StatelessWidget {
       }
       if (upper < count - 1) {
         final more = _FoxyPaginationTile(
-          semanticLabel: '向后跳页',
+          semanticLabel:
+              labels?.forward ?? FoxyUiDefaults.commonPaginationForward,
           onClick: () => change(3, count),
           child: const Icon(HugeIcons.strokeRoundedMoreHorizontal),
         );
@@ -147,7 +152,11 @@ class FoxyPagination extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: FoxyTheme.spacingXs),
               child: Text(
-                '共 $total 条',
+                labels?.results(total) ??
+                    FoxyUiDefaults.commonResults.replaceAll(
+                      '{count:int}',
+                      total.toString(),
+                    ),
                 style: TextStyle(
                   color: mutedColor,
                   fontSize: FoxyTheme.fontSizeSmall,
@@ -312,6 +321,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
+    final labels = FoxyUiLabels.maybeOf(context);
     final muted = colors.mutedForeground;
     final foreground = colors.foreground;
     final borderColor = colors.input;
@@ -327,7 +337,10 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
       mainAxisSize: MainAxisSize.min,
       spacing: FoxyTheme.spacingXs,
       children: [
-        Text('跳至', style: labelStyle),
+        Text(
+          labels?.jump ?? FoxyUiDefaults.commonPaginationJump,
+          style: labelStyle,
+        ),
         ListenableBuilder(
           listenable: _focusNode,
           builder: (_, child) => Container(
@@ -365,7 +378,10 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
             ),
           ),
         ),
-        Text('页', style: labelStyle),
+        Text(
+          labels?.page ?? FoxyUiDefaults.commonPaginationPage,
+          style: labelStyle,
+        ),
       ],
     );
   }

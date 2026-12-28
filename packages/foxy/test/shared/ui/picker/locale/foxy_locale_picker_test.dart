@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
@@ -24,6 +25,86 @@ void main() {
   });
 
   tearDown(() => GetIt.instance.reset());
+
+  for (final dbc in [false, true]) {
+    testWidgets(
+      'Open ${dbc ? 'DBC' : 'database'} locale editor relabels without losing the draft',
+      (tester) async {
+        final language = ValueNotifier(FoxyTexts.chinese);
+        addTearDown(language.dispose);
+        final controller = StringFieldController()..init('测试');
+        addTearDown(controller.dispose);
+        var loads = 0;
+        final FoxyLocaleEditorDelegate delegate = dbc
+            ? DbcLocaleFieldEditorDelegate(
+                field: DbcLocaleFields.spellName,
+                onLoad: (_) async {
+                  loads++;
+                  return DbcLocaleFieldCodec.empty();
+                },
+                onSave: (_, _) async {},
+              )
+            : DatabaseLocaleEditorDelegate(
+                fields: ['locale', 'name'],
+                fieldLabels: [
+                  FoxyDefaults.metadataCreatureTextLanguage,
+                  FoxyDefaults.metadataCreaturePickerName,
+                ],
+                onLoad: (_) async {
+                  loads++;
+                  return [
+                    DatabaseLocaleRow.persisted({
+                      'locale': 'zhCN',
+                      'name': '测试',
+                    }),
+                  ];
+                },
+                onSave: (_, _) async {},
+              );
+        await tester.pumpWidget(
+          ValueListenableBuilder(
+            valueListenable: language,
+            builder: (_, texts, child) =>
+                FoxyTextScope(texts: texts, child: child!),
+            child: _wrap(
+              Builder(
+                builder: (context) => FoxyLocalePicker(
+                  entry: 1,
+                  controller: controller,
+                  title: context.t.shared.localePicker.editTranslations,
+                  delegate: delegate,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
+        await tester.pumpAndSettle();
+        final editor = find.byType(
+          dbc ? DbcLocaleFieldEditor : DatabaseLocaleEditor,
+        );
+        final input = find
+            .descendant(of: editor, matching: find.byType(EditableText))
+            .first;
+        await tester.enterText(input, '未保存');
+        language.value = FoxyTexts.english;
+        await tester.pumpAndSettle();
+        if (!dbc) {
+          expect(find.text('Language'), findsOneWidget);
+          expect(find.text('Name'), findsOneWidget);
+        }
+        expect(find.text('Edit translations'), findsOneWidget);
+        language.value = FoxyTexts.community('en-US', {
+          'shared.yaml':
+              'localePicker:\n  editTranslations: Translate this field',
+        });
+        await tester.pumpAndSettle();
+        expect(find.text('Translate this field'), findsOneWidget);
+        expect(tester.widget<EditableText>(input).controller.text, '未保存');
+        expect(loads, 1);
+      },
+    );
+  }
 
   testWidgets('Rapid taps while loading open DatabaseLocaleEditor only once', (
     tester,

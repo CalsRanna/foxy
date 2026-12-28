@@ -6,6 +6,8 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_field_help_resolver.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart' show FoxyTexts;
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -88,7 +90,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
         final resolver =
             tableName != null &&
                 GetIt.instance.isRegistered<FoxyFieldHelpResolver>()
-            ? GetIt.instance.get<FoxyFieldHelpResolver>()
+            ? GetIt.instance.get<FoxyFieldHelpResolver>().localized(context.t)
             : null;
         final body = SignalBuilder(
           builder: (_) {
@@ -233,7 +235,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 return FoxyButton(
                   enabled: !loading && !submitting && widget.viewModel.canSave,
                   onPressed: () => unawaited(_save()),
-                  child: Text(submitting ? '保存中' : '保存'),
+                  child: Text(
+                    submitting
+                        ? context.t.common.saving
+                        : context.t.common.save,
+                  ),
                 );
               },
             ),
@@ -242,7 +248,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 builder: (_) => FoxyButton.ghost(
                   enabled: !widget.submitting.value,
                   onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
-                  child: const Text('取消'),
+                  child: Text(context.t.common.cancel),
                 ),
               ),
             ...widget.extraActions,
@@ -251,7 +257,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
               valueListenable: widget.viewModel.dirtyListenable,
               builder: (_, dirty, _) {
                 if (!dirty) return const SizedBox.shrink();
-                return FoxyBadge.tinted('未保存', color: dirtyAccent, dot: true);
+                return FoxyBadge.tinted(
+                  context.t.common.unsaved,
+                  color: dirtyAccent,
+                  dot: true,
+                );
               },
             ),
           ],
@@ -285,10 +295,12 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
     try {
       await widget.viewModel.saveWithSnapshot(widget.onSave);
       if (!mounted) return;
-      DialogUtil.instance.success('保存成功');
+      DialogUtil.instance.successMessage(FoxyTexts.msg.common.saveSuccess);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.saveFailed(FoxyExceptions.describe(error)),
+      );
     }
   }
 

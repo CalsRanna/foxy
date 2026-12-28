@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -67,7 +68,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
     final q = _query.trim().toLowerCase();
     if (q.isEmpty) return widget.flags;
     return widget.flags.where((flag) {
-      return flag.label.toLowerCase().contains(q) ||
+      return context.t.definition(flag.label).toLowerCase().contains(q) ||
           flag.value.toString().contains(q);
     }).toList();
   }
@@ -83,16 +84,20 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
       actions: [
         FoxyButton.outline(
           onPressed: _selectedCount == flags.length ? _selectNone : _selectAll,
-          child: Text(_selectedCount == flags.length ? '清空' : '全选'),
+          child: Text(
+            _selectedCount == flags.length
+                ? context.t.shared.flagPicker.clear
+                : context.t.common.selectAll,
+          ),
         ),
         const Spacer(),
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           onPressed: () => Navigator.of(context).pop(_currentValue),
-          child: const Text('确定'),
+          child: Text(context.t.common.confirm),
         ),
       ],
       child: Column(
@@ -104,7 +109,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
               FoxyDialog.filterInput(
                 controller: _searchController,
                 autofocus: true,
-                placeholder: '标志名称或值',
+                placeholder: context.t.shared.flagPicker.flagNameOrValue,
                 onSubmitted: _doSearch,
               ),
             ],
@@ -117,7 +122,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
               child: FoxyDataTable<FlagItem>(
                 queryVersion: _queryVersion,
                 rows: visibleFlags,
-                emptyText: '无匹配标志',
+                emptyText: context.t.shared.flagPicker.noMatchingFlags,
                 onRowTap: (flag) => _toggleFlag(flag.value),
                 columns: [
                   FoxyTableColumn.selection(
@@ -129,7 +134,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                     ),
                   ),
                   FoxyTableColumn.fixed(
-                    label: '标志值',
+                    label: context.t.shared.flagPicker.flagValue,
                     width: 120,
                     cell: (_, flag) => Text(
                       flag.value.toString(),
@@ -138,9 +143,9 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                     ),
                   ),
                   FoxyTableColumn.flex(
-                    label: '名称',
+                    label: context.t.common.fields.name,
                     cell: (_, flag) => Text(
-                      flag.label,
+                      context.t.definition(flag.label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -228,7 +233,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         trailing: FoxyIconButton.ghost(
           icon: HugeIcons.strokeRoundedSlidersHorizontal,
           size: FoxyIconButtonSize.xs,
-          semanticLabel: '配置标志位',
+          semanticLabel: context.t.shared.flagPicker.editFlags,
           foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
         ),
@@ -256,16 +261,15 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
   Future<void> _openDialog() async {
     if (_dialogOpen) return;
     _dialogOpen = true;
-    final formTitle = DialogUtil.formPickerTitle(context);
     final result = await DialogUtil.show<int>(
       context: context,
-      builder: (context) {
+      builder: DialogUtil.formPickerBuilder(context, (formTitle) {
         return _FlagPickerDialog(
           title: formTitle ?? widget.title,
           flags: widget.flags,
           initialValue: _currentValue,
         );
-      },
+      }),
     );
     if (!mounted) return;
     _dialogOpen = false;

@@ -1,9 +1,21 @@
+import 'package:foxy_core/foxy_core.dart';
+
 /// A paginated row record.
 class SignedEntityBrief {
   final int id;
-  final String name;
+  final String? _name;
+  final FoxyMessage? _message;
 
-  const SignedEntityBrief({required this.id, required this.name});
+  const SignedEntityBrief({required this.id, required String this._name})
+    : _message = null;
+  const SignedEntityBrief.message({
+    required this.id,
+    required FoxyMessage this._message,
+  }) : _name = null;
+
+  String get name => displayName(FoxyTexts.chinese);
+
+  String displayName(FoxyTexts texts) => _name ?? texts.resolve(_message!);
 }
 
 /// One side's data source for the signed-route picker: pure data + query

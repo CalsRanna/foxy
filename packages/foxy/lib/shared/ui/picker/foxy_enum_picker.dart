@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -49,10 +51,21 @@ class _EnumPickerDialog<T> extends StatefulWidget {
 class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
   final _searchController = TextEditingController();
   final _selectionController = ShadRadioController<T>();
+  String _query = '';
   late List<MapEntry<T, String>> _rows;
-  int _queryVersion = 0;
 
+  int _queryVersion = 0;
   bool get _hasSelection => _rows.any((row) => row.key == _selectedValue);
+
+  Iterable<MapEntry<T, String>> get _matches {
+    if (_query.isEmpty) return widget.options.entries;
+    final texts = context.t;
+    return widget.options.entries.where(
+      (entry) =>
+          entry.key.toString().toLowerCase().contains(_query) ||
+          texts.definition(entry.value).toLowerCase().contains(_query),
+    );
+  }
 
   T? get _selectedValue => _selectionController.value;
 
@@ -66,18 +79,18 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
           FoxyButton.outline(
             enabled: widget.initialValue != null || _selectedValue != null,
             onPressed: _clear,
-            child: const Text('清空'),
+            child: Text(context.t.shared.enumPicker.clear),
           ),
           const Spacer(),
         ],
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
-          child: const Text('确定'),
+          child: Text(context.t.common.confirm),
         ),
       ],
       child: Column(
@@ -89,7 +102,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
               FoxyDialog.filterInput(
                 controller: _searchController,
                 autofocus: true,
-                placeholder: '名称或值',
+                placeholder: context.t.shared.enumPicker.nameOrValue,
                 onSubmitted: _doSearch,
               ),
             ],
@@ -102,7 +115,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
               child: FoxyDataTable<MapEntry<T, String>>(
                 rows: _rows,
                 queryVersion: _queryVersion,
-                emptyText: '无匹配选项',
+                emptyText: context.t.shared.enumPicker.noMatchingOptions,
                 keyOf: (row) => row.key,
                 selectedKey: _selectedValue,
                 onRowTap: (row) => _selectionController.value = row.key,
@@ -122,7 +135,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                     ),
                   ),
                   FoxyTableColumn.fixed(
-                    label: '值',
+                    label: context.t.shared.enumPicker.value,
                     width: 120,
                     cell: (_, row) => Text(
                       row.key.toString(),
@@ -131,9 +144,9 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                     ),
                   ),
                   FoxyTableColumn.flex(
-                    label: '名称',
+                    label: context.t.common.fields.name,
                     cell: (_, row) => Text(
-                      row.value,
+                      context.t.definition(row.value),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -148,6 +161,18 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _rows = _matches.toList();
+  }
+
+  @override
+  void didUpdateWidget(_EnumPickerDialog<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.options != widget.options) _rows = _matches.toList();
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     _selectionController.dispose();
@@ -157,7 +182,6 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
   @override
   void initState() {
     super.initState();
-    _rows = widget.options.entries.toList();
     if (widget.options.containsKey(widget.initialValue)) {
       _selectionController.value = widget.initialValue;
     }
@@ -185,15 +209,9 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
   }
 
   void _search(String query) {
-    final q = query.trim().toLowerCase();
     setState(() {
-      _rows = widget.options.entries
-          .where(
-            (entry) =>
-                entry.key.toString().toLowerCase().contains(q) ||
-                entry.value.toLowerCase().contains(q),
-          )
-          .toList();
+      _query = query.trim().toLowerCase();
+      _rows = _matches.toList();
       _queryVersion++;
     });
   }
@@ -210,6 +228,7 @@ class _EnumPickerResult<T> {
 
 class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
   final _textController = TextEditingController();
+  FoxyTexts _texts = FoxyTexts.chinese;
   late final _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
   bool _dialogOpen = false;
 
@@ -229,12 +248,19 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         trailing: FoxyIconButton.ghost(
           icon: HugeIcons.strokeRoundedUnfoldMore,
           size: FoxyIconButtonSize.xs,
-          semanticLabel: '选择',
+          semanticLabel: context.t.common.select,
           foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
         ),
       ),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _texts = context.t;
+    _syncText();
   }
 
   @override
@@ -277,14 +303,16 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
     if (_dialogOpen) return;
     _dialogOpen = true;
     try {
-      final formTitle = DialogUtil.formPickerTitle(context);
       final result = await DialogUtil.show<_EnumPickerResult<T>>(
         context: context,
-        builder: (context) => _EnumPickerDialog<T>(
-          title: formTitle ?? widget.title,
-          options: widget.options,
-          initialValue: widget.controller.controller.value,
-          nullable: widget.nullable,
+        builder: DialogUtil.formPickerBuilder(
+          context,
+          (formTitle) => _EnumPickerDialog<T>(
+            title: formTitle ?? widget.title,
+            options: widget.options,
+            initialValue: widget.controller.controller.value,
+            nullable: widget.nullable,
+          ),
         ),
       );
       if (!mounted) return;
@@ -305,6 +333,8 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
     final value = widget.controller.controller.value;
     _textController.text = value == null
         ? ''
-        : widget.options[value] ?? value.toString();
+        : widget.options[value] == null
+        ? value.toString()
+        : _texts.definition(widget.options[value]!);
   }
 }

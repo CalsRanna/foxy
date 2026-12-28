@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -50,7 +51,7 @@ class DatabaseLocaleEditor extends StatefulWidget {
   /// domain strongly-typed Keys and persist.
   static Future<bool?> show(
     BuildContext context, {
-    required String title,
+    required String Function() title,
     required int entry,
     required List<String> fields,
     required List<String> fieldLabels,
@@ -67,19 +68,24 @@ class DatabaseLocaleEditor extends StatefulWidget {
         stackTrace: s,
       );
       if (!context.mounted) return null;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(e)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.loadFailed(FoxyExceptions.describe(e)),
+      );
       return null;
     }
     if (!context.mounted) return null;
     return DialogUtil.show<bool>(
       context: context,
-      builder: (_) => DatabaseLocaleEditor(
-        title: title,
-        entry: entry,
-        fields: fields,
-        fieldLabels: fieldLabels,
-        initialRows: loadedRows,
-        onSave: onSave,
+      builder: DialogUtil.localizedPickerBuilder(
+        context,
+        (_) => DatabaseLocaleEditor(
+          title: title(),
+          entry: entry,
+          fields: fields,
+          fieldLabels: fieldLabels,
+          initialRows: loadedRows,
+          onSave: onSave,
+        ),
       ),
     );
   }
@@ -125,18 +131,20 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         FoxyButton.outline(
           enabled: !_saving,
           onPressed: _addRow,
-          child: const Text('添加'),
+          child: Text(context.t.common.add),
         ),
         const Spacer(),
         FoxyButton.outline(
           enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           enabled: !_saving,
           onPressed: _save,
-          child: Text(_saving ? '保存中' : '保存'),
+          child: Text(
+            _saving ? context.t.common.saving : context.t.common.save,
+          ),
         ),
       ],
       child: FoxyDialog.panel(
@@ -203,11 +211,11 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         children: [
           SizedBox(
             width: _localeColumnWidth,
-            child: Text(widget.fieldLabels[0]),
+            child: Text(context.t.metadata(widget.fieldLabels[0])),
           ),
           Expanded(
             child: Text(
-              widget.fieldLabels[1],
+              context.t.metadata(widget.fieldLabels[1]),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -236,7 +244,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                 ),
               ),
               Text(
-                '暂无多语言数据，点击添加按钮新增',
+                context.t.shared.databaseLocaleEditor.buildTableChildren,
                 style: TextStyle(
                   color: colors.mutedForeground,
                   fontSize: FoxyTheme.fontSizeBody,
@@ -269,7 +277,9 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   controller: row.controllers[0],
                   focusNode: row.localeFocusNode,
                   enabled: !_saving,
-                  placeholder: const Text('如 zhCN'),
+                  placeholder: Text(
+                    context.t.shared.databaseLocaleEditor.likeZhcn,
+                  ),
                 ),
               ),
               Expanded(
@@ -284,7 +294,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   child: FoxyIconButton.ghost(
                     icon: HugeIcons.strokeRoundedDelete02,
                     size: FoxyIconButtonSize.md,
-                    semanticLabel: '删除',
+                    semanticLabel: context.t.common.delete,
                     enabled: !_saving,
                     foregroundColor: colors.mutedForeground,
                     hoverForegroundColor: colors.destructive,
@@ -398,7 +408,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
       );
       await widget.onSave(changes);
       if (mounted) {
-        DialogUtil.instance.success('保存成功');
+        DialogUtil.instance.successMessage(FoxyTexts.msg.common.saveSuccess);
         Navigator.of(context).pop(true);
       }
     } catch (e, s) {
@@ -408,7 +418,9 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         error: e,
         stackTrace: s,
       );
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(e)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.saveFailed(FoxyExceptions.describe(e)),
+      );
     } finally {
       if (mounted) {
         setState(() => _saving = false);

@@ -1,8 +1,10 @@
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+
 /// User-selected application theme preference persisted in `config.yaml`.
 enum FoxyThemeMode {
-  system('system', '跟随系统'),
-  light('light', '浅色'),
-  dark('dark', '深色');
+  system('system', FoxyUiDefaults.uiDefaultsThemeModeSystem),
+  light('light', FoxyUiDefaults.uiDefaultsThemeModeLight),
+  dark('dark', FoxyUiDefaults.uiDefaultsThemeModeDark);
 
   final String configValue;
   final String label;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:window_manager/window_manager.dart';
@@ -116,19 +117,21 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
       children: [
         _WindowActionButton(
           icon: HugeIcons.strokeRoundedMinus,
-          label: '最小化',
+          label: context.t.shared.windowButton.minimize,
           onPressed: () => windowManager.minimize(),
         ),
         _WindowActionButton(
           icon: isMaximized
               ? HugeIcons.strokeRoundedCopy01
               : HugeIcons.strokeRoundedSquare,
-          label: isMaximized ? '还原' : '最大化',
+          label: isMaximized
+              ? context.t.shared.windowButton.restore
+              : context.t.shared.windowButton.maximize,
           onPressed: _toggleMaximize,
         ),
         _WindowActionButton(
           icon: HugeIcons.strokeRoundedCancel01,
-          label: '关闭',
+          label: context.t.common.close,
           destructive: true,
           onPressed: () => windowManager.close(),
         ),

@@ -4,6 +4,7 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/ui/dialog/dialog_content_height.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -18,6 +19,7 @@ mixin DialogErrorState<T extends StatefulWidget> on State<T> {
 
   ReadonlySignal<String?> get dialogError;
 
+  FoxyMessage? get dialogFailure => null;
   bool get showInitialDialogError => false;
 
   @override
@@ -34,9 +36,15 @@ mixin DialogErrorState<T extends StatefulWidget> on State<T> {
       final show = !first || showInitialDialogError;
       first = false;
       if (!show || message == null) return;
+      final failure = dialogFailure;
       final binding = WidgetsBinding.instance;
       binding.addPostFrameCallback((_) {
-        if (mounted) DialogUtil.instance.error(message);
+        if (!mounted) return;
+        if (failure == null) {
+          DialogUtil.instance.error(message);
+        } else {
+          DialogUtil.instance.errorMessage(failure);
+        }
       });
       binding.ensureVisualUpdate();
     });
@@ -71,7 +79,7 @@ class DialogUtil {
 
   static const _horizontalViewportMargin = 32.0;
 
-  final _errors = Queue<String>();
+  final _errors = Queue<FoxyMessage>();
 
   DialogUtil._();
 
@@ -97,7 +105,7 @@ class DialogUtil {
           expandActionsWhenTiny: false,
           actions: [
             FoxyButton(
-              child: const Text('确定'),
+              child: Text(context.t.common.confirm),
               onPressed: () => Navigator.of(context).pop(),
             ),
           ],
@@ -110,8 +118,8 @@ class DialogUtil {
     BuildContext? context,
     required String title,
     String? description,
-    String confirmText = '确定',
-    String cancelText = '取消',
+    String? confirmText,
+    String? cancelText,
     bool destructive = false,
   }) async {
     final targetContext =
@@ -130,17 +138,17 @@ class DialogUtil {
           expandActionsWhenTiny: false,
           actions: [
             FoxyButton.outline(
-              child: Text(cancelText),
+              child: Text(cancelText ?? context.t.common.cancel),
               onPressed: () => Navigator.of(context).pop(false),
             ),
             if (destructive)
               FoxyButton.destructive(
-                child: Text(confirmText),
+                child: Text(confirmText ?? context.t.common.confirm),
                 onPressed: () => Navigator.of(context).pop(true),
               )
             else
               FoxyButton(
-                child: Text(confirmText),
+                child: Text(confirmText ?? context.t.common.confirm),
                 onPressed: () => Navigator.of(context).pop(true),
               ),
           ],
@@ -152,22 +160,25 @@ class DialogUtil {
 
   /// For multi-step operations that need their own validation and rollback.
   /// Ordinary table rows use [deleteRecord].
-  Future<bool> confirmDelete() => confirm(
-    title: '确认删除',
-    description: '确定要删除这条记录吗？此操作不可撤销。',
-    confirmText: '删除',
-    destructive: true,
-  );
+  Future<bool> confirmDelete() {
+    final context = FoxyRouter.router.navigatorKey.currentContext!;
+    return confirm(
+      title: context.t.common.confirmDeletion,
+      description: context.t.shared.dialogUtil.confirmDeleteDescription,
+      confirmText: context.t.common.delete,
+      destructive: true,
+    );
+  }
 
   Future<void> copyRecord(BuildContext context, Future<void> Function() copy) =>
       _runRecordAction(
         context,
         copy,
-        action: '复制',
+        action: context.t.common.copy,
         confirmation: confirm(
-          title: '确认复制',
-          description: '确定要复制这条记录吗？',
-          confirmText: '复制',
+          title: context.t.common.confirmCopy,
+          description: context.t.shared.dialogUtil.copyThisRecord,
+          confirmText: context.t.common.copy,
         ),
       );
 
@@ -177,7 +188,7 @@ class DialogUtil {
   ) => _runRecordAction(
     context,
     destroy,
-    action: '删除',
+    action: context.t.common.delete,
     confirmation: confirmDelete(),
   );
 
@@ -189,12 +200,14 @@ class DialogUtil {
     if (navigator.canPop()) navigator.pop();
   }
 
-  void error(String error) {
+  void error(String error) => errorMessage(FoxyTexts.msg.errors.detail(error));
+
+  void errorMessage(FoxyMessage error) {
     _errors.addLast(error);
     if (_errors.length == 1) unawaited(_showErrors());
   }
 
-  void loading({String message = '正在加载'}) {
+  void loading({String? message}) {
     final context = FoxyRouter.router.navigatorKey.currentContext!;
     show<void>(
       barrierDismissible: false,
@@ -219,7 +232,7 @@ class DialogUtil {
                 const FoxyLoadingIndicator(size: 18),
                 Flexible(
                   child: Text(
-                    message,
+                    message ?? context.t.common.loading,
                     style: TextStyle(
                       fontSize: FoxyTheme.fontSizeBody,
                       color: colors.foreground,
@@ -234,13 +247,10 @@ class DialogUtil {
     );
   }
 
-  void success(String message) {
-    final context = FoxyRouter.router.navigatorKey.currentContext;
-    if (context == null || !context.mounted) return;
-    // DialogUtil.success is the sole sanctioned toast entrypoint.
-    // ignore: foxy_lint/no_bare_shad_sonner
-    ShadSonner.of(context).show(ShadToast(description: Text(message)));
-  }
+  void success(String message) => _success(Text(message));
+
+  void successMessage(FoxyMessage message) =>
+      _success(Builder(builder: (context) => Text(context.t.resolve(message))));
 
   Future<void> _runRecordAction(
     BuildContext context,
@@ -253,11 +263,18 @@ class DialogUtil {
       await write();
     } catch (exception) {
       if (context.mounted) {
-        error('$action失败：${FoxyExceptions.message(exception)}');
+        errorMessage(
+          FoxyTexts.msg.shared.dialogUtil.failed(
+            action: action,
+            reason: FoxyExceptions.describe(exception),
+          ),
+        );
       }
       return;
     }
-    if (context.mounted) success('$action成功');
+    if (context.mounted) {
+      successMessage(FoxyTexts.msg.shared.dialogUtil.succeeded(action));
+    }
   }
 
   Future<void> _showErrors() async {
@@ -269,12 +286,20 @@ class DialogUtil {
         await show<void>(
           context: context,
           barrierDismissible: false,
-          builder: (context) => errorDialog(context, error),
+          builder: (context) => errorDialog(context, context.t.resolve(error)),
         );
       } finally {
         _errors.removeFirst();
       }
     }
+  }
+
+  void _success(Widget content) {
+    final context = FoxyRouter.router.navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
+    // DialogUtil.success is the sole sanctioned toast entrypoint.
+    // ignore: foxy_lint/no_bare_shad_sonner
+    ShadSonner.of(context).show(ShadToast(description: content));
   }
 
   /// Uniform dialog constraints: width tier from [size] (fixed for
@@ -318,7 +343,7 @@ class DialogUtil {
       // DialogUtil is the sanctioned wrapper for blocking error dialogs.
       // ignore: foxy_lint/no_bare_shad_dialog
       child: ShadDialog.alert(
-        title: const Text('错误'),
+        title: Text(context.t.common.error),
         description: SelectionArea(child: Text(message)),
         closeIcon: const SizedBox.shrink(),
         constraints: constraints(context, size: DialogSize.medium),
@@ -327,7 +352,7 @@ class DialogUtil {
         expandActionsWhenTiny: false,
         actions: [
           FoxyButton(
-            child: const Text('确定'),
+            child: Text(context.t.common.confirm),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
@@ -335,11 +360,22 @@ class DialogUtil {
     );
   }
 
-  /// Read the field label before opening the separate dialog route.
-  static String? formPickerTitle(BuildContext context) {
-    final label = context.findAncestorWidgetOfExactType<FoxyFormItem>()?.label;
-    if (label == null || label.isEmpty) return null;
-    return label.endsWith('选择器') ? label : '$label选择器';
+  static WidgetBuilder formPickerBuilder(
+    BuildContext field,
+    Widget Function(String? title) builder,
+  ) {
+    Widget picker(FoxyTexts texts) {
+      final label = field.findAncestorWidgetOfExactType<FoxyFormItem>()?.label;
+      if (label == null || label.isEmpty) return builder(null);
+      final terms = texts.shared.dialogUtil;
+      return builder(
+        label.toLowerCase().endsWith(terms.picker.toLowerCase())
+            ? label
+            : terms.picker2(label),
+      );
+    }
+
+    return localizedPickerBuilder(field, picker);
   }
 
   /// Computes a stable list-panel height from the unfiltered [totalCount],
@@ -354,6 +390,29 @@ class DialogUtil {
     return (headerHeight + totalCount * rowHeight + 2).clamp(
       DialogContentHeight.small,
       DialogContentHeight.large,
+    );
+  }
+
+  /// A dialog route can rebuild before the form beneath it. Re-read the
+  /// translated field and options after the form has applied the new edition.
+  static WidgetBuilder localizedPickerBuilder(
+    BuildContext field,
+    Widget Function(FoxyTexts texts) picker,
+  ) {
+    var edition = field.t;
+    var child = picker(edition);
+    return (_) => StatefulBuilder(
+      builder: (context, update) {
+        final texts = context.t;
+        if (texts != edition) {
+          edition = texts;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!context.mounted || !field.mounted || edition != texts) return;
+            update(() => child = picker(texts));
+          });
+        }
+        return child;
+      },
     );
   }
 

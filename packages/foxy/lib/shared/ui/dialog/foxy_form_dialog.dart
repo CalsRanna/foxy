@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_field_help_resolver.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -101,7 +102,7 @@ class _FoxyFormDialogCancelAction extends StatelessWidget
             if (submitting.peek() || (scope?.inFlight.peek() ?? false)) return;
             Navigator.of(dialogContext).pop();
           },
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         );
       },
     );
@@ -160,7 +161,9 @@ class _FoxyFormDialogState extends State<FoxyFormDialog> {
                 final resolver =
                     table != null &&
                         GetIt.instance.isRegistered<FoxyFieldHelpResolver>()
-                    ? GetIt.instance.get<FoxyFieldHelpResolver>()
+                    ? GetIt.instance.get<FoxyFieldHelpResolver>().localized(
+                        context.t,
+                      )
                     : null;
                 final content = resolver == null || table == null
                     ? widget.child
@@ -233,8 +236,12 @@ class _FoxyFormDialogSubmitActionState
           onPressed: () => _handleSubmit(scope),
           child: Text(
             busy
-                ? (widget.editing ? '更新中' : '保存中')
-                : (widget.editing ? '更新' : '保存'),
+                ? (widget.editing
+                      ? context.t.shared.formDialog.updating
+                      : context.t.common.saving)
+                : (widget.editing
+                      ? context.t.common.update
+                      : context.t.common.save),
           ),
         );
       },
@@ -256,7 +263,9 @@ class _FoxyFormDialogSubmitActionState
       await widget.onSubmit();
       succeeded = true;
     } catch (error) {
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.saveFailed(FoxyExceptions.describe(error)),
+      );
       return;
     } finally {
       if (!succeeded) {
@@ -264,7 +273,7 @@ class _FoxyFormDialogSubmitActionState
       }
     }
     if (!widget.dialogContext.mounted) return;
-    DialogUtil.instance.success('保存成功');
+    DialogUtil.instance.successMessage(FoxyTexts.msg.common.saveSuccess);
     Navigator.of(widget.dialogContext).pop();
   }
 

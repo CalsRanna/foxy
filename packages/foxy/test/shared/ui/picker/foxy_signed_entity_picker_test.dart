@@ -8,8 +8,10 @@ import 'package:foxy/feature/game_data/quest/picker/signed_entity_sources.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -28,6 +30,56 @@ void main() {
   });
 
   tearDown(() async => GetIt.instance.reset());
+
+  testWidgets(
+    'an open picker translates its sources and preserves database names',
+    (tester) async {
+      final controller = IntFieldController()..init(0);
+      final edition = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        controller.dispose();
+        edition.dispose();
+      });
+      await tester.pumpWidget(
+        ValueListenableBuilder(
+          valueListenable: edition,
+          builder: (_, texts, child) =>
+              FoxyTextScope(texts: texts, child: child!),
+          child: _wrap(
+            Builder(
+              builder: (context) => FoxyFormItem(
+                label: context.t.common.fields.name,
+                child: FoxySignedEntityPicker(
+                  controller: controller,
+                  positiveSource: SignedEntitySources.creature,
+                  negativeSource: SignedEntitySources.gameObject,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
+      await tester.pumpAndSettle();
+      expect(find.text('生物模板'), findsOneWidget);
+      expect(find.text('名称选择器'), findsOneWidget);
+      edition.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(find.text('Name picker'), findsOneWidget);
+      expect(find.text('Creature template'), findsOneWidget);
+      expect(find.text('Game object template'), findsOneWidget);
+      expect(find.text('某某生物'), findsOneWidget);
+      edition.value = FoxyTexts.community('en-US', {
+        'metadata.yaml': 'menu:\n  creatureTemplateTitle: NPCs\n  gameObjectTemplateTitle: Objects',
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('NPCs'), findsOneWidget);
+      expect(find.text('Objects'), findsOneWidget);
+      expect(find.text('某某生物'), findsOneWidget);
+      expect(controller.collect(), 0);
+    },
+  );
 
   testWidgets(
     'List and count share a filter snapshot and update together after both complete',

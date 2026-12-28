@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/button/foxy_button.dart';
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/table/foxy_pagination.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -12,7 +14,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// directly on the tab canvas with vertical padding.
 class FoxyTableSection extends StatelessWidget {
   final VoidCallback onCreate;
-  final String createLabel;
+  final String? createLabel;
   final bool createEnabled;
   final int page;
   final int pageSize;
@@ -24,7 +26,7 @@ class FoxyTableSection extends StatelessWidget {
   const FoxyTableSection({
     super.key,
     required this.onCreate,
-    this.createLabel = '新增',
+    this.createLabel,
     this.createEnabled = true,
     required this.page,
     this.pageSize = FoxyPagination.defaultPageSize,
@@ -45,7 +47,11 @@ class FoxyTableSection extends StatelessWidget {
             FoxyButton(
               enabled: createEnabled,
               onPressed: onCreate,
-              child: Text(createLabel),
+              child: Text(
+                createLabel ??
+                    FoxyUiLabels.maybeOf(context)?.create ??
+                    FoxyUiDefaults.commonCreate,
+              ),
             ),
             Expanded(
               child: Align(

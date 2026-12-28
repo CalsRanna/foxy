@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -46,7 +47,7 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       trailing: FoxyIconButton.ghost(
         icon: HugeIcons.strokeRoundedSearch01,
         size: FoxyIconButtonSize.xs,
-        semanticLabel: '搜索选择',
+        semanticLabel: context.t.shared.signedEntityPicker.searchAndSelect,
         foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
       ),
@@ -63,20 +64,26 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       currentValue = widget.controller.collect();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('输入错误：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shared.signedEntityPicker.invalidInput(
+          FoxyExceptions.describe(error),
+        ),
+      );
       return;
     }
     if (!mounted) return;
     _dialogOpen = true;
     try {
-      final formTitle = DialogUtil.formPickerTitle(context);
       final result = await DialogUtil.show<int>(
         context: context,
-        builder: (context) => _SignedEntityDialog(
-          formTitle: formTitle,
-          positiveSource: widget.positiveSource,
-          negativeSource: widget.negativeSource,
-          initialValue: currentValue,
+        builder: DialogUtil.formPickerBuilder(
+          context,
+          (formTitle) => _SignedEntityDialog(
+            formTitle: formTitle,
+            positiveSource: widget.positiveSource,
+            negativeSource: widget.negativeSource,
+            initialValue: currentValue,
+          ),
         ),
       );
       if (!mounted) return;
@@ -137,7 +144,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   @override
   Widget build(BuildContext context) {
     return FoxyDialog(
-      title: widget.formTitle ?? _source.title,
+      title: widget.formTitle ?? context.t.metadata(_source.title),
       titleTrailing: _buildSourceSwitcher(context),
       scrollable: false,
       actions: [
@@ -153,12 +160,12 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         ],
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
-          child: const Text('确定'),
+          child: Text(context.t.common.confirm),
         ),
       ],
       child: Column(
@@ -204,12 +211,12 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         FoxyDialog.filterInput(
           controller: _idController,
           autofocus: true,
-          placeholder: '编号',
+          placeholder: context.t.common.fields.entry,
           onSubmitted: _doSearch,
         ),
         FoxyDialog.filterInput(
           controller: _nameController,
-          placeholder: '名称',
+          placeholder: context.t.common.fields.name,
           onSubmitted: _doSearch,
         ),
       ],
@@ -219,8 +226,9 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   }
 
   Widget _buildSourceSwitcher(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      runSpacing: FoxyTheme.spacingXs,
       spacing: FoxyTheme.spacingSm,
       children: [
         FoxySegmentedControl<bool>(
@@ -229,15 +237,28 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
           options: [
             FoxySegmentedOption(
               value: true,
-              label: widget.positiveSource.title,
+              label: context.t.metadata(widget.positiveSource.title),
             ),
             FoxySegmentedOption(
               value: false,
-              label: widget.negativeSource.title,
+              label: context.t.metadata(widget.negativeSource.title),
             ),
           ],
         ),
-        FoxyDialog.hint(context, _isPositive ? '选择后写入正值' : '选择后写入负值'),
+        FoxyDialog.hint(
+          context,
+          _isPositive
+              ? context
+                    .t
+                    .shared
+                    .signedEntityPicker
+                    .writePositiveValueAfterSelection
+              : context
+                    .t
+                    .shared
+                    .signedEntityPicker
+                    .writeNegativeValuesAfterSelection,
+        ),
       ],
     );
   }
@@ -261,7 +282,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       },
       columns: [
         FoxyTableColumn.fixed(
-          label: '编号',
+          label: context.t.common.fields.entry,
           width: 120,
           cell: (_, row) => Text(
             row.id.toString(),
@@ -270,9 +291,12 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
           ),
         ),
         FoxyTableColumn.flex(
-          label: '名称',
-          cell: (_, row) =>
-              Text(row.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          label: context.t.common.fields.name,
+          cell: (_, row) => Text(
+            row.displayName(context.t),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );
@@ -344,8 +368,11 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         _selectedId = null;
         _userSelected = false;
       });
-      DialogUtil.instance.error(
-        '${source.errorLabel}：${FoxyExceptions.message(e)}',
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shared.entityPicker.searchError(
+          label: FoxyTexts.metadataMessage(source.errorLabel),
+          reason: FoxyExceptions.describe(e),
+        ),
       );
     }
   }

@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 /// Resolves [FoxyFormFieldHelp] for form fields solely from the unified
@@ -19,13 +20,22 @@ import 'package:foxy_ui/foxy_ui.dart';
 class FoxyFieldHelpResolver {
   static const _maxBranchPreviewItems = 6;
 
+  final FoxyTexts? texts;
   final Map<String, Map<String, ColumnSemantics>> semantics;
   final String? Function(String table) tableLabelOf;
-
   const FoxyFieldHelpResolver({
+    this.texts,
     required this.semantics,
     required this.tableLabelOf,
   });
+
+  FoxyTexts get _texts => texts ?? FoxyTexts.chinese;
+
+  FoxyFieldHelpResolver localized(FoxyTexts texts) => FoxyFieldHelpResolver(
+    semantics: semantics,
+    tableLabelOf: tableLabelOf,
+    texts: texts,
+  );
 
   /// Resolves field help for [table] and [column], returning `null` when the
   /// column has no actionable help beyond its control.
@@ -68,7 +78,7 @@ class FoxyFieldHelpResolver {
   ) {
     final entry = _columnEntry(tableSemantics, column);
     if (entry == null) return column;
-    return '${entry.value.label}（${entry.key}）';
+    return '${_texts.metadata(entry.value.label)}（${entry.key}）';
   }
 
   FoxyFormFieldHelp? _format(
@@ -76,7 +86,9 @@ class FoxyFieldHelpResolver {
     ColumnSemantics semantics,
     Map<String, ColumnSemantics> tableSemantics,
   ) {
-    final description = semantics.description?.trim();
+    final description = semantics.description == null
+        ? null
+        : _texts.metadata(semantics.description!).trim();
     final hasDescription = description != null && description.isNotEmpty;
     final specialEntries = _sortedSpecialValues(semantics.specialValues);
     return switch (semantics.kind) {
@@ -90,16 +102,18 @@ class FoxyFieldHelpResolver {
         !hasDescription && specialEntries.isEmpty
             ? null
             : FoxyFormFieldHelp(
-                title: semantics.label,
+                title: _texts.metadata(semantics.label),
                 column: column,
-                summary: hasDescription ? description : '特殊数值说明',
+                summary: hasDescription
+                    ? description
+                    : _texts.help.specialValues,
                 details: specialEntries,
               ),
       ColumnSemanticKind.text =>
         !hasDescription
             ? null
             : FoxyFormFieldHelp(
-                title: semantics.label,
+                title: _texts.metadata(semantics.label),
                 column: column,
                 summary: description,
               ),
@@ -107,7 +121,7 @@ class FoxyFieldHelpResolver {
         !hasDescription
             ? null
             : FoxyFormFieldHelp(
-                title: semantics.label,
+                title: _texts.metadata(semantics.label),
                 column: column,
                 summary: description,
               ),
@@ -115,9 +129,11 @@ class FoxyFieldHelpResolver {
         !hasDescription && specialEntries.isEmpty
             ? null
             : FoxyFormFieldHelp(
-                title: semantics.label,
+                title: _texts.metadata(semantics.label),
                 column: column,
-                summary: hasDescription ? description : '特殊数值说明',
+                summary: hasDescription
+                    ? description
+                    : _texts.help.specialValues,
                 details: specialEntries,
               ),
       ColumnSemanticKind.conditional => _formatConditional(
@@ -127,9 +143,11 @@ class FoxyFieldHelpResolver {
         hasDescription ? description : null,
       ),
       ColumnSemanticKind.unused => FoxyFormFieldHelp(
-        title: semantics.label,
+        title: _texts.metadata(semantics.label),
         column: column,
-        summary: hasDescription ? description : '当前版本未使用该字段',
+        summary: hasDescription
+            ? description
+            : _texts.help.thisFieldIsUnusedInThis,
       ),
     };
   }
@@ -145,8 +163,8 @@ class FoxyFieldHelpResolver {
         _dependencyDisplayName(dep, tableSemantics),
     ];
     final fallbackSummary = dependencyLabels.isEmpty
-        ? '字段含义随同行条件变化'
-        : '含义随「${dependencyLabels.join('、')}」变化';
+        ? _texts.help.theMeaningDependsOnOtherFields
+        : _texts.help.dependsOn(dependencyLabels.join('、'));
     final branches = semantics.branches;
     final distinctLabels = <String>{};
     for (final branch in branches) {
@@ -157,13 +175,13 @@ class FoxyFieldHelpResolver {
     }
     final preview = [
       for (final label in distinctLabels.take(_maxBranchPreviewItems))
-        (key: '•', value: label),
+        (key: '•', value: _texts.metadata(label)),
     ];
     final footnote = distinctLabels.length > _maxBranchPreviewItems
-        ? '共 ${distinctLabels.length} 种分支含义'
+        ? _texts.help.kindOfBranchMeaning('${distinctLabels.length}')
         : null;
     return FoxyFormFieldHelp(
-      title: semantics.label,
+      title: _texts.metadata(semantics.label),
       column: column,
       summary: description ?? fallbackSummary,
       details: preview,
@@ -181,18 +199,21 @@ class FoxyFieldHelpResolver {
     if (reference == null) return null;
     final details = [
       if (reference.negativeMeaning != null)
-        (key: '负数', value: reference.negativeMeaning!),
+        (
+          key: _texts.help.negative,
+          value: _texts.metadata(reference.negativeMeaning!),
+        ),
       ...specialEntries,
     ];
     if (description == null && details.isEmpty) return null;
     final targetLabel = tableLabelOf(reference.table);
     final target = targetLabel == null
         ? '${reference.table}.${reference.column}'
-        : '$targetLabel（${reference.table}.${reference.column}）';
+        : '${_texts.metadata(targetLabel)}（${reference.table}.${reference.column}）';
     return FoxyFormFieldHelp(
-      title: semantics.label,
+      title: _texts.metadata(semantics.label),
       column: column,
-      summary: description ?? '关联 $target',
+      summary: description ?? _texts.help.references(target),
       details: details,
     );
   }
@@ -201,7 +222,10 @@ class FoxyFieldHelpResolver {
     Map<int, String> specialValues,
   ) {
     final keys = specialValues.keys.toList()..sort();
-    return [for (final key in keys) (key: '$key', value: specialValues[key]!)];
+    return [
+      for (final key in keys)
+        (key: '$key', value: _texts.metadata(specialValues[key]!)),
+    ];
   }
 
   Map<String, ColumnSemantics>? _tableSemantics(String table) {

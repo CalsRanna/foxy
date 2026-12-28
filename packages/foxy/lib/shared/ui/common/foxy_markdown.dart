@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
@@ -182,7 +184,9 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
     final copied = _copiedCode == widget.code;
-    final copyLabel = copied ? '已复制' : '复制代码';
+    final copyLabel = copied
+        ? context.t.common.copied
+        : context.t.shared.markdown.copyCode;
     final language = widget.language.trim();
 
     return Container(
@@ -211,7 +215,9 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
               children: [
                 Expanded(
                   child: Text(
-                    language.isEmpty ? '代码' : language,
+                    language.isEmpty
+                        ? context.t.shared.markdown.code
+                        : language,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -262,7 +268,11 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
     try {
       await Clipboard.setData(ClipboardData(text: code));
     } on PlatformException {
-      if (mounted) DialogUtil.instance.error('复制代码失败');
+      if (mounted) {
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.shared.markdown.couldNotCopyTheCode,
+        );
+      }
       return;
     }
     if (!mounted) return;

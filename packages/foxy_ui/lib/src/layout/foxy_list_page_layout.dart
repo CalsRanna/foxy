@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/button/foxy_button.dart';
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/layout/foxy_header.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -30,8 +32,19 @@ class FoxyListPageLayout extends StatelessWidget {
     final actions = Row(
       spacing: FoxyTheme.spacingSm,
       children: [
-        FoxyButton(onPressed: onSearch, child: const Text('查询')),
-        FoxyButton.ghost(onPressed: onReset, child: const Text('重置')),
+        FoxyButton(
+          onPressed: onSearch,
+          child: Text(
+            FoxyUiLabels.maybeOf(context)?.search ??
+                FoxyUiDefaults.commonSearch,
+          ),
+        ),
+        FoxyButton.ghost(
+          onPressed: onReset,
+          child: Text(
+            FoxyUiLabels.maybeOf(context)?.reset ?? FoxyUiDefaults.commonReset,
+          ),
+        ),
       ],
     );
     final lastRow = filters.length > 3 ? filters.sublist(3) : filters;

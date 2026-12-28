@@ -24,8 +24,10 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/shell/page/scaffold/scaffold_page.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -95,7 +97,11 @@ void main() {
         .setMockMethodCallHandler(const MethodChannel('window_manager'), null);
   });
 
-  Future<void> pumpScaffold(WidgetTester tester, Widget child) async {
+  Future<void> pumpScaffold(
+    WidgetTester tester,
+    Widget child, {
+    ValueNotifier<FoxyTexts>? language,
+  }) async {
     router = RootStackRouter.build(
       navigatorKey: FoxyRouter.router.navigatorKey,
       routes: [
@@ -118,7 +124,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
+    final app = ShadApp.router(routerConfig: router.config());
+    await tester.pumpWidget(
+      language == null
+          ? app
+          : ValueListenableBuilder(
+              valueListenable: language,
+              child: app,
+              builder: (_, texts, child) =>
+                  FoxyTextScope(texts: texts, child: child!),
+            ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -359,6 +375,66 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'Switching edition preserves the draft and translates each queued error once',
+    (tester) async {
+      final vm = _FakeDetailViewModel()..nameController.init('old');
+      final language = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(vm.dispose);
+      addTearDown(language.dispose);
+      var saves = 0;
+      await pumpScaffold(
+        tester,
+        FoxyDetailFormScope(
+          viewModel: vm,
+          loading: vm.loading,
+          submitting: vm.submitting,
+          errorMessage: vm.errorMessage,
+          onSave: () async {
+            saves++;
+            throw const DuplicateKeyException('duplicate key');
+          },
+          child: FoxyStringInput(
+            controller: vm.nameController,
+            placeholder: 'name',
+          ),
+        ),
+        language: language,
+      );
+      await tester.enterText(find.byType(EditableText), 'draft');
+      await tester.pump();
+      await pressSave(tester);
+      await tester.pumpAndSettle();
+      expect(find.text('保存失败：相同主键的记录已存在'), findsOneWidget);
+      DialogUtil.instance.errorMessage(FoxyTexts.msg.errors.busy);
+      language.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Could not save. A record with this primary key already exists.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.text('An operation is already in progress.'), findsOneWidget);
+      language.value = FoxyTexts.community('en-US', {
+        'errors.yaml': 'busy: Please wait',
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('Please wait'), findsOneWidget);
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+      language.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(find.text('Error'), findsNothing);
+      expect(find.text('Save'), findsOneWidget);
+      expect(find.text('draft'), findsOneWidget);
+      expect(vm.hasUnsavedChanges, isTrue);
+      expect(saves, 1);
+    },
+  );
 
   testWidgets('Failed save shows the mapped error and keeps the form dirty', (
     tester,

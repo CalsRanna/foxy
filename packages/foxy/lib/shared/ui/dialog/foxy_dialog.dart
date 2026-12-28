@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -38,16 +39,12 @@ class FoxyDialog extends StatelessWidget {
         dismissible && (ModalRoute.of(context)?.barrierDismissible ?? true);
     final titleWidget = titleTrailing == null
         ? Text(title, maxLines: 2, overflow: TextOverflow.ellipsis)
-        : Row(
+        : Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
             spacing: FoxyTheme.spacingMd,
+            runSpacing: FoxyTheme.spacingSm,
             children: [
-              Flexible(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
+              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
               DefaultTextStyle.merge(
                 style: const TextStyle(
                   fontSize: FoxyTheme.fontSizeBody,
@@ -95,12 +92,18 @@ class FoxyDialog extends StatelessWidget {
       fields.isNotEmpty && fields.length <= 2,
       'FoxyDialog.filterBar accepts 1 or 2 fields.',
     );
-    final actionGroup = Row(
-      spacing: FoxyTheme.spacingSm,
-      children: [
-        FoxyButton(onPressed: onSearch, child: const Text('查询')),
-        FoxyButton.ghost(onPressed: onReset, child: const Text('重置')),
-      ],
+    final actionGroup = Builder(
+      builder: (context) => Wrap(
+        runSpacing: FoxyTheme.spacingXs,
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          FoxyButton(onPressed: onSearch, child: Text(context.t.common.search)),
+          FoxyButton.ghost(
+            onPressed: onReset,
+            child: Text(context.t.common.reset),
+          ),
+        ],
+      ),
     );
     return Row(
       spacing: FoxyTheme.spacingSm,
@@ -135,7 +138,7 @@ class FoxyDialog extends StatelessWidget {
               : FoxyIconButton.ghost(
                   icon: HugeIcons.strokeRoundedCancel01,
                   size: FoxyIconButtonSize.xs,
-                  semanticLabel: '清除',
+                  semanticLabel: context.t.common.clear,
                   foregroundColor: colors.mutedForeground,
                   onPressed: controller.clear,
                 ),
@@ -211,7 +214,7 @@ class FoxyDialog extends StatelessWidget {
     required double? ratio,
     required String label,
     required String detail,
-    String idleText = '正在准备',
+    String? idleText,
   }) {
     final effectiveRatio = ratio != null && ratio.isFinite
         ? ratio.clamp(0.0, 1.0)
@@ -234,7 +237,7 @@ class FoxyDialog extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    hint(context, '进度'),
+                    hint(context, context.t.shared.dialog.progress),
                     hint(context, '${(value * 100).toStringAsFixed(0)}%'),
                   ],
                 ),
@@ -253,7 +256,8 @@ class FoxyDialog extends StatelessWidget {
             style: const TextStyle(fontWeight: FoxyTheme.fontWeightMedium),
           ),
         if (detail.isNotEmpty) hint(context, detail),
-        if (effectiveRatio == null && label.isEmpty) hint(context, idleText),
+        if (effectiveRatio == null && label.isEmpty)
+          hint(context, idleText ?? context.t.common.preparing),
       ],
     );
   }

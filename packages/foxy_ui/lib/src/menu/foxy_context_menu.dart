@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:foxy_ui/src/foxy_ui_defaults.dart';
+import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -114,7 +116,9 @@ abstract final class FoxyContextMenu {
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: onEdit,
-          child: const Text('编辑'),
+          child: Text(
+            FoxyUiLabels.maybeOf(context)?.edit ?? FoxyUiDefaults.commonEdit,
+          ),
         ),
         if (onCopy != null)
           ShadContextMenuItem(
@@ -124,7 +128,9 @@ abstract final class FoxyContextMenu {
               size: FoxyTheme.iconSizeMd,
             ),
             onPressed: onCopy,
-            child: const Text('复制'),
+            child: Text(
+              FoxyUiLabels.maybeOf(context)?.copy ?? FoxyUiDefaults.commonCopy,
+            ),
           ),
         ...extraItems,
         if (onDelete != null)
@@ -136,7 +142,11 @@ abstract final class FoxyContextMenu {
               color: destructive,
             ),
             onPressed: onDelete,
-            child: Text('删除', style: TextStyle(color: destructive)),
+            child: Text(
+              FoxyUiLabels.maybeOf(context)?.delete ??
+                  FoxyUiDefaults.commonDelete,
+              style: TextStyle(color: destructive),
+            ),
           ),
       ],
     );

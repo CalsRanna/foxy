@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -79,7 +80,13 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             icon: HugeIcons.strokeRoundedGlobe,
             size: FoxyIconButtonSize.xs,
             enabled: canOpen,
-            semanticLabel: canOpen ? '编辑多语言' : '保存记录后可编辑多语言',
+            semanticLabel: canOpen
+                ? context.t.shared.localePicker.editTranslations
+                : context
+                      .t
+                      .shared
+                      .localePicker
+                      .saveTheRecordBeforeEditingTranslations,
             foregroundColor: colors.mutedForeground,
             onPressed: _openLocaleDialog,
           );
@@ -112,7 +119,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
           if (owningKey == null) return;
           await DatabaseLocaleEditor.show(
             context,
-            title: widget.title,
+            title: () => widget.title,
             entry: 0,
             fields: fields,
             fieldLabels: fieldLabels,
@@ -128,7 +135,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
           if (entry == null) return;
           await DatabaseLocaleEditor.show(
             context,
-            title: widget.title,
+            title: () => widget.title,
             entry: entry,
             fields: fields,
             fieldLabels: fieldLabels,
@@ -143,7 +150,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
           if (entry == null) return;
           final saved = await DbcLocaleFieldEditor.show(
             context,
-            title: widget.title,
+            title: () => widget.title,
             entry: entry,
             field: field,
             // Merge the main-input draft: avoids "main box edited but not
