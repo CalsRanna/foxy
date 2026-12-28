@@ -267,4 +267,83 @@ void main() {
     expect(await store.load('s1'), isNull);
     expect(await store.list(), isEmpty);
   });
+
+  /// Builds a store whose session directory is derived from [appDir], the way
+  /// the running app derives it from the current working directory.
+  AgentSessionStore createStore(
+    Directory appDir,
+    String? Function() worldDatabase,
+  ) {
+    final previousDir = Directory.current;
+    try {
+      Directory.current = appDir;
+      return AgentSessionStore(worldDatabase: worldDatabase);
+    } finally {
+      Directory.current = previousDir;
+    }
+  }
+
+  test('keeps the sessions of different world databases apart', () async {
+    String? worldDatabase = 'acore_world';
+    final store = createStore(tempDir, () => worldDatabase);
+
+    await store.createSession('s1');
+    await store.appendMessage('s1', AgentChatRole.user, 'A 库的问题');
+    expect((await store.list()).single.id, 's1');
+
+    worldDatabase = 'acore_test';
+    expect(await store.list(), isEmpty);
+
+    worldDatabase = 'acore_world';
+    expect((await store.list()).single.id, 's1');
+    expect((await store.load('s1'))!.messages.single.text, 'A 库的问题');
+  });
+
+  test('moves sessions written before the per-database folders into the connected database folder', () async {
+    final base = Directory(p.join(tempDir.path, 'data', 'session'));
+    await base.create(recursive: true);
+    await File(p.join(base.path, 's1.jsonl'))
+        .writeAsString('{"type":"session","id":"s1"}\n');
+    await File(p.join(base.path, 's1.title')).writeAsString('旧会话');
+
+    final store = createStore(tempDir, () => 'acore_world');
+
+    expect((await store.list()).single.title, '旧会话');
+    final folders = base.listSync().whereType<Directory>().toList();
+    expect(folders, hasLength(1));
+    expect(
+      folders.single.listSync().whereType<File>().map(
+        (file) => p.basename(file.path),
+      ),
+      containsAll(['s1.jsonl', 's1.title']),
+    );
+  });
+
+  test('keeps world database names that differ only in case apart', () async {
+    String? worldDatabase = 'Acore_World';
+    final store = createStore(tempDir, () => worldDatabase);
+
+    await store.createSession('s1');
+
+    worldDatabase = 'acore_world';
+    expect(await store.list(), isEmpty);
+
+    worldDatabase = 'Acore_World';
+    expect((await store.list()).single.id, 's1');
+  });
+
+  test(
+    'creates a folder for a world database name with unsupported characters',
+    () async {
+      final store = createStore(tempDir, () => 'my world/db');
+
+      await store.createSession('s1');
+
+      expect((await store.list()).single.id, 's1');
+      final base = Directory(p.join(tempDir.path, 'data', 'session'));
+      final folders = base.listSync().whereType<Directory>().toList();
+      expect(folders, hasLength(1));
+      expect(p.basename(folders.single.path), startsWith('my_world_db'));
+    },
+  );
 }

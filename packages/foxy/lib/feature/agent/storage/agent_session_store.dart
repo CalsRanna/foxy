@@ -3,13 +3,17 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
+import 'package:crypto/crypto.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:path/path.dart' as p;
 
 /// JSONL-backed persistence for agent chat sessions.
 ///
-/// One append-only file per session under `<app dir>/data/session/<id>.jsonl`.
+/// One append-only file per session under
+/// `<app dir>/data/session/<world database>/<id>.jsonl`. Sessions of different
+/// world databases stay apart, so a chat started on one server never shows up
+/// while another one is connected.
 /// Line kinds:
 /// - `{"type":"session", ...}`: session header;
 /// - `{"type":"message", "role": ..., "text": ...}`: UI transcript row,
@@ -24,13 +28,42 @@ import 'package:path/path.dart' as p;
 /// tool calls whose corresponding protocol items were lost are repaired on load.
 class AgentSessionStore {
   static const _fileExtension = '.jsonl';
+  static const _titleExtension = '.title';
 
   static const _defaultTitle = '新会话';
-  final Directory _root;
+
+  /// Explicit session directory. When null the directory is derived from the
+  /// app directory and the connected world database.
+  final Directory? _explicitRoot;
+  final Directory _baseRoot;
+  final String? Function() _worldDatabase;
+
+  Directory? _resolvedRoot;
+  String? _resolvedWorldDatabase;
 
   Future<void> _pending = Future.value();
 
-  AgentSessionStore({Directory? root}) : _root = root ?? _resolveDefaultRoot();
+  AgentSessionStore({Directory? root, String? Function()? worldDatabase})
+    : _explicitRoot = root,
+      _baseRoot = root ?? _resolveDefaultRoot(),
+      _worldDatabase = worldDatabase ?? _currentWorldDatabase {
+    if (_explicitRoot == null) {
+      _resolvedWorldDatabase = _worldDatabase();
+      _resolvedRoot = _resolveRoot(_resolvedWorldDatabase);
+    }
+  }
+
+  /// Directory holding the sessions of the connected world database.
+  Directory get _root {
+    final explicit = _explicitRoot;
+    if (explicit != null) return explicit;
+    final worldDatabase = _worldDatabase();
+    if (_resolvedRoot == null || _resolvedWorldDatabase != worldDatabase) {
+      _resolvedRoot = _resolveRoot(worldDatabase);
+      _resolvedWorldDatabase = worldDatabase;
+    }
+    return _resolvedRoot!;
+  }
 
   Future<void> appendItem(
     String id,
@@ -349,7 +382,29 @@ class AgentSessionStore {
     }
   }
 
-  File _titleFileOf(String id) => File(p.join(_root.path, '$id.title'));
+  /// Session directory of the connected world database. Without a database
+  /// the sessions stay directly under the session root.
+  Directory _resolveRoot(String? worldDatabase) {
+    if (worldDatabase == null || worldDatabase.isEmpty) return _baseRoot;
+    final bucket = Directory(
+      p.join(_baseRoot.path, _bucketName(worldDatabase)),
+    );
+    _moveLegacySessions(_baseRoot, bucket);
+    return bucket;
+  }
+
+  File _titleFileOf(String id) =>
+      File(p.join(_root.path, '$id$_titleExtension'));
+
+  /// Folder name of a world database: a readable prefix plus a hash, so
+  /// names that differ only in case or punctuation keep their own folder.
+  static String _bucketName(String worldDatabase) {
+    final safe = worldDatabase.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
+    final digest = sha1.convert(utf8.encode(worldDatabase)).toString();
+    return '${safe.isEmpty ? 'db' : safe}-${digest.substring(0, 8)}';
+  }
+
+  static String? _currentWorldDatabase() => Database.instance.config?.database;
 
   static Map<String, Object?>? _decodeLine(String line) {
     final trimmed = line.trim();
@@ -370,6 +425,36 @@ class AgentSessionStore {
     final arguments = raw is String ? _decodeLine(raw) : raw;
     if (arguments is! Map<String, Object?>) return null;
     return arguments.isEmpty ? '调用 $name' : '调用 $name ${jsonEncode(arguments)}';
+  }
+
+  /// Moves sessions written before the per-database folders existed into the
+  /// folder of the world database that is connected at that moment.
+  static void _moveLegacySessions(Directory base, Directory bucket) {
+    if (bucket.existsSync() || !base.existsSync()) return;
+    final List<File> legacyFiles;
+    try {
+      legacyFiles = base
+          .listSync()
+          .whereType<File>()
+          .where(
+            (file) =>
+                file.path.endsWith(_fileExtension) ||
+                file.path.endsWith(_titleExtension),
+          )
+          .toList();
+    } on FileSystemException catch (error) {
+      LoggerUtil.instance.w('list legacy agent sessions failed: $error');
+      return;
+    }
+    if (legacyFiles.isEmpty) return;
+    try {
+      bucket.createSync(recursive: true);
+      for (final file in legacyFiles) {
+        file.renameSync(p.join(bucket.path, p.basename(file.path)));
+      }
+    } on FileSystemException catch (error) {
+      LoggerUtil.instance.w('move legacy agent sessions failed: $error');
+    }
   }
 
   static Directory _resolveDefaultRoot() {
