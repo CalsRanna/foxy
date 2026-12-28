@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'pool_quest_entity.g.dart';
 
@@ -8,12 +9,20 @@ part 'pool_quest_entity.g.dart';
 @FoxyFullEntity(table: 'pool_quest')
 class PoolQuestEntity with _PoolQuestEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('entry', key: true)
   final int entry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('刷新池', table: 'pool_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuPoolTemplateTitle,
+    table: 'pool_template',
+    column: 'entry',
+  )
   @FoxyFullField('pool_entry', key: true)
   final int poolEntry;
 

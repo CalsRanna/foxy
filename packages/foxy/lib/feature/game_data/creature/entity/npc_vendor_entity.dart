@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/creature/semantics/npc_vendor_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'npc_vendor_entity.g.dart';
 
@@ -21,43 +22,43 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '显示槽位',
-    specialValues: {0: '自动排列'},
-    description: '商品在商人购买界面中的显示排序位置；填 0 由服务端自动排序。',
+    FoxyDefaults.metadataNpcVendorSlot,
+    specialValues: {0: FoxyDefaults.metadataNpcVendorSlotSpecialValues},
+    description: FoxyDefaults.metadataNpcVendorSlotDescription,
   )
   @FoxyFullField('slot')
   final int slot;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '物品或商品列表',
+    FoxyDefaults.metadataNpcVendorItem,
     dependsOn: ['item'],
     branches: NpcVendorFieldSemantics.item,
-    description: '正数为直接出售的物品编号（item_template.entry），负数为引用的共享商品列表编号。',
+    description: FoxyDefaults.metadataNpcVendorItemDescription,
   )
   @FoxyFullField('item', key: true)
   final int item;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '限量库存',
-    specialValues: {0: '无限供应'},
-    description: '商人最多可库存的限量件数；填 0 表示无限供应，大于 0 时需配合补货间隔（incrtime）刷新库存。',
+    FoxyDefaults.metadataNpcVendorMaxcount,
+    specialValues: {0: FoxyDefaults.metadataNpcVendorMaxcountSpecialValues},
+    description: FoxyDefaults.metadataNpcVendorMaxcountDescription,
   )
   @FoxyFullField('maxcount')
   final int maxcount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '补货间隔',
-    description: '限量商品补充 1 次库存的间隔时间，单位为秒；仅在限量库存（maxcount > 0）时生效。',
+    FoxyDefaults.metadataNpcVendorIncrtime,
+    description: FoxyDefaults.metadataNpcVendorIncrtimeDescription,
   )
   @FoxyFullField('incrtime')
   final int incrtime;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '购买条件 ID',
+    FoxyDefaults.metadataNpcVendorExtendedCost,
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )
@@ -85,8 +86,12 @@ extension BriefNpcVendorEntityDisplay on BriefNpcVendorEntity {
   String get displayCreatureName =>
       creatureLocaleName.isNotEmpty ? creatureLocaleName : creatureName;
 
-  String get displayName {
-    if (item < 0) return '商品列表 #${-item}';
+  String get displayName => displayNameFor(FoxyTexts.chinese);
+
+  String displayNameFor(FoxyTexts texts) {
+    if (item < 0) {
+      return texts.shared.npcVendorEntity.listOfCommodities('${-item}');
+    }
     return itemLocaleName.isNotEmpty ? itemLocaleName : itemName;
   }
 }

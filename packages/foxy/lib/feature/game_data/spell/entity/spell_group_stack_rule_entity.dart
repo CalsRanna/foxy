@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_group_stack_rule_entity.g.dart';
@@ -9,13 +10,17 @@ part 'spell_group_stack_rule_entity.g.dart';
 @FoxyFullEntity(table: 'spell_group_stack_rules')
 class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术组', table: 'spell_group', column: 'id')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellGroupStackRuleGroupId,
+    table: 'spell_group',
+    column: 'id',
+  )
   @FoxyFullField('group_id', key: true)
   final int groupId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '叠加规则',
+    FoxyDefaults.metadataSpellGroupStackRuleStackRule,
     values: SpellEnums.spellGroupStackRuleOptions,
   )
   @FoxyFullField('stack_rule')
@@ -38,7 +43,7 @@ class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
 extension BriefSpellGroupStackRuleEntityLabel
     on BriefSpellGroupStackRuleEntity {
   String get stackRuleLabel {
-    if (!hasStackRule) return '未配置';
+    if (!hasStackRule) return FoxyDefaults.metadataSpellGroupStackRuleNotSet;
     return SpellEnums.spellGroupStackRuleOptions[stackRule] ??
         stackRule.toString();
   }

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_immunity_entity.g.dart';
@@ -11,27 +12,39 @@ class CreatureImmunityEntity with _CreatureImmunityEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.flags('法术学派掩码', flags: SpellFlags.spellSchoolMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureImmunitySchoolMask,
+    flags: SpellFlags.spellSchoolMaskOptions,
+  )
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 
-  @FoxyFieldMeaning.flags('驱散免疫掩码', flags: CreatureFlags.dispelTypeMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureImmunityDispelTypeMask,
+    flags: CreatureFlags.dispelTypeMaskOptions,
+  )
   @FoxyFullField('DispelTypeMask')
   final int dispelTypeMask;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '机制免疫掩码',
+    FoxyDefaults.metadataCreatureImmunityMechanicsMask,
     flags: CreatureFlags.mechanicImmuneMaskOptions,
   )
   @FoxyFullField('MechanicsMask')
   final int mechanicsMask;
 
-  @FoxyFieldMeaning.enumList('免疫法术效果', values: SpellEnums.spellEffectOptions)
+  @FoxyFieldMeaning.enumList(
+    FoxyDefaults.metadataCreatureImmunityEffects,
+    values: SpellEnums.spellEffectOptions,
+  )
   @FoxyFullField('Effects')
   final String effects;
 
-  @FoxyFieldMeaning.enumList('免疫光环类型', values: SpellEnums.spellAuraTypeOptions)
+  @FoxyFieldMeaning.enumList(
+    FoxyDefaults.metadataCreatureImmunityAuras,
+    values: SpellEnums.spellAuraTypeOptions,
+  )
   @FoxyFullField('Auras')
   final String auras;
 

@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_item_enchantment_entity.g.dart';
@@ -17,21 +18,21 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '附魔效果 0',
+    FoxyDefaults.metadataSpellItemEnchantmentEffect0,
     values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
   )
   @FoxyFullField('Effect0')
   final int effect0;
 
   @FoxyFieldMeaning.enumValues(
-    '附魔效果 1',
+    FoxyDefaults.metadataSpellItemEnchantmentEffect1,
     values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
   )
   @FoxyFullField('Effect1')
   final int effect1;
 
   @FoxyFieldMeaning.enumValues(
-    '附魔效果 2',
+    FoxyDefaults.metadataSpellItemEnchantmentEffect2,
     values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
   )
   @FoxyFullField('Effect2')
@@ -56,7 +57,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int effectPointsMax2;
 
   @FoxyFieldMeaning.conditional(
-    '附魔参数 0',
+    FoxyDefaults.metadataSpellItemEnchantmentEffectArg0,
     dependsOn: ['effect0'],
     branches: SpellItemEnchantmentFieldSemantics.argument,
   )
@@ -64,7 +65,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int effectArg0;
 
   @FoxyFieldMeaning.conditional(
-    '附魔参数 1',
+    FoxyDefaults.metadataSpellItemEnchantmentEffectArg1,
     dependsOn: ['effect1'],
     branches: SpellItemEnchantmentFieldSemantics.argument,
   )
@@ -72,7 +73,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int effectArg1;
 
   @FoxyFieldMeaning.conditional(
-    '附魔参数 2',
+    FoxyDefaults.metadataSpellItemEnchantmentEffectArg2,
     dependsOn: ['effect2'],
     branches: SpellItemEnchantmentFieldSemantics.argument,
   )
@@ -132,7 +133,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int nameLangFlags;
 
   @FoxyFieldMeaning.reference(
-    '物品视觉',
+    FoxyDefaults.metadataItemPickerObjectVisualization,
     table: 'foxy.dbc_item_visuals',
     column: 'ID',
   )
@@ -140,18 +141,22 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int itemVisual;
 
   @FoxyFieldMeaning.flags(
-    '附魔标志',
+    FoxyDefaults.metadataSpellItemEnchantmentFlags,
     flags: SpellItemEnchantmentConstants.spellItemEnchantmentFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
-  @FoxyFieldMeaning.reference('来源宝石物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellItemEnchantmentSrcItemId,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Src_itemID')
   final int srcItemId;
 
   @FoxyFieldMeaning.reference(
-    '附魔条件',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionId,
     table: 'foxy.dbc_spell_item_enchantment_condition',
     column: 'ID',
   )
@@ -159,7 +164,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int conditionId;
 
   @FoxyFieldMeaning.reference(
-    '所需技能',
+    FoxyDefaults.metadataSpellItemEnchantmentRequiredSkillId,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )

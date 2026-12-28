@@ -1,28 +1,31 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 abstract final class AchievementFieldSemantics {
   static const _creature = ColumnSemantics.reference(
-    label: '生物模板',
+    label: FoxyDefaults.metadataMenuCreatureTemplateTitle,
     reference: ColumnReference(table: 'creature_template', column: 'entry'),
   );
   static const _map = ColumnSemantics.reference(
-    label: '地图',
+    label: FoxyDefaults.metadataCreatureMapId,
     reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
   );
   static const _quest = ColumnSemantics.reference(
-    label: '任务',
+    label: FoxyDefaults.metadataCreatureQuestEnderQuest,
     reference: ColumnReference(table: 'quest_template', column: 'ID'),
   );
   static const _spell = ColumnSemantics.reference(
-    label: '法术',
+    label: FoxyDefaults.metadataMenuSpellTitle,
     reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
   );
   static const _item = ColumnSemantics.reference(
-    label: '物品',
+    label: FoxyDefaults.metadataCreatureQuestItemItemId,
     reference: ColumnReference(table: 'item_template', column: 'entry'),
   );
-  static const _unused = ColumnSemantics.unused(label: '未使用');
+  static const _unused = ColumnSemantics.unused(
+    label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+  );
 
   /// Asset_ID is the first member of the AchievementCriteriaEntry union.
   static List<ColumnSemanticBranch> asset(List<String> dependsOn) => [
@@ -57,18 +60,20 @@ abstract final class AchievementFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '不限地图',
+        label: FoxyDefaults.metadataItemFieldSemanticsUnlimitedMap,
         when: [ColumnSemanticCondition.equals(column, -1)],
         semantics: const ColumnSemantics.number(
-          label: '限制地图',
-          specialValues: {-1: '不限地图'},
+          label: FoxyDefaults.metadataAchievementFieldSemanticsRestrictedMap,
+          specialValues: {
+            -1: FoxyDefaults.metadataItemFieldSemanticsUnlimitedMap,
+          },
         ),
       ),
       ColumnSemanticBranch(
-        label: '指定地图',
+        label: FoxyDefaults.metadataItemFieldSemanticsSpecifiedMap,
         when: [ColumnSemanticCondition.greaterThan(column, -1)],
         semantics: const ColumnSemantics.reference(
-          label: '限制地图',
+          label: FoxyDefaults.metadataAchievementFieldSemanticsRestrictedMap,
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
       ),
@@ -79,7 +84,7 @@ abstract final class AchievementFieldSemantics {
     final [event, seconds] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: '不计时',
+        label: FoxyDefaults.metadataAchievementCriteriaTimerTimeSpecialValues,
         when: [ColumnSemanticCondition.equals(seconds, 0)],
         semantics: _unused,
       ),
@@ -92,7 +97,10 @@ abstract final class AchievementFieldSemantics {
             ColumnSemanticCondition.equals(event, type.key),
           ],
           semantics: switch (type.key) {
-            1 => const ColumnSemantics.number(label: '内部事件编号'),
+            1 => const ColumnSemantics.number(
+              label: FoxyDefaults
+                  .metadataAchievementFieldSemanticsInternalEventNumber,
+            ),
             2 => _quest,
             5 || 6 => _spell,
             7 => _creature,
@@ -107,26 +115,26 @@ abstract final class AchievementFieldSemantics {
     0 || 20 => _creature,
     1 || 15 || 16 || 32 || 33 => _map,
     7 || 40 || 75 || 112 => const ColumnSemantics.reference(
-      label: '技能系',
+      label: FoxyDefaults.metadataAchievementFieldSemanticsSkillsDepartment,
       reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
     ),
     8 => const ColumnSemantics.reference(
-      label: '关联成就',
+      label: FoxyDefaults.metadataAchievementFieldSemanticsLinkedAchievements,
       reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
     ),
     11 || 31 => const ColumnSemantics.reference(
-      label: '区域',
+      label: FoxyDefaults.metadataMenuAreaTableTitle,
       reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
     ),
     27 => _quest,
     28 || 29 || 34 || 69 || 110 => _spell,
     36 || 41 || 42 || 57 => _item,
     46 => const ColumnSemantics.reference(
-      label: '阵营',
+      label: FoxyDefaults.metadataMenuDbcFactionTitle,
       reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
     ),
     68 || 72 => const ColumnSemantics.reference(
-      label: '游戏对象模板',
+      label: FoxyDefaults.metadataMenuGameObjectTemplateTitle,
       reference: ColumnReference(table: 'gameobject_template', column: 'entry'),
     ),
     5 ||
@@ -143,12 +151,26 @@ abstract final class AchievementFieldSemantics {
     67 ||
     70 ||
     76 ||
-    113 => const ColumnSemantics.unused(label: '未使用'),
-    18 => const ColumnSemantics.number(label: '副本人数限制'),
-    30 => const ColumnSemantics.number(label: '战场目标 ID'),
-    38 || 39 => const ColumnSemantics.number(label: '竞技场队伍人数'),
-    49 => const ColumnSemantics.number(label: '装备栏位'),
-    50 || 51 => const ColumnSemantics.number(label: '掷骰点数'),
+    113 => const ColumnSemantics.unused(
+      label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+    ),
+    18 => const ColumnSemantics.number(
+      label:
+          FoxyDefaults.metadataAchievementFieldSemanticsLimitedNumberOfCopies,
+    ),
+    30 => const ColumnSemantics.number(
+      label: FoxyDefaults.metadataAchievementFieldSemanticsFieldTargetId,
+    ),
+    38 || 39 => const ColumnSemantics.number(
+      label:
+          FoxyDefaults.metadataAchievementFieldSemanticsNumberOfTeamsInTheArena,
+    ),
+    49 => const ColumnSemantics.number(
+      label: FoxyDefaults.metadataSpellEquippedItemInvTypes,
+    ),
+    50 || 51 => const ColumnSemantics.number(
+      label: FoxyDefaults.metadataAchievementFieldSemanticsNumberOfDice,
+    ),
     _ => null,
   };
 }

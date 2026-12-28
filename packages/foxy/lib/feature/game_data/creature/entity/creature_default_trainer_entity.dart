@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'creature_default_trainer_entity.g.dart';
 
@@ -7,11 +8,19 @@ part 'creature_default_trainer_entity.g.dart';
 
 @FoxyFullEntity()
 class CreatureDefaultTrainerEntity with _CreatureDefaultTrainerEntityMixin {
-  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('CreatureId', key: true)
   final int creatureId;
 
-  @FoxyFieldMeaning.reference('训练师', table: 'trainer', column: 'Id')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuTrainerTitle,
+    table: 'trainer',
+    column: 'Id',
+  )
   @FoxyFullField('TrainerId')
   final int trainerId;
 

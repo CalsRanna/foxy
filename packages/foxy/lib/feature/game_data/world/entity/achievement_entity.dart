@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'achievement_entity.g.dart';
@@ -13,14 +14,14 @@ class AchievementEntity with _AchievementEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.enumValues(
-    '阵营',
+    FoxyDefaults.metadataMenuDbcFactionTitle,
     values: AchievementConstants.achievementFactionOptions,
   )
   @FoxyFullField('Faction')
   final int faction;
 
   @FoxyFieldMeaning.conditional(
-    '成就限制地图',
+    FoxyDefaults.metadataAchievementInstanceId,
     dependsOn: ['instanceId'],
     branches: AchievementFieldSemantics.instanceId,
   )
@@ -28,7 +29,7 @@ class AchievementEntity with _AchievementEntityMixin {
   final int instanceId;
 
   @FoxyFieldMeaning.reference(
-    '前置成就',
+    FoxyDefaults.metadataAchievementSupercedes,
     table: 'foxy.dbc_achievement',
     column: 'ID',
   )
@@ -140,7 +141,7 @@ class AchievementEntity with _AchievementEntityMixin {
   final int descriptionLangFlags;
 
   @FoxyFieldMeaning.reference(
-    '成就分类',
+    FoxyDefaults.metadataAchievementCategory,
     table: 'foxy.dbc_achievement_category',
     column: 'ID',
   )
@@ -154,14 +155,14 @@ class AchievementEntity with _AchievementEntityMixin {
   final int uiOrder;
 
   @FoxyFieldMeaning.flags(
-    '成就标志',
+    FoxyDefaults.metadataAchievementFlags,
     flags: AchievementConstants.achievementFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    '成就图标',
+    FoxyDefaults.metadataAchievementIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )
@@ -224,7 +225,7 @@ class AchievementEntity with _AchievementEntityMixin {
   final int minimumCriteria;
 
   @FoxyFieldMeaning.reference(
-    '共享条件成就',
+    FoxyDefaults.metadataAchievementSharesCriteria,
     table: 'foxy.dbc_achievement',
     column: 'ID',
   )

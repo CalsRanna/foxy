@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'currency_type_entity.g.dart';
 
@@ -15,13 +16,17 @@ class CurrencyTypeEntity with _CurrencyTypeEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('货币物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCurrencyTypeItemId,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID')
   final int itemId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '货币分类',
+    FoxyDefaults.metadataCurrencyTypeCategoryId,
     table: 'foxy.dbc_currency_category',
     column: 'ID',
   )

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'item_visuals_entity.g.dart';
 
@@ -11,7 +12,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '视觉效果0',
+    FoxyDefaults.metadataItemVisualsSlot0,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -20,7 +21,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '视觉效果1',
+    FoxyDefaults.metadataItemVisualsSlot1,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -29,7 +30,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '视觉效果2',
+    FoxyDefaults.metadataItemVisualsSlot2,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -38,7 +39,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '视觉效果3',
+    FoxyDefaults.metadataItemVisualsSlot3,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -47,7 +48,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '视觉效果4',
+    FoxyDefaults.metadataItemVisualsSlot4,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )

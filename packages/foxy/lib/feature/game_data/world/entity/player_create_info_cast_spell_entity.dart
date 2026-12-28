@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'player_create_info_cast_spell_entity.g.dart';
@@ -11,7 +12,7 @@ class PlayerCreateInfoCastSpellEntity
     with _PlayerCreateInfoCastSpellEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '种族掩码',
+    FoxyDefaults.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('raceMask', key: true)
@@ -19,14 +20,18 @@ class PlayerCreateInfoCastSpellEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '职业掩码',
+    FoxyDefaults.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('classMask', key: true)
   final int classMask;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('spell', key: true)
   final int spell;
 
@@ -48,14 +53,20 @@ class PlayerCreateInfoCastSpellEntity
 extension BriefPlayerCreateInfoCastSpellEntityLabel
     on BriefPlayerCreateInfoCastSpellEntity {
   /// Matching class labels, with the raw mask as a fallback.
-  String get classMaskLabel => FlagItem.maskLabel(
-    classMask,
-    PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-  );
+  String get classMaskLabel => classMaskText(FoxyTexts.chinese);
 
   /// Matching race labels, with the raw mask as a fallback.
-  String get raceMaskLabel => FlagItem.maskLabel(
+  String get raceMaskLabel => raceMaskText(FoxyTexts.chinese);
+
+  String classMaskText(FoxyTexts texts) => FlagItem.maskLabel(
+    classMask,
+    PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+    translate: texts.definition,
+  );
+
+  String raceMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     raceMask,
     PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+    translate: texts.definition,
   );
 }

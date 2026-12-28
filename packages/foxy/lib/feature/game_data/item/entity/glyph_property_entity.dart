@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'glyph_property_entity.g.dart';
@@ -16,13 +17,17 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SpellID')
   final int spellId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '雕文类型',
+    FoxyDefaults.metadataGlyphPropertyGlyphSlotFlags,
     values: GlyphPropertyConstants.glyphPropertySlotTypeOptions,
   )
   @FoxyFullField('GlyphSlotFlags')
@@ -30,7 +35,7 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '法术图标',
+    FoxyDefaults.metadataGlyphPropertySpellIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )

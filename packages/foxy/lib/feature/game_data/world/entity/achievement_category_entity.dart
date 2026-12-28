@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'achievement_category_entity.g.dart';
 
@@ -11,7 +12,7 @@ class AchievementCategoryEntity with _AchievementCategoryEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '父分类',
+    FoxyDefaults.metadataAchievementCategoryParent,
     table: 'foxy.dbc_achievement_category',
     column: 'ID',
   )

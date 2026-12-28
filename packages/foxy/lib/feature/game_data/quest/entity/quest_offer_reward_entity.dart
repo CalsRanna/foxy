@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'quest_offer_reward_entity.g.dart';
 
@@ -10,24 +11,44 @@ part 'quest_offer_reward_entity.g.dart';
 @FoxyFullEntity()
 class QuestOfferRewardEntity with _QuestOfferRewardEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('ID', key: true)
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('表情1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestDetailsEmote1,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('Emote1')
   final int emote1;
 
-  @FoxyFieldMeaning.reference('表情2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestDetailsEmote2,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('Emote2')
   final int emote2;
 
-  @FoxyFieldMeaning.reference('表情3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestDetailsEmote3,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('Emote3')
   final int emote3;
 
-  @FoxyFieldMeaning.reference('表情4', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestDetailsEmote4,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('Emote4')
   final int emote4;
 

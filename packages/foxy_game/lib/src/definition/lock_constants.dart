@@ -1,29 +1,36 @@
+import 'package:foxy_game/game_defaults.dart';
+
 /// AzerothCore SharedDefines.h: LockKeyType, LockType and SkillByLockType.
 abstract final class LockConstants {
-  static const keyTypes = {0: '未使用', 1: '钥匙物品', 2: '开锁方式', 3: '开锁法术'};
+  static const keyTypes = {
+    0: GameDefaults.definitionsConditionValueConfigUnused,
+    1: GameDefaults.definitionsLockConstantsKeyTypesValue1,
+    2: GameDefaults.definitionsLockConstantsKeyTypesValue2,
+    3: GameDefaults.definitionsLockConstantsKeyTypesValue3,
+  };
 
   static const lockTypes = {
-    1: '开锁',
-    2: '采药',
-    3: '采矿',
-    4: '拆除陷阱',
-    5: '打开',
-    6: '宝藏',
-    7: '钙化精灵宝石',
-    8: '关闭',
-    9: '设置陷阱',
-    10: '快速打开',
-    11: '快速关闭',
-    12: '修理打开',
-    13: '跪姿打开',
-    14: '攻击打开',
-    15: '加兹瑞迪安',
-    16: '爆破',
-    17: '缓慢打开',
-    18: '缓慢关闭',
-    19: '钓鱼',
-    20: '铭文',
-    21: '从载具打开',
+    1: GameDefaults.definitionsLockConstantsLockTypesValue1,
+    2: GameDefaults.definitionsLockConstantsLockTypesValue2,
+    3: GameDefaults.definitionsLockConstantsLockTypesValue3,
+    4: GameDefaults.definitionsLockConstantsLockTypesValue4,
+    5: GameDefaults.definitionsLockConstantsLockTypesValue5,
+    6: GameDefaults.definitionsLockConstantsLockTypesValue6,
+    7: GameDefaults.definitionsLockConstantsLockTypesValue7,
+    8: GameDefaults.definitionsLockConstantsLockTypesValue8,
+    9: GameDefaults.definitionsLockConstantsLockTypesValue9,
+    10: GameDefaults.definitionsLockConstantsLockTypesValue10,
+    11: GameDefaults.definitionsLockConstantsLockTypesValue11,
+    12: GameDefaults.definitionsLockConstantsLockTypesValue12,
+    13: GameDefaults.definitionsLockConstantsLockTypesValue13,
+    14: GameDefaults.definitionsLockConstantsLockTypesValue14,
+    15: GameDefaults.definitionsLockConstantsLockTypesValue15,
+    16: GameDefaults.definitionsLockConstantsLockTypesValue16,
+    17: GameDefaults.definitionsLockConstantsLockTypesValue17,
+    18: GameDefaults.definitionsLockConstantsLockTypesValue18,
+    19: GameDefaults.definitionsItemConstantsFishing,
+    20: GameDefaults.definitionsLockConstantsLockTypesValue20,
+    21: GameDefaults.definitionsLockConstantsLockTypesValue21,
   };
 
   static const skillLockTypes = {1, 2, 3, 19, 20};

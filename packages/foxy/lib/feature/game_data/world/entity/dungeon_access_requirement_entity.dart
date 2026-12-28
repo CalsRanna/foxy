@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/world/semantics/dungeon_access_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'dungeon_access_requirement_entity.g.dart';
@@ -9,7 +10,7 @@ part 'dungeon_access_requirement_entity.g.dart';
 class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '准入模板',
+    FoxyDefaults.metadataDungeonAccessRequirementDungeonAccessId,
     table: 'dungeon_access_template',
     column: 'id',
   )
@@ -18,7 +19,7 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '条件类型',
+    FoxyDefaults.metadataAchievementCriteriaType,
     values: DungeonAccessConstants.requirementTypes,
   )
   @FoxyFullField('requirement_type', key: true)
@@ -26,7 +27,7 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '条件目标',
+    FoxyDefaults.metadataConditionConditionTarget,
     dependsOn: ['requirementType'],
     branches: DungeonAccessFieldSemantics.requirementId,
   )
@@ -34,30 +35,36 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
   final int requirementId;
 
   @FoxyFieldMeaning.text(
-    '不满足提示文本',
-    description: '玩家未满足该准入条件尝试进本时，客户端屏幕中央显示的拒绝原因提示文本。',
+    FoxyDefaults.metadataDungeonAccessRequirementRequirementNote,
+    description:
+        FoxyDefaults.metadataDungeonAccessRequirementRequirementNoteDescription,
   )
   @FoxyFullField('requirement_note')
   final String? requirementNote;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('适用阵营', values: DungeonAccessConstants.factions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataAreaTriggerTavernFaction,
+    values: DungeonAccessConstants.factions,
+  )
   @FoxyFullField('faction')
   final int faction;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '检查优先级',
-    description: '同模板下多条准入条件的校验顺序，数值越小越先校验并优先显示对应拒绝提示。',
+    FoxyDefaults.metadataDungeonAccessRequirementPriority,
+    description:
+        FoxyDefaults.metadataDungeonAccessRequirementPriorityDescription,
   )
   @FoxyFullField('priority')
   final int? priority;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '仅检查队长',
+    FoxyDefaults.metadataDungeonAccessRequirementLeaderOnly,
     values: CreatureEnums.booleanOptions,
-    description: '启用后只要队伍或团队领袖满足该条件，全队成员即可进入（如钥匙开门类准入）。',
+    description:
+        FoxyDefaults.metadataDungeonAccessRequirementLeaderOnlyDescription,
   )
   @FoxyFullField('leader_only')
   final int leaderOnly;

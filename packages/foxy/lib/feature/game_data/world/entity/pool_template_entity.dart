@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'pool_template_entity.g.dart';
 
@@ -12,9 +13,9 @@ class PoolTemplateEntity with _PoolTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '最大刷新数',
-    specialValues: {0: '不限同时刷新数'},
-    description: '该刷新池在同一时刻允许存在的最大刷新数量；例如稀有怪或矿点池常填 1，填 0 表示全部同时刷新。',
+    FoxyDefaults.metadataPoolTemplateMaxLimit,
+    specialValues: {0: FoxyDefaults.metadataPoolTemplateMaxLimitSpecialValues},
+    description: FoxyDefaults.metadataPoolTemplateMaxLimitDescription,
   )
   @FoxyFullField('max_limit')
   final int maxLimit;

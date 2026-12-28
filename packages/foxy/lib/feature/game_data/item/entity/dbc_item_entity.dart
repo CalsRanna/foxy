@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'dbc_item_entity.g.dart';
@@ -14,13 +15,16 @@ class DbcItemEntity with _DbcItemEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('物品类别', values: ItemEnums.itemClassOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDbcItemClassId,
+    values: ItemEnums.itemClassOptions,
+  )
   @FoxyFullField('ClassID')
   final int classId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '物品子类别',
+    FoxyDefaults.metadataDbcItemSubclassId,
     dependsOn: ['classId'],
     branches: ItemFieldSemantics.subclass,
   )
@@ -30,13 +34,16 @@ class DbcItemEntity with _DbcItemEntityMixin {
   @FoxyFullField('Sound_override_subclassID')
   final int soundOverrideSubclassId;
 
-  @FoxyFieldMeaning.enumValues('材质', values: ItemEnums.itemMaterialOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDbcItemMaterial,
+    values: ItemEnums.itemMaterialOptions,
+  )
   @FoxyFullField('Material')
   final int material;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品显示',
+    FoxyDefaults.metadataDbcItemDisplayInfoId,
     table: 'foxy.dbc_item_display_info',
     column: 'ID',
   )
@@ -45,13 +52,16 @@ class DbcItemEntity with _DbcItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '装备位置',
+    FoxyDefaults.metadataDbcItemInventoryType,
     values: ItemEnums.itemInventoryTypeOptions,
   )
   @FoxyFullField('InventoryType')
   final int inventoryType;
 
-  @FoxyFieldMeaning.enumValues('武器收纳方式', values: ItemEnums.itemSheathOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDbcItemSheatheType,
+    values: ItemEnums.itemSheathOptions,
+  )
   @FoxyFullField('SheatheType')
   final int sheatheType;
 

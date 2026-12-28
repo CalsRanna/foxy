@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_template_movement_entity.g.dart';
@@ -9,7 +10,7 @@ part 'creature_template_movement_entity.g.dart';
 class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '生物模板',
+    FoxyDefaults.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -18,33 +19,39 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '地面移动',
+    FoxyDefaults.metadataCreatureMovementOverrideGround,
     values: CreatureEnums.creatureGroundMovementOptions,
   )
   @FoxyFullField('Ground')
   final int ground;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('游泳', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureMovementOverrideSwim,
+    values: CreatureEnums.booleanOptions,
+  )
   @FoxyFullField('Swim')
   final int swim;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '飞行',
+    FoxyDefaults.metadataCreatureMovementOverrideFlight,
     values: CreatureEnums.creatureFlightMovementOptions,
   )
   @FoxyFullField('Flight')
   final int flight;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('定身', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureMovementOverrideRooted,
+    values: CreatureEnums.booleanOptions,
+  )
   @FoxyFullField('Rooted')
   final int rooted;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '追击移动',
+    FoxyDefaults.metadataCreatureMovementOverrideChase,
     values: CreatureEnums.creatureChaseMovementOptions,
   )
   @FoxyFullField('Chase')
@@ -52,7 +59,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '随机移动',
+    FoxyDefaults.metadataCreatureMovementOverrideRandom,
     values: CreatureEnums.creatureRandomMovementOptions,
   )
   @FoxyFullField('Random')

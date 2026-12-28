@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/spell/semantics/spell_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_entity.g.dart';
@@ -26,155 +27,194 @@ class SpellEntity with _SpellEntityMixin {
   final int category;
 
   @FoxyFieldMeaning.enumValues(
-    '驱散类型',
+    FoxyDefaults.metadataSpellDispelType,
     values: SpellEnums.spellDispelTypeOptions,
   )
   @FoxyFullField('DispelType')
   final int dispelType;
 
-  @FoxyFieldMeaning.enumValues('机制', values: SpellEnums.spellMechanicOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellMechanic,
+    values: SpellEnums.spellMechanicOptions,
+  )
   @FoxyFullField('Mechanic')
   final int mechanic;
 
   @FoxyFieldMeaning.flags(
-    '属性 (Attributes)',
+    FoxyDefaults.metadataSpellAttributes,
     flags: SpellFlags.spellAttr0Options,
   )
   @FoxyFullField('Attributes')
   final int attributes;
 
   @FoxyFieldMeaning.flags(
-    '属性Ex (AttributesEx)',
+    FoxyDefaults.metadataSpellAttributesEx,
     flags: SpellFlags.spellAttr1Options,
   )
   @FoxyFullField('AttributesEx')
   final int attributesEx;
 
   @FoxyFieldMeaning.flags(
-    '属性ExB (AttributesExB)',
+    FoxyDefaults.metadataSpellAttributesExB,
     flags: SpellFlags.spellAttr2Options,
   )
   @FoxyFullField('AttributesExB')
   final int attributesExB;
 
   @FoxyFieldMeaning.flags(
-    '属性ExC (AttributesExC)',
+    FoxyDefaults.metadataSpellAttributesExC,
     flags: SpellFlags.spellAttr3Options,
   )
   @FoxyFullField('AttributesExC')
   final int attributesExC;
 
   @FoxyFieldMeaning.flags(
-    '属性ExD (AttributesExD)',
+    FoxyDefaults.metadataSpellAttributesExD,
     flags: SpellFlags.spellAttr4Options,
   )
   @FoxyFullField('AttributesExD')
   final int attributesExD;
 
   @FoxyFieldMeaning.flags(
-    '属性ExE (AttributesExE)',
+    FoxyDefaults.metadataSpellAttributesExE,
     flags: SpellFlags.spellAttr5Options,
   )
   @FoxyFullField('AttributesExE')
   final int attributesExE;
 
   @FoxyFieldMeaning.flags(
-    '属性ExF (AttributesExF)',
+    FoxyDefaults.metadataSpellAttributesExF,
     flags: SpellFlags.spellAttr6Options,
   )
   @FoxyFullField('AttributesExF')
   final int attributesExF;
 
   @FoxyFieldMeaning.flags(
-    '属性ExG (AttributesExG)',
+    FoxyDefaults.metadataSpellAttributesExG,
     flags: SpellFlags.spellAttr7Options,
   )
   @FoxyFullField('AttributesExG')
   final int attributesExG;
 
-  @FoxyFieldMeaning.flags('变形掩码', flags: SpellFlags.shapeshiftFormMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellShapeshiftMask0,
+    flags: SpellFlags.shapeshiftFormMaskOptions,
+  )
   @FoxyFullField('ShapeshiftMask0')
   final int shapeshiftMask0;
 
-  @FoxyFieldMeaning.flags('变形掩码高32位', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellShapeshiftMask1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('ShapeshiftMask1')
   final int shapeshiftMask1;
 
-  @FoxyFieldMeaning.flags('变形排除', flags: SpellFlags.shapeshiftFormMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellShapeshiftExclude0,
+    flags: SpellFlags.shapeshiftFormMaskOptions,
+  )
   @FoxyFullField('ShapeshiftExclude0')
   final int shapeshiftExclude0;
 
-  @FoxyFieldMeaning.flags('变形排除高32位', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellShapeshiftExclude1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('ShapeshiftExclude1')
   final int shapeshiftExclude1;
 
-  @FoxyFieldMeaning.flags('目标限制', flags: SpellFlags.spellCastTargetFlagsOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellTargets,
+    flags: SpellFlags.spellCastTargetFlagsOptions,
+  )
   @FoxyFullField('Targets')
   final int targets;
 
   @FoxyFieldMeaning.flags(
-    '目标生物类型',
+    FoxyDefaults.metadataSpellTargetCreatureType,
     flags: SpellFlags.targetCreatureTypeMaskOptions,
   )
   @FoxyFullField('TargetCreatureType')
   final int targetCreatureType;
 
   @FoxyFieldMeaning.reference(
-    '需求法术焦点',
+    FoxyDefaults.metadataSpellRequiresSpellFocus,
     table: 'foxy.dbc_spell_focus_object',
     column: 'ID',
   )
   @FoxyFullField('RequiresSpellFocus')
   final int requiresSpellFocus;
 
-  @FoxyFieldMeaning.flags('施法朝向', flags: SpellFlags.spellFacingFlagsOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellFacingCasterFlags,
+    flags: SpellFlags.spellFacingFlagsOptions,
+  )
   @FoxyFullField('FacingCasterFlags')
   final int facingCasterFlags;
 
-  @FoxyFieldMeaning.enumValues('施法者状态', values: SpellEnums.auraStateTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellCasterAuraState,
+    values: SpellEnums.auraStateTypeOptions,
+  )
   @FoxyFullField('CasterAuraState')
   final int casterAuraState;
 
-  @FoxyFieldMeaning.enumValues('目标状态', values: SpellEnums.auraStateTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellTargetAuraState,
+    values: SpellEnums.auraStateTypeOptions,
+  )
   @FoxyFullField('TargetAuraState')
   final int targetAuraState;
 
   @FoxyFieldMeaning.enumValues(
-    '排除自身状态',
+    FoxyDefaults.metadataSpellExcludeCasterAuraState,
     values: SpellEnums.auraStateTypeOptions,
   )
   @FoxyFullField('ExcludeCasterAuraState')
   final int excludeCasterAuraState;
 
   @FoxyFieldMeaning.enumValues(
-    '排除目标状态',
+    FoxyDefaults.metadataSpellExcludeTargetAuraState,
     values: SpellEnums.auraStateTypeOptions,
   )
   @FoxyFullField('ExcludeTargetAuraState')
   final int excludeTargetAuraState;
 
-  @FoxyFieldMeaning.reference('施法者光环法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellCasterAuraSpell,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('CasterAuraSpell')
   final int casterAuraSpell;
 
-  @FoxyFieldMeaning.reference('目标光环法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellTargetAuraSpell,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('TargetAuraSpell')
   final int targetAuraSpell;
 
   @FoxyFieldMeaning.reference(
-    '排除施法者光环法术',
+    FoxyDefaults.metadataSpellExcludeCasterAuraSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
   @FoxyFullField('ExcludeCasterAuraSpell')
   final int excludeCasterAuraSpell;
 
-  @FoxyFieldMeaning.reference('排除目标光环法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellExcludeTargetAuraSpell,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('ExcludeTargetAuraSpell')
   final int excludeTargetAuraSpell;
 
   @FoxyFieldMeaning.reference(
-    '施法时间',
+    FoxyDefaults.metadataSpellCastingTimeIndex,
     table: 'foxy.dbc_spell_cast_times',
     column: 'ID',
   )
@@ -182,96 +222,107 @@ class SpellEntity with _SpellEntityMixin {
   final int castingTimeIndex;
 
   @FoxyFieldMeaning.number(
-    '独立冷却',
-    specialValues: {0: '无独立冷却'},
-    description: '法术自身独立冷却时间，单位为毫秒（例如 15000 表示 15 秒）；填 0 表示无独立冷却。',
+    FoxyDefaults.metadataSpellRecoveryTime,
+    specialValues: {0: FoxyDefaults.metadataSpellRecoveryTimeSpecialValues},
+    description: FoxyDefaults.metadataSpellRecoveryTimeDescription,
   )
   @FoxyFullField('RecoveryTime')
   final int recoveryTime;
 
   @FoxyFieldMeaning.number(
-    '分类冷却',
-    specialValues: {0: '无分类共享冷却'},
-    description: '同 Category 分类下所有法术的共享冷却时间，单位为毫秒；需同时设置非 0 的 Category。',
+    FoxyDefaults.metadataSpellCategoryRecoveryTime,
+    specialValues: {
+      0: FoxyDefaults.metadataSpellCategoryRecoveryTimeSpecialValues,
+    },
+    description: FoxyDefaults.metadataSpellCategoryRecoveryTimeDescription,
   )
   @FoxyFullField('CategoryRecoveryTime')
   final int categoryRecoveryTime;
 
-  @FoxyFieldMeaning.flags('打断标志', flags: SpellFlags.spellInterruptFlagsOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellInterruptFlags,
+    flags: SpellFlags.spellInterruptFlagsOptions,
+  )
   @FoxyFullField('InterruptFlags')
   final int interruptFlags;
 
   @FoxyFieldMeaning.flags(
-    '光环打断标志',
+    FoxyDefaults.metadataSpellAuraInterruptFlags,
     flags: SpellFlags.spellAuraInterruptFlagsOptions,
   )
   @FoxyFullField('AuraInterruptFlags')
   final int auraInterruptFlags;
 
   @FoxyFieldMeaning.flags(
-    '引导打断标志',
+    FoxyDefaults.metadataSpellChannelInterruptFlags,
     flags: SpellFlags.spellChannelInterruptFlagsOptions,
   )
   @FoxyFullField('ChannelInterruptFlags')
   final int channelInterruptFlags;
 
-  @FoxyFieldMeaning.flags('触发标志', flags: SpellFlags.spellProcFlagsOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcTypeMask,
+    flags: SpellFlags.spellProcFlagsOptions,
+  )
   @FoxyFullField('ProcTypeMask')
   final int procTypeMask;
 
   @FoxyFieldMeaning.number(
-    '触发几率',
-    description: '满足触发标志（ProcTypeMask）时的触发百分比（0–100）。',
+    FoxyDefaults.metadataSpellProcChance,
+    description: FoxyDefaults.metadataSpellProcChanceDescription,
   )
   @FoxyFullField('ProcChance')
   final int procChance;
 
   @FoxyFieldMeaning.number(
-    '触发次数',
-    specialValues: {0: '不限触发次数'},
-    description: '光环在消失前可触发的总次数；填 0 表示不限制次数。',
+    FoxyDefaults.metadataSpellProcCharges,
+    specialValues: {0: FoxyDefaults.metadataSpellProcChargesSpecialValues},
+    description: FoxyDefaults.metadataSpellProcChargesDescription,
   )
   @FoxyFullField('ProcCharges')
   final int procCharges;
 
   @FoxyFieldMeaning.number(
-    '最高等级',
-    specialValues: {0: '不限成长等级'},
-    description: '法术数值随等级成长的封顶等级；超过该等级后不再享受每级成长加成，填 0 表示不限制。',
+    FoxyDefaults.metadataActivityLogPresentationMaxLevel,
+    specialValues: {0: FoxyDefaults.metadataSpellMaxLevelSpecialValues},
+    description: FoxyDefaults.metadataSpellMaxLevelDescription,
   )
   @FoxyFullField('MaxLevel')
   final int maxLevel;
 
   @FoxyFieldMeaning.number(
-    '基础等级',
-    description: '法术数值开始随等级成长的起始等级；低于此等级时按基础值计算。',
+    FoxyDefaults.metadataSpellBaseLevel,
+    description: FoxyDefaults.metadataSpellBaseLevelDescription,
   )
   @FoxyFullField('BaseLevel')
   final int baseLevel;
 
   @FoxyFieldMeaning.number(
-    '法术等级',
-    specialValues: {0: '随施法者等级'},
-    description: '法术自身等级，用于计算命中、抵抗与等级差惩罚；填 0 表示随施法者等级。',
+    FoxyDefaults.metadataSpellSpellLevel,
+    specialValues: {0: FoxyDefaults.metadataSpellSpellLevelSpecialValues},
+    description: FoxyDefaults.metadataSpellSpellLevelDescription,
   )
   @FoxyFullField('SpellLevel')
   final int spellLevel;
 
   @FoxyFieldMeaning.reference(
-    '持续时间',
+    FoxyDefaults.metadataSpellDurationIndex,
     table: 'foxy.dbc_spell_duration',
     column: 'ID',
   )
   @FoxyFullField('DurationIndex')
   final int durationIndex;
 
-  @FoxyFieldMeaning.enumValues('资源类型', values: SpellEnums.spellPowerTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellPowerType,
+    values: SpellEnums.spellPowerTypeOptions,
+  )
   @FoxyFullField('PowerType')
   final int powerType;
 
   @FoxyFieldMeaning.number(
-    '基础消耗',
-    description: '固定资源消耗量；怒气和符文能量在 DBC 中按 10 倍存储（例如 100 表示 10 点怒气）。',
+    FoxyDefaults.metadataSpellManaCost,
+    description: FoxyDefaults.metadataSpellManaCostDescription,
   )
   @FoxyFullField('ManaCost')
   final int manaCost;
@@ -286,7 +337,7 @@ class SpellEntity with _SpellEntityMixin {
   final int manaPerSecondPerLevel;
 
   @FoxyFieldMeaning.reference(
-    '施法范围',
+    FoxyDefaults.metadataSpellRangeIndex,
     table: 'foxy.dbc_spell_range',
     column: 'ID',
   )
@@ -294,22 +345,29 @@ class SpellEntity with _SpellEntityMixin {
   final int rangeIndex;
 
   @FoxyFieldMeaning.number(
-    '弹道速度',
-    description: '法术弹道飞行速度，单位为码/秒；填 0 表示瞬间命中、无弹道飞行时间。',
+    FoxyDefaults.metadataSpellSpeed,
+    description: FoxyDefaults.metadataSpellSpeedDescription,
   )
   @FoxyFullField('Speed')
   final double speed;
 
-  @FoxyFieldMeaning.reference('后续模态法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellModalNextSpell,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('ModalNextSpell')
   final int modalNextSpell;
 
-  @FoxyFieldMeaning.number('最大堆叠层数', description: '光环最大可叠加层数；填 0 或 1 表示不可叠加。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataSpellCumulativeAura,
+    description: FoxyDefaults.metadataSpellCumulativeAuraDescription,
+  )
   @FoxyFullField('CumulativeAura')
   final int cumulativeAura;
 
   @FoxyFieldMeaning.reference(
-    '需求图腾物品 1',
+    FoxyDefaults.metadataSpellTotem0,
     table: 'item_template',
     column: 'entry',
   )
@@ -317,42 +375,74 @@ class SpellEntity with _SpellEntityMixin {
   final int totem0;
 
   @FoxyFieldMeaning.reference(
-    '需求图腾物品 2',
+    FoxyDefaults.metadataSpellTotem1,
     table: 'item_template',
     column: 'entry',
   )
   @FoxyFullField('Totem1')
   final int totem1;
 
-  @FoxyFieldMeaning.reference('施法材料 1', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent0,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent0')
   final int reagent0;
 
-  @FoxyFieldMeaning.reference('施法材料 2', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent1,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent1')
   final int reagent1;
 
-  @FoxyFieldMeaning.reference('施法材料 3', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent2,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent2')
   final int reagent2;
 
-  @FoxyFieldMeaning.reference('施法材料 4', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent3,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent3')
   final int reagent3;
 
-  @FoxyFieldMeaning.reference('施法材料 5', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent4,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent4')
   final int reagent4;
 
-  @FoxyFieldMeaning.reference('施法材料 6', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent5,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent5')
   final int reagent5;
 
-  @FoxyFieldMeaning.reference('施法材料 7', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent6,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent6')
   final int reagent6;
 
-  @FoxyFieldMeaning.reference('施法材料 8', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellReagent7,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Reagent7')
   final int reagent7;
 
@@ -380,155 +470,170 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('ReagentCount7')
   final int reagentCount7;
 
-  @FoxyFieldMeaning.enumValues('装备类型', values: SpellEnums.spellItemClassOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEquippedItemClass,
+    values: SpellEnums.spellItemClassOptions,
+  )
   @FoxyFullField('EquippedItemClass')
   final int equippedItemClass;
 
   @FoxyFieldMeaning.conditional(
-    '装备子类掩码',
+    FoxyDefaults.metadataSpellEquippedItemSubclass,
     dependsOn: ['equippedItemClass'],
     branches: SpellFieldSemantics.equippedItemSubclass,
   )
   @FoxyFullField('EquippedItemSubclass')
   final int equippedItemSubclass;
 
-  @FoxyFieldMeaning.flags('装备栏位', flags: SpellFlags.inventoryTypeOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEquippedItemInvTypes,
+    flags: SpellFlags.inventoryTypeOptions,
+  )
   @FoxyFullField('EquippedItemInvTypes')
   final int equippedItemInvTypes;
 
-  @FoxyFieldMeaning.enumValues('法术效果 0', values: SpellEnums.spellEffectOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEffect0,
+    values: SpellEnums.spellEffectOptions,
+  )
   @FoxyFullField('Effect0')
   final int effect0;
 
-  @FoxyFieldMeaning.enumValues('法术效果 1', values: SpellEnums.spellEffectOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEffect1,
+    values: SpellEnums.spellEffectOptions,
+  )
   @FoxyFullField('Effect1')
   final int effect1;
 
-  @FoxyFieldMeaning.enumValues('法术效果 2', values: SpellEnums.spellEffectOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEffect2,
+    values: SpellEnums.spellEffectOptions,
+  )
   @FoxyFullField('Effect2')
   final int effect2;
 
   @FoxyFieldMeaning.number(
-    '随机骰子面数 0',
-    description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+    FoxyDefaults.metadataSpellEffectDieSides0,
+    description: FoxyDefaults.metadataSpellEffectDieSides0Description,
   )
   @FoxyFullField('EffectDieSides0')
   final int effectDieSides0;
 
   @FoxyFieldMeaning.number(
-    '随机骰子面数 1',
-    description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+    FoxyDefaults.metadataSpellEffectDieSides1,
+    description: FoxyDefaults.metadataSpellEffectDieSides0Description,
   )
   @FoxyFullField('EffectDieSides1')
   final int effectDieSides1;
 
   @FoxyFieldMeaning.number(
-    '随机骰子面数 2',
-    description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+    FoxyDefaults.metadataSpellEffectDieSides2,
+    description: FoxyDefaults.metadataSpellEffectDieSides0Description,
   )
   @FoxyFullField('EffectDieSides2')
   final int effectDieSides2;
 
   @FoxyFieldMeaning.number(
-    '每级成长值 0',
-    description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+    FoxyDefaults.metadataSpellEffectRealPointsPerLevel0,
+    description: FoxyDefaults.metadataSpellEffectRealPointsPerLevel0Description,
   )
   @FoxyFullField('EffectRealPointsPerLevel0')
   final double effectRealPointsPerLevel0;
 
   @FoxyFieldMeaning.number(
-    '每级成长值 1',
-    description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+    FoxyDefaults.metadataSpellEffectRealPointsPerLevel1,
+    description: FoxyDefaults.metadataSpellEffectRealPointsPerLevel0Description,
   )
   @FoxyFullField('EffectRealPointsPerLevel1')
   final double effectRealPointsPerLevel1;
 
   @FoxyFieldMeaning.number(
-    '每级成长值 2',
-    description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+    FoxyDefaults.metadataSpellEffectRealPointsPerLevel2,
+    description: FoxyDefaults.metadataSpellEffectRealPointsPerLevel0Description,
   )
   @FoxyFullField('EffectRealPointsPerLevel2')
   final double effectRealPointsPerLevel2;
 
   @FoxyFieldMeaning.number(
-    '基础点数 0',
-    description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+    FoxyDefaults.metadataSpellEffectBasePoints0,
+    description: FoxyDefaults.metadataSpellEffectBasePoints0Description,
   )
   @FoxyFullField('EffectBasePoints0')
   final int effectBasePoints0;
 
   @FoxyFieldMeaning.number(
-    '基础点数 1',
-    description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+    FoxyDefaults.metadataSpellEffectBasePoints1,
+    description: FoxyDefaults.metadataSpellEffectBasePoints0Description,
   )
   @FoxyFullField('EffectBasePoints1')
   final int effectBasePoints1;
 
   @FoxyFieldMeaning.number(
-    '基础点数 2',
-    description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+    FoxyDefaults.metadataSpellEffectBasePoints2,
+    description: FoxyDefaults.metadataSpellEffectBasePoints0Description,
   )
   @FoxyFullField('EffectBasePoints2')
   final int effectBasePoints2;
 
   @FoxyFieldMeaning.enumValues(
-    '效果机制 0',
+    FoxyDefaults.metadataSpellEffectMechanic0,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('EffectMechanic0')
   final int effectMechanic0;
 
   @FoxyFieldMeaning.enumValues(
-    '效果机制 1',
+    FoxyDefaults.metadataSpellEffectMechanic1,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('EffectMechanic1')
   final int effectMechanic1;
 
   @FoxyFieldMeaning.enumValues(
-    '效果机制 2',
+    FoxyDefaults.metadataSpellEffectMechanic2,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('EffectMechanic2')
   final int effectMechanic2;
 
   @FoxyFieldMeaning.enumValues(
-    '隐式目标 A 0',
+    FoxyDefaults.metadataSpellImplicitTargetA0,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetA0')
   final int implicitTargetA0;
 
   @FoxyFieldMeaning.enumValues(
-    '隐式目标 A 1',
+    FoxyDefaults.metadataSpellImplicitTargetA1,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetA1')
   final int implicitTargetA1;
 
   @FoxyFieldMeaning.enumValues(
-    '隐式目标 A 2',
+    FoxyDefaults.metadataSpellImplicitTargetA2,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetA2')
   final int implicitTargetA2;
 
   @FoxyFieldMeaning.enumValues(
-    '隐式目标 B 0',
+    FoxyDefaults.metadataSpellImplicitTargetB0,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetB0')
   final int implicitTargetB0;
 
   @FoxyFieldMeaning.enumValues(
-    '隐式目标 B 1',
+    FoxyDefaults.metadataSpellImplicitTargetB1,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetB1')
   final int implicitTargetB1;
 
   @FoxyFieldMeaning.enumValues(
-    '隐式目标 B 2',
+    FoxyDefaults.metadataSpellImplicitTargetB2,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetB2')
@@ -543,35 +648,44 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectRadiusIndex2')
   final int effectRadiusIndex2;
 
-  @FoxyFieldMeaning.enumValues('光环 0', values: SpellEnums.spellAuraTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEffectAura0,
+    values: SpellEnums.spellAuraTypeOptions,
+  )
   @FoxyFullField('EffectAura0')
   final int effectAura0;
 
-  @FoxyFieldMeaning.enumValues('光环 1', values: SpellEnums.spellAuraTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEffectAura1,
+    values: SpellEnums.spellAuraTypeOptions,
+  )
   @FoxyFullField('EffectAura1')
   final int effectAura1;
 
-  @FoxyFieldMeaning.enumValues('光环 2', values: SpellEnums.spellAuraTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellEffectAura2,
+    values: SpellEnums.spellAuraTypeOptions,
+  )
   @FoxyFullField('EffectAura2')
   final int effectAura2;
 
   @FoxyFieldMeaning.number(
-    '周期触发间隔 0',
-    description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+    FoxyDefaults.metadataSpellEffectAuraPeriod0,
+    description: FoxyDefaults.metadataSpellEffectAuraPeriod0Description,
   )
   @FoxyFullField('EffectAuraPeriod0')
   final int effectAuraPeriod0;
 
   @FoxyFieldMeaning.number(
-    '周期触发间隔 1',
-    description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+    FoxyDefaults.metadataSpellEffectAuraPeriod1,
+    description: FoxyDefaults.metadataSpellEffectAuraPeriod0Description,
   )
   @FoxyFullField('EffectAuraPeriod1')
   final int effectAuraPeriod1;
 
   @FoxyFieldMeaning.number(
-    '周期触发间隔 2',
-    description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+    FoxyDefaults.metadataSpellEffectAuraPeriod2,
+    description: FoxyDefaults.metadataSpellEffectAuraPeriod0Description,
   )
   @FoxyFullField('EffectAuraPeriod2')
   final int effectAuraPeriod2;
@@ -586,28 +700,28 @@ class SpellEntity with _SpellEntityMixin {
   final double effectAmplitude2;
 
   @FoxyFieldMeaning.number(
-    '链式目标数 0',
-    description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+    FoxyDefaults.metadataSpellEffectChainTargets0,
+    description: FoxyDefaults.metadataSpellEffectChainTargets0Description,
   )
   @FoxyFullField('EffectChainTargets0')
   final int effectChainTargets0;
 
   @FoxyFieldMeaning.number(
-    '链式目标数 1',
-    description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+    FoxyDefaults.metadataSpellEffectChainTargets1,
+    description: FoxyDefaults.metadataSpellEffectChainTargets0Description,
   )
   @FoxyFullField('EffectChainTargets1')
   final int effectChainTargets1;
 
   @FoxyFieldMeaning.number(
-    '链式目标数 2',
-    description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+    FoxyDefaults.metadataSpellEffectChainTargets2,
+    description: FoxyDefaults.metadataSpellEffectChainTargets0Description,
   )
   @FoxyFullField('EffectChainTargets2')
   final int effectChainTargets2;
 
   @FoxyFieldMeaning.reference(
-    '效果制造物品 1',
+    FoxyDefaults.metadataSpellEffectItemType0,
     table: 'item_template',
     column: 'entry',
   )
@@ -615,7 +729,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectItemType0;
 
   @FoxyFieldMeaning.reference(
-    '效果制造物品 2',
+    FoxyDefaults.metadataSpellEffectItemType1,
     table: 'item_template',
     column: 'entry',
   )
@@ -623,7 +737,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectItemType1;
 
   @FoxyFieldMeaning.reference(
-    '效果制造物品 3',
+    FoxyDefaults.metadataSpellEffectItemType2,
     table: 'item_template',
     column: 'entry',
   )
@@ -631,7 +745,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectItemType2;
 
   @FoxyFieldMeaning.conditional(
-    '杂项值 0',
+    FoxyDefaults.metadataSpellEffectMiscValue0,
     dependsOn: ['effect0', 'effectAura0'],
     branches: SpellFieldSemantics.miscValue,
   )
@@ -639,7 +753,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValue0;
 
   @FoxyFieldMeaning.conditional(
-    '杂项值 1',
+    FoxyDefaults.metadataSpellEffectMiscValue1,
     dependsOn: ['effect1', 'effectAura1'],
     branches: SpellFieldSemantics.miscValue,
   )
@@ -647,7 +761,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValue1;
 
   @FoxyFieldMeaning.conditional(
-    '杂项值 2',
+    FoxyDefaults.metadataSpellEffectMiscValue2,
     dependsOn: ['effect2', 'effectAura2'],
     branches: SpellFieldSemantics.miscValue,
   )
@@ -655,7 +769,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValue2;
 
   @FoxyFieldMeaning.conditional(
-    '杂项值 B 0',
+    FoxyDefaults.metadataSpellEffectMiscValueB0,
     dependsOn: ['effect0', 'effectAura0'],
     branches: SpellFieldSemantics.miscValueB,
   )
@@ -663,7 +777,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValueB0;
 
   @FoxyFieldMeaning.conditional(
-    '杂项值 B 1',
+    FoxyDefaults.metadataSpellEffectMiscValueB1,
     dependsOn: ['effect1', 'effectAura1'],
     branches: SpellFieldSemantics.miscValueB,
   )
@@ -671,22 +785,34 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValueB1;
 
   @FoxyFieldMeaning.conditional(
-    '杂项值 B 2',
+    FoxyDefaults.metadataSpellEffectMiscValueB2,
     dependsOn: ['effect2', 'effectAura2'],
     branches: SpellFieldSemantics.miscValueB,
   )
   @FoxyFullField('EffectMiscValueB2')
   final int effectMiscValueB2;
 
-  @FoxyFieldMeaning.reference('效果触发法术 1', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellEffectTriggerSpell0,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('EffectTriggerSpell0')
   final int effectTriggerSpell0;
 
-  @FoxyFieldMeaning.reference('效果触发法术 2', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellEffectTriggerSpell1,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('EffectTriggerSpell1')
   final int effectTriggerSpell1;
 
-  @FoxyFieldMeaning.reference('效果触发法术 3', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellEffectTriggerSpell2,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('EffectTriggerSpell2')
   final int effectTriggerSpell2;
 
@@ -699,39 +825,66 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectPointsPerCombo2')
   final double effectPointsPerCombo2;
 
-  @FoxyFieldMeaning.flags('效果 0 分类掩码 A', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskA0,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskA0')
   final int effectSpellClassMaskA0;
 
-  @FoxyFieldMeaning.flags('效果 0 分类掩码 B', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskA1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskA1')
   final int effectSpellClassMaskA1;
 
-  @FoxyFieldMeaning.flags('效果 0 分类掩码 C', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskA2,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskA2')
   final int effectSpellClassMaskA2;
 
-  @FoxyFieldMeaning.flags('效果 1 分类掩码 A', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskB0,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskB0')
   final int effectSpellClassMaskB0;
 
-  @FoxyFieldMeaning.flags('效果 1 分类掩码 B', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskB1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskB1')
   final int effectSpellClassMaskB1;
 
-  @FoxyFieldMeaning.flags('效果 1 分类掩码 C', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskB2,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskB2')
   final int effectSpellClassMaskB2;
 
-  @FoxyFieldMeaning.flags('效果 2 分类掩码 A', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskC0,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskC0')
   final int effectSpellClassMaskC0;
 
-  @FoxyFieldMeaning.flags('效果 2 分类掩码 B', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskC1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskC1')
   final int effectSpellClassMaskC1;
 
-  @FoxyFieldMeaning.flags('效果 2 分类掩码 C', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEffectSpellClassMaskC2,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('EffectSpellClassMaskC2')
   final int effectSpellClassMaskC2;
 
@@ -742,7 +895,7 @@ class SpellEntity with _SpellEntityMixin {
   final int spellVisualID1;
 
   @FoxyFieldMeaning.reference(
-    '法术图标',
+    FoxyDefaults.metadataGlyphPropertySpellIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )
@@ -750,7 +903,7 @@ class SpellEntity with _SpellEntityMixin {
   final int spellIconID;
 
   @FoxyFieldMeaning.reference(
-    '激活图标',
+    FoxyDefaults.metadataSpellActiveIconID,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )
@@ -965,23 +1118,25 @@ class SpellEntity with _SpellEntityMixin {
   final int auraDescriptionLangFlags;
 
   @FoxyFieldMeaning.number(
-    '百分比消耗',
-    description: '按基础法力值（或基础资源上限）百分比消耗的数值（0–100）；可与固定消耗叠加。',
+    FoxyDefaults.metadataSpellManaCostPct,
+    description: FoxyDefaults.metadataSpellManaCostPctDescription,
   )
   @FoxyFullField('ManaCostPct')
   final int manaCostPct;
 
   @FoxyFieldMeaning.number(
-    '公共冷却分类',
-    description: '公共冷却（GCD）所属分类编号；常规技能多为 133，与 StartRecoveryTime 配合决定是否触发 GCD。',
+    FoxyDefaults.metadataSpellStartRecoveryCategory,
+    description: FoxyDefaults.metadataSpellStartRecoveryCategoryDescription,
   )
   @FoxyFullField('StartRecoveryCategory')
   final int startRecoveryCategory;
 
   @FoxyFieldMeaning.number(
-    '公共冷却时间',
-    specialValues: {0: '不触发公共冷却'},
-    description: '施法后触发的公共冷却（GCD）时长，单位为毫秒（常规为 1500，盗贼/死骑常为 1000）；需配合 StartRecoveryCategory。',
+    FoxyDefaults.metadataSpellStartRecoveryTime,
+    specialValues: {
+      0: FoxyDefaults.metadataSpellStartRecoveryTimeSpecialValues,
+    },
+    description: FoxyDefaults.metadataSpellStartRecoveryTimeDescription,
   )
   @FoxyFullField('StartRecoveryTime')
   final int startRecoveryTime;
@@ -989,36 +1144,51 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('MaxTargetLevel')
   final int maxTargetLevel;
 
-  @FoxyFieldMeaning.enumValues('法术族', values: SpellEnums.spellFamilyNameOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellSpellClassSet,
+    values: SpellEnums.spellFamilyNameOptions,
+  )
   @FoxyFullField('SpellClassSet')
   final int spellClassSet;
 
-  @FoxyFieldMeaning.flags('分类掩码 0', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellSpellClassMask0,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('SpellClassMask0')
   final int spellClassMask0;
 
-  @FoxyFieldMeaning.flags('分类掩码 1', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellSpellClassMask1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('SpellClassMask1')
   final int spellClassMask1;
 
-  @FoxyFieldMeaning.flags('分类掩码 2', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellSpellClassMask2,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('SpellClassMask2')
   final int spellClassMask2;
 
   @FoxyFieldMeaning.number(
-    '最大目标数',
-    specialValues: {0: '不限目标数'},
-    description: '范围法术单次最多命中的目标数量；填 0 表示不限制目标数。',
+    FoxyDefaults.metadataSpellMaxTargets,
+    specialValues: {0: FoxyDefaults.metadataSpellMaxTargetsSpecialValues},
+    description: FoxyDefaults.metadataSpellMaxTargetsDescription,
   )
   @FoxyFullField('MaxTargets')
   final int maxTargets;
 
-  @FoxyFieldMeaning.enumValues('伤害类型', values: SpellEnums.spellDmgClassOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellDefenseType,
+    values: SpellEnums.spellDmgClassOptions,
+  )
   @FoxyFullField('DefenseType')
   final int defenseType;
 
   @FoxyFieldMeaning.enumValues(
-    '防止类型',
+    FoxyDefaults.metadataSpellPreventionType,
     values: SpellEnums.spellPreventionTypeOptions,
   )
   @FoxyFullField('PreventionType')
@@ -1028,32 +1198,36 @@ class SpellEntity with _SpellEntityMixin {
   final int stanceBarOrder;
 
   @FoxyFieldMeaning.number(
-    '链式衰减倍率 0',
-    description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+    FoxyDefaults.metadataSpellEffectChainAmplitude0,
+    description: FoxyDefaults.metadataSpellEffectChainAmplitude0Description,
   )
   @FoxyFullField('EffectChainAmplitude0')
   final double effectChainAmplitude0;
 
   @FoxyFieldMeaning.number(
-    '链式衰减倍率 1',
-    description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+    FoxyDefaults.metadataSpellEffectChainAmplitude1,
+    description: FoxyDefaults.metadataSpellEffectChainAmplitude0Description,
   )
   @FoxyFullField('EffectChainAmplitude1')
   final double effectChainAmplitude1;
 
   @FoxyFieldMeaning.number(
-    '链式衰减倍率 2',
-    description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+    FoxyDefaults.metadataSpellEffectChainAmplitude2,
+    description: FoxyDefaults.metadataSpellEffectChainAmplitude0Description,
   )
   @FoxyFullField('EffectChainAmplitude2')
   final double effectChainAmplitude2;
 
-  @FoxyFieldMeaning.reference('最低声望阵营', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateAddonRequiredMinRepFaction,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('MinFactionID')
   final int minFactionID;
 
   @FoxyFieldMeaning.enumValues(
-    '最低声望等级',
+    FoxyDefaults.metadataSpellMinReputation,
     values: SpellEnums.spellReputationRankOptions,
   )
   @FoxyFullField('MinReputation')
@@ -1063,7 +1237,7 @@ class SpellEntity with _SpellEntityMixin {
   final int requiredAuraVision;
 
   @FoxyFieldMeaning.reference(
-    '需求图腾类别 1',
+    FoxyDefaults.metadataSpellRequiredTotemCategoryID0,
     table: 'foxy.dbc_totem_category',
     column: 'ID',
   )
@@ -1071,7 +1245,7 @@ class SpellEntity with _SpellEntityMixin {
   final int requiredTotemCategoryID0;
 
   @FoxyFieldMeaning.reference(
-    '需求图腾类别 2',
+    FoxyDefaults.metadataSpellRequiredTotemCategoryID1,
     table: 'foxy.dbc_totem_category',
     column: 'ID',
   )
@@ -1081,7 +1255,10 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('RequiredAreasID')
   final int requiredAreasID;
 
-  @FoxyFieldMeaning.flags('法术学派掩码', flags: SpellFlags.spellSchoolMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureImmunitySchoolMask,
+    flags: SpellFlags.spellSchoolMaskOptions,
+  )
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 
@@ -1095,25 +1272,22 @@ class SpellEntity with _SpellEntityMixin {
   final int powerDisplayID;
 
   @FoxyFieldMeaning.number(
-    '法术强度加成系数 0',
-    description:
-        '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+    FoxyDefaults.metadataSpellEffectBonusCoefficient0,
+    description: FoxyDefaults.metadataSpellEffectBonusCoefficient0Description,
   )
   @FoxyFullField('EffectBonusCoefficient0')
   final double effectBonusCoefficient0;
 
   @FoxyFieldMeaning.number(
-    '法术强度加成系数 1',
-    description:
-        '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+    FoxyDefaults.metadataSpellEffectBonusCoefficient1,
+    description: FoxyDefaults.metadataSpellEffectBonusCoefficient0Description,
   )
   @FoxyFullField('EffectBonusCoefficient1')
   final double effectBonusCoefficient1;
 
   @FoxyFieldMeaning.number(
-    '法术强度加成系数 2',
-    description:
-        '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+    FoxyDefaults.metadataSpellEffectBonusCoefficient2,
+    description: FoxyDefaults.metadataSpellEffectBonusCoefficient0Description,
   )
   @FoxyFullField('EffectBonusCoefficient2')
   final double effectBonusCoefficient2;

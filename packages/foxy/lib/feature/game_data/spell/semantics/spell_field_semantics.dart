@@ -12,10 +12,17 @@ abstract final class SpellFieldSemantics {
         label: type.value,
         when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
         semantics: type.key == -1
-            ? const ColumnSemantics.unused(label: '不限装备类型')
+            ? const ColumnSemantics.unused(
+                label: FoxyDefaults
+                    .metadataSpellFieldSemanticsUnlimitedTypeOfEquipment,
+              )
             : ColumnSemantics.flags(
-                label: '${type.value}子类掩码',
-                specialValues: const {0: '不限子类'},
+                label: FoxyTexts.chinese.shared.spellFieldSemantics
+                    .subclassMask(type.value),
+                specialValues: const {
+                  0: FoxyDefaults
+                      .metadataSpellFieldSemanticsUnlimitedSubcategory,
+                },
                 flags: [
                   for (final bit in SpellFlags.equippedItemSubclasses(type.key))
                     ColumnFlag(value: bit.value, label: bit.label),

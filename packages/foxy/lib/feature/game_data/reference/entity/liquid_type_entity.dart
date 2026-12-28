@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'liquid_type_entity.g.dart';
 
@@ -25,7 +26,11 @@ class LiquidTypeEntity with _LiquidTypeEntityMixin {
   final int soundId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SpellID')
   final int spellId;
 

@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/spell/semantics/spell_group_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'spell_group_entity.g.dart';
 
@@ -18,7 +19,7 @@ class SpellGroupEntity with _SpellGroupEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '法术或子法术组',
+    FoxyDefaults.metadataSpellGroupSpellId,
     dependsOn: ['spellId'],
     branches: SpellGroupFieldSemantics.spellId,
   )
@@ -32,11 +33,15 @@ class SpellGroupEntity with _SpellGroupEntityMixin {
 }
 
 extension BriefSpellGroupEntityDisplay on BriefSpellGroupEntity {
-  String get displayName {
-    if (isSubGroup) return '子法术组 #${-spellId}';
+  String get displayName => displayNameFor(FoxyTexts.chinese);
+
+  bool get isSubGroup => spellId < 0;
+
+  String displayNameFor(FoxyTexts texts) {
+    if (isSubGroup) {
+      return texts.shared.spellGroupEntity.subTechnology('${-spellId}');
+    }
     if (spellName.isEmpty) return '-';
     return spellSubtext.isNotEmpty ? '$spellName - $spellSubtext' : spellName;
   }
-
-  bool get isSubGroup => spellId < 0;
 }

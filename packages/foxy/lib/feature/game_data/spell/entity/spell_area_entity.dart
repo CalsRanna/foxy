@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_area_entity.g.dart';
@@ -14,61 +15,80 @@ part 'spell_area_entity.g.dart';
 @FoxyFullEntity()
 class SpellAreaEntity with _SpellAreaEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('spell', key: true)
   final int spell;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuAreaTableTitle,
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('area', key: true)
   final int area;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('起始任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellAreaQuestStart,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('quest_start', key: true)
   final int questStart;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('结束任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSpellAreaQuestEnd,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('quest_end')
   final int questEnd;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '需求光环法术',
-    negativeMeaning: '要求没有该光环',
+    FoxyDefaults.metadataSpellAreaAuraSpell,
+    negativeMeaning: FoxyDefaults.metadataSpellAreaAuraSpellNegativeMeaning,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: '正数表示玩家必须拥有该光环才生效，负数表示玩家不能拥有该光环，填 0 表示不限制。',
+    description: FoxyDefaults.metadataSpellAreaAuraSpellDescription,
   )
   @FoxyFullField('aura_spell', key: true)
   final int auraSpell;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '种族掩码',
+    FoxyDefaults.metadataSkillLineAbilityRaceMask,
     flags: ItemFlags.allowableRaceOptions,
-    description: '允许生效的种族位掩码；填 0 表示所有种族均生效。',
+    description: FoxyDefaults.metadataSpellAreaRacemaskDescription,
   )
   @FoxyFullField('racemask', key: true)
   final int racemask;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('性别', values: SpellEnums.spellAreaGenderOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureModelInfoGender,
+    values: SpellEnums.spellAreaGenderOptions,
+  )
   @FoxyFullField('gender', key: true)
   final int gender;
 
   @FoxyFieldMeaning.enumValues(
-    '自动施放',
+    FoxyDefaults.metadataSpellAreaAutocast,
     values: CreatureEnums.booleanOptions,
-    description: '启用后进入该区域并满足条件时自动施加光环，离开区域自动移除；关闭时仅作为允许手动施放的条件。',
+    description: FoxyDefaults.metadataSpellAreaAutocastDescription,
   )
   @FoxyFullField('autocast')
   final int autocast;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '任务开始状态',
+    FoxyDefaults.metadataSpellAreaQuestStartStatus,
     flags: SpellFlags.spellAreaQuestStatusOptions,
   )
   @FoxyFullField('quest_start_status')
@@ -76,7 +96,7 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '任务结束状态',
+    FoxyDefaults.metadataSpellAreaQuestEndStatus,
     flags: SpellFlags.spellAreaQuestStatusOptions,
   )
   @FoxyFullField('quest_end_status')
@@ -105,17 +125,23 @@ extension BriefSpellAreaEntityLabel on BriefSpellAreaEntity {
   String get questEndLabel => _referenceLabel(questEnd, questEndTitle);
 
   /// Matching quest end status labels, with the raw mask as a fallback.
-  String get questEndStatusLabel => FlagItem.maskLabel(
-    questEndStatus,
-    SpellFlags.spellAreaQuestStatusOptions,
-  );
+  String get questEndStatusLabel => questEndStatusText(FoxyTexts.chinese);
 
   String get questStartLabel => _referenceLabel(questStart, questStartTitle);
 
   /// Matching quest start status labels, with the raw mask as a fallback.
-  String get questStartStatusLabel => FlagItem.maskLabel(
+  String get questStartStatusLabel => questStartStatusText(FoxyTexts.chinese);
+
+  String questEndStatusText(FoxyTexts texts) => FlagItem.maskLabel(
+    questEndStatus,
+    SpellFlags.spellAreaQuestStatusOptions,
+    translate: texts.definition,
+  );
+
+  String questStartStatusText(FoxyTexts texts) => FlagItem.maskLabel(
     questStartStatus,
     SpellFlags.spellAreaQuestStatusOptions,
+    translate: texts.definition,
   );
 
   static String _referenceLabel(int id, String name) =>

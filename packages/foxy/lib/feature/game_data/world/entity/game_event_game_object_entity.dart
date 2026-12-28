@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_event_game_object_entity.g.dart';
 
@@ -11,16 +12,21 @@ part 'game_event_game_object_entity.g.dart';
 class GameEventGameObjectEntity with _GameEventGameObjectEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '世界事件',
+    FoxyDefaults.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
-    negativeMeaning: '事件未激活时生成',
+    negativeMeaning:
+        FoxyDefaults.metadataGameEventCreatureEventEntryNegativeMeaning,
   )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('游戏对象实例', table: 'gameobject', column: 'guid')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGameObjectTitle,
+    table: 'gameobject',
+    column: 'guid',
+  )
   @FoxyFullField('guid', key: true)
   final int guid;
 

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'waypoint_data_point_entity.g.dart';
@@ -30,37 +31,42 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
   /// Stored as nullable `float` in MySQL; empty string maps to SQL `NULL`
   /// (leaves creature orientation unchanged on arrival).
   @FoxyFieldMeaning.text(
-    '朝向',
-    description: '到达路径点后的面朝弧度（0–6.283）；留空（SQL NULL）表示保持到达时的朝向不变。',
+    FoxyDefaults.metadataCreatureOrientation,
+    description: FoxyDefaults.metadataWaypointDataPointOrientationDescription,
   )
   @FoxyFullField('orientation')
   final String orientation;
 
   @FoxyFieldMeaning.number(
-    '移动速度',
-    description: '自定义移动速度（单位码/秒）；填 0 表示沿用生物模板默认移动速度。',
+    FoxyDefaults.metadataWaypointDataPointVelocity,
+    description: FoxyDefaults.metadataWaypointDataPointVelocityDescription,
   )
   @FoxyFullField('velocity')
   final double velocity;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '停留时间',
-    specialValues: {0: '到达后不停留'},
-    description: '生物到达该路径点后停留等待的时间，单位为毫秒（例如 5000 表示停留 5 秒）。',
+    FoxyDefaults.metadataWaypointDataPointDelay,
+    specialValues: {
+      0: FoxyDefaults.metadataWaypointDataPointDelaySpecialValues,
+    },
+    description: FoxyDefaults.metadataWaypointDataPointDelayDescription,
   )
   @FoxyFullField('delay')
   final int delay;
 
   @FoxyFieldMeaning.enumValues(
-    '平滑过渡',
+    FoxyDefaults.metadataWaypointDataPointSmoothTransition,
     values: WaypointConstants.smoothTransitionOptions,
   )
   @FoxyFullField('smoothTransition')
   final int smoothTransition;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('移动方式', values: WaypointConstants.moveTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureMovementType,
+    values: WaypointConstants.moveTypes,
+  )
   @FoxyFullField('move_type')
   final int moveType;
 
@@ -69,8 +75,8 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
   final int action;
 
   @FoxyFieldMeaning.number(
-    '动作触发概率',
-    description: '到达路径点时执行 waypoint_scripts 动作的触发概率百分比（0–100）。',
+    FoxyDefaults.metadataWaypointDataPointActionChance,
+    description: FoxyDefaults.metadataWaypointDataPointActionChanceDescription,
   )
   @FoxyFullField('action_chance')
   final int actionChance;

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'broadcast_text_entity.g.dart';
@@ -14,7 +15,7 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '语言',
+    FoxyDefaults.metadataCreatureTextLanguage,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('LanguageID')
@@ -22,42 +23,62 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '男性文本',
-    description:
-        '面向男性目标（或默认情况）显示的文本；支持 \$N（名称）、\$C（职业）、\$R（种族）、\$B（换行）及 \$G男:女; 占位符。',
+    FoxyDefaults.metadataBroadcastTextMaleText,
+    description: FoxyDefaults.metadataBroadcastTextMaleTextDescription,
   )
   @FoxyFullField('MaleText')
   final String maleText;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '女性文本',
-    description: '面向女性目标显示的文本；留空时自动回退使用男性文本（MaleText）。',
+    FoxyDefaults.metadataBroadcastTextFemaleText,
+    description: FoxyDefaults.metadataBroadcastTextFemaleTextDescription,
   )
   @FoxyFullField('FemaleText')
   final String femaleText;
 
-  @FoxyFieldMeaning.reference('表情 1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataBroadcastTextEmoteId1,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('EmoteID1')
   final int emoteId1;
 
-  @FoxyFieldMeaning.reference('表情 2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataBroadcastTextEmoteId2,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('EmoteID2')
   final int emoteId2;
 
-  @FoxyFieldMeaning.reference('表情 3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataBroadcastTextEmoteId3,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('EmoteID3')
   final int emoteId3;
 
-  @FoxyFieldMeaning.number('表情延迟 1', description: '播放表情 1 前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataBroadcastTextEmoteDelay1,
+    description: FoxyDefaults.metadataBroadcastTextEmoteDelay1Description,
+  )
   @FoxyFullField('EmoteDelay1')
   final int emoteDelay1;
 
-  @FoxyFieldMeaning.number('表情延迟 2', description: '播放表情 2 前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataBroadcastTextEmoteDelay2,
+    description: FoxyDefaults.metadataBroadcastTextEmoteDelay2Description,
+  )
   @FoxyFullField('EmoteDelay2')
   final int emoteDelay2;
 
-  @FoxyFieldMeaning.number('表情延迟 3', description: '播放表情 3 前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataBroadcastTextEmoteDelay3,
+    description: FoxyDefaults.metadataBroadcastTextEmoteDelay3Description,
+  )
   @FoxyFullField('EmoteDelay3')
   final int emoteDelay3;
 

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'player_create_info_entity.g.dart';
@@ -10,7 +11,7 @@ part 'player_create_info_entity.g.dart';
 class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '种族',
+    FoxyDefaults.metadataPlayerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -18,20 +19,24 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '职业',
+    FoxyDefaults.metadataPlayerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerClassOptions,
   )
   @FoxyFullField('class', key: true)
   final int class_;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('出生地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataReferencePickerMapOfBirth,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('map')
   final int map;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '出生区域',
+    FoxyDefaults.metadataPlayerCreateInfoZone,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )

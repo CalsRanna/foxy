@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_event_npc_vendor_entity.g.dart';
 
@@ -10,12 +11,20 @@ part 'game_event_npc_vendor_entity.g.dart';
 @FoxyFullEntity(table: 'game_event_npc_vendor')
 class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGameEventTitle,
+    table: 'game_event',
+    column: 'eventEntry',
+  )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('商人实例', table: 'creature', column: 'guid')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataGameEventNpcVendorGuid,
+    table: 'creature',
+    column: 'guid',
+  )
   @FoxyFullField('guid', key: true)
   final int guid;
 
@@ -24,7 +33,11 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
   final int slot;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestItemItemId,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('item', key: true)
   final int item;
 
@@ -38,7 +51,7 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '购买条件 ID',
+    FoxyDefaults.metadataNpcVendorExtendedCost,
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

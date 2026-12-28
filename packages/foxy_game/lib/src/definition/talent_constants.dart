@@ -1,3 +1,5 @@
+import 'package:foxy_game/game_defaults.dart';
+
 abstract final class TalentConstants {
   static const talentTierMinimum = 0;
 
@@ -9,7 +11,7 @@ abstract final class TalentConstants {
 
   /// Talent.dbc `Flags` / AzerothCore `addToSpellBook` values for 3.3.5a.
   static const talentAddToSpellBookOptions = <int, String>{
-    0: '不直接加入法术书',
-    1: '直接加入法术书',
+    0: GameDefaults.definitionsTalentConstantsTalentAddToSpellBookOptionsValue0,
+    1: GameDefaults.definitionsTalentConstantsTalentAddToSpellBookOptionsValue1,
   };
 }

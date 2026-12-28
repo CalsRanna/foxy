@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'area_table_entity.g.dart';
@@ -13,12 +14,16 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('所属地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataAreaTableContinentId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('ContinentID')
   final int continentId;
 
   @FoxyFieldMeaning.reference(
-    '父级区域',
+    FoxyDefaults.metadataAreaTableParentAreaId,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -28,12 +33,15 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('AreaBit')
   final int areaBit;
 
-  @FoxyFieldMeaning.flags('区域标志', flags: AreaTableConstants.areaFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataAreaTableFlags,
+    flags: AreaTableConstants.areaFlagOptions,
+  )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    '声音偏好',
+    FoxyDefaults.metadataAreaTableSoundProviderPref,
     table: 'foxy.dbc_sound_provider_preferences',
     column: 'ID',
   )
@@ -41,7 +49,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPref;
 
   @FoxyFieldMeaning.reference(
-    '水下声音偏好',
+    FoxyDefaults.metadataAreaTableSoundProviderPrefUnderwater,
     table: 'foxy.dbc_sound_provider_preferences',
     column: 'ID',
   )
@@ -49,7 +57,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPrefUnderwater;
 
   @FoxyFieldMeaning.reference(
-    '环境声音',
+    FoxyDefaults.metadataReferencePickerEnvironmentalSound,
     table: 'foxy.dbc_sound_ambience',
     column: 'ID',
   )
@@ -58,7 +66,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '区域音乐',
+    FoxyDefaults.metadataReferencePickerRegionalMusic,
     table: 'foxy.dbc_zone_music',
     column: 'ID',
   )
@@ -66,7 +74,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int zoneMusic;
 
   @FoxyFieldMeaning.reference(
-    '进入音乐',
+    FoxyDefaults.metadataAreaTableIntroSound,
     table: 'foxy.dbc_zone_intro_music_table',
     column: 'ID',
   )
@@ -130,14 +138,14 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int areaNameLangFlags;
 
   @FoxyFieldMeaning.enumValues(
-    '区域阵营',
+    FoxyDefaults.metadataAreaTableFactionGroupMask,
     values: AreaTableConstants.areaTeamOptions,
   )
   @FoxyFullField('FactionGroupMask')
   final int factionGroupMask;
 
   @FoxyFieldMeaning.reference(
-    '水覆盖',
+    FoxyDefaults.metadataAreaTableLiquidTypeId0,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -145,7 +153,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId0;
 
   @FoxyFieldMeaning.reference(
-    '海洋覆盖',
+    FoxyDefaults.metadataAreaTableLiquidTypeId1,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -153,7 +161,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId1;
 
   @FoxyFieldMeaning.reference(
-    '岩浆覆盖',
+    FoxyDefaults.metadataAreaTableLiquidTypeId2,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -161,7 +169,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId2;
 
   @FoxyFieldMeaning.reference(
-    '软泥覆盖',
+    FoxyDefaults.metadataAreaTableLiquidTypeId3,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -175,7 +183,11 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('Ambient_multiplier')
   final double ambientMultiplier;
 
-  @FoxyFieldMeaning.reference('光照', table: 'foxy.dbc_light', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataReferencePickerLight,
+    table: 'foxy.dbc_light',
+    column: 'ID',
+  )
   @FoxyFullField('LightID')
   final int lightId;
 

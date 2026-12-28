@@ -1,3 +1,4 @@
+import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/condition_types.dart';
 import 'package:foxy_game/src/definition/creature_enums.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
@@ -8,117 +9,386 @@ class ConditionValueConfig {
   static final conditionAuraTypeOptions = Map<int, String>.unmodifiable(
     Map<int, String>.from(SpellEnums.spellAuraTypeOptions)..remove(0),
   );
-  static const _unused = IntegerNumberFieldSpec<ConditionValueReference>('未使用');
+  static const _unused = IntegerNumberFieldSpec<ConditionValueReference>(
+    GameDefaults.definitionsConditionValueConfigUnused,
+  );
   static const _value2Variants = {
     31: _objectEntryConfig,
     42: _standStateConfig,
   };
   static const conditionUnitStateFlags = <FlagItem>[
-    FlagItem(0x00000001, '死亡'),
-    FlagItem(0x00000002, '近战攻击'),
-    FlagItem(0x00000004, '被魅惑'),
-    FlagItem(0x00000008, '昏迷'),
-    FlagItem(0x00000010, '漫游'),
-    FlagItem(0x00000020, '追逐'),
-    FlagItem(0x00000080, '逃跑'),
-    FlagItem(0x00000100, '飞行'),
-    FlagItem(0x00000200, '跟随'),
-    FlagItem(0x00000400, '定身'),
-    FlagItem(0x00000800, '困惑'),
-    FlagItem(0x00001000, '分心'),
-    FlagItem(0x00002000, '隔离'),
-    FlagItem(0x00004000, '攻击玩家'),
-    FlagItem(0x00008000, '施法'),
-    FlagItem(0x00010000, '被占据'),
-    FlagItem(0x00020000, '冲锋'),
-    FlagItem(0x00040000, '跳跃'),
-    FlagItem(0x00100000, '移动'),
-    FlagItem(0x00200000, '旋转'),
-    FlagItem(0x00400000, '闪避'),
-    FlagItem(0x00800000, '漫游移动'),
-    FlagItem(0x01000000, '困惑移动'),
-    FlagItem(0x02000000, '逃跑移动'),
-    FlagItem(0x04000000, '追逐移动'),
-    FlagItem(0x08000000, '跟随移动'),
-    FlagItem(0x10000000, '忽略寻路'),
-    FlagItem(0x20000000, '不更新环境'),
+    FlagItem(
+      0x00000001,
+      GameDefaults
+          .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue17,
+    ),
+    FlagItem(
+      0x00000002,
+      GameDefaults.definitionsConditionValueConfigConditionUnitStateFlagsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue44,
+    ),
+    FlagItem(
+      0x00000008,
+      GameDefaults.definitionsConditionValueConfigConditionUnitStateFlagsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue32,
+    ),
+    FlagItem(
+      0x00000080,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue46,
+    ),
+    FlagItem(
+      0x00000200,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue262144,
+    ),
+    FlagItem(
+      0x00100000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue134217728,
+    ),
+    FlagItem(
+      0x10000000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue268435456,
+    ),
+    FlagItem(
+      0x20000000,
+      GameDefaults
+          .definitionsConditionValueConfigConditionUnitStateFlagsValue536870912,
+    ),
   ];
   static const conditionTargetOptions = <int, String>{
-    0: '目标 0',
-    1: '目标 1',
-    2: '目标 2',
+    0: GameDefaults.definitionsConditionSourceTypesConditionTargetOptionsValue0,
+    1: GameDefaults.definitionsConditionSourceTypesConditionTargetOptionsValue1,
+    2: GameDefaults.definitionsConditionSourceTypesConditionTargetOptionsValue2,
   };
   static const conditionSpawnMaskFlags = <FlagItem>[
-    FlagItem(0x01, '普通 / 10人普通'),
-    FlagItem(0x02, '英雄 / 25人普通'),
-    FlagItem(0x04, '10人英雄'),
-    FlagItem(0x08, '25人英雄'),
+    FlagItem(
+      0x01,
+      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue1,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue2,
+    ),
+    FlagItem(
+      0x04,
+      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue4,
+    ),
+    FlagItem(
+      0x08,
+      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue8,
+    ),
   ];
   static const conditionReputationRankFlags = <FlagItem>[
-    FlagItem(0x01, '仇恨'),
-    FlagItem(0x02, '敌对'),
-    FlagItem(0x04, '冷淡'),
-    FlagItem(0x08, '中立'),
-    FlagItem(0x10, '友善'),
-    FlagItem(0x20, '尊敬'),
-    FlagItem(0x40, '崇敬'),
-    FlagItem(0x80, '崇拜'),
+    FlagItem(
+      0x01,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue1,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue2,
+    ),
+    FlagItem(
+      0x04,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue4,
+    ),
+    FlagItem(
+      0x08,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue8,
+    ),
+    FlagItem(
+      0x10,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue16,
+    ),
+    FlagItem(
+      0x20,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue32,
+    ),
+    FlagItem(
+      0x40,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue64,
+    ),
+    FlagItem(
+      0x80,
+      GameDefaults
+          .definitionsConditionValueConfigConditionReputationRankFlagsValue128,
+    ),
   ];
   static const conditionRaceFlags = <FlagItem>[
-    FlagItem(0x001, '人类'),
-    FlagItem(0x002, '兽人'),
-    FlagItem(0x004, '矮人'),
-    FlagItem(0x008, '暗夜精灵'),
-    FlagItem(0x010, '亡灵'),
-    FlagItem(0x020, '牛头人'),
-    FlagItem(0x040, '侏儒'),
-    FlagItem(0x080, '巨魔'),
-    FlagItem(0x200, '血精灵'),
-    FlagItem(0x400, '德莱尼'),
+    FlagItem(
+      0x001,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue1,
+    ),
+    FlagItem(
+      0x002,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue2,
+    ),
+    FlagItem(
+      0x004,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue4,
+    ),
+    FlagItem(
+      0x008,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue8,
+    ),
+    FlagItem(
+      0x010,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue16,
+    ),
+    FlagItem(
+      0x020,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue32,
+    ),
+    FlagItem(
+      0x040,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue64,
+    ),
+    FlagItem(
+      0x080,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue128,
+    ),
+    FlagItem(
+      0x200,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue512,
+    ),
+    FlagItem(
+      0x400,
+      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue1024,
+    ),
   ];
   static const conditionQuestStatusFlags = <FlagItem>[
-    FlagItem(0x01, '无任务'),
-    FlagItem(0x02, '已完成'),
-    FlagItem(0x08, '未完成'),
-    FlagItem(0x20, '失败'),
-    FlagItem(0x40, '已奖励'),
+    FlagItem(
+      0x01,
+      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue14,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults
+          .definitionsConditionValueConfigConditionQuestStatusFlagsValue2,
+    ),
+    FlagItem(
+      0x08,
+      GameDefaults
+          .definitionsConditionValueConfigConditionQuestStatusFlagsValue8,
+    ),
+    FlagItem(
+      0x20,
+      GameDefaults
+          .definitionsConditionValueConfigConditionQuestStatusFlagsValue32,
+    ),
+    FlagItem(
+      0x40,
+      GameDefaults
+          .definitionsConditionValueConfigConditionQuestStatusFlagsValue64,
+    ),
   ];
   static const conditionPetTypeFlags = <FlagItem>[
-    FlagItem(0x01, '召唤宠物'),
-    FlagItem(0x02, '猎人宠物'),
+    FlagItem(
+      0x01,
+      GameDefaults.definitionsConditionValueConfigConditionPetTypeFlagsValue1,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults.definitionsConditionValueConfigConditionPetTypeFlagsValue2,
+    ),
   ];
   static const conditionObjectTypeMaskFlags = <FlagItem>[
-    FlagItem(0x08, '单位'),
-    FlagItem(0x10, '玩家'),
-    FlagItem(0x20, '游戏对象'),
-    FlagItem(0x80, '尸体'),
+    FlagItem(
+      0x08,
+      GameDefaults
+          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue8,
+    ),
+    FlagItem(
+      0x10,
+      GameDefaults
+          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue16,
+    ),
+    FlagItem(
+      0x20,
+      GameDefaults
+          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue32,
+    ),
+    FlagItem(
+      0x80,
+      GameDefaults
+          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue128,
+    ),
   ];
   static const conditionDifficultyOptions = <int, String>{
-    0: '普通 / 10人普通',
-    1: '英雄 / 25人普通',
-    2: '史诗 / 10人英雄',
-    3: '25人英雄',
+    0: GameDefaults
+        .definitionsConditionValueConfigConditionSpawnMaskFlagsValue1,
+    1: GameDefaults
+        .definitionsConditionValueConfigConditionSpawnMaskFlagsValue2,
+    2: GameDefaults
+        .definitionsConditionValueConfigConditionDifficultyOptionsValue2,
+    3: GameDefaults
+        .definitionsConditionValueConfigConditionSpawnMaskFlagsValue8,
   };
   static const conditionComparisonOptions = <int, String>{
-    0: '等于',
-    1: '大于',
-    2: '小于',
-    3: '大于等于',
-    4: '小于等于',
+    0: GameDefaults
+        .definitionsConditionValueConfigConditionComparisonOptionsValue0,
+    1: GameDefaults
+        .definitionsConditionValueConfigConditionComparisonOptionsValue1,
+    2: GameDefaults
+        .definitionsConditionValueConfigConditionComparisonOptionsValue2,
+    3: GameDefaults
+        .definitionsConditionValueConfigConditionComparisonOptionsValue3,
+    4: GameDefaults
+        .definitionsConditionValueConfigConditionComparisonOptionsValue4,
   };
   static const conditionClassFlags = <FlagItem>[
-    FlagItem(0x001, '战士'),
-    FlagItem(0x002, '圣骑士'),
-    FlagItem(0x004, '猎人'),
-    FlagItem(0x008, '潜行者'),
-    FlagItem(0x010, '牧师'),
-    FlagItem(0x020, '死亡骑士'),
-    FlagItem(0x040, '萨满祭司'),
-    FlagItem(0x080, '法师'),
-    FlagItem(0x100, '术士'),
-    FlagItem(0x400, '德鲁伊'),
+    FlagItem(
+      0x001,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue1,
+    ),
+    FlagItem(
+      0x002,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue2,
+    ),
+    FlagItem(
+      0x004,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue4,
+    ),
+    FlagItem(
+      0x008,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue8,
+    ),
+    FlagItem(
+      0x010,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue16,
+    ),
+    FlagItem(
+      0x020,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue32,
+    ),
+    FlagItem(
+      0x040,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue64,
+    ),
+    FlagItem(
+      0x080,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue128,
+    ),
+    FlagItem(
+      0x100,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue256,
+    ),
+    FlagItem(
+      0x400,
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue1024,
+    ),
   ];
-  static const conditionBooleanOptions = <int, String>{0: '否', 1: '是'};
+  static const conditionBooleanOptions = <int, String>{
+    0: GameDefaults
+        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
+    1: GameDefaults
+        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  };
 
   final IntegerFieldSpec<ConditionValueReference> value1;
 
@@ -134,144 +404,180 @@ class ConditionValueConfig {
     return switch (type) {
       1 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '法术 ID',
+          GameDefaults.definitionsConditionValueConfigSpellId,
           reference: ConditionValueReference.spell,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '效果索引',
-          options: {0: '效果 0', 1: '效果 1', 2: '效果 2'},
+          GameDefaults.definitionsConditionValueConfigEffectIndex,
+          options: {
+            0: GameDefaults.definitionsConditionValueConfigEffects0,
+            1: GameDefaults.definitionsConditionValueConfigEffects1,
+            2: GameDefaults.definitionsConditionValueConfigEffects2,
+          },
         ),
       ),
       2 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '物品 ID',
+          GameDefaults.definitionsConditionValueConfigItemId,
           reference: ConditionValueReference.item,
         ),
-        const IntegerNumberFieldSpec<ConditionValueReference>('数量'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigCount,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '包含银行',
+          GameDefaults.definitionsConditionValueConfigIncludeBanks,
           options: ConditionValueConfig.conditionBooleanOptions,
         ),
       ),
       3 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '物品 ID',
+          GameDefaults.definitionsConditionValueConfigItemId,
           reference: ConditionValueReference.item,
         ),
       ),
       4 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '区域 ID',
+          GameDefaults.definitionsConditionValueConfigRegionalId,
           reference: ConditionValueReference.area,
         ),
       ),
       5 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '阵营 ID',
+          GameDefaults.definitionsConditionValueConfigDD,
           reference: ConditionValueReference.faction,
         ),
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '声望等级掩码',
+          GameDefaults.definitionsConditionValueConfigHonourMask,
           flags: ConditionValueConfig.conditionReputationRankFlags,
         ),
       ),
       6 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '阵营',
-          options: {469: '联盟', 67: '部落'},
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue6,
+          options: {
+            469: GameDefaults
+                .definitionsAchievementConstantsAchievementFactionOptionsValue1,
+            67: GameDefaults
+                .definitionsAchievementConstantsAchievementFactionOptionsValue0,
+          },
         ),
       ),
       7 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '技能线 ID',
+          GameDefaults.definitionsConditionValueConfigSkillsLineId,
           reference: ConditionValueReference.skill,
         ),
-        const IntegerNumberFieldSpec<ConditionValueReference>('技能值'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigSkillValue,
+        ),
       ),
       8 || 9 || 14 || 28 || 43 || 101 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '任务 ID',
+          GameDefaults.definitionsConditionValueConfigQuestId,
           reference: ConditionValueReference.quest,
         ),
       ),
       10 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '最低醉酒状态',
-          options: {0: '清醒', 1: '微醺', 2: '醉酒', 3: '酩酊'},
+          GameDefaults.definitionsConditionValueConfigMinimumDrunkenState,
+          options: {
+            0: GameDefaults.definitionsConditionValueConfigWakeUp,
+            1: GameDefaults.definitionsConditionValueConfigXiaojun,
+            2: GameDefaults.definitionsConditionValueConfigDrunk,
+            3: GameDefaults.definitionsConditionValueConfigBoom,
+          },
         ),
       ),
       11 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('世界状态 ID'),
-        const IntegerNumberFieldSpec<ConditionValueReference>('数值'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigStateOfTheWorldId,
+        ),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigValue,
+        ),
       ),
       12 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('游戏事件 ID'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigGameEventId,
+        ),
       ),
       13 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('数据条目'),
-        const IntegerNumberFieldSpec<ConditionValueReference>('期望值'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigDataEntry,
+        ),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigExpectations,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '实例信息类型',
-          options: {0: '数据', 1: 'GUID 数据', 2: '首领状态', 3: '64位数据'},
+          GameDefaults.definitionsConditionValueConfigTypeOfInstanceInformation,
+          options: {
+            0: GameDefaults.definitionsConditionValueConfigData,
+            1: GameDefaults.definitionsConditionValueConfigGuidData,
+            2: GameDefaults.definitionsConditionValueConfigChiefSStatus,
+            3: GameDefaults.definitionsConditionValueConfigLabel64BitData,
+          },
         ),
       ),
       15 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '职业掩码',
+          GameDefaults.definitionsConditionValueConfigClassMask,
           flags: ConditionValueConfig.conditionClassFlags,
         ),
       ),
       16 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '种族掩码',
+          GameDefaults.definitionsConditionValueConfigRaceMask,
           flags: ConditionValueConfig.conditionRaceFlags,
         ),
       ),
       17 || 39 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '成就 ID',
+          GameDefaults.definitionsConditionValueConfigAchievementsId,
           reference: ConditionValueReference.achievement,
         ),
       ),
       18 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '称号 ID',
+          GameDefaults.definitionsConditionValueConfigDesignationId,
           reference: ConditionValueReference.title,
         ),
       ),
       19 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '生成模式掩码',
+          GameDefaults.definitionsConditionValueConfigGenerateModeMask,
           flags: ConditionValueConfig.conditionSpawnMaskFlags,
         ),
       ),
       20 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '性别',
-          options: {0: '男性', 1: '女性'},
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue20,
+          options: {
+            0: GameDefaults.definitionsConditionValueConfigMen,
+            1: GameDefaults.definitionsConditionValueConfigFemale,
+          },
         ),
       ),
       21 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '单位状态掩码',
+          GameDefaults.definitionsConditionValueConfigUnitStateMask,
           flags: ConditionValueConfig.conditionUnitStateFlags,
         ),
       ),
       22 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '地图 ID',
+          GameDefaults.definitionsConditionValueConfigMapId,
           reference: ConditionValueReference.map,
         ),
       ),
       23 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '子区域 ID',
+          GameDefaults.definitionsConditionValueConfigSubsectionId,
           reference: ConditionValueReference.area,
         ),
       ),
       24 => _config(
         IntegerEnumFieldSpec<ConditionValueReference>(
-          '生物类型',
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue24,
           options: {
             for (final entry in CreatureEnums.creatureTypeOptions.entries)
               if (entry.key != 0) entry.key: entry.value,
@@ -280,83 +586,98 @@ class ConditionValueConfig {
       ),
       25 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '法术 ID',
+          GameDefaults.definitionsConditionValueConfigSpellId,
           reference: ConditionValueReference.spell,
         ),
       ),
       26 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('相位掩码'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue26,
+        ),
       ),
       27 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('等级'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue27,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '比较类型',
+          GameDefaults.definitionsConditionValueConfigComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
       29 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '生物 Entry',
+          GameDefaults.definitionsConditionValueConfigCreatureId,
           reference: ConditionValueReference.creature,
         ),
-        const IntegerNumberFieldSpec<ConditionValueReference>('搜索距离'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigSearchDistance,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '搜索死亡生物',
+          GameDefaults.definitionsConditionValueConfigSearchForDeadCreatures,
           options: ConditionValueConfig.conditionBooleanOptions,
         ),
       ),
       30 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '游戏对象 ID',
+          GameDefaults.definitionsConditionValueConfigGameObjectId,
           reference: ConditionValueReference.gameObject,
         ),
-        const IntegerNumberFieldSpec<ConditionValueReference>('搜索距离'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigSearchDistance,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '对象状态',
-          options: {0: '不检查', 1: '就绪', 2: '非就绪'},
+          GameDefaults.definitionsConditionValueConfigObjectStatus,
+          options: {
+            0: GameDefaults.definitionsConditionValueConfigDoNotCheck,
+            1: GameDefaults.definitionsConditionValueConfigReady,
+            2: GameDefaults.definitionsConditionValueConfigReady2,
+          },
         ),
       ),
       32 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '对象类型掩码',
+          GameDefaults.definitionsConditionValueConfigObjectTypeMask,
           flags: ConditionValueConfig.conditionObjectTypeMaskFlags,
         ),
       ),
       33 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '另一条件目标',
+          GameDefaults.definitionsConditionValueConfigAnotherConditionTarget,
           options: ConditionValueConfig.conditionTargetOptions,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '关系类型',
+          GameDefaults.definitionsConditionValueConfigRelationshipType,
           options: {
-            0: '自身',
-            1: '同队伍',
-            2: '同团队或队伍',
-            3: '被其拥有',
-            4: '其载具乘客',
-            5: '由其创建',
+            0: GameDefaults.definitionsConditionValueConfigSelf,
+            1: GameDefaults.definitionsConditionValueConfigTogether,
+            2: GameDefaults.definitionsConditionValueConfigTeamOrTeam,
+            3: GameDefaults.definitionsConditionValueConfigItSOwned,
+            4: GameDefaults
+                .definitionsConditionValueConfigPassengersWithTheirGears,
+            5: GameDefaults.definitionsConditionValueConfigCreatedBy,
           },
         ),
       ),
       34 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '另一条件目标',
+          GameDefaults.definitionsConditionValueConfigAnotherConditionTarget,
           options: ConditionValueConfig.conditionTargetOptions,
         ),
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '反应等级掩码',
+          GameDefaults.definitionsConditionValueConfigResponseLevelMask,
           flags: ConditionValueConfig.conditionReputationRankFlags,
         ),
       ),
       35 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '另一条件目标',
+          GameDefaults.definitionsConditionValueConfigAnotherConditionTarget,
           options: ConditionValueConfig.conditionTargetOptions,
         ),
-        const IntegerNumberFieldSpec<ConditionValueReference>('距离'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '比较类型',
+          GameDefaults.definitionsConditionValueConfigComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
@@ -366,80 +687,108 @@ class ConditionValueConfig {
       46 ||
       106 => const ConditionValueConfig(_unused, _unused, _unused),
       37 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('生命值'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue37,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '比较类型',
+          GameDefaults.definitionsConditionValueConfigComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
       38 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('生命值百分比'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue38,
+        ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '比较类型',
+          GameDefaults.definitionsConditionValueConfigComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
       45 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '宠物类型掩码',
+          GameDefaults.definitionsConditionValueConfigPetTypeMask,
           flags: ConditionValueConfig.conditionPetTypeFlags,
         ),
       ),
       47 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '任务 ID',
+          GameDefaults.definitionsConditionValueConfigQuestId,
           reference: ConditionValueReference.quest,
         ),
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          '任务状态掩码',
+          GameDefaults.definitionsConditionValueConfigTaskStateMask,
           flags: ConditionValueConfig.conditionQuestStatusFlags,
         ),
       ),
       48 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '任务 ID',
+          GameDefaults.definitionsConditionValueConfigQuestId,
           reference: ConditionValueReference.quest,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '目标索引',
-          options: {0: '目标 0', 1: '目标 1', 2: '目标 2', 3: '目标 3'},
+          GameDefaults.definitionsConditionValueConfigTargetIndex,
+          options: {
+            0: GameDefaults
+                .definitionsConditionSourceTypesConditionTargetOptionsValue0,
+            1: GameDefaults
+                .definitionsConditionSourceTypesConditionTargetOptionsValue1,
+            2: GameDefaults
+                .definitionsConditionSourceTypesConditionTargetOptionsValue2,
+            3: GameDefaults.definitionsConditionValueConfigObjective3,
+          },
         ),
-        const IntegerNumberFieldSpec<ConditionValueReference>('目标计数'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigTargetCount,
+        ),
       ),
       49 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '地图难度',
+          GameDefaults.definitionsConditionValueConfigMapDifficulty,
           options: ConditionValueConfig.conditionDifficultyOptions,
         ),
       ),
       102 => _config(
         IntegerEnumFieldSpec<ConditionValueReference>(
-          '光环类型',
+          GameDefaults.definitionsConditionValueConfigHaloType,
           options: ConditionValueConfig.conditionAuraTypeOptions,
         ),
       ),
       103 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('世界脚本 ID'),
-        const IntegerNumberFieldSpec<ConditionValueReference>('状态'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigWorldScriptId,
+        ),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigStatus,
+        ),
       ),
       104 => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('AI 数据 ID'),
-        const IntegerNumberFieldSpec<ConditionValueReference>('期望值'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigAiDataId,
+        ),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigExpectations,
+        ),
       ),
       105 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '检查当前难度',
+          GameDefaults.definitionsConditionValueConfigCheckCurrentDifficulty,
           options: ConditionValueConfig.conditionBooleanOptions,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          '地图难度',
+          GameDefaults.definitionsConditionValueConfigMapDifficulty,
           options: ConditionValueConfig.conditionDifficultyOptions,
         ),
       ),
       _ => _config(
-        const IntegerNumberFieldSpec<ConditionValueReference>('参数 1'),
-        const IntegerNumberFieldSpec<ConditionValueReference>('参数 2'),
-        const IntegerNumberFieldSpec<ConditionValueReference>('参数 3'),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigParameters1,
+        ),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigParameters2,
+        ),
+        const IntegerNumberFieldSpec<ConditionValueReference>(
+          GameDefaults.definitionsConditionValueConfigParameters3,
+        ),
       ),
     };
   }
@@ -471,44 +820,64 @@ class ConditionValueConfig {
 
   static ConditionValueConfig _objectEntryConfig(int value1) => _config(
     const IntegerEnumFieldSpec<ConditionValueReference>(
-      '对象类型',
-      options: {3: '单位', 4: '玩家', 5: '游戏对象', 7: '尸体'},
+      GameDefaults.definitionsConditionValueConfigObjectType,
+      options: {
+        3: GameDefaults
+            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue8,
+        4: GameDefaults
+            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue16,
+        5: GameDefaults
+            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue32,
+        7: GameDefaults
+            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue128,
+      },
     ),
     switch (value1) {
       3 => const IntegerReferenceFieldSpec<ConditionValueReference>(
-        '对象条目',
+        GameDefaults.definitionsConditionValueConfigObjectEntry,
         reference: ConditionValueReference.creature,
       ),
       5 => const IntegerReferenceFieldSpec<ConditionValueReference>(
-        '对象条目',
+        GameDefaults.definitionsConditionValueConfigObjectEntry,
         reference: ConditionValueReference.gameObject,
       ),
-      _ => const IntegerNumberFieldSpec<ConditionValueReference>('对象条目'),
+      _ => const IntegerNumberFieldSpec<ConditionValueReference>(
+        GameDefaults.definitionsConditionValueConfigObjectEntry,
+      ),
     },
-    const IntegerNumberFieldSpec<ConditionValueReference>('生成/可攻击'),
+    const IntegerNumberFieldSpec<ConditionValueReference>(
+      GameDefaults.definitionsConditionValueConfigGeneratingAggravable,
+    ),
   );
 
   static ConditionValueConfig _standStateConfig(int value1) => _config(
     const IntegerEnumFieldSpec<ConditionValueReference>(
-      '状态模式',
-      options: {0: '精确状态', 1: '站立/坐下分类'},
+      GameDefaults.definitionsConditionValueConfigStatusMode,
+      options: {
+        0: GameDefaults.definitionsConditionValueConfigPrecisionStatus,
+        1: GameDefaults.definitionsConditionValueConfigStandUpSitDown,
+      },
     ),
     IntegerEnumFieldSpec<ConditionValueReference>(
-      '站立状态',
+      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue42,
       options: value1 == 0
           ? const {
-              0: '站立',
-              1: '坐下',
-              2: '坐椅',
-              3: '睡眠',
-              4: '低椅',
-              5: '中椅',
-              6: '高椅',
-              7: '死亡',
-              8: '跪下',
-              9: '浸没',
+              0: GameDefaults.definitionsConditionValueConfigStandUp,
+              1: GameDefaults.definitionsConditionValueConfigSitDown,
+              2: GameDefaults.definitionsConditionValueConfigTheChair,
+              3: GameDefaults.definitionsConditionValueConfigSleep,
+              4: GameDefaults.definitionsConditionValueConfigLowChair,
+              5: GameDefaults.definitionsConditionValueConfigTheChair2,
+              6: GameDefaults.definitionsConditionValueConfigHighChair,
+              7: GameDefaults
+                  .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue17,
+              8: GameDefaults.definitionsConditionValueConfigOnYourKnees,
+              9: GameDefaults.definitionsConditionValueConfigIlluminati,
             }
-          : const {0: '任意站立状态', 1: '任意坐下状态'},
+          : const {
+              0: GameDefaults.definitionsConditionValueConfigAnyStandUp,
+              1: GameDefaults.definitionsConditionValueConfigSitDownSitDown,
+            },
     ),
   );
 }

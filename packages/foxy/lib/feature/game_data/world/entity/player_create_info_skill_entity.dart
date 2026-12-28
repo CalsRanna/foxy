@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'player_create_info_skill_entity.g.dart';
@@ -10,7 +11,7 @@ part 'player_create_info_skill_entity.g.dart';
 class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '种族掩码',
+    FoxyDefaults.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('raceMask', key: true)
@@ -18,14 +19,18 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '职业掩码',
+    FoxyDefaults.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('classMask', key: true)
   final int classMask;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('技能', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataPlayerCreateInfoSkillSkill,
+    table: 'foxy.dbc_skill_line',
+    column: 'ID',
+  )
   @FoxyFullField('skill', key: true)
   final int skill;
 
@@ -52,14 +57,20 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
 extension BriefPlayerCreateInfoSkillEntityLabel
     on BriefPlayerCreateInfoSkillEntity {
   /// Matching class labels, with the raw mask as a fallback.
-  String get classMaskLabel => FlagItem.maskLabel(
-    classMask,
-    PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-  );
+  String get classMaskLabel => classMaskText(FoxyTexts.chinese);
 
   /// Matching race labels, with the raw mask as a fallback.
-  String get raceMaskLabel => FlagItem.maskLabel(
+  String get raceMaskLabel => raceMaskText(FoxyTexts.chinese);
+
+  String classMaskText(FoxyTexts texts) => FlagItem.maskLabel(
+    classMask,
+    PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+    translate: texts.definition,
+  );
+
+  String raceMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     raceMask,
     PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+    translate: texts.definition,
   );
 }

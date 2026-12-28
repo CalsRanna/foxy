@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'game_object_entity.g.dart';
@@ -13,7 +14,7 @@ class GameObjectEntity with _GameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '游戏对象模板',
+    FoxyDefaults.metadataMenuGameObjectTemplateTitle,
     table: 'gameobject_template',
     column: 'entry',
   )
@@ -21,32 +22,47 @@ class GameObjectEntity with _GameObjectEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureMapId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('map')
   final int mapId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuAreaTableTitle,
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('zoneId')
   final int zoneId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('子区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureAreaId,
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('areaId')
   final int areaId;
 
   @FoxyFieldMeaning.flags(
-    '刷新难度',
+    FoxyDefaults.metadataCreatureSpawnMask,
     flags: ConditionValueConfig.conditionSpawnMaskFlags,
-    description: '控制该游戏对象在哪些副本难度下出现（按位叠加，如 1 为普通/10人普通，2 为英雄/25人普通）。',
+    description: FoxyDefaults.metadataGameObjectSpawnMaskDescription,
   )
   @FoxyFullField('spawnMask')
   final int spawnMask;
 
   @FoxyFieldMeaning.number(
-    '位面掩码',
-    specialValues: {1: '默认主位面', 65535: '所有位面可见'},
-    description: '游戏对象所处的位面掩码（按位叠加）；常规世界填 1，所有位面均可见填 65535。',
+    FoxyDefaults.metadataCreaturePhaseMask,
+    specialValues: {
+      1: FoxyDefaults.metadataCreaturePhaseMaskSpecialValues,
+      65535: FoxyDefaults.metadataCreaturePhaseMaskSpecialValues2,
+    },
+    description: FoxyDefaults.metadataGameObjectPhaseMaskDescription,
   )
   @FoxyFullField('phaseMask')
   final int phaseMask;
@@ -64,53 +80,59 @@ class GameObjectEntity with _GameObjectEntityMixin {
   final double positionZ;
 
   @FoxyFieldMeaning.number(
-    '朝向',
-    description: '水平面朝方向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
+    FoxyDefaults.metadataCreatureOrientation,
+    description: FoxyDefaults.metadataGameObjectOrientationDescription,
   )
   @FoxyFullField('orientation')
   final double orientation;
 
   @FoxyFieldMeaning.number(
-    '旋转分量 0',
-    description: '三维姿态四元数 X 分量；水平放置时填 0，通常由客户端或 GM 命令自动写入。',
+    FoxyDefaults.metadataGameObjectRotation0,
+    description: FoxyDefaults.metadataGameObjectRotation0Description,
   )
   @FoxyFullField('rotation0')
   final double rotation0;
 
-  @FoxyFieldMeaning.number('旋转分量 1', description: '三维姿态四元数 Y 分量；水平放置时填 0。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataGameObjectRotation1,
+    description: FoxyDefaults.metadataGameObjectRotation1Description,
+  )
   @FoxyFullField('rotation1')
   final double rotation1;
 
   @FoxyFieldMeaning.number(
-    '旋转分量 2',
-    description: '三维姿态四元数 Z 分量；水平放置时通常为 sin(orientation / 2)。',
+    FoxyDefaults.metadataGameObjectRotation2,
+    description: FoxyDefaults.metadataGameObjectRotation2Description,
   )
   @FoxyFullField('rotation2')
   final double rotation2;
 
   @FoxyFieldMeaning.number(
-    '旋转分量 3',
-    description: '三维姿态四元数 W 分量；水平放置时通常为 cos(orientation / 2)。',
+    FoxyDefaults.metadataGameObjectRotation3,
+    description: FoxyDefaults.metadataGameObjectRotation3Description,
   )
   @FoxyFullField('rotation3')
   final double rotation3;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '刷新时间',
-    description: '单位为秒；正数表示被开启/使用后重新刷新的等待秒数，负数表示默认不刷新、由脚本激活后持续的秒数。',
+    FoxyDefaults.metadataCreatureSpawnTimeSecs,
+    description: FoxyDefaults.metadataGameObjectSpawnTimeSecsDescription,
   )
   @FoxyFullField('spawntimesecs')
   final int spawnTimeSecs;
 
   @FoxyFieldMeaning.number(
-    '动画进度',
-    description: '对象初始动画进度（0–255）；多数静态物体填 0，门或可开启物体常填 100 或 255。',
+    FoxyDefaults.metadataGameObjectAnimProgress,
+    description: FoxyDefaults.metadataGameObjectAnimProgressDescription,
   )
   @FoxyFullField('animprogress')
   final int animProgress;
 
-  @FoxyFieldMeaning.enumValues('对象状态', values: GameObjectConstants.stateOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataGameObjectState,
+    values: GameObjectConstants.stateOptions,
+  )
   @FoxyFullField('state')
   final int state;
 

@@ -1,9 +1,12 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 /// An effect argument belongs only to the effect in its own slot.
 abstract final class SpellItemEnchantmentFieldSemantics {
-  static const _unused = ColumnSemantics.unused(label: '未使用');
+  static const _unused = ColumnSemantics.unused(
+    label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+  );
 
   static List<ColumnSemanticBranch> argument(List<String> dependsOn) {
     final type = dependsOn.single;
@@ -19,35 +22,42 @@ abstract final class SpellItemEnchantmentFieldSemantics {
             entry.key,
           )) {
             IntegerFieldEditor.reference => const ColumnSemantics.reference(
-              label: '法术',
+              label: FoxyDefaults.metadataMenuSpellTitle,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             IntegerFieldEditor.enumValue when entry.key == 4 =>
               const ColumnSemantics.enumValues(
-                label: '抗性系别',
+                label: FoxyDefaults
+                    .metadataSpellItemEnchantmentFieldSemanticsTheResistanceIsDifferent,
                 values: SpellItemEnchantmentConstants
                     .spellItemEnchantmentSchoolOptions,
               ),
             IntegerFieldEditor.enumValue when entry.key == 5 =>
               const ColumnSemantics.enumValues(
-                label: '附魔属性',
+                label: FoxyDefaults
+                    .metadataSpellItemEnchantmentFieldSemanticsAuxiliaryProperties,
                 values: SpellItemEnchantmentConstants
                     .spellItemEnchantmentStatOptions,
               ),
-            _ => const ColumnSemantics.number(label: '附魔参数'),
+            _ => const ColumnSemantics.number(
+              label: FoxyDefaults
+                  .metadataSpellItemEnchantmentFieldSemanticsAuxiliaryArguments,
+            ),
           },
         ),
     ];
   }
 
-  static List<ColumnSemanticBranch> comparator(List<String> dependsOn) =>
-      _forColor(
-        dependsOn.single,
-        const ColumnSemantics.enumValues(
-          label: '比较运算',
-          values: SpellItemEnchantmentConstants.gemComparators,
-        ),
-      );
+  static List<ColumnSemanticBranch> comparator(
+    List<String> dependsOn,
+  ) => _forColor(
+    dependsOn.single,
+    const ColumnSemantics.enumValues(
+      label: FoxyDefaults
+          .metadataSpellItemEnchantmentFieldSemanticsComparisonOfCalculations,
+      values: SpellItemEnchantmentConstants.gemComparators,
+    ),
+  );
 
   static List<ColumnSemanticBranch> quantity(List<String> dependsOn) {
     final [left, right] = dependsOn;
@@ -61,7 +71,10 @@ abstract final class SpellItemEnchantmentFieldSemantics {
             ColumnSemanticCondition.equals(right, type.key),
           ],
           semantics: type.key == 0
-              ? const ColumnSemantics.number(label: '固定宝石数量')
+              ? const ColumnSemantics.number(
+                  label: FoxyDefaults
+                      .metadataSpellItemEnchantmentFieldSemanticsNumberOfFixedStones,
+                )
               : _unused,
         ),
     ];
@@ -71,7 +84,8 @@ abstract final class SpellItemEnchantmentFieldSemantics {
       _forColor(
         dependsOn.single,
         const ColumnSemantics.enumValues(
-          label: '右侧比较项',
+          label: FoxyDefaults
+              .metadataSpellItemEnchantmentFieldSemanticsRightContrast,
           values: SpellItemEnchantmentConstants.rightOperands,
         ),
       );
@@ -82,7 +96,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
   ];
 
   static ColumnSemanticBranch _disabled(String left) => ColumnSemanticBranch(
-    label: '未使用',
+    label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
     when: [ColumnSemanticCondition.equals(left, 0)],
     semantics: _unused,
   );
@@ -93,7 +107,8 @@ abstract final class SpellItemEnchantmentFieldSemantics {
   ) => [
     _disabled(left),
     ColumnSemanticBranch(
-      label: '比较宝石数量',
+      label: FoxyDefaults
+          .metadataSpellItemEnchantmentFieldSemanticsCompareNumberOfGemstones,
       when: _active(left),
       semantics: meaning,
     ),

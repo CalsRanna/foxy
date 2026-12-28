@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_enchant_proc_data_entity.g.dart';
@@ -9,7 +10,7 @@ part 'spell_enchant_proc_data_entity.g.dart';
 class SpellEnchantProcDataEntity with _SpellEnchantProcDataEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品附魔',
+    FoxyDefaults.metadataMenuSpellItemEnchantmentTitle,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -18,27 +19,33 @@ class SpellEnchantProcDataEntity with _SpellEnchantProcDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '自定义触发几率',
-    specialValues: {0: '使用 PPM 或默认几率'},
-    description: '固定触发百分比（0–100）；填 0 时优先使用 PPMChance 或核心默认几率。',
+    FoxyDefaults.metadataSpellEnchantProcDataCustomChance,
+    specialValues: {
+      0: FoxyDefaults.metadataSpellEnchantProcDataCustomChanceSpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataSpellEnchantProcDataCustomChanceDescription,
   )
   @FoxyFullField('customChance')
   final int customChance;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '每分钟触发率',
-    description: '每分钟期望触发次数（PPM），按武器攻速自动换算单次触发率。',
+    FoxyDefaults.metadataSpellEnchantProcDataPpmChance,
+    description: FoxyDefaults.metadataSpellEnchantProcDataPpmChanceDescription,
   )
   @FoxyFullField('PPMChance')
   final double ppmChance;
 
-  @FoxyFieldMeaning.flags('命中结果掩码', flags: SpellFlags.spellProcHitMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEnchantProcDataProcEx,
+    flags: SpellFlags.spellProcHitMaskOptions,
+  )
   @FoxyFullField('procEx')
   final int procEx;
 
   @FoxyFieldMeaning.flags(
-    '附魔触发属性',
+    FoxyDefaults.metadataSpellEnchantProcDataAttributeMask,
     flags: SpellFlags.enchantProcAttributeMaskOptions,
   )
   @FoxyFullField('attributeMask')

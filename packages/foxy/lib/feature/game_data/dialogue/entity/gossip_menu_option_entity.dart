@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/dialogue/semantics/gossip_menu_option_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'gossip_menu_option_entity.g.dart';
@@ -12,7 +13,7 @@ part 'gossip_menu_option_entity.g.dart';
 class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '所属菜单组',
+    FoxyDefaults.metadataGossipMenuOptionMenuId,
     dependsOn: ['menuId'],
     branches: GossipMenuOptionFieldSemantics.menuId,
   )
@@ -25,7 +26,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '图标',
+    FoxyDefaults.metadataGossipMenuOptionOptionIcon,
     values: GossipMenuOptionConstants.gossipOptionIcons,
   )
   @FoxyFullField('OptionIcon')
@@ -33,65 +34,80 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '选项文本',
-    description: 'NPC 对话菜单中显示的选项文字；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$G男:女; 等占位符。',
+    FoxyDefaults.metadataGossipMenuOptionOptionText,
+    description: FoxyDefaults.metadataGossipMenuOptionOptionTextDescription,
   )
   @FoxyFullField('OptionText')
   final String optionText;
 
-  @FoxyFieldMeaning.reference('选项广播文本', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataGossipMenuOptionOptionBroadcastTextId,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('OptionBroadcastTextID')
   final int optionBroadcastTextId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '类型',
+    FoxyDefaults.metadataCreaturePickerType,
     values: GossipMenuOptionConstants.gossipOptionTypes,
   )
   @FoxyFullField('OptionType')
   final int optionType;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.flags('所需 NPC 标志', flags: CreatureFlags.npcFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataGossipMenuOptionOptionNpcFlag,
+    flags: CreatureFlags.npcFlagOptions,
+  )
   @FoxyFullField('OptionNpcFlag')
   final int optionNpcFlag;
 
   @FoxyFieldMeaning.enumValues(
-    '需要输入文本',
+    FoxyDefaults.metadataGossipMenuOptionBoxCoded,
     values: GossipMenuOptionConstants.gossipBooleanOptions,
-    description: '启用后点击该选项会弹出文本/密码输入框，输入内容会传给服务端脚本校验。',
+    description: FoxyDefaults.metadataGossipMenuOptionBoxCodedDescription,
   )
   @FoxyFullField('BoxCoded')
   final int boxCoded;
 
   @FoxyFieldMeaning.number(
-    '确认扣费',
-    description: '点击该选项并确认后扣除的金钱，单位为铜币（1 金 = 10000 铜）；填 0 表示不收费。',
+    FoxyDefaults.metadataGossipMenuOptionBoxMoney,
+    description: FoxyDefaults.metadataGossipMenuOptionBoxMoneyDescription,
   )
   @FoxyFullField('BoxMoney')
   final int boxMoney;
 
   @FoxyFieldMeaning.text(
-    '确认弹窗文本',
-    description: '非空时点击选项会先弹出确认对话框；支持 \$N、\$C、\$R、\$B 等占位符。',
+    FoxyDefaults.metadataGossipMenuOptionBoxText,
+    description: FoxyDefaults.metadataGossipMenuOptionBoxTextDescription,
   )
   @FoxyFullField('BoxText')
   final String boxText;
 
-  @FoxyFieldMeaning.reference('确认广播文本', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataGossipMenuOptionBoxBroadcastTextId,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BoxBroadcastTextID')
   final int boxBroadcastTextId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '目标菜单或商品列表',
+    FoxyDefaults.metadataGossipMenuOptionActionMenuId,
     dependsOn: ['optionType', 'actionMenuId'],
     branches: GossipMenuOptionFieldSemantics.actionMenuId,
   )
   @FoxyFullField('ActionMenuID')
   final int actionMenuId;
 
-  @FoxyFieldMeaning.reference('兴趣点', table: 'points_of_interest', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataGossipMenuOptionActionPoiId,
+    table: 'points_of_interest',
+    column: 'ID',
+  )
   @FoxyFullField('ActionPoiID')
   final int actionPoiId;
 
@@ -126,6 +142,11 @@ extension BriefGossipMenuOptionEntityDisplay on BriefGossipMenuOptionEntity {
 
 extension BriefGossipMenuOptionEntityLabel on BriefGossipMenuOptionEntity {
   /// Matching NPC flag labels, with the raw mask as a fallback.
-  String get optionNpcFlagLabel =>
-      FlagItem.maskLabel(optionNpcFlag, CreatureFlags.npcFlagOptions);
+  String get optionNpcFlagLabel => optionNpcFlagText(FoxyTexts.chinese);
+
+  String optionNpcFlagText(FoxyTexts texts) => FlagItem.maskLabel(
+    optionNpcFlag,
+    CreatureFlags.npcFlagOptions,
+    translate: texts.definition,
+  );
 }

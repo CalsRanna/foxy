@@ -1,168 +1,185 @@
 // Item constant definitions
 
+import 'package:foxy_game/game_defaults.dart';
+
 abstract final class ItemConstants {
   /// Item subclass names (indexed by class)
   static const itemSubclasses = [
     // 0: Consumable
     [
-      '消耗品', // Consumable
-      '药水', // Potion
-      '药剂', // Elixir
-      '合剂', // Flask
-      '卷轴', // Scroll
-      '食物和饮料', // Food & Drink
-      '物品强化', // Item Enhancement
-      '绷带', // Bandage
-      '其他', // Other
+      GameDefaults.definitionsItemConstantsConsumable, // Consumable
+      GameDefaults.definitionsItemConstantsPotion, // Potion
+      GameDefaults.definitionsItemConstantsElixir, // Elixir
+      GameDefaults.definitionsItemConstantsFlask, // Flask
+      GameDefaults.definitionsItemConstantsScroll, // Scroll
+      GameDefaults.definitionsItemConstantsFoodAndDrinks, // Food & Drink
+      GameDefaults.definitionsItemConstantsItemEnhancement, // Item Enhancement
+      GameDefaults.definitionsCreatureFlagsMechanicImmuneMaskOptionsValue65536, // Bandage
+      GameDefaults.definitionsItemConstantsOther, // Other
     ],
     // 1: Container
     [
-      '背包', // Bag
-      '灵魂袋', // Soul Bag
-      '草药包', // Herb Bag
-      '附魔材料包', // Enchanting Bag
-      '工程学材料包', // Engineering Bag
-      '宝石袋', // Gem Bag
-      '矿物袋', // Mining Bag
-      '制皮材料包', // Leatherworking Bag
-      '铭文包', // Inscription Bag
+      GameDefaults.definitionsItemConstantsBag, // Bag
+      GameDefaults.definitionsItemConstantsSoulBag, // Soul Bag
+      GameDefaults.definitionsItemConstantsHerbBag, // Herb Bag
+      GameDefaults.definitionsItemConstantsEnchantingBag, // Enchanting Bag
+      GameDefaults.definitionsItemConstantsEngineeringBag, // Engineering Bag
+      GameDefaults.definitionsItemConstantsGemBag, // Gem Bag
+      GameDefaults.definitionsItemConstantsMiningBag, // Mining Bag
+      GameDefaults
+          .definitionsItemConstantsLeatherworkingBag, // Leatherworking Bag
+      GameDefaults.definitionsItemConstantsInscriptionBag, // Inscription Bag
     ],
     // 2: Weapon
     [
-      '单手斧', // Axe 1H
-      '双手斧', // Axe 2H
-      '弓', // Bow
-      '枪', // Gun
-      '单手锤', // Mace 1H
-      '双手锤', // Mace 2H
-      '长柄武器', // Polearm
-      '单手剑', // Sword 1H
-      '双手剑', // Sword 2H
-      '弃用', // Obsolete
-      '法杖', // Staff
-      '异种武器（11）', // Exotic
-      '异种武器（12）', // Exotic
-      '拳套', // Fist Weapon
-      '杂项', // Misc
-      '匕首', // Dagger
-      '投掷', // Thrown
-      '矛', // Spear
-      '弩', // Crossbow
-      '魔杖', // Wand
-      '钓鱼竿', // Fishing Pole
+      GameDefaults.definitionsItemConstantsAxe1H, // Axe 1H
+      GameDefaults.definitionsItemConstantsAxe2H, // Axe 2H
+      GameDefaults.definitionsItemConstantsBow, // Bow
+      GameDefaults.definitionsItemConstantsGun, // Gun
+      GameDefaults.definitionsItemConstantsMace1H, // Mace 1H
+      GameDefaults.definitionsItemConstantsMace2H, // Mace 2H
+      GameDefaults.definitionsItemConstantsPolearm, // Polearm
+      GameDefaults.definitionsItemConstantsSword1H, // Sword 1H
+      GameDefaults.definitionsItemConstantsSword2H, // Sword 2H
+      GameDefaults.definitionsItemConstantsObsolete, // Obsolete
+      GameDefaults.definitionsItemConstantsStaff, // Staff
+      GameDefaults.definitionsItemConstantsExotic, // Exotic
+      GameDefaults.definitionsItemConstantsExotic2, // Exotic
+      GameDefaults.definitionsItemConstantsFistWeapon, // Fist Weapon
+      GameDefaults.definitionsItemConstantsMisc, // Misc
+      GameDefaults.definitionsItemConstantsDagger, // Dagger
+      GameDefaults.definitionsItemConstantsThrown, // Thrown
+      GameDefaults.definitionsItemConstantsSpear, // Spear
+      GameDefaults.definitionsItemConstantsCrossbow, // Crossbow
+      GameDefaults.definitionsItemConstantsWand, // Wand
+      GameDefaults.definitionsItemConstantsFishingPole, // Fishing Pole
     ],
     // 3: Jewelry
     [
-      '红色', // Red
-      '蓝色', // Blue
-      '黄色', // Yellow
-      '紫色', // Purple
-      '绿色', // Green
-      '橙色', // Orange
-      '多彩', // Meta
-      '简单', // Simple
-      '棱彩', // Prismatic
+      GameDefaults
+          .definitionsGemPropertyConstantsGemPropertyColorOptionsValue2, // Red
+      GameDefaults
+          .definitionsGemPropertyConstantsGemPropertyColorOptionsValue8, // Blue
+      GameDefaults.definitionsGemPropertyConstantsGemPropertyColorOptionsValue4, // Yellow
+      GameDefaults.definitionsItemConstantsPurple, // Purple
+      GameDefaults.definitionsItemConstantsGreen, // Green
+      GameDefaults.definitionsItemConstantsOrange, // Orange
+      GameDefaults
+          .definitionsGemPropertyConstantsGemPropertyColorOptionsValue1, // Meta
+      GameDefaults.definitionsItemConstantsSimple, // Simple
+      GameDefaults.definitionsItemConstantsPrismatic, // Prismatic
     ],
     // 4: Armor
     [
-      '杂项', // Misc
-      '布甲', // Cloth
-      '皮甲', // Leather
-      '锁甲', // Mail
-      '板甲', // Plate
-      '小圆盾-弃用', // Buckler
-      '盾', // Shield
-      '圣契', // Libram
-      '神像', // Idol
-      '图腾', // Totem
-      '魔印', // Sigil
+      GameDefaults.definitionsItemConstantsMisc, // Misc
+      GameDefaults.definitionsItemConstantsCloth, // Cloth
+      GameDefaults.definitionsItemConstantsLeather, // Leather
+      GameDefaults.definitionsItemConstantsMail, // Mail
+      GameDefaults.definitionsItemConstantsPlate, // Plate
+      GameDefaults.definitionsItemConstantsBuckler, // Buckler
+      GameDefaults.definitionsItemConstantsShield, // Shield
+      GameDefaults.definitionsItemConstantsLibram, // Libram
+      GameDefaults.definitionsItemConstantsIdol, // Idol
+      GameDefaults.definitionsCreatureEnumsCreatureTypeOptionsValue11, // Totem
+      GameDefaults.definitionsItemConstantsSigil, // Sigil
     ],
     // 5: Reagent
-    ['施法材料'], // Reagent
+    [GameDefaults.definitionsItemConstantsReagent], // Reagent
     // 6: Projectile
     [
-      '魔杖-弃用', // Wand
-      '弩箭-弃用', // Bolt
-      '箭', // Arrow
-      '子弹', // Bullet
-      '投掷-弃用', // Thrown
+      GameDefaults.definitionsItemConstantsWand2, // Wand
+      GameDefaults.definitionsItemConstantsBolt, // Bolt
+      GameDefaults.definitionsItemConstantsArrow, // Arrow
+      GameDefaults.definitionsItemConstantsBullet, // Bullet
+      GameDefaults.definitionsItemConstantsThrown2, // Thrown
     ],
     // 7: Trade Goods
     [
-      '贸易品', // Trade Goods
-      '零件', // Parts
-      '爆炸物', // Explosives
-      '装置', // Devices
-      '珠宝加工', // Jewelcrafting
-      '布料', // Cloth
-      '皮革', // Leather
-      '金属和矿石', // Metal & Stone
-      '肉类', // Meat
-      '草药', // Herb
-      '元素', // Elemental
-      '其他', // Other
-      '附魔', // Enchanting
-      '原料', // Materials
-      '护甲附魔', // Armor Enchant
-      '武器附魔', // Weapon Enchant
+      GameDefaults.definitionsItemConstantsTradeGoods, // Trade Goods
+      GameDefaults.definitionsItemConstantsParts, // Parts
+      GameDefaults.definitionsItemConstantsExplosives, // Explosives
+      GameDefaults.definitionsItemConstantsDevices, // Devices
+      GameDefaults.definitionsItemConstantsJewelcrafting, // Jewelcrafting
+      GameDefaults.definitionsItemConstantsCloth2, // Cloth
+      GameDefaults.definitionsItemConstantsLeather2, // Leather
+      GameDefaults.definitionsItemConstantsMetalsAndOres, // Metal & Stone
+      GameDefaults.definitionsItemConstantsMeat, // Meat
+      GameDefaults.definitionsItemConstantsHerb, // Herb
+      GameDefaults
+          .definitionsCreatureEnumsCreatureTypeOptionsValue4, // Elemental
+      GameDefaults.definitionsItemConstantsOther, // Other
+      GameDefaults.definitionsItemConstantsEnchanting, // Enchanting
+      GameDefaults.definitionsItemConstantsMaterials, // Materials
+      GameDefaults.definitionsItemConstantsArmorEnchant, // Armor Enchant
+      GameDefaults.definitionsItemConstantsWeaponEnchant, // Weapon Enchant
     ],
     // 8: Generic (obsolete)
-    ['通用-弃用'], // Generic
+    [GameDefaults.definitionsItemConstantsGeneric], // Generic
     // 9: Recipe
     [
-      '书籍', // Book
-      '制皮', // Leatherworking
-      '裁缝', // Tailoring
-      '工程学', // Engineering
-      '锻造', // Blacksmithing
-      '烹饪', // Cooking
-      '炼金术', // Alchemy
-      '急救', // First Aid
-      '附魔', // Enchanting
-      '钓鱼', // Fishing
-      '珠宝加工', // Jewelcrafting
+      GameDefaults.definitionsItemConstantsBook, // Book
+      GameDefaults.definitionsItemConstantsLeatherworking, // Leatherworking
+      GameDefaults.definitionsItemConstantsTailoring, // Tailoring
+      GameDefaults.definitionsItemConstantsEngineering, // Engineering
+      GameDefaults.definitionsItemConstantsBlacksmithing, // Blacksmithing
+      GameDefaults.definitionsItemConstantsCooking, // Cooking
+      GameDefaults.definitionsItemConstantsAlchemy, // Alchemy
+      GameDefaults.definitionsItemConstantsFirstAid, // First Aid
+      GameDefaults.definitionsItemConstantsEnchanting, // Enchanting
+      GameDefaults.definitionsItemConstantsFishing, // Fishing
+      GameDefaults.definitionsItemConstantsJewelcrafting, // Jewelcrafting
     ],
     // 10: Currency
-    ['货币'], // Currency
+    [GameDefaults.definitionsItemConstantsCurrency], // Currency
     // 11: Quiver
     [
-      '箭袋-弃用', // Quiver Obsolete
-      '弹药袋-弃用', // Ammo Pouch Obsolete
-      '箭袋', // Quiver
-      '弹药袋', // Ammo Pouch
+      GameDefaults.definitionsItemConstantsQuiverObsolete, // Quiver Obsolete
+      GameDefaults
+          .definitionsItemConstantsAmmoPouchObsolete, // Ammo Pouch Obsolete
+      GameDefaults.definitionsItemConstantsQuiver, // Quiver
+      GameDefaults.definitionsItemConstantsAmmoPouch, // Ammo Pouch
     ],
     // 12: Quest
-    ['任务'], // Quest
+    [GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue2], // Quest
     // 13: Key
     [
-      '钥匙', // Key
-      '开锁工具', // Lockpick
+      GameDefaults.definitionsItemConstantsKey, // Key
+      GameDefaults.definitionsItemConstantsLockpick, // Lockpick
     ],
     // 14: Permanent (obsolete)
-    ['永久的-弃用'], // Permanent
+    [GameDefaults.definitionsItemConstantsPermanent], // Permanent
     // 15: Miscellaneous
     [
-      '垃圾', // Junk
-      '施法材料', // Reagent
-      '伙伴', // Companion
-      '节日', // Holiday
-      '其他', // Other
-      '坐骑', // Mount
+      GameDefaults.definitionsItemConstantsJunk, // Junk
+      GameDefaults.definitionsItemConstantsReagent, // Reagent
+      GameDefaults.definitionsItemConstantsCompanion, // Companion
+      GameDefaults.definitionsItemConstantsHolidays, // Holiday
+      GameDefaults.definitionsItemConstantsOther, // Other
+      GameDefaults
+          .definitionsCreatureFlagsUnitFlagOptionsValue134217728, // Mount
     ],
     // 16: Glyph
     [
-      '无', // None
-      '战士', // Warrior
-      '圣骑士', // Paladin
-      '猎人', // Hunter
-      '潜行者', // Rogue
-      '牧师', // Priest
-      '死亡骑士', // Death Knight
-      '萨满祭司', // Shaman
-      '法师', // Mage
-      '术士', // Warlock
-      '无', // None
-      '德鲁伊', // Druid
+      GameDefaults.definitionsConditionErrorTypesConditionErrorTypeOptionsValue0, // None
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue1, // Warrior
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue2, // Paladin
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue4, // Hunter
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue8, // Rogue
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue16, // Priest
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue32, // Death Knight
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue64, // Shaman
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue128, // Mage
+      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue256, // Warlock
+      GameDefaults.definitionsConditionErrorTypesConditionErrorTypeOptionsValue0, // None
+      GameDefaults
+          .definitionsConditionValueConfigConditionClassFlagsValue1024, // Druid
     ],
   ];
 

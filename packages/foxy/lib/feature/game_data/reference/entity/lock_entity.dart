@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/reference/semantics/lock_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'lock_entity.g.dart';
@@ -12,41 +13,65 @@ class LockEntity with _LockEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('锁条件类型 0', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType0,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type0')
   final int type0;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 1', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType1,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type1')
   final int type1;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 2', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType2,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type2')
   final int type2;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 3', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType3,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type3')
   final int type3;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 4', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType4,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type4')
   final int type4;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 5', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType5,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type5')
   final int type5;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 6', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType6,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type6')
   final int type6;
 
-  @FoxyFieldMeaning.enumValues('锁条件类型 7', values: LockConstants.keyTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataLockType7,
+    values: LockConstants.keyTypes,
+  )
   @FoxyFullField('Type7')
   final int type7;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '开锁条件 0',
+    FoxyDefaults.metadataLockIndex0,
     dependsOn: ['type0'],
     branches: LockFieldSemantics.index,
   )
@@ -54,7 +79,7 @@ class LockEntity with _LockEntityMixin {
   final int index0;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 1',
+    FoxyDefaults.metadataLockIndex1,
     dependsOn: ['type1'],
     branches: LockFieldSemantics.index,
   )
@@ -62,7 +87,7 @@ class LockEntity with _LockEntityMixin {
   final int index1;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 2',
+    FoxyDefaults.metadataLockIndex2,
     dependsOn: ['type2'],
     branches: LockFieldSemantics.index,
   )
@@ -70,7 +95,7 @@ class LockEntity with _LockEntityMixin {
   final int index2;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 3',
+    FoxyDefaults.metadataLockIndex3,
     dependsOn: ['type3'],
     branches: LockFieldSemantics.index,
   )
@@ -78,7 +103,7 @@ class LockEntity with _LockEntityMixin {
   final int index3;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 4',
+    FoxyDefaults.metadataLockIndex4,
     dependsOn: ['type4'],
     branches: LockFieldSemantics.index,
   )
@@ -86,7 +111,7 @@ class LockEntity with _LockEntityMixin {
   final int index4;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 5',
+    FoxyDefaults.metadataLockIndex5,
     dependsOn: ['type5'],
     branches: LockFieldSemantics.index,
   )
@@ -94,7 +119,7 @@ class LockEntity with _LockEntityMixin {
   final int index5;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 6',
+    FoxyDefaults.metadataLockIndex6,
     dependsOn: ['type6'],
     branches: LockFieldSemantics.index,
   )
@@ -102,7 +127,7 @@ class LockEntity with _LockEntityMixin {
   final int index6;
 
   @FoxyFieldMeaning.conditional(
-    '开锁条件 7',
+    FoxyDefaults.metadataLockIndex7,
     dependsOn: ['type7'],
     branches: LockFieldSemantics.index,
   )
@@ -111,7 +136,7 @@ class LockEntity with _LockEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 0',
+    FoxyDefaults.metadataLockSkill0,
     dependsOn: ['type0', 'index0'],
     branches: LockFieldSemantics.skill,
   )
@@ -119,7 +144,7 @@ class LockEntity with _LockEntityMixin {
   final int skill0;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 1',
+    FoxyDefaults.metadataLockSkill1,
     dependsOn: ['type1', 'index1'],
     branches: LockFieldSemantics.skill,
   )
@@ -127,7 +152,7 @@ class LockEntity with _LockEntityMixin {
   final int skill1;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 2',
+    FoxyDefaults.metadataLockSkill2,
     dependsOn: ['type2', 'index2'],
     branches: LockFieldSemantics.skill,
   )
@@ -135,7 +160,7 @@ class LockEntity with _LockEntityMixin {
   final int skill2;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 3',
+    FoxyDefaults.metadataLockSkill3,
     dependsOn: ['type3', 'index3'],
     branches: LockFieldSemantics.skill,
   )
@@ -143,7 +168,7 @@ class LockEntity with _LockEntityMixin {
   final int skill3;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 4',
+    FoxyDefaults.metadataLockSkill4,
     dependsOn: ['type4', 'index4'],
     branches: LockFieldSemantics.skill,
   )
@@ -151,7 +176,7 @@ class LockEntity with _LockEntityMixin {
   final int skill4;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 5',
+    FoxyDefaults.metadataLockSkill5,
     dependsOn: ['type5', 'index5'],
     branches: LockFieldSemantics.skill,
   )
@@ -159,7 +184,7 @@ class LockEntity with _LockEntityMixin {
   final int skill5;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 6',
+    FoxyDefaults.metadataLockSkill6,
     dependsOn: ['type6', 'index6'],
     branches: LockFieldSemantics.skill,
   )
@@ -167,7 +192,7 @@ class LockEntity with _LockEntityMixin {
   final int skill6;
 
   @FoxyFieldMeaning.conditional(
-    '所需技能等级 7',
+    FoxyDefaults.metadataLockSkill7,
     dependsOn: ['type7', 'index7'],
     branches: LockFieldSemantics.skill,
   )

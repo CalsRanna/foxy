@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'game_object_template_addon_entity.g.dart';
@@ -8,7 +9,7 @@ part 'game_object_template_addon_entity.g.dart';
 class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '游戏对象模板',
+    FoxyDefaults.metadataMenuGameObjectTemplateTitle,
     table: 'gameobject_template',
     column: 'entry',
   )
@@ -17,7 +18,7 @@ class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '阵营模板',
+    FoxyDefaults.metadataMenuDbcFactionTemplateTitle,
     table: 'foxy.dbc_faction_template',
     column: 'ID',
   )
@@ -26,7 +27,7 @@ class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '游戏对象标志位',
+    FoxyDefaults.metadataGameObjectTemplateAddonFlags,
     flags: GameObjectConstants.gameObjectFlagItems,
   )
   @FoxyFullField('flags')

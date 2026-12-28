@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_template_resistance_entity.g.dart';
@@ -10,13 +11,17 @@ part 'creature_template_resistance_entity.g.dart';
 class CreatureTemplateResistanceEntity
     with _CreatureTemplateResistanceEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('CreatureID', key: true)
   final int creatureID;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '抗性类型',
+    FoxyDefaults.metadataCreatureTemplateResistanceSchool,
     values: CreatureEnums.resistanceSchoolOptions,
   )
   @FoxyFullField('School', key: true)

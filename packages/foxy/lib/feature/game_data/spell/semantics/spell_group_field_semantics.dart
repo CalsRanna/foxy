@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Conditional semantics for `spell_group.spell_id`.
 ///
@@ -9,18 +10,21 @@ abstract final class SpellGroupFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '正数：法术成员',
+        label: FoxyDefaults
+            .metadataSpellGroupFieldSemanticsPositiveMembersOfTheMagicArts,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '法术',
+          label: FoxyDefaults.metadataMenuSpellTitle,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '负数：嵌套子组',
+        label: FoxyDefaults
+            .metadataSpellGroupFieldSemanticsNegativeEmbeddedSubgroups,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '子法术组',
+          label:
+              FoxyDefaults.metadataSpellGroupFieldSemanticsSubTechnologyGroup,
           reference: ColumnReference(table: 'spell_group', column: 'id'),
         ),
       ),

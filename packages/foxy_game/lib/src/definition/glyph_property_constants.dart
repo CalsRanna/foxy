@@ -1,3 +1,5 @@
+import 'package:foxy_game/game_defaults.dart';
+
 abstract final class GlyphPropertyConstants {
   /// GlyphProperties.dbc `GlyphSlotFlags` values for client 3.3.5a.
   ///
@@ -6,8 +8,10 @@ abstract final class GlyphPropertyConstants {
   /// 0 = major glyph, 1 = minor glyph. The glyph frame also renders a socket
   /// as major when TypeFlags + 1 == 1 (GLYPHTYPE_MAJOR), minor when == 2.
   static const glyphPropertySlotTypeOptions = <int, String>{
-    0: '大型雕文',
-    1: '小型雕文',
+    0: GameDefaults
+        .definitionsGlyphPropertyConstantsGlyphPropertySlotTypeOptionsValue0,
+    1: GameDefaults
+        .definitionsGlyphPropertyConstantsGlyphPropertySlotTypeOptionsValue1,
   };
 
   static const applyGlyphSpellEffect = 74;

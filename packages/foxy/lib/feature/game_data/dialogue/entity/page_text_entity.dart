@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'page_text_entity.g.dart';
 
@@ -15,7 +16,11 @@ class PageTextEntity with _PageTextEntityMixin {
   final String text;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('下一页', table: 'page_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataPageTextNextPageId,
+    table: 'page_text',
+    column: 'ID',
+  )
   @FoxyFullField('NextPageID')
   final int nextPageId;
 

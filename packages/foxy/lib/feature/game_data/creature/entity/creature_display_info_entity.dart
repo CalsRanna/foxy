@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'creature_display_info_entity.g.dart';
 
@@ -14,7 +15,7 @@ class CreatureDisplayInfoEntity with _CreatureDisplayInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '模型',
+    FoxyDefaults.metadataCreatureDisplayInfoModelId,
     table: 'foxy.dbc_creature_model_data',
     column: 'ID',
   )

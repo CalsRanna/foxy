@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 abstract final class PlayerCreateInfoActionFieldSemantics {
@@ -12,11 +13,11 @@ abstract final class PlayerCreateInfoActionFieldSemantics {
           when: [ColumnSemanticCondition.equals(type, entry.key)],
           semantics: switch (entry.key) {
             0 => const ColumnSemantics.reference(
-              label: '法术',
+              label: FoxyDefaults.metadataMenuSpellTitle,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             128 => const ColumnSemantics.reference(
-              label: '物品',
+              label: FoxyDefaults.metadataCreatureQuestItemItemId,
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',

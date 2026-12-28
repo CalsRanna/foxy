@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'spell_bonus_data_entity.g.dart';
 
@@ -8,38 +9,42 @@ part 'spell_bonus_data_entity.g.dart';
 @FoxyFullEntity()
 class SpellBonusDataEntity with _SpellBonusDataEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('entry', key: true)
   final int entry;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '直接法强加成',
-    description: '直接伤害/治疗的法术强度加成系数；-1 表示禁用默认法强加成，0 表示走核心默认公式，正数按倍率覆盖。',
+    FoxyDefaults.metadataSpellBonusDataDirectBonus,
+    description: FoxyDefaults.metadataSpellBonusDataDirectBonusDescription,
   )
   @FoxyFullField('direct_bonus')
   final double directBonus;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '周期法强加成',
-    description: 'DoT/HoT 每跳的法术强度加成系数；-1 禁用默认加成，0 走核心默认公式，正数按倍率覆盖。',
+    FoxyDefaults.metadataSpellBonusDataDotBonus,
+    description: FoxyDefaults.metadataSpellBonusDataDotBonusDescription,
   )
   @FoxyFullField('dot_bonus')
   final double dotBonus;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '直接攻强加成',
-    description: '直接伤害/治疗的攻击强度加成系数；-1 禁用默认加成，0 走核心默认公式，正数按倍率覆盖。',
+    FoxyDefaults.metadataSpellBonusDataApBonus,
+    description: FoxyDefaults.metadataSpellBonusDataApBonusDescription,
   )
   @FoxyFullField('ap_bonus')
   final double apBonus;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '周期攻强加成',
-    description: 'DoT/HoT 每跳的攻击强度加成系数；-1 禁用默认加成，0 走核心默认公式，正数按倍率覆盖。',
+    FoxyDefaults.metadataSpellBonusDataApDotBonus,
+    description: FoxyDefaults.metadataSpellBonusDataApDotBonusDescription,
   )
   @FoxyFullField('ap_dot_bonus')
   final double apDotBonus;

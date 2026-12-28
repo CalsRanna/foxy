@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_event_prerequisite_entity.g.dart';
 
@@ -8,12 +9,20 @@ part 'game_event_prerequisite_entity.g.dart';
 @FoxyFullEntity(table: 'game_event_prerequisite')
 class GameEventPrerequisiteEntity with _GameEventPrerequisiteEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGameEventTitle,
+    table: 'game_event',
+    column: 'eventEntry',
+  )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('前置事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataGameEventPrerequisitePrerequisiteEvent,
+    table: 'game_event',
+    column: 'eventEntry',
+  )
   @FoxyFullField('prerequisite_event', key: true)
   final int prerequisiteEvent;
 

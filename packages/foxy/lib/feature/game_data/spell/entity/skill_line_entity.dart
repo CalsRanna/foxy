@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'skill_line_entity.g.dart';
 
@@ -16,7 +17,7 @@ class SkillLineEntity with _SkillLineEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '技能分类',
+    FoxyDefaults.metadataSkillLineCategoryId,
     table: 'foxy.dbc_skill_line_category',
     column: 'ID',
   )
@@ -24,7 +25,7 @@ class SkillLineEntity with _SkillLineEntityMixin {
   final int categoryId;
 
   @FoxyFieldMeaning.reference(
-    '技能花费',
+    FoxyDefaults.metadataSkillLineSkillCostsId,
     table: 'foxy.dbc_skill_costs_data',
     column: 'ID',
   )
@@ -134,7 +135,7 @@ class SkillLineEntity with _SkillLineEntityMixin {
   final int descriptionLangFlags;
 
   @FoxyFieldMeaning.reference(
-    '技能图标',
+    FoxyDefaults.metadataSkillLineSpellIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'item_enchantment_template_entity.g.dart';
 
@@ -29,16 +30,16 @@ class ItemEnchantmentTemplateEntity with _ItemEnchantmentTemplateEntityMixin {
   // whether the owning item uses RandomProperty or RandomSuffix.
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '随机附魔编号',
-    description: '根据所属物品绑定方式分别对应 ItemRandomProperties.dbc（随机属性）或 ItemRandomSuffix.dbc（随机后缀）的 ID。',
+    FoxyDefaults.metadataItemEnchantmentTemplateEnch,
+    description: FoxyDefaults.metadataItemEnchantmentTemplateEnchDescription,
   )
   @FoxyFullField('ench', key: true)
   final int ench;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '出现权重',
-    description: '该随机属性/后缀在同 entry 下的抽中权重百分比；同一模板下所有行的权重之和通常设为 100。',
+    FoxyDefaults.metadataItemEnchantmentTemplateChance,
+    description: FoxyDefaults.metadataItemEnchantmentTemplateChanceDescription,
   )
   @FoxyFullField('chance')
   final double chance;
@@ -74,10 +75,14 @@ extension BriefItemEnchantmentTemplateEntityDisplay
   }
 
   String get referenceKindLabel => switch (referenceKind) {
-    ItemEnchantmentReferenceKind.randomProperty => '随机属性',
-    ItemEnchantmentReferenceKind.randomSuffix => '随机后缀',
-    ItemEnchantmentReferenceKind.conflict => '冲突',
-    ItemEnchantmentReferenceKind.unbound => '未绑定',
+    ItemEnchantmentReferenceKind.randomProperty =>
+      FoxyDefaults.metadataMenuItemRandomPropertiesTitle,
+    ItemEnchantmentReferenceKind.randomSuffix =>
+      FoxyDefaults.metadataMenuItemRandomSuffixTitle,
+    ItemEnchantmentReferenceKind.conflict =>
+      FoxyDefaults.metadataItemEnchantmentTemplateConflict,
+    ItemEnchantmentReferenceKind.unbound =>
+      FoxyDefaults.metadataItemEnchantmentTemplateUnbound,
   };
 
   String get _ambiguousName {

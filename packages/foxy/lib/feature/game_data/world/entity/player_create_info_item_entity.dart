@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'player_create_info_item_entity.g.dart';
@@ -12,7 +13,7 @@ part 'player_create_info_item_entity.g.dart';
 class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '种族',
+    FoxyDefaults.metadataPlayerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerCreateItemRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -20,14 +21,18 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '职业',
+    FoxyDefaults.metadataPlayerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerCreateItemClassOptions,
   )
   @FoxyFullField('class', key: true)
   final int class_;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestItemItemId,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('itemid', key: true)
   final int itemId;
 

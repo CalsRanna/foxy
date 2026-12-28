@@ -9,8 +9,14 @@ class FlagItem {
   /// Lists the labels for the bits set in [mask], such as `Human, Orc`.
   ///
   /// Falls back to the numeric mask when none of [flags] match.
-  static String maskLabel(int mask, List<FlagItem> flags) {
-    final names = flags.where((f) => (mask & f.value) != 0).map((f) => f.label);
+  static String maskLabel(
+    int mask,
+    List<FlagItem> flags, {
+    String Function(String)? translate,
+  }) {
+    final names = flags
+        .where((f) => (mask & f.value) != 0)
+        .map((f) => translate?.call(f.label) ?? f.label);
     return names.isEmpty ? mask.toString() : names.join(', ');
   }
 }

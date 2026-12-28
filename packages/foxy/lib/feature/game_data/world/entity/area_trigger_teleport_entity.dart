@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'area_trigger_teleport_entity.g.dart';
 
@@ -6,14 +7,22 @@ part 'area_trigger_teleport_entity.g.dart';
 @FoxyFullEntity(table: 'areatrigger_teleport')
 class AreaTriggerTeleportEntity with _AreaTriggerTeleportEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('触发器', table: 'areatrigger', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataAreaTriggerQuestId,
+    table: 'areatrigger',
+    column: 'entry',
+  )
   @FoxyFullField('ID', key: true)
   final int id;
 
   @FoxyFullField('Name')
   final String? name;
 
-  @FoxyFieldMeaning.reference('目标地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataAreaTriggerTeleportTargetMap,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('target_map')
   final int targetMap;
 
@@ -27,8 +36,9 @@ class AreaTriggerTeleportEntity with _AreaTriggerTeleportEntityMixin {
   final double targetPositionZ;
 
   @FoxyFieldMeaning.number(
-    '目标朝向',
-    description: '传送落地后的面朝方向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
+    FoxyDefaults.metadataSmartScriptTargetO,
+    description:
+        FoxyDefaults.metadataAreaTriggerTeleportTargetOrientationDescription,
   )
   @FoxyFullField('target_orientation')
   final double targetOrientation;

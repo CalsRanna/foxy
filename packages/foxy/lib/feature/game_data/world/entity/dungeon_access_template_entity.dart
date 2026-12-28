@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'dungeon_access_template_entity.g.dart';
@@ -12,32 +13,43 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('副本地图', table: 'instance_template', column: 'map')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDungeonAccessTemplateMapId,
+    table: 'instance_template',
+    column: 'map',
+  )
   @FoxyFullField('map_id')
   final int? mapId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '难度',
+    FoxyDefaults.metadataDungeonAccessTemplateDifficulty,
     values: ConditionValueConfig.conditionDifficultyOptions,
   )
   @FoxyFullField('difficulty')
   final int difficulty;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.number('最低等级', description: '进入该副本难度所需的最低角色等级；留空表示不限制最低等级。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataActivityLogPresentationMinLevel,
+    description: FoxyDefaults.metadataDungeonAccessTemplateMinLevelDescription,
+  )
   @FoxyFullField('min_level')
   final int? minLevel;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.number('最高等级', description: '允许进入该副本难度的最高角色等级；留空表示不限制最高等级。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataActivityLogPresentationMaxLevel,
+    description: FoxyDefaults.metadataDungeonAccessTemplateMaxLevelDescription,
+  )
   @FoxyFullField('max_level')
   final int? maxLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '最低平均装等',
-    description: '进入该副本所需的最低平均装备等级（主要影响随机副本排本与准入校验）；留空表示不限制。',
+    FoxyDefaults.metadataDungeonAccessTemplateMinAvgItemLevel,
+    description:
+        FoxyDefaults.metadataDungeonAccessTemplateMinAvgItemLevelDescription,
   )
   @FoxyFullField('min_avg_item_level')
   final int? minAvgItemLevel;

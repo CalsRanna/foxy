@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'creature_template_model_entity.g.dart';
 
@@ -9,7 +10,7 @@ part 'creature_template_model_entity.g.dart';
 class CreatureTemplateModelEntity with _CreatureTemplateModelEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '生物模板',
+    FoxyDefaults.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -22,7 +23,7 @@ class CreatureTemplateModelEntity with _CreatureTemplateModelEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '生物显示',
+    FoxyDefaults.metadataCreatureTemplateModelCreatureDisplayID,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )

@@ -1,3 +1,5 @@
+import 'package:foxy_core/foxy_core.dart';
+
 /// A quest associated with a creature or gameobject as starter and/or ender.
 final class EntityQuestRelation {
   final int questId;
@@ -13,8 +15,12 @@ final class EntityQuestRelation {
   });
 
   String get roleLabel {
-    if (isStarter && isEnder) return '接取与交付';
-    if (isStarter) return '接取任务';
-    return '交付任务';
+    if (isStarter && isEnder) {
+      return FoxyDefaults.metadataEntityQuestRelationReceivingAndDelivery;
+    }
+    if (isStarter) {
+      return FoxyDefaults.metadataEntityQuestRelationOtherOrganiser;
+    }
+    return FoxyDefaults.metadataEntityQuestRelationDeliveryOfTasks;
   }
 }

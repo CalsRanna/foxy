@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'skill_line_ability_entity.g.dart';
@@ -17,38 +18,46 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('技能线', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSkillLineTitle,
+    table: 'foxy.dbc_skill_line',
+    column: 'ID',
+  )
   @FoxyFullField('SkillLine', key: true)
   final int skillLine;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('Spell')
   final int spell;
 
   @FoxyFieldMeaning.flags(
-    '种族掩码',
+    FoxyDefaults.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('RaceMask')
   final int raceMask;
 
   @FoxyFieldMeaning.flags(
-    '职业掩码',
+    FoxyDefaults.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ClassMask')
   final int classMask;
 
   @FoxyFieldMeaning.flags(
-    '排除种族',
+    FoxyDefaults.metadataSkillLineAbilityExcludeRace,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ExcludeRace')
   final int excludeRace;
 
   @FoxyFieldMeaning.flags(
-    '排除职业',
+    FoxyDefaults.metadataSkillLineAbilityExcludeClass,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ExcludeClass')
@@ -58,13 +67,17 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
   @FoxyFullField('MinSkillLineRank')
   final int minSkillLineRank;
 
-  @FoxyFieldMeaning.reference('替代法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataSkillLineAbilitySupercededBySpell,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SupercededBySpell')
   final int supercededBySpell;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '学习方式',
+    FoxyDefaults.metadataSkillLineAbilityAcquireMethod,
     values: SkillLineConstants.skillAcquireMethodOptions,
   )
   @FoxyFullField('AcquireMethod')

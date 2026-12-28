@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'area_trigger_tavern_entity.g.dart';
@@ -7,7 +8,11 @@ part 'area_trigger_tavern_entity.g.dart';
 @FoxyFullEntity(table: 'areatrigger_tavern')
 class AreaTriggerTavernEntity with _AreaTriggerTavernEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('触发器', table: 'areatrigger', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataAreaTriggerQuestId,
+    table: 'areatrigger',
+    column: 'entry',
+  )
   @FoxyFullField('id', key: true)
   final int id;
 
@@ -15,7 +20,7 @@ class AreaTriggerTavernEntity with _AreaTriggerTavernEntityMixin {
   final String? name;
 
   @FoxyFieldMeaning.enumValues(
-    '适用阵营',
+    FoxyDefaults.metadataAreaTriggerTavernFaction,
     values: AreaTableConstants.areaTeamOptions,
   )
   @FoxyFullField('faction')

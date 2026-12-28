@@ -1,266 +1,524 @@
 // AzerothCore master@a0b6553b5b83771e5a4a59bf3b68e76c6ce90826
 
+import 'package:foxy_game/game_defaults.dart';
+
 abstract final class ConditionErrorTypes {
   static const conditionErrorTypeOptions = <int, String>{
-    0: '无',
-    1: '战斗中无法使用（AFFECTING_COMBAT）',
-    2: '生命值已满（ALREADY_AT_FULL_HEALTH）',
-    3: '法力值已满（ALREADY_AT_FULL_MANA）',
-    4: '资源已满（ALREADY_AT_FULL_POWER）',
-    5: '目标正在被驯服（ALREADY_BEING_TAMED）',
-    6: '已有被魅惑的目标（ALREADY_HAVE_CHARM）',
-    7: '已有召唤物（ALREADY_HAVE_SUMMON）',
-    8: '已经打开（ALREADY_OPEN）',
-    9: '已有更强的光环效果（AURA_BOUNCED）',
-    10: '自动追踪中断（AUTOTRACK_INTERRUPTED）',
-    11: '隐式目标无效（BAD_IMPLICIT_TARGETS）',
-    12: '目标无效（BAD_TARGETS）',
-    13: '目标无法被魅惑（CANT_BE_CHARMED）',
-    14: '物品无法分解（CANT_BE_DISENCHANTED）',
-    15: '附魔技能不足，无法分解（CANT_BE_DISENCHANTED_SKILL）',
-    16: '物品无法研磨（CANT_BE_MILLED）',
-    17: '物品无法选矿（CANT_BE_PROSPECTED）',
-    18: '无法对他人已标记的目标施法（CANT_CAST_ON_TAPPED）',
-    19: '隐形时无法决斗（CANT_DUEL_WHILE_INVISIBLE）',
-    20: '潜行时无法决斗（CANT_DUEL_WHILE_STEALTHED）',
-    21: '无法潜行（CANT_STEALTH）',
-    22: '施法者的光环状态不符（CASTER_AURASTATE）',
-    23: '施法者已死亡（CASTER_DEAD）',
-    24: '施法者已被魅惑（CHARMED）',
-    25: '宝箱正在使用中（CHEST_IN_USE）',
-    26: '施法者处于迷惑状态（CONFUSED）',
-    27: '不显示错误提示（DONT_REPORT）',
-    28: '未装备所需物品（EQUIPPED_ITEM）',
-    29: '装备的物品类别不符（EQUIPPED_ITEM_CLASS）',
-    30: '主手物品类别不符（EQUIPPED_ITEM_CLASS_MAINHAND）',
-    31: '副手物品类别不符（EQUIPPED_ITEM_CLASS_OFFHAND）',
-    32: '施法出错（ERROR）',
-    33: '法术失效（FIZZLE）',
-    34: '施法者正在逃跑（FLEEING）',
-    35: '食物等级过低（FOOD_LOWLEVEL）',
-    36: '目标等级过高（HIGHLEVEL）',
-    37: '已经吃饱（HUNGER_SATIATED）',
-    38: '目标免疫（IMMUNE）',
-    39: '所在区域不符（INCORRECT_AREA）',
-    40: '施法被打断（INTERRUPTED）',
-    41: '施法因战斗中断（INTERRUPTED_COMBAT）',
-    42: '物品已附魔（ITEM_ALREADY_ENCHANTED）',
-    43: '物品已消失（ITEM_GONE）',
-    44: '未找到物品（ITEM_NOT_FOUND）',
-    45: '物品尚未就绪（ITEM_NOT_READY）',
-    46: '未达到等级要求（LEVEL_REQUIREMENT）',
-    47: '视线受阻（LINE_OF_SIGHT）',
-    48: '目标等级过低（LOWLEVEL）',
-    49: '施法者的技能等级过低（LOW_CASTLEVEL）',
-    50: '主手未装备武器（MAINHAND_EMPTY）',
-    51: '移动中无法施法（MOVING）',
-    52: '需要弹药（NEED_AMMO）',
-    53: '需要弹药袋（NEED_AMMO_POUCH）',
-    54: '需要特殊弹药（NEED_EXOTIC_AMMO）',
-    55: '所需物品数量不足（NEED_MORE_ITEMS）',
-    56: '没有可达路径（NOPATH）',
-    57: '必须位于目标背后（NOT_BEHIND）',
-    58: '此处无法钓鱼（NOT_FISHABLE）',
-    59: '飞行中无法使用（NOT_FLYING）',
-    60: '此处无法使用（NOT_HERE）',
-    61: '必须位于目标前方（NOT_INFRONT）',
-    62: '无法控制角色（NOT_IN_CONTROL）',
-    63: '尚未学会该法术（NOT_KNOWN）',
-    64: '骑乘时无法使用（NOT_MOUNTED）',
-    65: '沿飞行路线旅行时无法使用（NOT_ON_TAXI）',
-    66: '乘坐交通工具时无法使用（NOT_ON_TRANSPORT）',
-    67: '法术尚未就绪（NOT_READY）',
-    68: '变形时无法使用（NOT_SHAPESHIFT）',
-    69: '必须站立（NOT_STANDING）',
-    70: '物品无法交易（NOT_TRADEABLE）',
-    71: '未在交易中（NOT_TRADING）',
-    72: '必须拔出武器（NOT_UNSHEATHED）',
-    73: '幽灵状态下无法使用（NOT_WHILE_GHOST）',
-    74: '拾取物品时无法使用（NOT_WHILE_LOOTING）',
-    75: '弹药已耗尽（NO_AMMO）',
-    76: '充能次数已用尽（NO_CHARGES_REMAIN）',
-    77: '尚未选择勇士（NO_CHAMPION）',
-    78: '没有连击点（NO_COMBO_POINTS）',
-    79: '此处禁止决斗（NO_DUELING）',
-    80: '耐力不足（NO_ENDURANCE）',
-    81: '此处没有鱼（NO_FISH）',
-    82: '变形时无法使用物品（NO_ITEMS_WHILE_SHAPESHIFTED）',
-    83: '此处禁止骑乘（NO_MOUNTS_ALLOWED）',
-    84: '没有宠物（NO_PET）',
-    85: '资源不足（NO_POWER）',
-    86: '没有可驱散的效果（NOTHING_TO_DISPEL）',
-    87: '没有可偷取的法术（NOTHING_TO_STEAL）',
-    88: '只能在水面以上使用（ONLY_ABOVEWATER）',
-    89: '只能在白天使用（ONLY_DAYTIME）',
-    90: '只能在室内使用（ONLY_INDOORS）',
-    91: '只能在骑乘时使用（ONLY_MOUNTED）',
-    92: '只能在夜间使用（ONLY_NIGHTTIME）',
-    93: '只能在室外使用（ONLY_OUTDOORS）',
-    94: '必须处于指定形态（ONLY_SHAPESHIFT）',
-    95: '只能在潜行时使用（ONLY_STEALTHED）',
-    96: '只能在水下使用（ONLY_UNDERWATER）',
-    97: '超出施法范围（OUT_OF_RANGE）',
-    98: '施法者处于平静状态（PACIFIED）',
-    99: '施法者被附身（POSSESSED）',
-    100: '缺少施法材料（REAGENTS）',
-    101: '需要在指定区域使用（REQUIRES_AREA）',
-    102: '需要法术焦点（REQUIRES_SPELL_FOCUS）',
-    103: '施法者被定身（ROOTED）',
-    104: '施法者被沉默（SILENCED）',
-    105: '正在施放其他法术（SPELL_IN_PROGRESS）',
-    106: '已学会该法术（SPELL_LEARNED）',
-    107: '法术不可用（SPELL_UNAVAILABLE）',
-    108: '施法者处于昏迷状态（STUNNED）',
-    109: '目标已死亡（TARGETS_DEAD）',
-    110: '目标已卷入战斗（TARGET_AFFECTING_COMBAT）',
-    111: '目标的光环状态不符（TARGET_AURASTATE）',
-    112: '目标正在决斗（TARGET_DUELING）',
-    113: '目标是敌方单位（TARGET_ENEMY）',
-    114: '目标已被激怒（TARGET_ENRAGED）',
-    115: '目标是友方单位（TARGET_FRIENDLY）',
-    116: '目标处于战斗中（TARGET_IN_COMBAT）',
-    117: '目标是玩家（TARGET_IS_PLAYER）',
-    118: '目标由玩家控制（TARGET_IS_PLAYER_CONTROLLED）',
-    119: '目标尚未死亡（TARGET_NOT_DEAD）',
-    120: '目标不在队伍中（TARGET_NOT_IN_PARTY）',
-    121: '目标的战利品尚未拾取完（TARGET_NOT_LOOTED）',
-    122: '目标不是玩家（TARGET_NOT_PLAYER）',
-    123: '目标身上无物可偷（TARGET_NO_POCKETS）',
-    124: '目标没有武器（TARGET_NO_WEAPONS）',
-    125: '目标没有远程武器（TARGET_NO_RANGED_WEAPONS）',
-    126: '无法对目标剥皮（TARGET_UNSKINNABLE）',
-    127: '已经解渴（THIRST_SATIATED）',
-    128: '距离过近（TOO_CLOSE）',
-    129: '持有的同类物品过多（TOO_MANY_OF_ITEM）',
-    130: '缺少指定类别的图腾（TOTEM_CATEGORY）',
-    131: '缺少图腾（TOTEMS）',
-    132: '请重试（TRY_AGAIN）',
-    133: '目标不在身后（UNIT_NOT_BEHIND）',
-    134: '目标不在前方（UNIT_NOT_INFRONT）',
-    135: '宠物食物类型不符（WRONG_PET_FOOD）',
-    136: '疲劳时无法使用（NOT_WHILE_FATIGUED）',
-    137: '目标不在副本中（TARGET_NOT_IN_INSTANCE）',
-    138: '交易时无法使用（NOT_WHILE_TRADING）',
-    139: '目标不在团队中（TARGET_NOT_IN_RAID）',
-    140: '目标处于自由混战状态（TARGET_FREEFORALL）',
-    141: '附近没有可食用的尸体（NO_EDIBLE_CORPSES）',
-    142: '只能在战场中使用（ONLY_BATTLEGROUNDS）',
-    143: '目标不是幽灵（TARGET_NOT_GHOST）',
-    144: '当前变形状态下无法使用（TRANSFORM_UNUSABLE）',
-    145: '天气条件不符（WRONG_WEATHER）',
-    146: '处于伤害免疫状态（DAMAGE_IMMUNE）',
-    147: '受法术机制限制，无法施法（PREVENTED_BY_MECHANIC）',
-    148: '游戏时间受限（PLAY_TIME）',
-    149: '声望不足（REPUTATION）',
-    150: '未达到最低技能要求（MIN_SKILL）',
-    151: '竞技场中无法使用（NOT_IN_ARENA）',
-    152: '无法对变形的目标使用（NOT_ON_SHAPESHIFT）',
-    153: '无法对潜行的目标使用（NOT_ON_STEALTHED）',
-    154: '无法对免疫伤害的目标使用（NOT_ON_DAMAGE_IMMUNE）',
-    155: '无法对骑乘中的目标使用（NOT_ON_MOUNTED）',
-    156: '水太浅（TOO_SHALLOW）',
-    157: '目标不在庇护所内（TARGET_NOT_IN_SANCTUARY）',
-    158: '目标过于弱小（TARGET_IS_TRIVIAL）',
-    159: '无法对隐身或处于管理员模式的目标施法（BM_OR_INVISGOD）',
-    160: '需要高级骑术（EXPERT_RIDING_REQUIREMENT）',
-    161: '需要专家级骑术（ARTISAN_RIDING_REQUIREMENT）',
-    162: '暂离时无法使用（NOT_IDLE）',
-    163: '处于不活跃状态时无法使用（NOT_INACTIVE）',
-    164: '游戏时间已进入疲劳阶段（PARTIAL_PLAYTIME）',
-    165: '游戏时间已用尽（NO_PLAYTIME）',
-    166: '战场中无法使用（NOT_IN_BATTLEGROUND）',
-    167: '团队副本中无法使用（NOT_IN_RAID_INSTANCE）',
-    168: '只能在竞技场中使用（ONLY_IN_ARENA）',
-    169: '目标已绑定其他团队副本进度（TARGET_LOCKED_TO_RAID_INSTANCE）',
-    170: '物品已有使用效果，无法添加同类附魔（ON_USE_ENCHANT）',
-    171: '在地面上无法使用（NOT_ON_GROUND）',
-    172: '自定义错误（CUSTOM_ERROR）',
-    173: '现在无法执行此操作（CANT_DO_THAT_RIGHT_NOW）',
-    174: '物品插槽过多（TOO_MANY_SOCKETS）',
-    175: '雕文无效（INVALID_GLYPH）',
-    176: '已镶嵌相同的雕文（UNIQUE_GLYPH）',
-    177: '雕文槽尚未解锁（GLYPH_SOCKET_LOCKED）',
-    178: '没有有效目标（NO_VALID_TARGETS）',
-    179: '物品充能次数已满（ITEM_AT_MAX_CHARGES）',
-    180: '理发店内无法使用（NOT_IN_BARBERSHOP）',
-    181: '钓鱼技能等级过低（FISHING_TOO_LOW）',
-    182: '交易窗口中无法使用附魔道具（ITEM_ENCHANT_TRADE_WINDOW）',
-    183: '已有待确认的召唤请求（SUMMON_PENDING）',
-    184: '物品插槽数已达上限（MAX_SOCKETS）',
-    185: '宠物已可改名（PET_CAN_RENAME）',
-    186: '目标无法复活（TARGET_CANNOT_BE_RESURRECTED）',
-    187: '未知错误（UNKNOWN）',
+    0: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue0,
+    1: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue1,
+    2: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue2,
+    3: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue3,
+    4: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue4,
+    5: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue5,
+    6: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue6,
+    7: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue7,
+    8: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue8,
+    9: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue9,
+    10: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue10,
+    11: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue11,
+    12: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue12,
+    13: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue13,
+    14: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue14,
+    15: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue15,
+    16: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue16,
+    17: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue17,
+    18: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue18,
+    19: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue19,
+    20: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue20,
+    21: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue21,
+    22: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue22,
+    23: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue23,
+    24: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue24,
+    25: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue25,
+    26: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue26,
+    27: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue27,
+    28: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue28,
+    29: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue29,
+    30: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue30,
+    31: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue31,
+    32: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue32,
+    33: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue33,
+    34: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue34,
+    35: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue35,
+    36: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue36,
+    37: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue37,
+    38: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue38,
+    39: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue39,
+    40: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue40,
+    41: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue41,
+    42: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue42,
+    43: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue43,
+    44: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue44,
+    45: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue45,
+    46: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue46,
+    47: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue47,
+    48: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue48,
+    49: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue49,
+    50: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue50,
+    51: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue51,
+    52: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue52,
+    53: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue53,
+    54: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue54,
+    55: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue55,
+    56: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue56,
+    57: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue57,
+    58: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue58,
+    59: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue59,
+    60: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue60,
+    61: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue61,
+    62: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue62,
+    63: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue63,
+    64: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue64,
+    65: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue65,
+    66: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue66,
+    67: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue67,
+    68: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue68,
+    69: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue69,
+    70: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue70,
+    71: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue71,
+    72: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue72,
+    73: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue73,
+    74: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue74,
+    75: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue75,
+    76: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue76,
+    77: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue77,
+    78: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue78,
+    79: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue79,
+    80: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue80,
+    81: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue81,
+    82: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue82,
+    83: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue83,
+    84: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue84,
+    85: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue85,
+    86: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue86,
+    87: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue87,
+    88: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue88,
+    89: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue89,
+    90: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue90,
+    91: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue91,
+    92: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue92,
+    93: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue93,
+    94: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue94,
+    95: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue95,
+    96: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue96,
+    97: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue97,
+    98: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue98,
+    99: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue99,
+    100: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue100,
+    101: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue101,
+    102: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue102,
+    103: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue103,
+    104: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue104,
+    105: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue105,
+    106: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue106,
+    107: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue107,
+    108: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue108,
+    109: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue109,
+    110: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue110,
+    111: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue111,
+    112: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue112,
+    113: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue113,
+    114: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue114,
+    115: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue115,
+    116: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue116,
+    117: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue117,
+    118: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue118,
+    119: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue119,
+    120: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue120,
+    121: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue121,
+    122: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue122,
+    123: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue123,
+    124: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue124,
+    125: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue125,
+    126: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue126,
+    127: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue127,
+    128: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue128,
+    129: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue129,
+    130: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue130,
+    131: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue131,
+    132: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue132,
+    133: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue133,
+    134: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue134,
+    135: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue135,
+    136: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue136,
+    137: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue137,
+    138: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue138,
+    139: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue139,
+    140: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue140,
+    141: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue141,
+    142: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue142,
+    143: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue143,
+    144: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue144,
+    145: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue145,
+    146: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue146,
+    147: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue147,
+    148: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue148,
+    149: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue149,
+    150: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue150,
+    151: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue151,
+    152: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue152,
+    153: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue153,
+    154: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue154,
+    155: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue155,
+    156: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue156,
+    157: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue157,
+    158: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue158,
+    159: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue159,
+    160: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue160,
+    161: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue161,
+    162: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue162,
+    163: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue163,
+    164: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue164,
+    165: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue165,
+    166: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue166,
+    167: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue167,
+    168: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue168,
+    169: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue169,
+    170: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue170,
+    171: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue171,
+    172: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue172,
+    173: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue173,
+    174: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue174,
+    175: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue175,
+    176: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue176,
+    177: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue177,
+    178: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue178,
+    179: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue179,
+    180: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue180,
+    181: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue181,
+    182: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue182,
+    183: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue183,
+    184: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue184,
+    185: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue185,
+    186: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue186,
+    187: GameDefaults
+        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue187,
   };
 
   static const conditionCustomErrorOptions = <int, String>{
-    0: '无（NONE）',
-    1: '自定义消息（CUSTOM_MSG）',
-    2: '亚历克斯弄坏了任务（ALEX_BROKE_QUEST）',
-    3: '必须选中尚未获救的暮冬城平民（NEED_HELPLESS_VILLAGER）',
-    4: '需要伪装成战歌兽人（NEED_WARSONG_DISGUISE）',
-    5: '需要靠近天灾战车才能放下工兵（REQUIRES_PLAGUE_WAGON）',
-    6: '无法选中队伍外的友方单位（CANT_TARGET_FRIENDLY_NONPARTY）',
-    7: '必须选中虚弱的冰冷树妖（NEED_CHILL_NYMPH）',
-    8: '只能在圣城恩基拉使用（MUST_BE_IN_ENKILAH）',
-    9: '需要尸尘（REQUIRES_CORPSE_DUST）',
-    10: '暂时无法再次召唤石像鬼（CANT_SUMMON_GARGOYLE）',
-    11: '未选中人型生物尸体时需要尸尘（NEED_CORPSE_DUST_IF_NO_TARGET）',
-    12: '只能放置在裂角附近（MUST_BE_AT_SHATTERHORN）',
-    13: '必须选中始祖龙卵（MUST_TARGET_PROTO_DRAKE_EGG）',
-    14: '需要靠近有标记的树（MUST_BE_CLOSE_TO_TREE）',
-    15: '必须选中峡湾火鸡（MUST_TARGET_TURKEY）',
-    16: '必须选中峡湾隼（MUST_TARGET_HAWK）',
-    17: '离浮标太远（TOO_FAR_FROM_BOUY）',
-    18: '需要靠近浮油（MUST_BE_CLOSE_TO_OIL_SLICK）',
-    19: '需要靠近浮标（MUST_BE_CLOSE_TO_BOUY）',
-    20: '只能在指定区域召唤龙眠征服者（WYRMREST_VANQUISHER）',
-    21: '必须选中冷心冰虫幼体（MUST_TARGET_ICE_HEART_JORMUNGAR）',
-    22: '需要靠近塌陷坑才能使用地图（MUST_BE_CLOSE_TO_SINKHOLE）',
-    23: '只能对哈罗德·兰恩发动兽群奔袭（REQUIRES_HAROLD_LANE）',
-    24: '只能对血孢平原或迦莫斯的猛犸人使用（REQUIRES_GAMMOTH_MAGNATAUR）',
-    25: '必须位于奈萨里奥之喉深处的复活室（MUST_BE_IN_RESURRECTION_CHAMBER）',
-    26: '此处无法召唤暮冬城狮鹫（CANT_CALL_WINTERGARDE_HERE）',
-    27: '必须瞄准幸运的威尔海姆（MUST_TARGET_WILHELM）',
-    28: '生命值不足（NOT_ENOUGH_HEALTH）',
-    29: '附近没有可用的尸体（NO_NEARBY_CORPSES）',
-    30: '已制造足够多的食尸鬼（TOO_MANY_GHOULS）',
-    31: '需要远离崩裂碎片（GO_FURTHER_FROM_SUNDERED_SHARD）',
-    32: '必须处于猎豹形态（MUST_BE_IN_CAT_FORM）',
-    33: '只有死亡骑士才能进入黑锋要塞（MUST_BE_DEATH_KNIGHT）',
-    34: '必须处于猎豹、熊或巨熊形态（MUST_BE_IN_FERAL_FORM）',
-    35: '需要靠近无助的暮冬城平民（MUST_BE_NEAR_HELPLESS_VILLAGER）',
-    36: '无法选中元素生物或机械单位的尸体（CANT_TARGET_ELEMENTAL_MECHANICAL）',
-    37: '需要先使用达拉然的传送水晶（MUST_HAVE_USED_DALARAN_CRYSTAL）',
-    38: '必须先扔出手中的生物（YOU_ALREADY_HOLD_SOMETHING）',
-    39: '手中没有可投掷的东西（YOU_DONT_HOLD_ANYTHING）',
-    40: '必须靠近风暴之子瓦杜兰至10码内（MUST_BE_CLOSE_TO_VALDURAN）',
-    41: '没有可放下的乘客（NO_PASSENGER）',
-    42: '无法建造更多攻城载具（CANT_BUILD_MORE_VEHICLES）',
-    43: '已搭载一名被俘的银色北伐军战士（ALREADY_CARRYING_CRUSADER）',
-    44: '被定身时无法执行（CANT_DO_WHILE_ROOTED）',
-    45: '需要选中附近的目标（REQUIRES_NEARBY_TARGET）',
-    46: '已无可发现的内容（NOTHING_TO_DISCOVER）',
-    47: '附近没有可唬骗的目标（NOT_ENOUGH_TARGETS）',
-    48: '铁符文构造体超出范围（CONSTRUCT_TOO_FAR）',
-    49: '需要宗师级工程学（REQUIRES_GRAND_MASTER_ENGINEER）',
-    50: '无法使用该坐骑（CANT_USE_THAT_MOUNT）',
-    51: '没有可弹射的乘客（NOONE_TO_EJECT）',
-    52: '目标必须与你绑定（TARGET_MUST_BE_BOUND）',
-    53: '目标必须是亡灵（TARGET_MUST_BE_UNDEAD）',
-    54: '未选中目标或目标距离过远（TARGET_TOO_FAR）',
-    55: '缺少施法材料：黑暗物质（MISSING_DARK_MATTER）',
-    56: '无法使用该物品（CANT_USE_THAT_ITEM）',
-    57: '被旋风困住时无法执行（CANT_DO_WHILE_CYCYLONED）',
-    58: '目标已有卷轴效果（TARGET_HAS_SCROLL）',
-    59: '毒性过强，解毒剂无效（POISON_TOO_STRONG）',
-    60: '必须装备骑枪（MUST_HAVE_LANCE_EQUIPPED）',
-    61: '需要靠近冬息湖中的仙子（MUST_BE_CLOSE_TO_MAIDEN）',
-    62: '已学完此书的全部内容（LEARNED_EVERYTHING）',
-    63: '宠物已死亡（PET_IS_DEAD）',
-    64: '范围内没有有效目标（NO_VALID_TARGETS）',
-    65: '仅限游戏管理员使用（GM_ONLY）',
-    66: '需要达到58级才能使用该传送门（REQUIRES_LEVEL_58）',
-    67: '荣誉点数已达上限（AT_HONOR_CAP）',
+    0: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue0,
+    1: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue1,
+    2: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue2,
+    3: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue3,
+    4: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue4,
+    5: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue5,
+    6: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue6,
+    7: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue7,
+    8: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue8,
+    9: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue9,
+    10: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue10,
+    11: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue11,
+    12: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue12,
+    13: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue13,
+    14: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue14,
+    15: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue15,
+    16: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue16,
+    17: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue17,
+    18: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue18,
+    19: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue19,
+    20: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue20,
+    21: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue21,
+    22: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue22,
+    23: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue23,
+    24: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue24,
+    25: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue25,
+    26: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue26,
+    27: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue27,
+    28: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue28,
+    29: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue29,
+    30: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue30,
+    31: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue31,
+    32: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue32,
+    33: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue33,
+    34: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue34,
+    35: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue35,
+    36: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue36,
+    37: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue37,
+    38: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue38,
+    39: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue39,
+    40: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue40,
+    41: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue41,
+    42: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue42,
+    43: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue43,
+    44: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue44,
+    45: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue45,
+    46: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue46,
+    47: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue47,
+    48: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue48,
+    49: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue49,
+    50: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue50,
+    51: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue51,
+    52: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue52,
+    53: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue53,
+    54: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue54,
+    55: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue55,
+    56: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue56,
+    57: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue57,
+    58: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue58,
+    59: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue59,
+    60: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue60,
+    61: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue61,
+    62: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue62,
+    63: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue63,
+    64: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue64,
+    65: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue65,
+    66: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue66,
+    67: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue67,
     68: '68',
     69: '69',
     70: '70',
@@ -268,31 +526,47 @@ abstract final class ConditionErrorTypes {
     72: '72',
     73: '73',
     74: '74',
-    75: '需要已激活的恶魔法阵（MUST_HAVE_DEMONIC_CIRCLE）',
-    76: '怒气已满（AT_MAX_RAGE）',
-    77: '需要工程学达到350点（REQUIRES_350_ENGINEERING）',
-    78: '灵魂属于巫妖王（SOUL_BELONGS_TO_LICH_KING）',
-    79: '侍从已有银色小马（ATTENDANT_HAS_PONY）',
+    75: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue75,
+    76: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue76,
+    77: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue77,
+    78: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue78,
+    79: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue79,
     80: '80',
     81: '81',
     82: '82',
-    83: '需要已激活的火焰图腾（MUST_HAVE_FIRE_TOTEM）',
-    84: '无法撕咬其他吸血鬼（CANT_TARGET_VAMPIRES）',
-    85: '宠物等级已与你相同（PET_ALREADY_AT_YOUR_LEVEL）',
-    86: '角色等级不足，无法使用该物品（MISSING_ITEM_REQUIREMENS）',
-    87: '畸变的憎恶数量过多（TOO_MANY_ABOMINATIONS）',
-    88: '普崔塞德教授已用尽所有药水（ALL_POTIONS_USED）',
+    83: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue83,
+    84: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue84,
+    85: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue85,
+    86: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue86,
+    87: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue87,
+    88: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue88,
     89: '89',
-    90: '需要达到65级（REQUIRES_LEVEL_65）',
+    90: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue90,
     91: '91',
     92: '92',
     93: '93',
     94: '94',
     95: '95',
-    96: '新兵人数已达上限（MAX_NUMBER_OF_RECRUITS）',
-    97: '志愿者人数已达上限（MAX_NUMBER_OF_VOLUNTEERS）',
-    98: '受霜之哀伤影响，无法复活（FROSTMOURNE_RENDERED_RESURRECT）',
-    99: '当前变形状态下无法骑乘（CANT_MOUNT_WITH_SHAPESHIFT）',
+    96: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue96,
+    97: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue97,
+    98: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue98,
+    99: GameDefaults
+        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue99,
   };
 }
 

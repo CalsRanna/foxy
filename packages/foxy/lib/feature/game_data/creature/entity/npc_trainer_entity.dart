@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'npc_trainer_entity.g.dart';
 
@@ -14,26 +15,34 @@ part 'npc_trainer_entity.g.dart';
 @FoxyFullEntity(table: 'trainer_spell')
 class NpcTrainerEntity with _NpcTrainerEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('训练师', table: 'trainer', column: 'Id')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuTrainerTitle,
+    table: 'trainer',
+    column: 'Id',
+  )
   @FoxyFullField('TrainerId', key: true)
   final int trainerId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SpellId', key: true)
   final int spellId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '学习费用',
-    description: '向训练师学习该法术所需的费用，单位为铜币（1 金 = 10000 铜）。',
+    FoxyDefaults.metadataNpcTrainerMoneyCost,
+    description: FoxyDefaults.metadataNpcTrainerMoneyCostDescription,
   )
   @FoxyFullField('MoneyCost')
   final int moneyCost;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '需要技能',
+    FoxyDefaults.metadataNpcTrainerReqSkillLine,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -43,15 +52,27 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   @FoxyFullField('ReqSkillRank')
   final int reqSkillRank;
 
-  @FoxyFieldMeaning.reference('需要法术1', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTrainerReqAbility1,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('ReqAbility1')
   final int reqAbility1;
 
-  @FoxyFieldMeaning.reference('需要法术2', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTrainerReqAbility2,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('ReqAbility2')
   final int reqAbility2;
 
-  @FoxyFieldMeaning.reference('需要法术3', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTrainerReqAbility3,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('ReqAbility3')
   final int reqAbility3;
 

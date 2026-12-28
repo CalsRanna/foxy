@@ -1,84 +1,123 @@
+import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
 import 'package:foxy_game/src/definition/integer_field_spec.dart';
 
 abstract final class GameObjectConstants {
   static const unusedGameObjectDataField =
-      IntegerNumberFieldSpec<GameObjectDataReference>('未使用');
+      IntegerNumberFieldSpec<GameObjectDataReference>(
+        GameDefaults.definitionsConditionValueConfigUnused,
+      );
 
   /// GameObjectData.h::GOState
-  static const stateOptions = <int, String>{0: '已激活', 1: '就绪', 2: '替代激活'};
+  static const stateOptions = <int, String>{
+    0: GameDefaults.definitionsGameObjectConstantsStateOptionsValue0,
+    1: GameDefaults.definitionsConditionValueConfigReady,
+    2: GameDefaults.definitionsGameObjectConstantsStateOptionsValue2,
+  };
 
   static const invisibilityTypeOptions = <int, String>{
-    0: '通用',
-    1: '未知 1',
-    2: '未知 2',
-    3: '陷阱',
-    4: '未知 4',
-    5: '未知 5',
-    6: '醉酒',
-    7: '未知 7',
-    8: '未知 8',
-    9: '未知 9',
-    10: '未知 10',
-    11: '未知 11',
+    0: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue0,
+    1: GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue2,
+    2: GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue4,
+    3: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue3,
+    4: GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue524288,
+    5: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue5,
+    6: GameDefaults.definitionsConditionValueConfigDrunk,
+    7: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue7,
+    8: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue8,
+    9: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue9,
+    10: GameDefaults
+        .definitionsGameObjectConstantsInvisibilityTypeOptionsValue10,
+    11: GameDefaults
+        .definitionsGameObjectConstantsInvisibilityTypeOptionsValue11,
   };
 
   /// `SharedDefines.h::GameobjectTypes`, 0..35 in 3.3.5a.
   static const gameObjectTypeOptions = <int, String>{
-    0: '门',
-    1: '按钮',
-    2: '任务发放者',
-    3: '宝箱',
-    4: '绑定者',
-    5: '通用',
-    6: '陷阱',
-    7: '椅子',
-    8: '法术焦点',
-    9: '文本',
-    10: '可交互机关（Goober）',
-    11: '运输装置',
-    12: '区域伤害',
-    13: '相机',
-    14: '地图对象',
-    15: '地图运输',
-    16: '决斗旗',
-    17: '钓鱼浮标',
-    18: '仪式',
-    19: '邮箱',
-    20: '保留类型',
-    21: '守卫岗哨',
-    22: '法术施放器',
-    23: '集合石',
-    24: '旗帜底座',
-    25: '钓鱼水域',
-    26: '掉落旗帜',
-    27: '小游戏',
-    28: '保留类型 2',
-    29: '占领点',
-    30: '光环生成器',
-    31: '副本难度',
-    32: '理发椅',
-    33: '可破坏建筑',
-    34: '公会银行',
-    35: '活板门',
+    0: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue0,
+    1: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue1,
+    2: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue2,
+    3: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue3,
+    4: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue4,
+    5: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue0,
+    6: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue3,
+    7: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue7,
+    8: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue8,
+    9: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue9,
+    10: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue10,
+    11: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue11,
+    12: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue12,
+    13: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue13,
+    14: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue14,
+    15: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue15,
+    16: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue16,
+    17: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue17,
+    18: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue18,
+    19: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue67108864,
+    20: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue20,
+    21: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue21,
+    22: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue22,
+    23: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue23,
+    24: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue24,
+    25: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue25,
+    26: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue26,
+    27: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue27,
+    28: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue28,
+    29: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue29,
+    30: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue30,
+    31: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue31,
+    32: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue32,
+    33: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue33,
+    34: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue8388608,
+    35: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue35,
   };
   static const gameObjectTrapTypeOptions = <int, String>{
-    0: '触发后不消失',
-    1: '触发后消失',
-    2: '炸弹（生成即施法并消失）',
+    0: GameDefaults
+        .definitionsGameObjectConstantsGameObjectTrapTypeOptionsValue0,
+    1: GameDefaults
+        .definitionsGameObjectConstantsGameObjectTrapTypeOptionsValue1,
+    2: GameDefaults
+        .definitionsGameObjectConstantsGameObjectTrapTypeOptionsValue2,
   };
 
   /// Bits of `GameObjectFlags` actually used by AzerothCore.
   static const gameObjectFlagItems = <FlagItem>[
-    FlagItem(0x00000001, '正在使用'),
-    FlagItem(0x00000002, '已锁定'),
-    FlagItem(0x00000004, '受交互条件限制'),
-    FlagItem(0x00000008, '运输对象'),
-    FlagItem(0x00000010, '不可选中'),
-    FlagItem(0x00000020, '永不消失'),
-    FlagItem(0x00000040, '已触发'),
-    FlagItem(0x00000200, '已损坏'),
-    FlagItem(0x00000400, '已摧毁'),
+    FlagItem(
+      0x00000001,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue64,
+    ),
+    FlagItem(
+      0x00000200,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue1024,
+    ),
   ];
 
   /// Schema registry of the `GameObjectData.h::GameObjectTemplate` union,
@@ -87,616 +126,926 @@ abstract final class GameObjectConstants {
     // GameObjectDoor
     0: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        '初始开启',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      2: IntegerNumberFieldSpec('自动关闭时间'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
       3: IntegerEnumFieldSpec(
-        '无伤害免疫',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      4: IntegerNumberFieldSpec('开启文本 ID'),
-      5: IntegerNumberFieldSpec('关闭文本 ID'),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+      ),
       6: IntegerEnumFieldSpec(
-        '寻路忽略',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue6,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectButton
     1: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        '初始开启',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      2: IntegerNumberFieldSpec('自动关闭时间'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
       3: IntegerReferenceFieldSpec(
-        '关联陷阱',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       4: IntegerEnumFieldSpec(
-        '无伤害免疫',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       5: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      6: IntegerNumberFieldSpec('开启文本 ID'),
-      7: IntegerNumberFieldSpec('关闭文本 ID'),
-      8: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      7: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+      ),
+      8: IntegerEnumFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        options: {
+          0: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
+          1: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+        },
+      ),
     }),
     // GameObjectQuestGiver
     2: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      1: IntegerNumberFieldSpec('任务列表 ID'),
-      2: IntegerNumberFieldSpec('页面材质'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue13,
+      ),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue22,
+      ),
       3: IntegerReferenceFieldSpec(
-        '对话菜单',
+        GameDefaults
+            .definitionsConditionSourceTypesConditionSourceTypeOptionsValue14,
         reference: GameObjectDataReference.gossipMenu,
       ),
-      4: IntegerNumberFieldSpec('自定义动画'),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue42,
+      ),
       5: IntegerEnumFieldSpec(
-        '无伤害免疫',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      6: IntegerNumberFieldSpec('开启文本 ID'),
-      7: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      7: IntegerEnumFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        options: {
+          0: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
+          1: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+        },
+      ),
       8: IntegerEnumFieldSpec(
-        '允许骑乘使用',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       9: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectChest
     3: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        '掉落模板',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue14,
         reference: GameObjectDataReference.gameObjectLoot,
       ),
-      2: IntegerNumberFieldSpec('刷新时间'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue23,
+      ),
       3: IntegerEnumFieldSpec(
-        '消耗型',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue33,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      4: IntegerNumberFieldSpec('废弃最少次数'),
-      5: IntegerNumberFieldSpec('废弃最多次数'),
-      6: IntegerNumberFieldSpec('事件 ID'),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue43,
+      ),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue53,
+      ),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+      ),
       7: IntegerReferenceFieldSpec(
-        '关联陷阱',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       8: IntegerReferenceFieldSpec(
-        '任务 ID',
+        GameDefaults.definitionsConditionValueConfigQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
-      9: IntegerNumberFieldSpec('等级'),
-      10: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
+      9: IntegerNumberFieldSpec(
+        GameDefaults.definitionsConditionTypesConditionTypeOptionsValue27,
+      ),
+      10: IntegerEnumFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        options: {
+          0: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
+          1: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+        },
+      ),
       11: IntegerEnumFieldSpec(
-        '离开保留掉落',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue11,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerEnumFieldSpec(
-        '禁战中开启',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue122,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       13: IntegerEnumFieldSpec(
-        '记录掉落',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue132,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      14: IntegerNumberFieldSpec('开启文本 ID'),
+      14: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
       15: IntegerEnumFieldSpec(
-        '组掉落规则',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue15,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       16: IntegerEnumFieldSpec(
-        '浮动提示',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectGeneric
     5: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        '浮动提示',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerEnumFieldSpec(
-        '高亮',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue17,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       2: IntegerEnumFieldSpec(
-        '仅服务端',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       3: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerEnumFieldSpec(
-        '水面漂浮',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue44,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       5: IntegerReferenceFieldSpec(
-        '任务 ID',
+        GameDefaults.definitionsConditionValueConfigQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
     }),
     // GameObjectTrap
     6: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      1: IntegerNumberFieldSpec('等级'),
-      2: IntegerNumberFieldSpec('触发直径'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults.definitionsConditionTypesConditionTypeOptionsValue27,
+      ),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue25,
+      ),
       3: IntegerReferenceFieldSpec(
-        '法术 ID',
+        GameDefaults.definitionsConditionValueConfigSpellId,
         reference: GameObjectDataReference.spell,
       ),
       4: IntegerEnumFieldSpec(
-        '陷阱类型',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue45,
         options: GameObjectConstants.gameObjectTrapTypeOptions,
       ),
-      5: IntegerNumberFieldSpec('冷却时间'),
-      6: IntegerNumberFieldSpec('自动关闭时间'),
-      7: IntegerNumberFieldSpec('启动延迟'),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue54,
+      ),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
+      7: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue7,
+      ),
       8: IntegerEnumFieldSpec(
-        '仅服务端',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       9: IntegerEnumFieldSpec(
-        '潜行',
+        GameDefaults.definitionsCreatureFlagsDive,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       10: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       11: IntegerEnumFieldSpec(
-        '不可见',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue112,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      12: IntegerNumberFieldSpec('开启文本 ID'),
-      13: IntegerNumberFieldSpec('关闭文本 ID'),
+      12: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      13: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+      ),
       14: IntegerEnumFieldSpec(
-        '忽略图腾',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue142,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectChair
     7: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('座位数量'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue03,
+      ),
       1: IntegerEnumFieldSpec(
-        '椅子高度',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue18,
         options: GameObjectConstants.gameObjectChairHeightOptions,
       ),
       2: IntegerEnumFieldSpec(
-        '仅创建者使用',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue26,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      3: IntegerNumberFieldSpec('触发事件 ID'),
+      3: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue34,
+      ),
     }),
     // GameObjectSpellFocus
     8: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '法术焦点 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue04,
         reference: GameObjectDataReference.spellFocusObject,
       ),
-      1: IntegerNumberFieldSpec('作用距离'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue19,
+      ),
       2: IntegerReferenceFieldSpec(
-        '关联陷阱',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       3: IntegerEnumFieldSpec(
-        '仅服务端',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerReferenceFieldSpec(
-        '任务 ID',
+        GameDefaults.definitionsConditionValueConfigQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
       5: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerEnumFieldSpec(
-        '浮动提示',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectText
     9: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '页面文本',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue05,
         reference: GameObjectDataReference.pageText,
       ),
-      1: IntegerNumberFieldSpec('语言 ID'),
-      2: IntegerNumberFieldSpec('页面材质'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue110,
+      ),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue22,
+      ),
       3: IntegerEnumFieldSpec(
-        '允许骑乘使用',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectGoober
     10: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        '任务 ID',
+        GameDefaults.definitionsConditionValueConfigQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
-      2: IntegerNumberFieldSpec('事件 ID'),
-      3: IntegerNumberFieldSpec('自动关闭时间'),
-      4: IntegerNumberFieldSpec('自定义动画'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue42,
+      ),
       5: IntegerEnumFieldSpec(
-        '消耗型',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue33,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      6: IntegerNumberFieldSpec('冷却时间'),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue54,
+      ),
       7: IntegerReferenceFieldSpec(
-        '页面文本',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue05,
         reference: GameObjectDataReference.pageText,
       ),
-      8: IntegerNumberFieldSpec('语言 ID'),
-      9: IntegerNumberFieldSpec('页面材质'),
+      8: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue110,
+      ),
+      9: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue22,
+      ),
       10: IntegerReferenceFieldSpec(
-        '法术 ID',
+        GameDefaults.definitionsConditionValueConfigSpellId,
         reference: GameObjectDataReference.spell,
       ),
       11: IntegerEnumFieldSpec(
-        '无伤害免疫',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerReferenceFieldSpec(
-        '关联陷阱',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       13: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      14: IntegerNumberFieldSpec('开启文本 ID'),
-      15: IntegerNumberFieldSpec('关闭文本 ID'),
-      16: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
+      14: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      15: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+      ),
+      16: IntegerEnumFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        options: {
+          0: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
+          1: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+        },
+      ),
       17: IntegerEnumFieldSpec(
-        '允许骑乘使用',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       18: IntegerEnumFieldSpec(
-        '浮动提示',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       19: IntegerReferenceFieldSpec(
-        '对话菜单',
+        GameDefaults
+            .definitionsConditionSourceTypesConditionSourceTypeOptionsValue14,
         reference: GameObjectDataReference.gossipMenu,
       ),
       20: IntegerEnumFieldSpec(
-        '设置世界状态',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue20,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectTransport
     11: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('暂停时间'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue06,
+      ),
       1: IntegerEnumFieldSpec(
-        '初始开启',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      2: IntegerNumberFieldSpec('自动关闭时间'),
-      3: IntegerNumberFieldSpec('首次暂停事件'),
-      4: IntegerNumberFieldSpec('二次暂停事件'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue35,
+      ),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue46,
+      ),
     }),
     // GameObjectAreaDamage
     12: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      1: IntegerNumberFieldSpec('半径'),
-      2: IntegerNumberFieldSpec('最小伤害'),
-      3: IntegerNumberFieldSpec('最大伤害'),
-      4: IntegerNumberFieldSpec('法术学派'),
-      5: IntegerNumberFieldSpec('自动关闭时间'),
-      6: IntegerNumberFieldSpec('开启文本 ID'),
-      7: IntegerNumberFieldSpec('关闭文本 ID'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+      ),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue27,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue36,
+      ),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue47,
+      ),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      7: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+      ),
     }),
     // GameObjectCamera
     13: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        '过场动画',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue113,
         reference: GameObjectDataReference.cinematicSequence,
       ),
-      2: IntegerNumberFieldSpec('事件 ID'),
-      3: IntegerNumberFieldSpec('开启文本 ID'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
     }),
     // GameObjectMapObjTransport
     15: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '飞行路径',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue07,
         reference: GameObjectDataReference.taxiPath,
       ),
-      1: IntegerNumberFieldSpec('移动速度'),
-      2: IntegerNumberFieldSpec('加速度'),
-      3: IntegerNumberFieldSpec('开始事件 ID'),
-      4: IntegerNumberFieldSpec('停止事件 ID'),
-      5: IntegerNumberFieldSpec('物理行为'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue114,
+      ),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue28,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue37,
+      ),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue48,
+      ),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue55,
+      ),
       6: IntegerReferenceFieldSpec(
-        '地图 ID',
+        GameDefaults.definitionsConditionValueConfigMapId,
         reference: GameObjectDataReference.map,
       ),
-      7: IntegerNumberFieldSpec('世界状态 ID'),
+      7: IntegerNumberFieldSpec(
+        GameDefaults.definitionsConditionValueConfigStateOfTheWorldId,
+      ),
       8: IntegerEnumFieldSpec(
-        '可停止',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue83,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectRitual
     18: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('参与人数'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue08,
+      ),
       1: IntegerReferenceFieldSpec(
-        '法术 ID',
+        GameDefaults.definitionsConditionValueConfigSpellId,
         reference: GameObjectDataReference.spell,
       ),
       2: IntegerReferenceFieldSpec(
-        '动画法术',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue29,
         reference: GameObjectDataReference.spell,
       ),
       3: IntegerEnumFieldSpec(
-        '持续存在',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue38,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerReferenceFieldSpec(
-        '施法目标法术',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue49,
         reference: GameObjectDataReference.spell,
       ),
-      5: IntegerNumberFieldSpec('目标数量'),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue56,
+      ),
       6: IntegerEnumFieldSpec(
-        '要求同组',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue63,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       7: IntegerEnumFieldSpec(
-        '跳过目标检查',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue72,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectGuardPost
     21: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '生物模板',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue09,
         reference: GameObjectDataReference.creatureTemplate,
       ),
-      1: IntegerNumberFieldSpec('使用次数'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue115,
+      ),
     }),
     // GameObjectSpellCaster
     22: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '法术 ID',
+        GameDefaults.definitionsConditionValueConfigSpellId,
         reference: GameObjectDataReference.spell,
       ),
-      1: IntegerNumberFieldSpec('使用次数'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue115,
+      ),
       2: IntegerEnumFieldSpec(
-        '仅队伍',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue210,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       3: IntegerEnumFieldSpec(
-        '允许骑乘使用',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectMeetingStone
     23: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('最低等级'),
-      1: IntegerNumberFieldSpec('最高等级'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue010,
+      ),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue116,
+      ),
       2: IntegerReferenceFieldSpec(
-        '区域 ID',
+        GameDefaults.definitionsConditionValueConfigRegionalId,
         reference: GameObjectDataReference.area,
       ),
     }),
     // GameObjectFlagStand
     24: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        '拾取法术',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue117,
         reference: GameObjectDataReference.spell,
       ),
-      2: IntegerNumberFieldSpec('拾取半径'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue211,
+      ),
       3: IntegerReferenceFieldSpec(
-        '归还光环',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue39,
         reference: GameObjectDataReference.spell,
       ),
       4: IntegerReferenceFieldSpec(
-        '归还法术',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue410,
         reference: GameObjectDataReference.spell,
       ),
       5: IntegerEnumFieldSpec(
-        '无伤害免疫',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      6: IntegerNumberFieldSpec('开启文本 ID'),
-      7: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
+      7: IntegerEnumFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        options: {
+          0: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
+          1: GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+        },
+      ),
     }),
     // GameObjectFishingHole
     25: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('半径'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+      ),
       1: IntegerReferenceFieldSpec(
-        '掉落模板',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue14,
         reference: GameObjectDataReference.gameObjectLoot,
       ),
-      2: IntegerNumberFieldSpec('最少开启次数'),
-      3: IntegerNumberFieldSpec('最多开启次数'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue212,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue310,
+      ),
       4: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
     }),
     // GameObjectFlagDrop
     26: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '锁 ID',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      1: IntegerNumberFieldSpec('事件 ID'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+      ),
       2: IntegerReferenceFieldSpec(
-        '拾取法术',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue117,
         reference: GameObjectDataReference.spell,
       ),
       3: IntegerEnumFieldSpec(
-        '无伤害免疫',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      4: IntegerNumberFieldSpec('开启文本 ID'),
+      4: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+      ),
     }),
     // GameObjectMiniGame
-    27: GameObjectDataSchema({0: IntegerNumberFieldSpec('游戏类型')}),
+    27: GameObjectDataSchema({
+      0: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue011,
+      ),
+    }),
     // GameObjectCapturePoint
     29: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('半径'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+      ),
       1: IntegerReferenceFieldSpec(
-        '法术 ID',
+        GameDefaults.definitionsConditionValueConfigSpellId,
         reference: GameObjectDataReference.spell,
       ),
-      2: IntegerNumberFieldSpec('世界状态 1'),
-      3: IntegerNumberFieldSpec('世界状态 2'),
-      4: IntegerNumberFieldSpec('占领事件 1'),
-      5: IntegerNumberFieldSpec('占领事件 2'),
-      6: IntegerNumberFieldSpec('争夺事件 1'),
-      7: IntegerNumberFieldSpec('争夺事件 2'),
-      8: IntegerNumberFieldSpec('进度事件 1'),
-      9: IntegerNumberFieldSpec('进度事件 2'),
-      10: IntegerNumberFieldSpec('中立事件 1'),
-      11: IntegerNumberFieldSpec('中立事件 2'),
-      12: IntegerNumberFieldSpec('中立百分比'),
-      13: IntegerNumberFieldSpec('世界状态 3'),
-      14: IntegerNumberFieldSpec('最小优势'),
-      15: IntegerNumberFieldSpec('最大优势'),
-      16: IntegerNumberFieldSpec('最短时间'),
-      17: IntegerNumberFieldSpec('最长时间'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue213,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue311,
+      ),
+      4: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue411,
+      ),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue57,
+      ),
+      6: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue64,
+      ),
+      7: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue73,
+      ),
+      8: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue84,
+      ),
+      9: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue9,
+      ),
+      10: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue10,
+      ),
+      11: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue118,
+      ),
+      12: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue123,
+      ),
+      13: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue133,
+      ),
+      14: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue143,
+      ),
+      15: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue152,
+      ),
+      16: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue162,
+      ),
+      17: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue172,
+      ),
       18: IntegerEnumFieldSpec(
-        '大型对象',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       19: IntegerEnumFieldSpec(
-        '高亮',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue17,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      20: IntegerNumberFieldSpec('初始值'),
+      20: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue202,
+      ),
       21: IntegerEnumFieldSpec(
-        '单向',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue21,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectAuraGenerator
     30: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        '初始开启',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      1: IntegerNumberFieldSpec('半径'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+      ),
       2: IntegerReferenceFieldSpec(
-        '光环法术 1',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue214,
         reference: GameObjectDataReference.spell,
       ),
-      3: IntegerNumberFieldSpec('条件 ID 1'),
+      3: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue312,
+      ),
       4: IntegerReferenceFieldSpec(
-        '光环法术 2',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue412,
         reference: GameObjectDataReference.spell,
       ),
-      5: IntegerNumberFieldSpec('条件 ID 2'),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue58,
+      ),
       6: IntegerEnumFieldSpec(
-        '仅服务端',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectDungeonDifficulty
     31: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        '地图 ID',
+        GameDefaults.definitionsConditionValueConfigMapId,
         reference: GameObjectDataReference.map,
       ),
-      1: IntegerNumberFieldSpec('难度 ID'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue119,
+      ),
     }),
     // GameObjectBarberChair
     32: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        '椅子高度',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue18,
         options: GameObjectConstants.gameObjectChairHeightOptions,
       ),
-      1: IntegerNumberFieldSpec('高度偏移'),
+      1: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue120,
+      ),
     }),
     // GameObjectDestructibleBuilding
     33: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('完整态生命值'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue012,
+      ),
       1: IntegerReferenceFieldSpec(
-        '奖励生物',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue121,
         reference: GameObjectDataReference.creatureTemplate,
       ),
-      2: IntegerNumberFieldSpec('状态名称 ID'),
-      3: IntegerNumberFieldSpec('完整状态事件'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue215,
+      ),
+      3: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue313,
+      ),
       4: IntegerReferenceFieldSpec(
-        '损坏显示 ID',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue413,
         reference: GameObjectDataReference.gameObjectDisplayInfo,
       ),
-      5: IntegerNumberFieldSpec('损坏态生命值'),
-      9: IntegerNumberFieldSpec('损坏状态事件'),
+      5: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue59,
+      ),
+      9: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue92,
+      ),
       10: IntegerReferenceFieldSpec(
-        '摧毁显示 ID',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue102,
         reference: GameObjectDataReference.gameObjectDisplayInfo,
       ),
-      14: IntegerNumberFieldSpec('摧毁状态事件'),
-      16: IntegerNumberFieldSpec('重建秒数'),
+      14: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue144,
+      ),
+      16: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue163,
+      ),
       18: IntegerReferenceFieldSpec(
-        '可破坏模型',
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue182,
         reference: GameObjectDataReference.destructibleModelData,
       ),
-      19: IntegerNumberFieldSpec('重建状态事件'),
-      22: IntegerNumberFieldSpec('受损事件'),
+      19: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue192,
+      ),
+      22: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue222,
+      ),
     }),
     // GameObjectTrapDoor
     35: GameObjectDataSchema({
-      0: IntegerNumberFieldSpec('暂停时触发'),
+      0: IntegerNumberFieldSpec(
+        GameDefaults
+            .definitionsGameObjectConstantsGameObjectDataSchemasValue013,
+      ),
       1: IntegerEnumFieldSpec(
-        '初始开启',
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
-      2: IntegerNumberFieldSpec('自动关闭时间'),
+      2: IntegerNumberFieldSpec(
+        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+      ),
     }),
   };
   static const gameObjectChairHeightOptions = <int, String>{
-    0: '低',
-    1: '中',
-    2: '高',
+    0: GameDefaults
+        .definitionsGameObjectConstantsGameObjectChairHeightOptionsValue0,
+    1: GameDefaults
+        .definitionsGameObjectConstantsGameObjectChairHeightOptionsValue1,
+    2: GameDefaults
+        .definitionsGameObjectConstantsGameObjectChairHeightOptionsValue2,
   };
-  static const gameObjectBooleanOptions = <int, String>{0: '否', 1: '是'};
+  static const gameObjectBooleanOptions = <int, String>{
+    0: GameDefaults
+        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
+    1: GameDefaults
+        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  };
 
   /// Looks up the edit spec for a Data slot of a GameObject type.
   ///

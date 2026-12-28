@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/creature/semantics/trainer_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'trainer_entity.g.dart';
@@ -15,7 +16,7 @@ class TrainerEntity with _TrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '训练师类型',
+    FoxyDefaults.metadataTrainerType,
     values: TrainerConstants.trainerTypeOptions,
   )
   @FoxyFullField('Type')
@@ -23,7 +24,7 @@ class TrainerEntity with _TrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '学习要求',
+    FoxyDefaults.metadataTrainerRequirement,
     dependsOn: ['type', 'requirement'],
     branches: TrainerFieldSemantics.requirement,
   )
@@ -53,13 +54,17 @@ extension BriefTrainerEntityDisplay on BriefTrainerEntity {
   String get displayGreeting =>
       localeGreeting.isNotEmpty ? localeGreeting : greeting;
 
-  String get displayRequirement {
-    if (type == 2 && requirement > 0 && requirementSpellName.isNotEmpty) {
-      return requirementSpellName;
-    }
-    return TrainerConstants.requirementValueLabel(type, requirement);
-  }
+  String get displayRequirement => displayRequirementFor(FoxyTexts.chinese);
 
   String get typeLabel =>
       TrainerConstants.trainerTypeOptions[type] ?? type.toString();
+
+  String displayRequirementFor(FoxyTexts texts) {
+    if (type == 2 && requirement > 0 && requirementSpellName.isNotEmpty) {
+      return requirementSpellName;
+    }
+    return texts.definition(
+      TrainerConstants.requirementValueLabel(type, requirement),
+    );
+  }
 }

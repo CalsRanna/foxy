@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'dbc_faction_entity.g.dart';
@@ -16,56 +17,56 @@ class DbcFactionEntity with _DbcFactionEntityMixin {
   final int reputationIndex;
 
   @FoxyFieldMeaning.flags(
-    '声望种族掩码0',
+    FoxyDefaults.metadataDbcFactionReputationRaceMask0,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask0')
   final int reputationRaceMask0;
 
   @FoxyFieldMeaning.flags(
-    '声望种族掩码1',
+    FoxyDefaults.metadataDbcFactionReputationRaceMask1,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask1')
   final int reputationRaceMask1;
 
   @FoxyFieldMeaning.flags(
-    '声望种族掩码2',
+    FoxyDefaults.metadataDbcFactionReputationRaceMask2,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask2')
   final int reputationRaceMask2;
 
   @FoxyFieldMeaning.flags(
-    '声望种族掩码3',
+    FoxyDefaults.metadataDbcFactionReputationRaceMask3,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask3')
   final int reputationRaceMask3;
 
   @FoxyFieldMeaning.flags(
-    '声望职业掩码0',
+    FoxyDefaults.metadataDbcFactionReputationClassMask0,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask0')
   final int reputationClassMask0;
 
   @FoxyFieldMeaning.flags(
-    '声望职业掩码1',
+    FoxyDefaults.metadataDbcFactionReputationClassMask1,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask1')
   final int reputationClassMask1;
 
   @FoxyFieldMeaning.flags(
-    '声望职业掩码2',
+    FoxyDefaults.metadataDbcFactionReputationClassMask2,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask2')
   final int reputationClassMask2;
 
   @FoxyFieldMeaning.flags(
-    '声望职业掩码3',
+    FoxyDefaults.metadataDbcFactionReputationClassMask3,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask3')
@@ -83,23 +84,39 @@ class DbcFactionEntity with _DbcFactionEntityMixin {
   @FoxyFullField('ReputationBase3')
   final int reputationBase3;
 
-  @FoxyFieldMeaning.flags('声望标志0', flags: FactionConstants.reputationFlags)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionReputationFlags0,
+    flags: FactionConstants.reputationFlags,
+  )
   @FoxyFullField('ReputationFlags0')
   final int reputationFlags0;
 
-  @FoxyFieldMeaning.flags('声望标志1', flags: FactionConstants.reputationFlags)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionReputationFlags1,
+    flags: FactionConstants.reputationFlags,
+  )
   @FoxyFullField('ReputationFlags1')
   final int reputationFlags1;
 
-  @FoxyFieldMeaning.flags('声望标志2', flags: FactionConstants.reputationFlags)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionReputationFlags2,
+    flags: FactionConstants.reputationFlags,
+  )
   @FoxyFullField('ReputationFlags2')
   final int reputationFlags2;
 
-  @FoxyFieldMeaning.flags('声望标志3', flags: FactionConstants.reputationFlags)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionReputationFlags3,
+    flags: FactionConstants.reputationFlags,
+  )
   @FoxyFullField('ReputationFlags3')
   final int reputationFlags3;
 
-  @FoxyFieldMeaning.reference('父阵营', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionParentFactionId,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('ParentFactionID')
   final int parentFactionId;
 

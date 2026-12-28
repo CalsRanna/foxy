@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'item_set_entity.g.dart';
 
@@ -62,103 +63,196 @@ class ItemSetEntity with _ItemSetEntityMixin {
   @FoxyFullField('Name_lang_Flags')
   final int nameLangFlags;
 
-  @FoxyFieldMeaning.reference('物品0', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemPurchaseGroupItemID0,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID0')
   final int itemId0;
 
-  @FoxyFieldMeaning.reference('物品1', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureEquipTemplateItemID1,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID1')
   final int itemId1;
 
-  @FoxyFieldMeaning.reference('物品2', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureEquipTemplateItemID2,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID2')
   final int itemId2;
 
-  @FoxyFieldMeaning.reference('物品3', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureEquipTemplateItemID3,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID3')
   final int itemId3;
 
-  @FoxyFieldMeaning.reference('物品4', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemPurchaseGroupItemID4,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID4')
   final int itemId4;
 
-  @FoxyFieldMeaning.reference('物品5', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemPurchaseGroupItemID5,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID5')
   final int itemId5;
 
-  @FoxyFieldMeaning.reference('物品6', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemPurchaseGroupItemID6,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID6')
   final int itemId6;
 
-  @FoxyFieldMeaning.reference('物品7', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemPurchaseGroupItemID7,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID7')
   final int itemId7;
 
-  @FoxyFieldMeaning.reference('物品8', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetItemId8,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID8')
   final int itemId8;
 
-  @FoxyFieldMeaning.reference('物品9', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetItemId9,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID9')
   final int itemId9;
 
-  @FoxyFieldMeaning.number('客户端套装物品10（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId10,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID10')
   final int itemId10;
 
-  @FoxyFieldMeaning.number('客户端套装物品11（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId11,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID11')
   final int itemId11;
 
-  @FoxyFieldMeaning.number('客户端套装物品12（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId12,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID12')
   final int itemId12;
 
-  @FoxyFieldMeaning.number('客户端套装物品13（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId13,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID13')
   final int itemId13;
 
-  @FoxyFieldMeaning.number('客户端套装物品14（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId14,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID14')
   final int itemId14;
 
-  @FoxyFieldMeaning.number('客户端套装物品15（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId15,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID15')
   final int itemId15;
 
-  @FoxyFieldMeaning.number('客户端套装物品16（核心未读取）', specialValues: {0: '未使用'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemSetItemId16,
+    specialValues: {0: FoxyDefaults.metadataItemSetItemId10SpecialValues},
+  )
   @FoxyFullField('ItemID16')
   final int itemId16;
 
-  @FoxyFieldMeaning.reference('套装法术0', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId0,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID0')
   final int setSpellId0;
 
-  @FoxyFieldMeaning.reference('套装法术1', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId1,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID1')
   final int setSpellId1;
 
-  @FoxyFieldMeaning.reference('套装法术2', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId2,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID2')
   final int setSpellId2;
 
-  @FoxyFieldMeaning.reference('套装法术3', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId3,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID3')
   final int setSpellId3;
 
-  @FoxyFieldMeaning.reference('套装法术4', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId4,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID4')
   final int setSpellId4;
 
-  @FoxyFieldMeaning.reference('套装法术5', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId5,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID5')
   final int setSpellId5;
 
-  @FoxyFieldMeaning.reference('套装法术6', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId6,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID6')
   final int setSpellId6;
 
-  @FoxyFieldMeaning.reference('套装法术7', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemSetSetSpellId7,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SetSpellID7')
   final int setSpellId7;
 
@@ -188,7 +282,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '需要技能',
+    FoxyDefaults.metadataNpcTrainerReqSkillLine,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )

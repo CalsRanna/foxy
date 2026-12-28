@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 /// Trainer::IsTrainerValidForPlayer checks a zero requirement before the type.
@@ -7,11 +8,11 @@ abstract final class TrainerFieldSemantics {
     final [type, requirement] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: '无学习要求',
+        label: FoxyDefaults.metadataTrainerFieldSemanticsNoLearningRequirements,
         when: [ColumnSemanticCondition.equals(requirement, 0)],
         semantics: const ColumnSemantics.number(
-          label: '学习要求',
-          specialValues: {0: '无'},
+          label: FoxyDefaults.metadataTrainerRequirement,
+          specialValues: {0: FoxyDefaults.metadataTrainerFieldSemanticsNone},
         ),
       ),
       for (final entry in TrainerConstants.trainerTypeOptions.entries)
@@ -23,18 +24,22 @@ abstract final class TrainerFieldSemantics {
           ],
           semantics: switch (entry.key) {
             0 || 3 => const ColumnSemantics.enumValues(
-              label: '职业要求',
+              label: FoxyDefaults
+                  .metadataTrainerFieldSemanticsProfessionalRequirements,
               values: TrainerConstants.trainerClassRequirementOptions,
             ),
             1 => const ColumnSemantics.enumValues(
-              label: '种族要求',
+              label:
+                  FoxyDefaults.metadataTrainerFieldSemanticsEthnicRequirements,
               values: TrainerConstants.trainerRaceRequirementOptions,
             ),
             2 => const ColumnSemantics.reference(
-              label: '前置法术',
+              label: FoxyDefaults.metadataTrainerFieldSemanticsPremeditation,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
-            _ => const ColumnSemantics.number(label: '学习要求'),
+            _ => const ColumnSemantics.number(
+              label: FoxyDefaults.metadataTrainerRequirement,
+            ),
           },
         ),
     ];

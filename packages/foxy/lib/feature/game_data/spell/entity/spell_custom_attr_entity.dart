@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_custom_attr_entity.g.dart';
@@ -9,13 +10,17 @@ part 'spell_custom_attr_entity.g.dart';
 @FoxyFullEntity()
 class SpellCustomAttrEntity with _SpellCustomAttrEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSpellTitle,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('spell_id', key: true)
   final int spellId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '自定义属性',
+    FoxyDefaults.metadataSpellCustomAttrAttributes,
     flags: SpellFlags.spellCustomAttributeOptions,
   )
   @FoxyFullField('attributes')

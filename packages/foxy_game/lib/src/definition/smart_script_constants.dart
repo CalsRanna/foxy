@@ -1,3 +1,4 @@
+import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/creature_flags.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
 import 'package:foxy_game/src/definition/game_object_constants.dart';
@@ -53,7 +54,9 @@ enum SmartParameterReference {
 /// SmartAI parameter configuration: parameter specs per action/event
 /// target type, event-type filter per source type.
 abstract final class SmartScriptConstants {
-  static const _unused = IntegerNumberFieldSpec<SmartParameterReference>('未使用');
+  static const _unused = IntegerNumberFieldSpec<SmartParameterReference>(
+    GameDefaults.definitionsConditionValueConfigUnused,
+  );
 
   static const _none = SmartParameterGroupConfig(
     _unused,
@@ -190,42 +193,42 @@ abstract final class SmartScriptConstants {
     110,
   };
   static const targetTypes = <int, String>{
-    0: '无目标（NONE）',
-    1: '自身（SELF）',
-    2: '当前攻击目标（VICTIM）',
-    3: '仇恨列表第二名（HOSTILE_SECOND_AGGRO）',
-    4: '仇恨列表末位（HOSTILE_LAST_AGGRO）',
-    5: '仇恨列表中的随机目标（HOSTILE_RANDOM）',
-    6: '仇恨列表中除首位外的随机目标（HOSTILE_RANDOM_NOT_TOP）',
-    7: '动作触发者（ACTION_INVOKER）',
-    8: '指定位置（POSITION）',
-    9: '指定距离区间内的生物（CREATURE_RANGE）',
-    10: '指定 GUID 的生物（CREATURE_GUID）',
-    11: '指定半径内的生物（CREATURE_DISTANCE）',
-    12: '已存储的目标列表（STORED）',
-    13: '指定距离区间内的游戏对象（GAMEOBJECT_RANGE）',
-    14: '指定 GUID 的游戏对象（GAMEOBJECT_GUID）',
-    15: '指定半径内的游戏对象（GAMEOBJECT_DISTANCE）',
-    16: '触发者所在的小队（INVOKER_PARTY）',
-    17: '指定距离区间内的玩家（PLAYER_RANGE）',
-    18: '指定半径内的玩家（PLAYER_DISTANCE）',
-    19: '最近的生物（CLOSEST_CREATURE）',
-    20: '最近的游戏对象（CLOSEST_GAMEOBJECT）',
-    21: '最近的玩家（CLOSEST_PLAYER）',
-    22: '动作触发者乘坐的载具（ACTION_INVOKER_VEHICLE）',
-    23: '所有者或召唤者（OWNER_OR_SUMMONER）',
-    24: '仇恨列表（THREAT_LIST）',
-    25: '最近的敌人（CLOSEST_ENEMY）',
-    26: '最近的友方单位（CLOSEST_FRIENDLY）',
-    28: '最远的目标（FARTHEST）',
-    29: '载具乘客（VEHICLE_PASSENGER）',
-    201: '带有指定光环的玩家（PLAYER_WITH_AURA）',
-    202: '随机位置（RANDOM_POINT）',
-    203: '按职责选择玩家（ROLE_SELECTION）',
-    204: '已召唤的生物（SUMMONED_CREATURES）',
-    205: '副本中存储的对象（INSTANCE_STORAGE）',
-    206: '编队中的单位（FORMATION）',
-    207: '所有者相同的实体（SHARED_OWNER_ENTITIES）',
+    0: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue0,
+    1: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue1,
+    2: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue2,
+    3: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue3,
+    4: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue4,
+    5: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue5,
+    6: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue6,
+    7: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue7,
+    8: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue8,
+    9: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue9,
+    10: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue10,
+    11: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue11,
+    12: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue12,
+    13: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue13,
+    14: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue14,
+    15: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue15,
+    16: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue16,
+    17: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue17,
+    18: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue18,
+    19: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue19,
+    20: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue20,
+    21: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue21,
+    22: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue22,
+    23: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue23,
+    24: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue24,
+    25: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue25,
+    26: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue26,
+    28: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue28,
+    29: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue29,
+    201: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue201,
+    202: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue202,
+    203: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue203,
+    204: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue204,
+    205: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue205,
+    206: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue206,
+    207: GameDefaults.definitionsSmartScriptConstantsTargetTypesValue207,
   };
   static const targetRoleFlagItems = <FlagItem>[
     FlagItem(0x1, 'TANKS'),
@@ -239,10 +242,10 @@ abstract final class SmartScriptConstants {
   // AzerothCore master@a0b6553b, SmartScriptMgr.h / SmartScriptMgr.cpp.
   // Only source types accepted by SmartAIMgr::LoadSmartAIFromDB are exposed.
   static const sourceTypes = <int, String>{
-    0: '生物（CREATURE）',
-    1: '游戏对象（GAMEOBJECT）',
-    2: '区域触发器（AREATRIGGER）',
-    9: '定时动作列表（TIMED_ACTIONLIST）',
+    0: GameDefaults.definitionsSmartScriptConstantsSourceTypesValue0,
+    1: GameDefaults.definitionsSmartScriptConstantsSourceTypesValue1,
+    2: GameDefaults.definitionsSmartScriptConstantsSourceTypesValue2,
+    9: GameDefaults.definitionsSmartScriptConstantsSourceTypesValue9,
   };
   static const smartCastFlagItems = <FlagItem>[
     FlagItem(0x001, 'INTERRUPT_PREVIOUS'),
@@ -254,7 +257,12 @@ abstract final class SmartScriptConstants {
     FlagItem(0x200, 'ENABLE_COMBAT_MOVE_ON_LOS'),
     FlagItem(0x400, 'MAIN_SPELL'),
   ];
-  static const smartBooleanOptions = <int, String>{0: '否', 1: '是'};
+  static const smartBooleanOptions = <int, String>{
+    0: GameDefaults
+        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
+    1: GameDefaults
+        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  };
   static const respawnConditionOptions = <int, String>{
     0: 'NONE',
     1: 'MAP',
@@ -279,9 +287,12 @@ abstract final class SmartScriptConstants {
     2: 'GAMEOBJECT',
   };
   static const gossipHelloFilterOptions = <int, String>{
-    0: '无过滤',
-    1: '仅 GossipHello',
-    2: '仅 reportUse',
+    0: GameDefaults
+        .definitionsSmartScriptConstantsGossipHelloFilterOptionsValue0,
+    1: GameDefaults
+        .definitionsSmartScriptConstantsGossipHelloFilterOptionsValue1,
+    2: GameDefaults
+        .definitionsSmartScriptConstantsGossipHelloFilterOptionsValue2,
   };
   static const formationTargetTypeOptions = <int, String>{
     0: 'MEMBERS',
@@ -289,95 +300,95 @@ abstract final class SmartScriptConstants {
     2: 'ALL',
   };
   static const eventTypes = <int, String>{
-    0: '战斗中定时触发（UPDATE_IC）',
-    1: '脱战时定时触发（UPDATE_OOC）',
-    2: '自身生命值百分比（HEALTH_PCT）',
-    3: '自身法力值百分比（MANA_PCT）',
-    4: '进入战斗（AGGRO）',
-    5: '击杀单位（KILL）',
-    6: '自身死亡（DEATH）',
-    7: '进入闪避模式（EVADE）',
-    8: '被法术命中（SPELLHIT）',
-    9: '目标处于指定距离范围内（RANGE）',
-    10: '脱战时有单位进入视线（OOC_LOS）',
-    11: '重生（RESPAWN）',
-    12: '目标生命值百分比（TARGET_HEALTH_PCT）',
-    13: '当前攻击目标正在施法（VICTIM_CASTING）',
-    14: '友方单位生命值缺口（FRIENDLY_HEALTH）',
-    15: '友方单位受到控制（FRIENDLY_IS_CC）',
-    16: '友方单位缺少增益效果（FRIENDLY_MISSING_BUFF）',
-    17: '召唤出单位（SUMMONED_UNIT）',
-    18: '目标法力值百分比（TARGET_MANA_PCT）',
-    19: '玩家接取任务（ACCEPTED_QUEST）',
-    20: '玩家领取任务奖励（REWARD_QUEST）',
-    21: '到达归位点（REACHED_HOME）',
-    22: '收到表情动作（RECEIVE_EMOTE）',
-    23: '自身带有指定光环（HAS_AURA）',
-    24: '目标带有指定增益效果（TARGET_BUFFED）',
-    25: '重置（RESET）',
-    26: '战斗中有单位进入视线（IC_LOS）',
-    27: '乘客登上载具（PASSENGER_BOARDED）',
-    28: '乘客离开载具（PASSENGER_REMOVED）',
-    29: '自身魅惑状态变化（CHARMED）',
-    30: '魅惑目标（CHARMED_TARGET）',
-    31: '法术命中目标（SPELLHIT_TARGET）',
-    32: '受到伤害（DAMAGED）',
-    33: '对目标造成伤害（DAMAGED_TARGET）',
-    34: '收到移动完成通知（MOVEMENTINFORM）',
-    35: '召唤物消失（SUMMON_DESPAWNED）',
-    36: '尸体被移除（CORPSE_REMOVED）',
-    37: '初始化 AI（AI_INIT）',
-    38: '数据被设置（DATA_SET）',
-    39: '护送开始（ESCORT_START）',
-    40: '到达护送路径点（ESCORT_REACHED）',
-    41: '玩家登上运输工具（TRANSPORT_ADDPLAYER）',
-    42: '生物登上运输工具（TRANSPORT_ADDCREATURE）',
-    43: '玩家离开运输工具（TRANSPORT_REMOVE_PLAYER）',
-    44: '运输工具到达路径点（TRANSPORT_RELOCATE）',
-    45: '玩家进入副本（INSTANCE_PLAYER_ENTER）',
-    46: '进入触发区域（AREATRIGGER_ONTRIGGER）',
-    47: '任务被接取（QUEST_ACCEPTED）',
-    48: '任务目标完成（QUEST_OBJ_COMPLETION）',
-    49: '任务完成（QUEST_COMPLETION）',
-    50: '任务奖励已发放（QUEST_REWARDED）',
-    51: '任务失败（QUEST_FAIL）',
-    52: '台词播放结束（TEXT_OVER）',
-    53: '受到治疗（RECEIVE_HEAL）',
-    54: '自身被召唤（JUST_SUMMONED）',
-    55: '护送暂停（ESCORT_PAUSED）',
-    56: '护送恢复（ESCORT_RESUMED）',
-    57: '护送停止（ESCORT_STOPPED）',
-    58: '护送结束（ESCORT_ENDED）',
-    59: '定时事件触发（TIMED_EVENT_TRIGGERED）',
-    60: '定时触发，不限战斗状态（UPDATE）',
-    61: '由其他事件链接触发（LINK）',
-    62: '选择对话选项（GOSSIP_SELECT）',
-    63: '对象刚创建（JUST_CREATED）',
-    64: '开始对话（GOSSIP_HELLO）',
-    65: '跟随完成（FOLLOW_COMPLETED）',
-    66: '事件阶段变化（EVENT_PHASE_CHANGE）',
-    67: '自身位于目标身后（IS_BEHIND_TARGET）',
-    68: '游戏事件开始（GAME_EVENT_START）',
-    69: '游戏事件结束（GAME_EVENT_END）',
-    70: '游戏对象状态变化（GO_STATE_CHANGED）',
-    71: '收到游戏对象事件通知（GO_EVENT_INFORM）',
-    72: '动作执行完成（ACTION_DONE）',
-    73: '点击触发法术（ON_SPELLCLICK）',
-    74: '友方单位生命值百分比（FRIENDLY_HEALTH_PCT）',
-    75: '与生物的距离（DISTANCE_CREATURE）',
-    76: '与游戏对象的距离（DISTANCE_GAMEOBJECT）',
-    77: '计数器被设置（COUNTER_SET）',
-    82: '召唤物死亡（SUMMONED_UNIT_DIES）',
-    101: '附近玩家数达到下限（NEAR_PLAYERS）',
-    102: '附近玩家数不超过上限（NEAR_PLAYERS_NEGATION）',
-    103: '附近指定单位数量达标（NEAR_UNIT）',
-    104: '附近指定单位数量不足（NEAR_UNIT_NEGATION）',
-    105: '范围内有单位正在施法（AREA_CASTING）',
-    106: '区域内距离检查（AREA_RANGE）',
-    107: '召唤物进入闪避模式（SUMMONED_UNIT_EVADE）',
-    108: '到达路径点（WAYPOINT_REACHED）',
-    109: '路径移动结束（WAYPOINT_ENDED）',
-    110: '目标在近战范围内（IS_IN_MELEE_RANGE）',
+    0: GameDefaults.definitionsSmartScriptConstantsEventTypesValue0,
+    1: GameDefaults.definitionsSmartScriptConstantsEventTypesValue1,
+    2: GameDefaults.definitionsSmartScriptConstantsEventTypesValue2,
+    3: GameDefaults.definitionsSmartScriptConstantsEventTypesValue3,
+    4: GameDefaults.definitionsSmartScriptConstantsEventTypesValue4,
+    5: GameDefaults.definitionsSmartScriptConstantsEventTypesValue5,
+    6: GameDefaults.definitionsSmartScriptConstantsEventTypesValue6,
+    7: GameDefaults.definitionsSmartScriptConstantsEventTypesValue7,
+    8: GameDefaults.definitionsSmartScriptConstantsEventTypesValue8,
+    9: GameDefaults.definitionsSmartScriptConstantsEventTypesValue9,
+    10: GameDefaults.definitionsSmartScriptConstantsEventTypesValue10,
+    11: GameDefaults.definitionsSmartScriptConstantsEventTypesValue11,
+    12: GameDefaults.definitionsSmartScriptConstantsEventTypesValue12,
+    13: GameDefaults.definitionsSmartScriptConstantsEventTypesValue13,
+    14: GameDefaults.definitionsSmartScriptConstantsEventTypesValue14,
+    15: GameDefaults.definitionsSmartScriptConstantsEventTypesValue15,
+    16: GameDefaults.definitionsSmartScriptConstantsEventTypesValue16,
+    17: GameDefaults.definitionsSmartScriptConstantsEventTypesValue17,
+    18: GameDefaults.definitionsSmartScriptConstantsEventTypesValue18,
+    19: GameDefaults.definitionsSmartScriptConstantsEventTypesValue19,
+    20: GameDefaults.definitionsSmartScriptConstantsEventTypesValue20,
+    21: GameDefaults.definitionsSmartScriptConstantsEventTypesValue21,
+    22: GameDefaults.definitionsSmartScriptConstantsEventTypesValue22,
+    23: GameDefaults.definitionsSmartScriptConstantsEventTypesValue23,
+    24: GameDefaults.definitionsSmartScriptConstantsEventTypesValue24,
+    25: GameDefaults.definitionsSmartScriptConstantsEventTypesValue25,
+    26: GameDefaults.definitionsSmartScriptConstantsEventTypesValue26,
+    27: GameDefaults.definitionsSmartScriptConstantsEventTypesValue27,
+    28: GameDefaults.definitionsSmartScriptConstantsEventTypesValue28,
+    29: GameDefaults.definitionsSmartScriptConstantsEventTypesValue29,
+    30: GameDefaults.definitionsSmartScriptConstantsEventTypesValue30,
+    31: GameDefaults.definitionsSmartScriptConstantsEventTypesValue31,
+    32: GameDefaults.definitionsSmartScriptConstantsEventTypesValue32,
+    33: GameDefaults.definitionsSmartScriptConstantsEventTypesValue33,
+    34: GameDefaults.definitionsSmartScriptConstantsEventTypesValue34,
+    35: GameDefaults.definitionsSmartScriptConstantsEventTypesValue35,
+    36: GameDefaults.definitionsSmartScriptConstantsEventTypesValue36,
+    37: GameDefaults.definitionsSmartScriptConstantsEventTypesValue37,
+    38: GameDefaults.definitionsSmartScriptConstantsEventTypesValue38,
+    39: GameDefaults.definitionsSmartScriptConstantsEventTypesValue39,
+    40: GameDefaults.definitionsSmartScriptConstantsEventTypesValue40,
+    41: GameDefaults.definitionsSmartScriptConstantsEventTypesValue41,
+    42: GameDefaults.definitionsSmartScriptConstantsEventTypesValue42,
+    43: GameDefaults.definitionsSmartScriptConstantsEventTypesValue43,
+    44: GameDefaults.definitionsSmartScriptConstantsEventTypesValue44,
+    45: GameDefaults.definitionsSmartScriptConstantsEventTypesValue45,
+    46: GameDefaults.definitionsSmartScriptConstantsEventTypesValue46,
+    47: GameDefaults.definitionsSmartScriptConstantsEventTypesValue47,
+    48: GameDefaults.definitionsSmartScriptConstantsEventTypesValue48,
+    49: GameDefaults.definitionsSmartScriptConstantsEventTypesValue49,
+    50: GameDefaults.definitionsSmartScriptConstantsEventTypesValue50,
+    51: GameDefaults.definitionsSmartScriptConstantsEventTypesValue51,
+    52: GameDefaults.definitionsSmartScriptConstantsEventTypesValue52,
+    53: GameDefaults.definitionsSmartScriptConstantsEventTypesValue53,
+    54: GameDefaults.definitionsSmartScriptConstantsEventTypesValue54,
+    55: GameDefaults.definitionsSmartScriptConstantsEventTypesValue55,
+    56: GameDefaults.definitionsSmartScriptConstantsEventTypesValue56,
+    57: GameDefaults.definitionsSmartScriptConstantsEventTypesValue57,
+    58: GameDefaults.definitionsSmartScriptConstantsEventTypesValue58,
+    59: GameDefaults.definitionsSmartScriptConstantsEventTypesValue59,
+    60: GameDefaults.definitionsSmartScriptConstantsEventTypesValue60,
+    61: GameDefaults.definitionsSmartScriptConstantsEventTypesValue61,
+    62: GameDefaults.definitionsSmartScriptConstantsEventTypesValue62,
+    63: GameDefaults.definitionsSmartScriptConstantsEventTypesValue63,
+    64: GameDefaults.definitionsSmartScriptConstantsEventTypesValue64,
+    65: GameDefaults.definitionsSmartScriptConstantsEventTypesValue65,
+    66: GameDefaults.definitionsSmartScriptConstantsEventTypesValue66,
+    67: GameDefaults.definitionsSmartScriptConstantsEventTypesValue67,
+    68: GameDefaults.definitionsSmartScriptConstantsEventTypesValue68,
+    69: GameDefaults.definitionsSmartScriptConstantsEventTypesValue69,
+    70: GameDefaults.definitionsSmartScriptConstantsEventTypesValue70,
+    71: GameDefaults.definitionsSmartScriptConstantsEventTypesValue71,
+    72: GameDefaults.definitionsSmartScriptConstantsEventTypesValue72,
+    73: GameDefaults.definitionsSmartScriptConstantsEventTypesValue73,
+    74: GameDefaults.definitionsSmartScriptConstantsEventTypesValue74,
+    75: GameDefaults.definitionsSmartScriptConstantsEventTypesValue75,
+    76: GameDefaults.definitionsSmartScriptConstantsEventTypesValue76,
+    77: GameDefaults.definitionsSmartScriptConstantsEventTypesValue77,
+    82: GameDefaults.definitionsSmartScriptConstantsEventTypesValue82,
+    101: GameDefaults.definitionsSmartScriptConstantsEventTypesValue101,
+    102: GameDefaults.definitionsSmartScriptConstantsEventTypesValue102,
+    103: GameDefaults.definitionsSmartScriptConstantsEventTypesValue103,
+    104: GameDefaults.definitionsSmartScriptConstantsEventTypesValue104,
+    105: GameDefaults.definitionsSmartScriptConstantsEventTypesValue105,
+    106: GameDefaults.definitionsSmartScriptConstantsEventTypesValue106,
+    107: GameDefaults.definitionsSmartScriptConstantsEventTypesValue107,
+    108: GameDefaults.definitionsSmartScriptConstantsEventTypesValue108,
+    109: GameDefaults.definitionsSmartScriptConstantsEventTypesValue109,
+    110: GameDefaults.definitionsSmartScriptConstantsEventTypesValue110,
   };
   static const eventPhaseMasks = <int, String>{
     1: 'Phase 1',
@@ -420,176 +431,176 @@ abstract final class SmartScriptConstants {
     FlagItem(0x200, 'WHILE_CHARMED'),
   ];
   static const actionTypes = <int, String>{
-    1: '播放台词（TALK）',
-    2: '设置阵营（SET_FACTION）',
-    3: '按生物模板或模型变形（MORPH_TO_ENTRY_OR_MODEL）',
-    4: '播放声音（SOUND）',
-    5: '播放表情动作（PLAY_EMOTE）',
-    6: '使任务失败（FAIL_QUEST）',
-    7: '提供任务（OFFER_QUEST）',
-    8: '设置反应状态（SET_REACT_STATE）',
-    9: '激活游戏对象（ACTIVATE_GOBJECT）',
-    10: '随机播放表情动作（RANDOM_EMOTE）',
-    11: '施放法术（CAST）',
-    12: '召唤生物（SUMMON_CREATURE）',
-    13: '按百分比调整单个目标的仇恨值（THREAT_SINGLE_PCT）',
-    14: '按百分比调整所有目标的仇恨值（THREAT_ALL_PCT）',
-    15: '完成探索或事件类任务目标（CALL_AREAEXPLOREDOREVENTHAPPENS）',
-    17: '设置表情状态（SET_EMOTE_STATE）',
-    18: '设置单位标志（SET_UNIT_FLAG）',
-    19: '移除单位标志（REMOVE_UNIT_FLAG）',
-    20: '设置自动攻击（AUTO_ATTACK）',
-    21: '允许战斗中移动（ALLOW_COMBAT_MOVEMENT）',
-    22: '设置事件阶段（SET_EVENT_PHASE）',
-    23: '增减事件阶段（INC_EVENT_PHASE）',
-    24: '进入闪避模式（EVADE）',
-    25: '逃跑求援（FLEE_FOR_ASSIST）',
-    26: '为小队完成事件类任务目标（CALL_GROUPEVENTHAPPENS）',
-    27: '停止战斗（COMBAT_STOP）',
-    28: '移除指定法术的光环（REMOVEAURASFROMSPELL）',
-    29: '跟随目标（FOLLOW）',
-    30: '随机选择事件阶段（RANDOM_PHASE）',
-    31: '在指定范围内随机选择事件阶段（RANDOM_PHASE_RANGE）',
-    32: '重置游戏对象（RESET_GOBJECT）',
-    33: '计入任务击杀数（CALL_KILLEDMONSTER）',
-    34: '设置副本数据（SET_INST_DATA）',
-    35: '设置副本 64 位数据（SET_INST_DATA64）',
-    36: '更新生物模板（UPDATE_TEMPLATE）',
-    37: '自身死亡（DIE）',
-    38: '与区域内所有玩家进入战斗（SET_IN_COMBAT_WITH_ZONE）',
-    39: '呼叫支援（CALL_FOR_HELP）',
-    40: '设置武器收放状态（SET_SHEATH）',
-    41: '强制消失（FORCE_DESPAWN）',
-    42: '设置生命值保护下限（SET_INVINCIBILITY_HP_LEVEL）',
-    43: '按生物模板或模型设置坐骑（MOUNT_TO_ENTRY_OR_MODEL）',
-    44: '设置游戏相位掩码（SET_INGAME_PHASE_MASK）',
-    45: '设置数据（SET_DATA）',
-    46: '向前移动（MOVE_FORWARD）',
-    47: '设置可见性（SET_VISIBILITY）',
-    48: '设置激活状态（SET_ACTIVE）',
-    49: '开始攻击（ATTACK_START）',
-    50: '召唤游戏对象（SUMMON_GO）',
-    51: '击杀单位（KILL_UNIT）',
-    52: '启动飞行路线（ACTIVATE_TAXI）',
-    53: '开始护送（ESCORT_START）',
-    54: '暂停护送（ESCORT_PAUSE）',
-    55: '停止护送（ESCORT_STOP）',
-    56: '添加物品（ADD_ITEM）',
-    57: '移除物品（REMOVE_ITEM）',
-    58: '应用 AI 模板（INSTALL_AI_TEMPLATE）',
-    59: '设置奔跑状态（SET_RUN）',
-    60: '设置飞行状态（SET_FLY）',
-    61: '设置游泳状态（SET_SWIM）',
-    62: '传送（TELEPORT）',
-    63: '设置计数器（SET_COUNTER）',
-    64: '存储目标列表（STORE_TARGET_LIST）',
-    65: '恢复护送（ESCORT_RESUME）',
-    66: '设置朝向（SET_ORIENTATION）',
-    67: '创建定时事件（CREATE_TIMED_EVENT）',
-    68: '播放影片（PLAYMOVIE）',
-    69: '移动到指定位置（MOVE_TO_POS）',
-    70: '使目标重生（RESPAWN_TARGET）',
-    71: '更换装备（EQUIP）',
-    72: '关闭对话菜单（CLOSE_GOSSIP）',
-    73: '触发定时事件（TRIGGER_TIMED_EVENT）',
-    74: '移除定时事件（REMOVE_TIMED_EVENT）',
-    75: '添加光环（ADD_AURA）',
-    76: '替换脚本执行主体（OVERRIDE_SCRIPT_BASE_OBJECT）',
-    77: '重置脚本执行主体（RESET_SCRIPT_BASE_OBJECT）',
-    78: '重置脚本（CALL_SCRIPT_RESET）',
-    79: '设置远程战斗移动方式（SET_RANGED_MOVEMENT）',
-    80: '调用定时动作列表（CALL_TIMED_ACTIONLIST）',
-    81: '设置 NPC 标志（SET_NPC_FLAG）',
-    82: '添加 NPC 标志（ADD_NPC_FLAG）',
-    83: '移除 NPC 标志（REMOVE_NPC_FLAG）',
-    84: '简易对话（SIMPLE_TALK）',
-    85: '让目标对自身施法（SELF_CAST）',
-    86: '交叉施法（CROSS_CAST）',
-    87: '随机调用定时动作列表（CALL_RANDOM_TIMED_ACTIONLIST）',
-    88: '在指定范围内随机调用定时动作列表（CALL_RANDOM_RANGE_TIMED_ACTIONLIST）',
-    89: '随机移动（RANDOM_MOVE）',
-    90: '设置单位字节字段 1（SET_UNIT_FIELD_BYTES_1）',
-    91: '清除单位字节字段 1（REMOVE_UNIT_FIELD_BYTES_1）',
-    92: '打断施法（INTERRUPT_SPELL）',
-    93: '播放游戏对象自定义动画（SEND_GO_CUSTOM_ANIM）',
-    94: '设置动态标志（SET_DYNAMIC_FLAG）',
-    95: '添加动态标志（ADD_DYNAMIC_FLAG）',
-    96: '移除动态标志（REMOVE_DYNAMIC_FLAG）',
-    97: '跳到指定位置（JUMP_TO_POS）',
-    98: '发送对话菜单（SEND_GOSSIP_MENU）',
-    99: '设置游戏对象拾取状态（GO_SET_LOOT_STATE）',
-    100: '向目标传递已存储的目标列表（SEND_TARGET_TO_TARGET）',
-    101: '设置归位点（SET_HOME_POS）',
-    102: '设置生命值恢复（SET_HEALTH_REGEN）',
-    103: '设置定身状态（SET_ROOT）',
-    104: '设置游戏对象标志（SET_GO_FLAG）',
-    105: '添加游戏对象标志（ADD_GO_FLAG）',
-    106: '移除游戏对象标志（REMOVE_GO_FLAG）',
-    107: '召唤生物组（SUMMON_CREATURE_GROUP）',
-    108: '设置资源值（SET_POWER）',
-    109: '增加资源值（ADD_POWER）',
-    110: '减少资源值（REMOVE_POWER）',
-    111: '停止游戏事件（GAME_EVENT_STOP）',
-    112: '开始游戏事件（GAME_EVENT_START）',
-    113: '从最近的路径点开始移动（START_CLOSEST_WAYPOINT）',
-    114: '向上升起（RISE_UP）',
-    115: '随机播放声音（RANDOM_SOUND）',
-    116: '设置尸体消失延迟（SET_CORPSE_DELAY）',
-    117: '禁用闪避模式（DISABLE_EVADE）',
-    118: '设置游戏对象状态（GO_SET_GO_STATE）',
-    121: '设置视野距离（SET_SIGHT_DIST）',
-    122: '逃跑（FLEE）',
-    123: '增减仇恨值（ADD_THREAT）',
-    124: '加载装备（LOAD_EQUIPMENT）',
-    125: '随机触发定时事件（TRIGGER_RANDOM_TIMED_EVENT）',
-    126: '移除所有游戏对象（REMOVE_ALL_GAMEOBJECTS）',
-    131: '生成刷新组中的对象（SPAWN_SPAWNGROUP）',
-    132: '移除刷新组中的对象（DESPAWN_SPAWNGROUP）',
-    134: '由触发者施法（INVOKER_CAST）',
-    135: '播放过场动画（PLAY_CINEMATIC）',
-    136: '设置移动速度（SET_MOVEMENT_SPEED）',
-    142: '设置生命值百分比（SET_HEALTH_PCT）',
-    201: '移动到目标位置（MOVE_TO_POS_TARGET）',
-    203: '离开载具（EXIT_VEHICLE）',
-    204: '设置单位移动标志（SET_UNIT_MOVEMENT_FLAGS）',
-    205: '设置战斗距离（SET_COMBAT_DISTANCE）',
-    206: '下坐骑（DISMOUNT）',
-    207: '设置悬停状态（SET_HOVER）',
-    208: '添加免疫效果（ADD_IMMUNITY）',
-    209: '移除免疫效果（REMOVE_IMMUNITY）',
-    210: '坠落（FALL）',
-    211: '设置是否重置事件标志（SET_EVENT_FLAG_RESET）',
-    212: '终止当前移动指令（STOP_MOTION）',
-    213: '禁用环境更新（NO_ENVIRONMENT_UPDATE）',
-    214: '发送区域遭袭警报（ZONE_UNDER_ATTACK）',
-    215: '加载地图网格（LOAD_GRID）',
-    216: '播放音乐（MUSIC）',
-    217: '随机播放音乐（RANDOM_MUSIC）',
-    218: '施放自定义法术（CUSTOM_CAST）',
-    219: '在锥形区域内召唤生物（CONE_SUMMON）',
-    220: '让玩家发言（PLAYER_TALK）',
-    221: '沿螺旋线召唤生物（VORTEX_SUMMON）',
-    222: '开始遭遇战（CU_ENCOUNTER_START）',
-    223: '执行动作（DO_ACTION）',
-    224: '停止攻击（ATTACK_STOP）',
-    225: '设置 GUID（SET_GUID）',
-    226: '通过脚本控制重生（SCRIPTED_SPAWN）',
-    227: '设置缩放比例（SET_SCALE）',
-    228: '呈放射状召唤生物（SUMMON_RADIAL）',
-    229: '播放法术视觉效果（PLAY_SPELL_VISUAL）',
-    230: '设置群组跟随（FOLLOW_GROUP）',
-    231: '按目标设置朝向（SET_ORIENTATION_TARGET）',
-    232: '开始沿路径点移动（WAYPOINT_START）',
-    233: '随机选择路径（WAYPOINT_DATA_RANDOM）',
-    234: '停止移动（MOVEMENT_STOP）',
-    235: '暂停移动（MOVEMENT_PAUSE）',
-    236: '恢复移动（MOVEMENT_RESUME）',
-    237: '触发世界脚本事件（WORLD_SCRIPT）',
-    238: '禁用奖励（DISABLE_REWARD）',
-    239: '设置动画层级（SET_ANIM_TIER）',
-    240: '设置对话菜单（SET_GOSSIP_MENU）',
-    241: '召唤游戏对象组（SUMMON_GAMEOBJECT_GROUP）',
-    242: '增加数据值（INC_DATA）',
+    1: GameDefaults.definitionsSmartScriptConstantsActionTypesValue1,
+    2: GameDefaults.definitionsSmartScriptConstantsActionTypesValue2,
+    3: GameDefaults.definitionsSmartScriptConstantsActionTypesValue3,
+    4: GameDefaults.definitionsSmartScriptConstantsActionTypesValue4,
+    5: GameDefaults.definitionsSmartScriptConstantsActionTypesValue5,
+    6: GameDefaults.definitionsSmartScriptConstantsActionTypesValue6,
+    7: GameDefaults.definitionsSmartScriptConstantsActionTypesValue7,
+    8: GameDefaults.definitionsSmartScriptConstantsActionTypesValue8,
+    9: GameDefaults.definitionsSmartScriptConstantsActionTypesValue9,
+    10: GameDefaults.definitionsSmartScriptConstantsActionTypesValue10,
+    11: GameDefaults.definitionsSmartScriptConstantsActionTypesValue11,
+    12: GameDefaults.definitionsSmartScriptConstantsActionTypesValue12,
+    13: GameDefaults.definitionsSmartScriptConstantsActionTypesValue13,
+    14: GameDefaults.definitionsSmartScriptConstantsActionTypesValue14,
+    15: GameDefaults.definitionsSmartScriptConstantsActionTypesValue15,
+    17: GameDefaults.definitionsSmartScriptConstantsActionTypesValue17,
+    18: GameDefaults.definitionsSmartScriptConstantsActionTypesValue18,
+    19: GameDefaults.definitionsSmartScriptConstantsActionTypesValue19,
+    20: GameDefaults.definitionsSmartScriptConstantsActionTypesValue20,
+    21: GameDefaults.definitionsSmartScriptConstantsActionTypesValue21,
+    22: GameDefaults.definitionsSmartScriptConstantsActionTypesValue22,
+    23: GameDefaults.definitionsSmartScriptConstantsActionTypesValue23,
+    24: GameDefaults.definitionsSmartScriptConstantsEventTypesValue7,
+    25: GameDefaults.definitionsSmartScriptConstantsActionTypesValue25,
+    26: GameDefaults.definitionsSmartScriptConstantsActionTypesValue26,
+    27: GameDefaults.definitionsSmartScriptConstantsActionTypesValue27,
+    28: GameDefaults.definitionsSmartScriptConstantsActionTypesValue28,
+    29: GameDefaults.definitionsSmartScriptConstantsActionTypesValue29,
+    30: GameDefaults.definitionsSmartScriptConstantsActionTypesValue30,
+    31: GameDefaults.definitionsSmartScriptConstantsActionTypesValue31,
+    32: GameDefaults.definitionsSmartScriptConstantsActionTypesValue32,
+    33: GameDefaults.definitionsSmartScriptConstantsActionTypesValue33,
+    34: GameDefaults.definitionsSmartScriptConstantsActionTypesValue34,
+    35: GameDefaults.definitionsSmartScriptConstantsActionTypesValue35,
+    36: GameDefaults.definitionsSmartScriptConstantsActionTypesValue36,
+    37: GameDefaults.definitionsSmartScriptConstantsActionTypesValue37,
+    38: GameDefaults.definitionsSmartScriptConstantsActionTypesValue38,
+    39: GameDefaults.definitionsSmartScriptConstantsActionTypesValue39,
+    40: GameDefaults.definitionsSmartScriptConstantsActionTypesValue40,
+    41: GameDefaults.definitionsSmartScriptConstantsActionTypesValue41,
+    42: GameDefaults.definitionsSmartScriptConstantsActionTypesValue42,
+    43: GameDefaults.definitionsSmartScriptConstantsActionTypesValue43,
+    44: GameDefaults.definitionsSmartScriptConstantsActionTypesValue44,
+    45: GameDefaults.definitionsSmartScriptConstantsActionTypesValue45,
+    46: GameDefaults.definitionsSmartScriptConstantsActionTypesValue46,
+    47: GameDefaults.definitionsSmartScriptConstantsActionTypesValue47,
+    48: GameDefaults.definitionsSmartScriptConstantsActionTypesValue48,
+    49: GameDefaults.definitionsSmartScriptConstantsActionTypesValue49,
+    50: GameDefaults.definitionsSmartScriptConstantsActionTypesValue50,
+    51: GameDefaults.definitionsSmartScriptConstantsActionTypesValue51,
+    52: GameDefaults.definitionsSmartScriptConstantsActionTypesValue52,
+    53: GameDefaults.definitionsSmartScriptConstantsActionTypesValue53,
+    54: GameDefaults.definitionsSmartScriptConstantsActionTypesValue54,
+    55: GameDefaults.definitionsSmartScriptConstantsActionTypesValue55,
+    56: GameDefaults.definitionsSmartScriptConstantsActionTypesValue56,
+    57: GameDefaults.definitionsSmartScriptConstantsActionTypesValue57,
+    58: GameDefaults.definitionsSmartScriptConstantsActionTypesValue58,
+    59: GameDefaults.definitionsSmartScriptConstantsActionTypesValue59,
+    60: GameDefaults.definitionsSmartScriptConstantsActionTypesValue60,
+    61: GameDefaults.definitionsSmartScriptConstantsActionTypesValue61,
+    62: GameDefaults.definitionsSmartScriptConstantsActionTypesValue62,
+    63: GameDefaults.definitionsSmartScriptConstantsActionTypesValue63,
+    64: GameDefaults.definitionsSmartScriptConstantsActionTypesValue64,
+    65: GameDefaults.definitionsSmartScriptConstantsActionTypesValue65,
+    66: GameDefaults.definitionsSmartScriptConstantsActionTypesValue66,
+    67: GameDefaults.definitionsSmartScriptConstantsActionTypesValue67,
+    68: GameDefaults.definitionsSmartScriptConstantsActionTypesValue68,
+    69: GameDefaults.definitionsSmartScriptConstantsActionTypesValue69,
+    70: GameDefaults.definitionsSmartScriptConstantsActionTypesValue70,
+    71: GameDefaults.definitionsSmartScriptConstantsActionTypesValue71,
+    72: GameDefaults.definitionsSmartScriptConstantsActionTypesValue72,
+    73: GameDefaults.definitionsSmartScriptConstantsActionTypesValue73,
+    74: GameDefaults.definitionsSmartScriptConstantsActionTypesValue74,
+    75: GameDefaults.definitionsSmartScriptConstantsActionTypesValue75,
+    76: GameDefaults.definitionsSmartScriptConstantsActionTypesValue76,
+    77: GameDefaults.definitionsSmartScriptConstantsActionTypesValue77,
+    78: GameDefaults.definitionsSmartScriptConstantsActionTypesValue78,
+    79: GameDefaults.definitionsSmartScriptConstantsActionTypesValue79,
+    80: GameDefaults.definitionsSmartScriptConstantsActionTypesValue80,
+    81: GameDefaults.definitionsSmartScriptConstantsActionTypesValue81,
+    82: GameDefaults.definitionsSmartScriptConstantsActionTypesValue82,
+    83: GameDefaults.definitionsSmartScriptConstantsActionTypesValue83,
+    84: GameDefaults.definitionsSmartScriptConstantsActionTypesValue84,
+    85: GameDefaults.definitionsSmartScriptConstantsActionTypesValue85,
+    86: GameDefaults.definitionsSmartScriptConstantsActionTypesValue86,
+    87: GameDefaults.definitionsSmartScriptConstantsActionTypesValue87,
+    88: GameDefaults.definitionsSmartScriptConstantsActionTypesValue88,
+    89: GameDefaults.definitionsSmartScriptConstantsActionTypesValue89,
+    90: GameDefaults.definitionsSmartScriptConstantsActionTypesValue90,
+    91: GameDefaults.definitionsSmartScriptConstantsActionTypesValue91,
+    92: GameDefaults.definitionsSmartScriptConstantsActionTypesValue92,
+    93: GameDefaults.definitionsSmartScriptConstantsActionTypesValue93,
+    94: GameDefaults.definitionsSmartScriptConstantsActionTypesValue94,
+    95: GameDefaults.definitionsSmartScriptConstantsActionTypesValue95,
+    96: GameDefaults.definitionsSmartScriptConstantsActionTypesValue96,
+    97: GameDefaults.definitionsSmartScriptConstantsActionTypesValue97,
+    98: GameDefaults.definitionsSmartScriptConstantsActionTypesValue98,
+    99: GameDefaults.definitionsSmartScriptConstantsActionTypesValue99,
+    100: GameDefaults.definitionsSmartScriptConstantsActionTypesValue100,
+    101: GameDefaults.definitionsSmartScriptConstantsActionTypesValue101,
+    102: GameDefaults.definitionsSmartScriptConstantsActionTypesValue102,
+    103: GameDefaults.definitionsSmartScriptConstantsActionTypesValue103,
+    104: GameDefaults.definitionsSmartScriptConstantsActionTypesValue104,
+    105: GameDefaults.definitionsSmartScriptConstantsActionTypesValue105,
+    106: GameDefaults.definitionsSmartScriptConstantsActionTypesValue106,
+    107: GameDefaults.definitionsSmartScriptConstantsActionTypesValue107,
+    108: GameDefaults.definitionsSmartScriptConstantsActionTypesValue108,
+    109: GameDefaults.definitionsSmartScriptConstantsActionTypesValue109,
+    110: GameDefaults.definitionsSmartScriptConstantsActionTypesValue110,
+    111: GameDefaults.definitionsSmartScriptConstantsActionTypesValue111,
+    112: GameDefaults.definitionsSmartScriptConstantsActionTypesValue112,
+    113: GameDefaults.definitionsSmartScriptConstantsActionTypesValue113,
+    114: GameDefaults.definitionsSmartScriptConstantsActionTypesValue114,
+    115: GameDefaults.definitionsSmartScriptConstantsActionTypesValue115,
+    116: GameDefaults.definitionsSmartScriptConstantsActionTypesValue116,
+    117: GameDefaults.definitionsSmartScriptConstantsActionTypesValue117,
+    118: GameDefaults.definitionsSmartScriptConstantsActionTypesValue118,
+    121: GameDefaults.definitionsSmartScriptConstantsActionTypesValue121,
+    122: GameDefaults.definitionsSmartScriptConstantsActionTypesValue122,
+    123: GameDefaults.definitionsSmartScriptConstantsActionTypesValue123,
+    124: GameDefaults.definitionsSmartScriptConstantsActionTypesValue124,
+    125: GameDefaults.definitionsSmartScriptConstantsActionTypesValue125,
+    126: GameDefaults.definitionsSmartScriptConstantsActionTypesValue126,
+    131: GameDefaults.definitionsSmartScriptConstantsActionTypesValue131,
+    132: GameDefaults.definitionsSmartScriptConstantsActionTypesValue132,
+    134: GameDefaults.definitionsSmartScriptConstantsActionTypesValue134,
+    135: GameDefaults.definitionsSmartScriptConstantsActionTypesValue135,
+    136: GameDefaults.definitionsSmartScriptConstantsActionTypesValue136,
+    142: GameDefaults.definitionsSmartScriptConstantsActionTypesValue142,
+    201: GameDefaults.definitionsSmartScriptConstantsActionTypesValue201,
+    203: GameDefaults.definitionsSmartScriptConstantsActionTypesValue203,
+    204: GameDefaults.definitionsSmartScriptConstantsActionTypesValue204,
+    205: GameDefaults.definitionsSmartScriptConstantsActionTypesValue205,
+    206: GameDefaults.definitionsSmartScriptConstantsActionTypesValue206,
+    207: GameDefaults.definitionsSmartScriptConstantsActionTypesValue207,
+    208: GameDefaults.definitionsSmartScriptConstantsActionTypesValue208,
+    209: GameDefaults.definitionsSmartScriptConstantsActionTypesValue209,
+    210: GameDefaults.definitionsSmartScriptConstantsActionTypesValue210,
+    211: GameDefaults.definitionsSmartScriptConstantsActionTypesValue211,
+    212: GameDefaults.definitionsSmartScriptConstantsActionTypesValue212,
+    213: GameDefaults.definitionsSmartScriptConstantsActionTypesValue213,
+    214: GameDefaults.definitionsSmartScriptConstantsActionTypesValue214,
+    215: GameDefaults.definitionsSmartScriptConstantsActionTypesValue215,
+    216: GameDefaults.definitionsSmartScriptConstantsActionTypesValue216,
+    217: GameDefaults.definitionsSmartScriptConstantsActionTypesValue217,
+    218: GameDefaults.definitionsSmartScriptConstantsActionTypesValue218,
+    219: GameDefaults.definitionsSmartScriptConstantsActionTypesValue219,
+    220: GameDefaults.definitionsSmartScriptConstantsActionTypesValue220,
+    221: GameDefaults.definitionsSmartScriptConstantsActionTypesValue221,
+    222: GameDefaults.definitionsSmartScriptConstantsActionTypesValue222,
+    223: GameDefaults.definitionsSmartScriptConstantsActionTypesValue223,
+    224: GameDefaults.definitionsSmartScriptConstantsActionTypesValue224,
+    225: GameDefaults.definitionsSmartScriptConstantsActionTypesValue225,
+    226: GameDefaults.definitionsSmartScriptConstantsActionTypesValue226,
+    227: GameDefaults.definitionsSmartScriptConstantsActionTypesValue227,
+    228: GameDefaults.definitionsSmartScriptConstantsActionTypesValue228,
+    229: GameDefaults.definitionsSmartScriptConstantsActionTypesValue229,
+    230: GameDefaults.definitionsSmartScriptConstantsActionTypesValue230,
+    231: GameDefaults.definitionsSmartScriptConstantsActionTypesValue231,
+    232: GameDefaults.definitionsSmartScriptConstantsActionTypesValue232,
+    233: GameDefaults.definitionsSmartScriptConstantsActionTypesValue233,
+    234: GameDefaults.definitionsSmartScriptConstantsActionTypesValue234,
+    235: GameDefaults.definitionsSmartScriptConstantsActionTypesValue235,
+    236: GameDefaults.definitionsSmartScriptConstantsActionTypesValue236,
+    237: GameDefaults.definitionsSmartScriptConstantsActionTypesValue237,
+    238: GameDefaults.definitionsSmartScriptConstantsActionTypesValue238,
+    239: GameDefaults.definitionsSmartScriptConstantsActionTypesValue239,
+    240: GameDefaults.definitionsSmartScriptConstantsActionTypesValue240,
+    241: GameDefaults.definitionsSmartScriptConstantsActionTypesValue241,
+    242: GameDefaults.definitionsSmartScriptConstantsActionTypesValue242,
   };
   static SmartParameterGroupConfig actionParameterConfig(
     int type, {
@@ -598,18 +609,24 @@ abstract final class SmartScriptConstants {
     switch (type) {
       case 1:
         return _g(
-          IntegerNumberFieldSpec('文本组 ID'),
-          IntegerNumberFieldSpec('持续时间'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTextGroupId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDuration,
+          ),
           IntegerEnumFieldSpec(
-            '使用动作目标',
+            GameDefaults.definitionsSmartScriptConstantsUseActionTarget,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('延迟'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDelay,
+          ),
         );
       case 2:
         return _g(
           IntegerReferenceFieldSpec(
-            '阵营模板 ID',
+            GameDefaults.definitionsSmartScriptConstantsArrayTemplateId,
             reference: SmartParameterReference.factionTemplate,
           ),
         );
@@ -617,22 +634,26 @@ abstract final class SmartScriptConstants {
       case 43:
         return _g(
           IntegerReferenceFieldSpec(
-            '生物 Entry',
+            GameDefaults.definitionsConditionValueConfigCreatureId,
             reference: SmartParameterReference.creature,
           ),
           IntegerReferenceFieldSpec(
-            '模型 ID',
+            GameDefaults.definitionsSmartScriptConstantsModelId,
             reference: SmartParameterReference.creatureDisplay,
           ),
         );
       case 4:
         return _g(
-          IntegerNumberFieldSpec('声音 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId,
+          ),
           IntegerEnumFieldSpec(
-            '仅自身',
+            GameDefaults.definitionsSmartScriptConstantsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('距离'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
         );
       case 5:
       case 17:
@@ -647,18 +668,18 @@ abstract final class SmartScriptConstants {
       case 26:
         return _g(
           IntegerReferenceFieldSpec(
-            '任务 ID',
+            GameDefaults.definitionsConditionValueConfigQuestId,
             reference: SmartParameterReference.quest,
           ),
         );
       case 7:
         return _g(
           IntegerReferenceFieldSpec(
-            '任务 ID',
+            GameDefaults.definitionsConditionValueConfigQuestId,
             reference: SmartParameterReference.quest,
           ),
           IntegerEnumFieldSpec(
-            '直接添加',
+            GameDefaults.definitionsSmartScriptConstantsAddDirectly,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -696,42 +717,55 @@ abstract final class SmartScriptConstants {
       case 134:
         return _g(
           IntegerReferenceFieldSpec(
-            '法术 ID',
+            GameDefaults.definitionsConditionValueConfigSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerFlagsFieldSpec(
-            '施法标志',
+            GameDefaults.definitionsSmartScriptConstantsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
-          IntegerNumberFieldSpec('触发标志'),
-          IntegerNumberFieldSpec('目标数量限制'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTriggerSign,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetNumberLimits,
+          ),
         );
       case 12:
         return _g(
           IntegerReferenceFieldSpec(
-            '生物 Entry',
+            GameDefaults.definitionsConditionValueConfigCreatureId,
             reference: SmartParameterReference.creature,
           ),
-          IntegerNumberFieldSpec('临时召唤类型'),
-          IntegerNumberFieldSpec('持续时间'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTemporaryCallType,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDuration,
+          ),
           IntegerEnumFieldSpec(
-            '攻击触发者',
+            GameDefaults.definitionsSmartScriptConstantsAttackTrigger,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '攻击所有者',
+            GameDefaults.definitionsSmartScriptConstantsAttackTheOwner,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerFlagsFieldSpec(
-            '召唤标志',
+            GameDefaults.definitionsSmartScriptConstantsCallSign,
             flags: SmartScriptConstants.summonCreatureFlagItems,
           ),
         );
       case 13:
       case 14:
         return _g(
-          IntegerNumberFieldSpec('增加仇恨率'),
-          IntegerNumberFieldSpec('减少仇恨率'),
+          IntegerNumberFieldSpec(
+            GameDefaults
+                .definitionsSmartScriptConstantsIncreasingTheRateOfHatred,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsReducingTheRateOfHatred,
+          ),
         );
       case 18:
       case 19:
@@ -743,136 +777,214 @@ abstract final class SmartScriptConstants {
                 : CreatureFlags.unitFlag2Options,
           ),
           IntegerEnumFieldSpec(
-            '标志字段',
+            GameDefaults.definitionsSmartScriptConstantsMarkFields,
             options: const {0: 'UNIT_FIELD_FLAGS', 1: 'UNIT_FIELD_FLAGS_2'},
           ),
         );
       case 20:
         return _g(
           IntegerEnumFieldSpec(
-            '允许自动攻击',
+            GameDefaults.definitionsSmartScriptConstantsAllowAutomaticAttack,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 21:
         return _g(
           IntegerEnumFieldSpec(
-            '允许战斗移动',
+            GameDefaults.definitionsSmartScriptConstantsAllowBattleToMove,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 22:
-        return _g(IntegerNumberFieldSpec('事件阶段'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsEventsPhase,
+          ),
+        );
       case 23:
         return _g(
-          IntegerNumberFieldSpec('增加阶段'),
-          IntegerNumberFieldSpec('减少阶段'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsAdditionPhase,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsReductionPhase,
+          ),
         );
       case 25:
         return _g(
           IntegerEnumFieldSpec(
-            '播放表情',
+            GameDefaults.definitionsSmartScriptConstantsPlayEmoticons,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 28:
         return _g(
           IntegerReferenceFieldSpec(
-            '法术 ID',
+            GameDefaults.definitionsConditionValueConfigSpellId,
             reference: SmartParameterReference.spell,
           ),
-          IntegerNumberFieldSpec('层数'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsLayers,
+          ),
         );
       case 29:
         return _g(
-          IntegerNumberFieldSpec('距离'),
-          IntegerNumberFieldSpec('角度'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsAngle,
+          ),
           IntegerReferenceFieldSpec(
-            '结束生物 ID',
+            GameDefaults.definitionsSmartScriptConstantsEndBiologicalId,
             reference: SmartParameterReference.creature,
           ),
           IntegerNumberFieldSpec('Credit ID'),
-          IntegerNumberFieldSpec('Credit 类型'),
-          IntegerEnumFieldSpec('目标存活要求', options: const {0: '必须存活', 1: '允许死亡'}),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCreditType,
+          ),
+          IntegerEnumFieldSpec(
+            GameDefaults
+                .definitionsSmartScriptConstantsTargetSurvivalRequirements,
+            options: const {
+              0: GameDefaults.definitionsSmartScriptConstantsWeHaveToSurvive,
+              1: GameDefaults.definitionsSmartScriptConstantsAllowDeath,
+            },
+          ),
         );
       case 30:
         return _g(
-          IntegerNumberFieldSpec('阶段 1'),
-          IntegerNumberFieldSpec('阶段 2'),
-          IntegerNumberFieldSpec('阶段 3'),
-          IntegerNumberFieldSpec('阶段 4'),
-          IntegerNumberFieldSpec('阶段 5'),
-          IntegerNumberFieldSpec('阶段 6'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue1,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue2,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue3,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue4,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue5,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue6,
+          ),
         );
       case 31:
         return _g(
-          IntegerNumberFieldSpec('最小阶段'),
-          IntegerNumberFieldSpec('最大阶段'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMinimumStage,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMaximumStage,
+          ),
         );
       case 33:
         return _g(
           IntegerReferenceFieldSpec(
-            '生物 Entry',
+            GameDefaults.definitionsConditionValueConfigCreatureId,
             reference: SmartParameterReference.creature,
           ),
         );
       case 34:
         return _g(
-          IntegerNumberFieldSpec('字段'),
-          IntegerNumberFieldSpec('数据'),
-          IntegerNumberFieldSpec('数据类型'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsField,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionValueConfigData,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDataType,
+          ),
         );
       case 35:
-        return _g(IntegerNumberFieldSpec('字段'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsField,
+          ),
+        );
       case 36:
         return _g(
           IntegerReferenceFieldSpec(
-            '生物 Entry',
+            GameDefaults.definitionsConditionValueConfigCreatureId,
             reference: SmartParameterReference.creature,
           ),
           IntegerEnumFieldSpec(
-            '更新等级',
+            GameDefaults.definitionsSmartScriptConstantsUpdateLevel,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 37:
-        return _g(IntegerNumberFieldSpec('延迟毫秒'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDelayMilliseconds,
+          ),
+        );
       case 39:
         return _g(
-          IntegerNumberFieldSpec('半径'),
+          IntegerNumberFieldSpec(
+            GameDefaults
+                .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+          ),
           IntegerEnumFieldSpec(
-            '播放表情',
+            GameDefaults.definitionsSmartScriptConstantsPlayEmoticons,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 40:
-        return _g(IntegerNumberFieldSpec('武器状态'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsWeaponsStatus,
+          ),
+        );
       case 41:
         return _g(
-          IntegerNumberFieldSpec('延迟'),
-          IntegerNumberFieldSpec('强制刷新计时'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDelay,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsForceRefreshTime,
+          ),
           IntegerEnumFieldSpec(
-            '从世界移除',
+            GameDefaults.definitionsSmartScriptConstantsRemoveFromWorld,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 42:
         return _g(
-          IntegerNumberFieldSpec('最低生命值'),
-          IntegerNumberFieldSpec('百分比'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMinimumLifeValue,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPercentage,
+          ),
         );
       case 44:
         return _g(IntegerNumberFieldSpec('PhaseMask'));
       case 45:
       case 242:
         return _g(
-          IntegerNumberFieldSpec('数据字段'),
-          IntegerNumberFieldSpec(type == 242 ? '增量' : '数据值'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDataFields,
+          ),
+          IntegerNumberFieldSpec(
+            type == 242
+                ? GameDefaults.definitionsSmartScriptConstantsIncrement
+                : GameDefaults.definitionsSmartScriptConstantsDataValue,
+          ),
         );
       case 46:
       case 89:
       case 114:
-        return _g(IntegerNumberFieldSpec('距离'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
+        );
       case 47:
       case 48:
       case 59:
@@ -884,19 +996,25 @@ abstract final class SmartScriptConstants {
       case 211:
         return _g(
           IntegerEnumFieldSpec(
-            '状态',
+            GameDefaults.definitionsConditionValueConfigStatus,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 50:
         return _g(
           IntegerReferenceFieldSpec(
-            '游戏对象 ID',
+            GameDefaults.definitionsConditionValueConfigGameObjectId,
             reference: SmartParameterReference.gameObject,
           ),
-          IntegerNumberFieldSpec('消失时间'),
-          IntegerNumberFieldSpec('目标召唤'),
-          IntegerNumberFieldSpec('召唤类型'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimeOfDisappearing,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetCall,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCallType,
+          ),
         );
       case 52:
         return _g(
@@ -907,30 +1025,43 @@ abstract final class SmartScriptConstants {
         );
       case 53:
         return _g(
-          IntegerNumberFieldSpec('强制移动'),
-          IntegerNumberFieldSpec('护送路径 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsCreatureFlagsUnitFlag2OptionsValue64,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsEscortPathId,
+          ),
           IntegerEnumFieldSpec(
-            '重复',
+            GameDefaults.definitionsSmartScriptConstantsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerReferenceFieldSpec(
-            '任务 ID',
+            GameDefaults.definitionsConditionValueConfigQuestId,
             reference: SmartParameterReference.quest,
           ),
-          IntegerNumberFieldSpec('消失时间'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimeOfDisappearing,
+          ),
           IntegerNumberFieldSpec('ReactState'),
         );
       case 54:
-        return _g(IntegerNumberFieldSpec('暂停时间'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults
+                .definitionsGameObjectConstantsGameObjectDataSchemasValue06,
+          ),
+        );
       case 55:
         return _g(
-          IntegerNumberFieldSpec('消失时间'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimeOfDisappearing,
+          ),
           IntegerReferenceFieldSpec(
-            '任务 ID',
+            GameDefaults.definitionsConditionValueConfigQuestId,
             reference: SmartParameterReference.quest,
           ),
           IntegerEnumFieldSpec(
-            '任务失败',
+            GameDefaults.definitionsSmartScriptConstantsMissionFailed,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -938,124 +1069,199 @@ abstract final class SmartScriptConstants {
       case 57:
         return _g(
           IntegerReferenceFieldSpec(
-            '物品 Entry',
+            GameDefaults.definitionsSmartScriptConstantsEntry,
             reference: SmartParameterReference.item,
           ),
-          IntegerNumberFieldSpec('数量'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionValueConfigCount,
+          ),
         );
       case 58:
         return _g(
-          IntegerNumberFieldSpec('AI 模板 ID'),
-          IntegerNumberFieldSpec('参数 1'),
-          IntegerNumberFieldSpec('参数 2'),
-          IntegerNumberFieldSpec('参数 3'),
-          IntegerNumberFieldSpec('参数 4'),
-          IntegerNumberFieldSpec('参数 5'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsAiTemplateId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionValueConfigParameters1,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionValueConfigParameters2,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionValueConfigParameters3,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsParameters4,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsParameters5,
+          ),
         );
       case 60:
         return _g(
           IntegerEnumFieldSpec(
-            '飞行',
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue46,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('速度'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSpeed,
+          ),
           IntegerEnumFieldSpec(
-            '禁用重力',
+            GameDefaults
+                .definitionsCreatureEnumsCreatureFlightMovementOptionsValue1,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 62:
         return _g(
           IntegerReferenceFieldSpec(
-            '地图 ID',
+            GameDefaults.definitionsConditionValueConfigMapId,
             reference: SmartParameterReference.map,
           ),
         );
       case 63:
         return _g(
-          IntegerNumberFieldSpec('计数器 ID'),
-          IntegerNumberFieldSpec('值'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCounterId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue,
+          ),
           IntegerEnumFieldSpec(
-            '重置',
+            GameDefaults.definitionsSmartScriptConstantsReset,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '执行减法',
+            GameDefaults.definitionsSmartScriptConstantsExecuteSubtraction,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 64:
       case 100:
-        return _g(IntegerNumberFieldSpec('目标列表 ID'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetListId,
+          ),
+        );
       case 66:
         return _g(
           IntegerEnumFieldSpec(
-            '立即转向',
+            GameDefaults.definitionsSmartScriptConstantsTurnRightNow,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '随机朝向',
+            GameDefaults.definitionsSmartScriptConstantsRandomHead,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('转向角度'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTurnToAnAngle,
+          ),
         );
       case 67:
         return _g(
-          IntegerNumberFieldSpec('定时事件 ID'),
-          IntegerNumberFieldSpec('首次最短时间'),
-          IntegerNumberFieldSpec('首次最长时间'),
-          IntegerNumberFieldSpec('重复最短时间'),
-          IntegerNumberFieldSpec('重复最长时间'),
-          IntegerNumberFieldSpec('几率'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimedEventId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMinimumTimeForFirstTime,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsForTheFirstTime,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsChance,
+          ),
         );
       case 68:
         return _g(IntegerNumberFieldSpec('Movie ID'));
       case 69:
         return _g(
-          IntegerNumberFieldSpec('点 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPointId,
+          ),
           IntegerEnumFieldSpec(
-            '运输坐标',
+            GameDefaults.definitionsSmartScriptConstantsTransportCoordinates,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '受控移动',
+            GameDefaults.definitionsSmartScriptConstantsControlledMovement,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('接触距离'),
-          IntegerNumberFieldSpec('战斗距离'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDistanceOfExposure,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCombatDistance,
+          ),
           IntegerEnumFieldSpec(
-            '禁用强制终点',
+            GameDefaults
+                .definitionsSmartScriptConstantsDisableMandatoryEndpoint,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 70:
-        return _g(IntegerNumberFieldSpec('对象刷新时间'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsObjectRefreshTime,
+          ),
+        );
       case 71:
         return _g(
-          IntegerNumberFieldSpec('装备 ID'),
-          IntegerNumberFieldSpec('槽位掩码'),
-          IntegerNumberFieldSpec('主手物品'),
-          IntegerNumberFieldSpec('副手物品'),
-          IntegerNumberFieldSpec('远程物品'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsEquipmentId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSlotMask,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMainHandy,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsItemEnumsItemInventoryTypeOptionsValue23,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsRemoteObjects,
+          ),
         );
       case 73:
       case 74:
-        return _g(IntegerNumberFieldSpec('定时事件 ID'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimedEventId,
+          ),
+        );
       case 75:
         return _g(
           IntegerReferenceFieldSpec(
-            '法术 ID',
+            GameDefaults.definitionsConditionValueConfigSpellId,
             reference: SmartParameterReference.spell,
           ),
         );
       case 79:
-        return _g(IntegerNumberFieldSpec('距离'), IntegerNumberFieldSpec('角度'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsAngle,
+          ),
+        );
       case 80:
         return _g(
-          IntegerNumberFieldSpec('定时列表 ID'),
-          IntegerNumberFieldSpec('计时类型'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimeListId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimingType,
+          ),
           IntegerEnumFieldSpec(
-            '允许覆盖',
+            GameDefaults.definitionsSmartScriptConstantsAllowOverwrite,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1070,64 +1276,99 @@ abstract final class SmartScriptConstants {
         );
       case 84:
         return _g(
-          IntegerNumberFieldSpec('文本组 ID'),
-          IntegerNumberFieldSpec('持续时间'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTextGroupId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDuration,
+          ),
         );
       case 86:
         return _g(
           IntegerReferenceFieldSpec(
-            '法术 ID',
+            GameDefaults.definitionsConditionValueConfigSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerFlagsFieldSpec(
-            '施法标志',
+            GameDefaults.definitionsSmartScriptConstantsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
           IntegerEnumFieldSpec(
-            '施法目标类型',
+            GameDefaults.definitionsSmartScriptConstantsTypeOfTargetApplied,
             options: SmartScriptConstants.targetTypes,
           ),
-          IntegerNumberFieldSpec('施法参数 1'),
-          IntegerNumberFieldSpec('施法参数 2'),
-          IntegerNumberFieldSpec('施法参数 3'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue12,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue22,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue32,
+          ),
         );
       case 87:
         return _g(
-          IntegerNumberFieldSpec('动作列表 1'),
-          IntegerNumberFieldSpec('动作列表 2'),
-          IntegerNumberFieldSpec('动作列表 3'),
-          IntegerNumberFieldSpec('动作列表 4'),
-          IntegerNumberFieldSpec('动作列表 5'),
-          IntegerNumberFieldSpec('动作列表 6'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue13,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue23,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue33,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue42,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue52,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue62,
+          ),
         );
       case 88:
         return _g(
-          IntegerNumberFieldSpec('最小动作 ID'),
-          IntegerNumberFieldSpec('最大动作 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMinimumActionId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMaximumActionId,
+          ),
         );
       case 90:
       case 91:
         return _g(
-          IntegerNumberFieldSpec('单位字节值'),
-          IntegerNumberFieldSpec('字段类型'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsByteValues,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsFieldType,
+          ),
         );
       case 92:
         return _g(
           IntegerEnumFieldSpec(
-            '包含延迟法术',
+            GameDefaults.definitionsSmartScriptConstantsIncludeLateArts,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerReferenceFieldSpec(
-            '法术 ID',
+            GameDefaults.definitionsConditionValueConfigSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerEnumFieldSpec(
-            '包含瞬发法术',
+            GameDefaults
+                .definitionsSmartScriptConstantsItIncludesInstantaneousMagic,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 93:
-        return _g(IntegerNumberFieldSpec('自定义动画 ID'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCustomAnimationId,
+          ),
+        );
       case 94:
       case 95:
       case 96:
@@ -1139,10 +1380,14 @@ abstract final class SmartScriptConstants {
         );
       case 97:
         return _g(
-          IntegerNumberFieldSpec('水平速度'),
-          IntegerNumberFieldSpec('垂直速度'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsHorizontalSpeed,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsVerticalSpeed,
+          ),
           IntegerEnumFieldSpec(
-            '自身跳跃',
+            GameDefaults.definitionsSmartScriptConstantsJumpingOnYourOwn,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1161,25 +1406,31 @@ abstract final class SmartScriptConstants {
       case 118:
         return _g(IntegerNumberFieldSpec(type == 99 ? 'LootState' : 'GOState'));
       case 101:
-        return _g(IntegerNumberFieldSpec('生成位置'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsGenerateLocation,
+          ),
+        );
       case 104:
       case 105:
       case 106:
         return _g(
           IntegerFlagsFieldSpec(
-            '对象标志',
+            GameDefaults.definitionsSmartScriptConstantsObjectMark,
             flags: GameObjectConstants.gameObjectFlagItems,
           ),
         );
       case 107:
         return _g(
-          IntegerNumberFieldSpec('生物组 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsBiogroupId,
+          ),
           IntegerEnumFieldSpec(
-            '攻击触发者',
+            GameDefaults.definitionsSmartScriptConstantsAttackTrigger,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '攻击所有者',
+            GameDefaults.definitionsSmartScriptConstantsAttackTheOwner,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1187,74 +1438,118 @@ abstract final class SmartScriptConstants {
       case 109:
       case 110:
         return _g(
-          IntegerNumberFieldSpec('资源类型'),
-          IntegerNumberFieldSpec('资源值'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTypeOfResources,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValueOfResources,
+          ),
         );
       case 111:
       case 112:
-        return _g(IntegerNumberFieldSpec('游戏事件 ID'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionValueConfigGameEventId,
+          ),
+        );
       case 113:
         return _g(
           IntegerReferenceFieldSpec(
-            '路径 ID 1',
+            GameDefaults.definitionsSmartScriptConstantsPathId1,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerReferenceFieldSpec(
-            '路径 ID 2',
+            GameDefaults.definitionsSmartScriptConstantsPathId2,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerEnumFieldSpec(
-            '重复',
+            GameDefaults.definitionsSmartScriptConstantsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('强制移动'),
-          IntegerNumberFieldSpec('路径来源'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsCreatureFlagsUnitFlag2OptionsValue64,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPathSource,
+          ),
         );
       case 115:
         return _g(
-          IntegerNumberFieldSpec('声音 ID 1'),
-          IntegerNumberFieldSpec('声音 ID 2'),
-          IntegerNumberFieldSpec('声音 ID 3'),
-          IntegerNumberFieldSpec('声音 ID 4'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId1,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId2,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId3,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId4,
+          ),
           IntegerEnumFieldSpec(
-            '仅自身',
+            GameDefaults.definitionsSmartScriptConstantsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('距离'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
         );
       case 116:
-        return _g(IntegerNumberFieldSpec('尸体延迟'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTheBodySDelayed,
+          ),
+        );
       case 121:
-        return _g(IntegerNumberFieldSpec('视野距离'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsViewDistance,
+          ),
+        );
       case 122:
-        return _g(IntegerNumberFieldSpec('逃跑时间'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTimeOfEscape,
+          ),
+        );
       case 123:
         return _g(
-          IntegerNumberFieldSpec('增加仇恨'),
-          IntegerNumberFieldSpec('减少仇恨'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsIncreasingHate,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsReducingHatred,
+          ),
         );
       case 124:
         return _g(
-          IntegerNumberFieldSpec('装备 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsEquipmentId,
+          ),
           IntegerEnumFieldSpec(
-            '强制加载',
+            GameDefaults.definitionsSmartScriptConstantsForceLoad,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 125:
         return _g(
-          IntegerNumberFieldSpec('最小定时 ID'),
-          IntegerNumberFieldSpec('最大定时 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMinimumTimingId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMaximumTimedId,
+          ),
         );
       case 131:
         return _g(
           IntegerNumberFieldSpec('SpawnGroup ID'),
           IntegerEnumFieldSpec(
-            '忽略刷新',
+            GameDefaults.definitionsSmartScriptConstantsIgnoreRefresh,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '强制',
+            GameDefaults.definitionsSmartScriptConstantsForce,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1262,7 +1557,8 @@ abstract final class SmartScriptConstants {
         return _g(
           IntegerNumberFieldSpec('SpawnGroup ID'),
           IntegerEnumFieldSpec(
-            '删除重生计时',
+            GameDefaults
+                .definitionsSmartScriptConstantsWhenTheLivelihoodIsRemoved,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1275,71 +1571,112 @@ abstract final class SmartScriptConstants {
         );
       case 136:
         return _g(
-          IntegerNumberFieldSpec('移动类型'),
-          IntegerNumberFieldSpec('速度整数部分'),
-          IntegerNumberFieldSpec('速度小数部分'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMoveType,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSpeedIntegerPart,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSpeedDecimalPart,
+          ),
         );
       case 142:
-        return _g(IntegerNumberFieldSpec('生命百分比'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPercentageOfLife,
+          ),
+        );
       case 201:
         return _g(
-          IntegerNumberFieldSpec('点 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPointId,
+          ),
           IntegerEnumFieldSpec(
-            '禁用强制终点',
+            GameDefaults
+                .definitionsSmartScriptConstantsDisableMandatoryEndpoint,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 204:
-        return _g(IntegerNumberFieldSpec('单位移动标志'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsOrganisation,
+          ),
+        );
       case 205:
-        return _g(IntegerNumberFieldSpec('战斗距离'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCombatDistance,
+          ),
+        );
       case 208:
       case 209:
         return _g(
-          IntegerNumberFieldSpec('免疫类型'),
-          IntegerNumberFieldSpec('免疫 ID'),
-          IntegerNumberFieldSpec('值'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTypeOfImmunization,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsIdImmunization,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsValue,
+          ),
         );
       case 212:
         return _g(
           IntegerEnumFieldSpec(
-            '停止移动',
+            GameDefaults.definitionsSmartScriptConstantsStopMoving,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '移动过期',
+            GameDefaults.definitionsSmartScriptConstantsMoveExpire,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 216:
         return _g(
-          IntegerNumberFieldSpec('声音 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId,
+          ),
           IntegerEnumFieldSpec(
-            '仅自身',
+            GameDefaults.definitionsSmartScriptConstantsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('音乐类型'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMusicType,
+          ),
         );
       case 217:
         return _g(
-          IntegerNumberFieldSpec('声音 ID 1'),
-          IntegerNumberFieldSpec('声音 ID 2'),
-          IntegerNumberFieldSpec('声音 ID 3'),
-          IntegerNumberFieldSpec('声音 ID 4'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId1,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId2,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId3,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSoundId4,
+          ),
           IntegerEnumFieldSpec(
-            '仅自身',
+            GameDefaults.definitionsSmartScriptConstantsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('音乐类型'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMusicType,
+          ),
         );
       case 218:
         return _g(
           IntegerReferenceFieldSpec(
-            '法术 ID',
+            GameDefaults.definitionsConditionValueConfigSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerFlagsFieldSpec(
-            '施法标志',
+            GameDefaults.definitionsSmartScriptConstantsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
           IntegerNumberFieldSpec('BasePoint 0'),
@@ -1349,156 +1686,245 @@ abstract final class SmartScriptConstants {
       case 219:
         return _g(
           IntegerReferenceFieldSpec(
-            '召唤生物 ID',
+            GameDefaults.definitionsSmartScriptConstantsCallTheLivingId,
             reference: SmartParameterReference.creature,
           ),
-          IntegerNumberFieldSpec('持续时间'),
-          IntegerNumberFieldSpec('环间距'),
-          IntegerNumberFieldSpec('召唤间距'),
-          IntegerNumberFieldSpec('锥体长度'),
-          IntegerNumberFieldSpec('锥体角度'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDuration,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsRingSpacing,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsCallSpacing,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsConicalLength,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsConeAngle,
+          ),
         );
       case 220:
         return _g(
-          IntegerNumberFieldSpec('系统文本 ID'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSystemTextId,
+          ),
           IntegerEnumFieldSpec(
-            '喊话',
+            GameDefaults.definitionsSmartScriptConstantsSaySomething,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 221:
         return _g(
           IntegerReferenceFieldSpec(
-            '召唤生物 ID',
+            GameDefaults.definitionsSmartScriptConstantsCallTheLivingId,
             reference: SmartParameterReference.creature,
           ),
-          IntegerNumberFieldSpec('持续时间'),
-          IntegerNumberFieldSpec('螺旋 A'),
-          IntegerNumberFieldSpec('螺旋 K'),
-          IntegerNumberFieldSpec('最大范围'),
-          IntegerNumberFieldSpec('Phi 增量'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDuration,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsSpiralA,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsHelixKing,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMaximumRange,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPhiIncrement,
+          ),
         );
       case 223:
         return _g(
           IntegerNumberFieldSpec('Action ID'),
           IntegerEnumFieldSpec(
-            '负值',
+            GameDefaults.definitionsSmartScriptConstantsNegative,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '副本目标',
+            GameDefaults.definitionsSmartScriptConstantsCopyTarget,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 225:
         return _g(
           IntegerEnumFieldSpec(
-            '使用触发者 ID',
+            GameDefaults.definitionsSmartScriptConstantsUseTriggerId,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('索引'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsLabelIndex,
+          ),
         );
       case 226:
         return _g(
           IntegerEnumFieldSpec(
-            '状态',
-            options: const {0: '禁用重生', 1: '立即重生一次', 2: '启用重生'},
+            GameDefaults.definitionsConditionValueConfigStatus,
+            options: const {
+              0: GameDefaults.definitionsSmartScriptConstantsDisableRebirth,
+              1: GameDefaults.definitionsSmartScriptConstantsRebornImmediately,
+              2: GameDefaults.definitionsSmartScriptConstantsEnableRebirth,
+            },
           ),
-          IntegerNumberFieldSpec('生成最短时间'),
-          IntegerNumberFieldSpec('生成最长时间'),
-          IntegerNumberFieldSpec('刷新延迟'),
-          IntegerNumberFieldSpec('尸体延迟'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsGenerateMinimumTime,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults
+                .definitionsSmartScriptConstantsGenerateAsLongAsPossible,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsRefreshDelay,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTheBodySDelayed,
+          ),
           IntegerEnumFieldSpec(
-            '不消失',
+            GameDefaults.definitionsSmartScriptConstantsDonTDisappear,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 227:
-        return _g(IntegerNumberFieldSpec('缩放值'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsZoomValue,
+          ),
+        );
       case 228:
         return _g(
           IntegerReferenceFieldSpec(
-            '召唤生物 ID',
+            GameDefaults.definitionsSmartScriptConstantsCallTheLivingId,
             reference: SmartParameterReference.creature,
           ),
-          IntegerNumberFieldSpec('持续时间'),
-          IntegerNumberFieldSpec('重复次数'),
-          IntegerNumberFieldSpec('起始角度'),
-          IntegerNumberFieldSpec('步进角度'),
-          IntegerNumberFieldSpec('距离'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsDuration,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsNumberOfRepeats,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsStartAngle,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsStepAngle,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
         );
       case 229:
-        return _g(IntegerNumberFieldSpec('法术视觉 ID'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsMagicVisualId,
+          ),
+        );
       case 230:
         return _g(
           IntegerEnumFieldSpec(
-            '跟随状态',
+            GameDefaults.definitionsSmartScriptConstantsFollow,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('跟随类型'),
-          IntegerNumberFieldSpec('距离'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsFollowType,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          ),
         );
       case 231:
         return _g(
-          IntegerNumberFieldSpec('朝向模式'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsHeadingMode,
+          ),
           IntegerEnumFieldSpec(
-            '目标类型',
+            GameDefaults.definitionsSmartScriptConstantsTargetType,
             options: SmartScriptConstants.targetTypes,
           ),
-          IntegerNumberFieldSpec('目标参数 1'),
-          IntegerNumberFieldSpec('目标参数 2'),
-          IntegerNumberFieldSpec('目标参数 3'),
-          IntegerNumberFieldSpec('目标参数 4'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetParameters1,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetParameters2,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetParameters3,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsTargetParameters4,
+          ),
         );
       case 232:
         return _g(
           IntegerReferenceFieldSpec(
-            '路径 ID',
+            GameDefaults.definitionsSmartScriptConstantsPathId,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerEnumFieldSpec(
-            '重复',
+            GameDefaults.definitionsSmartScriptConstantsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('路径来源'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsPathSource,
+          ),
         );
       case 233:
         return _g(
           IntegerReferenceFieldSpec(
-            '路径 ID 1',
+            GameDefaults.definitionsSmartScriptConstantsPathId1,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerReferenceFieldSpec(
-            '路径 ID 2',
+            GameDefaults.definitionsSmartScriptConstantsPathId2,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerEnumFieldSpec(
-            '重复',
+            GameDefaults.definitionsSmartScriptConstantsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 235:
-        return _g(IntegerNumberFieldSpec('暂停时间'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults
+                .definitionsGameObjectConstantsGameObjectDataSchemasValue06,
+          ),
+        );
       case 236:
-        return _g(IntegerNumberFieldSpec('覆盖计时器'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsOverwriteTimer,
+          ),
+        );
       case 237:
         return _g(
-          IntegerNumberFieldSpec('脚本事件 ID'),
-          IntegerNumberFieldSpec('参数'),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsScriptEventId,
+          ),
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsParameters,
+          ),
         );
       case 238:
         return _g(
           IntegerEnumFieldSpec(
-            '禁用声望奖励',
+            GameDefaults
+                .definitionsSmartScriptConstantsDisableReputationalRewards,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            '禁用掉落奖励',
+            GameDefaults.definitionsSmartScriptConstantsDisableDropReward,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 239:
-        return _g(IntegerNumberFieldSpec('动画层级'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsAnimationLevel,
+          ),
+        );
       case 240:
         return _g(
           IntegerReferenceFieldSpec(
@@ -1507,7 +1933,11 @@ abstract final class SmartScriptConstants {
           ),
         );
       case 241:
-        return _g(IntegerNumberFieldSpec('游戏对象组 ID'));
+        return _g(
+          IntegerNumberFieldSpec(
+            GameDefaults.definitionsSmartScriptConstantsGameObjectGroupId,
+          ),
+        );
       default:
         return _none;
     }
@@ -1519,275 +1949,468 @@ abstract final class SmartScriptConstants {
       final hasParam5 = const {9, 32, 67, 74, 105, 106, 110}.contains(type);
       final hasParam6 = const {9, 67, 74, 105, 106, 110}.contains(type);
       return _g(
-        IntegerNumberFieldSpec(percent ? '最小百分比' : '最小值'),
-        IntegerNumberFieldSpec(percent ? '最大百分比' : '最大值'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          percent
+              ? GameDefaults.definitionsSmartScriptConstantsMinimumPercentage
+              : GameDefaults.definitionsSmartScriptConstantsMinimum,
+        ),
+        IntegerNumberFieldSpec(
+          percent
+              ? GameDefaults.definitionsSmartScriptConstantsMaximumPercentage
+              : GameDefaults.definitionsSmartScriptConstantsMax,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
         hasParam5
             ? IntegerNumberFieldSpec(
                 type == 32
-                    ? '生命百分比阈值'
+                    ? GameDefaults
+                          .definitionsSmartScriptConstantsLifePercentageThreshold
                     : type == 74
-                    ? '生命百分比'
+                    ? GameDefaults
+                          .definitionsSmartScriptConstantsPercentageOfLife
                     : type == 110
-                    ? '距离'
-                    : '范围最小值',
+                    ? GameDefaults
+                          .definitionsConditionTypesConditionTypeOptionsValue35
+                    : GameDefaults
+                          .definitionsSmartScriptConstantsMinimumRangeValue,
               )
             : _unused,
         hasParam6
             ? type == 110
                   ? IntegerEnumFieldSpec(
-                      '反向',
+                      GameDefaults.definitionsSmartScriptConstantsReverse,
                       options: SmartScriptConstants.smartBooleanOptions,
                     )
-                  : IntegerNumberFieldSpec(type == 74 ? '半径' : '范围最大值')
+                  : IntegerNumberFieldSpec(
+                      type == 74
+                          ? GameDefaults
+                                .definitionsGameObjectConstantsGameObjectDataSchemasValue111
+                          : GameDefaults
+                                .definitionsSmartScriptConstantsMaxRange,
+                    )
             : _unused,
       );
     }
     return switch (type) {
       5 => _g(
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
         IntegerEnumFieldSpec(
-          '仅玩家',
+          GameDefaults.definitionsSmartScriptConstantsPlayersOnly,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
         IntegerReferenceFieldSpec(
-          '生物 Entry',
+          GameDefaults.definitionsConditionValueConfigCreatureId,
           reference: SmartParameterReference.creature,
         ),
       ),
       8 || 31 => _g(
         IntegerReferenceFieldSpec(
-          '法术 ID',
+          GameDefaults.definitionsConditionValueConfigSpellId,
           reference: SmartParameterReference.spell,
         ),
-        IntegerNumberFieldSpec('法术学派掩码'),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsSchoolMask,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       10 || 26 => _g(
         IntegerEnumFieldSpec(
-          '敌对模式',
+          GameDefaults.definitionsSmartScriptConstantsHostileModel,
           options: SmartScriptConstants.losHostilityOptions,
         ),
-        IntegerNumberFieldSpec('最大距离'),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
         IntegerEnumFieldSpec(
-          '仅玩家',
+          GameDefaults.definitionsSmartScriptConstantsPlayersOnly,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
       ),
       11 => _g(
         IntegerEnumFieldSpec(
-          '重生条件',
+          GameDefaults.definitionsSmartScriptConstantsRebirthConditions,
           options: SmartScriptConstants.respawnConditionOptions,
         ),
         IntegerReferenceFieldSpec(
-          '地图 ID',
+          GameDefaults.definitionsConditionValueConfigMapId,
           reference: SmartParameterReference.map,
         ),
         IntegerReferenceFieldSpec(
-          '区域 ID',
+          GameDefaults.definitionsConditionValueConfigRegionalId,
           reference: SmartParameterReference.area,
         ),
       ),
       13 => _g(
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
         IntegerReferenceFieldSpec(
-          '法术 ID',
+          GameDefaults.definitionsConditionValueConfigSpellId,
           reference: SmartParameterReference.spell,
         ),
       ),
       14 => _g(
-        IntegerNumberFieldSpec('生命缺口'),
-        IntegerNumberFieldSpec('半径'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsLifeGap,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
       ),
       15 => _g(
-        IntegerNumberFieldSpec('半径'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
       ),
       16 => _g(
         IntegerReferenceFieldSpec(
-          '法术 ID',
+          GameDefaults.definitionsConditionValueConfigSpellId,
           reference: SmartParameterReference.spell,
         ),
-        IntegerNumberFieldSpec('半径'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
         IntegerEnumFieldSpec(
-          '仅战斗中',
+          GameDefaults.definitionsSmartScriptConstantsOnlyInBattle,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
       ),
       17 || 35 || 82 || 107 => _g(
         IntegerReferenceFieldSpec(
-          '生物 Entry',
+          GameDefaults.definitionsConditionValueConfigCreatureId,
           reference: SmartParameterReference.creature,
         ),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       19 || 20 => _g(
         IntegerReferenceFieldSpec(
-          '任务 ID',
+          GameDefaults.definitionsConditionValueConfigQuestId,
           reference: SmartParameterReference.quest,
         ),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       22 => _g(
         IntegerReferenceFieldSpec(
-          '文本表情 ID',
+          GameDefaults.definitionsSmartScriptConstantsTextEmoticonsId,
           reference: SmartParameterReference.textEmote,
         ),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       23 || 24 => _g(
         IntegerReferenceFieldSpec(
-          '法术 ID',
+          GameDefaults.definitionsConditionValueConfigSpellId,
           reference: SmartParameterReference.spell,
         ),
-        IntegerNumberFieldSpec('层数'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsLayers,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
       ),
       27 || 28 => _g(
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       29 => _g(
         IntegerEnumFieldSpec(
-          '移除时触发',
+          GameDefaults.definitionsSmartScriptConstantsTriggerOnRemove,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
       ),
       34 => _g(
-        IntegerNumberFieldSpec('移动类型'),
-        IntegerNumberFieldSpec('点 ID'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMoveType,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsPointId,
+        ),
         IntegerReferenceFieldSpec(
-          '路径 ID',
+          GameDefaults.definitionsSmartScriptConstantsPathId,
           reference: SmartParameterReference.waypointPath,
         ),
       ),
       38 => _g(
-        IntegerNumberFieldSpec('数据 ID'),
-        IntegerNumberFieldSpec('值'),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsDataId,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsValue,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       39 || 40 || 55 || 56 || 57 || 58 => _g(
-        IntegerNumberFieldSpec('点 ID'),
-        IntegerNumberFieldSpec('护送路径 ID'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsPointId,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsEscortPathId,
+        ),
       ),
       108 || 109 => _g(
-        IntegerNumberFieldSpec('点 ID'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsPointId,
+        ),
         IntegerReferenceFieldSpec(
-          '路径 ID',
+          GameDefaults.definitionsSmartScriptConstantsPathId,
           reference: SmartParameterReference.waypointPath,
         ),
       ),
       42 => _g(
         IntegerReferenceFieldSpec(
-          '生物 Entry',
+          GameDefaults.definitionsConditionValueConfigCreatureId,
           reference: SmartParameterReference.creature,
         ),
       ),
-      44 => _g(IntegerNumberFieldSpec('点 ID')),
+      44 => _g(
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsPointId,
+        ),
+      ),
       45 => _g(
-        IntegerNumberFieldSpec('阵营'),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue6,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
-      46 => _g(IntegerNumberFieldSpec('区域触发 ID')),
+      46 => _g(
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsAreaTriggerId,
+        ),
+      ),
       52 => _g(
-        IntegerNumberFieldSpec('文本组 ID'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsTextGroupId,
+        ),
         IntegerReferenceFieldSpec(
-          '生物 Entry',
+          GameDefaults.definitionsConditionValueConfigCreatureId,
           reference: SmartParameterReference.creature,
         ),
       ),
-      59 => _g(IntegerNumberFieldSpec('定时事件 ID')),
+      59 => _g(
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsTimedEventId,
+        ),
+      ),
       62 => _g(
         IntegerReferenceFieldSpec(
-          '菜单 ID',
+          GameDefaults.definitionsSmartScriptConstantsMenuId,
           reference: SmartParameterReference.gossipMenu,
         ),
         IntegerNumberFieldSpec('Action ID'),
       ),
       64 => _g(
         IntegerEnumFieldSpec(
-          '过滤方式',
+          GameDefaults.definitionsSmartScriptConstantsFilter,
           options: SmartScriptConstants.gossipHelloFilterOptions,
         ),
       ),
       66 => _g(
         IntegerFlagsFieldSpec(
-          '事件阶段掩码',
+          GameDefaults.definitionsSmartScriptConstantsEventPhaseMask,
           flags: SmartScriptConstants.eventPhaseFlagItems,
         ),
       ),
-      68 || 69 => _g(IntegerNumberFieldSpec('游戏事件 ID')),
-      70 => _g(IntegerNumberFieldSpec('GO 状态')),
-      71 => _g(IntegerNumberFieldSpec('事件 ID')),
+      68 || 69 => _g(
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsConditionValueConfigGameEventId,
+        ),
+      ),
+      70 => _g(
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsGoStatus,
+        ),
+      ),
+      71 => _g(
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+        ),
+      ),
       72 => _g(
-        IntegerNumberFieldSpec('事件 ID'),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       75 => _g(
-        IntegerNumberFieldSpec('生物 GUID'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsBiologicalGuid,
+        ),
         IntegerReferenceFieldSpec(
-          '生物 Entry',
+          GameDefaults.definitionsConditionValueConfigCreatureId,
           reference: SmartParameterReference.creature,
         ),
-        IntegerNumberFieldSpec('距离'),
-        IntegerNumberFieldSpec('重复时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTime,
+        ),
       ),
       76 => _g(
-        IntegerNumberFieldSpec('游戏对象 GUID'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsGameObjectGuid,
+        ),
         IntegerReferenceFieldSpec(
-          '游戏对象 ID',
+          GameDefaults.definitionsConditionValueConfigGameObjectId,
           reference: SmartParameterReference.gameObject,
         ),
-        IntegerNumberFieldSpec('距离'),
-        IntegerNumberFieldSpec('重复时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTime,
+        ),
       ),
       77 => _g(
-        IntegerNumberFieldSpec('计数器 ID'),
-        IntegerNumberFieldSpec('值'),
-        IntegerNumberFieldSpec('冷却最短时间'),
-        IntegerNumberFieldSpec('冷却最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsCounterId,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsValue,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinCooldown,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaxCooldown,
+        ),
       ),
       101 => _g(
-        IntegerNumberFieldSpec('最少玩家数'),
-        IntegerNumberFieldSpec('半径'),
-        IntegerNumberFieldSpec('首次时间'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMinimumNumberOfPlayers,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsFirstTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
       ),
       102 => _g(
-        IntegerNumberFieldSpec('最多玩家数'),
-        IntegerNumberFieldSpec('半径'),
-        IntegerNumberFieldSpec('首次时间'),
-        IntegerNumberFieldSpec('重复最短时间'),
-        IntegerNumberFieldSpec('重复最长时间'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsMaximumNumberOfPlayers,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults
+              .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsFirstTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatTheShortestTime,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRepeatForTheLongestTime,
+        ),
       ),
       103 || 104 => _g(
         IntegerEnumFieldSpec(
-          '单位类型',
+          GameDefaults.definitionsSmartScriptConstantsTypeOfUnit,
           options: SmartScriptConstants.nearUnitTypeOptions,
         ),
         IntegerNumberFieldSpec('Entry'),
-        IntegerNumberFieldSpec('数量'),
-        IntegerNumberFieldSpec('范围'),
-        IntegerNumberFieldSpec('计时器'),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsConditionValueConfigCount,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsRange,
+        ),
+        IntegerNumberFieldSpec(
+          GameDefaults.definitionsSmartScriptConstantsTimer,
+        ),
       ),
       _ => _none,
     };
@@ -1814,196 +2437,270 @@ abstract final class SmartScriptConstants {
   static bool isUnused(IntegerFieldSpec<SmartParameterReference> spec) =>
       identical(spec, _unused);
 
-  static SmartParameterGroupConfig targetParameterConfig(int type) =>
-      switch (type) {
-        3 || 4 || 5 || 6 => _g(
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '仅玩家',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-          IntegerNumberFieldSpec('资源类型 + 1'),
-          IntegerReferenceFieldSpec(
-            '缺少的光环',
-            reference: SmartParameterReference.spell,
-          ),
-        ),
-        9 => _g(
-          IntegerReferenceFieldSpec(
-            '生物 Entry',
-            reference: SmartParameterReference.creature,
-          ),
-          IntegerNumberFieldSpec('最小距离'),
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '存活状态',
-            options: SmartScriptConstants.livingStateOptions,
-          ),
-        ),
-        10 => _g(
-          IntegerNumberFieldSpec('生物 GUID'),
-          IntegerReferenceFieldSpec(
-            '生物 Entry',
-            reference: SmartParameterReference.creature,
-          ),
-        ),
-        11 => _g(
-          IntegerReferenceFieldSpec(
-            '生物 Entry',
-            reference: SmartParameterReference.creature,
-          ),
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '存活状态',
-            options: SmartScriptConstants.livingStateOptions,
-          ),
-        ),
-        12 => _g(IntegerNumberFieldSpec('已存储目标 ID')),
-        13 => _g(
-          IntegerReferenceFieldSpec(
-            '游戏对象 ID',
-            reference: SmartParameterReference.gameObject,
-          ),
-          IntegerNumberFieldSpec('最小距离'),
-          IntegerNumberFieldSpec('最大距离'),
-        ),
-        14 => _g(
-          IntegerNumberFieldSpec('游戏对象 GUID'),
-          IntegerReferenceFieldSpec(
-            '游戏对象 ID',
-            reference: SmartParameterReference.gameObject,
-          ),
-        ),
-        15 => _g(
-          IntegerReferenceFieldSpec(
-            '游戏对象 ID',
-            reference: SmartParameterReference.gameObject,
-          ),
-          IntegerNumberFieldSpec('最大距离'),
-        ),
-        16 => _g(
-          IntegerEnumFieldSpec(
-            '包含宠物',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        17 => _g(
-          IntegerNumberFieldSpec('最小距离'),
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerNumberFieldSpec('最大数量'),
-        ),
-        18 || 21 => _g(IntegerNumberFieldSpec('最大距离')),
-        19 => _g(
-          IntegerReferenceFieldSpec(
-            '生物 Entry',
-            reference: SmartParameterReference.creature,
-          ),
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '死亡目标',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        20 => _g(
-          IntegerReferenceFieldSpec(
-            '游戏对象 ID',
-            reference: SmartParameterReference.gameObject,
-          ),
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '仅已生成',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        23 => _g(
-          IntegerEnumFieldSpec(
-            '控制/所有者',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        24 => _g(IntegerNumberFieldSpec('最大距离')),
-        25 || 26 => _g(
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '仅玩家',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        28 => _g(
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerEnumFieldSpec(
-            '仅玩家',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-          IntegerEnumFieldSpec(
-            '要求视线',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-          IntegerNumberFieldSpec('最小距离'),
-        ),
-        29 => _g(IntegerNumberFieldSpec('座位编号')),
-        201 => _g(
-          IntegerReferenceFieldSpec(
-            '法术 ID',
-            reference: SmartParameterReference.spell,
-          ),
-          IntegerEnumFieldSpec(
-            '反向',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-          IntegerNumberFieldSpec('最大距离'),
-          IntegerNumberFieldSpec('最小距离'),
-        ),
-        202 => _g(
-          IntegerNumberFieldSpec('范围'),
-          IntegerNumberFieldSpec('数量'),
-          IntegerEnumFieldSpec(
-            '以自身为中心',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        203 => _g(
-          IntegerNumberFieldSpec('最大范围'),
-          IntegerFlagsFieldSpec(
-            '职责掩码',
-            flags: SmartScriptConstants.targetRoleFlagItems,
-          ),
-          IntegerNumberFieldSpec('结果数量'),
-        ),
-        204 => _g(
-          IntegerReferenceFieldSpec(
-            '生物 Entry',
-            reference: SmartParameterReference.creature,
-          ),
-        ),
-        205 => _g(
-          IntegerNumberFieldSpec('存储索引'),
-          IntegerEnumFieldSpec(
-            '对象类型',
-            options: SmartScriptConstants.instanceStorageTypeOptions,
-          ),
-        ),
-        206 => _g(
-          IntegerEnumFieldSpec(
-            '编队目标',
-            options: SmartScriptConstants.formationTargetTypeOptions,
-          ),
-          IntegerReferenceFieldSpec(
-            '生物 Entry',
-            reference: SmartParameterReference.creature,
-          ),
-          IntegerEnumFieldSpec(
-            '排除自身',
-            options: SmartScriptConstants.smartBooleanOptions,
-          ),
-        ),
-        207 => _g(
-          IntegerEnumFieldSpec('实体类型', options: const {1: '生物', 2: '游戏对象'}),
-          IntegerNumberFieldSpec('条目 ID'),
-          IntegerNumberFieldSpec('最大距离'),
-        ),
-        _ => _none,
-      };
+  static SmartParameterGroupConfig targetParameterConfig(
+    int type,
+  ) => switch (type) {
+    3 || 4 || 5 || 6 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsPlayersOnly,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsValue14,
+      ),
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMissingHalo,
+        reference: SmartParameterReference.spell,
+      ),
+    ),
+    9 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigCreatureId,
+        reference: SmartParameterReference.creature,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMinimumDistance,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsSurvivingState,
+        options: SmartScriptConstants.livingStateOptions,
+      ),
+    ),
+    10 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsBiologicalGuid,
+      ),
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigCreatureId,
+        reference: SmartParameterReference.creature,
+      ),
+    ),
+    11 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigCreatureId,
+        reference: SmartParameterReference.creature,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsSurvivingState,
+        options: SmartScriptConstants.livingStateOptions,
+      ),
+    ),
+    12 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsStoredTargetId,
+      ),
+    ),
+    13 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigGameObjectId,
+        reference: SmartParameterReference.gameObject,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMinimumDistance,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+    ),
+    14 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsGameObjectGuid,
+      ),
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigGameObjectId,
+        reference: SmartParameterReference.gameObject,
+      ),
+    ),
+    15 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigGameObjectId,
+        reference: SmartParameterReference.gameObject,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+    ),
+    16 => _g(
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsIncludePets,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    17 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMinimumDistance,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxCount,
+      ),
+    ),
+    18 || 21 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+    ),
+    19 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigCreatureId,
+        reference: SmartParameterReference.creature,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsDeathTarget,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    20 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigGameObjectId,
+        reference: SmartParameterReference.gameObject,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsGeneratedOnly,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    23 => _g(
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsControlOwner,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    24 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+    ),
+    25 || 26 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsPlayersOnly,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    28 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsPlayersOnly,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsRequestView,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMinimumDistance,
+      ),
+    ),
+    29 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsSeatingNumber,
+      ),
+    ),
+    201 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigSpellId,
+        reference: SmartParameterReference.spell,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsReverse,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMinimumDistance,
+      ),
+    ),
+    202 => _g(
+      IntegerNumberFieldSpec(GameDefaults.definitionsSmartScriptConstantsRange),
+      IntegerNumberFieldSpec(GameDefaults.definitionsConditionValueConfigCount),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsItSBasedOnItself,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    203 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaximumRange,
+      ),
+      IntegerFlagsFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsDutyMask,
+        flags: SmartScriptConstants.targetRoleFlagItems,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsNumberOfResults,
+      ),
+    ),
+    204 => _g(
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigCreatureId,
+        reference: SmartParameterReference.creature,
+      ),
+    ),
+    205 => _g(
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsStoreIndex,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsConditionValueConfigObjectType,
+        options: SmartScriptConstants.instanceStorageTypeOptions,
+      ),
+    ),
+    206 => _g(
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsFormTheTarget,
+        options: SmartScriptConstants.formationTargetTypeOptions,
+      ),
+      IntegerReferenceFieldSpec(
+        GameDefaults.definitionsConditionValueConfigCreatureId,
+        reference: SmartParameterReference.creature,
+      ),
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsExcludeYourself,
+        options: SmartScriptConstants.smartBooleanOptions,
+      ),
+    ),
+    207 => _g(
+      IntegerEnumFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsEntityType,
+        options: const {
+          1: GameDefaults.definitionsSmartScriptConstantsCreature,
+          2: GameDefaults
+              .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue32,
+        },
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsEntryId,
+      ),
+      IntegerNumberFieldSpec(
+        GameDefaults.definitionsSmartScriptConstantsMaxDistance,
+      ),
+    ),
+    _ => _none,
+  };
 
   static SmartParameterGroupConfig _g(
     IntegerFieldSpec<SmartParameterReference> p1, [

@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Conditional semantics for signed polymorphic columns on `quest_template`.
 abstract final class QuestFieldSemantics {
@@ -8,10 +9,10 @@ abstract final class QuestFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '正数：区域',
+        label: FoxyDefaults.metadataQuestFieldSemanticsPositiveRegional,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '所属区域',
+          label: FoxyDefaults.metadataQuestFieldSemanticsOrganisation,
           reference: ColumnReference(
             table: 'foxy.dbc_area_table',
             column: 'ID',
@@ -19,10 +20,11 @@ abstract final class QuestFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '负数：任务分类',
+        label:
+            FoxyDefaults.metadataQuestFieldSemanticsNegativeTaskClassification,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '任务分类',
+          label: FoxyDefaults.metadataMenuQuestSortTitle,
           reference: ColumnReference(
             table: 'foxy.dbc_quest_sort',
             column: 'ID',
@@ -38,10 +40,11 @@ abstract final class QuestFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '正数：击杀/交互生物',
+        label: FoxyDefaults
+            .metadataQuestFieldSemanticsPositiveKillInteractiveOrganisms,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '需求生物',
+          label: FoxyDefaults.metadataQuestFieldSemanticsNeedingOrganisms,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -49,10 +52,11 @@ abstract final class QuestFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '负数：交互游戏对象',
+        label: FoxyDefaults
+            .metadataQuestFieldSemanticsNegativeNumberInteractiveGameObject,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '需求游戏对象',
+          label: FoxyDefaults.metadataQuestFieldSemanticsDemandGameObjects,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',

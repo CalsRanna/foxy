@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_text_entity.g.dart';
@@ -10,7 +11,11 @@ part 'creature_text_entity.g.dart';
 @FoxyFullEntity()
 class CreatureTextEntity with _CreatureTextEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('CreatureID', key: true)
   final int creatureId;
 
@@ -24,20 +29,23 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '发言文本',
-    description: 'NPC 发言正文；支持 \$N（目标名称）、\$C（职业）、\$R（种族）、\$G男:女; 等占位符。',
+    FoxyDefaults.metadataCreatureTextText,
+    description: FoxyDefaults.metadataCreatureTextTextDescription,
   )
   @FoxyFullField('Text')
   final String text;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('聊天类型', values: CreatureTextConstants.chatTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTextType,
+    values: CreatureTextConstants.chatTypes,
+  )
   @FoxyFullField('Type')
   final int type;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '语言',
+    FoxyDefaults.metadataCreatureTextLanguage,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('Language')
@@ -45,19 +53,23 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '触发概率',
-    description: '同一 GroupID 下多条文本被随机抽中的概率或权重（0–100）。',
+    FoxyDefaults.metadataCreatureTextProbability,
+    description: FoxyDefaults.metadataCreatureTextProbabilityDescription,
   )
   @FoxyFullField('Probability')
   final double probability;
 
-  @FoxyFieldMeaning.reference('表情', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureAddonEmote,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('Emote')
   final int emote;
 
   @FoxyFieldMeaning.number(
-    '持续时长',
-    description: '发言结束后延迟触发后续脚本事件（如 SmartAI 的 TEXT_OVER）的时间，单位为毫秒。',
+    FoxyDefaults.metadataCreatureTextDuration,
+    description: FoxyDefaults.metadataCreatureTextDurationDescription,
   )
   @FoxyFullField('Duration')
   final int duration;
@@ -66,11 +78,18 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
   final int sound;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('广播文本', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuBroadcastTextTitle,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextId')
   final int broadcastTextId;
 
-  @FoxyFieldMeaning.enumValues('范围', values: CreatureTextConstants.textRanges)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTextTextRange,
+    values: CreatureTextConstants.textRanges,
+  )
   @FoxyFullField('TextRange')
   final int textRange;
 

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'gem_property_entity.g.dart';
@@ -14,7 +15,7 @@ class GemPropertyEntity with _GemPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品附魔',
+    FoxyDefaults.metadataMenuSpellItemEnchantmentTitle,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -31,7 +32,7 @@ class GemPropertyEntity with _GemPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '宝石颜色',
+    FoxyDefaults.metadataGemPropertyType,
     values: GemPropertyConstants.gemPropertyColorOptions,
   )
   @FoxyFullField('Type')

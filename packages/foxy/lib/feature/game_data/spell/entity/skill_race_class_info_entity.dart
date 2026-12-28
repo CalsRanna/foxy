@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'skill_race_class_info_entity.g.dart';
@@ -12,13 +13,17 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('技能线', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuSkillLineTitle,
+    table: 'foxy.dbc_skill_line',
+    column: 'ID',
+  )
   @FoxyFullField('SkillID', key: true)
   final int skillId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '种族掩码',
+    FoxyDefaults.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('RaceMask')
@@ -26,7 +31,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '职业掩码',
+    FoxyDefaults.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ClassMask')
@@ -42,7 +47,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '技能等级',
+    FoxyDefaults.metadataSkillRaceClassInfoSkillTierId,
     table: 'foxy.dbc_skill_tiers',
     column: 'ID',
   )
@@ -51,7 +56,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '技能成本',
+    FoxyDefaults.metadataSkillRaceClassInfoSkillCostIndex,
     table: 'foxy.dbc_skill_costs_data',
     column: 'ID',
   )

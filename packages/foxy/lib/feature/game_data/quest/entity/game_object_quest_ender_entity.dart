@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_object_quest_ender_entity.g.dart';
 
@@ -9,7 +10,7 @@ part 'game_object_quest_ender_entity.g.dart';
 class GameObjectQuestEnderEntity with _GameObjectQuestEnderEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '游戏对象',
+    FoxyDefaults.metadataGameObjectQuestEnderId,
     table: 'gameobject_template',
     column: 'entry',
   )
@@ -17,7 +18,11 @@ class GameObjectQuestEnderEntity with _GameObjectQuestEnderEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('quest', key: true)
   final int quest;
 

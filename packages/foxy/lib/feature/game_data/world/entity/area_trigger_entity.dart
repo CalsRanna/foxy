@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'area_trigger_entity.g.dart';
 
@@ -11,7 +12,11 @@ class AreaTriggerEntity with _AreaTriggerEntityMixin {
   final int entry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureMapId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('map')
   final int map;
 

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'creature_quest_starter_entity.g.dart';
 
@@ -8,12 +9,20 @@ part 'creature_quest_starter_entity.g.dart';
 @FoxyFullEntity(table: 'creature_queststarter')
 class CreatureQuestStarterEntity with _CreatureQuestStarterEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('id', key: true)
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('quest', key: true)
   final int quest;
 

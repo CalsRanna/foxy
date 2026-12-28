@@ -70,13 +70,14 @@ abstract final class SmartScriptFieldSemantics {
     final entryColumn = dependsOn[1];
     return [
       ColumnSemanticBranch(
-        label: 'CREATURE 模板脚本',
+        label: FoxyDefaults
+            .metadataSmartScriptFieldSemanticsCreatureTemplateScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 0),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: '所属生物模板',
+          label: FoxyDefaults.metadataSmartScriptFieldSemanticsOrganismTemplate,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -84,13 +85,15 @@ abstract final class SmartScriptFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: 'GAMEOBJECT 模板脚本',
+        label: FoxyDefaults
+            .metadataSmartScriptFieldSemanticsGameobjectTemplateScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 1),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: '所属游戏对象模板',
+          label: FoxyDefaults
+              .metadataSmartScriptFieldSemanticsGameObjectTemplateBelongingTo,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',
@@ -98,24 +101,28 @@ abstract final class SmartScriptFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: 'CREATURE 实例脚本',
+        label: FoxyDefaults
+            .metadataSmartScriptFieldSemanticsCreatureInstanceScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 0),
           ColumnSemanticCondition.lessThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: '所属生物实例',
+          label: FoxyDefaults
+              .metadataSmartScriptFieldSemanticsExamplesOfTheOrganismsToWhich,
           reference: ColumnReference(table: 'creature', column: 'guid'),
         ),
       ),
       ColumnSemanticBranch(
-        label: 'GAMEOBJECT 实例脚本',
+        label: FoxyDefaults
+            .metadataSmartScriptFieldSemanticsGameobjectInstanceScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 1),
           ColumnSemanticCondition.lessThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: '所属游戏对象实例',
+          label: FoxyDefaults
+              .metadataSmartScriptFieldSemanticsExampleOfTheObjectToWhich,
           reference: ColumnReference(table: 'gameobject', column: 'guid'),
         ),
       ),

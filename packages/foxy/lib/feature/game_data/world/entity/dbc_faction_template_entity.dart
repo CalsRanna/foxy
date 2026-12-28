@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'dbc_faction_template_entity.g.dart';
@@ -15,62 +16,107 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('阵营', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuDbcFactionTitle,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Faction')
   final int faction;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    '阵营模板标志',
+    FoxyDefaults.metadataDbcFactionTemplateFlags,
     flags: FactionConstants.factionTemplateFlags,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.flags('阵营组', flags: FactionConstants.factionMasks)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionTemplateFactionGroup,
+    flags: FactionConstants.factionMasks,
+  )
   @FoxyFullField('FactionGroup')
   final int factionGroup;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.flags('友好组', flags: FactionConstants.factionMasks)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionTemplateFriendGroup,
+    flags: FactionConstants.factionMasks,
+  )
   @FoxyFullField('FriendGroup')
   final int friendGroup;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.flags('敌对组', flags: FactionConstants.factionMasks)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataDbcFactionTemplateEnemyGroup,
+    flags: FactionConstants.factionMasks,
+  )
   @FoxyFullField('EnemyGroup')
   final int enemyGroup;
 
-  @FoxyFieldMeaning.reference('敌对阵营0', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateEnemies0,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Enemies0')
   final int enemies0;
 
-  @FoxyFieldMeaning.reference('敌对阵营1', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateEnemies1,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Enemies1')
   final int enemies1;
 
-  @FoxyFieldMeaning.reference('敌对阵营2', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateEnemies2,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Enemies2')
   final int enemies2;
 
-  @FoxyFieldMeaning.reference('敌对阵营3', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateEnemies3,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Enemies3')
   final int enemies3;
 
-  @FoxyFieldMeaning.reference('友好阵营0', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateFriend0,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Friend0')
   final int friend0;
 
-  @FoxyFieldMeaning.reference('友好阵营1', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateFriend1,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Friend1')
   final int friend1;
 
-  @FoxyFieldMeaning.reference('友好阵营2', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateFriend2,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Friend2')
   final int friend2;
 
-  @FoxyFieldMeaning.reference('友好阵营3', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDbcFactionTemplateFriend3,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('Friend3')
   final int friend3;
 

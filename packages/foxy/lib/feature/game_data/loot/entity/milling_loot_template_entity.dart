@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'milling_loot_template_entity.g.dart';
@@ -14,13 +15,17 @@ part 'milling_loot_template_entity.g.dart';
 @FoxyFullEntity()
 class MillingLootTemplateEntity with _MillingLootTemplateEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('研磨物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMillingLootTemplateEntry,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Entry', key: true)
   final int entry;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '掉落物品或引用槽位',
+    FoxyDefaults.metadataCreatureLootTemplateItem,
     dependsOn: ['reference'],
     branches: LootFieldSemantics.item,
   )
@@ -29,60 +34,63 @@ class MillingLootTemplateEntity with _MillingLootTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '引用掉落模板',
+    FoxyDefaults.metadataMenuReferenceLootTemplateTitle,
     table: 'reference_loot_template',
     column: 'Entry',
-    description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
+    description: FoxyDefaults.metadataCreatureLootTemplateReferenceDescription,
   )
   @FoxyFullField('Reference')
   final int reference;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '掉落几率',
-    description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+    FoxyDefaults.metadataCreatureLootTemplateChance,
+    description: FoxyDefaults.metadataCreatureLootTemplateChanceDescription,
   )
   @FoxyFullField('Chance')
   final double chance;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '需要任务',
+    FoxyDefaults.metadataCreatureLootTemplateQuestRequired,
     values: CreatureEnums.booleanOptions,
-    description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
+    description:
+        FoxyDefaults.metadataCreatureLootTemplateQuestRequiredDescription,
   )
   @FoxyFullField('QuestRequired')
   final bool questRequired;
 
   @FoxyFieldMeaning.flags(
-    '掉落模式',
+    FoxyDefaults.metadataCreatureLootTemplateLootMode,
     flags: CreatureFlags.lootModeFlagOptions,
-    description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+    description: FoxyDefaults.metadataCreatureLootTemplateLootModeDescription,
   )
   @FoxyFullField('LootMode')
   final int lootMode;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '分组编号',
-    specialValues: {0: '独立判定掉落'},
-    description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+    FoxyDefaults.metadataCreatureLootTemplateGroupId,
+    specialValues: {
+      0: FoxyDefaults.metadataCreatureLootTemplateGroupIdSpecialValues,
+    },
+    description: FoxyDefaults.metadataCreatureLootTemplateGroupIdDescription,
   )
   @FoxyFullField('GroupId')
   final int groupId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '最小数量',
-    description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
+    FoxyDefaults.metadataCreatureLootTemplateMinCount,
+    description: FoxyDefaults.metadataCreatureLootTemplateMinCountDescription,
   )
   @FoxyFullField('MinCount')
   final int minCount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '最大数量',
-    description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+    FoxyDefaults.metadataCreatureLootTemplateMaxCount,
+    description: FoxyDefaults.metadataCreatureLootTemplateMaxCountDescription,
   )
   @FoxyFullField('MaxCount')
   final int maxCount;

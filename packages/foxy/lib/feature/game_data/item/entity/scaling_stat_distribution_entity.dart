@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'scaling_stat_distribution_entity.g.dart';
@@ -12,7 +13,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 0',
+    FoxyDefaults.metadataScalingStatDistributionStatId0,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID0')
@@ -20,7 +21,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 1',
+    FoxyDefaults.metadataScalingStatDistributionStatId1,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID1')
@@ -28,7 +29,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 2',
+    FoxyDefaults.metadataItemTemplateStatType2,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID2')
@@ -36,7 +37,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 3',
+    FoxyDefaults.metadataItemTemplateStatType3,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID3')
@@ -44,7 +45,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 4',
+    FoxyDefaults.metadataItemTemplateStatType4,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID4')
@@ -52,7 +53,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 5',
+    FoxyDefaults.metadataItemTemplateStatType5,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID5')
@@ -60,7 +61,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 6',
+    FoxyDefaults.metadataItemTemplateStatType6,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID6')
@@ -68,7 +69,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 7',
+    FoxyDefaults.metadataItemTemplateStatType7,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID7')
@@ -76,7 +77,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 8',
+    FoxyDefaults.metadataItemTemplateStatType8,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID8')
@@ -84,7 +85,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '属性类型 9',
+    FoxyDefaults.metadataItemTemplateStatType9,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID9')

@@ -2,49 +2,96 @@
 //
 // Source: AzerothCore `DisableMgr.h`.
 
+import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
 
 abstract final class DisableConstants {
   /// Target domain of a row in `disables.sourceType`.
   static const sourceTypes = <int, String>{
-    0: '法术',
-    1: '任务',
-    2: '地图',
-    3: '战场',
-    4: '成就条件',
-    5: '户外 PVP',
+    0: GameDefaults
+        .definitionsConditionSourceTypesConditionSourceTypeOptionsValue17,
+    1: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue2,
+    2: GameDefaults.definitionsConditionTypesConditionTypeOptionsValue22,
+    3: GameDefaults.definitionsDisableConstantsSourceTypesValue3,
+    4: GameDefaults.definitionsDisableConstantsSourceTypesValue4,
+    5: GameDefaults.definitionsDisableConstantsSourceTypesValue5,
     6: 'VMAP',
-    7: '游戏对象视线（GO_LOS）',
-    8: '随机副本（LFG 地图）',
-    9: '游戏事件',
-    10: '掉落物品',
+    7: GameDefaults.definitionsDisableConstantsSourceTypesValue7,
+    8: GameDefaults.definitionsDisableConstantsSourceTypesValue8,
+    9: GameDefaults.definitionsDisableConstantsSourceTypesValue9,
+    10: GameDefaults.definitionsDisableConstantsSourceTypesValue10,
   };
 
   /// Bitmask options for `disables.flags` when `sourceType == 0` (Spell).
   static const spellFlagOptions = <FlagItem>[
-    FlagItem(0x01, '禁用玩家施放'),
-    FlagItem(0x02, '禁用生物施放'),
-    FlagItem(0x04, '禁用宠物施放'),
-    FlagItem(0x08, '彻底禁用（废弃法术）'),
-    FlagItem(0x10, '指定地图禁用'),
-    FlagItem(0x20, '指定区域禁用'),
-    FlagItem(0x40, '禁用视线检测（LOS）'),
+    FlagItem(
+      0x01,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue1,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue2,
+    ),
+    FlagItem(
+      0x04,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue4,
+    ),
+    FlagItem(
+      0x08,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue8,
+    ),
+    FlagItem(
+      0x10,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue16,
+    ),
+    FlagItem(
+      0x20,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue32,
+    ),
+    FlagItem(
+      0x40,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue64,
+    ),
   ];
 
   /// Bitmask options for `disables.flags` when `sourceType == 2` (Map).
   static const mapFlagOptions = <FlagItem>[
-    FlagItem(0x01, '普通难度（5人/10人）'),
-    FlagItem(0x02, '英雄5人 / 普通25人'),
-    FlagItem(0x04, '英雄10人'),
-    FlagItem(0x08, '英雄25人'),
+    FlagItem(
+      0x01,
+      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue1,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue2,
+    ),
+    FlagItem(
+      0x04,
+      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue4,
+    ),
+    FlagItem(
+      0x08,
+      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue8,
+    ),
   ];
 
   /// Bitmask options for `disables.flags` when `sourceType == 6` (VMAP).
   static const vmapFlagOptions = <FlagItem>[
-    FlagItem(0x01, '禁用区域标志'),
-    FlagItem(0x02, '禁用高度计算'),
-    FlagItem(0x04, '禁用视线检测（LOS）'),
-    FlagItem(0x08, '禁用液体状态'),
+    FlagItem(
+      0x01,
+      GameDefaults.definitionsDisableConstantsVmapFlagOptionsValue1,
+    ),
+    FlagItem(
+      0x02,
+      GameDefaults.definitionsDisableConstantsVmapFlagOptionsValue2,
+    ),
+    FlagItem(
+      0x04,
+      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue64,
+    ),
+    FlagItem(
+      0x08,
+      GameDefaults.definitionsDisableConstantsVmapFlagOptionsValue8,
+    ),
   ];
 
   /// Returns flag definitions for [sourceType], or an empty list when flags

@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Negative items include another vendor's list by its negated entry.
 abstract final class NpcVendorFieldSemantics {
@@ -6,18 +7,19 @@ abstract final class NpcVendorFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '出售物品',
+        label: FoxyDefaults.metadataNpcVendorFieldSemanticsSaleOfItems,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '物品',
+          label: FoxyDefaults.metadataCreatureQuestItemItemId,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '引用商品列表',
+        label:
+            FoxyDefaults.metadataNpcVendorFieldSemanticsListOfQuotedCommodities,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '商品列表',
+          label: FoxyDefaults.metadataCreaturePickerListOfCommodities,
           reference: ColumnReference(table: 'npc_vendor', column: 'entry'),
         ),
       ),

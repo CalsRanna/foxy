@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'item_extended_cost_entity.g.dart';
@@ -30,7 +31,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '竞技场赛制',
+    FoxyDefaults.metadataItemExtendedCostArenaBracket,
     values: ItemExtendedCostConstants.arenaSlotOptions,
   )
   @FoxyFullField('ArenaBracket')
@@ -38,7 +39,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品 ID 0',
+    FoxyDefaults.metadataItemExtendedCostItemID0,
     table: 'item_template',
     column: 'entry',
   )
@@ -47,7 +48,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品 ID 1',
+    FoxyDefaults.metadataItemExtendedCostItemID1,
     table: 'item_template',
     column: 'entry',
   )
@@ -56,7 +57,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品 ID 2',
+    FoxyDefaults.metadataItemExtendedCostItemID2,
     table: 'item_template',
     column: 'entry',
   )
@@ -65,7 +66,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品 ID 3',
+    FoxyDefaults.metadataItemExtendedCostItemID3,
     table: 'item_template',
     column: 'entry',
   )
@@ -74,7 +75,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '物品 ID 4',
+    FoxyDefaults.metadataItemExtendedCostItemID4,
     table: 'item_template',
     column: 'entry',
   )
@@ -102,15 +103,18 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
   final int itemCount4;
 
   @FoxyFieldMeaning.number(
-    '所需竞技场等级',
-    specialValues: {0: '无竞技场等级要求'},
-    description: '购买该商品所需的最低竞技场等级分，需配合上方竞技场赛制（ArenaBracket）字段生效。',
+    FoxyDefaults.metadataItemExtendedCostRequiredArenaRating,
+    specialValues: {
+      0: FoxyDefaults.metadataItemExtendedCostRequiredArenaRatingSpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemExtendedCostRequiredArenaRatingDescription,
   )
   @FoxyFullField('RequiredArenaRating')
   final int requiredArenaRating;
 
   @FoxyFieldMeaning.reference(
-    '物品购买组',
+    FoxyDefaults.metadataItemExtendedCostItemPurchaseGroup,
     table: 'foxy.dbc_item_purchase_group',
     column: 'ID',
   )

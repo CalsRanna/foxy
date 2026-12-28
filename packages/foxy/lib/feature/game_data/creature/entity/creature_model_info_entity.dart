@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_model_info_entity.g.dart';
@@ -8,7 +9,7 @@ part 'creature_model_info_entity.g.dart';
 class CreatureModelInfoEntity with _CreatureModelInfoEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '模型显示',
+    FoxyDefaults.metadataCreatureModelInfoDisplayId,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )
@@ -24,13 +25,16 @@ class CreatureModelInfoEntity with _CreatureModelInfoEntityMixin {
   final double combatReach;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('性别', values: SpellEnums.spellAreaGenderOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureModelInfoGender,
+    values: SpellEnums.spellAreaGenderOptions,
+  )
   @FoxyFullField('Gender')
   final int gender;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '其他性别显示',
+    FoxyDefaults.metadataCreatureModelInfoDisplayIdOtherGender,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )

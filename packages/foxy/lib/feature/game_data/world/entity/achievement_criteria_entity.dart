@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'achievement_criteria_entity.g.dart';
@@ -12,13 +13,17 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('成就', table: 'foxy.dbc_achievement', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuAchievementTitle,
+    table: 'foxy.dbc_achievement',
+    column: 'ID',
+  )
   @FoxyFullField('Achievement_ID', key: true)
   final int achievementId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '条件类型',
+    FoxyDefaults.metadataAchievementCriteriaType,
     values: AchievementConstants.achievementCriteriaTypeOptions,
   )
   @FoxyFullField('Type')
@@ -26,7 +31,7 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '条件资源',
+    FoxyDefaults.metadataAchievementCriteriaAssetId,
     dependsOn: ['type'],
     branches: AchievementFieldSemantics.asset,
   )
@@ -38,14 +43,14 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int quantity;
 
   @FoxyFieldMeaning.enumValues(
-    '开始附加条件',
+    FoxyDefaults.metadataAchievementCriteriaStartEvent,
     values: AchievementConstants.achievementCriteriaConditionOptions,
   )
   @FoxyFullField('Start_event')
   final int startEvent;
 
   @FoxyFieldMeaning.conditional(
-    '开始条件参数',
+    FoxyDefaults.metadataAchievementCriteriaStartAsset,
     dependsOn: ['startEvent'],
     branches: AchievementFieldSemantics.conditionAsset,
   )
@@ -53,14 +58,14 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int startAsset;
 
   @FoxyFieldMeaning.enumValues(
-    '失败附加条件',
+    FoxyDefaults.metadataAchievementCriteriaFailEvent,
     values: AchievementConstants.achievementCriteriaConditionOptions,
   )
   @FoxyFullField('Fail_event')
   final int failEvent;
 
   @FoxyFieldMeaning.conditional(
-    '失败条件参数',
+    FoxyDefaults.metadataAchievementCriteriaFailAsset,
     dependsOn: ['failEvent'],
     branches: AchievementFieldSemantics.conditionAsset,
   )
@@ -120,28 +125,33 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int descriptionLangFlags;
 
   @FoxyFieldMeaning.flags(
-    '条件标志',
+    FoxyDefaults.metadataAchievementCriteriaFlags,
     flags: AchievementConstants.achievementCriteriaFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.enumValues(
-    '计时开始事件',
+    FoxyDefaults.metadataAchievementCriteriaTimerStartEvent,
     values: AchievementConstants.achievementCriteriaTimedTypeOptions,
   )
   @FoxyFullField('Timer_start_event')
   final int timerStartEvent;
 
   @FoxyFieldMeaning.conditional(
-    '计时事件参数',
+    FoxyDefaults.metadataAchievementCriteriaTimerAssetId,
     dependsOn: ['timerStartEvent', 'timerTime'],
     branches: AchievementFieldSemantics.timerAsset,
   )
   @FoxyFullField('Timer_asset_ID')
   final int timerAssetId;
 
-  @FoxyFieldMeaning.number('计时上限（秒）', specialValues: {0: '不计时'})
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataAchievementCriteriaTimerTime,
+    specialValues: {
+      0: FoxyDefaults.metadataAchievementCriteriaTimerTimeSpecialValues,
+    },
+  )
   @FoxyFullField('Timer_time')
   final int timerTime;
 

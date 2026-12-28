@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'achievement_reward_entity.g.dart';
 
@@ -7,12 +8,16 @@ part 'achievement_reward_entity.g.dart';
 @FoxyFullEntity()
 class AchievementRewardEntity with _AchievementRewardEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('成就', table: 'foxy.dbc_achievement', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuAchievementTitle,
+    table: 'foxy.dbc_achievement',
+    column: 'ID',
+  )
   @FoxyFullField('ID', key: true)
   final int id;
 
   @FoxyFieldMeaning.reference(
-    '联盟称号',
+    FoxyDefaults.metadataAchievementRewardTitleA,
     table: 'foxy.dbc_char_titles',
     column: 'ID',
   )
@@ -20,19 +25,23 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final int titleA;
 
   @FoxyFieldMeaning.reference(
-    '部落称号',
+    FoxyDefaults.metadataAchievementRewardTitleH,
     table: 'foxy.dbc_char_titles',
     column: 'ID',
   )
   @FoxyFullField('TitleH')
   final int titleH;
 
-  @FoxyFieldMeaning.reference('物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestItemItemId,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID')
   final int itemId;
 
   @FoxyFieldMeaning.reference(
-    '发件生物',
+    FoxyDefaults.metadataAchievementRewardSender,
     table: 'creature_template',
     column: 'entry',
   )
@@ -47,7 +56,7 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final String body;
 
   @FoxyFieldMeaning.reference(
-    '邮件模板',
+    FoxyDefaults.metadataMailLootTemplateEntry,
     table: 'foxy.dbc_mail_template',
     column: 'ID',
   )

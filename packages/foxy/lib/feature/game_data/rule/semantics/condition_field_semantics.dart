@@ -52,18 +52,64 @@ abstract final class ConditionFieldSemantics {
   };
 
   static const _lootSourceTables = <(int, String, String)>[
-    (1, '生物掉落', 'creature_loot_template'),
-    (2, '分解掉落', 'disenchant_loot_template'),
-    (3, '钓鱼掉落', 'fishing_loot_template'),
-    (4, '游戏对象掉落', 'gameobject_loot_template'),
-    (5, '物品掉落', 'item_loot_template'),
-    (6, '邮件掉落', 'mail_loot_template'),
-    (7, '研磨掉落', 'milling_loot_template'),
-    (8, '偷窃掉落', 'pickpocketing_loot_template'),
-    (9, '选矿掉落', 'prospecting_loot_template'),
-    (10, '引用掉落模板', 'reference_loot_template'),
-    (11, '剥皮掉落', 'skinning_loot_template'),
-    (12, '法术掉落', 'spell_loot_template'),
+    (
+      1,
+      FoxyDefaults
+          .metadataConditionFieldSemanticsConditionSourceTypeCreatureLootTemplate,
+      'creature_loot_template',
+    ),
+    (
+      2,
+      FoxyDefaults.metadataMenuDisenchantLootTemplateTitle,
+      'disenchant_loot_template',
+    ),
+    (
+      3,
+      FoxyDefaults.metadataMenuFishingLootTemplateTitle,
+      'fishing_loot_template',
+    ),
+    (
+      4,
+      FoxyDefaults.metadataMenuGameObjectLootTemplateTitle,
+      'gameobject_loot_template',
+    ),
+    (
+      5,
+      FoxyDefaults
+          .metadataConditionFieldSemanticsConditionSourceTypeItemLootTemplate,
+      'item_loot_template',
+    ),
+    (6, FoxyDefaults.metadataMenuMailLootTemplateTitle, 'mail_loot_template'),
+    (
+      7,
+      FoxyDefaults.metadataTableDisplayNamesMillingLoot,
+      'milling_loot_template',
+    ),
+    (
+      8,
+      FoxyDefaults.metadataMenuPickpocketingLootTemplateTitle,
+      'pickpocketing_loot_template',
+    ),
+    (
+      9,
+      FoxyDefaults.metadataTableDisplayNamesProspectingLoot,
+      'prospecting_loot_template',
+    ),
+    (
+      10,
+      FoxyDefaults.metadataMenuReferenceLootTemplateTitle,
+      'reference_loot_template',
+    ),
+    (
+      11,
+      FoxyDefaults.metadataMenuSkinningLootTemplateTitle,
+      'skinning_loot_template',
+    ),
+    (
+      12,
+      FoxyDefaults.metadataTableDisplayNamesSpellLoot,
+      'spell_loot_template',
+    ),
   ];
 
   static List<ColumnSemanticBranch> sourceEntry(List<String> dependsOn) {
@@ -76,31 +122,35 @@ abstract final class ConditionFieldSemantics {
           label: label,
           when: [ColumnSemanticCondition.equals(typeColumn, type)],
           semantics: const ColumnSemantics.reference(
-            label: '来源掉落物品',
+            label:
+                FoxyDefaults.metadataConditionFieldSemanticsDroppedFromSource,
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         ),
       ColumnSemanticBranch(
-        label: '法术隐式目标',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeSpellImplicitTarget,
         when: [ColumnSemanticCondition.equals(typeColumn, 13)],
         semantics: const ColumnSemantics.reference(
-          label: '来源法术',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceTechnique,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '对话菜单',
+        label: FoxyDefaults.metadataMenuGossipMenuTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 14)],
         semantics: const ColumnSemantics.reference(
-          label: '来源 NPC 文本',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceNpcText,
           reference: ColumnReference(table: 'npc_text', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '生物载具',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeCreatureTemplateVehicle,
         when: [ColumnSemanticCondition.equals(typeColumn, 16)],
         semantics: const ColumnSemantics.reference(
-          label: '来源载具生物',
+          label: FoxyDefaults
+              .metadataConditionFieldSemanticsSourceCarrierOrganisms,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -108,46 +158,50 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '法术',
+        label: FoxyDefaults.metadataMenuSpellTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 17)],
         semantics: const ColumnSemantics.reference(
-          label: '来源法术',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceTechnique,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '法术点击',
+        label: FoxyDefaults.metadataConditionFieldSemanticsSpellclick,
         when: [ColumnSemanticCondition.equals(typeColumn, 18)],
         semantics: const ColumnSemantics.reference(
-          label: '来源法术',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceTechnique,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '任务可用',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeQuestAvailable,
         when: [ColumnSemanticCondition.equals(typeColumn, 19)],
         semantics: const ColumnSemantics.reference(
-          label: '来源任务',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceTasks,
           reference: ColumnReference(table: 'quest_template', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '载具法术',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeVehicleSpell,
         when: [ColumnSemanticCondition.equals(typeColumn, 21)],
         semantics: const ColumnSemantics.reference(
-          label: '来源法术',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceTechnique,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: 'SmartAI 事件（生物）',
+        label:
+            FoxyDefaults.metadataConditionFieldSemanticsSmartaiEventBiological,
         when: [
           ColumnSemanticCondition.equals(typeColumn, 22),
           ColumnSemanticCondition.equals(sourceIdColumn, 0),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: '来源生物模板',
+          label: FoxyDefaults
+              .metadataConditionFieldSemanticsSourceBiologicalTemplate,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -155,14 +209,15 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: 'SmartAI 事件（游戏对象）',
+        label: FoxyDefaults.metadataConditionFieldSemanticsSmartaiEventPlayer,
         when: [
           ColumnSemanticCondition.equals(typeColumn, 22),
           ColumnSemanticCondition.equals(sourceIdColumn, 1),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: '来源游戏对象模板',
+          label:
+              FoxyDefaults.metadataConditionFieldSemanticsSourceObjectTemplate,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',
@@ -170,26 +225,28 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: 'NPC 商人',
+        label: FoxyDefaults.metadataMenuNpcVendorTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 23)],
         semantics: const ColumnSemantics.reference(
-          label: '来源出售物品',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSalesFromSources,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '法术触发',
+        label:
+            FoxyDefaults.metadataTableDisplayNamesConditionSourceTypeSpellProc,
         when: [ColumnSemanticCondition.equals(typeColumn, 24)],
         semantics: const ColumnSemantics.reference(
-          label: '来源法术',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceTechnique,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '生物重生',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeCreatureRespawn,
         when: [ColumnSemanticCondition.equals(typeColumn, 29)],
         semantics: const ColumnSemantics.reference(
-          label: '来源生物',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceOrganisms,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -197,10 +254,11 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '对象可见性',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeObjectVisibility,
         when: [ColumnSemanticCondition.equals(typeColumn, 30)],
         semantics: const ColumnSemantics.reference(
-          label: '来源游戏对象',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceGameObject,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',
@@ -218,31 +276,37 @@ abstract final class ConditionFieldSemantics {
           label: label,
           when: [ColumnSemanticCondition.equals(typeColumn, type)],
           semantics: ColumnSemantics.reference(
-            label: label.endsWith('模板') ? '来源$label' : '来源$label模板',
+            label:
+                label.endsWith(
+                  FoxyDefaults.metadataConditionFieldSemanticsIdTemplateId,
+                )
+                ? FoxyTexts.chinese.shared.conditionFieldSemantics.source(label)
+                : FoxyTexts.chinese.shared.conditionFieldSemantics
+                      .sourceTemplate(label),
             reference: ColumnReference(table: table, column: 'Entry'),
           ),
         ),
       ColumnSemanticBranch(
-        label: '对话菜单',
+        label: FoxyDefaults.metadataMenuGossipMenuTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 14)],
         semantics: const ColumnSemantics.reference(
-          label: '来源对话菜单',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceDialogueMenu,
           reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '对话选项',
+        label: FoxyDefaults.metadataMenuGossipMenuOptionTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 15)],
         semantics: const ColumnSemantics.reference(
-          label: '来源对话菜单',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceDialogueMenu,
           reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '法术点击',
+        label: FoxyDefaults.metadataConditionFieldSemanticsSpellclick,
         when: [ColumnSemanticCondition.equals(typeColumn, 18)],
         semantics: const ColumnSemantics.reference(
-          label: '来源生物',
+          label: FoxyDefaults.metadataConditionFieldSemanticsSourceOrganisms,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -250,10 +314,12 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '载具法术',
+        label: FoxyDefaults
+            .metadataConditionFieldSemanticsConditionSourceTypeVehicleSpell,
         when: [ColumnSemanticCondition.equals(typeColumn, 21)],
         semantics: const ColumnSemantics.reference(
-          label: '来源载具生物',
+          label: FoxyDefaults
+              .metadataConditionFieldSemanticsSourceCarrierOrganisms,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -261,10 +327,11 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: 'NPC 商人',
+        label: FoxyDefaults.metadataMenuNpcVendorTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 23)],
         semantics: const ColumnSemantics.reference(
-          label: '来源商人生物',
+          label:
+              FoxyDefaults.metadataConditionFieldSemanticsSourceMerchantBiology,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -307,13 +374,16 @@ abstract final class ConditionFieldSemantics {
         semantics: _meaning(
           specFor(config),
           specialValues: type == 31 && value1Column != null
-              ? const {0: '不限制对象条目，无需联表'}
+              ? const {
+                  0: FoxyDefaults
+                      .metadataConditionFieldSemanticsNoObjectEntriesRestrictedNoList,
+                }
               : const {},
         ),
       );
     }),
     ColumnSemanticBranch(
-      label: '引用条件模板',
+      label: FoxyDefaults.metadataConditionFieldSemanticsQuoteConditionTemplate,
       when: [ColumnSemanticCondition.lessThan(typeColumn, 0)],
       semantics: _meaning(specFor(ConditionValueConfig.forType(-1))),
     ),

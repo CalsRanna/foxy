@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'npc_text_entity.g.dart';
@@ -15,458 +16,650 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.text(
-    '男性文本 0',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText00,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text0_0')
   final String text00;
 
   @FoxyFieldMeaning.text(
-    '女性文本 0',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text0_0）。',
+    FoxyDefaults.metadataNpcTextText01,
+    description: FoxyDefaults.metadataNpcTextText01Description,
   )
   @FoxyFullField('text0_1')
   final String text01;
 
-  @FoxyFieldMeaning.reference('广播文本0', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId0,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID0')
   final int broadcastTextId0;
 
   @FoxyFieldMeaning.enumValues(
-    '语言0',
+    FoxyDefaults.metadataNpcTextLang0,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang0')
   final int lang0;
 
   @FoxyFieldMeaning.number(
-    '文本权重 0',
-    description: '第 0 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability0,
+    description: FoxyDefaults.metadataNpcTextProbability0Description,
   )
   @FoxyFullField('Probability0')
   final double probability0;
 
-  @FoxyFieldMeaning.number('表情延迟 0-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm00,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em0_0')
   final int em00;
 
-  @FoxyFieldMeaning.reference('表情0-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm01,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em0_1')
   final int em01;
 
-  @FoxyFieldMeaning.number('表情延迟 0-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm02,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em0_2')
   final int em02;
 
-  @FoxyFieldMeaning.reference('表情0-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm03,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em0_3')
   final int em03;
 
-  @FoxyFieldMeaning.number('表情延迟 0-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm04,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em0_4')
   final int em04;
 
-  @FoxyFieldMeaning.reference('表情0-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm05,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em0_5')
   final int em05;
 
   @FoxyFieldMeaning.text(
-    '男性文本 1',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText10,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text1_0')
   final String text10;
 
   @FoxyFieldMeaning.text(
-    '女性文本 1',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text1_0）。',
+    FoxyDefaults.metadataNpcTextText11,
+    description: FoxyDefaults.metadataNpcTextText11Description,
   )
   @FoxyFullField('text1_1')
   final String text11;
 
-  @FoxyFieldMeaning.reference('广播文本1', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId1,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID1')
   final int broadcastTextId1;
 
   @FoxyFieldMeaning.enumValues(
-    '语言1',
+    FoxyDefaults.metadataNpcTextLang1,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang1')
   final int lang1;
 
   @FoxyFieldMeaning.number(
-    '文本权重 1',
-    description: '第 1 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability1,
+    description: FoxyDefaults.metadataNpcTextProbability1Description,
   )
   @FoxyFullField('Probability1')
   final double probability1;
 
-  @FoxyFieldMeaning.number('表情延迟 1-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm10,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em1_0')
   final int em10;
 
-  @FoxyFieldMeaning.reference('表情1-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm11,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em1_1')
   final int em11;
 
-  @FoxyFieldMeaning.number('表情延迟 1-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm12,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em1_2')
   final int em12;
 
-  @FoxyFieldMeaning.reference('表情1-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm13,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em1_3')
   final int em13;
 
-  @FoxyFieldMeaning.number('表情延迟 1-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm14,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em1_4')
   final int em14;
 
-  @FoxyFieldMeaning.reference('表情1-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm15,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em1_5')
   final int em15;
 
   @FoxyFieldMeaning.text(
-    '男性文本 2',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText20,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text2_0')
   final String text20;
 
   @FoxyFieldMeaning.text(
-    '女性文本 2',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text2_0）。',
+    FoxyDefaults.metadataNpcTextText21,
+    description: FoxyDefaults.metadataNpcTextText21Description,
   )
   @FoxyFullField('text2_1')
   final String text21;
 
-  @FoxyFieldMeaning.reference('广播文本2', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId2,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID2')
   final int broadcastTextId2;
 
   @FoxyFieldMeaning.enumValues(
-    '语言2',
+    FoxyDefaults.metadataNpcTextLang2,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang2')
   final int lang2;
 
   @FoxyFieldMeaning.number(
-    '文本权重 2',
-    description: '第 2 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability2,
+    description: FoxyDefaults.metadataNpcTextProbability2Description,
   )
   @FoxyFullField('Probability2')
   final double probability2;
 
-  @FoxyFieldMeaning.number('表情延迟 2-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm20,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em2_0')
   final int em20;
 
-  @FoxyFieldMeaning.reference('表情2-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm21,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em2_1')
   final int em21;
 
-  @FoxyFieldMeaning.number('表情延迟 2-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm22,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em2_2')
   final int em22;
 
-  @FoxyFieldMeaning.reference('表情2-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm23,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em2_3')
   final int em23;
 
-  @FoxyFieldMeaning.number('表情延迟 2-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm24,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em2_4')
   final int em24;
 
-  @FoxyFieldMeaning.reference('表情2-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm25,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em2_5')
   final int em25;
 
   @FoxyFieldMeaning.text(
-    '男性文本 3',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText30,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text3_0')
   final String text30;
 
   @FoxyFieldMeaning.text(
-    '女性文本 3',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text3_0）。',
+    FoxyDefaults.metadataNpcTextText31,
+    description: FoxyDefaults.metadataNpcTextText31Description,
   )
   @FoxyFullField('text3_1')
   final String text31;
 
-  @FoxyFieldMeaning.reference('广播文本3', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId3,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID3')
   final int broadcastTextId3;
 
   @FoxyFieldMeaning.enumValues(
-    '语言3',
+    FoxyDefaults.metadataNpcTextLang3,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang3')
   final int lang3;
 
   @FoxyFieldMeaning.number(
-    '文本权重 3',
-    description: '第 3 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability3,
+    description: FoxyDefaults.metadataNpcTextProbability3Description,
   )
   @FoxyFullField('Probability3')
   final double probability3;
 
-  @FoxyFieldMeaning.number('表情延迟 3-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm30,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em3_0')
   final int em30;
 
-  @FoxyFieldMeaning.reference('表情3-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm31,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em3_1')
   final int em31;
 
-  @FoxyFieldMeaning.number('表情延迟 3-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm32,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em3_2')
   final int em32;
 
-  @FoxyFieldMeaning.reference('表情3-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm33,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em3_3')
   final int em33;
 
-  @FoxyFieldMeaning.number('表情延迟 3-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm34,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em3_4')
   final int em34;
 
-  @FoxyFieldMeaning.reference('表情3-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm35,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em3_5')
   final int em35;
 
   @FoxyFieldMeaning.text(
-    '男性文本 4',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText40,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text4_0')
   final String text40;
 
   @FoxyFieldMeaning.text(
-    '女性文本 4',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text4_0）。',
+    FoxyDefaults.metadataNpcTextText41,
+    description: FoxyDefaults.metadataNpcTextText41Description,
   )
   @FoxyFullField('text4_1')
   final String text41;
 
-  @FoxyFieldMeaning.reference('广播文本4', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId4,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID4')
   final int broadcastTextId4;
 
   @FoxyFieldMeaning.enumValues(
-    '语言4',
+    FoxyDefaults.metadataNpcTextLang4,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang4')
   final int lang4;
 
   @FoxyFieldMeaning.number(
-    '文本权重 4',
-    description: '第 4 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability4,
+    description: FoxyDefaults.metadataNpcTextProbability4Description,
   )
   @FoxyFullField('Probability4')
   final double probability4;
 
-  @FoxyFieldMeaning.number('表情延迟 4-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm40,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em4_0')
   final int em40;
 
-  @FoxyFieldMeaning.reference('表情4-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm41,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em4_1')
   final int em41;
 
-  @FoxyFieldMeaning.number('表情延迟 4-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm42,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em4_2')
   final int em42;
 
-  @FoxyFieldMeaning.reference('表情4-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm43,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em4_3')
   final int em43;
 
-  @FoxyFieldMeaning.number('表情延迟 4-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm44,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em4_4')
   final int em44;
 
-  @FoxyFieldMeaning.reference('表情4-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm45,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em4_5')
   final int em45;
 
   @FoxyFieldMeaning.text(
-    '男性文本 5',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText50,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text5_0')
   final String text50;
 
   @FoxyFieldMeaning.text(
-    '女性文本 5',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text5_0）。',
+    FoxyDefaults.metadataNpcTextText51,
+    description: FoxyDefaults.metadataNpcTextText51Description,
   )
   @FoxyFullField('text5_1')
   final String text51;
 
-  @FoxyFieldMeaning.reference('广播文本5', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId5,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID5')
   final int broadcastTextId5;
 
   @FoxyFieldMeaning.enumValues(
-    '语言5',
+    FoxyDefaults.metadataNpcTextLang5,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang5')
   final int lang5;
 
   @FoxyFieldMeaning.number(
-    '文本权重 5',
-    description: '第 5 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability5,
+    description: FoxyDefaults.metadataNpcTextProbability5Description,
   )
   @FoxyFullField('Probability5')
   final double probability5;
 
-  @FoxyFieldMeaning.number('表情延迟 5-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm50,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em5_0')
   final int em50;
 
-  @FoxyFieldMeaning.reference('表情5-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm51,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em5_1')
   final int em51;
 
-  @FoxyFieldMeaning.number('表情延迟 5-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm52,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em5_2')
   final int em52;
 
-  @FoxyFieldMeaning.reference('表情5-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm53,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em5_3')
   final int em53;
 
-  @FoxyFieldMeaning.number('表情延迟 5-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm54,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em5_4')
   final int em54;
 
-  @FoxyFieldMeaning.reference('表情5-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm55,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em5_5')
   final int em55;
 
   @FoxyFieldMeaning.text(
-    '男性文本 6',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText60,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text6_0')
   final String text60;
 
   @FoxyFieldMeaning.text(
-    '女性文本 6',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text6_0）。',
+    FoxyDefaults.metadataNpcTextText61,
+    description: FoxyDefaults.metadataNpcTextText61Description,
   )
   @FoxyFullField('text6_1')
   final String text61;
 
-  @FoxyFieldMeaning.reference('广播文本6', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId6,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID6')
   final int broadcastTextId6;
 
   @FoxyFieldMeaning.enumValues(
-    '语言6',
+    FoxyDefaults.metadataNpcTextLang6,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang6')
   final int lang6;
 
   @FoxyFieldMeaning.number(
-    '文本权重 6',
-    description: '第 6 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability6,
+    description: FoxyDefaults.metadataNpcTextProbability6Description,
   )
   @FoxyFullField('Probability6')
   final double probability6;
 
-  @FoxyFieldMeaning.number('表情延迟 6-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm60,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em6_0')
   final int em60;
 
-  @FoxyFieldMeaning.reference('表情6-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm61,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em6_1')
   final int em61;
 
-  @FoxyFieldMeaning.number('表情延迟 6-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm62,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em6_2')
   final int em62;
 
-  @FoxyFieldMeaning.reference('表情6-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm63,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em6_3')
   final int em63;
 
-  @FoxyFieldMeaning.number('表情延迟 6-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm64,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em6_4')
   final int em64;
 
-  @FoxyFieldMeaning.reference('表情6-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm65,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em6_5')
   final int em65;
 
   @FoxyFieldMeaning.text(
-    '男性文本 7',
-    description:
-        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataNpcTextText70,
+    description: FoxyDefaults.metadataNpcTextText00Description,
   )
   @FoxyFullField('text7_0')
   final String text70;
 
   @FoxyFieldMeaning.text(
-    '女性文本 7',
-    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text7_0）。',
+    FoxyDefaults.metadataNpcTextText71,
+    description: FoxyDefaults.metadataNpcTextText71Description,
   )
   @FoxyFullField('text7_1')
   final String text71;
 
-  @FoxyFieldMeaning.reference('广播文本7', table: 'broadcast_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextBroadcastTextId7,
+    table: 'broadcast_text',
+    column: 'ID',
+  )
   @FoxyFullField('BroadcastTextID7')
   final int broadcastTextId7;
 
   @FoxyFieldMeaning.enumValues(
-    '语言7',
+    FoxyDefaults.metadataNpcTextLang7,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang7')
   final int lang7;
 
   @FoxyFieldMeaning.number(
-    '文本权重 7',
-    description: '第 7 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+    FoxyDefaults.metadataNpcTextProbability7,
+    description: FoxyDefaults.metadataNpcTextProbability7Description,
   )
   @FoxyFullField('Probability7')
   final double probability7;
 
-  @FoxyFieldMeaning.number('表情延迟 7-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm70,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em7_0')
   final int em70;
 
-  @FoxyFieldMeaning.reference('表情7-1', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm71,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em7_1')
   final int em71;
 
-  @FoxyFieldMeaning.number('表情延迟 7-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm72,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em7_2')
   final int em72;
 
-  @FoxyFieldMeaning.reference('表情7-2', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm73,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em7_3')
   final int em73;
 
-  @FoxyFieldMeaning.number('表情延迟 7-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataNpcTextEm74,
+    description: FoxyDefaults.metadataNpcTextEm00Description,
+  )
   @FoxyFullField('em7_4')
   final int em74;
 
-  @FoxyFieldMeaning.reference('表情7-3', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataNpcTextEm75,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('em7_5')
   final int em75;
 

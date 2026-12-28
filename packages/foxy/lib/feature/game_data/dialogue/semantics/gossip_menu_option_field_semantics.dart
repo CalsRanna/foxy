@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 abstract final class GossipMenuOptionFieldSemantics {
@@ -6,9 +7,13 @@ abstract final class GossipMenuOptionFieldSemantics {
     final [type, menu] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: '未指定目标',
+        label: FoxyDefaults
+            .metadataGossipMenuOptionFieldSemanticsNoTargetSpecified,
         when: [ColumnSemanticCondition.equals(menu, 0)],
-        semantics: const ColumnSemantics.number(label: '未指定目标'),
+        semantics: const ColumnSemantics.number(
+          label: FoxyDefaults
+              .metadataGossipMenuOptionFieldSemanticsNoTargetSpecified,
+        ),
       ),
       for (final option in GossipMenuOptionConstants.gossipOptionTypes.entries)
         ColumnSemanticBranch(
@@ -19,18 +24,20 @@ abstract final class GossipMenuOptionFieldSemantics {
           ],
           semantics: switch (GossipActionTarget.forOptionType(option.key)) {
             GossipActionTarget.menu => const ColumnSemantics.reference(
-              label: '目标菜单',
+              label:
+                  FoxyDefaults.metadataGossipMenuOptionFieldSemanticsTargetMenu,
               reference: ColumnReference(
                 table: 'gossip_menu',
                 column: 'MenuID',
               ),
             ),
             GossipActionTarget.vendorList => const ColumnSemantics.reference(
-              label: '商品列表',
+              label: FoxyDefaults.metadataCreaturePickerListOfCommodities,
               reference: ColumnReference(table: 'npc_vendor', column: 'entry'),
             ),
             GossipActionTarget.parameter => const ColumnSemantics.number(
-              label: '动作参数',
+              label: FoxyDefaults
+                  .metadataGossipMenuOptionFieldSemanticsActionParameters,
             ),
           },
         ),
@@ -41,15 +48,19 @@ abstract final class GossipMenuOptionFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '默认选项组',
+        label: FoxyDefaults
+            .metadataGossipMenuOptionFieldSemanticsDefaultOptionsGroup,
         when: [ColumnSemanticCondition.equals(column, 0)],
-        semantics: const ColumnSemantics.number(label: '默认选项组'),
+        semantics: const ColumnSemantics.number(
+          label: FoxyDefaults
+              .metadataGossipMenuOptionFieldSemanticsDefaultOptionsGroup,
+        ),
       ),
       ColumnSemanticBranch(
-        label: '所属菜单组',
+        label: FoxyDefaults.metadataGossipMenuOptionMenuId,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '所属菜单组',
+          label: FoxyDefaults.metadataGossipMenuOptionMenuId,
           reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
         ),
       ),

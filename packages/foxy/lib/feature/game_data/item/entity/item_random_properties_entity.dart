@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'item_random_properties_entity.g.dart';
 
@@ -14,7 +15,7 @@ class ItemRandomPropertiesEntity with _ItemRandomPropertiesEntityMixin {
   final String name;
 
   @FoxyFieldMeaning.reference(
-    '附魔0',
+    FoxyDefaults.metadataItemRandomPropertiesEnchantment0,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -22,7 +23,7 @@ class ItemRandomPropertiesEntity with _ItemRandomPropertiesEntityMixin {
   final int enchantment0;
 
   @FoxyFieldMeaning.reference(
-    '附魔1',
+    FoxyDefaults.metadataItemRandomPropertiesEnchantment1,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -30,7 +31,7 @@ class ItemRandomPropertiesEntity with _ItemRandomPropertiesEntityMixin {
   final int enchantment1;
 
   @FoxyFieldMeaning.reference(
-    '附魔2',
+    FoxyDefaults.metadataItemRandomPropertiesEnchantment2,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -38,7 +39,7 @@ class ItemRandomPropertiesEntity with _ItemRandomPropertiesEntityMixin {
   final int enchantment2;
 
   @FoxyFieldMeaning.reference(
-    '附魔3',
+    FoxyDefaults.metadataItemRandomPropertiesEnchantment3,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -46,7 +47,7 @@ class ItemRandomPropertiesEntity with _ItemRandomPropertiesEntityMixin {
   final int enchantment3;
 
   @FoxyFieldMeaning.reference(
-    '附魔4',
+    FoxyDefaults.metadataItemRandomPropertiesEnchantment4,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )

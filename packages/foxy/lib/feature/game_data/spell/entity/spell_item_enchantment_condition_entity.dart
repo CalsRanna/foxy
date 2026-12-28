@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_item_enchantment_condition_entity.g.dart';
@@ -13,35 +14,35 @@ class SpellItemEnchantmentConditionEntity
   final int id;
 
   @FoxyFieldMeaning.enumValues(
-    '左侧宝石颜色0',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionLtOperandType0,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType0')
   final int ltOperandType0;
 
   @FoxyFieldMeaning.enumValues(
-    '左侧宝石颜色1',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionLtOperandType1,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType1')
   final int ltOperandType1;
 
   @FoxyFieldMeaning.enumValues(
-    '左侧宝石颜色2',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionLtOperandType2,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType2')
   final int ltOperandType2;
 
   @FoxyFieldMeaning.enumValues(
-    '左侧宝石颜色3',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionLtOperandType3,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType3')
   final int ltOperandType3;
 
   @FoxyFieldMeaning.enumValues(
-    '左侧宝石颜色4',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionLtOperandType4,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType4')
@@ -63,7 +64,7 @@ class SpellItemEnchantmentConditionEntity
   final int ltOperand4;
 
   @FoxyFieldMeaning.conditional(
-    '比较运算0',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionOperator0,
     dependsOn: ['ltOperandType0'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -71,7 +72,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator0;
 
   @FoxyFieldMeaning.conditional(
-    '比较运算1',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionOperator1,
     dependsOn: ['ltOperandType1'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -79,7 +80,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator1;
 
   @FoxyFieldMeaning.conditional(
-    '比较运算2',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionOperator2,
     dependsOn: ['ltOperandType2'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -87,7 +88,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator2;
 
   @FoxyFieldMeaning.conditional(
-    '比较运算3',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionOperator3,
     dependsOn: ['ltOperandType3'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -95,7 +96,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator3;
 
   @FoxyFieldMeaning.conditional(
-    '比较运算4',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionOperator4,
     dependsOn: ['ltOperandType4'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -103,7 +104,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator4;
 
   @FoxyFieldMeaning.conditional(
-    '右侧比较项0',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperandType0,
     dependsOn: ['ltOperandType0'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -111,7 +112,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType0;
 
   @FoxyFieldMeaning.conditional(
-    '右侧比较项1',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperandType1,
     dependsOn: ['ltOperandType1'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -119,7 +120,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType1;
 
   @FoxyFieldMeaning.conditional(
-    '右侧比较项2',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperandType2,
     dependsOn: ['ltOperandType2'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -127,7 +128,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType2;
 
   @FoxyFieldMeaning.conditional(
-    '右侧比较项3',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperandType3,
     dependsOn: ['ltOperandType3'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -135,7 +136,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType3;
 
   @FoxyFieldMeaning.conditional(
-    '右侧比较项4',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperandType4,
     dependsOn: ['ltOperandType4'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -143,7 +144,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType4;
 
   @FoxyFieldMeaning.conditional(
-    '固定数量0',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperand0,
     dependsOn: ['ltOperandType0', 'rtOperandType0'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -151,7 +152,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand0;
 
   @FoxyFieldMeaning.conditional(
-    '固定数量1',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperand1,
     dependsOn: ['ltOperandType1', 'rtOperandType1'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -159,7 +160,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand1;
 
   @FoxyFieldMeaning.conditional(
-    '固定数量2',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperand2,
     dependsOn: ['ltOperandType2', 'rtOperandType2'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -167,7 +168,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand2;
 
   @FoxyFieldMeaning.conditional(
-    '固定数量3',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperand3,
     dependsOn: ['ltOperandType3', 'rtOperandType3'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -175,7 +176,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand3;
 
   @FoxyFieldMeaning.conditional(
-    '固定数量4',
+    FoxyDefaults.metadataSpellItemEnchantmentConditionRtOperand4,
     dependsOn: ['ltOperandType4', 'rtOperandType4'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )

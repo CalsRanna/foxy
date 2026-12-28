@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_template_entity.g.dart';
@@ -9,82 +10,88 @@ part 'creature_template_entity.g.dart';
 @FoxyFullEntity()
 class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFieldMeaning.text(
-    'AI 名称',
-    description: '服务端 AI 控制器名；常用 SmartAI（由 smart_scripts 驱动）、NullAI 或留空使用默认 AI。若填写了 ScriptName 则以 C++ 脚本为准。',
+    FoxyDefaults.metadataCreatureTemplateAiName,
+    description: FoxyDefaults.metadataCreatureTemplateAiNameDescription,
   )
   @FoxyFullField('AIName')
   final String aiName;
 
   @FoxyFieldMeaning.number(
-    '护甲倍率',
-    description: '按生物等级与资料片基准护甲乘算的倍率（1.0 为标准护甲）。',
+    FoxyDefaults.metadataCreatureTemplateArmorModifier,
+    description: FoxyDefaults.metadataCreatureTemplateArmorModifierDescription,
   )
   @FoxyFullField('ArmorModifier')
   final double armorModifier;
 
   @FoxyFieldMeaning.number(
-    '近战攻击间隔',
-    description: '生物近战普通攻击间隔，单位为毫秒（例如 2000 表示 2.0 秒）。',
+    FoxyDefaults.metadataCreatureTemplateBaseAttackTime,
+    description: FoxyDefaults.metadataCreatureTemplateBaseAttackTimeDescription,
   )
   @FoxyFullField('BaseAttackTime')
   final int baseAttackTime;
 
   @FoxyFieldMeaning.number(
-    '近战伤害浮动',
-    description: '近战伤害随机浮动系数；1.0 为默认浮动幅度，数值越大伤害上下限差距越宽。',
+    FoxyDefaults.metadataCreatureTemplateBaseVariance,
+    description: FoxyDefaults.metadataCreatureTemplateBaseVarianceDescription,
   )
   @FoxyFullField('BaseVariance')
   final double baseVariance;
 
   @FoxyFieldMeaning.number(
-    '伤害倍率',
-    description: '按生物等级与资料片基准伤害乘算的倍率（1.0 为标准伤害；精英和首领通常高于 1）。',
+    FoxyDefaults.metadataCreatureTemplateDamageModifier,
+    description: FoxyDefaults.metadataCreatureTemplateDamageModifierDescription,
   )
   @FoxyFullField('DamageModifier')
   final double damageModifier;
 
   @FoxyFieldMeaning.reference(
-    '难度生物1',
+    FoxyDefaults.metadataCreatureTemplateDifficultyEntry1,
     table: 'creature_template',
     column: 'entry',
-    description: '5 人英雄或 25 人普通难度下替换使用的生物模板编号；填 0 表示沿用当前模板。',
+    description:
+        FoxyDefaults.metadataCreatureTemplateDifficultyEntry1Description,
   )
   @FoxyFullField('difficulty_entry_1')
   final int difficultyEntry1;
 
   @FoxyFieldMeaning.reference(
-    '难度生物2',
+    FoxyDefaults.metadataCreatureTemplateDifficultyEntry2,
     table: 'creature_template',
     column: 'entry',
-    description: '10 人英雄难度下替换使用的生物模板编号；填 0 表示沿用当前模板。',
+    description:
+        FoxyDefaults.metadataCreatureTemplateDifficultyEntry2Description,
   )
   @FoxyFullField('difficulty_entry_2')
   final int difficultyEntry2;
 
   @FoxyFieldMeaning.reference(
-    '难度生物3',
+    FoxyDefaults.metadataCreatureTemplateDifficultyEntry3,
     table: 'creature_template',
     column: 'entry',
-    description: '25 人英雄难度下替换使用的生物模板编号；填 0 表示沿用当前模板。',
+    description:
+        FoxyDefaults.metadataCreatureTemplateDifficultyEntry3Description,
   )
   @FoxyFullField('difficulty_entry_3')
   final int difficultyEntry3;
 
   @FoxyFieldMeaning.enumValues(
-    '伤害学派',
+    FoxyDefaults.metadataCreatureTemplateDamageSchool,
     values: CreatureEnums.damageSchoolOptions,
   )
   @FoxyFullField('dmgschool')
   final int damageSchool;
 
   @FoxyFieldMeaning.number(
-    '仇恨探测范围',
-    description: '主动敌对生物的仇恨警戒半径，单位为码（默认 20 码，实际还会随双方等级差增减）。',
+    FoxyDefaults.metadataCreatureTemplateDetectionRange,
+    description: FoxyDefaults.metadataCreatureTemplateDetectionRangeDescription,
   )
   @FoxyFullField('detection_range')
   final double detectionRange;
 
-  @FoxyFieldMeaning.flags('动态标志', flags: CreatureFlags.dynamicFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureDynamicFlags,
+    flags: CreatureFlags.dynamicFlagOptions,
+  )
   @FoxyFullField('dynamicflags')
   final int dynamicFlags;
 
@@ -92,19 +99,23 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('entry', key: true)
   final int entry;
 
-  @FoxyFieldMeaning.enumValues('属性资料片', values: CreatureEnums.expansionOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTemplateExp,
+    values: CreatureEnums.expansionOptions,
+  )
   @FoxyFullField('exp')
   final int exp;
 
   @FoxyFieldMeaning.number(
-    '经验值倍率',
-    description: '击杀经验倍率（1.0 为标准经验，0 表示击杀不提供经验）。',
+    FoxyDefaults.metadataCreatureTemplateExperienceModifier,
+    description:
+        FoxyDefaults.metadataCreatureTemplateExperienceModifierDescription,
   )
   @FoxyFullField('ExperienceModifier')
   final double experienceModifier;
 
   @FoxyFieldMeaning.reference(
-    '阵营模板',
+    FoxyDefaults.metadataMenuDbcFactionTemplateTitle,
     table: 'foxy.dbc_faction_template',
     column: 'ID',
   )
@@ -112,58 +123,68 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int faction;
 
   @FoxyFieldMeaning.enumValues(
-    '生物科',
+    FoxyDefaults.metadataCreatureTemplateFamily,
     values: CreatureEnums.creatureFamilyOptions,
   )
   @FoxyFullField('family')
   final int family;
 
-  @FoxyFieldMeaning.flags('额外标志', flags: CreatureFlags.flagsExtraOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureTemplateFlagsExtra,
+    flags: CreatureFlags.flagsExtraOptions,
+  )
   @FoxyFullField('flags_extra')
   final int flagsExtra;
 
-  @FoxyFieldMeaning.reference('对话菜单', table: 'gossip_menu', column: 'MenuID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGossipMenuTitle,
+    table: 'gossip_menu',
+    column: 'MenuID',
+  )
   @FoxyFullField('gossip_menu_id')
   final int gossipMenuId;
 
   @FoxyFieldMeaning.number(
-    '生命值倍率',
-    description: '按生物等级、职业与资料片基准生命值乘算的倍率（1.0 为标准普通怪血量）。',
+    FoxyDefaults.metadataCreatureTemplateHealthModifier,
+    description: FoxyDefaults.metadataCreatureTemplateHealthModifierDescription,
   )
   @FoxyFullField('HealthModifier')
   final double healthModifier;
 
-  @FoxyFieldMeaning.number('悬浮高度', description: '悬浮单位距离地面的高度，单位为码；仅在开启悬浮状态时生效。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataCreatureTemplateHoverHeight,
+    description: FoxyDefaults.metadataCreatureTemplateHoverHeightDescription,
+  )
   @FoxyFullField('HoverHeight')
   final double hoverHeight;
 
   @FoxyFieldMeaning.text(
-    '鼠标悬停图标',
-    description: '鼠标悬停在 NPC 上时覆盖默认光标（如 Speak、Buy、Repair、Taxi、Trainer、Interact）；留空则由 NPC 功能标志自动决定。',
+    FoxyDefaults.metadataCreatureTemplateIconName,
+    description: FoxyDefaults.metadataCreatureTemplateIconNameDescription,
   )
   @FoxyFullField('IconName')
   final String iconName;
 
   @FoxyFieldMeaning.reference(
-    '击杀计数生物',
+    FoxyDefaults.metadataCreatureTemplateKillCredit1,
     table: 'creature_template',
     column: 'entry',
-    description: '击杀该生物时同步计入任务击杀目标的代理生物模板编号，常用于多种怪共享同一任务目标。',
+    description: FoxyDefaults.metadataCreatureTemplateKillCredit1Description,
   )
   @FoxyFullField('KillCredit1')
   final int killCredit1;
 
   @FoxyFieldMeaning.reference(
-    '击杀计数生物',
+    FoxyDefaults.metadataCreatureTemplateKillCredit1,
     table: 'creature_template',
     column: 'entry',
-    description: '击杀该生物时同步计入任务击杀目标的代理生物模板编号，常用于多种怪共享同一任务目标。',
+    description: FoxyDefaults.metadataCreatureTemplateKillCredit1Description,
   )
   @FoxyFullField('KillCredit2')
   final int killCredit2;
 
   @FoxyFieldMeaning.reference(
-    '生物掉落模板',
+    FoxyDefaults.metadataCreatureTemplateLootId,
     table: 'creature_loot_template',
     column: 'Entry',
   )
@@ -171,8 +192,8 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int lootId;
 
   @FoxyFieldMeaning.number(
-    '最大金钱掉落',
-    description: '击杀后掉落金钱的上限，单位为铜币（1 金 = 10000 铜）；填 0 时不掉落金钱。',
+    FoxyDefaults.metadataCreatureTemplateMaxGold,
+    description: FoxyDefaults.metadataCreatureTemplateMaxGoldDescription,
   )
   @FoxyFullField('maxgold')
   final int maxGold;
@@ -182,8 +203,8 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int maxLevel;
 
   @FoxyFieldMeaning.number(
-    '法力值倍率',
-    description: '按生物等级、职业与资料片基准法力值乘算的倍率（1.0 为标准蓝量，0 表示无法力值）。',
+    FoxyDefaults.metadataCreatureTemplateManaModifier,
+    description: FoxyDefaults.metadataCreatureTemplateManaModifierDescription,
   )
   @FoxyFullField('ManaModifier')
   final double manaModifier;
@@ -193,14 +214,14 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int minLevel;
 
   @FoxyFieldMeaning.number(
-    '最小金钱掉落',
-    description: '击杀后掉落金钱的下限，单位为铜币（1 金 = 10000 铜）。',
+    FoxyDefaults.metadataCreatureTemplateMinGold,
+    description: FoxyDefaults.metadataCreatureTemplateMinGoldDescription,
   )
   @FoxyFullField('mingold')
   final int minGold;
 
   @FoxyFieldMeaning.reference(
-    '生物移动信息',
+    FoxyDefaults.metadataCreatureTemplateMovementId,
     table: 'foxy.dbc_creature_movement_info',
     column: 'ID',
   )
@@ -208,7 +229,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int movementId;
 
   @FoxyFieldMeaning.enumValues(
-    '默认移动方式',
+    FoxyDefaults.metadataCreatureTemplateMovementType,
     values: CreatureEnums.movementTypeOptions,
   )
   @FoxyFullField('MovementType')
@@ -218,12 +239,15 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('name')
   final String name;
 
-  @FoxyFieldMeaning.flags('NPC 标志', flags: CreatureFlags.npcFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureNpcFlag,
+    flags: CreatureFlags.npcFlagOptions,
+  )
   @FoxyFullField('npcflag')
   final int npcFlag;
 
   @FoxyFieldMeaning.reference(
-    '宠物法术数据',
+    FoxyDefaults.metadataCreatureTemplatePetSpellDataId,
     table: 'foxy.dbc_creature_spell_data',
     column: 'ID',
   )
@@ -231,45 +255,58 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int petSpellDataId;
 
   @FoxyFieldMeaning.reference(
-    '偷窃掉落模板',
+    FoxyDefaults.metadataCreatureTemplatePickpocketLoot,
     table: 'pickpocketing_loot_template',
     column: 'Entry',
   )
   @FoxyFullField('pickpocketloot')
   final int pickpocketLoot;
 
-  @FoxyFieldMeaning.enumValues('种族领袖', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTemplateRacialLeader,
+    values: CreatureEnums.booleanOptions,
+  )
   @FoxyFullField('RacialLeader')
   final int racialLeader;
 
   @FoxyFieldMeaning.number(
-    '远程攻击间隔',
-    description: '生物远程普通攻击间隔，单位为毫秒（例如 2000 表示 2.0 秒）。',
+    FoxyDefaults.metadataCreatureTemplateRangeAttackTime,
+    description:
+        FoxyDefaults.metadataCreatureTemplateRangeAttackTimeDescription,
   )
   @FoxyFullField('RangeAttackTime')
   final int rangeAttackTime;
 
-  @FoxyFieldMeaning.number('远程伤害浮动', description: '远程伤害随机浮动系数；1.0 为默认浮动幅度。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataCreatureTemplateRangeVariance,
+    description: FoxyDefaults.metadataCreatureTemplateRangeVarianceDescription,
+  )
   @FoxyFullField('RangeVariance')
   final double rangeVariance;
 
-  @FoxyFieldMeaning.enumValues('稀有等级', values: CreatureEnums.rankOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTemplateRank,
+    values: CreatureEnums.rankOptions,
+  )
   @FoxyFullField('rank')
   final int rank;
 
-  @FoxyFieldMeaning.enumValues('自动回复生命', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTemplateRegenHealth,
+    values: CreatureEnums.booleanOptions,
+  )
   @FoxyFullField('RegenHealth')
   final int regenHealth;
 
   @FoxyFieldMeaning.text(
-    '脚本名称',
-    description: '绑定服务端 C++ 生物脚本名称，优先级高于 AIName（如 SmartAI）；无 C++ 脚本时留空。',
+    FoxyDefaults.metadataCreatureTemplateScriptName,
+    description: FoxyDefaults.metadataCreatureTemplateScriptNameDescription,
   )
   @FoxyFullField('ScriptName')
   final String scriptName;
 
   @FoxyFieldMeaning.reference(
-    '剥皮掉落模板',
+    FoxyDefaults.metadataCreatureTemplateSkinLoot,
     table: 'skinning_loot_template',
     column: 'Entry',
   )
@@ -277,29 +314,29 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int skinLoot;
 
   @FoxyFieldMeaning.number(
-    '飞行速度倍率',
-    description: '飞行速度倍率，基准值为 7.0 码/秒（1.0 为标准飞速）。',
+    FoxyDefaults.metadataCreatureTemplateSpeedFlight,
+    description: FoxyDefaults.metadataCreatureTemplateSpeedFlightDescription,
   )
   @FoxyFullField('speed_flight')
   final double speedFlight;
 
   @FoxyFieldMeaning.number(
-    '奔跑速度倍率',
-    description: '奔跑速度倍率，基准值为 7.0 码/秒（标准 NPC 默认约 1.14286，即 8.0 码/秒）。',
+    FoxyDefaults.metadataCreatureTemplateSpeedRun,
+    description: FoxyDefaults.metadataCreatureTemplateSpeedRunDescription,
   )
   @FoxyFullField('speed_run')
   final double speedRun;
 
   @FoxyFieldMeaning.number(
-    '游泳速度倍率',
-    description: '游泳速度倍率，基准值为 4.72 码/秒（1.0 为标准游速）。',
+    FoxyDefaults.metadataCreatureTemplateSpeedSwim,
+    description: FoxyDefaults.metadataCreatureTemplateSpeedSwimDescription,
   )
   @FoxyFullField('speed_swim')
   final double speedSwim;
 
   @FoxyFieldMeaning.number(
-    '行走速度倍率',
-    description: '行走速度倍率，基准值为 2.5 码/秒（1.0 = 2.5 码/秒）。',
+    FoxyDefaults.metadataCreatureTemplateSpeedWalk,
+    description: FoxyDefaults.metadataCreatureTemplateSpeedWalkDescription,
   )
   @FoxyFullField('speed_walk')
   final double speedWalk;
@@ -309,41 +346,57 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final String subName;
 
   @FoxyFieldMeaning.enumValues(
-    '生物类型',
+    FoxyDefaults.metadataCreatureTemplateType,
     values: CreatureEnums.creatureTypeOptions,
   )
   @FoxyFullField('type')
   final int type;
 
-  @FoxyFieldMeaning.flags('类型标志', flags: CreatureFlags.creatureTypeFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureTemplateTypeFlags,
+    flags: CreatureFlags.creatureTypeFlagOptions,
+  )
   @FoxyFullField('type_flags')
   final int typeFlags;
 
-  @FoxyFieldMeaning.enumValues('单位职业', values: CreatureEnums.unitClassOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureTemplateUnitClass,
+    values: CreatureEnums.unitClassOptions,
+  )
   @FoxyFullField('unit_class')
   final int unitClass;
 
-  @FoxyFieldMeaning.flags('单位标志', flags: CreatureFlags.unitFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureUnitFlags,
+    flags: CreatureFlags.unitFlagOptions,
+  )
   @FoxyFullField('unit_flags')
   final int unitFlags;
 
-  @FoxyFieldMeaning.flags('单位标志 2', flags: CreatureFlags.unitFlag2Options)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureTemplateUnitFlags2,
+    flags: CreatureFlags.unitFlag2Options,
+  )
   @FoxyFullField('unit_flags2')
   final int unitFlags2;
 
-  @FoxyFieldMeaning.reference('载具数据', table: 'foxy.dbc_vehicle', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureTemplateVehicleId,
+    table: 'foxy.dbc_vehicle',
+    column: 'ID',
+  )
   @FoxyFullField('VehicleId')
   final int vehicleId;
 
   @FoxyFieldMeaning.number(
-    '校验版本号',
-    description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+    FoxyDefaults.metadataCreatureTemplateVerifiedBuild,
+    description: FoxyDefaults.metadataCreatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;
 
   @FoxyFieldMeaning.reference(
-    '生物免疫配置',
+    FoxyDefaults.metadataCreatureTemplateCreatureImmunitiesId,
     table: 'creature_immunities',
     column: 'ID',
   )

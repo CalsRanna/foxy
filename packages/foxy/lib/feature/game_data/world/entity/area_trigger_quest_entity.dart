@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'area_trigger_quest_entity.g.dart';
 
@@ -6,11 +7,19 @@ part 'area_trigger_quest_entity.g.dart';
 @FoxyFullEntity(table: 'areatrigger_involvedrelation')
 class AreaTriggerQuestEntity with _AreaTriggerQuestEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('触发器', table: 'areatrigger', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataAreaTriggerQuestId,
+    table: 'areatrigger',
+    column: 'entry',
+  )
   @FoxyFullField('id', key: true)
   final int id;
 
-  @FoxyFieldMeaning.reference('关联任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataAreaTriggerQuestQuest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('quest')
   final int quest;
 

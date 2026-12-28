@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 abstract final class ItemFieldSemantics {
@@ -6,18 +7,20 @@ abstract final class ItemFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '不限地图',
+        label: FoxyDefaults.metadataItemFieldSemanticsUnlimitedMap,
         when: [ColumnSemanticCondition.equals(column, 0)],
         semantics: const ColumnSemantics.number(
-          label: '限定地图',
-          specialValues: {0: '不限地图'},
+          label: FoxyDefaults.metadataItemTemplateMapId,
+          specialValues: {
+            0: FoxyDefaults.metadataItemFieldSemanticsUnlimitedMap,
+          },
         ),
       ),
       ColumnSemanticBranch(
-        label: '指定地图',
+        label: FoxyDefaults.metadataItemFieldSemanticsSpecifiedMap,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '限定地图',
+          label: FoxyDefaults.metadataItemTemplateMapId,
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
       ),
@@ -38,23 +41,28 @@ abstract final class ItemFieldSemantics {
       if (first != null)
         for (final spell in ItemEnums.learningSpellIds)
           ColumnSemanticBranch(
-            label: '学习格式',
+            label: FoxyDefaults.metadataItemFieldSemanticsLearningFormat,
             when: [ColumnSemanticCondition.equals(first, spell)],
-            semantics: const ColumnSemantics.unused(label: '未使用'),
+            semantics: const ColumnSemantics.unused(
+              label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+            ),
           ),
       ColumnSemanticBranch(
-        label: '无引用',
+        label: FoxyDefaults.metadataItemFieldSemanticsNoReference,
         when: [...active, ColumnSemanticCondition.lessThan(id, 1)],
         semantics: const ColumnSemantics.number(
-          label: '法术编号',
-          specialValues: {0: '无', -1: '跳过法术查找'},
+          label: FoxyDefaults.metadataItemFieldSemanticsMagicNumber,
+          specialValues: {
+            0: FoxyDefaults.metadataTrainerFieldSemanticsNone,
+            -1: FoxyDefaults.metadataItemFieldSemanticsSkipMagicSearch,
+          },
         ),
       ),
       ColumnSemanticBranch(
-        label: '附带法术',
+        label: FoxyDefaults.metadataItemFieldSemanticsAccompaniment,
         when: [...active, ColumnSemanticCondition.greaterThan(id, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '法术',
+          label: FoxyDefaults.metadataMenuSpellTitle,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
@@ -69,7 +77,9 @@ abstract final class ItemFieldSemantics {
           label: entry.value,
           when: [ColumnSemanticCondition.equals(classColumn, entry.key)],
           semantics: ColumnSemantics.enumValues(
-            label: '${entry.value}子类别',
+            label: FoxyTexts.chinese.shared.itemFieldSemantics.subclass(
+              entry.value,
+            ),
             values: ItemConstants.itemSubclassOptions(entry.key),
           ),
         ),
@@ -89,7 +99,7 @@ abstract final class ItemFieldSemantics {
     required bool secondSlot,
   }) {
     ColumnSemantics options(bool learning) => ColumnSemantics.enumValues(
-      label: '触发类型',
+      label: FoxyDefaults.metadataItemFieldSemanticsTriggerType,
       values: ItemEnums.spellTriggers(
         learning: learning,
         secondSlot: secondSlot,
@@ -97,13 +107,13 @@ abstract final class ItemFieldSemantics {
     );
     return [
       ColumnSemanticBranch(
-        label: '普通格式',
+        label: FoxyDefaults.metadataItemFieldSemanticsNormalFormat,
         when: _ordinary(first),
         semantics: options(false),
       ),
       for (final id in ItemEnums.learningSpellIds)
         ColumnSemanticBranch(
-          label: '学习格式',
+          label: FoxyDefaults.metadataItemFieldSemanticsLearningFormat,
           when: [ColumnSemanticCondition.equals(first, id)],
           semantics: options(true),
         ),

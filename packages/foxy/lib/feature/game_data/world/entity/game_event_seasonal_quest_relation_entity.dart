@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_event_seasonal_quest_relation_entity.g.dart';
 
@@ -9,12 +10,20 @@ part 'game_event_seasonal_quest_relation_entity.g.dart';
 class GameEventSeasonalQuestRelationEntity
     with _GameEventSeasonalQuestRelationEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('questId', key: true)
   final int questId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGameEventTitle,
+    table: 'game_event',
+    column: 'eventEntry',
+  )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 

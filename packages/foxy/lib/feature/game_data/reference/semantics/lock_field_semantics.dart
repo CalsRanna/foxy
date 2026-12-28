@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 /// Spell::CanOpenLock resolves the key first, then the required skill level.
@@ -10,18 +11,20 @@ abstract final class LockFieldSemantics {
         when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
         semantics: switch (type.key) {
           1 => const ColumnSemantics.reference(
-            label: '钥匙物品',
+            label: FoxyDefaults.metadataLockFieldSemanticsKeys,
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
           2 => const ColumnSemantics.enumValues(
-            label: '开锁方式',
+            label: FoxyDefaults.metadataLockFieldSemanticsOpenTheLock,
             values: LockConstants.lockTypes,
           ),
           3 => const ColumnSemantics.reference(
-            label: '开锁法术',
+            label: FoxyDefaults.metadataLockFieldSemanticsTheLockingTechnique,
             reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
           ),
-          _ => const ColumnSemantics.unused(label: '未使用'),
+          _ => const ColumnSemantics.unused(
+            label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+          ),
         },
       ),
   ];
@@ -34,7 +37,9 @@ abstract final class LockFieldSemantics {
           ColumnSemanticBranch(
             label: key.value,
             when: [ColumnSemanticCondition.equals(type, key.key)],
-            semantics: const ColumnSemantics.unused(label: '未使用'),
+            semantics: const ColumnSemantics.unused(
+              label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+            ),
           ),
       for (final method in LockConstants.lockTypes.entries)
         ColumnSemanticBranch(
@@ -44,8 +49,13 @@ abstract final class LockFieldSemantics {
             ColumnSemanticCondition.equals(index, method.key),
           ],
           semantics: LockConstants.skillLockTypes.contains(method.key)
-              ? const ColumnSemantics.number(label: '所需技能等级')
-              : const ColumnSemantics.unused(label: '未使用'),
+              ? const ColumnSemantics.number(
+                  label:
+                      FoxyDefaults.metadataReferencePickerLevelOfSkillsRequired,
+                )
+              : const ColumnSemantics.unused(
+                  label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+                ),
         ),
     ];
   }

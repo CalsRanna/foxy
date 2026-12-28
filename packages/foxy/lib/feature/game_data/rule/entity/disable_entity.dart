@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/rule/semantics/disable_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'disable_entity.g.dart';
@@ -8,13 +9,16 @@ part 'disable_entity.g.dart';
 @FoxyFullEntity(table: 'disables')
 class DisableEntity with _DisableEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('禁用类型', values: DisableConstants.sourceTypes)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDisableSourceType,
+    values: DisableConstants.sourceTypes,
+  )
   @FoxyFullField('sourceType', key: true)
   final int sourceType;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '目标编号',
+    FoxyDefaults.metadataDisableEntry,
     dependsOn: ['sourceType'],
     branches: DisableFieldSemantics.entry,
   )
@@ -23,7 +27,7 @@ class DisableEntity with _DisableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '禁用标志',
+    FoxyDefaults.metadataDisableFlags,
     dependsOn: ['sourceType'],
     branches: DisableFieldSemantics.flags,
   )
@@ -32,16 +36,16 @@ class DisableEntity with _DisableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '参数 0',
-    description: '附加限制参数 0（逗号分隔）；按禁用类型含义不同，例如地图禁用的难度掩码或法术禁用的地图列表。',
+    FoxyDefaults.metadataDisableParams0,
+    description: FoxyDefaults.metadataDisableParams0Description,
   )
   @FoxyFullField('params_0')
   final String params0;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '参数 1',
-    description: '附加限制参数 1（逗号分隔）；例如法术禁用时的限定区域（Area）列表。',
+    FoxyDefaults.metadataDisableParams1,
+    description: FoxyDefaults.metadataDisableParams1Description,
   )
   @FoxyFullField('params_1')
   final String params1;

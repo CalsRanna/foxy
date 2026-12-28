@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'item_template_entity.g.dart';
@@ -22,17 +23,23 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final String description;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('品质', values: ItemEnums.itemQualityOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateQuality,
+    values: ItemEnums.itemQualityOptions,
+  )
   @FoxyFullField('Quality')
   final int quality;
 
-  @FoxyFieldMeaning.enumValues('物品类别', values: ItemEnums.itemClassOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDbcItemClassId,
+    values: ItemEnums.itemClassOptions,
+  )
   @FoxyFullField('class')
   final int className;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '物品子类别',
+    FoxyDefaults.metadataDbcItemSubclassId,
     dependsOn: ['className'],
     branches: ItemFieldSemantics.subclass,
   )
@@ -40,19 +47,25 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int subclass;
 
   @FoxyFieldMeaning.number(
-    '声音覆盖',
-    specialValues: {-1: '沿用子类默认音效'},
-    description: '覆盖该物品交互时的默认音效子类；-1 表示沿用物品子类默认音效。',
+    FoxyDefaults.metadataItemTemplateSoundOverrideSubclass,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSoundOverrideSubclassSpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateSoundOverrideSubclassDescription,
   )
   @FoxyFullField('SoundOverrideSubclass')
   final int soundOverrideSubclass;
 
-  @FoxyFieldMeaning.enumValues('材质', values: ItemEnums.itemMaterialOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDbcItemMaterial,
+    values: ItemEnums.itemMaterialOptions,
+  )
   @FoxyFullField('Material')
   final int material;
 
   @FoxyFieldMeaning.reference(
-    '物品外观',
+    FoxyDefaults.metadataMenuItemDisplayInfoTitle,
     table: 'foxy.dbc_item_display_info',
     column: 'ID',
   )
@@ -61,26 +74,36 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '装备部位',
+    FoxyDefaults.metadataItemTemplateInventoryType,
     values: ItemEnums.itemInventoryTypeOptions,
   )
   @FoxyFullField('InventoryType')
   final int inventoryType;
 
-  @FoxyFieldMeaning.enumValues('武器收纳方式', values: ItemEnums.itemSheathOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataDbcItemSheatheType,
+    values: ItemEnums.itemSheathOptions,
+  )
   @FoxyFullField('sheath')
   final int sheath;
 
-  @FoxyFieldMeaning.enumValues('绑定类型', values: ItemEnums.itemBondingOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateBonding,
+    values: ItemEnums.itemBondingOptions,
+  )
   @FoxyFullField('bonding')
   final int bonding;
 
-  @FoxyFieldMeaning.reference('套装', table: 'foxy.dbc_item_set', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuItemSetTitle,
+    table: 'foxy.dbc_item_set',
+    column: 'ID',
+  )
   @FoxyFullField('itemset')
   final int itemset;
 
   @FoxyFieldMeaning.reference(
-    '随机属性',
+    FoxyDefaults.metadataMenuItemRandomPropertiesTitle,
     table: 'item_enchantment_template',
     column: 'entry',
   )
@@ -88,7 +111,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int randomProperty;
 
   @FoxyFieldMeaning.reference(
-    '随机后缀',
+    FoxyDefaults.metadataMenuItemRandomSuffixTitle,
     table: 'item_enchantment_template',
     column: 'entry',
   )
@@ -99,52 +122,61 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int maxDurability;
 
   @FoxyFieldMeaning.number(
-    '购买价格',
-    description: '从商人购买的单件价格，单位为铜币（1 金 = 10000 铜）。',
+    FoxyDefaults.metadataItemTemplateBuyPrice,
+    description: FoxyDefaults.metadataItemTemplateBuyPriceDescription,
   )
   @FoxyFullField('BuyPrice')
   final int buyPrice;
 
   @FoxyFieldMeaning.number(
-    '出售价格',
-    specialValues: {0: '不可出售给商人'},
-    description: '出售给商人的回收价格，单位为铜币；填 0 表示无法出售。',
+    FoxyDefaults.metadataItemTemplateSellPrice,
+    specialValues: {0: FoxyDefaults.metadataItemTemplateSellPriceSpecialValues},
+    description: FoxyDefaults.metadataItemTemplateSellPriceDescription,
   )
   @FoxyFullField('SellPrice')
   final int sellPrice;
 
   @FoxyFieldMeaning.number(
-    '每次购买数量',
-    description: '从商人处每次购买获得的堆叠数量，不是背包最大堆叠上限（堆叠上限看 stackable）。',
+    FoxyDefaults.metadataItemTemplateBuyCount,
+    description: FoxyDefaults.metadataItemTemplateBuyCountDescription,
   )
   @FoxyFullField('BuyCount')
   final int buyCount;
 
   @FoxyFieldMeaning.number(
-    '持有上限',
-    specialValues: {0: '不限持有数量'},
-    description: '角色身上和银行合计最多可持有的数量；填 0 表示不限制，填 1 即唯一物品。',
+    FoxyDefaults.metadataItemTemplateMaxcount,
+    specialValues: {0: FoxyDefaults.metadataItemTemplateMaxcountSpecialValues},
+    description: FoxyDefaults.metadataItemTemplateMaxcountDescription,
   )
   @FoxyFullField('maxcount')
   final int maxcount;
 
-  @FoxyFieldMeaning.number('每格堆叠上限', description: '背包中单个格子最多可堆叠的数量；装备类物品通常为 1。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataItemTemplateStackable,
+    description: FoxyDefaults.metadataItemTemplateStackableDescription,
+  )
   @FoxyFullField('stackable')
   final int stackable;
 
   @FoxyFieldMeaning.reference(
-    '图腾类别',
+    FoxyDefaults.metadataItemTemplateTotemCategory,
     table: 'foxy.dbc_totem_category',
     column: 'ID',
   )
   @FoxyFullField('TotemCategory')
   final int totemCategory;
 
-  @FoxyFieldMeaning.enumValues('食物类型', values: ItemEnums.itemFoodTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateFoodType,
+    values: ItemEnums.itemFoodTypeOptions,
+  )
   @FoxyFullField('FoodType')
   final int foodType;
 
-  @FoxyFieldMeaning.flags('背包类别', flags: ItemFlags.itemBagFamilyOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateBagFamily,
+    flags: ItemFlags.itemBagFamilyOptions,
+  )
   @FoxyFullField('BagFamily')
   final int bagFamily;
 
@@ -152,31 +184,34 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int containerSlots;
 
   @FoxyFieldMeaning.reference(
-    '物品限制类别',
+    FoxyDefaults.metadataItemTemplateItemLimitCategory,
     table: 'foxy.dbc_item_limit_category',
     column: 'ID',
   )
   @FoxyFullField('ItemLimitCategory')
   final int itemLimitCategory;
 
-  @FoxyFieldMeaning.reference('触发任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemTemplateStartquest,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('startquest')
   final int startquest;
 
   @FoxyFieldMeaning.number(
-    '存在时长',
-    specialValues: {0: '永久存在'},
-    description: '物品存在时长，单位为秒；填 0 表示永久存在。默认仅在线计时，在自定义标志中启用实时计时才会离线倒计时。',
+    FoxyDefaults.metadataItemTemplateDuration,
+    specialValues: {0: FoxyDefaults.metadataItemTemplateDurationSpecialValues},
+    description: FoxyDefaults.metadataItemTemplateDurationDescription,
   )
   @FoxyFullField('duration')
   final int duration;
 
   @FoxyFieldMeaning.reference(
-    '分解掉落模板',
+    FoxyDefaults.metadataItemTemplateDisenchantId,
     table: 'disenchant_loot_template',
     column: 'Entry',
-    description:
-        '分解掉落模板编号；必须同时设置有效的分解所需附魔技能（RequiredDisenchantSkill ≥ 0）才能在游戏内分解。',
+    description: FoxyDefaults.metadataItemTemplateDisenchantIdDescription,
   )
   @FoxyFullField('DisenchantID')
   final int disenchantId;
@@ -187,41 +222,51 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('maxMoneyLoot')
   final int maxMoneyLoot;
 
-  @FoxyFieldMeaning.flags('物品标志', flags: ItemFlags.itemFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateFlags,
+    flags: ItemFlags.itemFlagOptions,
+  )
   @FoxyFullField('Flags')
   final int flags;
 
-  @FoxyFieldMeaning.flags('额外标志', flags: ItemFlags.itemFlagsExtraOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureTemplateFlagsExtra,
+    flags: ItemFlags.itemFlagsExtraOptions,
+  )
   @FoxyFullField('FlagsExtra')
   final int flagsExtra;
 
-  @FoxyFieldMeaning.flags('自定义标志', flags: ItemFlags.itemFlagsCustomOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateFlagsCustom,
+    flags: ItemFlags.itemFlagsCustomOptions,
+  )
   @FoxyFullField('flagsCustom')
   final int flagsCustom;
 
   @FoxyFieldMeaning.number(
-    '攻击间隔',
-    description: '武器两次普通攻击的间隔，单位为毫秒（例如 2000 表示 2.0 秒）。',
+    FoxyDefaults.metadataItemTemplateDelay,
+    description: FoxyDefaults.metadataItemTemplateDelayDescription,
   )
   @FoxyFullField('delay')
   final int delay;
 
   @FoxyFieldMeaning.number(
-    '远程射程修正',
-    description: '远程武器额外射程修正值（单位码）；多数弓、枪、弩填 100，投掷武器填 0。',
+    FoxyDefaults.metadataItemTemplateRangedModRange,
+    description: FoxyDefaults.metadataItemTemplateRangedModRangeDescription,
   )
   @FoxyFullField('RangedModRange')
   final double rangedModRange;
 
   @FoxyFieldMeaning.number(
-    '额外护甲',
-    description: '装备提供的额外护甲值（绿字护甲），不参与基础护甲倍率计算；普通装备填 0。',
+    FoxyDefaults.metadataItemTemplateArmorDamageModifier,
+    description:
+        FoxyDefaults.metadataItemTemplateArmorDamageModifierDescription,
   )
   @FoxyFullField('ArmorDamageModifier')
   final double armorDamageModifier;
 
   @FoxyFieldMeaning.enumValues(
-    '伤害类型1',
+    FoxyDefaults.metadataItemTemplateDmgType1,
     values: CreatureEnums.damageSchoolOptions,
   )
   @FoxyFullField('dmg_type1')
@@ -234,7 +279,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final double dmgMax1;
 
   @FoxyFieldMeaning.enumValues(
-    '伤害类型2',
+    FoxyDefaults.metadataItemTemplateDmgType2,
     values: CreatureEnums.damageSchoolOptions,
   )
   @FoxyFullField('dmg_type2')
@@ -246,7 +291,10 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('dmg_max2')
   final double dmgMax2;
 
-  @FoxyFieldMeaning.enumValues('弹药类型', values: ItemEnums.itemAmmoTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateAmmoType,
+    values: ItemEnums.itemAmmoTypeOptions,
+  )
   @FoxyFullField('ammo_type')
   final int ammoType;
 
@@ -257,81 +305,114 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int block;
 
   @FoxyFieldMeaning.reference(
-    '装备属性分配',
+    FoxyDefaults.metadataMenuScalingStatDistributionTitle,
     table: 'foxy.dbc_scaling_stat_distribution',
     column: 'ID',
   )
   @FoxyFullField('ScalingStatDistribution')
   final int scalingStatDistribution;
 
-  @FoxyFieldMeaning.flags('缩放标志', flags: ItemFlags.itemScalingStatValueOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateScalingStatValue,
+    flags: ItemFlags.itemScalingStatValueOptions,
+  )
   @FoxyFullField('ScalingStatValue')
   final int scalingStatValue;
 
-  @FoxyFieldMeaning.enumValues('属性类型', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType1,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type1')
   final int statType1;
 
   @FoxyFullField('stat_value1')
   final int statValue1;
 
-  @FoxyFieldMeaning.enumValues('属性类型 2', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType2,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type2')
   final int statType2;
 
   @FoxyFullField('stat_value2')
   final int statValue2;
 
-  @FoxyFieldMeaning.enumValues('属性类型 3', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType3,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type3')
   final int statType3;
 
   @FoxyFullField('stat_value3')
   final int statValue3;
 
-  @FoxyFieldMeaning.enumValues('属性类型 4', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType4,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type4')
   final int statType4;
 
   @FoxyFullField('stat_value4')
   final int statValue4;
 
-  @FoxyFieldMeaning.enumValues('属性类型 5', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType5,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type5')
   final int statType5;
 
   @FoxyFullField('stat_value5')
   final int statValue5;
 
-  @FoxyFieldMeaning.enumValues('属性类型 6', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType6,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type6')
   final int statType6;
 
   @FoxyFullField('stat_value6')
   final int statValue6;
 
-  @FoxyFieldMeaning.enumValues('属性类型 7', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType7,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type7')
   final int statType7;
 
   @FoxyFullField('stat_value7')
   final int statValue7;
 
-  @FoxyFieldMeaning.enumValues('属性类型 8', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType8,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type8')
   final int statType8;
 
   @FoxyFullField('stat_value8')
   final int statValue8;
 
-  @FoxyFieldMeaning.enumValues('属性类型 9', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType9,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type9')
   final int statType9;
 
   @FoxyFullField('stat_value9')
   final int statValue9;
 
-  @FoxyFieldMeaning.enumValues('属性类型 10', values: ItemEnums.itemStatTypeOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataItemTemplateStatType10,
+    values: ItemEnums.itemStatTypeOptions,
+  )
   @FoxyFullField('stat_type10')
   final int statType10;
 
@@ -357,7 +438,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int arcaneRes;
 
   @FoxyFieldMeaning.conditional(
-    '附带法术 1',
+    FoxyDefaults.metadataItemTemplateSpellId1,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.spell,
   )
@@ -365,7 +446,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId1;
 
   @FoxyFieldMeaning.conditional(
-    '触发类型 1',
+    FoxyDefaults.metadataItemTemplateSpellTrigger1,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -373,24 +454,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger1;
 
   @FoxyFieldMeaning.number(
-    '法术充能 1',
-    specialValues: {0: '无限次使用'},
-    description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+    FoxyDefaults.metadataItemTemplateSpellCharges1,
+    specialValues: {
+      0: FoxyDefaults.metadataItemTemplateSpellCharges1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_1')
   final int spellCharges1;
 
   @FoxyFieldMeaning.number(
-    '每分钟触发率 1',
-    description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+    FoxyDefaults.metadataItemTemplateSpellPpmRate1,
+    description: FoxyDefaults.metadataItemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_1')
   final double spellPpmRate1;
 
   @FoxyFieldMeaning.number(
-    '法术冷却 1',
-    specialValues: {-1: '沿用法术默认冷却'},
-    description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+    FoxyDefaults.metadataItemTemplateSpellCooldown1,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCooldown1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_1')
   final int spellCooldown1;
@@ -399,15 +484,18 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory1;
 
   @FoxyFieldMeaning.number(
-    '分类冷却 1',
-    specialValues: {-1: '沿用分类默认冷却'},
-    description: '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+    FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_1')
   final int spellCategoryCooldown1;
 
   @FoxyFieldMeaning.conditional(
-    '附带法术 2',
+    FoxyDefaults.metadataItemTemplateSpellId2,
     dependsOn: ['spellId2'],
     branches: ItemFieldSemantics.spell,
   )
@@ -415,7 +503,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId2;
 
   @FoxyFieldMeaning.conditional(
-    '触发类型 2',
+    FoxyDefaults.metadataItemTemplateSpellTrigger2,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.secondTrigger,
   )
@@ -423,24 +511,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger2;
 
   @FoxyFieldMeaning.number(
-    '法术充能 2',
-    specialValues: {0: '无限次使用'},
-    description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+    FoxyDefaults.metadataItemTemplateSpellCharges2,
+    specialValues: {
+      0: FoxyDefaults.metadataItemTemplateSpellCharges1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_2')
   final int spellCharges2;
 
   @FoxyFieldMeaning.number(
-    '每分钟触发率 2',
-    description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+    FoxyDefaults.metadataItemTemplateSpellPpmRate2,
+    description: FoxyDefaults.metadataItemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_2')
   final double spellPpmRate2;
 
   @FoxyFieldMeaning.number(
-    '法术冷却 2',
-    specialValues: {-1: '沿用法术默认冷却'},
-    description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+    FoxyDefaults.metadataItemTemplateSpellCooldown2,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCooldown1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_2')
   final int spellCooldown2;
@@ -449,15 +541,18 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory2;
 
   @FoxyFieldMeaning.number(
-    '分类冷却 2',
-    specialValues: {-1: '沿用分类默认冷却'},
-    description: '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+    FoxyDefaults.metadataItemTemplateSpellCategoryCooldown2,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_2')
   final int spellCategoryCooldown2;
 
   @FoxyFieldMeaning.conditional(
-    '附带法术 3',
+    FoxyDefaults.metadataItemTemplateSpellId3,
     dependsOn: ['spellId1', 'spellId3'],
     branches: ItemFieldSemantics.spell,
   )
@@ -465,7 +560,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId3;
 
   @FoxyFieldMeaning.conditional(
-    '触发类型 3',
+    FoxyDefaults.metadataItemTemplateSpellTrigger3,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -473,24 +568,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger3;
 
   @FoxyFieldMeaning.number(
-    '法术充能 3',
-    specialValues: {0: '无限次使用'},
-    description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+    FoxyDefaults.metadataItemTemplateSpellCharges3,
+    specialValues: {
+      0: FoxyDefaults.metadataItemTemplateSpellCharges1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_3')
   final int spellCharges3;
 
   @FoxyFieldMeaning.number(
-    '每分钟触发率 3',
-    description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+    FoxyDefaults.metadataItemTemplateSpellPpmRate3,
+    description: FoxyDefaults.metadataItemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_3')
   final double spellPpmRate3;
 
   @FoxyFieldMeaning.number(
-    '法术冷却 3',
-    specialValues: {-1: '沿用法术默认冷却'},
-    description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+    FoxyDefaults.metadataItemTemplateSpellCooldown3,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCooldown1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_3')
   final int spellCooldown3;
@@ -499,15 +598,18 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory3;
 
   @FoxyFieldMeaning.number(
-    '分类冷却 3',
-    specialValues: {-1: '沿用分类默认冷却'},
-    description: '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+    FoxyDefaults.metadataItemTemplateSpellCategoryCooldown3,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_3')
   final int spellCategoryCooldown3;
 
   @FoxyFieldMeaning.conditional(
-    '附带法术 4',
+    FoxyDefaults.metadataItemTemplateSpellId4,
     dependsOn: ['spellId1', 'spellId4'],
     branches: ItemFieldSemantics.spell,
   )
@@ -515,7 +617,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId4;
 
   @FoxyFieldMeaning.conditional(
-    '触发类型 4',
+    FoxyDefaults.metadataItemTemplateSpellTrigger4,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -523,24 +625,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger4;
 
   @FoxyFieldMeaning.number(
-    '法术充能 4',
-    specialValues: {0: '无限次使用'},
-    description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+    FoxyDefaults.metadataItemTemplateSpellCharges4,
+    specialValues: {
+      0: FoxyDefaults.metadataItemTemplateSpellCharges1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_4')
   final int spellCharges4;
 
   @FoxyFieldMeaning.number(
-    '每分钟触发率 4',
-    description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+    FoxyDefaults.metadataItemTemplateSpellPpmRate4,
+    description: FoxyDefaults.metadataItemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_4')
   final double spellPpmRate4;
 
   @FoxyFieldMeaning.number(
-    '法术冷却 4',
-    specialValues: {-1: '沿用法术默认冷却'},
-    description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+    FoxyDefaults.metadataItemTemplateSpellCooldown4,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCooldown1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_4')
   final int spellCooldown4;
@@ -549,15 +655,18 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory4;
 
   @FoxyFieldMeaning.number(
-    '分类冷却 4',
-    specialValues: {-1: '沿用分类默认冷却'},
-    description: '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+    FoxyDefaults.metadataItemTemplateSpellCategoryCooldown4,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_4')
   final int spellCategoryCooldown4;
 
   @FoxyFieldMeaning.conditional(
-    '附带法术 5',
+    FoxyDefaults.metadataItemTemplateSpellId5,
     dependsOn: ['spellId1', 'spellId5'],
     branches: ItemFieldSemantics.spell,
   )
@@ -565,7 +674,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId5;
 
   @FoxyFieldMeaning.conditional(
-    '触发类型 5',
+    FoxyDefaults.metadataItemTemplateSpellTrigger5,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -573,24 +682,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger5;
 
   @FoxyFieldMeaning.number(
-    '法术充能 5',
-    specialValues: {0: '无限次使用'},
-    description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+    FoxyDefaults.metadataItemTemplateSpellCharges5,
+    specialValues: {
+      0: FoxyDefaults.metadataItemTemplateSpellCharges1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_5')
   final int spellCharges5;
 
   @FoxyFieldMeaning.number(
-    '每分钟触发率 5',
-    description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+    FoxyDefaults.metadataItemTemplateSpellPpmRate5,
+    description: FoxyDefaults.metadataItemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_5')
   final double spellPpmRate5;
 
   @FoxyFieldMeaning.number(
-    '法术冷却 5',
-    specialValues: {-1: '沿用法术默认冷却'},
-    description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+    FoxyDefaults.metadataItemTemplateSpellCooldown5,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCooldown1SpecialValues,
+    },
+    description: FoxyDefaults.metadataItemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_5')
   final int spellCooldown5;
@@ -599,18 +712,27 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory5;
 
   @FoxyFieldMeaning.number(
-    '分类冷却 5',
-    specialValues: {-1: '沿用分类默认冷却'},
-    description: '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+    FoxyDefaults.metadataItemTemplateSpellCategoryCooldown5,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_5')
   final int spellCategoryCooldown5;
 
-  @FoxyFieldMeaning.flags('允许职业', flags: ItemFlags.allowableClassOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateAllowableClass,
+    flags: ItemFlags.allowableClassOptions,
+  )
   @FoxyFullField('AllowableClass')
   final int allowableClass;
 
-  @FoxyFieldMeaning.flags('允许种族', flags: ItemFlags.allowableRaceOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateAllowableRace,
+    flags: ItemFlags.allowableRaceOptions,
+  )
   @FoxyFullField('AllowableRace')
   final int allowableRace;
 
@@ -623,7 +745,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int requiredLevel;
 
   @FoxyFieldMeaning.reference(
-    '需求技能',
+    FoxyDefaults.metadataItemTemplateRequiredSkill,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -633,7 +755,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredSkillRank')
   final int requiredSkillRank;
 
-  @FoxyFieldMeaning.reference('需求法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemTemplateRequiredSpell,
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('requiredspell')
   final int requiredSpell;
 
@@ -643,27 +769,34 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredCityRank')
   final int requiredCityRank;
 
-  @FoxyFieldMeaning.reference('需求声望阵营', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemTemplateRequiredReputationFaction,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredReputationFaction')
   final int requiredReputationFaction;
 
   @FoxyFieldMeaning.enumValues(
-    '声望等级',
+    FoxyDefaults.metadataItemTemplateRequiredReputationRank,
     values: ItemEnums.itemReputationRankOptions,
   )
   @FoxyFullField('RequiredReputationRank')
   final int requiredReputationRank;
 
   @FoxyFieldMeaning.number(
-    '分解所需附魔技能',
-    specialValues: {-1: '不可分解'},
-    description: '分解该物品所需的最低附魔技能点数；填 -1 表示不可分解，且必须同时配置分解掉落模板（DisenchantID）。',
+    FoxyDefaults.metadataItemTemplateRequiredDisenchantSkill,
+    specialValues: {
+      -1: FoxyDefaults.metadataItemTemplateRequiredDisenchantSkillSpecialValues,
+    },
+    description:
+        FoxyDefaults.metadataItemTemplateRequiredDisenchantSkillDescription,
   )
   @FoxyFullField('RequiredDisenchantSkill')
   final int requiredDisenchantSkill;
 
   @FoxyFieldMeaning.conditional(
-    '限定地图',
+    FoxyDefaults.metadataItemTemplateMapId,
     dependsOn: ['mapId'],
     branches: ItemFieldSemantics.mapId,
   )
@@ -671,23 +804,31 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int mapId;
 
   @FoxyFieldMeaning.reference(
-    '限定区域',
+    FoxyDefaults.metadataItemTemplateArea,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
   @FoxyFullField('area')
   final int area;
 
-  @FoxyFieldMeaning.reference('限定节日', table: 'foxy.dbc_holidays', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemTemplateHolidayId,
+    table: 'foxy.dbc_holidays',
+    column: 'ID',
+  )
   @FoxyFullField('HolidayId')
   final int holidayId;
 
-  @FoxyFieldMeaning.reference('锁类型', table: 'foxy.dbc_lock', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataItemTemplateLockid,
+    table: 'foxy.dbc_lock',
+    column: 'ID',
+  )
   @FoxyFullField('lockid')
   final int lockid;
 
   @FoxyFieldMeaning.reference(
-    '宝石属性',
+    FoxyDefaults.metadataMenuGemPropertyTitle,
     table: 'foxy.dbc_gem_properties',
     column: 'ID',
   )
@@ -695,59 +836,75 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int gemProperties;
 
   @FoxyFieldMeaning.reference(
-    '插槽奖励附魔',
+    FoxyDefaults.metadataItemTemplateSocketBonus,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
   @FoxyFullField('socketBonus')
   final int socketBonus;
 
-  @FoxyFieldMeaning.flags('插槽颜色1', flags: ItemFlags.itemSocketColorFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateSocketColor1,
+    flags: ItemFlags.itemSocketColorFlagOptions,
+  )
   @FoxyFullField('socketColor_1')
   final int socketColor1;
 
   @FoxyFullField('socketContent_1')
   final int socketContent1;
 
-  @FoxyFieldMeaning.flags('插槽颜色2', flags: ItemFlags.itemSocketColorFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateSocketColor2,
+    flags: ItemFlags.itemSocketColorFlagOptions,
+  )
   @FoxyFullField('socketColor_2')
   final int socketColor2;
 
   @FoxyFullField('socketContent_2')
   final int socketContent2;
 
-  @FoxyFieldMeaning.flags('插槽颜色3', flags: ItemFlags.itemSocketColorFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataItemTemplateSocketColor3,
+    flags: ItemFlags.itemSocketColorFlagOptions,
+  )
   @FoxyFullField('socketColor_3')
   final int socketColor3;
 
   @FoxyFullField('socketContent_3')
   final int socketContent3;
 
-  @FoxyFieldMeaning.reference('页面文本', table: 'page_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuPageTextTitle,
+    table: 'page_text',
+    column: 'ID',
+  )
   @FoxyFullField('PageText')
   final int pageText;
 
   @FoxyFieldMeaning.enumValues(
-    '页面材质',
+    FoxyDefaults.metadataItemTemplatePageMaterial,
     values: ItemEnums.itemPageMaterialOptions,
   )
   @FoxyFullField('PageMaterial')
   final int pageMaterial;
 
   @FoxyFieldMeaning.enumValues(
-    '语言',
+    FoxyDefaults.metadataCreatureTextLanguage,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('LanguageID')
   final int languageId;
 
-  @FoxyFieldMeaning.text('脚本名称', description: '绑定服务端 C++ 自定义物品脚本名称；无自定义脚本时留空。')
+  @FoxyFieldMeaning.text(
+    FoxyDefaults.metadataCreatureTemplateScriptName,
+    description: FoxyDefaults.metadataItemTemplateScriptNameDescription,
+  )
   @FoxyFullField('ScriptName')
   final String scriptName;
 
   @FoxyFieldMeaning.number(
-    '校验版本号',
-    description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+    FoxyDefaults.metadataCreatureTemplateVerifiedBuild,
+    description: FoxyDefaults.metadataCreatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_entity.g.dart';
@@ -13,7 +14,7 @@ class CreatureEntity with _CreatureEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '生物模板',
+    FoxyDefaults.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -21,40 +22,58 @@ class CreatureEntity with _CreatureEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureMapId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('map')
   final int mapId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuAreaTableTitle,
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('zoneId')
   final int zoneId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('子区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureAreaId,
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('areaId')
   final int areaId;
 
   @FoxyFieldMeaning.flags(
-    '刷新难度',
+    FoxyDefaults.metadataCreatureSpawnMask,
     flags: ConditionValueConfig.conditionSpawnMaskFlags,
-    description: '控制该刷新点在哪些副本难度下出现（按位叠加，如 1 为普通/10人普通，2 为英雄/25人普通）。',
+    description: FoxyDefaults.metadataCreatureSpawnMaskDescription,
   )
   @FoxyFullField('spawnMask')
   final int spawnMask;
 
   @FoxyFieldMeaning.number(
-    '位面掩码',
-    specialValues: {1: '默认主位面', 65535: '所有位面可见'},
-    description: '生物所处的位面掩码（按位叠加）；常规世界填 1，所有位面均可见填 65535。',
+    FoxyDefaults.metadataCreaturePhaseMask,
+    specialValues: {
+      1: FoxyDefaults.metadataCreaturePhaseMaskSpecialValues,
+      65535: FoxyDefaults.metadataCreaturePhaseMaskSpecialValues2,
+    },
+    description: FoxyDefaults.metadataCreaturePhaseMaskDescription,
   )
   @FoxyFullField('phaseMask')
   final int phaseMask;
 
   @FoxyFieldMeaning.number(
-    '装备模板',
-    specialValues: {-1: '随机选一套装备模板', 0: '不装备武器'},
-    description: '引用 creature_equip_template 的装备套组编号；-1 随机选择，0 表示不装备武器。',
+    FoxyDefaults.metadataCreatureEquipmentId,
+    specialValues: {
+      -1: FoxyDefaults.metadataCreatureEquipmentIdSpecialValues,
+      0: FoxyDefaults.metadataCreatureEquipmentIdSpecialValues2,
+    },
+    description: FoxyDefaults.metadataCreatureEquipmentIdDescription,
   )
   @FoxyFullField('equipment_id')
   final int equipmentId;
@@ -72,20 +91,23 @@ class CreatureEntity with _CreatureEntityMixin {
   final double positionZ;
 
   @FoxyFieldMeaning.number(
-    '朝向',
-    description: '出生面朝方向，单位为弧度（0–6.283，0 为正北，π/2 约 1.57 为正西，逆时针递增）。',
+    FoxyDefaults.metadataCreatureOrientation,
+    description: FoxyDefaults.metadataCreatureOrientationDescription,
   )
   @FoxyFullField('orientation')
   final double orientation;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.number('刷新时间', description: '被击杀后重新刷新的等待时间，单位为秒。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataCreatureSpawnTimeSecs,
+    description: FoxyDefaults.metadataCreatureSpawnTimeSecsDescription,
+  )
   @FoxyFullField('spawntimesecs')
   final int spawnTimeSecs;
 
   @FoxyFieldMeaning.number(
-    '漫游半径',
-    description: '随机移动时的最大巡逻半径，单位为码；需将移动方式设为随机移动（1）才会生效。',
+    FoxyDefaults.metadataCreatureWanderDistance,
+    description: FoxyDefaults.metadataCreatureWanderDistanceDescription,
   )
   @FoxyFullField('wander_distance')
   final double wanderDistance;
@@ -94,37 +116,46 @@ class CreatureEntity with _CreatureEntityMixin {
   final int currentWaypoint;
 
   @FoxyFieldMeaning.number(
-    '当前生命',
-    specialValues: {0: '出生时自动满血'},
-    description: '出生时的初始生命值；填 0 表示按模板上限自动满血出生。',
+    FoxyDefaults.metadataCreatureCurHealth,
+    specialValues: {0: FoxyDefaults.metadataCreatureCurHealthSpecialValues},
+    description: FoxyDefaults.metadataCreatureCurHealthDescription,
   )
   @FoxyFullField('curhealth')
   final int curHealth;
 
   @FoxyFieldMeaning.number(
-    '当前法力',
-    specialValues: {0: '出生时自动满蓝'},
-    description: '出生时的初始法力值；填 0 表示按模板上限自动满蓝出生。',
+    FoxyDefaults.metadataCreatureCurMana,
+    specialValues: {0: FoxyDefaults.metadataCreatureCurManaSpecialValues},
+    description: FoxyDefaults.metadataCreatureCurManaDescription,
   )
   @FoxyFullField('curmana')
   final int curMana;
 
   @FoxyFieldMeaning.enumValues(
-    '移动方式',
+    FoxyDefaults.metadataCreatureMovementType,
     values: CreatureEnums.movementTypeOptions,
   )
   @FoxyFullField('MovementType')
   final int movementType;
 
-  @FoxyFieldMeaning.flags('NPC 标志', flags: CreatureFlags.npcFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureNpcFlag,
+    flags: CreatureFlags.npcFlagOptions,
+  )
   @FoxyFullField('npcflag')
   final int npcFlag;
 
-  @FoxyFieldMeaning.flags('单位标志', flags: CreatureFlags.unitFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureUnitFlags,
+    flags: CreatureFlags.unitFlagOptions,
+  )
   @FoxyFullField('unit_flags')
   final int unitFlags;
 
-  @FoxyFieldMeaning.flags('动态标志', flags: CreatureFlags.dynamicFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureDynamicFlags,
+    flags: CreatureFlags.dynamicFlagOptions,
+  )
   @FoxyFullField('dynamicflags')
   final int dynamicFlags;
 
@@ -134,7 +165,10 @@ class CreatureEntity with _CreatureEntityMixin {
   @FoxyFullField('VerifiedBuild')
   final int? verifiedBuild;
 
-  @FoxyFieldMeaning.enumValues('创建对象', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataCreatureCreateObject,
+    values: CreatureEnums.booleanOptions,
+  )
   @FoxyFullField('CreateObject')
   final int createObject;
 

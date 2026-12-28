@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'item_display_info_entity.g.dart';
 
@@ -78,7 +79,7 @@ class ItemDisplayInfoEntity with _ItemDisplayInfoEntityMixin {
   final String texture7;
 
   @FoxyFieldMeaning.reference(
-    '物品特效',
+    FoxyDefaults.metadataItemDisplayInfoItemVisual,
     table: 'foxy.dbc_item_visuals',
     column: 'ID',
   )

@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Conditional semantics for `*_loot_template.Item`.
 ///
@@ -10,18 +11,20 @@ abstract final class LootFieldSemantics {
     final referenceColumn = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: '直接掉落物品（Reference = 0）',
+        label: FoxyDefaults.metadataLootFieldSemanticsDirectDropReference0,
         when: [ColumnSemanticCondition.equals(referenceColumn, 0)],
         semantics: const ColumnSemantics.reference(
-          label: '物品',
+          label: FoxyDefaults.metadataCreatureQuestItemItemId,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       ),
       ColumnSemanticBranch(
-        label: '引用掉落槽位（Reference > 0，非物品 ID）',
+        label: FoxyDefaults
+            .metadataLootFieldSemanticsReferenceDropSlotReference0Non,
         when: [ColumnSemanticCondition.greaterThan(referenceColumn, 0)],
         semantics: const ColumnSemantics.number(
-          label: '引用掉落槽位标识（实际物品来自 reference_loot_template）',
+          label: FoxyDefaults
+              .metadataLootFieldSemanticsQuoteDropSlotIdentificationActualItems,
         ),
       ),
     ];

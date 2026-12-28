@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/quest/semantics/quest_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'quest_template_entity.g.dart';
@@ -13,26 +14,34 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('ID', key: true)
   final int id;
 
-  @FoxyFieldMeaning.enumValues('完成方式', values: QuestEnums.questMethodOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataQuestTemplateQuestType,
+    values: QuestEnums.questMethodOptions,
+  )
   @FoxyFullField('QuestType')
   final int questType;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '任务等级',
-    specialValues: {-1: '随玩家等级动态缩放'},
-    description: '任务显示等级，决定任务颜色与经验衰减；填 -1 表示随玩家当前等级动态缩放。',
+    FoxyDefaults.metadataQuestTemplateQuestLevel,
+    specialValues: {
+      -1: FoxyDefaults.metadataQuestTemplateQuestLevelSpecialValues,
+    },
+    description: FoxyDefaults.metadataQuestTemplateQuestLevelDescription,
   )
   @FoxyFullField('QuestLevel')
   final int questLevel;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.number('最低等级', description: '角色接取该任务所需的最低等级。')
+  @FoxyFieldMeaning.number(
+    FoxyDefaults.metadataActivityLogPresentationMinLevel,
+    description: FoxyDefaults.metadataQuestTemplateMinLevelDescription,
+  )
   @FoxyFullField('MinLevel')
   final int minLevel;
 
   @FoxyFieldMeaning.conditional(
-    '所属区域或任务分类',
+    FoxyDefaults.metadataQuestTemplateQuestSortId,
     dependsOn: ['questSortId'],
     branches: QuestFieldSemantics.questSortId,
   )
@@ -40,7 +49,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int questSortId;
 
   @FoxyFieldMeaning.reference(
-    '任务类型',
+    FoxyDefaults.metadataMenuQuestInfoTitle,
     table: 'foxy.dbc_quest_info',
     column: 'ID',
   )
@@ -48,74 +57,91 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int questInfoId;
 
   @FoxyFieldMeaning.number(
-    '建议组队人数',
-    specialValues: {0: '不显示建议人数'},
-    description: '任务日志中提示的建议队伍人数；填 0 表示不显示建议人数。',
+    FoxyDefaults.metadataQuestTemplateSuggestedGroupNum,
+    specialValues: {
+      0: FoxyDefaults.metadataQuestTemplateSuggestedGroupNumSpecialValues,
+    },
+    description: FoxyDefaults.metadataQuestTemplateSuggestedGroupNumDescription,
   )
   @FoxyFullField('SuggestedGroupNum')
   final int suggestedGroupNum;
 
-  @FoxyFieldMeaning.reference('需求阵营 1', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredFactionId1,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredFactionId1')
   final int requiredFactionId1;
 
-  @FoxyFieldMeaning.reference('需求阵营 2', table: 'foxy.dbc_faction', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredFactionId2,
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredFactionId2')
   final int requiredFactionId2;
 
   @FoxyFieldMeaning.number(
-    '需求声望值 1',
-    description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
+    FoxyDefaults.metadataQuestTemplateRequiredFactionValue1,
+    description:
+        FoxyDefaults.metadataQuestTemplateAddonRequiredMinRepValueDescription,
   )
   @FoxyFullField('RequiredFactionValue1')
   final int requiredFactionValue1;
 
   @FoxyFieldMeaning.number(
-    '需求声望值 2',
-    description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
+    FoxyDefaults.metadataQuestTemplateRequiredFactionValue2,
+    description:
+        FoxyDefaults.metadataQuestTemplateAddonRequiredMinRepValueDescription,
   )
   @FoxyFullField('RequiredFactionValue2')
   final int requiredFactionValue2;
 
-  @FoxyFieldMeaning.reference('后续任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateAddonNextQuestId,
+    table: 'quest_template',
+    column: 'ID',
+  )
   @FoxyFullField('RewardNextQuest')
   final int rewardNextQuest;
 
   @FoxyFieldMeaning.enumValues(
-    '经验奖励档位',
+    FoxyDefaults.metadataQuestTemplateRewardXpDifficulty,
     values: QuestEnums.questRewardDifficultyOptions,
   )
   @FoxyFullField('RewardXPDifficulty')
   final int rewardXpDifficulty;
 
   @FoxyFieldMeaning.number(
-    '奖励金钱',
-    description: '任务金钱奖励，单位为铜币（1 金 = 10000 铜）；填正数为奖励，填负数表示交任务时扣除对应金币。',
+    FoxyDefaults.metadataQuestTemplateRewardMoney,
+    description: FoxyDefaults.metadataQuestTemplateRewardMoneyDescription,
   )
   @FoxyFullField('RewardMoney')
   final int rewardMoney;
 
   @FoxyFieldMeaning.enumValues(
-    '金钱奖励档位',
+    FoxyDefaults.metadataQuestTemplateRewardMoneyDifficulty,
     values: QuestEnums.questRewardDifficultyOptions,
   )
   @FoxyFullField('RewardMoneyDifficulty')
   final int rewardMoneyDifficulty;
 
   @FoxyFieldMeaning.reference(
-    '显示奖励法术',
+    FoxyDefaults.metadataQuestTemplateRewardDisplaySpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: '仅显示在任务奖励面板中的预览法术图标与说明，交任务时不会自动施放；实际生效法术需填在 RewardSpell。',
+    description:
+        FoxyDefaults.metadataQuestTemplateRewardDisplaySpellDescription,
   )
   @FoxyFullField('RewardDisplaySpell')
   final int rewardDisplaySpell;
 
   @FoxyFieldMeaning.reference(
-    '奖励法术',
+    FoxyDefaults.metadataQuestTemplateRewardSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: '提交任务时服务端实际对玩家施放的法术编号（常用于学会技能、传送或触发剧情）。',
+    description: FoxyDefaults.metadataQuestTemplateRewardSpellDescription,
   )
   @FoxyFullField('RewardSpell')
   final int rewardSpell;
@@ -126,39 +152,62 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardKillHonor')
   final double rewardKillHonor;
 
-  @FoxyFieldMeaning.reference('起始物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateStartItem,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('StartItem')
   final int startItem;
 
-  @FoxyFieldMeaning.flags('任务标志', flags: QuestFlags.questFlagOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataQuestTemplateFlags,
+    flags: QuestFlags.questFlagOptions,
+  )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFullField('RequiredPlayerKills')
   final int requiredPlayerKills;
 
-  @FoxyFieldMeaning.reference('奖励物品 1', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRewardItem1,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardItem1')
   final int rewardItem1;
 
   @FoxyFullField('RewardAmount1')
   final int rewardAmount1;
 
-  @FoxyFieldMeaning.reference('奖励物品 2', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRewardItem2,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardItem2')
   final int rewardItem2;
 
   @FoxyFullField('RewardAmount2')
   final int rewardAmount2;
 
-  @FoxyFieldMeaning.reference('奖励物品 3', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRewardItem3,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardItem3')
   final int rewardItem3;
 
   @FoxyFullField('RewardAmount3')
   final int rewardAmount3;
 
-  @FoxyFieldMeaning.reference('奖励物品 4', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRewardItem4,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardItem4')
   final int rewardItem4;
 
@@ -166,7 +215,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardAmount4;
 
   @FoxyFieldMeaning.reference(
-    '额外掉落物品 1',
+    FoxyDefaults.metadataQuestTemplateItemDrop1,
     table: 'item_template',
     column: 'entry',
   )
@@ -177,7 +226,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity1;
 
   @FoxyFieldMeaning.reference(
-    '额外掉落物品 2',
+    FoxyDefaults.metadataQuestTemplateItemDrop2,
     table: 'item_template',
     column: 'entry',
   )
@@ -188,7 +237,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity2;
 
   @FoxyFieldMeaning.reference(
-    '额外掉落物品 3',
+    FoxyDefaults.metadataQuestTemplateItemDrop3,
     table: 'item_template',
     column: 'entry',
   )
@@ -199,7 +248,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity3;
 
   @FoxyFieldMeaning.reference(
-    '额外掉落物品 4',
+    FoxyDefaults.metadataQuestTemplateItemDrop4,
     table: 'item_template',
     column: 'entry',
   )
@@ -210,7 +259,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity4;
 
   @FoxyFieldMeaning.reference(
-    '可选奖励物品 1',
+    FoxyDefaults.metadataQuestTemplateRewardChoiceItemId1,
     table: 'item_template',
     column: 'entry',
   )
@@ -221,7 +270,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity1;
 
   @FoxyFieldMeaning.reference(
-    '可选奖励物品 2',
+    FoxyDefaults.metadataQuestTemplateRewardChoiceItemId2,
     table: 'item_template',
     column: 'entry',
   )
@@ -232,7 +281,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity2;
 
   @FoxyFieldMeaning.reference(
-    '可选奖励物品 3',
+    FoxyDefaults.metadataQuestTemplateRewardChoiceItemId3,
     table: 'item_template',
     column: 'entry',
   )
@@ -243,7 +292,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity3;
 
   @FoxyFieldMeaning.reference(
-    '可选奖励物品 4',
+    FoxyDefaults.metadataQuestTemplateRewardChoiceItemId4,
     table: 'item_template',
     column: 'entry',
   )
@@ -254,7 +303,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity4;
 
   @FoxyFieldMeaning.reference(
-    '可选奖励物品 5',
+    FoxyDefaults.metadataQuestTemplateRewardChoiceItemId5,
     table: 'item_template',
     column: 'entry',
   )
@@ -265,7 +314,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity5;
 
   @FoxyFieldMeaning.reference(
-    '可选奖励物品 6',
+    FoxyDefaults.metadataQuestTemplateRewardChoiceItemId6,
     table: 'item_template',
     column: 'entry',
   )
@@ -275,7 +324,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardChoiceItemQuantity6')
   final int rewardChoiceItemQuantity6;
 
-  @FoxyFieldMeaning.reference('标记地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplatePoiContinent,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('POIContinent')
   final int poiContinent;
 
@@ -289,7 +342,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int poiPriority;
 
   @FoxyFieldMeaning.reference(
-    '奖励称号',
+    FoxyDefaults.metadataQuestTemplateRewardTitle,
     table: 'foxy.dbc_char_titles',
     column: 'ID',
   )
@@ -303,7 +356,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardArenaPoints;
 
   @FoxyFieldMeaning.reference(
-    '奖励声望阵营 1',
+    FoxyDefaults.metadataQuestTemplateRewardFactionId1,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -311,23 +364,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId1;
 
   @FoxyFieldMeaning.number(
-    '奖励声望档位 1',
+    FoxyDefaults.metadataQuestTemplateRewardFactionValue1,
     description:
-        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue1')
   final int rewardFactionValue1;
 
   @FoxyFieldMeaning.number(
-    '声望覆盖值 1',
+    FoxyDefaults.metadataQuestTemplateRewardFactionOverride1,
     description:
-        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride1')
   final int rewardFactionOverride1;
 
   @FoxyFieldMeaning.reference(
-    '奖励声望阵营 2',
+    FoxyDefaults.metadataQuestTemplateRewardFactionId2,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -335,23 +388,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId2;
 
   @FoxyFieldMeaning.number(
-    '奖励声望档位 2',
+    FoxyDefaults.metadataQuestTemplateRewardFactionValue2,
     description:
-        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue2')
   final int rewardFactionValue2;
 
   @FoxyFieldMeaning.number(
-    '声望覆盖值 2',
+    FoxyDefaults.metadataQuestTemplateRewardFactionOverride2,
     description:
-        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride2')
   final int rewardFactionOverride2;
 
   @FoxyFieldMeaning.reference(
-    '奖励声望阵营 3',
+    FoxyDefaults.metadataQuestTemplateRewardFactionId3,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -359,23 +412,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId3;
 
   @FoxyFieldMeaning.number(
-    '奖励声望档位 3',
+    FoxyDefaults.metadataQuestTemplateRewardFactionValue3,
     description:
-        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue3')
   final int rewardFactionValue3;
 
   @FoxyFieldMeaning.number(
-    '声望覆盖值 3',
+    FoxyDefaults.metadataQuestTemplateRewardFactionOverride3,
     description:
-        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride3')
   final int rewardFactionOverride3;
 
   @FoxyFieldMeaning.reference(
-    '奖励声望阵营 4',
+    FoxyDefaults.metadataQuestTemplateRewardFactionId4,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -383,23 +436,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId4;
 
   @FoxyFieldMeaning.number(
-    '奖励声望档位 4',
+    FoxyDefaults.metadataQuestTemplateRewardFactionValue4,
     description:
-        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue4')
   final int rewardFactionValue4;
 
   @FoxyFieldMeaning.number(
-    '声望覆盖值 4',
+    FoxyDefaults.metadataQuestTemplateRewardFactionOverride4,
     description:
-        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride4')
   final int rewardFactionOverride4;
 
   @FoxyFieldMeaning.reference(
-    '奖励声望阵营 5',
+    FoxyDefaults.metadataQuestTemplateRewardFactionId5,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -407,33 +460,35 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId5;
 
   @FoxyFieldMeaning.number(
-    '奖励声望档位 5',
+    FoxyDefaults.metadataQuestTemplateRewardFactionValue5,
     description:
-        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue5')
   final int rewardFactionValue5;
 
   @FoxyFieldMeaning.number(
-    '声望覆盖值 5',
+    FoxyDefaults.metadataQuestTemplateRewardFactionOverride5,
     description:
-        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+        FoxyDefaults.metadataQuestTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride5')
   final int rewardFactionOverride5;
 
   @FoxyFieldMeaning.number(
-    '时间限制',
-    specialValues: {0: '无时间限制'},
-    description: '限时任务的倒计时上限，单位为秒；填 0 表示不限时。',
+    FoxyDefaults.metadataQuestTemplateTimeAllowed,
+    specialValues: {
+      0: FoxyDefaults.metadataQuestTemplateTimeAllowedSpecialValues,
+    },
+    description: FoxyDefaults.metadataQuestTemplateTimeAllowedDescription,
   )
   @FoxyFullField('TimeAllowed')
   final int timeAllowed;
 
   @FoxyFieldMeaning.flags(
-    '允许种族',
+    FoxyDefaults.metadataItemTemplateAllowableRace,
     flags: ItemFlags.allowableRaceOptions,
-    description: '允许接取该任务的种族位掩码；填 0 表示所有种族均可接取。',
+    description: FoxyDefaults.metadataQuestTemplateAllowableRacesDescription,
   )
   @FoxyFullField('AllowableRaces')
   final int allowableRaces;
@@ -443,16 +498,16 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final String logTitle;
 
   @FoxyFieldMeaning.text(
-    '目标简介',
-    description: '任务日志中的简短目标说明；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataQuestTemplateLogDescription,
+    description: FoxyDefaults.metadataQuestTemplateLogDescriptionDescription,
   )
   @FoxyFullField('LogDescription')
   final String logDescription;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    '任务描述',
-    description: '接取任务时 NPC 展示的完整正文；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+    FoxyDefaults.metadataQuestTemplateQuestDescription,
+    description: FoxyDefaults.metadataQuestTemplateQuestDescriptionDescription,
   )
   @FoxyFullField('QuestDescription')
   final String questDescription;
@@ -464,7 +519,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final String questCompletionLog;
 
   @FoxyFieldMeaning.conditional(
-    '需求生物或游戏对象 1',
+    FoxyDefaults.metadataQuestTemplateRequiredNpcOrGo1,
     dependsOn: ['requiredNpcOrGo1'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -472,7 +527,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGo1;
 
   @FoxyFieldMeaning.conditional(
-    '需求生物或游戏对象 2',
+    FoxyDefaults.metadataQuestTemplateRequiredNpcOrGo2,
     dependsOn: ['requiredNpcOrGo2'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -480,7 +535,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGo2;
 
   @FoxyFieldMeaning.conditional(
-    '需求生物或游戏对象 3',
+    FoxyDefaults.metadataQuestTemplateRequiredNpcOrGo3,
     dependsOn: ['requiredNpcOrGo3'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -488,7 +543,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGo3;
 
   @FoxyFieldMeaning.conditional(
-    '需求生物或游戏对象 4',
+    FoxyDefaults.metadataQuestTemplateRequiredNpcOrGo4,
     dependsOn: ['requiredNpcOrGo4'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -507,27 +562,51 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RequiredNpcOrGoCount4')
   final int requiredNpcOrGoCount4;
 
-  @FoxyFieldMeaning.reference('需求物品 1', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredItemId1,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RequiredItemId1')
   final int requiredItemId1;
 
-  @FoxyFieldMeaning.reference('需求物品 2', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredItemId2,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RequiredItemId2')
   final int requiredItemId2;
 
-  @FoxyFieldMeaning.reference('需求物品 3', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredItemId3,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RequiredItemId3')
   final int requiredItemId3;
 
-  @FoxyFieldMeaning.reference('需求物品 4', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredItemId4,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RequiredItemId4')
   final int requiredItemId4;
 
-  @FoxyFieldMeaning.reference('需求物品 5', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredItemId5,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RequiredItemId5')
   final int requiredItemId5;
 
-  @FoxyFieldMeaning.reference('需求物品 6', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataQuestTemplateRequiredItemId6,
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RequiredItemId6')
   final int requiredItemId6;
 
@@ -565,8 +644,8 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final String objectiveText4;
 
   @FoxyFieldMeaning.number(
-    '校验版本号',
-    description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+    FoxyDefaults.metadataCreatureTemplateVerifiedBuild,
+    description: FoxyDefaults.metadataCreatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;

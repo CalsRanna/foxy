@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'map_info_entity.g.dart';
@@ -76,7 +77,11 @@ class MapInfoEntity with _MapInfoEntityMixin {
   @FoxyFullField('MapName_lang_Flags')
   final int mapNameLangFlags;
 
-  @FoxyFieldMeaning.reference('区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuAreaTableTitle,
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('AreaTableID')
   final int areaTableId;
 
@@ -188,7 +193,11 @@ class MapInfoEntity with _MapInfoEntityMixin {
   @FoxyFullField('MinimapIconScale')
   final double minimapIconScale;
 
-  @FoxyFieldMeaning.reference('尸体地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMapInfoCorpseMapId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('CorpseMapID')
   final int corpseMapId;
 
@@ -201,7 +210,10 @@ class MapInfoEntity with _MapInfoEntityMixin {
   @FoxyFullField('TimeOfDayOverride')
   final int timeOfDayOverride;
 
-  @FoxyFieldMeaning.enumValues('资料片', values: CreatureEnums.expansionOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataMapInfoExpansionId,
+    values: CreatureEnums.expansionOptions,
+  )
   @FoxyFullField('ExpansionID')
   final int expansionId;
 

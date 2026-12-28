@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/world/semantics/player_create_info_action_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'player_create_info_action_entity.g.dart';
@@ -11,7 +12,7 @@ part 'player_create_info_action_entity.g.dart';
 class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '种族',
+    FoxyDefaults.metadataPlayerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -19,7 +20,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '职业',
+    FoxyDefaults.metadataPlayerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -31,7 +32,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    '初始动作',
+    FoxyDefaults.metadataPlayerCreateInfoActionAction,
     dependsOn: ['type'],
     branches: PlayerCreateInfoActionFieldSemantics.action,
   )
@@ -40,7 +41,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '类型',
+    FoxyDefaults.metadataCreaturePickerType,
     values: PlayerCreateInfoConstants.playerActionButtonTypeOptions,
   )
   @FoxyFullField('type')

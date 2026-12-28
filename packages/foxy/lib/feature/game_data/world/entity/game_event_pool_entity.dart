@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_event_pool_entity.g.dart';
 
@@ -9,12 +10,20 @@ part 'game_event_pool_entity.g.dart';
 @FoxyFullEntity(table: 'game_event_pool')
 class GameEventPoolEntity with _GameEventPoolEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGameEventTitle,
+    table: 'game_event',
+    column: 'eventEntry',
+  )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('刷新池', table: 'pool_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuPoolTemplateTitle,
+    table: 'pool_template',
+    column: 'entry',
+  )
   @FoxyFullField('pool_entry', key: true)
   final int poolEntry;
 

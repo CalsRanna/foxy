@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'creature_template_addon_entity.g.dart';
@@ -10,7 +11,7 @@ part 'creature_template_addon_entity.g.dart';
 class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '生物模板',
+    FoxyDefaults.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -18,13 +19,17 @@ class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   final int entry;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('路径', table: 'waypoint_data', column: 'id')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureAddonPathId,
+    table: 'waypoint_data',
+    column: 'id',
+  )
   @FoxyFullField('path_id')
   final int pathId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '坐骑模型',
+    FoxyDefaults.metadataCreatureAddonMount,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )
@@ -32,7 +37,11 @@ class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   final int mount;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('表情', table: 'foxy.dbc_emotes', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureAddonEmote,
+    table: 'foxy.dbc_emotes',
+    column: 'ID',
+  )
   @FoxyFullField('emote')
   final int emote;
 
@@ -43,7 +52,7 @@ class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   final int bytes2;
 
   @FoxyFieldMeaning.enumValues(
-    '可见距离类型',
+    FoxyDefaults.metadataCreatureAddonVisibilityDistanceType,
     values: CreatureEnums.visibilityDistanceTypeOptions,
   )
   @FoxyFullField('visibilityDistanceType')

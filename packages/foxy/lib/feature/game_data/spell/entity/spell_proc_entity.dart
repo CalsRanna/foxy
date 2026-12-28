@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'spell_proc_entity.g.dart';
@@ -9,60 +10,87 @@ part 'spell_proc_entity.g.dart';
 class SpellProcEntity with _SpellProcEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '法术',
-    negativeMeaning: '以首级法术为基础应用到所有等级',
+    FoxyDefaults.metadataMenuSpellTitle,
+    negativeMeaning: FoxyDefaults.metadataSpellProcSpellIdNegativeMeaning,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: '正数仅覆盖单个法术等级；负数填首级法术编号，表示对该法术链全部等级生效。',
+    description: FoxyDefaults.metadataSpellProcSpellIdDescription,
   )
   @FoxyFullField('SpellId', key: true)
   final int spellId;
 
-  @FoxyFieldMeaning.flags('法术学派掩码', flags: SpellFlags.spellSchoolMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataCreatureImmunitySchoolMask,
+    flags: SpellFlags.spellSchoolMaskOptions,
+  )
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 
-  @FoxyFieldMeaning.enumValues('法术族', values: SpellEnums.spellFamilyNameOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataSpellSpellClassSet,
+    values: SpellEnums.spellFamilyNameOptions,
+  )
   @FoxyFullField('SpellFamilyName')
   final int spellFamilyName;
 
-  @FoxyFieldMeaning.flags('法术族掩码0', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcSpellFamilyMask0,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('SpellFamilyMask0')
   final int spellFamilyMask0;
 
-  @FoxyFieldMeaning.flags('法术族掩码1', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcSpellFamilyMask1,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('SpellFamilyMask1')
   final int spellFamilyMask1;
 
-  @FoxyFieldMeaning.flags('法术族掩码2', flags: SpellFlags.spellClassMaskBits)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcSpellFamilyMask2,
+    flags: SpellFlags.spellClassMaskBits,
+  )
   @FoxyFullField('SpellFamilyMask2')
   final int spellFamilyMask2;
 
-  @FoxyFieldMeaning.flags('触发标志', flags: SpellFlags.spellProcFlagsOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcTypeMask,
+    flags: SpellFlags.spellProcFlagsOptions,
+  )
   @FoxyFullField('ProcFlags')
   final int procFlags;
 
-  @FoxyFieldMeaning.flags('法术类型掩码', flags: SpellFlags.spellProcTypeMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcSpellTypeMask,
+    flags: SpellFlags.spellProcTypeMaskOptions,
+  )
   @FoxyFullField('SpellTypeMask')
   final int spellTypeMask;
 
-  @FoxyFieldMeaning.flags('施法阶段掩码', flags: SpellFlags.spellProcPhaseMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellProcSpellPhaseMask,
+    flags: SpellFlags.spellProcPhaseMaskOptions,
+  )
   @FoxyFullField('SpellPhaseMask')
   final int spellPhaseMask;
 
-  @FoxyFieldMeaning.flags('命中结果掩码', flags: SpellFlags.spellProcHitMaskOptions)
+  @FoxyFieldMeaning.flags(
+    FoxyDefaults.metadataSpellEnchantProcDataProcEx,
+    flags: SpellFlags.spellProcHitMaskOptions,
+  )
   @FoxyFullField('HitMask')
   final int hitMask;
 
   @FoxyFieldMeaning.flags(
-    '触发属性掩码',
+    FoxyDefaults.metadataSpellProcAttributesMask,
     flags: SpellFlags.spellProcAttributesMaskOptions,
   )
   @FoxyFullField('AttributesMask')
   final int attributesMask;
 
   @FoxyFieldMeaning.flags(
-    '禁用效果掩码',
+    FoxyDefaults.metadataSpellProcDisableEffectsMask,
     flags: SpellFlags.spellProcDisableEffectsMaskOptions,
   )
   @FoxyFullField('DisableEffectsMask')
@@ -70,34 +98,34 @@ class SpellProcEntity with _SpellProcEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '每分钟触发次数',
-    description: '每分钟期望触发次数（PPM）；大于 0 时优先按 PPM 计算，填 0 则使用 Chance 或 DBC 默认值。',
+    FoxyDefaults.metadataSpellProcProcsPerMinute,
+    description: FoxyDefaults.metadataSpellProcProcsPerMinuteDescription,
   )
   @FoxyFullField('ProcsPerMinute')
   final double procsPerMinute;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '触发几率',
-    description: '覆盖触发百分比（0–100）；填 0 表示沿用法术 DBC 中的 ProcChance。',
+    FoxyDefaults.metadataSpellProcChance,
+    description: FoxyDefaults.metadataSpellProcChanceDescription2,
   )
   @FoxyFullField('Chance')
   final double chance;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '内置冷却',
-    specialValues: {0: '无内置冷却'},
-    description: '两次触发之间的最小间隔（ICD），单位为毫秒（例如 45000 表示 45 秒）。',
+    FoxyDefaults.metadataSpellProcCooldown,
+    specialValues: {0: FoxyDefaults.metadataSpellProcCooldownSpecialValues},
+    description: FoxyDefaults.metadataSpellProcCooldownDescription,
   )
   @FoxyFullField('Cooldown')
   final int cooldown;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '触发次数',
-    specialValues: {0: '沿用 DBC 设置'},
-    description: '覆盖光环可触发的总次数；填 0 表示沿用法术 DBC 中的 ProcCharges。',
+    FoxyDefaults.metadataSpellProcCharges,
+    specialValues: {0: FoxyDefaults.metadataSpellProcChargesSpecialValues2},
+    description: FoxyDefaults.metadataSpellProcChargesDescription2,
   )
   @FoxyFullField('Charges')
   final int charges;

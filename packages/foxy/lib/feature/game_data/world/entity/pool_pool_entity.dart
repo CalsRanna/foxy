@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'pool_pool_entity.g.dart';
 
@@ -8,19 +9,27 @@ part 'pool_pool_entity.g.dart';
 @FoxyFullEntity(table: 'pool_pool')
 class PoolPoolEntity with _PoolPoolEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('子刷新池', table: 'pool_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataPoolPoolPoolId,
+    table: 'pool_template',
+    column: 'entry',
+  )
   @FoxyFullField('pool_id', key: true)
   final int poolId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('父刷新池', table: 'pool_template', column: 'entry')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataPoolPoolMotherPool,
+    table: 'pool_template',
+    column: 'entry',
+  )
   @FoxyFullField('mother_pool', key: true)
   final int motherPool;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    '刷新几率',
-    description: '该子池在父池中被抽中的概率百分比（0–100）；填 0 表示与同父池内其他 0 几率子池平分剩余概率。',
+    FoxyDefaults.metadataPoolCreatureChance,
+    description: FoxyDefaults.metadataPoolPoolChanceDescription,
   )
   @FoxyFullField('chance')
   final double chance;

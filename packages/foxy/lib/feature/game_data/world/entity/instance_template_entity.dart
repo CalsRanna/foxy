@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'instance_template_entity.g.dart';
@@ -8,12 +9,20 @@ part 'instance_template_entity.g.dart';
 @FoxyFullEntity()
 class InstanceTemplateEntity with _InstanceTemplateEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('副本地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataDungeonAccessTemplateMapId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('map', key: true)
   final int map;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('父地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataInstanceTemplateParent,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('parent')
   final int parent;
 
@@ -22,7 +31,10 @@ class InstanceTemplateEntity with _InstanceTemplateEntityMixin {
   final String script;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('允许骑乘', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    FoxyDefaults.metadataInstanceTemplateAllowMount,
+    values: CreatureEnums.booleanOptions,
+  )
   @FoxyFullField('allowMount')
   final int allowMount;
 

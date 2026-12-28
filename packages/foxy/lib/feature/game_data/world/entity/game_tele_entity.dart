@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'game_tele_entity.g.dart';
 
@@ -27,7 +28,11 @@ class GameTeleEntity with _GameTeleEntityMixin {
   final double orientation;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataCreatureMapId,
+    table: 'foxy.dbc_map',
+    column: 'ID',
+  )
   @FoxyFullField('map')
   final int map;
 

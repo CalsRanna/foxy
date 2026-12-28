@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 part 'gossip_menu_entity.g.dart';
 
@@ -16,7 +17,11 @@ class GossipMenuEntity with _GossipMenuEntityMixin {
   final int menuId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('NPC 文本', table: 'npc_text', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuNpcTextTitle,
+    table: 'npc_text',
+    column: 'ID',
+  )
   @FoxyFullField('TextID', key: true)
   final int textId;
 

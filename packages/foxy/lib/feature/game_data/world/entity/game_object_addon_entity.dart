@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 part 'game_object_addon_entity.g.dart';
@@ -7,7 +8,11 @@ part 'game_object_addon_entity.g.dart';
 @FoxyFullEntity(table: 'gameobject_addon')
 class GameObjectAddonEntity with _GameObjectAddonEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('游戏对象实例', table: 'gameobject', column: 'guid')
+  @FoxyFieldMeaning.reference(
+    FoxyDefaults.metadataMenuGameObjectTitle,
+    table: 'gameobject',
+    column: 'guid',
+  )
   @FoxyFullField('guid', key: true)
   final int guid;
 
@@ -25,7 +30,7 @@ class GameObjectAddonEntity with _GameObjectAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    '隐形类型',
+    FoxyDefaults.metadataGameObjectAddonInvisibilityType,
     values: GameObjectConstants.invisibilityTypeOptions,
   )
   @FoxyFullField('invisibilityType')
