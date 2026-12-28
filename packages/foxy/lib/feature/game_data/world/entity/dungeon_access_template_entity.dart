@@ -25,14 +25,20 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
   final int difficulty;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number('最低等级', description: '进入该副本难度所需的最低角色等级；留空表示不限制最低等级。')
   @FoxyFullField('min_level')
   final int? minLevel;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number('最高等级', description: '允许进入该副本难度的最高角色等级；留空表示不限制最高等级。')
   @FoxyFullField('max_level')
   final int? maxLevel;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '最低平均装等',
+    description: '进入该副本所需的最低平均装备等级（主要影响随机副本排本与准入校验）；留空表示不限制。',
+  )
   @FoxyFullField('min_avg_item_level')
   final int? minAvgItemLevel;
 

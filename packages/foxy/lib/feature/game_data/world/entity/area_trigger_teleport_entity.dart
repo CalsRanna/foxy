@@ -26,6 +26,10 @@ class AreaTriggerTeleportEntity with _AreaTriggerTeleportEntityMixin {
   @FoxyFullField('target_position_z')
   final double targetPositionZ;
 
+  @FoxyFieldMeaning.number(
+    '目标朝向',
+    description: '传送落地后的面朝方向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
+  )
   @FoxyFullField('target_orientation')
   final double targetOrientation;
 

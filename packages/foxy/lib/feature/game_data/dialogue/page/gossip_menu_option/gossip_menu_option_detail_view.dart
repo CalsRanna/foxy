@@ -147,6 +147,7 @@ class GossipMenuOptionDetailView extends StatelessWidget {
           children: [
             FoxyFormItem(
               label: '选项文本',
+              fieldKey: 'OptionText',
               child: SignalBuilder(
                 builder: (_) {
                   final key = viewModel.persistedKey.value;
@@ -172,6 +173,7 @@ class GossipMenuOptionDetailView extends StatelessWidget {
             ),
             FoxyFormItem(
               label: '确认文本',
+              fieldKey: 'BoxText',
               child: SignalBuilder(
                 builder: (_) {
                   final key = viewModel.persistedKey.value;

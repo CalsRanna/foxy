@@ -68,8 +68,24 @@ abstract final class GameDataFieldSemantics {
         label: '目标地图',
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
+      'target_orientation': ColumnSemantics.number(
+        label: '目标朝向',
+        description: '传送落地后的面朝方向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
+      ),
     },
     'broadcast_text': {
+      'EmoteDelay1': ColumnSemantics.number(
+        label: '表情延迟 1',
+        description: '播放表情 1 前的延迟时间，单位为毫秒。',
+      ),
+      'EmoteDelay2': ColumnSemantics.number(
+        label: '表情延迟 2',
+        description: '播放表情 2 前的延迟时间，单位为毫秒。',
+      ),
+      'EmoteDelay3': ColumnSemantics.number(
+        label: '表情延迟 3',
+        description: '播放表情 3 前的延迟时间，单位为毫秒。',
+      ),
       'EmoteID1': ColumnSemantics.reference(
         label: '表情 1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
@@ -81,6 +97,10 @@ abstract final class GameDataFieldSemantics {
       'EmoteID3': ColumnSemantics.reference(
         label: '表情 3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'FemaleText': ColumnSemantics.text(
+        label: '女性文本',
+        description: '面向女性目标显示的文本；留空时自动回退使用男性文本（MaleText）。',
       ),
       'LanguageID': ColumnSemantics.enumValues(
         label: '语言',
@@ -104,6 +124,10 @@ abstract final class GameDataFieldSemantics {
           37: '侏儒二进制语',
           38: '地精二进制语',
         },
+      ),
+      'MaleText': ColumnSemantics.text(
+        label: '男性文本',
+        description: '面向男性目标（或默认情况）显示的文本；支持 \$N（名称）、\$C（职业）、\$R（种族）、\$B（换行）及 \$G男:女; 占位符。',
       ),
     },
     'conditions': {
@@ -2222,11 +2246,20 @@ abstract final class GameDataFieldSemantics {
       'leader_only': ColumnSemantics.enumValues(
         label: '仅检查队长',
         values: {0: '否', 1: '是'},
+        description: '启用后只要队伍或团队领袖满足该条件，全队成员即可进入（如钥匙开门类准入）。',
+      ),
+      'priority': ColumnSemantics.number(
+        label: '检查优先级',
+        description: '同模板下多条准入条件的校验顺序，数值越小越先校验并优先显示对应拒绝提示。',
       ),
       'requirement_id': ColumnSemantics.conditional(
         label: '条件目标',
         dependsOn: ['requirement_type'],
         branches: DungeonAccessFieldSemantics.requirementId,
+      ),
+      'requirement_note': ColumnSemantics.text(
+        label: '不满足提示文本',
+        description: '玩家未满足该准入条件尝试进本时，客户端屏幕中央显示的拒绝原因提示文本。',
       ),
       'requirement_type': ColumnSemantics.enumValues(
         label: '条件类型',
@@ -2241,6 +2274,18 @@ abstract final class GameDataFieldSemantics {
       'map_id': ColumnSemantics.reference(
         label: '副本地图',
         reference: ColumnReference(table: 'instance_template', column: 'map'),
+      ),
+      'max_level': ColumnSemantics.number(
+        label: '最高等级',
+        description: '允许进入该副本难度的最高角色等级；留空表示不限制最高等级。',
+      ),
+      'min_avg_item_level': ColumnSemantics.number(
+        label: '最低平均装等',
+        description: '进入该副本所需的最低平均装备等级（主要影响随机副本排本与准入校验）；留空表示不限制。',
+      ),
+      'min_level': ColumnSemantics.number(
+        label: '最低等级',
+        description: '进入该副本难度所需的最低角色等级；留空表示不限制最低等级。',
       ),
     },
     'fishing_loot_template': {
@@ -3232,6 +3277,11 @@ abstract final class GameDataFieldSemantics {
           table: 'foxy.dbc_item_purchase_group',
           column: 'ID',
         ),
+      ),
+      'RequiredArenaRating': ColumnSemantics.number(
+        label: '所需竞技场等级',
+        specialValues: {0: '无竞技场等级要求'},
+        description: '购买该商品所需的最低竞技场等级分，需配合上方竞技场赛制（ArenaBracket）字段生效。',
       ),
     },
     'foxy.dbc_item_purchase_group': {
@@ -8422,9 +8472,29 @@ abstract final class GameDataFieldSemantics {
         label: '公告模式',
         values: {0: '不公告', 1: '启用公告', 2: '跟随服务端配置'},
       ),
+      'end_time': ColumnSemantics.text(
+        label: '结束时间',
+        description: '事件永久失效的截止时间（YYYY-MM-DD HH:MM:SS）；留空表示按周期持续循环。',
+      ),
       'holiday': ColumnSemantics.reference(
         label: '节日',
         reference: ColumnReference(table: 'foxy.dbc_holidays', column: 'ID'),
+      ),
+      'holidayStage': ColumnSemantics.number(
+        label: '节日阶段',
+        description: '对应 Holidays.dbc 中的阶段序号；用于将同一节日拆分为多个子事件阶段，单阶段事件填 0。',
+      ),
+      'length': ColumnSemantics.number(
+        label: '持续时长',
+        description: '每次事件开启后的持续时间，单位为分钟（必须小于循环周期 occurence）。',
+      ),
+      'occurence': ColumnSemantics.number(
+        label: '循环周期',
+        description: '事件两次开启之间的间隔周期，单位为分钟（例如 1440 表示每天一次，525600 表示每年一次）。',
+      ),
+      'start_time': ColumnSemantics.text(
+        label: '开始时间',
+        description: '事件首次开启的基准时间（YYYY-MM-DD HH:MM:SS）；留空表示无起始时间限制。',
       ),
       'world_event': ColumnSemantics.enumValues(
         label: '事件类型',
@@ -8555,6 +8625,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gameobject': {
+      'animprogress': ColumnSemantics.number(
+        label: '动画进度',
+        description: '对象初始动画进度（0–255）；多数静态物体填 0，门或可开启物体常填 100 或 255。',
+      ),
       'areaId': ColumnSemantics.reference(
         label: '子区域',
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
@@ -8570,6 +8644,31 @@ abstract final class GameDataFieldSemantics {
         label: '地图',
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
+      'orientation': ColumnSemantics.number(
+        label: '朝向',
+        description: '水平面朝方向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
+      ),
+      'phaseMask': ColumnSemantics.number(
+        label: '位面掩码',
+        specialValues: {1: '默认主位面', 65535: '所有位面可见'},
+        description: '游戏对象所处的位面掩码（按位叠加）；常规世界填 1，所有位面均可见填 65535。',
+      ),
+      'rotation0': ColumnSemantics.number(
+        label: '旋转分量 0',
+        description: '三维姿态四元数 X 分量；水平放置时填 0，通常由客户端或 GM 命令自动写入。',
+      ),
+      'rotation1': ColumnSemantics.number(
+        label: '旋转分量 1',
+        description: '三维姿态四元数 Y 分量；水平放置时填 0。',
+      ),
+      'rotation2': ColumnSemantics.number(
+        label: '旋转分量 2',
+        description: '三维姿态四元数 Z 分量；水平放置时通常为 sin(orientation / 2)。',
+      ),
+      'rotation3': ColumnSemantics.number(
+        label: '旋转分量 3',
+        description: '三维姿态四元数 W 分量；水平放置时通常为 cos(orientation / 2)。',
+      ),
       'spawnMask': ColumnSemantics.flags(
         label: '刷新难度',
         flags: [
@@ -8578,6 +8677,11 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 4, label: '10人英雄'),
           ColumnFlag(value: 8, label: '25人英雄'),
         ],
+        description: '控制该游戏对象在哪些副本难度下出现（按位叠加，如 1 为普通/10人普通，2 为英雄/25人普通）。',
+      ),
+      'spawntimesecs': ColumnSemantics.number(
+        label: '刷新时间',
+        description: '单位为秒；正数表示被开启/使用后重新刷新的等待秒数，负数表示默认不刷新、由脚本激活后持续的秒数。',
       ),
       'state': ColumnSemantics.enumValues(
         label: '对象状态',
@@ -8701,6 +8805,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gameobject_template': {
+      'AIName': ColumnSemantics.text(
+        label: 'AI 名称',
+        description: '服务端游戏对象 AI 控制器名（常用 SmartGameObjectAI）；若填写了 ScriptName 则以 C++ 脚本为准。',
+      ),
       'Data0': ColumnSemantics.conditional(
         label: '数据槽位 0',
         dependsOn: ['type'],
@@ -8821,12 +8929,32 @@ abstract final class GameDataFieldSemantics {
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data9,
       ),
+      'IconName': ColumnSemantics.text(
+        label: '鼠标图标',
+        description: '鼠标悬停在对象上时显示的光标图标（如 Interact、Mine、PickHerb、Quest、Speak）；留空使用默认交互光标。',
+      ),
+      'ScriptName': ColumnSemantics.text(
+        label: '脚本名称',
+        description: '绑定服务端 C++ 游戏对象脚本名称，优先级高于 AIName；无 C++ 脚本时留空。',
+      ),
+      'VerifiedBuild': ColumnSemantics.number(
+        label: '校验版本号',
+        description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+      ),
+      'castBarCaption': ColumnSemantics.text(
+        label: '读条提示文字',
+        description: '玩家与该对象交互读条时在施法条上显示的动词文字（例如「正在打开」）；留空则使用默认提示。',
+      ),
       'displayId': ColumnSemantics.reference(
         label: '外观模型',
         reference: ColumnReference(
           table: 'foxy.dbc_game_object_display_info',
           column: 'ID',
         ),
+      ),
+      'size': ColumnSemantics.number(
+        label: '模型缩放',
+        description: '游戏对象模型的缩放倍率（1.0 为原始大小）。',
       ),
       'type': ColumnSemantics.enumValues(
         label: '类型',
@@ -8923,6 +9051,15 @@ abstract final class GameDataFieldSemantics {
       'BoxCoded': ColumnSemantics.enumValues(
         label: '需要输入文本',
         values: {0: '否', 1: '是'},
+        description: '启用后点击该选项会弹出文本/密码输入框，输入内容会传给服务端脚本校验。',
+      ),
+      'BoxMoney': ColumnSemantics.number(
+        label: '确认扣费',
+        description: '点击该选项并确认后扣除的金钱，单位为铜币（1 金 = 10000 铜）；填 0 表示不收费。',
+      ),
+      'BoxText': ColumnSemantics.text(
+        label: '确认弹窗文本',
+        description: '非空时点击选项会先弹出确认对话框；支持 \$N、\$C、\$R、\$B 等占位符。',
       ),
       'MenuID': ColumnSemantics.conditional(
         label: '所属菜单组',
@@ -8989,6 +9126,11 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 67108864, label: '邮箱'),
         ],
       ),
+      'OptionText': ColumnSemantics.text(
+        label: '选项文本',
+        description:
+            'NPC 对话菜单中显示的选项文字；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$G男:女; 等占位符。',
+      ),
       'OptionType': ColumnSemantics.enumValues(
         label: '类型',
         values: {
@@ -9028,6 +9170,16 @@ abstract final class GameDataFieldSemantics {
       'parent': ColumnSemantics.reference(
         label: '父地图',
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+    },
+    'item_enchantment_template': {
+      'chance': ColumnSemantics.number(
+        label: '出现权重',
+        description: '该随机属性/后缀在同 entry 下的抽中权重百分比；同一模板下所有行的权重之和通常设为 100。',
+      ),
+      'ench': ColumnSemantics.number(
+        label: '随机附魔编号',
+        description: '根据所属物品绑定方式分别对应 ItemRandomProperties.dbc（随机属性）或 ItemRandomSuffix.dbc（随机后缀）的 ID。',
       ),
     },
     'item_loot_template': {
@@ -10458,97 +10610,225 @@ abstract final class GameDataFieldSemantics {
         label: '广播文本7',
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
+      'Probability0': ColumnSemantics.number(
+        label: '文本权重 0',
+        description: '第 0 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability1': ColumnSemantics.number(
+        label: '文本权重 1',
+        description: '第 1 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability2': ColumnSemantics.number(
+        label: '文本权重 2',
+        description: '第 2 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability3': ColumnSemantics.number(
+        label: '文本权重 3',
+        description: '第 3 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability4': ColumnSemantics.number(
+        label: '文本权重 4',
+        description: '第 4 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability5': ColumnSemantics.number(
+        label: '文本权重 5',
+        description: '第 5 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability6': ColumnSemantics.number(
+        label: '文本权重 6',
+        description: '第 6 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'Probability7': ColumnSemantics.number(
+        label: '文本权重 7',
+        description: '第 7 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+      ),
+      'em0_0': ColumnSemantics.number(
+        label: '表情延迟 0-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em0_1': ColumnSemantics.reference(
         label: '表情0-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em0_2': ColumnSemantics.number(
+        label: '表情延迟 0-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em0_3': ColumnSemantics.reference(
         label: '表情0-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em0_4': ColumnSemantics.number(
+        label: '表情延迟 0-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em0_5': ColumnSemantics.reference(
         label: '表情0-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em1_0': ColumnSemantics.number(
+        label: '表情延迟 1-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em1_1': ColumnSemantics.reference(
         label: '表情1-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em1_2': ColumnSemantics.number(
+        label: '表情延迟 1-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em1_3': ColumnSemantics.reference(
         label: '表情1-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em1_4': ColumnSemantics.number(
+        label: '表情延迟 1-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em1_5': ColumnSemantics.reference(
         label: '表情1-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em2_0': ColumnSemantics.number(
+        label: '表情延迟 2-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em2_1': ColumnSemantics.reference(
         label: '表情2-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em2_2': ColumnSemantics.number(
+        label: '表情延迟 2-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em2_3': ColumnSemantics.reference(
         label: '表情2-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em2_4': ColumnSemantics.number(
+        label: '表情延迟 2-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em2_5': ColumnSemantics.reference(
         label: '表情2-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em3_0': ColumnSemantics.number(
+        label: '表情延迟 3-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em3_1': ColumnSemantics.reference(
         label: '表情3-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em3_2': ColumnSemantics.number(
+        label: '表情延迟 3-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em3_3': ColumnSemantics.reference(
         label: '表情3-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em3_4': ColumnSemantics.number(
+        label: '表情延迟 3-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em3_5': ColumnSemantics.reference(
         label: '表情3-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em4_0': ColumnSemantics.number(
+        label: '表情延迟 4-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em4_1': ColumnSemantics.reference(
         label: '表情4-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em4_2': ColumnSemantics.number(
+        label: '表情延迟 4-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em4_3': ColumnSemantics.reference(
         label: '表情4-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em4_4': ColumnSemantics.number(
+        label: '表情延迟 4-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em4_5': ColumnSemantics.reference(
         label: '表情4-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em5_0': ColumnSemantics.number(
+        label: '表情延迟 5-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em5_1': ColumnSemantics.reference(
         label: '表情5-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em5_2': ColumnSemantics.number(
+        label: '表情延迟 5-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em5_3': ColumnSemantics.reference(
         label: '表情5-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em5_4': ColumnSemantics.number(
+        label: '表情延迟 5-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em5_5': ColumnSemantics.reference(
         label: '表情5-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em6_0': ColumnSemantics.number(
+        label: '表情延迟 6-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em6_1': ColumnSemantics.reference(
         label: '表情6-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em6_2': ColumnSemantics.number(
+        label: '表情延迟 6-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em6_3': ColumnSemantics.reference(
         label: '表情6-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em6_4': ColumnSemantics.number(
+        label: '表情延迟 6-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em6_5': ColumnSemantics.reference(
         label: '表情6-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em7_0': ColumnSemantics.number(
+        label: '表情延迟 7-1',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em7_1': ColumnSemantics.reference(
         label: '表情7-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'em7_2': ColumnSemantics.number(
+        label: '表情延迟 7-2',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
+      ),
       'em7_3': ColumnSemantics.reference(
         label: '表情7-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'em7_4': ColumnSemantics.number(
+        label: '表情延迟 7-3',
+        description: '播放对应表情前的延迟时间，单位为毫秒。',
       ),
       'em7_5': ColumnSemantics.reference(
         label: '表情7-3',
@@ -10737,6 +11017,78 @@ abstract final class GameDataFieldSemantics {
           37: '侏儒二进制语',
           38: '地精二进制语',
         },
+      ),
+      'text0_0': ColumnSemantics.text(
+        label: '男性文本 0',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text0_1': ColumnSemantics.text(
+        label: '女性文本 0',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text0_0）。',
+      ),
+      'text1_0': ColumnSemantics.text(
+        label: '男性文本 1',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text1_1': ColumnSemantics.text(
+        label: '女性文本 1',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text1_0）。',
+      ),
+      'text2_0': ColumnSemantics.text(
+        label: '男性文本 2',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text2_1': ColumnSemantics.text(
+        label: '女性文本 2',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text2_0）。',
+      ),
+      'text3_0': ColumnSemantics.text(
+        label: '男性文本 3',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text3_1': ColumnSemantics.text(
+        label: '女性文本 3',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text3_0）。',
+      ),
+      'text4_0': ColumnSemantics.text(
+        label: '男性文本 4',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text4_1': ColumnSemantics.text(
+        label: '女性文本 4',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text4_0）。',
+      ),
+      'text5_0': ColumnSemantics.text(
+        label: '男性文本 5',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text5_1': ColumnSemantics.text(
+        label: '女性文本 5',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text5_0）。',
+      ),
+      'text6_0': ColumnSemantics.text(
+        label: '男性文本 6',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text6_1': ColumnSemantics.text(
+        label: '女性文本 6',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text6_0）。',
+      ),
+      'text7_0': ColumnSemantics.text(
+        label: '男性文本 7',
+        description:
+            '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'text7_1': ColumnSemantics.text(
+        label: '女性文本 7',
+        description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text7_0）。',
       ),
     },
     'npc_vendor': {
@@ -11052,6 +11404,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'pool_creature': {
+      'chance': ColumnSemantics.number(
+        label: '刷新几率',
+        description: '该刷怪点在池中被抽中的概率百分比（0–100）；填 0 表示与池内其他 0 几率项平分剩余概率。',
+      ),
       'guid': ColumnSemantics.reference(
         label: '生物实例',
         reference: ColumnReference(table: 'creature', column: 'guid'),
@@ -11062,6 +11418,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'pool_gameobject': {
+      'chance': ColumnSemantics.number(
+        label: '刷新几率',
+        description: '该游戏对象刷新点在池中被抽中的概率百分比（0–100）；填 0 表示与池内其他 0 几率项平分剩余概率。',
+      ),
       'guid': ColumnSemantics.reference(
         label: '游戏对象实例',
         reference: ColumnReference(table: 'gameobject', column: 'guid'),
@@ -11072,6 +11432,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'pool_pool': {
+      'chance': ColumnSemantics.number(
+        label: '刷新几率',
+        description: '该子池在父池中被抽中的概率百分比（0–100）；填 0 表示与同父池内其他 0 几率子池平分剩余概率。',
+      ),
       'mother_pool': ColumnSemantics.reference(
         label: '父刷新池',
         reference: ColumnReference(table: 'pool_template', column: 'entry'),
@@ -11089,6 +11453,13 @@ abstract final class GameDataFieldSemantics {
       'pool_entry': ColumnSemantics.reference(
         label: '刷新池',
         reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+    },
+    'pool_template': {
+      'max_limit': ColumnSemantics.number(
+        label: '最大刷新数',
+        specialValues: {0: '不限同时刷新数'},
+        description: '该刷新池在同一时刻允许存在的最大刷新数量；例如稀有怪或矿点池常填 1，填 0 表示全部同时刷新。',
       ),
     },
     'prospecting_loot_template': {

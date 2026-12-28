@@ -21,10 +21,19 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
   final int languageId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '男性文本',
+    description:
+        '面向男性目标（或默认情况）显示的文本；支持 \$N（名称）、\$C（职业）、\$R（种族）、\$B（换行）及 \$G男:女; 占位符。',
+  )
   @FoxyFullField('MaleText')
   final String maleText;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '女性文本',
+    description: '面向女性目标显示的文本；留空时自动回退使用男性文本（MaleText）。',
+  )
   @FoxyFullField('FemaleText')
   final String femaleText;
 
@@ -40,12 +49,15 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
   @FoxyFullField('EmoteID3')
   final int emoteId3;
 
+  @FoxyFieldMeaning.number('表情延迟 1', description: '播放表情 1 前的延迟时间，单位为毫秒。')
   @FoxyFullField('EmoteDelay1')
   final int emoteDelay1;
 
+  @FoxyFieldMeaning.number('表情延迟 2', description: '播放表情 2 前的延迟时间，单位为毫秒。')
   @FoxyFullField('EmoteDelay2')
   final int emoteDelay2;
 
+  @FoxyFieldMeaning.number('表情延迟 3', description: '播放表情 3 前的延迟时间，单位为毫秒。')
   @FoxyFullField('EmoteDelay3')
   final int emoteDelay3;
 

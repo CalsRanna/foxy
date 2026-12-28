@@ -130,6 +130,7 @@ class BroadcastTextView extends StatelessWidget {
           children: [
             FoxyFormItem(
               label: '男性文本',
+              fieldKey: 'MaleText',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
                   entry: viewModel.persistedKey.value,
@@ -142,6 +143,7 @@ class BroadcastTextView extends StatelessWidget {
             ),
             FoxyFormItem(
               label: '女性文本',
+              fieldKey: 'FemaleText',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
                   entry: viewModel.persistedKey.value,

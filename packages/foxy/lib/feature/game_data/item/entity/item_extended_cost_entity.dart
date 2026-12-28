@@ -101,6 +101,11 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
   @FoxyFullField('ItemCount4')
   final int itemCount4;
 
+  @FoxyFieldMeaning.number(
+    '所需竞技场等级',
+    specialValues: {0: '无竞技场等级要求'},
+    description: '购买该商品所需的最低竞技场等级分，需配合上方竞技场赛制（ArenaBracket）字段生效。',
+  )
   @FoxyFullField('RequiredArenaRating')
   final int requiredArenaRating;
 

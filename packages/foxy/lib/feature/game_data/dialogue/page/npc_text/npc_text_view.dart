@@ -220,6 +220,7 @@ class NpcTextView extends StatelessWidget {
           children: [
             FoxyFormItem(
               label: '文本 0',
+              fieldKey: 'text${index}_0',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
                   entry: viewModel.persistedKey.value,
@@ -232,6 +233,7 @@ class NpcTextView extends StatelessWidget {
             ),
             FoxyFormItem(
               label: '文本 1',
+              fieldKey: 'text${index}_1',
               child: SignalBuilder(
                 builder: (_) => FoxyLocalePicker(
                   entry: viewModel.persistedKey.value,

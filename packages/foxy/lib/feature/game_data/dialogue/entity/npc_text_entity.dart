@@ -14,9 +14,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('ID', key: true)
   final int id;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 0',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text0_0')
   final String text00;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 0',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text0_0）。',
+  )
   @FoxyFullField('text0_1')
   final String text01;
 
@@ -31,9 +40,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang0')
   final int lang0;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 0',
+    description: '第 0 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability0')
   final double probability0;
 
+  @FoxyFieldMeaning.number('表情延迟 0-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em0_0')
   final int em00;
 
@@ -41,6 +55,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em0_1')
   final int em01;
 
+  @FoxyFieldMeaning.number('表情延迟 0-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em0_2')
   final int em02;
 
@@ -48,6 +63,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em0_3')
   final int em03;
 
+  @FoxyFieldMeaning.number('表情延迟 0-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em0_4')
   final int em04;
 
@@ -55,9 +71,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em0_5')
   final int em05;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 1',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text1_0')
   final String text10;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 1',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text1_0）。',
+  )
   @FoxyFullField('text1_1')
   final String text11;
 
@@ -72,9 +97,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang1')
   final int lang1;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 1',
+    description: '第 1 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability1')
   final double probability1;
 
+  @FoxyFieldMeaning.number('表情延迟 1-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em1_0')
   final int em10;
 
@@ -82,6 +112,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em1_1')
   final int em11;
 
+  @FoxyFieldMeaning.number('表情延迟 1-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em1_2')
   final int em12;
 
@@ -89,6 +120,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em1_3')
   final int em13;
 
+  @FoxyFieldMeaning.number('表情延迟 1-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em1_4')
   final int em14;
 
@@ -96,9 +128,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em1_5')
   final int em15;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 2',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text2_0')
   final String text20;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 2',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text2_0）。',
+  )
   @FoxyFullField('text2_1')
   final String text21;
 
@@ -113,9 +154,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang2')
   final int lang2;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 2',
+    description: '第 2 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability2')
   final double probability2;
 
+  @FoxyFieldMeaning.number('表情延迟 2-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em2_0')
   final int em20;
 
@@ -123,6 +169,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em2_1')
   final int em21;
 
+  @FoxyFieldMeaning.number('表情延迟 2-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em2_2')
   final int em22;
 
@@ -130,6 +177,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em2_3')
   final int em23;
 
+  @FoxyFieldMeaning.number('表情延迟 2-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em2_4')
   final int em24;
 
@@ -137,9 +185,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em2_5')
   final int em25;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 3',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text3_0')
   final String text30;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 3',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text3_0）。',
+  )
   @FoxyFullField('text3_1')
   final String text31;
 
@@ -154,9 +211,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang3')
   final int lang3;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 3',
+    description: '第 3 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability3')
   final double probability3;
 
+  @FoxyFieldMeaning.number('表情延迟 3-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em3_0')
   final int em30;
 
@@ -164,6 +226,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em3_1')
   final int em31;
 
+  @FoxyFieldMeaning.number('表情延迟 3-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em3_2')
   final int em32;
 
@@ -171,6 +234,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em3_3')
   final int em33;
 
+  @FoxyFieldMeaning.number('表情延迟 3-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em3_4')
   final int em34;
 
@@ -178,9 +242,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em3_5')
   final int em35;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 4',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text4_0')
   final String text40;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 4',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text4_0）。',
+  )
   @FoxyFullField('text4_1')
   final String text41;
 
@@ -195,9 +268,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang4')
   final int lang4;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 4',
+    description: '第 4 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability4')
   final double probability4;
 
+  @FoxyFieldMeaning.number('表情延迟 4-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em4_0')
   final int em40;
 
@@ -205,6 +283,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em4_1')
   final int em41;
 
+  @FoxyFieldMeaning.number('表情延迟 4-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em4_2')
   final int em42;
 
@@ -212,6 +291,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em4_3')
   final int em43;
 
+  @FoxyFieldMeaning.number('表情延迟 4-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em4_4')
   final int em44;
 
@@ -219,9 +299,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em4_5')
   final int em45;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 5',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text5_0')
   final String text50;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 5',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text5_0）。',
+  )
   @FoxyFullField('text5_1')
   final String text51;
 
@@ -236,9 +325,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang5')
   final int lang5;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 5',
+    description: '第 5 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability5')
   final double probability5;
 
+  @FoxyFieldMeaning.number('表情延迟 5-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em5_0')
   final int em50;
 
@@ -246,6 +340,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em5_1')
   final int em51;
 
+  @FoxyFieldMeaning.number('表情延迟 5-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em5_2')
   final int em52;
 
@@ -253,6 +348,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em5_3')
   final int em53;
 
+  @FoxyFieldMeaning.number('表情延迟 5-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em5_4')
   final int em54;
 
@@ -260,9 +356,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em5_5')
   final int em55;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 6',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text6_0')
   final String text60;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 6',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text6_0）。',
+  )
   @FoxyFullField('text6_1')
   final String text61;
 
@@ -277,9 +382,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang6')
   final int lang6;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 6',
+    description: '第 6 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability6')
   final double probability6;
 
+  @FoxyFieldMeaning.number('表情延迟 6-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em6_0')
   final int em60;
 
@@ -287,6 +397,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em6_1')
   final int em61;
 
+  @FoxyFieldMeaning.number('表情延迟 6-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em6_2')
   final int em62;
 
@@ -294,6 +405,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em6_3')
   final int em63;
 
+  @FoxyFieldMeaning.number('表情延迟 6-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em6_4')
   final int em64;
 
@@ -301,9 +413,18 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em6_5')
   final int em65;
 
+  @FoxyFieldMeaning.text(
+    '男性文本 7',
+    description:
+        '面向男性玩家（或默认）显示的 NPC 问候语；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('text7_0')
   final String text70;
 
+  @FoxyFieldMeaning.text(
+    '女性文本 7',
+    description: '面向女性玩家显示的 NPC 问候语；留空时自动回退使用男性文本（text7_0）。',
+  )
   @FoxyFullField('text7_1')
   final String text71;
 
@@ -318,9 +439,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('lang7')
   final int lang7;
 
+  @FoxyFieldMeaning.number(
+    '文本权重 7',
+    description: '第 7 组问候语被随机抽中的权重；8 组文本按权重比例随机展示。',
+  )
   @FoxyFullField('Probability7')
   final double probability7;
 
+  @FoxyFieldMeaning.number('表情延迟 7-1', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em7_0')
   final int em70;
 
@@ -328,6 +454,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em7_1')
   final int em71;
 
+  @FoxyFieldMeaning.number('表情延迟 7-2', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em7_2')
   final int em72;
 
@@ -335,6 +462,7 @@ class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyFullField('em7_3')
   final int em73;
 
+  @FoxyFieldMeaning.number('表情延迟 7-3', description: '播放对应表情前的延迟时间，单位为毫秒。')
   @FoxyFullField('em7_4')
   final int em74;
 

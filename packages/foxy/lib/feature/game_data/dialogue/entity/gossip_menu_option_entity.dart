@@ -32,6 +32,10 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int optionIcon;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '选项文本',
+    description: 'NPC 对话菜单中显示的选项文字；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$G男:女; 等占位符。',
+  )
   @FoxyFullField('OptionText')
   final String optionText;
 
@@ -55,13 +59,22 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyFieldMeaning.enumValues(
     '需要输入文本',
     values: GossipMenuOptionConstants.gossipBooleanOptions,
+    description: '启用后点击该选项会弹出文本/密码输入框，输入内容会传给服务端脚本校验。',
   )
   @FoxyFullField('BoxCoded')
   final int boxCoded;
 
+  @FoxyFieldMeaning.number(
+    '确认扣费',
+    description: '点击该选项并确认后扣除的金钱，单位为铜币（1 金 = 10000 铜）；填 0 表示不收费。',
+  )
   @FoxyFullField('BoxMoney')
   final int boxMoney;
 
+  @FoxyFieldMeaning.text(
+    '确认弹窗文本',
+    description: '非空时点击选项会先弹出确认对话框；支持 \$N、\$C、\$R、\$B 等占位符。',
+  )
   @FoxyFullField('BoxText')
   final String boxText;
 

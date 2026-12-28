@@ -18,6 +18,10 @@ class PoolPoolEntity with _PoolPoolEntityMixin {
   final int motherPool;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '刷新几率',
+    description: '该子池在父池中被抽中的概率百分比（0–100）；填 0 表示与同父池内其他 0 几率子池平分剩余概率。',
+  )
   @FoxyFullField('chance')
   final double chance;
 

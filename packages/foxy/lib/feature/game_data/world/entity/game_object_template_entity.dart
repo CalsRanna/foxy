@@ -32,9 +32,18 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFullField('name')
   final String name;
 
+  @FoxyFieldMeaning.text(
+    '鼠标图标',
+    description:
+        '鼠标悬停在对象上时显示的光标图标（如 Interact、Mine、PickHerb、Quest、Speak）；留空使用默认交互光标。',
+  )
   @FoxyFullField('IconName')
   final String iconName;
 
+  @FoxyFieldMeaning.text(
+    '读条提示文字',
+    description: '玩家与该对象交互读条时在施法条上显示的动词文字（例如「正在打开」）；留空则使用默认提示。',
+  )
   @FoxyFullField('castBarCaption')
   final String castBarCaption;
 
@@ -42,6 +51,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final String unk1;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number('模型缩放', description: '游戏对象模型的缩放倍率（1.0 为原始大小）。')
   @FoxyFullField('size')
   final double size;
 
@@ -237,12 +247,25 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFullField('Data23')
   final int data23;
 
+  @FoxyFieldMeaning.text(
+    'AI 名称',
+    description:
+        '服务端游戏对象 AI 控制器名（常用 SmartGameObjectAI）；若填写了 ScriptName 则以 C++ 脚本为准。',
+  )
   @FoxyFullField('AIName')
   final String aiName;
 
+  @FoxyFieldMeaning.text(
+    '脚本名称',
+    description: '绑定服务端 C++ 游戏对象脚本名称，优先级高于 AIName；无 C++ 脚本时留空。',
+  )
   @FoxyFullField('ScriptName')
   final String scriptName;
 
+  @FoxyFieldMeaning.number(
+    '校验版本号',
+    description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+  )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;
 

@@ -92,6 +92,7 @@ class _DungeonAccessRequirementViewState
             ),
             FoxyFormItem(
               label: '条件目标',
+              fieldKey: 'requirement_id',
               child: ValueListenableBuilder<int?>(
                 valueListenable: viewModel.requirementTypeController.controller,
                 builder: (_, type, _) => switch (type) {

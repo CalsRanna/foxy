@@ -33,6 +33,10 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
   @FoxyFullField('requirement_id', key: true)
   final int requirementId;
 
+  @FoxyFieldMeaning.text(
+    '不满足提示文本',
+    description: '玩家未满足该准入条件尝试进本时，客户端屏幕中央显示的拒绝原因提示文本。',
+  )
   @FoxyFullField('requirement_note')
   final String? requirementNote;
 
@@ -42,11 +46,19 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
   final int faction;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '检查优先级',
+    description: '同模板下多条准入条件的校验顺序，数值越小越先校验并优先显示对应拒绝提示。',
+  )
   @FoxyFullField('priority')
   final int? priority;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.enumValues('仅检查队长', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    '仅检查队长',
+    values: CreatureEnums.booleanOptions,
+    description: '启用后只要队伍或团队领袖满足该条件，全队成员即可进入（如钥匙开门类准入）。',
+  )
   @FoxyFullField('leader_only')
   final int leaderOnly;
 

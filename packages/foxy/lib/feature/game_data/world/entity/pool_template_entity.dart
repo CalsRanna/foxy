@@ -11,6 +11,11 @@ class PoolTemplateEntity with _PoolTemplateEntityMixin {
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '最大刷新数',
+    specialValues: {0: '不限同时刷新数'},
+    description: '该刷新池在同一时刻允许存在的最大刷新数量；例如稀有怪或矿点池常填 1，填 0 表示全部同时刷新。',
+  )
   @FoxyFullField('max_limit')
   final int maxLimit;
 

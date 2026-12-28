@@ -19,6 +19,10 @@ class PoolCreatureEntity with _PoolCreatureEntityMixin {
   final int poolEntry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '刷新几率',
+    description: '该刷怪点在池中被抽中的概率百分比（0–100）；填 0 表示与池内其他 0 几率项平分剩余概率。',
+  )
   @FoxyFullField('chance')
   final double chance;
 
