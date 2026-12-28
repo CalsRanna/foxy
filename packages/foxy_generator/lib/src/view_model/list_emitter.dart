@@ -109,6 +109,7 @@ final class ListEmitter {
       ..writeln('    final currentPage = page.value;')
       ..writeln('    loading.value = true;')
       ..writeln('    errorMessage.value = null;')
+      ..writeln('    lastRefreshFailure = null;')
       ..writeln('    refreshError.value = null;')
       ..writeln('    try {')
       ..writeln('      final (nextItems, nextTotal) = await (')
@@ -127,7 +128,11 @@ final class ListEmitter {
         "      LoggerUtil.instance.e('Failed to refresh list: \$error');",
       )
       ..writeln(
-        "      errorMessage.value = '刷新列表失败：\${FoxyExceptions.message(error)}';",
+        '      final failure = FoxyTexts.msg.errors.refreshFailed(FoxyExceptions.describe(error));',
+      )
+      ..writeln('      lastRefreshFailure = failure;')
+      ..writeln(
+        '      errorMessage.value = FoxyTexts.chinese.resolve(failure);',
       )
       ..writeln('      refreshError.value = errorMessage.value;')
       ..writeln('    } finally {')
@@ -198,6 +203,7 @@ final class ListEmitter {
       ..writeln('  final submitting = signal(false);')
       ..writeln()
       ..writeln('  final errorMessage = signal<String?>(null);')
+      ..writeln('  FoxyMessage? lastRefreshFailure;')
       ..writeln('  final refreshError = signal<String?>(null);')
       ..writeln();
     for (final field in model.fields) {

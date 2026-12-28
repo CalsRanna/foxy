@@ -22,6 +22,7 @@ class CreatureFormationLinkedListViewModel
   final members = signal(<CreatureFormationRow>[]);
   final loading = signal(false);
   final submitting = signal(false);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
   final page = signal(1);
   late final int guid;
@@ -72,6 +73,7 @@ class CreatureFormationLinkedListViewModel
 
   Future<void> refresh() async {
     loading.value = true;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final rows = await _repository.formationFor(guid);
@@ -80,7 +82,10 @@ class CreatureFormationLinkedListViewModel
       if ((page.value - 1) * pageSize >= rows.length) page.value = 1;
     } catch (error) {
       if (!isDisposed) {
-        refreshError.value = '加载编队失败：${FoxyExceptions.message(error)}';
+        final failure = FoxyTexts.msg.shared.creatureFormationLinkedList
+            .failedToLoadFormation(FoxyExceptions.describe(error));
+        lastRefreshFailure = failure;
+        refreshError.value = FoxyTexts.chinese.resolve(failure);
       }
     } finally {
       if (!isDisposed) loading.value = false;

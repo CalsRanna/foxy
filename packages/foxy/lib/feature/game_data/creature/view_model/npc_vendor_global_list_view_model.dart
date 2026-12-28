@@ -15,6 +15,7 @@ class NpcVendorGlobalListViewModel
   final total = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   @override
@@ -91,6 +92,7 @@ class NpcVendorGlobalListViewModel
   Future<void> _refresh() async {
     final token = ++_refreshToken;
     loading.value = true;
+    lastRefreshFailure = null;
     refreshError.value = null;
     final entry = filterEntryController.collect().trim();
     final item = filterItemController.collect().trim();
@@ -112,7 +114,9 @@ class NpcVendorGlobalListViewModel
       items.value = rows;
     } catch (error) {
       if (token != _refreshToken || isDisposed) return;
-      refreshError.value = FoxyExceptions.message(error);
+      final failure = FoxyExceptions.describe(error);
+      lastRefreshFailure = failure;
+      refreshError.value = FoxyTexts.chinese.resolve(failure);
     } finally {
       if (token == _refreshToken && !isDisposed) loading.value = false;
     }

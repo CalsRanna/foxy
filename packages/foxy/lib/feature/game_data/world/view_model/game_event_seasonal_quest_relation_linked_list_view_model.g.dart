@@ -26,6 +26,7 @@ mixin _GameEventSeasonalQuestRelationLinkedListViewModelMixin
   final submitting = signal(false);
 
   final errorMessage = signal<String?>(null);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   late final questIdController = registerController(IntFieldController());
@@ -277,6 +278,7 @@ mixin _GameEventSeasonalQuestRelationLinkedListViewModelMixin
     final token = ++_refreshToken;
     loading.value = true;
     errorMessage.value = null;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final count = await _repository.countGameEventSeasonalQuestRelations(
@@ -298,7 +300,9 @@ mixin _GameEventSeasonalQuestRelationLinkedListViewModelMixin
       selectedKey.value = null;
     } catch (error) {
       if (token == _refreshToken) {
-        errorMessage.value = FoxyExceptions.message(error);
+        final failure = FoxyExceptions.describe(error);
+        lastRefreshFailure = failure;
+        errorMessage.value = FoxyTexts.chinese.resolve(failure);
         refreshError.value = errorMessage.value;
         LoggerUtil.instance.e('Failed to refresh child table list: $error');
       }

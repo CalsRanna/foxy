@@ -38,6 +38,7 @@ final class LinkedDetailEmitter {
       ..writeln('  final submitting = signal(false);')
       ..writeln()
       ..writeln('  final errorMessage = signal<String?>(null);')
+      ..writeln('  FoxyMessage? lastRefreshFailure;')
       ..writeln('  final refreshError = signal<String?>(null);')
       ..writeln();
 
@@ -173,6 +174,7 @@ final class LinkedDetailEmitter {
       ..writeln('    }')
       ..writeln('    loading.value = true;')
       ..writeln('    errorMessage.value = null;')
+      ..writeln('    lastRefreshFailure = null;')
       ..writeln('    refreshError.value = null;')
       ..writeln('    try {')
       ..writeln(
@@ -197,7 +199,11 @@ final class LinkedDetailEmitter {
       ..writeln('    } catch (error, stackTrace) {')
       ..writeln('      if (token != _refreshToken || isDisposed) return;')
       ..writeln('      entity.value = null;')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      final failure = FoxyExceptions.describe(error);')
+      ..writeln('      lastRefreshFailure = failure;')
+      ..writeln(
+        '      errorMessage.value = FoxyTexts.chinese.resolve(failure);',
+      )
       ..writeln('      refreshError.value = errorMessage.value;')
       ..writeln(
         '      LoggerUtil.instance.e('

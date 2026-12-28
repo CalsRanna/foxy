@@ -16,6 +16,7 @@ mixin _AreaTriggerTavernLinkedDetailViewModelMixin on FieldControllerMixin {
   final submitting = signal(false);
 
   final errorMessage = signal<String?>(null);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   late final idController = registerController(IntFieldController());
@@ -155,6 +156,7 @@ mixin _AreaTriggerTavernLinkedDetailViewModelMixin on FieldControllerMixin {
     }
     loading.value = true;
     errorMessage.value = null;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final existing = await _repository.getAreaTriggerTavern(linkSnapshot);
@@ -168,7 +170,9 @@ mixin _AreaTriggerTavernLinkedDetailViewModelMixin on FieldControllerMixin {
     } catch (error, stackTrace) {
       if (token != _refreshToken || isDisposed) return;
       entity.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      final failure = FoxyExceptions.describe(error);
+      lastRefreshFailure = failure;
+      errorMessage.value = FoxyTexts.chinese.resolve(failure);
       refreshError.value = errorMessage.value;
       LoggerUtil.instance.e(
         'Failed to load single-row editor',

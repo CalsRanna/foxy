@@ -6,6 +6,32 @@ import 'package:test/test.dart';
 import 'generator_test_support.dart';
 
 void main() {
+  test('reads translated filters and tabs without resolving Flutter', () async {
+    final assets = _assets(filters: '(entry: FoxyDefaults.filtersEntry,)');
+    const detail =
+        '$_creature/page/creature_template/creature_template_detail_page.dart';
+    assets[detail] = assets[detail]!.replaceFirst(
+      "Text('模板补充')",
+      "Text(context.t.tabs.addon)",
+    );
+    assets['foxy_core|lib/foxy_defaults.g.dart'] = '''
+abstract final class FoxyDefaults {
+ static const filtersEntry = '编号（entry）';
+ static const tabsAddon = '附加属性';
+}
+''';
+    await testBuilder(
+      foxyFeatureCatalogBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (id) => id == _catalogInputAsset,
+      outputs: {
+        _catalogOutputAsset: decodedMatches(
+          allOf(contains("filters: ['编号（entry）']"), contains("label: '附加属性'")),
+        ),
+      },
+    );
+  });
+
   test(
     'aggregates module primary tables, list filters, and detail sub-tabs',
     () async {

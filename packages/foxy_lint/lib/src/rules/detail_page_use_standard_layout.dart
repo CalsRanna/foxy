@@ -106,7 +106,8 @@ class _Collector extends RecursiveAstVisitor<void> {
         first.argumentList.arguments.isNotEmpty) {
       final firstArg = first.argumentList.arguments.first.argumentExpression;
       if (firstArg is StringLiteral &&
-          firstArg.stringValue == _expectedFirstTab) {
+              firstArg.stringValue == _expectedFirstTab ||
+          firstArg.toSource() == 'context.t.common.basicInfo') {
         hasValidFirstTab = true;
         return;
       }

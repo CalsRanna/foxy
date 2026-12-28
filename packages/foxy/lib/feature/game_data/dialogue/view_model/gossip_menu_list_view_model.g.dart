@@ -17,6 +17,7 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final submitting = signal(false);
 
   final errorMessage = signal<String?>(null);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   late final menuIdController = registerController(
@@ -120,6 +121,7 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     final currentPage = page.value;
     loading.value = true;
     errorMessage.value = null;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final (nextItems, nextTotal) = await (
@@ -132,7 +134,11 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     } catch (error) {
       if (token != _refreshToken) return;
       LoggerUtil.instance.e('Failed to refresh list: $error');
-      errorMessage.value = '刷新列表失败：${FoxyExceptions.message(error)}';
+      final failure = FoxyTexts.msg.errors.refreshFailed(
+        FoxyExceptions.describe(error),
+      );
+      lastRefreshFailure = failure;
+      errorMessage.value = FoxyTexts.chinese.resolve(failure);
       refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken) loading.value = false;

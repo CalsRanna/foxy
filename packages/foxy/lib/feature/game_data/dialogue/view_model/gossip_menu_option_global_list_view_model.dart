@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/dialogue/use_case/copy_gossip_menu_option
 import 'package:foxy/feature/game_data/dialogue/use_case/destroy_gossip_menu_option_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/form/query_version_mixin.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -20,6 +21,7 @@ class GossipMenuOptionGlobalListViewModel
   final total = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   @override
@@ -86,6 +88,7 @@ class GossipMenuOptionGlobalListViewModel
     final token = ++_refreshToken;
     final currentPage = nextPage ?? page.value;
     loading.value = true;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final menuId = filterMenuIdController.collectOptional();
@@ -112,7 +115,9 @@ class GossipMenuOptionGlobalListViewModel
       items.value = rows;
     } catch (error) {
       if (token != _refreshToken || isDisposed) return;
-      refreshError.value = FoxyExceptions.message(error);
+      final failure = FoxyExceptions.describe(error);
+      lastRefreshFailure = failure;
+      refreshError.value = FoxyTexts.chinese.resolve(failure);
     } finally {
       if (token == _refreshToken && !isDisposed) loading.value = false;
     }

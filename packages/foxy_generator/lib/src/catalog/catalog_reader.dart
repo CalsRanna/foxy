@@ -81,6 +81,7 @@ final class CatalogReader {
   }
 
   Future<CatalogSources> read({bool includeFilters = false}) async {
+    final defaults = await _readDefaults();
     final entities = await _collectEntities();
     final viewModels = await _collectViewModels(entities);
     final views = <String, CatalogView>{};
@@ -95,7 +96,7 @@ final class CatalogReader {
         final page = _pageClass(unit, 'DetailPage');
         if (page == null) continue;
         final name = page.namePart.typeName.lexeme;
-        final visitor = _DetailTabVisitor(asset.path);
+        final visitor = _DetailTabVisitor(asset.path, defaults);
         unit.accept(visitor);
         detailPages[name] = CatalogDetailPage(
           path: asset.path,
@@ -110,6 +111,7 @@ final class CatalogReader {
             asset.path,
             entities,
             includeFilters: includeFilters,
+            defaults: defaults,
           ),
         );
       }
@@ -280,6 +282,27 @@ final class CatalogReader {
     }
   }
 
+  // Keep the catalog syntax-only. Reading this asset through BuildStep also
+  // invalidates cached tab and filter labels when the base language changes.
+  Future<Map<String, String>> _readDefaults() async {
+    final asset = AssetId('foxy_core', 'lib/foxy_defaults.g.dart');
+    if (!await _buildStep.canRead(asset)) return {};
+    final unit = await parseAsset(asset);
+    final defaults = <String, String>{};
+    for (final type in unit.declarations.whereType<ClassDeclaration>()) {
+      if (type.namePart.typeName.lexeme != 'FoxyDefaults') continue;
+      for (final field in type.body.members.whereType<FieldDeclaration>()) {
+        for (final variable in field.fields.variables) {
+          final value = variable.initializer;
+          if (value is SimpleStringLiteral) {
+            defaults[variable.name.lexeme] = value.value;
+          }
+        }
+      }
+    }
+    return defaults;
+  }
+
   static String? _entityNameFromVm(String className) {
     // Handwritten global lists share the entity of the regular list.
     final base = stripSuffix(className, 'GlobalListViewModel');
@@ -360,6 +383,7 @@ final class CatalogReader {
     String path,
     Map<String, CatalogEntity> entities, {
     required bool includeFilters,
+    required Map<String, String> defaults,
   }) {
     Never invalid(String message) =>
         throw InvalidGenerationSourceError('$message in $path.');
@@ -403,7 +427,13 @@ final class CatalogReader {
       }
       for (final field in labels.fields) {
         final value = field.fieldExpression;
-        final label = value is StringLiteral ? value.stringValue : null;
+        final label = value is StringLiteral
+            ? value.stringValue
+            : value is PrefixedIdentifier &&
+                  value.prefix.name == 'FoxyDefaults' &&
+                  value.identifier.name.startsWith('filters')
+            ? defaults[value.identifier.name]
+            : null;
         if (field is! RecordLiteralNamedField ||
             label == null ||
             label.trim().isEmpty) {
@@ -430,7 +460,8 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
 
   final Map<String, ListLiteral> _localLists = {};
 
-  _DetailTabVisitor(this.path);
+  final Map<String, String> defaults;
+  _DetailTabVisitor(this.path, this.defaults);
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
@@ -460,6 +491,28 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
       _localLists[node.name.lexeme] = initializer;
     }
     super.visitVariableDeclaration(node);
+  }
+
+  String? _extractTextLabel(CollectionElement element) {
+    if (element is! Expression) return null;
+    final ArgumentList? args;
+    if (element is InstanceCreationExpression &&
+        element.constructorName.type.name.lexeme == 'Text') {
+      args = element.argumentList;
+    } else if (element is MethodInvocation &&
+        element.methodName.name == 'Text') {
+      args = element.argumentList;
+    } else {
+      return null;
+    }
+    final first = args.arguments.firstOrNull;
+    final source = first?.toSource();
+    if (source != null && source.startsWith('context.t.tabs.')) {
+      final key = source.substring('context.t.tabs.'.length);
+      if (key.isEmpty) return null;
+      return defaults['tabs${key[0].toUpperCase()}${key.substring(1)}'];
+    }
+    return first is SimpleStringLiteral ? first.value : null;
   }
 
   void _inspectInvocation(String name, ArgumentList argumentList) {
@@ -502,22 +555,6 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
     if (expression is ListLiteral) return expression;
     if (expression is SimpleIdentifier) return _localLists[expression.name];
     return null;
-  }
-
-  static String? _extractTextLabel(CollectionElement element) {
-    if (element is! Expression) return null;
-    final ArgumentList? args;
-    if (element is InstanceCreationExpression &&
-        element.constructorName.type.name.lexeme == 'Text') {
-      args = element.argumentList;
-    } else if (element is MethodInvocation &&
-        element.methodName.name == 'Text') {
-      args = element.argumentList;
-    } else {
-      return null;
-    }
-    final first = args.arguments.firstOrNull;
-    return first is SimpleStringLiteral ? first.value : null;
   }
 }
 

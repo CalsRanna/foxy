@@ -3,6 +3,7 @@ import 'package:analyzer/analysis_rule/rule_context.dart';
 import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:foxy_lint/src/table_layout.dart';
@@ -75,7 +76,17 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     final labels = collector.filterLabels;
     for (final (index, field) in labels.indexed) {
       final label = field.label;
-      final value = label is StringLiteral ? label.stringValue : null;
+      final element =
+          label is PrefixedIdentifier &&
+              label.prefix.name == 'FoxyDefaults' &&
+              label.identifier.name.startsWith('filters')
+          ? label.identifier.element
+          : null;
+      final value = label is StringLiteral
+          ? label.stringValue
+          : element is GetterElement
+          ? element.variable.computeConstantValue()?.toStringValue()
+          : null;
       if (index >= collector.filters.length ||
           value == null ||
           !_listFilterPattern.hasMatch(value)) {
@@ -94,7 +105,9 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       }
       if (index >= labels.length ||
           placeholderArg.argumentExpression.toSource() !=
-              labels[index].reference) {
+              (labels[index].label is PrefixedIdentifier
+                  ? 'context.t.metadata(${labels[index].reference})'
+                  : labels[index].reference)) {
         rule.reportAtNode(placeholderArg);
       }
     }

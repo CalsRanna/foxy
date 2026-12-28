@@ -13,6 +13,37 @@ void main() {
 
 @reflectiveTest
 class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
+  static const _localizedFilters = r'''
+abstract final class FoxyDefaults {
+  static const filtersEntry = '编号（entry）';
+  static const filtersName = '名称(name)';
+}
+class FoxyListModule<T extends Record> {
+  final T filters;
+  const FoxyListModule({required this.filters});
+}
+const _module = FoxyListModule(filters: (
+  entry: FoxyDefaults.filtersEntry,
+  name: FoxyDefaults.filtersName,
+));
+class FoxyListPageLayout {
+  FoxyListPageLayout({List<Object>? filters});
+}
+class FoxyStringInput {
+  FoxyStringInput({String? placeholder});
+}
+class Context {
+  Context get t => this;
+  String metadata(String label) => label;
+}
+Object build(Context context) => FoxyListPageLayout(
+  filters: [
+    FoxyStringInput(placeholder: context.t.metadata(_module.filters.entry)),
+    FoxyStringInput(placeholder: _module.filters.name),
+  ],
+);
+''';
+
   @override
   String get testFileName =>
       'feature/game_data/sample/page/sample/sample_list_page.dart';
@@ -92,6 +123,28 @@ Object build() => FoxyListPageLayout(
       lint(source.indexOf("'编号(entry)'"), "'编号(entry)'".length),
       lint(source.indexOf("'名称'"), "'名称'".length),
     ]);
+  }
+
+  void test_localizedFilters_checkConstantValueAndLookup() async {
+    const source = _localizedFilters;
+    const invalidLabel = 'FoxyDefaults.filtersName';
+    const rawPlaceholder = 'placeholder: _module.filters.name';
+    await assertDiagnostics(source, [
+      lint(source.indexOf(invalidLabel), invalidLabel.length),
+      lint(source.indexOf(rawPlaceholder), rawPlaceholder.length),
+    ]);
+  }
+
+  void test_localizedFilters_validMetadata_doesNotReport() async {
+    const rawPlaceholder = 'placeholder: _module.filters.name';
+    await assertNoDiagnostics(
+      _localizedFilters
+          .replaceFirst('名称(name)', '名称（name）')
+          .replaceFirst(
+            rawPlaceholder,
+            'placeholder: context.t.metadata(_module.filters.name)',
+          ),
+    );
   }
 
   void test_reorderedAndUnusedLabels_report() async {

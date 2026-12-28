@@ -10,7 +10,10 @@ import 'package:signals/signals.dart';
 /// columns.
 
 class ConditionDetailViewModel with FieldControllerMixin {
-  static const modeOptions = <int, String>{0: '普通类型', 1: '引用模板'};
+  static const modeOptions = <int, String>{
+    0: FoxyDefaults.metadataConditionDetailViewModelNormalType,
+    1: FoxyDefaults.metadataConditionDetailViewModelReferenceTemplates,
+  };
 
   final _repository = GetIt.instance.get<ConditionRepository>();
 

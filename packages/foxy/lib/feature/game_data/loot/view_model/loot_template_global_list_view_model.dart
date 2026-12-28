@@ -21,6 +21,7 @@ abstract class LootTemplateGlobalListViewModel<K extends Object, F, R>
   final total = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   @override
@@ -70,6 +71,7 @@ abstract class LootTemplateGlobalListViewModel<K extends Object, F, R>
     final token = ++_refreshToken;
     final currentPage = nextPage ?? page.value;
     loading.value = true;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final filter = _filter(
@@ -89,7 +91,9 @@ abstract class LootTemplateGlobalListViewModel<K extends Object, F, R>
       items.value = rows;
     } catch (error) {
       if (token != _refreshToken || isDisposed) return;
-      refreshError.value = FoxyExceptions.message(error);
+      final failure = FoxyExceptions.describe(error);
+      lastRefreshFailure = failure;
+      refreshError.value = FoxyTexts.chinese.resolve(failure);
     } finally {
       if (token == _refreshToken && !isDisposed) loading.value = false;
     }

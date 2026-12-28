@@ -25,6 +25,7 @@ mixin _PickpocketingLootTemplateLinkedListViewModelMixin
   final submitting = signal(false);
 
   final errorMessage = signal<String?>(null);
+  FoxyMessage? lastRefreshFailure;
   final refreshError = signal<String?>(null);
 
   late final entryController = registerController(IntFieldController());
@@ -312,6 +313,7 @@ mixin _PickpocketingLootTemplateLinkedListViewModelMixin
     final token = ++_refreshToken;
     loading.value = true;
     errorMessage.value = null;
+    lastRefreshFailure = null;
     refreshError.value = null;
     try {
       final count = await _repository.countPickpocketingLootTemplates(link);
@@ -331,7 +333,9 @@ mixin _PickpocketingLootTemplateLinkedListViewModelMixin
       selectedKey.value = null;
     } catch (error) {
       if (token == _refreshToken) {
-        errorMessage.value = FoxyExceptions.message(error);
+        final failure = FoxyExceptions.describe(error);
+        lastRefreshFailure = failure;
+        errorMessage.value = FoxyTexts.chinese.resolve(failure);
         refreshError.value = errorMessage.value;
         LoggerUtil.instance.e('Failed to refresh child table list: $error');
       }
