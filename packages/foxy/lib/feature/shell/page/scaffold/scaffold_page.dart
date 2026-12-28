@@ -21,6 +21,7 @@ import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/server_dir_reminder_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/setup_wizard_dialog.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
@@ -172,6 +173,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   final FoxyStateViewModel? _stateViewModel =
       GetIt.instance.isRegistered<FoxyStateViewModel>()
       ? GetIt.instance.get<FoxyStateViewModel>()
+      : null;
+  final DatabaseSessionViewModel? _sessionViewModel =
+      GetIt.instance.isRegistered<DatabaseSessionViewModel>()
+      ? GetIt.instance.get<DatabaseSessionViewModel>()
       : null;
   final GlobalKey _sidebarStackKey = GlobalKey();
   final GlobalKey _topMenuViewportKey = GlobalKey();
@@ -329,6 +334,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
   Widget _buildBreadcrumb() {
     final colors = FoxyTheme.colorsOf(context);
+    final worldDatabase = _sessionViewModel?.worldDatabase.value;
     final nodes = routerFacade.path.value;
     var children = <Widget>[];
     for (var i = 0; i < nodes.length; i++) {
@@ -385,6 +391,8 @@ class _ScaffoldPageState extends State<ScaffoldPage>
               ),
             ),
             if (FoxyBuild.isNightly) const FoxyBadge.neutral('Nightly'),
+            if (worldDatabase case final name? when name.isNotEmpty)
+              FoxyBadge.tinted(name, color: colors.primary),
             _QuickJumpTrigger(onPressed: _showQuickJumpDialog),
             const WindowButton(),
           ],

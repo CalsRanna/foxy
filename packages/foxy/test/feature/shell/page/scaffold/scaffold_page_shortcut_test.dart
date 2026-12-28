@@ -42,7 +42,9 @@ import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/scaffold_page.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
+import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -980,6 +982,61 @@ void main() {
       }
     },
   );
+
+  testWidgets('The top bar shows the connected world database', (tester) async {
+    GetIt.instance.registerSingleton(FoxyStateViewModel());
+    final session = DatabaseSessionViewModel();
+    GetIt.instance.registerSingleton(session);
+
+    await pumpApp(tester);
+    expect(find.text('acore_world'), findsNothing);
+
+    session.worldDatabase.value = 'acore_world';
+    await tester.pumpAndSettle();
+
+    expect(find.text('acore_world'), findsOneWidget);
+    final badge = tester.widget<FoxyBadge>(find.byType(FoxyBadge));
+    expect(badge.label, 'acore_world');
+  });
+
+  testWidgets('The database chip follows the dark theme', (tester) async {
+    GetIt.instance.registerSingleton(FoxyStateViewModel());
+    final session = DatabaseSessionViewModel();
+    GetIt.instance.registerSingleton(session);
+    session.worldDatabase.value = 'acore_world';
+
+    final darkTheme = FoxyTheme.dark(preset: FoxyThemePreset.foxy);
+    final expected = FoxyTheme.colorsFor(FoxyThemePreset.foxy, Brightness.dark);
+
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ShadApp.router(
+        routerConfig: router.config(),
+        theme: FoxyTheme.light(preset: FoxyThemePreset.foxy),
+        darkTheme: darkTheme,
+        themeMode: ThemeMode.dark,
+        builder: (context, child) => ShadTheme(
+          data: darkTheme,
+          child: Theme(
+            data: FoxyTheme.buildMaterialTheme(
+              darkTheme,
+              preset: FoxyThemePreset.foxy,
+            ),
+            child: child ?? const SizedBox.shrink(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final badge = tester.widget<FoxyBadge>(find.byType(FoxyBadge));
+    expect(badge.label, 'acore_world');
+    expect(badge.color, expected.primary);
+  });
 
   testWidgets(
     'Nested AutoRouter uses dark theme background before initial child mounts',

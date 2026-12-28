@@ -7,17 +7,22 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
+import 'package:signals/signals.dart';
 
 /// Coordinates state tied to the active database connection.
 final class DatabaseSessionViewModel {
   final _appState = GetIt.instance.get<FoxyStateViewModel>();
   final _dataSync = GetIt.instance.get<DataSyncStateViewModel>();
 
+  /// Name of the connected world database, shown in the top bar.
+  final worldDatabase = signal<String?>(null);
+
   bool get canDisconnect => !_dataSync.isRunning;
 
   MysqlConfig? get config => Database.instance.config;
 
   void applyBootstrap(BootstrapApplicationResult result) {
+    worldDatabase.value = Database.instance.config?.database;
     _appState.setLocaleSettings(
       hasLocaleTables: result.hasLocaleTables,
       localeEnabled: result.localeEnabled,
@@ -36,6 +41,7 @@ final class DatabaseSessionViewModel {
       getIt.get<IntegrityCheckViewModel>().cancelScan();
     }
     await Database.instance.close();
+    worldDatabase.value = null;
 
     // Drop connection-specific state without constructing unused services.
     await getIt.resetLazySingleton<IntegrityCheckViewModel>();
