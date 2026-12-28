@@ -24,6 +24,10 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int spellId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '学习费用',
+    description: '向训练师学习该法术所需的费用，单位为铜币（1 金 = 10000 铜）。',
+  )
   @FoxyFullField('MoneyCost')
   final int moneyCost;
 

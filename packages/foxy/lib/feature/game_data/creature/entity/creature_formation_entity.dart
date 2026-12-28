@@ -21,9 +21,14 @@ class CreatureFormationEntity with _CreatureFormationEntityMixin {
   @FoxyFullField('memberGUID', key: true)
   final int memberGuid;
 
+  @FoxyFieldMeaning.number('跟随距离', description: '编队成员与队长之间保持的距离，单位为码。')
   @FoxyFullField('dist')
   final double dist;
 
+  @FoxyFieldMeaning.number(
+    '编队角度',
+    description: '成员相对队长正前方的偏转角度，单位为角度（0–360°，0 为正前方，180 为正后方）。',
+  )
   @FoxyFullField('angle')
   final double angle;
 
@@ -31,9 +36,19 @@ class CreatureFormationEntity with _CreatureFormationEntityMixin {
   @FoxyFullField('groupAI')
   final int groupAI;
 
+  @FoxyFieldMeaning.number(
+    '起始路径点',
+    specialValues: {0: '全程保持编队'},
+    description: '队长巡逻到达该路径点号时开始跟随编队；与结束路径点同为 0 表示全程保持编队。',
+  )
   @FoxyFullField('point_1')
   final int point1;
 
+  @FoxyFieldMeaning.number(
+    '结束路径点',
+    specialValues: {0: '全程保持编队'},
+    description: '队长巡逻到达该路径点号时解除编队跟随；填 0 表示不限制结束点。',
+  )
   @FoxyFullField('point_2')
   final int point2;
 

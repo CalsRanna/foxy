@@ -11,6 +11,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.enumValues(
     '来源类型（负数表示引用条件模板）',
     values: ConditionSourceTypes.conditionSourceTypeOptions,
+    description: '条件生效的目标来源类型；填负数表示引用可复用的条件模板。',
   )
   @FoxyFullField('SourceTypeOrReferenceId', key: true)
   final int sourceTypeOrReferenceId;
@@ -38,6 +39,11 @@ class ConditionEntity with _ConditionEntityMixin {
   final int sourceId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '或条件组',
+    description:
+        '逻辑分组编号；同一 ElseGroup 内的多条条件为「且（AND）」关系，不同 ElseGroup 之间为「或（OR）」关系。',
+  )
   @FoxyFullField('ElseGroup', key: true)
   final int elseGroup;
 
@@ -45,6 +51,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.enumValues(
     '条件类型（负数表示引用其他条件）',
     values: ConditionTypes.conditionTypeOptions,
+    description: '具体判断的条件类型；填负数表示复用另一组条件模板。',
   )
   @FoxyFullField('ConditionTypeOrReference', key: true)
   final int conditionTypeOrReference;
@@ -87,6 +94,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.enumValues(
     '否定条件',
     values: ConditionValueConfig.conditionBooleanOptions,
+    description: '勾选后对条件判断结果取反（原本不满足时才视为通过）。',
   )
   @FoxyFullField('NegativeCondition')
   final int negativeCondition;
@@ -105,6 +113,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFullField('ErrorTextId')
   final int errorTextId;
 
+  @FoxyFieldMeaning.text('脚本名称', description: '绑定服务端 C++ 自定义条件脚本名称；常规条件留空即可。')
   @FoxyFullField('ScriptName')
   final String scriptName;
 

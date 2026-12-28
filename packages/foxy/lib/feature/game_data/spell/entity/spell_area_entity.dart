@@ -39,12 +39,17 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
     negativeMeaning: '要求没有该光环',
     table: 'foxy.dbc_spell',
     column: 'ID',
+    description: '正数表示玩家必须拥有该光环才生效，负数表示玩家不能拥有该光环，填 0 表示不限制。',
   )
   @FoxyFullField('aura_spell', key: true)
   final int auraSpell;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.flags('种族掩码', flags: ItemFlags.allowableRaceOptions)
+  @FoxyFieldMeaning.flags(
+    '种族掩码',
+    flags: ItemFlags.allowableRaceOptions,
+    description: '允许生效的种族位掩码；填 0 表示所有种族均生效。',
+  )
   @FoxyFullField('racemask', key: true)
   final int racemask;
 
@@ -53,7 +58,11 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
   @FoxyFullField('gender', key: true)
   final int gender;
 
-  @FoxyFieldMeaning.enumValues('自动施放', values: CreatureEnums.booleanOptions)
+  @FoxyFieldMeaning.enumValues(
+    '自动施放',
+    values: CreatureEnums.booleanOptions,
+    description: '启用后进入该区域并满足条件时自动施加光环，离开区域自动移除；关闭时仅作为允许手动施放的条件。',
+  )
   @FoxyFullField('autocast')
   final int autocast;
 

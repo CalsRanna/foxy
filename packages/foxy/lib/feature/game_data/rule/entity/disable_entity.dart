@@ -31,10 +31,18 @@ class DisableEntity with _DisableEntityMixin {
   final int flags;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '参数 0',
+    description: '附加限制参数 0（逗号分隔）；按禁用类型含义不同，例如地图禁用的难度掩码或法术禁用的地图列表。',
+  )
   @FoxyFullField('params_0')
   final String params0;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '参数 1',
+    description: '附加限制参数 1（逗号分隔）；例如法术禁用时的限定区域（Area）列表。',
+  )
   @FoxyFullField('params_1')
   final String params1;
 

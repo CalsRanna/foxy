@@ -124,6 +124,7 @@ class CreatureTextView extends StatelessWidget {
           children: [
             FoxyFormItem(
               label: '台词文本',
+              fieldKey: 'Text',
               child: SignalBuilder(
                 builder: (_) {
                   final key = viewModel.persistedKey.value;

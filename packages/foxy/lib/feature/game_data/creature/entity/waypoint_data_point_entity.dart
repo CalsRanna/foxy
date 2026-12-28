@@ -29,13 +29,26 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
 
   /// Stored as nullable `float` in MySQL; empty string maps to SQL `NULL`
   /// (leaves creature orientation unchanged on arrival).
+  @FoxyFieldMeaning.text(
+    '朝向',
+    description: '到达路径点后的面朝弧度（0–6.283）；留空（SQL NULL）表示保持到达时的朝向不变。',
+  )
   @FoxyFullField('orientation')
   final String orientation;
 
+  @FoxyFieldMeaning.number(
+    '移动速度',
+    description: '自定义移动速度（单位码/秒）；填 0 表示沿用生物模板默认移动速度。',
+  )
   @FoxyFullField('velocity')
   final double velocity;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '停留时间',
+    specialValues: {0: '到达后不停留'},
+    description: '生物到达该路径点后停留等待的时间，单位为毫秒（例如 5000 表示停留 5 秒）。',
+  )
   @FoxyFullField('delay')
   final int delay;
 
@@ -55,6 +68,10 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
   @FoxyFullField('action')
   final int action;
 
+  @FoxyFieldMeaning.number(
+    '动作触发概率',
+    description: '到达路径点时执行 waypoint_scripts 动作的触发概率百分比（0–100）。',
+  )
   @FoxyFullField('action_chance')
   final int actionChance;
 

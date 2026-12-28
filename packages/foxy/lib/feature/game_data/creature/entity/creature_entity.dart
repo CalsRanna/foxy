@@ -38,13 +38,24 @@ class CreatureEntity with _CreatureEntityMixin {
   @FoxyFieldMeaning.flags(
     '刷新难度',
     flags: ConditionValueConfig.conditionSpawnMaskFlags,
+    description: '控制该刷新点在哪些副本难度下出现（按位叠加，如 1 为普通/10人普通，2 为英雄/25人普通）。',
   )
   @FoxyFullField('spawnMask')
   final int spawnMask;
 
+  @FoxyFieldMeaning.number(
+    '位面掩码',
+    specialValues: {1: '默认主位面', 65535: '所有位面可见'},
+    description: '生物所处的位面掩码（按位叠加）；常规世界填 1，所有位面均可见填 65535。',
+  )
   @FoxyFullField('phaseMask')
   final int phaseMask;
 
+  @FoxyFieldMeaning.number(
+    '装备模板',
+    specialValues: {-1: '随机选一套装备模板', 0: '不装备武器'},
+    description: '引用 creature_equip_template 的装备套组编号；-1 随机选择，0 表示不装备武器。',
+  )
   @FoxyFullField('equipment_id')
   final int equipmentId;
 
@@ -60,22 +71,41 @@ class CreatureEntity with _CreatureEntityMixin {
   @FoxyFullField('position_z')
   final double positionZ;
 
+  @FoxyFieldMeaning.number(
+    '朝向',
+    description: '出生面朝方向，单位为弧度（0–6.283，0 为正北，π/2 约 1.57 为正西，逆时针递增）。',
+  )
   @FoxyFullField('orientation')
   final double orientation;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number('刷新时间', description: '被击杀后重新刷新的等待时间，单位为秒。')
   @FoxyFullField('spawntimesecs')
   final int spawnTimeSecs;
 
+  @FoxyFieldMeaning.number(
+    '漫游半径',
+    description: '随机移动时的最大巡逻半径，单位为码；需将移动方式设为随机移动（1）才会生效。',
+  )
   @FoxyFullField('wander_distance')
   final double wanderDistance;
 
   @FoxyFullField('currentwaypoint')
   final int currentWaypoint;
 
+  @FoxyFieldMeaning.number(
+    '当前生命',
+    specialValues: {0: '出生时自动满血'},
+    description: '出生时的初始生命值；填 0 表示按模板上限自动满血出生。',
+  )
   @FoxyFullField('curhealth')
   final int curHealth;
 
+  @FoxyFieldMeaning.number(
+    '当前法力',
+    specialValues: {0: '出生时自动满蓝'},
+    description: '出生时的初始法力值；填 0 表示按模板上限自动满蓝出生。',
+  )
   @FoxyFullField('curmana')
   final int curMana;
 

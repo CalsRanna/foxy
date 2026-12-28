@@ -23,6 +23,10 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '发言文本',
+    description: 'NPC 发言正文；支持 \$N（目标名称）、\$C（职业）、\$R（种族）、\$G男:女; 等占位符。',
+  )
   @FoxyFullField('Text')
   final String text;
 
@@ -40,6 +44,10 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
   final int language;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '触发概率',
+    description: '同一 GroupID 下多条文本被随机抽中的概率或权重（0–100）。',
+  )
   @FoxyFullField('Probability')
   final double probability;
 
@@ -47,6 +55,10 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
   @FoxyFullField('Emote')
   final int emote;
 
+  @FoxyFieldMeaning.number(
+    '持续时长',
+    description: '发言结束后延迟触发后续脚本事件（如 SmartAI 的 TEXT_OVER）的时间，单位为毫秒。',
+  )
   @FoxyFullField('Duration')
   final int duration;
 

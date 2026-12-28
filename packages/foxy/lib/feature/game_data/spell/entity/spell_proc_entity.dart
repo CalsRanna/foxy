@@ -13,6 +13,7 @@ class SpellProcEntity with _SpellProcEntityMixin {
     negativeMeaning: '以首级法术为基础应用到所有等级',
     table: 'foxy.dbc_spell',
     column: 'ID',
+    description: '正数仅覆盖单个法术等级；负数填首级法术编号，表示对该法术链全部等级生效。',
   )
   @FoxyFullField('SpellId', key: true)
   final int spellId;
@@ -68,18 +69,36 @@ class SpellProcEntity with _SpellProcEntityMixin {
   final int disableEffectsMask;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '每分钟触发次数',
+    description: '每分钟期望触发次数（PPM）；大于 0 时优先按 PPM 计算，填 0 则使用 Chance 或 DBC 默认值。',
+  )
   @FoxyFullField('ProcsPerMinute')
   final double procsPerMinute;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '触发几率',
+    description: '覆盖触发百分比（0–100）；填 0 表示沿用法术 DBC 中的 ProcChance。',
+  )
   @FoxyFullField('Chance')
   final double chance;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '内置冷却',
+    specialValues: {0: '无内置冷却'},
+    description: '两次触发之间的最小间隔（ICD），单位为毫秒（例如 45000 表示 45 秒）。',
+  )
   @FoxyFullField('Cooldown')
   final int cooldown;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '触发次数',
+    specialValues: {0: '沿用 DBC 设置'},
+    description: '覆盖光环可触发的总次数；填 0 表示沿用法术 DBC 中的 ProcCharges。',
+  )
   @FoxyFullField('Charges')
   final int charges;
 

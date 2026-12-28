@@ -16,6 +16,7 @@ class SpellLinkedSpellEntity with _SpellLinkedSpellEntityMixin {
     negativeMeaning: '移除光环时触发（类型 0）',
     table: 'foxy.dbc_spell',
     column: 'ID',
+    description: '触发联动效果的源法术；正数表示施放/命中时触发，负数（类型 0）表示该光环被移除时触发。',
   )
   @FoxyFullField('spell_trigger', key: true)
   final int spellTrigger;
@@ -26,6 +27,7 @@ class SpellLinkedSpellEntity with _SpellLinkedSpellEntityMixin {
     negativeMeaning: '类型 2 表示免疫该法术，其他生效类型移除该法术的光环',
     table: 'foxy.dbc_spell',
     column: 'ID',
+    description: '联动产生的目标法术；正数表示额外施放该法术，负数表示移除对应光环（关联类型为 2 时表示免疫）。',
   )
   @FoxyFullField('spell_effect', key: true)
   final int spellEffect;

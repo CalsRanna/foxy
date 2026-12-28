@@ -17,10 +17,19 @@ class SpellEnchantProcDataEntity with _SpellEnchantProcDataEntityMixin {
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '自定义触发几率',
+    specialValues: {0: '使用 PPM 或默认几率'},
+    description: '固定触发百分比（0–100）；填 0 时优先使用 PPMChance 或核心默认几率。',
+  )
   @FoxyFullField('customChance')
   final int customChance;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '每分钟触发率',
+    description: '每分钟期望触发次数（PPM），按武器攻速自动换算单次触发率。',
+  )
   @FoxyFullField('PPMChance')
   final double ppmChance;
 

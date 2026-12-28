@@ -169,6 +169,7 @@ abstract final class GameDataFieldSemantics {
           105: '排队随机副本',
           106: '单位战斗中',
         },
+        description: '具体判断的条件类型；填负数表示复用另一组条件模板。',
       ),
       'ConditionValue1': ColumnSemantics.conditional(
         label: '条件参数 1',
@@ -184,6 +185,11 @@ abstract final class GameDataFieldSemantics {
         label: '条件参数 3',
         dependsOn: ['ConditionTypeOrReference'],
         branches: ConditionFieldSemantics.value3,
+      ),
+      'ElseGroup': ColumnSemantics.number(
+        label: '或条件组',
+        description:
+            '逻辑分组编号；同一 ElseGroup 内的多条条件为「且（AND）」关系，不同 ElseGroup 之间为「或（OR）」关系。',
       ),
       'ErrorTextId': ColumnSemantics.enumValues(
         label: '自定义错误',
@@ -486,6 +492,11 @@ abstract final class GameDataFieldSemantics {
       'NegativeCondition': ColumnSemantics.enumValues(
         label: '否定条件',
         values: {0: '否', 1: '是'},
+        description: '勾选后对条件判断结果取反（原本不满足时才视为通过）。',
+      ),
+      'ScriptName': ColumnSemantics.text(
+        label: '脚本名称',
+        description: '绑定服务端 C++ 自定义条件脚本名称；常规条件留空即可。',
       ),
       'SourceEntry': ColumnSemantics.conditional(
         label: '来源条目',
@@ -528,6 +539,7 @@ abstract final class GameDataFieldSemantics {
           29: '生物重生',
           30: '对象可见性',
         },
+        description: '条件生效的目标来源类型；填负数表示引用可复用的条件模板。',
       ),
     },
     'creature': {
@@ -543,6 +555,16 @@ abstract final class GameDataFieldSemantics {
         label: '子区域',
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
+      'curhealth': ColumnSemantics.number(
+        label: '当前生命',
+        specialValues: {0: '出生时自动满血'},
+        description: '出生时的初始生命值；填 0 表示按模板上限自动满血出生。',
+      ),
+      'curmana': ColumnSemantics.number(
+        label: '当前法力',
+        specialValues: {0: '出生时自动满蓝'},
+        description: '出生时的初始法力值；填 0 表示按模板上限自动满蓝出生。',
+      ),
       'dynamicflags': ColumnSemantics.flags(
         label: '动态标志',
         flags: [
@@ -555,6 +577,11 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 64, label: '招募好友'),
           ColumnFlag(value: 128, label: '被全部仇恨列表标记'),
         ],
+      ),
+      'equipment_id': ColumnSemantics.number(
+        label: '装备模板',
+        specialValues: {-1: '随机选一套装备模板', 0: '不装备武器'},
+        description: '引用 creature_equip_template 的装备套组编号；-1 随机选择，0 表示不装备武器。',
       ),
       'id': ColumnSemantics.reference(
         label: '生物模板',
@@ -596,6 +623,15 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 67108864, label: '邮箱'),
         ],
       ),
+      'orientation': ColumnSemantics.number(
+        label: '朝向',
+        description: '出生面朝方向，单位为弧度（0–6.283，0 为正北，π/2 约 1.57 为正西，逆时针递增）。',
+      ),
+      'phaseMask': ColumnSemantics.number(
+        label: '位面掩码',
+        specialValues: {1: '默认主位面', 65535: '所有位面可见'},
+        description: '生物所处的位面掩码（按位叠加）；常规世界填 1，所有位面均可见填 65535。',
+      ),
       'spawnMask': ColumnSemantics.flags(
         label: '刷新难度',
         flags: [
@@ -604,6 +640,11 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 4, label: '10人英雄'),
           ColumnFlag(value: 8, label: '25人英雄'),
         ],
+        description: '控制该刷新点在哪些副本难度下出现（按位叠加，如 1 为普通/10人普通，2 为英雄/25人普通）。',
+      ),
+      'spawntimesecs': ColumnSemantics.number(
+        label: '刷新时间',
+        description: '被击杀后重新刷新的等待时间，单位为秒。',
       ),
       'unit_flags': ColumnSemantics.flags(
         label: '单位标志',
@@ -641,6 +682,10 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 1073741824, label: '收起武器'),
           ColumnFlag(value: 2147483648, label: '免疫伤害'),
         ],
+      ),
+      'wander_distance': ColumnSemantics.number(
+        label: '漫游半径',
+        description: '随机移动时的最大巡逻半径，单位为码；需将移动方式设为随机移动（1）才会生效。',
       ),
       'zoneId': ColumnSemantics.reference(
         label: '区域',
@@ -701,6 +746,14 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'creature_formations': {
+      'angle': ColumnSemantics.number(
+        label: '编队角度',
+        description: '成员相对队长正前方的偏转角度，单位为角度（0–360°，0 为正前方，180 为正后方）。',
+      ),
+      'dist': ColumnSemantics.number(
+        label: '跟随距离',
+        description: '编队成员与队长之间保持的距离，单位为码。',
+      ),
       'groupAI': ColumnSemantics.flags(
         label: '编队行为',
         flags: [
@@ -720,6 +773,16 @@ abstract final class GameDataFieldSemantics {
       'memberGUID': ColumnSemantics.reference(
         label: '成员实例',
         reference: ColumnReference(table: 'creature', column: 'guid'),
+      ),
+      'point_1': ColumnSemantics.number(
+        label: '起始路径点',
+        specialValues: {0: '全程保持编队'},
+        description: '队长巡逻到达该路径点号时开始跟随编队；与结束路径点同为 0 表示全程保持编队。',
+      ),
+      'point_2': ColumnSemantics.number(
+        label: '结束路径点',
+        specialValues: {0: '全程保持编队'},
+        description: '队长巡逻到达该路径点号时解除编队跟随；填 0 表示不限制结束点。',
       ),
     },
     'creature_immunities': {
@@ -1287,6 +1350,15 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'creature_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -1303,10 +1375,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -1314,6 +1396,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'creature_model_info': {
@@ -1367,10 +1450,12 @@ abstract final class GameDataFieldSemantics {
       'IsTeamAward1': ColumnSemantics.enumValues(
         label: '包括声望组 1',
         values: {0: '否', 1: '是'},
+        description: '勾选后同时向该阵营所属整个阵营组（如联盟/部落主城组）分配声望。',
       ),
       'IsTeamAward2': ColumnSemantics.enumValues(
         label: '包括声望组 2',
         values: {0: '否', 1: '是'},
+        description: '勾选后同时向该阵营所属整个阵营组分配声望。',
       ),
       'MaxStanding1': ColumnSemantics.enumValues(
         label: '最高声望 1',
@@ -1384,6 +1469,7 @@ abstract final class GameDataFieldSemantics {
           6: '崇敬',
           7: '崇拜',
         },
+        description: '击杀该生物可获取声望的上限等级；玩家达到更高级别后不再从此生物获得阵营 1 声望。',
       ),
       'MaxStanding2': ColumnSemantics.enumValues(
         label: '最高声望 2',
@@ -1397,6 +1483,7 @@ abstract final class GameDataFieldSemantics {
           6: '崇敬',
           7: '崇拜',
         },
+        description: '击杀该生物可获取声望的上限等级；玩家达到更高级别后不再从此生物获得阵营 2 声望。',
       ),
       'RewOnKillRepFaction1': ColumnSemantics.reference(
         label: '阵营1',
@@ -1409,6 +1496,7 @@ abstract final class GameDataFieldSemantics {
       'TeamDependent': ColumnSemantics.enumValues(
         label: '区分阵营',
         values: {0: '否', 1: '是'},
+        description: '启用后联盟玩家仅结算阵营 1、部落玩家仅结算阵营 2；关闭时双方都会同时结算两栏声望。',
       ),
       'creature_id': ColumnSemantics.reference(
         label: '生物',
@@ -1977,6 +2065,10 @@ abstract final class GameDataFieldSemantics {
         label: '生物',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
+      'Duration': ColumnSemantics.number(
+        label: '持续时长',
+        description: '发言结束后延迟触发后续脚本事件（如 SmartAI 的 TEXT_OVER）的时间，单位为毫秒。',
+      ),
       'Emote': ColumnSemantics.reference(
         label: '表情',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
@@ -2003,6 +2095,14 @@ abstract final class GameDataFieldSemantics {
           37: '侏儒二进制语',
           38: '地精二进制语',
         },
+      ),
+      'Probability': ColumnSemantics.number(
+        label: '触发概率',
+        description: '同一 GroupID 下多条文本被随机抽中的概率或权重（0–100）。',
+      ),
+      'Text': ColumnSemantics.text(
+        label: '发言文本',
+        description: 'NPC 发言正文；支持 \$N（目标名称）、\$C（职业）、\$R（种族）、\$G男:女; 等占位符。',
       ),
       'TextRange': ColumnSemantics.enumValues(
         label: '范围',
@@ -2032,6 +2132,14 @@ abstract final class GameDataFieldSemantics {
         dependsOn: ['sourceType'],
         branches: DisableFieldSemantics.flags,
       ),
+      'params_0': ColumnSemantics.text(
+        label: '参数 0',
+        description: '附加限制参数 0（逗号分隔）；按禁用类型含义不同，例如地图禁用的难度掩码或法术禁用的地图列表。',
+      ),
+      'params_1': ColumnSemantics.text(
+        label: '参数 1',
+        description: '附加限制参数 1（逗号分隔）；例如法术禁用时的限定区域（Area）列表。',
+      ),
       'sourceType': ColumnSemantics.enumValues(
         label: '禁用类型',
         values: {
@@ -2050,6 +2158,15 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'disenchant_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -2066,10 +2183,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -2077,6 +2204,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'dungeon_access_requirements': {
@@ -2116,9 +2244,18 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'fishing_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
       'Entry': ColumnSemantics.reference(
         label: '区域',
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
       ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
@@ -2136,10 +2273,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -2147,6 +2294,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'foxy.dbc_achievement': {
@@ -7989,6 +8137,37 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
+    'foxy.dbc_spell_cast_times': {
+      'Base': ColumnSemantics.number(
+        label: '基础施法时间',
+        specialValues: {0: '瞬发'},
+        description: '基础施法时长，单位为毫秒（例如 1500 表示 1.5 秒）；填 0 表示瞬发。',
+      ),
+      'Minimum': ColumnSemantics.number(
+        label: '最短施法时间',
+        description: '施法时间随等级缩短后的下限，单位为毫秒。',
+      ),
+      'PerLevel': ColumnSemantics.number(
+        label: '每级变化量',
+        description: '施法者每升 1 级对施法时间的增减量，单位为毫秒（通常为负数以缩短施法时间）。',
+      ),
+    },
+    'foxy.dbc_spell_duration': {
+      'Duration': ColumnSemantics.number(
+        label: '基础持续时间',
+        specialValues: {-1: '永久持续'},
+        description: '光环或效果的基础持续时长，单位为毫秒（例如 60000 表示 1 分钟）；填 -1 表示永久持续。',
+      ),
+      'DurationPerLevel': ColumnSemantics.number(
+        label: '每级增加时长',
+        description: '施法者每升 1 级额外增加的持续时长，单位为毫秒。',
+      ),
+      'MaxDuration': ColumnSemantics.number(
+        label: '最长持续时间',
+        specialValues: {-1: '永久持续'},
+        description: '随等级成长后的最大持续时间上限，单位为毫秒；填 -1 表示永久。',
+      ),
+    },
     'foxy.dbc_spell_item_enchantment': {
       'Condition_ID': ColumnSemantics.reference(
         label: '附魔条件',
@@ -8433,6 +8612,15 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gameobject_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -8449,10 +8637,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -8460,6 +8658,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'gameobject_questender': {
@@ -8832,9 +9031,18 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'item_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
       'Entry': ColumnSemantics.reference(
         label: '开启物品',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
       ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
@@ -8852,10 +9060,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -8863,6 +9081,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'item_template': {
@@ -10096,6 +10315,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'mail_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
       'Entry': ColumnSemantics.reference(
         label: '邮件模板',
         reference: ColumnReference(
@@ -10103,6 +10326,11 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
         ),
       ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -10119,10 +10347,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -10130,13 +10368,23 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'milling_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
       'Entry': ColumnSemantics.reference(
         label: '研磨物品',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -10153,10 +10401,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -10164,6 +10422,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'npc_text': {
@@ -10488,10 +10747,25 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
         ),
       ),
+      'incrtime': ColumnSemantics.number(
+        label: '补货间隔',
+        description: '限量商品补充 1 次库存的间隔时间，单位为秒；仅在限量库存（maxcount > 0）时生效。',
+      ),
       'item': ColumnSemantics.conditional(
         label: '物品或商品列表',
         dependsOn: ['item'],
         branches: NpcVendorFieldSemantics.item,
+        description: '正数为直接出售的物品编号（item_template.entry），负数为引用的共享商品列表编号。',
+      ),
+      'maxcount': ColumnSemantics.number(
+        label: '限量库存',
+        specialValues: {0: '无限供应'},
+        description: '商人最多可库存的限量件数；填 0 表示无限供应，大于 0 时需配合补货间隔（incrtime）刷新库存。',
+      ),
+      'slot': ColumnSemantics.number(
+        label: '显示槽位',
+        specialValues: {0: '自动排列'},
+        description: '商品在商人购买界面中的显示排序位置；填 0 由服务端自动排序。',
       ),
     },
     'page_text': {
@@ -10501,6 +10775,15 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'pickpocketing_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -10517,10 +10800,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -10528,6 +10821,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'playercreateinfo': {
@@ -10798,9 +11092,18 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'prospecting_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
       'Entry': ColumnSemantics.reference(
         label: '选矿物品',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
       ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
@@ -10818,10 +11121,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -10829,6 +11142,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'quest_details': {
@@ -11233,18 +11547,31 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 256, label: '术士'),
           ColumnFlag(value: 1024, label: '德鲁伊'),
         ],
+        description: '允许接取该任务的职业位掩码；填 0 表示所有职业均可接取。',
       ),
       'BreadcrumbForQuestId': ColumnSemantics.reference(
         label: '引导任务',
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
+        description: '引导任务指向的目标主任务；当玩家已接取或完成目标任务后，本引导任务将无法再接取。',
+      ),
+      'ExclusiveGroup': ColumnSemantics.number(
+        label: '互斥分组',
+        specialValues: {0: '不参与互斥分组'},
+        description: '互斥或联动任务组编号；正数表示同组互斥（完成任一则其余不可接），负数表示同组全部完成后才能解锁后续任务。',
       ),
       'ID': ColumnSemantics.reference(
         label: '任务',
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
+      'MaxLevel': ColumnSemantics.number(
+        label: '最高等级',
+        specialValues: {0: '不限最高等级'},
+        description: '允许接取该任务的最高等级；超过该等级后无法接取，填 0 表示不限制。',
+      ),
       'NextQuestID': ColumnSemantics.reference(
         label: '后续任务',
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
+        description: '后续任务编号；正数表示交任务后自动弹出该后续任务，负数表示接取本任务后即可同步接取。',
       ),
       'PrevQuestID': ColumnSemantics.reference(
         label: '前置任务',
@@ -11253,18 +11580,35 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
           negativeMeaning: '要求前置任务已接取',
         ),
+        description: '前置任务编号；正数表示必须已完成该任务，负数表示必须正在进行该任务。',
+      ),
+      'ProvidedItemCount': ColumnSemantics.number(
+        label: '发放物品数量',
+        description: '接取任务时自动发放起始物品（StartItem）的数量；填 0 时默认发放 1 个。',
       ),
       'RequiredMaxRepFaction': ColumnSemantics.reference(
         label: '最高声望阵营',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
+      'RequiredMaxRepValue': ColumnSemantics.number(
+        label: '最高声望值',
+        description: '接取任务允许的最高声望点数上限；达到或超过后不可再接取。',
+      ),
       'RequiredMinRepFaction': ColumnSemantics.reference(
         label: '最低声望阵营',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
+      'RequiredMinRepValue': ColumnSemantics.number(
+        label: '最低声望值',
+        description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
+      ),
       'RequiredSkillID': ColumnSemantics.reference(
         label: '需求技能线',
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
+      ),
+      'RewardMailDelay': ColumnSemantics.number(
+        label: '邮件延迟',
+        description: '完成任务后延迟发送奖励邮件的时间，单位为秒。',
       ),
       'RewardMailTemplateID': ColumnSemantics.reference(
         label: '奖励邮件模板',
@@ -11293,6 +11637,15 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'reference_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -11309,10 +11662,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -11320,9 +11683,19 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'skinning_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -11339,10 +11712,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -11350,6 +11733,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'smart_scripts': {
@@ -11562,6 +11946,11 @@ abstract final class GameDataFieldSemantics {
         label: '脚本宿主实体',
         dependsOn: ['source_type', 'entryorguid'],
         branches: SmartScriptFieldSemantics.entryOrGuid,
+        description: '脚本挂载目标；正数为模板 entry（影响全部同模板实例），负数为单个刷怪或物体实例的 guid。',
+      ),
+      'event_chance': ColumnSemantics.number(
+        label: '触发概率',
+        description: '满足事件条件时的触发概率百分比（0–100）；填 100 表示每次必触发。',
       ),
       'event_flags': ColumnSemantics.flags(
         label: '事件标志',
@@ -11624,6 +12013,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 1024, label: 'Phase 11'),
           ColumnFlag(value: 2048, label: 'Phase 12'),
         ],
+        description: '事件生效的阶段掩码；填 0 表示在所有阶段均生效，非 0 时仅在对应阶段触发。',
       ),
       'event_type': ColumnSemantics.enumValues(
         label: '事件类型',
@@ -11719,6 +12109,11 @@ abstract final class GameDataFieldSemantics {
           110: '目标在近战范围内（IS_IN_MELEE_RANGE）',
         },
       ),
+      'link': ColumnSemantics.number(
+        label: '关联后续脚本',
+        specialValues: {0: '不串联后续脚本'},
+        description: '当前事件触发后紧接着执行的下一条脚本 id；被串联的脚本需将事件类型设为 LINK（61）。',
+      ),
       'source_type': ColumnSemantics.enumValues(
         label: '脚本来源类型',
         values: {
@@ -11727,6 +12122,10 @@ abstract final class GameDataFieldSemantics {
           2: '区域触发器（AREATRIGGER）',
           9: '定时动作列表（TIMED_ACTIONLIST）',
         },
+      ),
+      'target_o': ColumnSemantics.number(
+        label: '目标朝向',
+        description: '目标位置朝向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
       ),
       'target_param1': ColumnSemantics.conditional(
         label: '目标参数 1',
@@ -11802,10 +12201,12 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
           negativeMeaning: '要求没有该光环',
         ),
+        description: '正数表示玩家必须拥有该光环才生效，负数表示玩家不能拥有该光环，填 0 表示不限制。',
       ),
       'autocast': ColumnSemantics.enumValues(
         label: '自动施放',
         values: {0: '否', 1: '是'},
+        description: '启用后进入该区域并满足条件时自动施加光环，离开区域自动移除；关闭时仅作为允许手动施放的条件。',
       ),
       'gender': ColumnSemantics.enumValues(
         label: '性别',
@@ -11853,6 +12254,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 512, label: '血精灵'),
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
+        description: '允许生效的种族位掩码；填 0 表示所有种族均生效。',
       ),
       'spell': ColumnSemantics.reference(
         label: '法术',
@@ -11860,6 +12262,22 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'spell_bonus_data': {
+      'ap_bonus': ColumnSemantics.number(
+        label: '直接攻强加成',
+        description: '直接伤害/治疗的攻击强度加成系数；-1 禁用默认加成，0 走核心默认公式，正数按倍率覆盖。',
+      ),
+      'ap_dot_bonus': ColumnSemantics.number(
+        label: '周期攻强加成',
+        description: 'DoT/HoT 每跳的攻击强度加成系数；-1 禁用默认加成，0 走核心默认公式，正数按倍率覆盖。',
+      ),
+      'direct_bonus': ColumnSemantics.number(
+        label: '直接法强加成',
+        description: '直接伤害/治疗的法术强度加成系数；-1 表示禁用默认法强加成，0 表示走核心默认公式，正数按倍率覆盖。',
+      ),
+      'dot_bonus': ColumnSemantics.number(
+        label: '周期法强加成',
+        description: 'DoT/HoT 每跳的法术强度加成系数；-1 禁用默认加成，0 走核心默认公式，正数按倍率覆盖。',
+      ),
       'entry': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
@@ -11909,12 +12327,21 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'spell_enchant_proc_data': {
+      'PPMChance': ColumnSemantics.number(
+        label: '每分钟触发率',
+        description: '每分钟期望触发次数（PPM），按武器攻速自动换算单次触发率。',
+      ),
       'attributeMask': ColumnSemantics.flags(
         label: '附魔触发属性',
         flags: [
           ColumnFlag(value: 1, label: '光环独占'),
           ColumnFlag(value: 2, label: '仅白字普攻触发'),
         ],
+      ),
+      'customChance': ColumnSemantics.number(
+        label: '自定义触发几率',
+        specialValues: {0: '使用 PPM 或默认几率'},
+        description: '固定触发百分比（0–100）；填 0 时优先使用 PPMChance 或核心默认几率。',
       ),
       'entry': ColumnSemantics.reference(
         label: '物品附魔',
@@ -11974,6 +12401,7 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
           negativeMeaning: '类型 2 表示免疫该法术，其他生效类型移除该法术的光环',
         ),
+        description: '联动产生的目标法术；正数表示额外施放该法术，负数表示移除对应光环（关联类型为 2 时表示免疫）。',
       ),
       'spell_trigger': ColumnSemantics.reference(
         label: '触发法术',
@@ -11982,6 +12410,7 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
           negativeMeaning: '移除光环时触发（类型 0）',
         ),
+        description: '触发联动效果的源法术；正数表示施放/命中时触发，负数（类型 0）表示该光环被移除时触发。',
       ),
       'type': ColumnSemantics.enumValues(
         label: '关联类型',
@@ -11989,9 +12418,18 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'spell_loot_template': {
+      'Chance': ColumnSemantics.number(
+        label: '掉落几率',
+        description: '掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。',
+      ),
       'Entry': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'GroupId': ColumnSemantics.number(
+        label: '分组编号',
+        specialValues: {0: '独立判定掉落'},
+        description: '掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。',
       ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
@@ -12009,10 +12447,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '额外掉落模式 5'),
           ColumnFlag(value: 32768, label: '垃圾鱼'),
         ],
+        description: '掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。',
+      ),
+      'MaxCount': ColumnSemantics.number(
+        label: '最大数量',
+        description: '单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。',
+      ),
+      'MinCount': ColumnSemantics.number(
+        label: '最小数量',
+        description: '单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。',
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+        description: '勾选后仅已接取需要该物品任务的玩家可见并可拾取。',
       ),
       'Reference': ColumnSemantics.reference(
         label: '引用掉落模板',
@@ -12020,6 +12468,7 @@ abstract final class GameDataFieldSemantics {
           table: 'reference_loot_template',
           column: 'Entry',
         ),
+        description: '非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。',
       ),
     },
     'spell_proc': {
@@ -12034,6 +12483,20 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 128, label: '60级以上降低触发率'),
           ColumnFlag(value: 256, label: '不可由物品施法触发'),
         ],
+      ),
+      'Chance': ColumnSemantics.number(
+        label: '触发几率',
+        description: '覆盖触发百分比（0–100）；填 0 表示沿用法术 DBC 中的 ProcChance。',
+      ),
+      'Charges': ColumnSemantics.number(
+        label: '触发次数',
+        specialValues: {0: '沿用 DBC 设置'},
+        description: '覆盖光环可触发的总次数；填 0 表示沿用法术 DBC 中的 ProcCharges。',
+      ),
+      'Cooldown': ColumnSemantics.number(
+        label: '内置冷却',
+        specialValues: {0: '无内置冷却'},
+        description: '两次触发之间的最小间隔（ICD），单位为毫秒（例如 45000 表示 45 秒）。',
       ),
       'DisableEffectsMask': ColumnSemantics.flags(
         label: '禁用效果掩码',
@@ -12091,6 +12554,11 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 8388608, label: '造成副手攻击'),
           ColumnFlag(value: 16777216, label: '自身死亡（任意原因）'),
         ],
+      ),
+      'ProcsPerMinute': ColumnSemantics.number(
+        label: '每分钟触发次数',
+        description:
+            '每分钟期望触发次数（PPM）；大于 0 时优先按 PPM 计算，填 0 则使用 Chance 或 DBC 默认值。',
       ),
       'SchoolMask': ColumnSemantics.flags(
         label: '法术学派掩码',
@@ -12242,6 +12710,7 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
           negativeMeaning: '以首级法术为基础应用到所有等级',
         ),
+        description: '正数仅覆盖单个法术等级；负数填首级法术编号，表示对该法术链全部等级生效。',
       ),
       'SpellPhaseMask': ColumnSemantics.flags(
         label: '施法阶段掩码',
@@ -12282,6 +12751,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'trainer_spell': {
+      'MoneyCost': ColumnSemantics.number(
+        label: '学习费用',
+        description: '向训练师学习该法术所需的费用，单位为铜币（1 金 = 10000 铜）。',
+      ),
       'ReqAbility1': ColumnSemantics.reference(
         label: '需要法术1',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
@@ -12308,13 +12781,30 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'waypoint_data': {
+      'action_chance': ColumnSemantics.number(
+        label: '动作触发概率',
+        description: '到达路径点时执行 waypoint_scripts 动作的触发概率百分比（0–100）。',
+      ),
+      'delay': ColumnSemantics.number(
+        label: '停留时间',
+        specialValues: {0: '到达后不停留'},
+        description: '生物到达该路径点后停留等待的时间，单位为毫秒（例如 5000 表示停留 5 秒）。',
+      ),
       'move_type': ColumnSemantics.enumValues(
         label: '移动方式',
         values: {0: '行走', 1: '奔跑', 2: '降落', 3: '起飞'},
       ),
+      'orientation': ColumnSemantics.text(
+        label: '朝向',
+        description: '到达路径点后的面朝弧度（0–6.283）；留空（SQL NULL）表示保持到达时的朝向不变。',
+      ),
       'smoothTransition': ColumnSemantics.enumValues(
         label: '平滑过渡',
         values: {0: '否', 1: '是'},
+      ),
+      'velocity': ColumnSemantics.number(
+        label: '移动速度',
+        description: '自定义移动速度（单位码/秒）；填 0 表示沿用生物模板默认移动速度。',
       ),
     },
   };

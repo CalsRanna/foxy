@@ -12,6 +12,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
     '脚本宿主实体',
     dependsOn: ['sourceType', 'entryOrGuid'],
     branches: SmartScriptFieldSemantics.entryOrGuid,
+    description: '脚本挂载目标；正数为模板 entry（影响全部同模板实例），负数为单个刷怪或物体实例的 guid。',
   )
   @FoxyFullField('entryorguid', key: true)
   final int entryOrGuid;
@@ -29,6 +30,11 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '关联后续脚本',
+    specialValues: {0: '不串联后续脚本'},
+    description: '当前事件触发后紧接着执行的下一条脚本 id；被串联的脚本需将事件类型设为 LINK（61）。',
+  )
   @FoxyFullField('link', key: true)
   final int link;
 
@@ -40,10 +46,15 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.flags(
     '事件阶段掩码',
     flags: SmartScriptConstants.eventPhaseFlagItems,
+    description: '事件生效的阶段掩码；填 0 表示在所有阶段均生效，非 0 时仅在对应阶段触发。',
   )
   @FoxyFullField('event_phase_mask')
   final int eventPhaseMask;
 
+  @FoxyFieldMeaning.number(
+    '触发概率',
+    description: '满足事件条件时的触发概率百分比（0–100）；填 100 表示每次必触发。',
+  )
   @FoxyFullField('event_chance')
   final int eventChance;
 
@@ -198,6 +209,10 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFullField('target_z')
   final double targetZ;
 
+  @FoxyFieldMeaning.number(
+    '目标朝向',
+    description: '目标位置朝向，单位为弧度（0–6.283，0 为正北，逆时针递增）。',
+  )
   @FoxyFullField('target_o')
   final double targetO;
 

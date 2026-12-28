@@ -125,6 +125,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           children: [
             FoxyFormItem(
               label: '台词文本',
+              fieldKey: 'Text',
               child: SignalBuilder(
                 builder: (_) {
                   final selected = viewModel.selectedKey.value;
