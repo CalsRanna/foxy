@@ -63,6 +63,14 @@ void main() {
       expect(FoxyExceptions.message(mysqlError('1205')), '数据库等待锁超时，请稍后重试');
       expect(FoxyExceptions.message(mysqlError('1213')), '数据库发生并发锁冲突，请重试');
       expect(FoxyExceptions.message(mysqlError('1451')), '该记录正被其他数据引用，无法删除或修改');
+      expect(
+        FoxyExceptions.message(mysqlError('1054')),
+        '数据库表缺少所需字段，请确认服务端为受支持的 AzerothCore 版本',
+      );
+      expect(
+        FoxyExceptions.message(mysqlError('1146')),
+        '数据库缺少所需数据表，请确认所选数据库正确或先导入对应 DBC',
+      );
       expect(MysqlErrorUtil.isRetryableLockError(mysqlError('1213')), isTrue);
       expect(MysqlErrorUtil.isRetryableLockError(mysqlError('1205')), isTrue);
       expect(
