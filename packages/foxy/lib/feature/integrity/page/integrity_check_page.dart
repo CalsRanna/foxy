@@ -14,6 +14,8 @@ import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dar
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -38,9 +40,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
+  FoxyMessage? get dialogFailure => viewModel.refreshFailure;
+
+  @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '数据体检',
+      title: context.t.integrity.integrityCheck.integrityCheck,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -64,9 +69,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       table: issue.table,
       tableLabel: issue.tableLabel,
       recordKey: formattedKey,
-      recordName: issue.rule.label,
+      recordName: context.t.metadata(issue.rule.label),
       keyValues: issue.keyValues,
-      summaryFields: {'异常原因': issue.reason},
+      summaryFields: {context.t.integrity.integrityCheck.issue: issue.reason},
     );
   }
 
@@ -115,7 +120,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     return [
       FoxyStringInput(
         controller: viewModel.searchController,
-        placeholder: '关键词（table_name / record_key / reason）',
+        placeholder: context.t.integrity.integrityCheck.buildFiltersPlaceholder,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -124,16 +129,20 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Widget _buildSummaryBar(BuildContext context, IntegrityReport report) {
     final colors = FoxyTheme.colorsOf(context);
     final skippedCount = report.skippedDbcTables.length;
-    final scopeText =
-        '已扫描 ${report.scannedTableCount} 张表 · ${report.scannedRuleCount} 条规则'
-        '${skippedCount > 0 ? ' · 跳过 $skippedCount 张未导入 DBC 表' : ''}';
+    final scopeText = context.t.integrity.integrityCheck.buildSummaryBar(
+      scannedTableCount: '${report.scannedTableCount}',
+      scannedRuleCount: '${report.scannedRuleCount}',
+      dBC: skippedCount > 0
+          ? context.t.integrity.scan.skipped(skippedCount)
+          : '',
+    );
     return Wrap(
       spacing: FoxyTheme.spacingSm,
       runSpacing: FoxyTheme.spacingXs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
-          '最近扫描',
+          context.t.integrity.integrityCheck.lastScan,
           style: TextStyle(
             color: colors.mutedForeground,
             fontSize: FoxyTheme.fontSizeSmall,
@@ -142,7 +151,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         ),
         if (!report.hasIssues)
           FoxyBadge.tinted(
-            '0 个问题',
+            context.t.integrity.integrityCheck.label0Questions,
             color: colors.successAccent,
             dot: true,
             size: FoxyBadgeSize.compact,
@@ -150,22 +159,30 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         else ...[
           if (report.errorCount > 0)
             FoxyBadge.tinted(
-              '${report.errorCount} 个错误',
+              context.t.integrity.integrityCheck.error('${report.errorCount}'),
               color: colors.destructive,
               dot: true,
               size: FoxyBadgeSize.compact,
             )
           else
-            FoxyBadge.neutral('0 个错误', size: FoxyBadgeSize.compact),
+            FoxyBadge.neutral(
+              context.t.integrity.integrityCheck.label0Errors,
+              size: FoxyBadgeSize.compact,
+            ),
           if (report.warningCount > 0)
             FoxyBadge.tinted(
-              '${report.warningCount} 个警告',
+              context.t.integrity.integrityCheck.aWarning(
+                '${report.warningCount}',
+              ),
               color: colors.warningAccent,
               dot: true,
               size: FoxyBadgeSize.compact,
             )
           else
-            FoxyBadge.neutral('0 个警告', size: FoxyBadgeSize.compact),
+            FoxyBadge.neutral(
+              context.t.integrity.integrityCheck.label0Warnings,
+              size: FoxyBadgeSize.compact,
+            ),
         ],
         Text(
           scopeText,
@@ -183,7 +200,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     final report = viewModel.report.value;
     final issues = viewModel.pagedIssues.value;
     final section = FoxyTableSection(
-      createLabel: '开始体检',
+      createLabel: context.t.integrity.integrityCheck.startScan,
       createEnabled: !viewModel.isScanning,
       onCreate: _showScanDialog,
       page: viewModel.currentPage.value,
@@ -201,10 +218,10 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         },
         columns: [
           FoxyTableColumn.fixed(
-            label: '级别',
+            label: context.t.integrity.integrityCheck.severity,
             width: 120,
             cell: (_, issue) => FoxyBadge.tinted(
-              issue.severity.label,
+              context.t.metadata(issue.severity.label),
               color: issue.severity == IntegritySeverity.error
                   ? colors.destructive
                   : colors.warningAccent,
@@ -213,17 +230,17 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '规则',
+            label: context.t.integrity.integrityCheck.rule,
             width: 180,
-            cell: (_, issue) => Text(issue.rule.label),
+            cell: (_, issue) => Text(context.t.metadata(issue.rule.label)),
           ),
           FoxyTableColumn.flex(
-            label: '位置',
+            label: context.t.integrity.integrityCheck.location,
             flex: 1,
             cell: (_, issue) => Text('${issue.table} · ${issue.recordKey}'),
           ),
           FoxyTableColumn.flex(
-            label: '原因',
+            label: context.t.integrity.integrityCheck.reason,
             flex: 1,
             cell: (_, issue) => Text(issue.reason),
           ),
@@ -249,14 +266,30 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Future<void> _copyReason(String reason) async {
     await Clipboard.setData(ClipboardData(text: reason));
     if (!mounted) return;
-    DialogUtil.instance.success('已复制异常原因');
+    DialogUtil.instance.successMessage(
+      FoxyTexts.msg.integrity.integrityCheck.theCauseOfTheAnomalyHas,
+    );
   }
 
   String _emptyTableText(IntegrityReport? report) {
-    if (report == null) return '尚未执行数据体检，点击「开始体检」开始扫描';
-    if (report.totalIssueCount == 0) return '最近体检未发现数据问题';
-    if (viewModel.filteredCount.value == 0) return '当前筛选条件下无匹配问题';
-    return '暂无数据';
+    if (report == null) {
+      return context.t.integrity.integrityCheck.emptyTableText;
+    }
+    if (report.totalIssueCount == 0) {
+      return context
+          .t
+          .integrity
+          .integrityCheck
+          .noDataProblemsHaveBeenIdentified;
+    }
+    if (viewModel.filteredCount.value == 0) {
+      return context
+          .t
+          .integrity
+          .integrityCheck
+          .noMatchesUnderCurrentFilterConditions;
+    }
+    return context.t.common.noData;
   }
 
   void _openIssue(IntegrityIssue issue) {
@@ -300,7 +333,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
               size: FoxyTheme.iconSizeMd,
             ),
             onPressed: () => _openIssue(issue),
-            child: const Text('前往修复'),
+            child: Text(context.t.integrity.integrityCheck.goingToFixIt),
           ),
         ShadContextMenuItem(
           leading: const Icon(
@@ -308,7 +341,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: () => _showIssueDetailDialog(issue),
-          child: const Text('查看详情'),
+          child: Text(context.t.integrity.integrityCheck.viewDetails),
         ),
         ShadContextMenuItem(
           leading: const Icon(
@@ -316,7 +349,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: () => _askAgentAboutIssue(issue),
-          child: const Text('向博学者询问'),
+          child: Text(context.t.integrity.integrityCheck.askTheScholar),
         ),
       ],
     );
@@ -327,53 +360,70 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         ? routeResolver.resolveDetail(issue.table, issue.keyValues)
         : null;
     final listRoute = routeResolver.resolveList(issue.table);
-    final keyEntries = issue.keyValues.entries
-        .map((entry) => '${entry.key} = ${entry.value}')
-        .join('，');
     DialogUtil.show<void>(
       context: context,
-      builder: (dialogContext) {
-        final colors = FoxyTheme.colorsOf(dialogContext);
+      builder: (context) {
+        final colors = FoxyTheme.colorsOf(context);
+        final keyEntries = issue.keyValues.entries
+            .map((entry) => '${entry.key} = ${entry.value}')
+            .join(context.t.common.listSeparator);
         return FoxyDialog(
-          title: '体检问题详情',
+          title: context
+              .t
+              .integrity
+              .integrityCheck
+              .detailsOfMedicalExaminationProblems,
           actions: [
-            FoxyButton.outline(
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-                _askAgentAboutIssue(issue);
-              },
-              leading: const Icon(
-                HugeIcons.strokeRoundedAiSparkles,
-                size: FoxyTheme.iconSizeSm,
+            Expanded(
+              child: Wrap(
+                spacing: FoxyTheme.spacingSm,
+                runSpacing: FoxyTheme.spacingSm,
+                children: [
+                  FoxyButton.outline(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      _askAgentAboutIssue(issue);
+                    },
+                    leading: const Icon(
+                      HugeIcons.strokeRoundedAiSparkles,
+                      size: FoxyTheme.iconSizeSm,
+                    ),
+                    child: Text(
+                      context.t.integrity.integrityCheck.askTheScholar2,
+                    ),
+                  ),
+                  if (listRoute != null)
+                    FoxyButton.outline(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        routerFacade.navigateToMenu(
+                          listRoute.menu,
+                          parentMenu: _parentMenuFor(listRoute.menu),
+                        );
+                      },
+                      child: Text(
+                        context.t.integrity.integrityCheck.open(
+                          FoxyTexts.metadataMessage(listRoute.menu.title),
+                        ),
+                      ),
+                    ),
+                ],
               ),
-              child: const Text('问博学者'),
             ),
-            if (listRoute != null)
-              FoxyButton.outline(
-                onPressed: () {
-                  Navigator.of(dialogContext).pop();
-                  routerFacade.navigateToMenu(
-                    listRoute.menu,
-                    parentMenu: _parentMenuFor(listRoute.menu),
-                  );
-                },
-                child: Text('打开${listRoute.menu.title}'),
-              ),
-            const Spacer(),
             FoxyButton.outline(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('关闭'),
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(context.t.common.close),
             ),
             if (detailRoute != null)
               FoxyButton(
                 onPressed: () {
-                  Navigator.of(dialogContext).pop();
+                  Navigator.of(context).pop();
                   routerFacade.pushDetail(
                     route: detailRoute.route,
                     menu: detailRoute.menu,
                   );
                 },
-                child: const Text('前往修复'),
+                child: Text(context.t.integrity.integrityCheck.goingToFixIt),
               ),
           ],
           child: SelectionArea(
@@ -388,7 +438,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     FoxyBadge.tinted(
-                      issue.severity.label,
+                      context.t.metadata(issue.severity.label),
                       color: issue.severity == IntegritySeverity.error
                           ? colors.destructive
                           : colors.warningAccent,
@@ -396,7 +446,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                       size: FoxyBadgeSize.compact,
                     ),
                     Text(
-                      issue.rule.label,
+                      context.t.metadata(issue.rule.label),
                       style: TextStyle(
                         color: colors.foreground,
                         fontSize: FoxyTheme.fontSizeBody,
@@ -407,27 +457,35 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                 ),
                 if (detailRoute == null)
                   FoxyDialog.hint(
-                    dialogContext,
-                    '该记录暂无独立详情编辑页，可查看下方定位信息或交给博学者进一步排查。',
+                    context,
+                    context
+                        .t
+                        .integrity
+                        .integrityCheck
+                        .showIssueDetailDialogChildren,
                   ),
                 _buildDetailRow(
-                  dialogContext,
-                  label: '数据表',
-                  value: '${issue.tableLabel}（${issue.table}）',
+                  context,
+                  label: context.t.integrity.integrityCheck.table,
+                  value: context.t.integrity.integrityCheck.tableWithName(
+                    label: FoxyTexts.metadataMessage(issue.tableLabel),
+                    table: issue.table,
+                  ),
                 ),
                 _buildDetailRow(
-                  dialogContext,
-                  label: '记录标识',
+                  context,
+                  label: context.t.integrity.integrityCheck.recordKey,
                   value: keyEntries.isNotEmpty ? keyEntries : issue.recordKey,
                 ),
                 _buildDetailRow(
-                  dialogContext,
-                  label: '异常原因',
+                  context,
+                  label: context.t.integrity.integrityCheck.issue,
                   value: issue.reason,
                   trailing: FoxyIconButton.ghost(
                     icon: HugeIcons.strokeRoundedCopy01,
                     size: FoxyIconButtonSize.xs,
-                    semanticLabel: '复制异常原因',
+                    semanticLabel:
+                        context.t.integrity.integrityCheck.copyReasonUnusual,
                     onPressed: () => unawaited(_copyReason(issue.reason)),
                   ),
                 ),

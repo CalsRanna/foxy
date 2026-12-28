@@ -1,8 +1,14 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// One message rendered in the agent workspace.
 class AgentChatMessage {
   final AgentChatRole role;
+  final String? toolCallId;
+
+  /// Live app messages follow the active edition. Session files retain their
+  /// original rendered text, like the rest of the transcript.
+  final FoxyMessage? _label;
 
   /// Mutable so streamed deltas can be appended without rebuilding objects.
   String text;
@@ -19,6 +25,8 @@ class AgentChatMessage {
   AgentChatMessage({
     required this.role,
     required this.text,
+    this.toolCallId,
+    this._label,
     this.durationMs,
     this.contextLabel,
     this.toolResult,
@@ -36,6 +44,10 @@ class AgentChatMessage {
         orElse: () => AgentChatRole.tool,
       ),
       text: text is String ? text : '',
+      toolCallId: switch (json['toolCallId']) {
+        final String id => id,
+        _ => null,
+      },
       durationMs: rawDuration is int && rawDuration >= 0 ? rawDuration : null,
       contextLabel: rawContextLabel is String && rawContextLabel.isNotEmpty
           ? rawContextLabel
@@ -48,9 +60,13 @@ class AgentChatMessage {
 
   bool get toolFailed => toolResult?.isError ?? false;
 
+  String displayText(FoxyTexts texts) =>
+      _label == null ? text : texts.resolve(_label);
+
   Map<String, Object?> toJson() => {
     'role': role.name,
     'text': text,
+    'toolCallId': ?toolCallId,
     'durationMs': ?durationMs,
     'contextLabel': ?contextLabel,
     'toolOutput': ?toolResult?.output,

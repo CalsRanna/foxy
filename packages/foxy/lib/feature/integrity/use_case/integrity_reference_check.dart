@@ -2,6 +2,7 @@ import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_reader.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_results.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Checks a source column against its targets and builds repair keys.
 final class IntegrityReferenceCheck {
@@ -13,7 +14,7 @@ final class IntegrityReferenceCheck {
   Future<void> check(
     ReferenceEdge edge, {
     String? overrideTable,
-    required String Function(Object? value, Map<String, Object?> row)
+    required FoxyMessage Function(Object? value, Map<String, Object?> row)
     reasonBuilder,
     String? extraWhereSql,
     List<String> displayColumns = const [],

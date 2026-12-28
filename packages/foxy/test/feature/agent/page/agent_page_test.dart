@@ -25,6 +25,7 @@ import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -1135,6 +1136,41 @@ void main() {
       await tester.tap(find.text('法术列表', findRichText: true));
       await tester.pumpAndSettle();
       expect(routerFacade.path.value.last.menu, RouterMenu.spell);
+    },
+  );
+
+  testWidgets(
+    'attached record labels switch without translating the database name',
+    (tester) async {
+      final vm = _TestAgentViewModel(ConfigUtil());
+      GetIt.instance.registerSingleton<AgentViewModel>(vm);
+      final language = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(language.dispose);
+      await tester.pumpWidget(
+        ValueListenableBuilder(
+          valueListenable: language,
+          builder: (_, texts, child) =>
+              FoxyTextScope(texts: texts, child: child!),
+          child: const ShadApp(
+            home: Scaffold(
+              body: AgentPage(
+                initialRecordContext: AgentRecordContext(
+                  table: 'item_template',
+                  tableLabel: '物品模板',
+                  recordKey: '#19019',
+                  recordName: '力量',
+                ),
+                contextLaunchToken: 1,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('物品模板 #19019 · 力量'), findsOneWidget);
+      language.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Item template #19019 · 力量'), findsOneWidget);
     },
   );
 

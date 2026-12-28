@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -76,7 +77,7 @@ class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
   Widget build(BuildContext context) {
     if (!_canTrigger) return const SizedBox.shrink();
 
-    final label = FoxyShortcut.whereUsed.label;
+    final label = context.t.metadata(FoxyShortcut.whereUsed.label);
     return FoxyIconButton.outline(
       icon: HugeIcons.strokeRoundedLink,
       size: FoxyIconButtonSize.sm,

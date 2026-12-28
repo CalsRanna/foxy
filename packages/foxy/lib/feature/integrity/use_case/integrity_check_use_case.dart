@@ -54,6 +54,7 @@ final class IntegrityCheckUseCase {
 
   /// Runs all configured rules, persists every finding, and returns the report.
   Future<IntegrityReport> execute({
+    FoxyTexts? texts,
     IntegrityCancelToken? cancelToken,
     void Function(IntegrityProgress progress)? onProgress,
   }) async {
@@ -79,6 +80,7 @@ final class IntegrityCheckUseCase {
       checkCancelled: checkCancelled,
     );
     final results = IntegrityScanResults(
+      texts: texts ?? FoxyTexts.chinese,
       scanId: scanId,
       issueStore: _issueStore,
       totalRules: rules.length,

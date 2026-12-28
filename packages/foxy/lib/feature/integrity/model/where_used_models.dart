@@ -1,3 +1,5 @@
+import 'package:foxy_core/foxy_core.dart';
+
 /// Cooperative cancellation token for in-flight Where Used queries.
 final class WhereUsedCancelToken {
   var _cancelled = false;
@@ -34,7 +36,8 @@ final class WhereUsedGroupResult {
   final List<String> matchedLabels;
 
   /// Non-null when querying this table failed unexpectedly.
-  final String? errorMessage;
+  final String? _errorMessage;
+  final FoxyMessage? failure;
 
   const WhereUsedGroupResult({
     required this.sourceTable,
@@ -44,10 +47,16 @@ final class WhereUsedGroupResult {
     required this.records,
     required this.matchedColumns,
     required this.matchedLabels,
-    this.errorMessage,
+    this._errorMessage,
+    this.failure,
   });
 
+  String? get errorMessage => errorFor(FoxyTexts.chinese);
+
   bool get hasMore => totalCount > records.length;
+
+  String? errorFor(FoxyTexts texts) =>
+      failure == null ? _errorMessage : texts.resolve(failure!);
 }
 
 /// Incremental scan progress reported while querying source tables.
@@ -80,17 +89,30 @@ final class WhereUsedRecord {
   /// Physical columns in [sourceTable] that matched the target on this row.
   final List<String> matchedColumns;
 
-  /// Human-readable Chinese labels corresponding to [matchedColumns].
-  final List<String> matchedLabels;
+  /// Keep the field and conditional branch separate until display.
+  final List<({String field, String? branch})> matchedFields;
 
   const WhereUsedRecord({
     required this.sourceTable,
     required this.keyValues,
     required this.displayKey,
     required this.matchedColumns,
-    required this.matchedLabels,
+    required this.matchedFields,
     this.previewText,
   });
+
+  List<String> get matchedLabels => matchedLabelsFor(FoxyTexts.chinese);
+
+  List<String> matchedLabelsFor(FoxyTexts texts) => [
+    for (final match in matchedFields)
+      if (match.branch case final branch?)
+        texts.integrity.whereUsedSheet.fieldWithBranch(
+          field: FoxyTexts.metadataMessage(match.field),
+          branch: FoxyTexts.metadataMessage(branch),
+        )
+      else
+        texts.metadata(match.field),
+  ];
 }
 
 /// Final aggregated Where Used result returned by `WhereUsedQueryUseCase`.

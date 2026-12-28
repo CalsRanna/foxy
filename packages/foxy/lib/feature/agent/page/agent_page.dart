@@ -18,6 +18,7 @@ import 'package:foxy/feature/agent/page/agent_message_widgets.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -42,12 +43,22 @@ class AgentPage extends StatefulWidget {
 }
 
 class _AgentPageState extends State<AgentPage> {
-  static const _toolCallPrefix = '调用 ';
-  static const _toolFailurePrefix = '工具失败：';
+  static const _toolCallPrefix = FoxyDefaults.metadataAgentPageCall;
+  static const _toolFailurePrefix = FoxyDefaults.metadataAgentPageToolsFailed;
   static const _starterPrompts = [
-    (icon: HugeIcons.strokeRoundedPackage, label: '统计各品质物品数量'),
-    (icon: HugeIcons.strokeRoundedSwords, label: '查询 80 级以上的精英生物'),
-    (icon: HugeIcons.strokeRoundedSparkles, label: '查找包含传送效果的法术'),
+    (
+      icon: HugeIcons.strokeRoundedPackage,
+      label: FoxyDefaults.metadataAgentPageNumberOfGoodsOfVariousQuality,
+    ),
+    (
+      icon: HugeIcons.strokeRoundedSwords,
+      label: FoxyDefaults.metadataAgentPageQueryElitesAbove80,
+    ),
+    (
+      icon: HugeIcons.strokeRoundedSparkles,
+      label:
+          FoxyDefaults.metadataAgentPageSearchForMagicWithTransmissionEffects,
+    ),
   ];
   static const _sessionListWidth = 240.0;
   static const _workspaceMaxWidth = 840.0;
@@ -165,7 +176,7 @@ class _AgentPageState extends State<AgentPage> {
           onClearRecordContext: viewModel.clearRecordContext,
           onSend: () {
             _followBottom();
-            unawaited(viewModel.send());
+            unawaited(viewModel.send(texts: context.t));
           },
           onStop: viewModel.stop,
           onConfigure: () => GetIt.instance
@@ -245,7 +256,9 @@ class _AgentPageState extends State<AgentPage> {
                       Semantics(
                         header: true,
                         child: Text(
-                          configured ? '冒险者，你想了解些什么？' : '配置 AI 模型',
+                          configured
+                              ? context.t.assistant.agent.whatWouldYouLikeToKnow
+                              : context.t.assistant.agent.configureAiModel,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: colors.foreground,
@@ -258,8 +271,12 @@ class _AgentPageState extends State<AgentPage> {
                         constraints: const BoxConstraints(maxWidth: 460),
                         child: Text(
                           configured
-                              ? '只读查询世界库、角色与账号库、DBC 数据及 Foxy 功能入口'
-                              : '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话',
+                              ? context.t.assistant.agent.buildEmptyStateChild
+                              : context.t.assistant.agent.buildEmptyStateChild2(
+                                  context.t.metadata(
+                                    SettingSection.preferences.label,
+                                  ),
+                                ),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeBody,
@@ -287,10 +304,11 @@ class _AgentPageState extends State<AgentPage> {
                                   size: FoxyTheme.iconSizeSm,
                                   color: colors.mutedForeground,
                                 ),
-                                onPressed: () =>
-                                    _sendStarterPrompt(prompt.label),
+                                onPressed: () => _sendStarterPrompt(
+                                  context.t.metadata(prompt.label),
+                                ),
                                 child: Text(
-                                  prompt.label,
+                                  context.t.metadata(prompt.label),
                                   style: TextStyle(
                                     fontSize: FoxyTheme.fontSizeSmall,
                                     fontWeight: FoxyTheme.fontWeightRegular,
@@ -380,7 +398,9 @@ class _AgentPageState extends State<AgentPage> {
           ),
         );
       case AgentChatRole.assistant:
-        final text = message.text.isEmpty ? '（无回复）' : message.text;
+        final text = message.text.isEmpty
+            ? context.t.assistant.agent.noReply
+            : message.displayText(context.t);
         return AgentAssistantReply(
           key: ValueKey(('assistant', message)),
           text: text,
@@ -397,7 +417,7 @@ class _AgentPageState extends State<AgentPage> {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
           child: SelectableText(
-            message.text,
+            message.displayText(context.t),
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeBody,
               fontWeight: FoxyTheme.fontWeightMedium,
@@ -423,9 +443,7 @@ class _AgentPageState extends State<AgentPage> {
 
     // Older sessions may have separate failure rows.
     final tools = group.where((message) => message.role == AgentChatRole.tool);
-    final callCount = tools
-        .where((message) => message.text.startsWith(_toolCallPrefix))
-        .length;
+    final callCount = tools.where(_isToolCall).length;
     final hasReasoning = group.any(
       (message) => message.role == AgentChatRole.reasoning,
     );
@@ -447,15 +465,21 @@ class _AgentPageState extends State<AgentPage> {
     final totalReasoningMs = group
         .where((message) => message.role == AgentChatRole.reasoning)
         .fold<int>(0, (sum, message) => sum + (message.durationMs ?? 0));
-    final failureSummary = failureCount == 0 ? '' : '，$failureCount 次失败';
+    final failureSummary = failureCount == 0
+        ? ''
+        : context.t.assistant.agent.secondFailure('$failureCount');
     final label = [
       if (thinking)
-        '思考中'
+        context.t.assistant.agent.thinking
       else if (runningTool)
-        '工具执行中'
+        context.t.assistant.agent.toolsUnderImplementation
       else if (hasReasoning)
         _reasoningLabel(totalReasoningMs),
-      if (callCount > 0) '工具调用（$callCount 次$failureSummary）',
+      if (callCount > 0)
+        context.t.assistant.agent.toolsCallNumbers(
+          callCount: '$callCount',
+          failureSummary: failureSummary,
+        ),
     ].join(' · ');
     return AgentStepDisclosure(
       key: ValueKey((group.first, true)),
@@ -551,7 +575,8 @@ class _AgentPageState extends State<AgentPage> {
                       : FoxyIconButton.outline(
                           icon: HugeIcons.strokeRoundedArrowDown02,
                           size: FoxyIconButtonSize.md,
-                          semanticLabel: '回到底部',
+                          semanticLabel:
+                              context.t.assistant.agent.scrollToBottom,
                           backgroundColor: FoxyTheme.colorsOf(context).card,
                           circle: true,
                           shadows: FoxyTheme.elevatedShadow(
@@ -574,7 +599,9 @@ class _AgentPageState extends State<AgentPage> {
       key: ValueKey(('reasoning', message, nested)),
       storageId: ('reasoning', message, nested),
       title: _buildStepStatus(
-        thinking ? '思考中' : _reasoningLabel(message.durationMs ?? 0),
+        thinking
+            ? context.t.assistant.agent.thinking
+            : _reasoningLabel(message.durationMs ?? 0),
         active: thinking && !nested,
       ),
       children: [
@@ -598,7 +625,7 @@ class _AgentPageState extends State<AgentPage> {
       ),
       child: _AgentSessionTile(
         key: const ValueKey('new_session'),
-        label: '新建会话',
+        label: context.t.assistant.agent.newChat,
         active: false,
         onTap: _startNewSession,
         builder: (context, highlighted) => Row(
@@ -611,7 +638,7 @@ class _AgentPageState extends State<AgentPage> {
             ),
             Expanded(
               child: Text(
-                '新建会话',
+                context.t.assistant.agent.newChat,
                 textAlign: TextAlign.start,
                 style: TextStyle(
                   fontSize: FoxyTheme.fontSizeBody,
@@ -653,7 +680,7 @@ class _AgentPageState extends State<AgentPage> {
                       ),
                     ),
                     Text(
-                      '暂无历史会话',
+                      context.t.assistant.agent.noPreviousChats,
                       style: TextStyle(
                         fontSize: FoxyTheme.fontSizeSmall,
                         color: colors.mutedForeground,
@@ -680,7 +707,7 @@ class _AgentPageState extends State<AgentPage> {
                     FoxyTheme.spacingXs,
                   ),
                   child: Text(
-                    '会话',
+                    context.t.assistant.agent.conversation,
                     style: TextStyle(
                       fontSize: FoxyTheme.fontSizeSmall,
                       color: colors.mutedForeground,
@@ -740,7 +767,7 @@ class _AgentPageState extends State<AgentPage> {
             ),
             if (running)
               Semantics(
-                label: '生成中',
+                label: context.t.assistant.agent.generating,
                 child: FoxyLoadingIndicator(
                   size: FoxyTheme.iconSizeSm,
                   color: foreground,
@@ -777,7 +804,7 @@ class _AgentPageState extends State<AgentPage> {
   }
 
   Widget _buildToolStep(AgentChatMessage message, {bool nested = false}) {
-    if (!message.text.startsWith(_toolCallPrefix)) {
+    if (!_isToolCall(message)) {
       return _buildStepStatus(
         message.text,
         isError: message.text.startsWith(_toolFailurePrefix),
@@ -786,8 +813,11 @@ class _AgentPageState extends State<AgentPage> {
     }
     final running = viewModel.isToolInProgress(message);
     final details = switch (message.toolResult?.output) {
-      null => running ? '工具执行中' : '未记录调用结果',
-      '' => '（无返回内容）',
+      null =>
+        running
+            ? context.t.assistant.agent.toolsUnderImplementation
+            : context.t.assistant.agent.noCallResultsRecorded,
+      '' => context.t.assistant.agent.noReturnContent,
       final output => output,
     };
     final colors = FoxyTheme.colorsOf(context);
@@ -795,7 +825,7 @@ class _AgentPageState extends State<AgentPage> {
       key: ValueKey(('tool', message)),
       storageId: ('tool', message),
       title: _buildStepStatus(
-        message.text,
+        message.displayText(context.t),
         active: running && !nested,
         isError: message.toolFailed,
       ),
@@ -844,9 +874,9 @@ class _AgentPageState extends State<AgentPage> {
 
   Future<void> _confirmDelete(AgentChatSessionMeta meta) async {
     final confirmed = await DialogUtil.instance.confirm(
-      title: '删除会话',
-      description: '确定删除「${meta.title}」吗？',
-      confirmText: '删除',
+      title: context.t.assistant.agent.deleteChat,
+      description: context.t.assistant.agent.areYouSureYouWantTo(meta.title),
+      confirmText: context.t.common.delete,
       destructive: true,
     );
     if (!confirmed) return;
@@ -854,7 +884,11 @@ class _AgentPageState extends State<AgentPage> {
       await viewModel.deleteSession(meta.id);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('删除会话失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.assistant.agent.failedToDeleteSession(
+          FoxyExceptions.describe(error),
+        ),
+      );
     }
   }
 
@@ -884,7 +918,9 @@ class _AgentPageState extends State<AgentPage> {
       final resolved = resolver.resolveLink(trimmed);
       if (resolved == null) {
         final label = title.trim().isEmpty ? trimmed : title.trim();
-        DialogUtil.instance.error('未找到对应的 Foxy 页面：$label');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.assistant.agent.handleMarkdownLinkTap(label),
+        );
         return;
       }
       if (!GetIt.instance.isRegistered<RouterFacade>()) return;
@@ -916,6 +952,9 @@ class _AgentPageState extends State<AgentPage> {
       message.role == AgentChatRole.reasoning ||
       message.role == AgentChatRole.tool;
 
+  bool _isToolCall(AgentChatMessage message) =>
+      message.toolCallId != null || message.text.startsWith(_toolCallPrefix);
+
   Future<void> _openExternalLink(Uri uri) async {
     try {
       final launched = await launchUrl(
@@ -923,10 +962,16 @@ class _AgentPageState extends State<AgentPage> {
         mode: LaunchMode.externalApplication,
       );
       if (!launched && mounted) {
-        DialogUtil.instance.error('无法打开链接：$uri');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.assistant.agent.openLinkFailed('$uri'),
+        );
       }
     } catch (_) {
-      if (mounted) DialogUtil.instance.error('无法打开链接：$uri');
+      if (mounted) {
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.assistant.agent.openLinkFailed('$uri'),
+        );
+      }
     }
   }
 
@@ -941,6 +986,22 @@ class _AgentPageState extends State<AgentPage> {
         .value
         .any((feature) => feature.menu == menu);
     return pinned ? null : RouterMenu.more;
+  }
+
+  String _reasoningLabel(int durationMs) {
+    if (durationMs < 1000) return context.t.assistant.agent.thinking2;
+    final seconds = (durationMs / 1000).round();
+    if (seconds < 60) {
+      return context.t.assistant.agent.thinkingSeconds('$seconds');
+    }
+    final minutes = seconds ~/ 60;
+    final remainder = seconds % 60;
+    return remainder == 0
+        ? context.t.assistant.agent.thinkingMin('$minutes')
+        : context.t.assistant.agent.thinkingMinSec(
+            minutes: '$minutes',
+            remainder: '$remainder',
+          );
   }
 
   void _scrollToBottom() {
@@ -977,7 +1038,7 @@ class _AgentPageState extends State<AgentPage> {
     if (viewModel.running.peek()) return;
     viewModel.draftController.controller.text = prompt;
     _followBottom();
-    unawaited(viewModel.send());
+    unawaited(viewModel.send(texts: context.t));
   }
 
   void _showSessionContextMenu(
@@ -999,7 +1060,10 @@ class _AgentPageState extends State<AgentPage> {
             color: destructive,
           ),
           onPressed: () => unawaited(_confirmDelete(meta)),
-          child: Text('删除', style: TextStyle(color: destructive)),
+          child: Text(
+            context.t.common.delete,
+            style: TextStyle(color: destructive),
+          ),
         ),
       ],
     );
@@ -1043,15 +1107,6 @@ class _AgentPageState extends State<AgentPage> {
     } on FormatException {
       return output;
     }
-  }
-
-  static String _reasoningLabel(int durationMs) {
-    if (durationMs < 1000) return '已思考';
-    final seconds = (durationMs / 1000).round();
-    if (seconds < 60) return '已思考 $seconds 秒';
-    final minutes = seconds ~/ 60;
-    final remainder = seconds % 60;
-    return remainder == 0 ? '已思考 $minutes 分' : '已思考 $minutes 分 $remainder 秒';
   }
 }
 

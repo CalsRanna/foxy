@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/feature/agent/page/agent_provider_dialog.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -11,11 +13,14 @@ void main() {
   Future<AgentProviderConfig?> openDialog(
     WidgetTester tester, {
     AgentProviderConfig? initial,
+    FoxyTexts? texts,
     required Future<void> Function() interact,
   }) async {
     AgentProviderConfig? result;
     await tester.pumpWidget(
       ShadApp(
+        builder: (context, child) =>
+            FoxyTextScope(texts: texts ?? FoxyTexts.chinese, child: child!),
         theme: FoxyTheme.light(),
         materialThemeBuilder: FoxyTheme.materialTheme,
         navigatorKey: FoxyRouter.router.navigatorKey,
@@ -45,6 +50,25 @@ void main() {
   Finder inputsInDialog() => find.descendant(
     of: find.byType(AgentProviderDialog),
     matching: find.byType(ShadInput),
+  );
+
+  testWidgets(
+    'English provider settings explain the reasoning summary switch',
+    (tester) async {
+      await openDialog(
+        tester,
+        texts: FoxyTexts.english,
+        interact: () async {
+          expect(find.text('Reasoning'), findsOneWidget);
+          expect(
+            find.text('Request a reasoning summary if the model supports it'),
+            findsOneWidget,
+          );
+          await tester.tap(find.text('Cancel'));
+          await tester.pumpAndSettle();
+        },
+      );
+    },
   );
 
   testWidgets('Clicking the reasoning summary label toggles the switch', (

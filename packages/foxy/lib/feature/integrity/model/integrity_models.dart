@@ -1,3 +1,5 @@
+import 'package:foxy_core/foxy_core.dart';
+
 /// Cooperative cancellation token for an in-flight integrity scan.
 final class IntegrityCancelToken {
   var _cancelled = false;
@@ -143,17 +145,50 @@ final class IntegrityReport {
 
 /// Built-in integrity rules, declared in scan order.
 enum IntegrityRuleId {
-  lootItemMissing('掉落物品缺失', IntegritySeverity.error),
-  vendorItemMissing('商人出售缺失', IntegritySeverity.error),
-  questRelationMissing('任务关联缺失', IntegritySeverity.error),
-  creatureConfigBroken('生物配置断链', IntegritySeverity.warning),
-  spawnReferenceBroken('刷新实例断链', IntegritySeverity.error),
-  entranceReferenceBroken('副本与触发器断链', IntegritySeverity.error),
-  lootGroupChanceExceeded('掉落分组概率越界', IntegritySeverity.warning),
-  poolEventBroken('刷新池与事件断链', IntegritySeverity.error),
-  referenceLootBroken('引用掉落断链', IntegritySeverity.error),
-  itemNotSyncedDbc('物品未同步 Item.dbc', IntegritySeverity.warning),
-  worldDbcReferenceMissing('世界库→DBC 引用缺失', IntegritySeverity.warning);
+  lootItemMissing(
+    FoxyDefaults.metadataIntegrityModelsLootItemMissing,
+    IntegritySeverity.error,
+  ),
+  vendorItemMissing(
+    FoxyDefaults.metadataIntegrityModelsVendorItemMissing,
+    IntegritySeverity.error,
+  ),
+  questRelationMissing(
+    FoxyDefaults.metadataIntegrityModelsQuestRelationMissing,
+    IntegritySeverity.error,
+  ),
+  creatureConfigBroken(
+    FoxyDefaults.metadataIntegrityModelsCreatureConfigBroken,
+    IntegritySeverity.warning,
+  ),
+  spawnReferenceBroken(
+    FoxyDefaults.metadataIntegrityModelsSpawnReferenceBroken,
+    IntegritySeverity.error,
+  ),
+  entranceReferenceBroken(
+    FoxyDefaults.metadataIntegrityModelsEntranceReferenceBroken,
+    IntegritySeverity.error,
+  ),
+  lootGroupChanceExceeded(
+    FoxyDefaults.metadataIntegrityModelsLootGroupChanceExceeded,
+    IntegritySeverity.warning,
+  ),
+  poolEventBroken(
+    FoxyDefaults.metadataIntegrityModelsPoolEventBroken,
+    IntegritySeverity.error,
+  ),
+  referenceLootBroken(
+    FoxyDefaults.metadataIntegrityModelsReferenceLootBroken,
+    IntegritySeverity.error,
+  ),
+  itemNotSyncedDbc(
+    FoxyDefaults.metadataIntegrityModelsItemNotSyncedDbc,
+    IntegritySeverity.warning,
+  ),
+  worldDbcReferenceMissing(
+    FoxyDefaults.metadataIntegrityModelsWorldDbcReferenceMissing,
+    IntegritySeverity.warning,
+  );
 
   final String label;
   final IntegritySeverity severity;
@@ -179,8 +214,8 @@ enum IntegrityScanState { idle, scanning, done }
 
 /// Severity level of an integrity issue.
 enum IntegritySeverity {
-  error('错误'),
-  warning('警告');
+  error(FoxyDefaults.metadataIntegrityModelsError),
+  warning(FoxyDefaults.metadataIntegrityModelsWarning);
 
   final String label;
 

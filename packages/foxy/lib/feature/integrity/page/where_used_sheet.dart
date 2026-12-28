@@ -8,6 +8,7 @@ import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -145,15 +146,16 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   WhereUsedCancelToken _cancelToken = WhereUsedCancelToken();
   WhereUsedProgress? _progress;
   WhereUsedReport? _report;
-  String? _error;
+  FoxyMessage? _error;
   bool _loading = true;
   final Set<String> _expandedTables = {};
 
   @override
   Widget build(BuildContext context) {
     final target = widget.target;
-    final tableLabel =
-        target.tableLabel ?? _routeResolver.tableDisplayName(target.table);
+    final tableLabel = context.t.metadata(
+      target.tableLabel ?? _routeResolver.tableDisplayName(target.table),
+    );
     final name = target.displayName?.trim();
     final description = name != null && name.isNotEmpty
         ? '$tableLabel ${target.recordKey} · $name'
@@ -167,7 +169,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final width = maxAllowedWidth > 0 ? maxAllowedWidth : _sheetWidth;
 
     return ShadSheet(
-      title: const Text('引用查询'),
+      title: Text(context.t.integrity.whereUsedSheet.references),
       description: Text(description),
       titlePinned: true,
       descriptionPinned: true,
@@ -199,12 +201,17 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     if (_loading) {
       final progress = _progress;
       final detail = progress == null || progress.totalTables == 0
-          ? '正在检查关联表结构…'
-          : '已扫描 ${progress.completedTables}/${progress.totalTables} 张表'
-                '${progress.currentTableLabel == null ? '' : ' · ${progress.currentTableLabel}'}';
+          ? context.t.integrity.whereUsedSheet.checkingAssociationTableStructure
+          : context.t.integrity.whereUsedSheet.scannedTable(
+              completedTables: '${progress.completedTables}',
+              totalTables: '${progress.totalTables}',
+              currentTableLabel: progress.currentTableLabel == null
+                  ? ''
+                  : ' · ${context.t.metadata(progress.currentTableLabel!)}',
+            );
       return FoxyDialog.loadingPanel(
         context,
-        label: '正在查询引用关系',
+        label: context.t.integrity.whereUsedSheet.queryingReferences,
         detail: detail,
       );
     }
@@ -221,11 +228,18 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           mainAxisSize: MainAxisSize.min,
           spacing: FoxyTheme.spacingSm,
           children: [
-            FoxyDialog.hint(context, '引用查询未能完成，请重试。'),
+            FoxyDialog.hint(
+              context,
+              context
+                  .t
+                  .integrity
+                  .whereUsedSheet
+                  .quotedQueriesCouldNotBeCompleted,
+            ),
             FoxyButton.outline(
               size: FoxyButtonSize.sm,
               onPressed: _runQuery,
-              child: const Text('重新查询'),
+              child: Text(context.t.integrity.whereUsedSheet.query),
             ),
           ],
         ),
@@ -280,7 +294,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
             color: colors.mutedForeground,
           ),
           Text(
-            '未发现其他表引用此记录',
+            context.t.integrity.whereUsedSheet.noOtherTableCitingThisRecord,
             style: TextStyle(
               color: colors.foreground,
               fontSize: FoxyTheme.fontSizeBody,
@@ -289,7 +303,9 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           ),
           FoxyDialog.hint(
             context,
-            '已扫描 ${report.scannedTableCount} 张关联表，当前记录可安全修改或评估删除。',
+            context.t.integrity.whereUsedSheet.buildEmptyStateChildren(
+              '${report.scannedTableCount}',
+            ),
           ),
         ],
       ),
@@ -302,10 +318,13 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final showMatchRole =
         group.matchedLabels.length > 1 || group.matchedColumns.length > 1;
     final countText = group.errorMessage != null
-        ? '查询异常'
+        ? context.t.integrity.whereUsedSheet.queryAnomaly
         : group.hasMore
-        ? '前 ${group.records.length} / ${group.totalCount} 条'
-        : '${group.totalCount} 条';
+        ? context.t.integrity.whereUsedSheet.previous(
+            value: '${group.records.length}',
+            totalCount: '${group.totalCount}',
+          )
+        : context.t.integrity.whereUsedSheet.rule('${group.totalCount}');
 
     return FoxyDialog.panel(
       context,
@@ -315,7 +334,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         children: [
           _WhereUsedHoverRow(
             onTap: () => _toggleGroup(group.sourceTable),
-            semanticLabel: group.sourceTableLabel,
+            semanticLabel: context.t.metadata(group.sourceTableLabel),
             expanded: expanded,
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -338,7 +357,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                       children: [
                         Flexible(
                           child: Text(
-                            group.sourceTableLabel,
+                            context.t.metadata(group.sourceTableLabel),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -373,7 +392,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
               Padding(
                 padding: const EdgeInsets.all(FoxyTheme.spacingLg),
                 child: Text(
-                  group.errorMessage!,
+                  group.errorFor(context.t)!,
                   style: TextStyle(
                     color: colors.destructive,
                     fontSize: FoxyTheme.fontSizeSmall,
@@ -411,7 +430,13 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                           Expanded(
                             child: FoxyDialog.hint(
                               context,
-                              '仅预览前 ${group.records.length} 条，共 ${group.totalCount} 条引用（剩余 ${group.totalCount - group.records.length} 条未展开）',
+                              context.t.integrity.whereUsedSheet
+                                  .buildGroupCardChild(
+                                    value: '${group.records.length}',
+                                    totalCount: '${group.totalCount}',
+                                    valueOther:
+                                        '${group.totalCount - group.records.length}',
+                                  ),
                             ),
                           ),
                         ],
@@ -440,8 +465,9 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final preview = record.previewText?.trim();
     final hasPreview = preview != null && preview.isNotEmpty;
     final compactKey = _formatCompactKey(record, siblings);
-    final matchSummary = record.matchedLabels.isNotEmpty
-        ? record.matchedLabels.join('、')
+    final labels = record.matchedLabelsFor(context.t);
+    final matchSummary = labels.isNotEmpty
+        ? labels.join(context.t.common.listSeparator)
         : record.matchedColumns.join(', ');
     final showRole = showMatchRole && matchSummary.isNotEmpty;
 
@@ -547,8 +573,13 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     BuildContext context,
     List<WhereUsedSkippedDbcTable> skipped,
   ) {
-    final labels = skipped.take(5).map((table) => table.label).join('、');
-    final suffix = skipped.length > 5 ? ' 等' : '';
+    final labels = skipped
+        .take(5)
+        .map((table) => context.t.metadata(table.label))
+        .join(context.t.common.listSeparator);
+    final suffix = skipped.length > 5
+        ? context.t.integrity.whereUsedSheet.wait
+        : '';
     return Row(
       spacing: FoxyTheme.spacingXs,
       children: [
@@ -560,7 +591,11 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         Expanded(
           child: FoxyDialog.hint(
             context,
-            '已跳过 ${skipped.length} 张未导入的 DBC 表（$labels$suffix），导入后可参与反查。',
+            context.t.integrity.whereUsedSheet.buildSkippedDbcNoticeChild(
+              value: '${skipped.length}',
+              labels: labels,
+              suffix: suffix,
+            ),
           ),
         ),
       ],
@@ -575,8 +610,15 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         .where((group) => group.errorMessage != null)
         .length;
     final summary = failedTableCount > 0
-        ? '共 ${report.totalHitCount} 条引用 · ${report.hitTableCount} 张命中表 · $failedTableCount 张查询失败'
-        : '共 ${report.totalHitCount} 条引用 · ${report.hitTableCount} 张命中表';
+        ? context.t.integrity.whereUsedSheet.buildSummaryBar(
+            totalHitCount: '${report.totalHitCount}',
+            hitTableCount: '${report.hitTableCount}',
+            failedTableCount: '$failedTableCount',
+          )
+        : context.t.integrity.whereUsedSheet.buildSummaryBar2(
+            totalHitCount: '${report.totalHitCount}',
+            hitTableCount: '${report.hitTableCount}',
+          );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: FoxyTheme.spacingSm,
@@ -596,7 +638,11 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                 }
               });
             },
-            child: Text(allExpanded ? '全部折叠' : '全部展开'),
+            child: Text(
+              allExpanded
+                  ? context.t.integrity.whereUsedSheet.collapseAll
+                  : context.t.integrity.whereUsedSheet.expandAll,
+            ),
           ),
       ],
     );
@@ -652,7 +698,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       });
     } catch (error) {
       if (!mounted || token.isCancelled) return;
-      final message = FoxyExceptions.message(error);
+      final message = FoxyExceptions.describe(error);
       setState(() {
         _loading = false;
         _error = message;
@@ -660,8 +706,10 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       await DialogUtil.show<void>(
         context: context,
         barrierDismissible: false,
-        builder: (dialogContext) =>
-            DialogUtil.errorDialog(dialogContext, '引用查询失败：$message'),
+        builder: (dialogContext) => DialogUtil.errorDialog(
+          dialogContext,
+          dialogContext.t.integrity.whereUsedSheet.quotingQueryFailed(message),
+        ),
       );
     }
   }

@@ -37,7 +37,7 @@ typedef AgentTitleGenerator = Future<String?> Function(
 /// Sessions persist as JSONL files (see [AgentSessionStore]); the list holds
 /// lightweight metadata and content loads lazily when a session is selected.
 class AgentViewModel with FieldControllerMixin {
-  static const _defaultTitle = '新会话';
+  static const _defaultTitle = FoxyDefaults.metadataAgentViewModelNewSession;
   static const _summaryWaitTimeout = Duration(milliseconds: 1500);
 
   final AgentProviderStateViewModel _providerState;
@@ -209,7 +209,7 @@ class AgentViewModel with FieldControllerMixin {
     _activateSession(loaded);
   }
 
-  Future<void> send() async {
+  Future<void> send({FoxyTexts? texts}) async {
     if (!ready.value ||
         running.value ||
         _deleting.contains(activeSessionId.value)) {
@@ -237,7 +237,9 @@ class AgentViewModel with FieldControllerMixin {
     if (firstMessage) {
       session.title = AgentChatSession.titleFrom(text);
     }
-    final contextLabel = recordContext?.displayLabel;
+    final contextLabel = recordContext?.displayLabelFor(
+      texts ?? FoxyTexts.chinese,
+    );
     session.messages.add(
       AgentChatMessage(
         role: AgentChatRole.user,
@@ -245,7 +247,7 @@ class AgentViewModel with FieldControllerMixin {
         contextLabel: contextLabel,
       ),
     );
-    final run = _AgentRun(session);
+    final run = _AgentRun(session, texts ?? FoxyTexts.chinese);
     run.assistant = _appendAssistant(run);
     run.persistedItemCount = session.session.items.length;
     _runs.value = {..._runs.value, session.id: run};
@@ -422,14 +424,20 @@ class AgentViewModel with FieldControllerMixin {
     _persistAssistantSegment(run);
     _persistNewItems(run);
 
-    final text = '本轮未完成：${FoxyExceptions.message(error)}';
+    final label = FoxyTexts.msg.assistant.agent.roundNotCompleted(
+      FoxyExceptions.describe(error),
+    );
+    final text = run.texts.resolve(label);
+    // The model's replay context is independent of community translations.
     final item = <String, Object?>{
       'role': 'assistant',
-      'content': 'Foxy 运行诊断：$text',
+      'content': FoxyTexts.chinese.assistant.agent.foxyRunDiagnostic(
+        FoxyTexts.chinese.resolve(label),
+      ),
     };
     final session = run.session;
     session.messages.add(
-      AgentChatMessage(role: AgentChatRole.error, text: text),
+      AgentChatMessage(role: AgentChatRole.error, text: text, label: label),
     );
     session.session.addItems([item]);
     // Save the transcript and context together so a restored session replays
@@ -452,9 +460,14 @@ class AgentViewModel with FieldControllerMixin {
     final assistant = run.assistant;
     _clearEmptyAssistant(run);
     if (!run.hasText && !failed) {
-      const fallback = '（无回复）';
+      final label = FoxyTexts.msg.assistant.agent.noReply;
+      final fallback = run.texts.resolve(label);
       run.session.messages.add(
-        AgentChatMessage(role: AgentChatRole.assistant, text: fallback),
+        AgentChatMessage(
+          role: AgentChatRole.assistant,
+          text: fallback,
+          label: label,
+        ),
       );
       unawaited(
         _sessionStore.appendMessage(
@@ -509,8 +522,17 @@ class AgentViewModel with FieldControllerMixin {
         // tool lines instead of merging into the bubble above them.
         _persistAssistantSegment(run);
         _persistNewItems(run);
-        final line = '调用 $name${_compactArguments(arguments)}';
-        final message = AgentChatMessage(role: AgentChatRole.tool, text: line);
+        final label = FoxyTexts.msg.assistant.agent.call(
+          name: name,
+          arguments: _compactArguments(arguments),
+        );
+        final line = run.texts.resolve(label);
+        final message = AgentChatMessage(
+          role: AgentChatRole.tool,
+          text: line,
+          label: label,
+          toolCallId: callId,
+        );
         run.pendingToolCalls[callId] = message;
         run.session.messages.add(message);
         unawaited(
@@ -724,5 +746,7 @@ final class _AgentRun {
   /// Number of `AgentSession.items` already persisted for this run.
   var persistedItemCount = 0;
 
-  _AgentRun(this.session);
+  final FoxyTexts texts;
+
+  _AgentRun(this.session, this.texts);
 }

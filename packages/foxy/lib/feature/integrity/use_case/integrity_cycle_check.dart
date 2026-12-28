@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:foxy/feature/integrity/use_case/integrity_scan_reader.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_results.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:graphs/graphs.dart';
 
 /// Streams edges in stable order and reports one cyclic edge per source.
@@ -75,7 +76,8 @@ final class IntegrityCycleCheck {
       };
       await _results.addIssue(
         table: table,
-        reason: '引用掉落 $entry 形成嵌套循环',
+        reason: FoxyTexts.msg.integrity.integrityCycleCheck
+            .generateNestingLoops('$entry'),
         keyValues: keyValues,
         recordKey: _results.formatRecordKey([entryCol, itemCol], sample),
       );
@@ -86,7 +88,7 @@ final class IntegrityCycleCheck {
     required String table,
     required String sourceColumn,
     required String targetColumn,
-    required String Function(int node) reason,
+    required FoxyMessage Function(int node) reason,
   }) async {
     final tableSql = _reader.tableSql(table);
     if (tableSql == null) return;

@@ -191,6 +191,38 @@ void main() {
     expect(driver.readCount, 2);
   });
 
+  test(
+    'tool calls retain their identity when their label is translated',
+    () async {
+      final chat = _FakeChat();
+      final vm = _buildViewModel(chat, store);
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      vm.draftController.init('query');
+      await vm.send(texts: FoxyTexts.english);
+      chat.controller.add(
+        const AgentToolCallEvent(
+          callId: 'call_en',
+          name: 'query_rows',
+          arguments: {'name': '力量'},
+        ),
+      );
+      await pumpEventQueue();
+      final call = vm.messages.value.last;
+      expect(call.text, 'Call query_rows {"name":"力量"}');
+      expect(
+        call.displayText(FoxyTexts.chinese),
+        '调用 query_rows {"name":"力量"}',
+      );
+      final saved = (await store.load(vm.activeSessionId.value!))!
+          .messages
+          .last;
+      expect(saved.toolCallId, 'call_en');
+      expect(saved.displayText(FoxyTexts.chinese), call.text);
+      await chat.controller.close();
+    },
+  );
+
   test('interleaves assistant text and tool calls in model order', () async {
     final chat = _FakeChat();
     final viewModel = _buildViewModel(chat, store);

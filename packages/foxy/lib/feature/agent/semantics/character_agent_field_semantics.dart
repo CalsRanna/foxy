@@ -1,4 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// AzerothCore inventory relationships are logical links across schemas.
 abstract final class CharacterAgentFieldSemantics {
@@ -7,21 +8,23 @@ abstract final class CharacterAgentFieldSemantics {
   ) => {
     '$database.character_inventory': {
       'guid': ColumnSemantics.reference(
-        label: '角色',
+        label: FoxyDefaults.metadataCharacterAgentFieldSemanticsRole,
         reference: ColumnReference(
           table: '$database.characters',
           column: 'guid',
         ),
       ),
       'bag': ColumnSemantics.reference(
-        label: '容器物品实例（0 表示角色自带栏位）',
+        label: FoxyDefaults
+            .metadataCharacterAgentFieldSemanticsExamplesOfContainerArticles0Means,
         reference: ColumnReference(
           table: '$database.item_instance',
           column: 'guid',
         ),
       ),
       'item': ColumnSemantics.reference(
-        label: '物品实例',
+        label:
+            FoxyDefaults.metadataCharacterAgentFieldSemanticsExamplesOfArticles,
         reference: ColumnReference(
           table: '$database.item_instance',
           column: 'guid',
@@ -30,11 +33,11 @@ abstract final class CharacterAgentFieldSemantics {
     },
     '$database.item_instance': {
       'itemEntry': const ColumnSemantics.reference(
-        label: '物品模板',
+        label: FoxyDefaults.metadataMenuItemTemplateTitle,
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'owner_guid': ColumnSemantics.reference(
-        label: '物品所有者',
+        label: FoxyDefaults.metadataCharacterAgentFieldSemanticsOwnerOfGoods,
         reference: ColumnReference(
           table: '$database.characters',
           column: 'guid',

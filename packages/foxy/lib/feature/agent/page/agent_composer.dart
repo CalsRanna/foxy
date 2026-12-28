@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
@@ -55,14 +56,16 @@ class _AgentComposerState extends State<AgentComposer> {
     );
     final recordContext = widget.recordContext;
     final hintText = !widget.ready
-        ? '正在加载模型配置…'
+        ? context.t.assistant.agentComposer.loadingModelConfiguration
         : widget.running
-        ? '正在生成回复，完成后可继续提问'
+        ? context.t.assistant.agentComposer.generatingAResponseCanContinueAsking
         : !widget.configured
-        ? '先在设置中配置 AI 模型，即可向博学者提问'
+        ? context.t.assistant.agentComposer.configureTheAiModelInThe
         : recordContext != null
-        ? '围绕「${recordContext.displayLabel}」补充你的问题'
-        : '向博学者提问，如查询生物、物品、法术、任务或 Foxy 用法';
+        ? context.t.assistant.agentComposer.aroundPlusYourQuestions(
+            recordContext.displayLabelFor(context.t),
+          )
+        : context.t.assistant.agentComposer.questionsToScholarsForExampleAbout;
     final hintColor = !widget.ready || widget.running
         ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaMuted)
         : colors.mutedForeground;
@@ -187,7 +190,7 @@ class _AgentComposerState extends State<AgentComposer> {
           HugeIcons.strokeRoundedSettings02,
           size: FoxyTheme.iconSizeSm,
         ),
-        child: const Text('前往设置'),
+        child: Text(context.t.common.openSettings),
       );
     }
 
@@ -200,7 +203,9 @@ class _AgentComposerState extends State<AgentComposer> {
           ? HugeIcons.strokeRoundedStop
           : HugeIcons.strokeRoundedArrowUp02,
       size: FoxyIconButtonSize.md,
-      semanticLabel: widget.running ? '停止' : '发送（Enter）',
+      semanticLabel: widget.running
+          ? context.t.assistant.agentComposer.stop
+          : context.t.assistant.agentComposer.sendEnter,
       backgroundColor: backgroundColor,
       foregroundColor: foregroundColor,
       enabled: isPrimary,
@@ -213,12 +218,12 @@ class _AgentComposerState extends State<AgentComposer> {
     final modelName = widget.modelName?.trim();
     final hasModel = widget.ready && modelName != null && modelName.isNotEmpty;
     final hint = !widget.ready
-        ? '正在加载模型配置'
+        ? context.t.assistant.agentComposer.loadingModelConfiguration2
         : !widget.configured && !widget.running
-        ? '尚未配置模型服务商'
+        ? context.t.assistant.agentComposer.modelServerNotConfigured
         : widget.running
-        ? '点击右侧按钮可随时停止'
-        : 'Enter 发送 · Shift+Enter 换行';
+        ? context.t.assistant.agentComposer.clickOnTheRightButtonTo
+        : context.t.assistant.agentComposer.buildFooterMeta;
 
     return Row(
       spacing: FoxyTheme.spacingSm,
@@ -277,7 +282,7 @@ class _AgentComposerState extends State<AgentComposer> {
             color: colors.primary,
           ),
           Text(
-            '当前记录',
+            context.t.assistant.agentComposer.currentRecord,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               color: colors.primary,
@@ -289,7 +294,7 @@ class _AgentComposerState extends State<AgentComposer> {
               TextSpan(
                 children: [
                   TextSpan(
-                    text: recordContext.displayLabel,
+                    text: recordContext.displayLabelFor(context.t),
                     style: TextStyle(
                       color: colors.foreground,
                       fontWeight: FoxyTheme.fontWeightMedium,
@@ -311,7 +316,8 @@ class _AgentComposerState extends State<AgentComposer> {
             FoxyIconButton.ghost(
               icon: HugeIcons.strokeRoundedCancel01,
               size: FoxyIconButtonSize.xs,
-              semanticLabel: '清除记录上下文',
+              semanticLabel:
+                  context.t.assistant.agentComposer.clearTheContextOfTheRecord,
               foregroundColor: colors.mutedForeground,
               onPressed: widget.onClearRecordContext!,
             ),

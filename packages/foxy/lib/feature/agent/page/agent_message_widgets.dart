@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
@@ -65,7 +67,9 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final visible = _hovered || _focused || _copied;
-    final label = _copied ? '已复制' : '复制回复';
+    final label = _copied
+        ? context.t.common.copied
+        : context.t.assistant.agentMessageWidgets.copyResponse;
     return MouseRegion(
       onEnter: (_) => _setHovered(true),
       onExit: (_) => _setHovered(false),
@@ -130,7 +134,11 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
     try {
       await Clipboard.setData(ClipboardData(text: widget.text));
     } on PlatformException {
-      if (mounted) DialogUtil.instance.error('复制回复失败');
+      if (mounted) {
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.assistant.agentMessageWidgets.failedToCopyReply,
+        );
+      }
       return;
     }
     if (!mounted) return;

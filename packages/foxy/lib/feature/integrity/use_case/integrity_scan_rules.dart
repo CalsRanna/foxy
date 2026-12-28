@@ -190,11 +190,18 @@ final class IntegrityScanRules {
 
   Future<bool> _ruleCreatureConfigBroken() async {
     for (final edge in _creatureConfig) {
-      final label = edge.sourceColumn == 'lootid' ? '掉落编号' : edge.fieldLabel;
+      final label = edge.sourceColumn == 'lootid'
+          ? FoxyDefaults.metadataLootPickerLootId
+          : edge.fieldLabel;
       await _references.check(
         edge,
-        reasonBuilder: (value, _) =>
-            '$label ${edge.sourceColumn} = $value 在 ${edge.targetTable} 中不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleCreatureConfigBrokenReasonBuilder(
+              label: FoxyTexts.metadataMessage(label),
+              sourceColumn: edge.sourceColumn,
+              value: '$value',
+              targetTable: edge.targetTable,
+            ),
       );
     }
     return false;
@@ -209,8 +216,12 @@ final class IntegrityScanRules {
             ? _requirementKeys
             : const [],
         canLocateSql: _entranceParentSql(edge),
-        reasonBuilder: (value, _) =>
-            '${edge.fieldLabel} $value 在 ${edge.targetTable} 中不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleEntranceReferenceBrokenReasonBuilder(
+              fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+              value: '$value',
+              targetTable: edge.targetTable,
+            ),
       );
     }
     return false;
@@ -240,7 +251,8 @@ final class IntegrityScanRules {
         final entry = row[entryCol.toLowerCase()];
         await _results.addIssue(
           table: 'item_template',
-          reason: '世界库中存在，$dbcFile 中没有对应记录',
+          reason: FoxyTexts.msg.integrity.integrityScanRules
+              .ruleItemNotSyncedDbcReason(dbcFile),
           keyValues: {entryCol: entry},
           recordKey: '$entry',
         );
@@ -308,7 +320,11 @@ final class IntegrityScanRules {
           final group = row[groupCol.toLowerCase()];
           await _results.addIssue(
             table: table,
-            reason: '分组 $group 概率合计 $formatted%，超过 100%',
+            reason: FoxyTexts.msg.integrity.integrityScanRules
+                .ruleLootGroupChanceExceededReason(
+                  group: '$group',
+                  formatted: formatted,
+                ),
             keyValues: _results.keyValues(effectiveKeyCols, row),
             recordKey: _results.formatRecordKey([entryCol, groupCol], row),
           );
@@ -338,7 +354,11 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         displayColumns: const ['Entry', 'Item'],
-        reasonBuilder: (value, _) => '物品 $value 在 ${edge.targetTable} 中不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleLootItemMissingReasonBuilder(
+              value: '$value',
+              targetTable: edge.targetTable,
+            ),
       );
     }
     return false;
@@ -356,22 +376,40 @@ final class IntegrityScanRules {
       ];
       if (edge.sourceColumn == 'guid') {
         if (_reader.columnName(table, parentKey) == null) continue;
-        final parent = poolMember ? '刷新池' : '事件';
+        final parent = poolMember
+            ? FoxyDefaults.metadataMenuPoolTemplateTitle
+            : FoxyDefaults.metadataIntegrityScanRulesEvents;
         await _references.check(
           edge,
           requiredKey: true,
           displayColumns: columns,
           canLocateSql: _reachableParentSql(table, parentKey),
-          reasonBuilder: (value, row) =>
-              '$parent ${row[parentKey.toLowerCase()]} 引用的${edge.fieldLabel} GUID $value 不存在',
+          reasonBuilder: (value, row) => FoxyTexts
+              .msg
+              .integrity
+              .integrityScanRules
+              .rulePoolEventBrokenReasonBuilder(
+                parent: FoxyTexts.metadataMessage(parent),
+                toLowerCase: '${row[parentKey.toLowerCase()]}',
+                fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+                value: '$value',
+              ),
         );
       } else {
         await _references.check(
           edge,
           displayColumns: poolMember ? columns : const [],
           canLocateSql: poolMember ? 'FALSE' : null,
-          reasonBuilder: (value, _) =>
-              '${edge.fieldLabel} ${edge.sourceColumn} = $value 在 ${edge.targetTable} 中不存在',
+          reasonBuilder: (value, _) => FoxyTexts
+              .msg
+              .integrity
+              .integrityScanRules
+              .rulePoolEventBrokenReasonBuilder2(
+                fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+                sourceColumn: edge.sourceColumn,
+                value: '$value',
+                targetTable: edge.targetTable,
+              ),
         );
       }
     }
@@ -379,13 +417,15 @@ final class IntegrityScanRules {
       table: 'pool_pool',
       sourceColumn: 'mother_pool',
       targetColumn: 'pool_id',
-      reason: (node) => '刷新池嵌套形成循环（刷新池 $node）',
+      reason: (node) => FoxyTexts.msg.integrity.integrityScanRules
+          .rulePoolEventBrokenReason('$node'),
     );
     await _cycles.checkRelation(
       table: 'game_event_prerequisite',
       sourceColumn: 'eventEntry',
       targetColumn: 'prerequisite_event',
-      reason: (node) => '事件前置关系形成循环（事件 $node）',
+      reason: (node) => FoxyTexts.msg.integrity.integrityScanRules
+          .rulePoolEventBrokenReason2('$node'),
     );
     return false;
   }
@@ -393,13 +433,20 @@ final class IntegrityScanRules {
   Future<bool> _ruleQuestRelationMissing() async {
     for (final edge in _questRelationEdges) {
       final noun = switch ((edge.sourceTable, edge.sourceColumn)) {
-        ('game_event_creature_quest', 'id') => '生物',
-        ('game_event_gameobject_quest', 'id') => '游戏对象',
+        ('game_event_creature_quest', 'id') =>
+          FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+        ('game_event_gameobject_quest', 'id') =>
+          FoxyDefaults.metadataGameObjectQuestEnderId,
         _ => edge.fieldLabel,
       };
       await _references.check(
         edge,
-        reasonBuilder: (value, _) => '$noun $value 在 ${edge.targetTable} 中不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleQuestRelationMissingReasonBuilder(
+              noun: FoxyTexts.metadataMessage(noun),
+              value: '$value',
+              targetTable: edge.targetTable,
+            ),
       );
     }
     return false;
@@ -410,8 +457,11 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         displayColumns: const ['Entry', 'Item', 'Reference'],
-        reasonBuilder: (value, _) =>
-            '引用的掉落分组 $value 在 ${edge.targetTable} 中不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleReferenceLootBrokenReasonBuilder(
+              value: '$value',
+              targetTable: edge.targetTable,
+            ),
       );
     }
     await _cycles.checkReferenceLoot();
@@ -426,8 +476,20 @@ final class IntegrityScanRules {
         requiredKey: true,
         canLocateSql: addon ? 'FALSE' : null,
         reasonBuilder: (value, _) => addon
-            ? '附加属性所属的${edge.targetTableLabel} GUID $value 不存在'
-            : '${edge.sourceTableLabel}引用的模板 $value 不存在',
+            ? FoxyTexts.msg.integrity.integrityScanRules
+                  .ruleSpawnReferenceBrokenReasonBuilder(
+                    targetTableLabel: FoxyTexts.metadataMessage(
+                      edge.targetTableLabel,
+                    ),
+                    value: '$value',
+                  )
+            : FoxyTexts.msg.integrity.integrityScanRules
+                  .quotedTemplatesDoesNotExist(
+                    sourceTableLabel: FoxyTexts.metadataMessage(
+                      edge.sourceTableLabel,
+                    ),
+                    value: '$value',
+                  ),
       );
     }
 
@@ -436,7 +498,11 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         extraWhereSql: _reachableParentSql(edge.sourceTable, 'guid'),
-        reasonBuilder: (value, _) => '路径 $value 在 ${edge.targetTable} 中没有节点',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleSpawnReferenceBrokenReasonBuilder2(
+              value: '$value',
+              targetTable: edge.targetTable,
+            ),
       );
     }
 
@@ -445,7 +511,8 @@ final class IntegrityScanRules {
         edge,
         requiredKey: true,
         canLocateSql: 'FALSE',
-        reasonBuilder: (value, _) => '移动覆盖所属的生物实例 GUID $value 不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleSpawnReferenceBrokenReasonBuilder3('$value'),
       );
     }
 
@@ -466,8 +533,13 @@ final class IntegrityScanRules {
         canLocateSql: leader
             ? _reachableParentSql(table, 'memberGUID')
             : 'FALSE',
-        reasonBuilder: (value, _) =>
-            '编队${leader ? '队长' : '成员'}对应的生物实例 GUID $value 不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleSpawnReferenceBrokenReasonBuilder4(
+              leader: leader
+                  ? FoxyTexts.msg.integrity.scan.leader
+                  : FoxyTexts.msg.integrity.scan.member,
+              value: '$value',
+            ),
       );
     }
 
@@ -476,8 +548,13 @@ final class IntegrityScanRules {
         edge,
         // The reason identifies the source type; keep both id and link visible.
         displayColumns: const ['entryorguid', 'id', 'link'],
-        reasonBuilder: (value, _) =>
-            'SmartAI 脚本所属的${edge.targetTableLabel} GUID ${IntegrityScanReader.asInt(value)!.abs()} 不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleSpawnReferenceBrokenReasonBuilder5(
+              targetTableLabel: FoxyTexts.metadataMessage(
+                edge.targetTableLabel,
+              ),
+              abs: '${IntegrityScanReader.asInt(value)!.abs()}',
+            ),
       );
     }
     return false;
@@ -489,8 +566,15 @@ final class IntegrityScanRules {
         edge,
         displayColumns: const ['entry', 'item'],
         reasonBuilder: (value, _) => edge.targetTable == 'npc_vendor'
-            ? '引用的商品列表 ${IntegrityScanReader.asInt(value)!.abs()} 在 npc_vendor 中不存在'
-            : '出售物品 $value 在 ${edge.targetTable} 中不存在',
+            ? FoxyTexts.msg.integrity.integrityScanRules
+                  .ruleVendorItemMissingReasonBuilder(
+                    '${IntegrityScanReader.asInt(value)!.abs()}',
+                  )
+            : FoxyTexts.msg.integrity.integrityScanRules
+                  .ruleVendorItemMissingReasonBuilder2(
+                    value: '$value',
+                    targetTable: edge.targetTable,
+                  ),
       );
     }
     return false;
@@ -513,8 +597,12 @@ final class IntegrityScanRules {
         displayColumns: edge.sourceTable == 'dungeon_access_requirements'
             ? _requirementKeys
             : const [],
-        reasonBuilder: (value, _) =>
-            '${edge.fieldLabel} $value 在 $targetFile 中不存在',
+        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
+            .ruleWorldDbcReferenceMissingReasonBuilder(
+              fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+              value: '$value',
+              targetFile: targetFile,
+            ),
       );
       executed = true;
     }

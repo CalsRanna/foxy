@@ -20,6 +20,7 @@ import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -435,7 +436,16 @@ void main() {
         ),
       ]);
 
-      await tester.pumpWidget(wrapApp());
+      final language = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(language.dispose);
+      await tester.pumpWidget(
+        ValueListenableBuilder(
+          valueListenable: language,
+          builder: (_, texts, child) =>
+              FoxyTextScope(texts: texts, child: child!),
+          child: wrapApp(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('已扫描 3 张表 · 2 条规则 · 跳过 1 张未导入 DBC 表'), findsOneWidget);
@@ -455,6 +465,24 @@ void main() {
         ),
         findsOneWidget,
       );
+      language.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(find.text('Errors (1)'), findsOneWidget);
+      expect(find.text('Warnings (1)'), findsOneWidget);
+      expect(
+        find.textContaining('Skipped 1 DBC table pending import'),
+        findsOneWidget,
+      );
+      expect(find.text('Item missing from Item.dbc'), findsOneWidget);
+      expect(find.text('Open Creature loot'), findsOneWidget);
+      expect(find.text('Integrity issue details'), findsOneWidget);
+      expect(
+        find.text('Creature loot (creature_loot_template)'),
+        findsOneWidget,
+      );
+      expect(find.text(longReason), findsWidgets);
+      language.value = FoxyTexts.chinese;
+      await tester.pumpAndSettle();
       final closeButton = tester.widget<ShadButton>(
         find.widgetWithText(ShadButton, '关闭'),
       );

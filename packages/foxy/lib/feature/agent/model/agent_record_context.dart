@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Current detail-page record context attached to a Lorekeeper conversation.
 ///
@@ -38,13 +39,7 @@ final class AgentRecordContext {
   });
 
   /// Compact display label shown in the composer chip and user message tag.
-  String get displayLabel {
-    final trimmedName = recordName?.trim();
-    if (trimmedName != null && trimmedName.isNotEmpty) {
-      return '$tableLabel $recordKey · $trimmedName';
-    }
-    return '$tableLabel $recordKey';
-  }
+  String get displayLabel => displayLabelFor(FoxyTexts.chinese);
 
   @override
   int get hashCode => Object.hash(
@@ -124,4 +119,13 @@ final class AgentRecordContext {
     summaryFields: summaryFields ?? this.summaryFields,
     loadingSummary: loadingSummary ?? this.loadingSummary,
   );
+
+  String displayLabelFor(FoxyTexts texts) {
+    final label = texts.metadata(tableLabel);
+    final trimmedName = recordName?.trim();
+    if (trimmedName != null && trimmedName.isNotEmpty) {
+      return '$label $recordKey · $trimmedName';
+    }
+    return '$label $recordKey';
+  }
 }

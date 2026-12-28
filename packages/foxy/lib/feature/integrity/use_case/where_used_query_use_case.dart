@@ -352,7 +352,7 @@ final class WhereUsedQueryUseCase {
         records: const [],
         matchedColumns: group.sourceColumns,
         matchedLabels: const [],
-        errorMessage: FoxyExceptions.message(error),
+        failure: FoxyExceptions.describe(error),
       );
     }
   }
@@ -403,6 +403,18 @@ final class WhereUsedQueryUseCase {
   static String _bareTableName(String normalizedTable) {
     final dot = normalizedTable.lastIndexOf('.');
     return dot == -1 ? normalizedTable : normalizedTable.substring(dot + 1);
+  }
+
+  static String? _branchLabel(ReferenceEdge edge) {
+    final branch = edge.branchLabel;
+    if (branch == null ||
+        branch.isEmpty ||
+        branch == edge.fieldLabel ||
+        branch.startsWith(FoxyDefaults.metadataWhereUsedQueryUseCasePositive) ||
+        branch.startsWith(FoxyDefaults.metadataWhereUsedQueryUseCaseNegative)) {
+      return null;
+    }
+    return branch;
   }
 
   static WhereUsedSqlClause? _buildEdgeClause({
@@ -462,18 +474,14 @@ final class WhereUsedQueryUseCase {
 
     final matchedColumns = <String>[];
     final seenColumns = <String>{};
-    final matchedLabels = <String>[];
-    final seenLabels = <String>{};
+    final matchedFields = <({String field, String? branch})>{};
 
     for (final edge in edges) {
       if (!_edgeMatchesRow(edge, targetId, lowered)) continue;
       if (seenColumns.add(edge.sourceColumn.toLowerCase())) {
         matchedColumns.add(edge.sourceColumn);
       }
-      final label = _formatEdgeLabel(edge);
-      if (seenLabels.add(label)) {
-        matchedLabels.add(label);
-      }
+      matchedFields.add((field: edge.fieldLabel, branch: _branchLabel(edge)));
     }
 
     final displayKey = _formatDisplayKey(routeColumns, keyValues, lowered);
@@ -485,7 +493,7 @@ final class WhereUsedQueryUseCase {
       displayKey: displayKey,
       previewText: previewText,
       matchedColumns: List<String>.unmodifiable(matchedColumns),
-      matchedLabels: List<String>.unmodifiable(matchedLabels),
+      matchedFields: List.unmodifiable(matchedFields),
     );
   }
 
@@ -615,18 +623,6 @@ final class WhereUsedQueryUseCase {
       return '${fallbackEntry.key}=${fallbackEntry.value}';
     }
     return '-';
-  }
-
-  static String _formatEdgeLabel(ReferenceEdge edge) {
-    final branch = edge.branchLabel;
-    if (branch == null ||
-        branch.isEmpty ||
-        branch == edge.fieldLabel ||
-        branch.startsWith('正数：') ||
-        branch.startsWith('负数：')) {
-      return edge.fieldLabel;
-    }
-    return '${edge.fieldLabel}（$branch）';
   }
 
   static List<String> _pickPreviewColumns(Map<String, String> actualColumns) {

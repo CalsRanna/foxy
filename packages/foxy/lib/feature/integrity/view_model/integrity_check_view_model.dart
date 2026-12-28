@@ -19,7 +19,8 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   final cancelling = signal(false);
   final report = signal<IntegrityReport?>(null);
   final progress = signal<IntegrityProgress?>(null);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
+  FoxyMessage? refreshFailure;
   final refreshError = signal<String?>(null);
   final query = signal('');
   final page = signal(1);
@@ -111,7 +112,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
 
   /// Starts a full scan; returns the new report on completion, or `null` when
   /// the scan was cancelled, failed, or already running.
-  Future<IntegrityReport?> startScan() async {
+  Future<IntegrityReport?> startScan({FoxyTexts? texts}) async {
     if (isDisposed || isScanning) return null;
     _initialLoadAttempted = true;
     _invalidatePage();
@@ -123,6 +124,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     state.value = IntegrityScanState.scanning;
     try {
       final result = await _useCase.execute(
+        texts: texts,
         cancelToken: token,
         onProgress: (value) {
           if (isDisposed || !identical(_cancelToken, token)) return;
@@ -139,12 +141,13 @@ class IntegrityCheckViewModel with FieldControllerMixin {
       if (isDisposed || !identical(_cancelToken, token)) return null;
       query.value = '';
       searchController.init('');
+      refreshFailure = null;
       refreshError.value = null;
       _applyPage(result, firstPage);
       return result;
     } catch (error) {
       if (isDisposed || !identical(_cancelToken, token)) return null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       return null;
     } finally {
       if (!isDisposed && identical(_cancelToken, token)) {
@@ -180,6 +183,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     if (!initial && current == null) return;
     final requestId = ++_pageRequestId;
     loadingPage.value = true;
+    refreshFailure = null;
     refreshError.value = null;
     try {
       final snapshot = current ?? await _useCase.loadLatestReport();
@@ -199,7 +203,11 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     } catch (error) {
       if (requestId != _pageRequestId) return;
       if (!initial) {
-        refreshError.value = '查询失败：${FoxyExceptions.message(error)}';
+        final failure = FoxyTexts.msg.integrity.integrityCheck.queryFailed(
+          FoxyExceptions.describe(error),
+        );
+        refreshFailure = failure;
+        refreshError.value = FoxyTexts.chinese.resolve(failure);
       }
       LoggerUtil.instance.w('Failed to load integrity issue page: $error');
     } finally {

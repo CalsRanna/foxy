@@ -8,6 +8,7 @@ import 'package:foxy_core/foxy_core.dart';
 final class IntegrityScanResults {
   static const writeBatchSize = 500;
 
+  final FoxyTexts _texts;
   final String _scanId;
   final IntegrityIssueStore _issueStore;
   final int _totalRules;
@@ -26,6 +27,7 @@ final class IntegrityScanResults {
 
   IntegrityScanResults({
     required this._scanId,
+    required this._texts,
     required this._issueStore,
     required this._totalRules,
     required this._onProgress,
@@ -46,7 +48,7 @@ final class IntegrityScanResults {
 
   Future<void> addIssue({
     required String table,
-    required String reason,
+    required FoxyMessage reason,
     required Map<String, Object?> keyValues,
     required String recordKey,
   }) async {
@@ -56,7 +58,8 @@ final class IntegrityScanResults {
         table: table,
         tableLabel: tableLabel(table),
         recordKey: recordKey,
-        reason: reason,
+        // Queryable snapshots retain the edition used for this scan.
+        reason: _texts.resolve(reason),
         keyValues: Map<String, Object?>.unmodifiable(keyValues),
       ),
     );

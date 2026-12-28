@@ -3,7 +3,9 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -31,14 +33,15 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
   Widget build(BuildContext context) {
     return FoxyDialog(
       size: DialogSize.medium,
-      title: '模型服务商',
-      description: '支持任意兼容 Responses 协议的服务商，请求发往 {Base URL}/responses。',
+      title: context.t.assistant.agentProviderDialog.modelProvider,
+      description: context.t.assistant.agentProviderDialog
+          .useAnyResponsesCompatibleProviderRequests('{Base URL}'),
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
-        FoxyButton(onPressed: _submit, child: const Text('保存')),
+        FoxyButton(onPressed: _submit, child: Text(context.t.common.save)),
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -54,10 +57,11 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             ),
           ),
           FoxyFormItem(
-            label: '模型名称',
+            label: context.t.assistant.agentProviderDialog.modelName,
             child: FoxyStringInput(
               controller: _modelController,
-              placeholder: '例如 gpt-4o',
+              placeholder:
+                  context.t.assistant.agentProviderDialog.forExampleGpt4O,
               onSubmitted: (_) => _submit(),
             ),
           ),
@@ -65,20 +69,31 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             label: 'API Key',
             child: FoxyStringInput(
               controller: _apiKeyController,
-              placeholder: '本地服务可留空',
+              placeholder: context
+                  .t
+                  .assistant
+                  .agentProviderDialog
+                  .localServiceCanBeLeftEmpty,
               obscureText: true,
               onSubmitted: (_) => _submit(),
             ),
           ),
           FoxyFormItem(
-            label: '推理摘要',
+            label: context.t.assistant.agentProviderDialog.reasoningSummary,
             child: Align(
               alignment: Alignment.centerLeft,
               child: ShadSwitch(
                 value: _requestReasoningSummary,
                 onChanged: (value) =>
                     setState(() => _requestReasoningSummary = value),
-                label: FoxyDialog.hint(context, '请求推理摘要（仅支持的模型）'),
+                label: FoxyDialog.hint(
+                  context,
+                  context
+                      .t
+                      .assistant
+                      .agentProviderDialog
+                      .summaryOfRequestsForReasoningModels,
+                ),
               ),
             ),
           ),
@@ -107,7 +122,9 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
     final baseUrl = _baseUrlController.collect().trim();
     final model = _modelController.collect().trim();
     if (baseUrl.isEmpty || model.isEmpty) {
-      DialogUtil.instance.error('请填写 Base URL 和模型名称');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.assistant.agentProviderDialog.submit,
+      );
       return;
     }
     final uri = Uri.tryParse(baseUrl);
@@ -118,7 +135,9 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
         uri.hasAuthority &&
         uri.host.isNotEmpty;
     if (!validBaseUrl) {
-      DialogUtil.instance.error('Base URL 必须以 http:// 或 https:// 开头并包含有效地址');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.assistant.agentProviderDialog.submit2,
+      );
       return;
     }
     Navigator.of(context).pop(

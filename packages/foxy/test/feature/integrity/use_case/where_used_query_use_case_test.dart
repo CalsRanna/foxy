@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart'
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 void main() {
   const resolver = RouteResolver();
@@ -213,7 +214,8 @@ void main() {
             dependsOn: const ['Reference'],
             branches: (_) => const [
               ColumnSemanticBranch(
-                label: '直接掉落',
+                label:
+                    FoxyDefaults.metadataLootFieldSemanticsDirectDropReference0,
                 when: [ColumnSemanticCondition.equals('Reference', 0)],
                 semantics: ColumnSemantics.reference(
                   label: '物品',
@@ -348,7 +350,12 @@ void main() {
         (group) => group.sourceTable == 'creature_loot_template',
       );
       expect(lootGroup.records.single.matchedColumns, ['Item']);
-      expect(lootGroup.records.single.matchedLabels, ['物品（直接掉落）']);
+      expect(lootGroup.records.single.matchedLabels, [
+        '物品（直接掉落物品（Reference = 0））',
+      ]);
+      expect(lootGroup.records.single.matchedLabelsFor(FoxyTexts.english), [
+        'Item (Direct item drop (Reference = 0))',
+      ]);
       expect(
         queries.any(
           (sql) => sql.contains('LIMIT ${WhereUsedQueryUseCase.previewLimit}'),

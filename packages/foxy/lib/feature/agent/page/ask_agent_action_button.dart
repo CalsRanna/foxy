@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -53,7 +54,7 @@ class _AskAgentActionButtonState extends State<AskAgentActionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final label = FoxyShortcut.askAgent.label;
+    final label = context.t.metadata(FoxyShortcut.askAgent.label);
     return FoxyIconButton.outline(
       icon: HugeIcons.strokeRoundedAiSparkles,
       size: FoxyIconButtonSize.sm,

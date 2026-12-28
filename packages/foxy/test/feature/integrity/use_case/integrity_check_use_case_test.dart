@@ -88,14 +88,23 @@ void main() {
         },
       );
       final store = InMemoryIntegrityIssueStore();
-      final report = await _useCase(
+      final check = _useCase(
         db,
         store: store,
         rules: const [IntegrityRuleId.vendorItemMissing],
-      ).execute();
+      );
+      final report = await check.execute();
       final issue = store.issuesFor(report.scanId).single;
       expect(issue.reason, '引用的商品列表 34040 在 npc_vendor 中不存在');
       expect(issue.keyValues['item'], -34040);
+      final translated = await check.execute(texts: FoxyTexts.english);
+      final localized = store.issuesFor(translated.scanId).single;
+      expect(
+        localized.reason,
+        'Vendor list 34040 does not exist in npc_vendor.',
+      );
+      expect(localized.keyValues, issue.keyValues);
+      expect(issue.reason, '引用的商品列表 34040 在 npc_vendor 中不存在');
     },
   );
 
