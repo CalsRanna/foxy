@@ -29,6 +29,7 @@ import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_cas
 import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -60,10 +61,13 @@ void main() {
     localeEnabled: false,
   );
 
-  Widget wrap(Widget child) {
+  Widget wrap(Widget child, {Locale locale = const Locale('zh')}) {
     return ShadApp(
       navigatorKey: FoxyRouter.router.navigatorKey,
       home: Scaffold(body: Center(child: child)),
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 
@@ -81,6 +85,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     expect(find.text('问题反馈'), findsOneWidget);
     expect(find.text('正在采集环境信息…'), findsOneWidget);
@@ -175,6 +180,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('打开反馈'));
     await tester.pumpAndSettle();
@@ -286,7 +292,14 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
+    await tester.pumpWidget(
+      ShadApp.router(
+        routerConfig: router.config(),
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('问题反馈'), findsOneWidget);
@@ -298,6 +311,28 @@ void main() {
     expect(find.text('在 GitHub 提交'), findsOneWidget);
     expect(find.textContaining('1.5.4+154'), findsOneWidget);
     expect(find.textContaining('8.0.36'), findsOneWidget);
+  });
+
+  testWidgets('renders the English copy when the locale is English', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        FeedbackDialog(loadDiagnostics: () async => populatedDiagnostics),
+        locale: const Locale('en'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Feedback'), findsOneWidget);
+    expect(find.text('Copy report'), findsOneWidget);
+    expect(find.text('Submit on GitHub'), findsOneWidget);
+    expect(find.text('Report type'), findsOneWidget);
+    expect(find.text('Server source'), findsOneWidget);
+    expect(find.text('Environment'), findsOneWidget);
+    expect(find.text('Error log'), findsOneWidget);
+    expect(find.textContaining('2 lines'), findsOneWidget);
+    expect(find.text('问题反馈'), findsNothing);
   });
 
   testWidgets('handles narrow viewport and long diagnostics without overflow', (

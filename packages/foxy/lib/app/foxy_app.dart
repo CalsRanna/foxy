@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.dart';
+import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -57,6 +58,8 @@ class FoxyApp extends StatelessWidget {
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: _routerConfig,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,

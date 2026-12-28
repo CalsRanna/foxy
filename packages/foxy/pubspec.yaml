@@ -11,6 +11,8 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   archive: ^4.0.9
   # auto_route_generator 10.6.0 requires auto_route ^11.1.0.
@@ -33,6 +35,7 @@ dependencies:
   graphs: ^2.3.2
   http: ^1.6.0
   hugeicons_stroke_font: 0.2.0
+  intl: ^0.20.3
   laconic: ^5.0.1
   laconic_mysql: ^4.0.1
   logger: ^2.4.0
@@ -68,6 +71,8 @@ dev_dependencies:
 flutter:
   config:
     enable-swift-package-manager: true
+
+  generate: true
 
   uses-material-design: true
 

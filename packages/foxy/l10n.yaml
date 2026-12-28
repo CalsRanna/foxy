@@ -1,0 +1,6 @@
+arb-dir: lib/shared/l10n
+template-arb-file: app_zh.arb
+output-localization-file: app_localizations.g.dart
+output-class: AppLocalizations
+output-dir: lib/shared/l10n/generated
+nullable-getter: false

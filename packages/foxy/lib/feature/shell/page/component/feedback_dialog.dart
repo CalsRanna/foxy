@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/feature/shell/model/feedback_report.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -74,38 +75,30 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
   bool get _canSubmit => _title.trim().isNotEmpty;
 
-  FeedbackDiagnostics get _effectiveDiagnostics =>
-      _diagnostics ??
-      FeedbackDiagnostics(
-        appVersion: '未知版本',
-        channel: ReleaseChannel.installed.name,
-        operatingSystem: '未知系统',
-        localeEnabled: false,
-      );
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final canSubmit = _canSubmit && !_submitting;
     return FoxyDialog(
       size: DialogSize.large,
-      title: '问题反馈',
+      title: l10n.feedbackDialogTitle,
       actions: [
         FoxyButton.outline(
           enabled: !_submitting,
           onPressed: _copyFeedback,
-          child: const Text('复制反馈内容'),
+          child: Text(l10n.feedbackCopyButton),
         ),
         const Spacer(),
         FoxyButton.outline(
           enabled: !_submitting,
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('取消'),
+          child: Text(l10n.feedbackCancelButton),
         ),
         FoxyButton(
           enabled: canSubmit,
-          disabledTooltip: !_canSubmit ? '请先填写问题标题' : null,
+          disabledTooltip: !_canSubmit ? l10n.feedbackTitleRequired : null,
           onPressed: _submitToGitHub,
-          child: const Text('在 GitHub 提交'),
+          child: Text(l10n.feedbackSubmitButton),
         ),
       ],
       child: Column(
@@ -114,7 +107,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
         spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormItem(
-            label: '反馈类型',
+            label: l10n.feedbackKindLabel,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FoxySegmentedControl<FeedbackKind>(
@@ -128,7 +121,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             ),
           ),
           FoxyFormItem(
-            label: '服务端来源',
+            label: l10n.feedbackServerOriginLabel,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FoxySegmentedControl<FeedbackServerOrigin>(
@@ -142,7 +135,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             ),
           ),
           FoxyFormItem(
-            label: '问题标题',
+            label: l10n.feedbackTitleLabel,
             child: FoxyStringInput(
               controller: _titleController,
               placeholder: _kind.titlePlaceholder,
@@ -156,7 +149,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             spacing: FoxyTheme.spacingXs,
             children: [
               FoxyFormItem(
-                label: '详细描述',
+                label: l10n.feedbackDescriptionLabel,
                 child: ShadInput(
                   controller: _descriptionController,
                   placeholder: Text(_kind.descriptionPlaceholder),
@@ -170,7 +163,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                 child: FoxyButton.ghost(
                   size: FoxyButtonSize.sm,
                   onPressed: _fillTemplate,
-                  child: const Text('填入建议格式'),
+                  child: Text(l10n.feedbackFillTemplateButton),
                 ),
               ),
             ],
@@ -196,9 +189,10 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
   }
 
   Widget _buildDiagnosticsRow(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final diagnostics = _diagnostics;
     return FoxyFormItem(
-      label: '环境信息',
+      label: l10n.feedbackEnvironmentSection,
       child: FoxyDialog.panel(
         context,
         readOnly: true,
@@ -212,35 +206,35 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
           spacing: FoxyTheme.spacingXs,
           children: [
             if (_loadingDiagnostics || diagnostics == null)
-              FoxyDialog.hint(context, '正在采集环境信息…')
+              FoxyDialog.hint(context, l10n.feedbackEnvironmentLoading)
             else
               Wrap(
                 spacing: FoxyTheme.spacingLg,
                 runSpacing: FoxyTheme.spacingXs,
                 children: [
                   _DiagnosticItem(
-                    label: 'Foxy',
+                    label: l10n.feedbackAppLabel,
                     value: '${diagnostics.appVersion}（${diagnostics.channel}）',
                   ),
                   _DiagnosticItem(
-                    label: '系统',
+                    label: l10n.feedbackSystemLabel,
                     value: diagnostics.operatingSystem,
                   ),
                   _DiagnosticItem(
-                    label: '数据库',
+                    label: l10n.feedbackDatabaseLabel,
                     value: diagnostics.databaseLabel,
                   ),
                   _DiagnosticItem(
-                    label: '本地化表',
+                    label: l10n.feedbackLocaleTablesLabel,
                     value: diagnostics.localeLabel,
                   ),
                   _DiagnosticItem(
-                    label: 'DBC 表',
+                    label: l10n.feedbackDbcTablesLabel,
                     value: diagnostics.dbcStatusLabel,
                   ),
                 ],
               ),
-            FoxyDialog.hint(context, '自动采集，不含密码、IP 与 API Key'),
+            FoxyDialog.hint(context, l10n.feedbackEnvironmentHint),
           ],
         ),
       ),
@@ -248,16 +242,17 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
   }
 
   Widget _buildErrorLogRow(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colors = FoxyTheme.colorsOf(context);
     final diagnostics = _diagnostics;
     final hasLog = diagnostics?.hasErrorLog ?? false;
     final logLabel = _loadingDiagnostics
-        ? '正在检查本次运行错误日志（data/error.log）…'
+        ? l10n.feedbackErrorLogChecking
         : hasLog
-        ? '附带本次运行错误日志（data/error.log，共 ${diagnostics!.errorLogLineCount} 行，已脱敏路径）'
-        : '本次运行暂无警告或错误日志（data/error.log 为空）';
+        ? l10n.feedbackErrorLogIncluded(diagnostics!.errorLogLineCount)
+        : l10n.feedbackErrorLogEmpty;
     return FoxyFormItem(
-      label: '错误日志',
+      label: l10n.feedbackErrorLogSection,
       child: Align(
         alignment: Alignment.centerLeft,
         child: ShadCheckbox(
@@ -277,8 +272,8 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
     );
   }
 
-  FeedbackReport _buildReport() {
-    final diagnostics = _effectiveDiagnostics;
+  FeedbackReport _buildReport(AppLocalizations l10n) {
+    final diagnostics = _effectiveDiagnostics(l10n);
     return FeedbackReport(
       kind: _kind,
       serverOrigin: _serverOrigin,
@@ -291,20 +286,32 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
   Future<void> _copyFeedback() async {
     if (_submitting) return;
+    final l10n = AppLocalizations.of(context);
     setState(() => _submitting = true);
     try {
-      final markdown = _buildReport().buildMarkdown(includeHeading: true);
+      final markdown = _buildReport(l10n).buildMarkdown(includeHeading: true);
       final copy = widget.copyToClipboard ?? _defaultCopyToClipboard;
       await copy(markdown);
       if (!mounted) return;
-      DialogUtil.instance.success('已复制反馈内容');
+      DialogUtil.instance.success(l10n.feedbackCopiedToast);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('复制反馈内容失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.error(
+        l10n.feedbackCopyFailed(FoxyExceptions.message(error)),
+      );
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
   }
+
+  FeedbackDiagnostics _effectiveDiagnostics(AppLocalizations l10n) =>
+      _diagnostics ??
+      FeedbackDiagnostics(
+        appVersion: l10n.feedbackUnknownVersion,
+        channel: ReleaseChannel.installed.name,
+        operatingSystem: l10n.feedbackUnknownSystem,
+        localeEnabled: false,
+      );
 
   void _fillTemplate() {
     _descriptionController.text = _kind.template;
@@ -324,8 +331,9 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
       });
     } catch (_) {
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
       setState(() {
-        _diagnostics = _effectiveDiagnostics;
+        _diagnostics = _effectiveDiagnostics(l10n);
         _includeErrorLog = false;
         _loadingDiagnostics = false;
       });
@@ -334,20 +342,25 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
   Future<void> _submitToGitHub() async {
     if (!_canSubmit || _submitting) return;
+    final l10n = AppLocalizations.of(context);
     setState(() => _submitting = true);
     try {
-      final uri = _buildReport().buildGitHubIssueUri();
+      final uri = _buildReport(l10n).buildGitHubIssueUri();
       final opener = widget.openUrl ?? _defaultOpenUrl;
       final ok = await opener(uri);
       if (!mounted) return;
       if (!ok) {
-        DialogUtil.instance.error('无法打开 GitHub 提交页面，可点击「复制反馈内容」手动提交');
+        DialogUtil.instance.error(
+          l10n.feedbackOpenFailed(l10n.feedbackCopyButton),
+        );
         return;
       }
       Navigator.of(context).maybePop();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('打开反馈页面失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.error(
+        l10n.feedbackOpenPageFailed(FoxyExceptions.message(error)),
+      );
     } finally {
       if (mounted) setState(() => _submitting = false);
     }

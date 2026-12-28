@@ -11,6 +11,15 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - `lib/` 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在工作区根 `analysis_options.yaml` 开启并由全部 8 个成员包继承；`test/` 目录下引入同目录私有测试辅助文件不受此限）。
 - 提交信息 `type(scope): description`，描述用英文，如 `feat(codegen): add parent-key query layer`；主干分支 `main`。
 
+### 界面文案国际化（ARB）
+
+- 文案源文件在 `packages/foxy/lib/shared/l10n/`：`app_zh.arb` 是模板语言（中文），`app_en.arb` 是英文对照。生成产物在 `lib/shared/l10n/generated/`，由 `flutter gen-l10n` 生成，**禁止手改**（同 §3）。
+- 键名用 `<模块><语义>` 的小驼峰，如 `feedbackDialogTitle`、`feedbackErrorLogIncluded`；带参数的文案用 `{name}` 占位符，并在 ARB 的 `@键` 元数据里声明 `type`。
+- **迁移期约定**：v2.0 全量迁移前，存量文案保持原样；此后**新增的界面文案一律先写入中文 ARB**，并同步补齐英文 ARB。
+- 读取方式：`AppLocalizations.of(context)`，只在 widget 层读取；模型层的固定文本（枚举标签、占位示例、模板正文）不进 ARB。
+- 中英两个 ARB 的键集合与占位符元数据必须一致，由 `packages/foxy/test/shared/l10n/app_localizations_test.dart` 校验。
+- `shared/l10n` 是 `foxy_lint` 的独立角色，只允许依赖自身。
+
 ## 2. 命名与结构
 
 命名与文件布局在**代码生成时**校验：
