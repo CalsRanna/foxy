@@ -10,7 +10,8 @@ mixin DbcExportSelectionMixin {
   final progress = signal<double?>(null);
   final progressLabel = signal('');
   final progressDetail = signal('');
-
+  DbcSyncCount? _lastCount;
+  FoxyMessage? _statusText;
   List<DbcExportItem> get selectedExportableItems =>
       items.value.where((item) => item.selected && item.canSelect).toList();
 
@@ -20,21 +21,36 @@ mixin DbcExportSelectionMixin {
     }
     status.value = WorkflowStatus.running;
     switch (event) {
-      case DbcSyncStatus(:final message):
+      case DbcSyncStatus(:final message, :final statusText):
+        _statusText = statusText;
         progressLabel.value = message;
-      case DbcSyncCount(
-        :final fileName,
-        :final completedFiles,
-        :final totalFiles,
-        :final processedRows,
-      ):
+      case final DbcSyncCount count:
+        _statusText = null;
+        _lastCount = count;
+        final completedFiles = count.completedFiles;
+        final totalFiles = count.totalFiles;
         progress.value = totalFiles > 0 ? completedFiles / totalFiles : null;
-        progressLabel.value = fileName;
-        final rowText = processedRows > 0 ? '，$processedRows 行' : '';
-        progressDetail.value = '已处理 $completedFiles / $totalFiles 个文件$rowText';
+        progressLabel.value = count.fileName;
+        progressDetail.value = _formatCount(count, FoxyTexts.chinese);
       case DbcSyncResult():
         break;
     }
+  }
+
+  String progressText(FoxyTexts texts) {
+    final detail = progressDetail.value;
+    final event = _lastCount;
+    if (event == null || detail.isEmpty) return detail;
+    return _formatCount(event, texts);
+  }
+
+  String progressTitle(FoxyTexts texts) {
+    final current = progressLabel.value;
+    final message = _statusText;
+    if (message != null && current == FoxyTexts.chinese.resolve(message)) {
+      return texts.resolve(message);
+    }
+    return texts.metadata(current);
   }
 
   /// The query belongs to the dialog. Selection persists across searches.
@@ -46,7 +62,8 @@ mixin DbcExportSelectionMixin {
     String toggleLabel,
     String summary,
   })
-  selectionFor(String query) {
+  selectionFor(String query, {FoxyTexts? texts}) {
+    final t = texts ?? FoxyTexts.chinese;
     final visible = <DbcExportItem>[];
     var selectedCount = 0;
     var selectableCount = 0;
@@ -65,18 +82,29 @@ mixin DbcExportSelectionMixin {
     }
     final allSelected =
         visibleSelectable > 0 && visibleSelected == visibleSelectable;
-    final summary = '已选 $selectedCount / $selectableCount 张表';
+    final summary = t.sync.dbcExportSelectionMixin.selectedList(
+      selectedCount: '$selectedCount',
+      selectableCount: '$selectableCount',
+    );
     return (
       visible: visible,
       selectedCount: selectedCount,
       canToggle: visibleSelectable > 0,
       allVisibleSelected: allSelected,
       toggleLabel: query.isEmpty
-          ? (allSelected ? '取消全选' : '全选')
-          : (allSelected ? '取消匹配项' : '全选匹配项'),
+          ? (allSelected
+                ? FoxyDefaults.metadataDbcExportSelectionMixinCancelAll
+                : FoxyDefaults.metadataDbcExportSelectionMixinSelectAll)
+          : (allSelected
+                ? FoxyDefaults.metadataDbcExportSelectionMixinCancelMatch
+                : FoxyDefaults.metadataDbcExportSelectionMixinSelectMatches),
       summary: query.isEmpty
           ? summary
-          : '$summary · 匹配 ${visible.length} 张（已选 $visibleSelected）',
+          : t.sync.dbcExportSelectionMixin.selectionFor(
+              summary: summary,
+              value: '${visible.length}',
+              visibleSelected: '$visibleSelected',
+            ),
     );
   }
 
@@ -106,13 +134,24 @@ mixin DbcExportSelectionMixin {
         DbcExportItem(
           definition: table.definition,
           recordCount: table.recordCount,
-          countError: switch (table.countError) {
-            final error? => FoxyExceptions.message(error),
+          countFailure: switch (table.countError) {
+            final error? => FoxyExceptions.describe(error),
             null => null,
           },
           selected: table.countError == null,
         ),
     ];
+  }
+
+  String _formatCount(DbcSyncCount event, FoxyTexts texts) {
+    final rowText = event.processedRows > 0
+        ? texts.sync.dbcExportSelectionMixin.okay('${event.processedRows}')
+        : '';
+    return texts.sync.dbcExportSelectionMixin.applyProgress(
+      completedFiles: '${event.completedFiles}',
+      totalFiles: '${event.totalFiles}',
+      rowText: rowText,
+    );
   }
 
   bool _matches(DbcExportItem item, String query) =>

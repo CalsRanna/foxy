@@ -3,6 +3,7 @@ import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
+import 'package:foxy/feature/data_sync/model/dbc_sync_summary.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_export_worker.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -44,6 +45,29 @@ void main() {
     expect(util.operation, isNull);
   });
 
+  test(
+    'worker failures keep the directory opaque when the edition changes',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('foxy_{name}_');
+      addTearDown(() => directory.delete(recursive: true));
+      final events = await DbcSyncUtil()
+          .import(directory: directory.path, mysqlConfig: mysql)
+          .toList()
+          .timeout(const Duration(seconds: 5));
+      final result = events.whereType<DbcSyncResult>().single;
+      final failure = DbcSyncSummary.dbcSyncFailureSummary(
+        result,
+        FoxyDefaults.metadataDbcImportWorkflowViewModelImport,
+      );
+      expect(FoxyTexts.chinese.resolve(failure), contains('未在目录中找到'));
+      expect(
+        FoxyTexts.english.resolve(failure),
+        contains('No matching DBC files in ${directory.path}.'),
+      );
+      expect(FoxyTexts.english.resolve(failure), isNot(contains('未在目录中找到')));
+    },
+  );
+
   test('DBC import returns an error while another import is running', () async {
     final util = DbcSyncUtil();
     final missingDirectory =
@@ -58,6 +82,14 @@ void main() {
     final secondResult = secondEvents.whereType<DbcSyncResult>().single;
     expect(secondResult.success, isFalse);
     expect(secondResult.errors.single.message, contains('已有 DBC 任务正在运行'));
+    final failure = DbcSyncSummary.dbcSyncFailureSummary(
+      secondResult,
+      FoxyDefaults.metadataDbcImportWorkflowViewModelImport,
+    );
+    expect(
+      FoxyTexts.english.resolve(failure),
+      contains('A DBC task is running'),
+    );
 
     await first.toList().timeout(const Duration(seconds: 5));
     expect(util.isRunning, isFalse);

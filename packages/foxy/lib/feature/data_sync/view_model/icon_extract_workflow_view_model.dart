@@ -14,10 +14,15 @@ class IconExtractWorkflowViewModel {
   final progress = signal<double?>(null);
   final progressLabel = signal('');
   final progressDetail = signal('');
+  GameIconExtractCount? _lastCount;
+  FoxyMessage? _statusText;
   final errorMessage = signal<String?>(null);
-  final path = signal<String?>(null);
-  final result = signal<GameIconExtractResult?>(null);
 
+  FoxyMessage? _failure;
+
+  final path = signal<String?>(null);
+
+  final result = signal<GameIconExtractResult?>(null);
   var _attemptToken = 0;
 
   IconExtractWorkflowViewModel({
@@ -26,8 +31,9 @@ class IconExtractWorkflowViewModel {
   }) : _useCase = useCase ?? GetIt.instance.get<ExtractGameIconsUseCase>(),
        _configUtil = configUtil ?? GetIt.instance.get<ConfigUtil>();
 
-  bool get isRunning => _isActive || _useCase.isRunning;
+  FoxyMessage? get failure => errorMessage.value == null ? null : _failure;
 
+  bool get isRunning => _isActive || _useCase.isRunning;
   bool get _isActive =>
       status.value == WorkflowStatus.preparing ||
       status.value == WorkflowStatus.running ||
@@ -47,6 +53,7 @@ class IconExtractWorkflowViewModel {
     if (_isActive) return;
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
+    _failure = null;
     errorMessage.value = null;
     try {
       final config = await _configUtil.load();
@@ -58,10 +65,30 @@ class IconExtractWorkflowViewModel {
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '加载客户端配置失败：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.iconExtractWorkflow.failedToLoadClientConfiguration(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
       rethrow;
     }
+  }
+
+  String progressText(FoxyTexts texts) {
+    final detail = progressDetail.value;
+    final event = _lastCount;
+    if (event == null || detail.isEmpty) return detail;
+    return _formatCount(event, texts);
+  }
+
+  String progressTitle(FoxyTexts texts) {
+    final current = progressLabel.value;
+    final message = _statusText;
+    if (message != null && current == FoxyTexts.chinese.resolve(message)) {
+      return texts.resolve(message);
+    }
+    return texts.metadata(current);
   }
 
   void reset() {
@@ -71,11 +98,13 @@ class IconExtractWorkflowViewModel {
     progress.value = null;
     progressLabel.value = '';
     progressDetail.value = '';
+    _failure = null;
     errorMessage.value = null;
     result.value = null;
   }
 
   Future<void> retry() async {
+    _failure = null;
     errorMessage.value = null;
     await start();
   }
@@ -87,11 +116,12 @@ class IconExtractWorkflowViewModel {
 
   Future<void> start() async {
     if (_isActive || _useCase.isRunning) return;
+    _failure = null;
     errorMessage.value = null;
     final directory = path.value?.trim();
     if (directory == null || directory.isEmpty) {
       final error = ValidationException('select the client directory first');
-      errorMessage.value = FoxyExceptions.message(error);
+      _fail(FoxyExceptions.describe(error));
       status.value = WorkflowStatus.failed;
       throw error;
     }
@@ -99,7 +129,8 @@ class IconExtractWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value = '准备提取';
+    progressLabel.value =
+        FoxyDefaults.metadataIconExtractWorkflowViewModelReadyForExtraction;
     progressDetail.value = '';
     result.value = null;
     try {
@@ -127,9 +158,7 @@ class IconExtractWorkflowViewModel {
         PaintingBinding.instance.imageCache.clear();
         status.value = WorkflowStatus.succeeded;
       } else {
-        errorMessage.value = DbcSyncSummary.iconExtractionFailureSummary(
-          nextResult,
-        );
+        _fail(DbcSyncSummary.iconExtractionFailureSummary(nextResult));
         status.value = WorkflowStatus.failed;
       }
     } catch (error) {
@@ -137,7 +166,11 @@ class IconExtractWorkflowViewModel {
       progress.value = null;
       progressLabel.value = '';
       progressDetail.value = '';
-      errorMessage.value = '提取出错：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.iconExtractWorkflow.errorExtracting(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
       rethrow;
     }
@@ -147,18 +180,31 @@ class IconExtractWorkflowViewModel {
     if (token != _attemptToken) return;
     status.value = WorkflowStatus.running;
     switch (event) {
-      case GameIconExtractStatus(:final message):
+      case GameIconExtractStatus(:final message, :final status):
+        _statusText = FoxyTexts.assetMessage(status);
         progressLabel.value = message;
-      case GameIconExtractCount(
-        :final fileName,
-        :final completed,
-        :final total,
-      ):
+      case final GameIconExtractCount count:
+        _statusText = null;
+        _lastCount = count;
+        final completed = count.completed;
+        final total = count.total;
         progress.value = total > 0 ? completed / total : null;
-        progressLabel.value = fileName;
-        progressDetail.value = '已处理 $completed / $total 个图标';
+        progressLabel.value = count.fileName;
+        progressDetail.value = _formatCount(count, FoxyTexts.chinese);
       case GameIconExtractResult():
         break;
     }
+  }
+
+  void _fail(FoxyMessage failure) {
+    _failure = failure;
+    errorMessage.value = FoxyTexts.chinese.resolve(failure);
+  }
+
+  String _formatCount(GameIconExtractCount event, FoxyTexts texts) {
+    return texts.sync.iconExtractWorkflow.applyProgress(
+      completed: '${event.completed}',
+      total: '${event.total}',
+    );
   }
 }

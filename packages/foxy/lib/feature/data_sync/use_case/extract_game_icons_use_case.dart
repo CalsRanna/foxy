@@ -175,7 +175,7 @@ final class ExtractGameIconsUseCase {
           extracted: 0,
           skipped: 0,
           failed: 0,
-          errors: ['提取进程异常: $error'],
+          errors: [AssetMessages.workerFailed('$error')],
           cancelled: false,
         ),
       );

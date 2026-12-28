@@ -3,6 +3,8 @@ import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/page/dbc_export_table_row.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 /// Table-picker list shared by the DBC-export and MPQ-export dialogs:
@@ -23,7 +25,7 @@ class DbcTableSelectList extends StatelessWidget {
     required this.items,
     required this.onToggle,
     this.totalCount,
-    this.emptyText = '没有可导出的表',
+    this.emptyText = FoxyDefaults.metadataDbcTableSelectListNoTablesToExport,
   });
 
   @override
@@ -43,15 +45,18 @@ class DbcTableSelectList extends StatelessWidget {
         children: [
           FoxyDialog.tableHeader(
             context,
-            child: const Row(
+            child: Row(
               children: [
                 // Matches checkbox outer width (16 + 2px border) + row spacing (8).
                 // ignore: foxy_lint/no_sized_box_spacing
                 SizedBox(width: 26),
-                Expanded(child: Text('文件')),
+                Expanded(child: Text(context.t.sync.dbcTableSelectList.file)),
                 SizedBox(
                   width: 96,
-                  child: Text('记录数', textAlign: TextAlign.end),
+                  child: Text(
+                    context.t.sync.dbcTableSelectList.records,
+                    textAlign: TextAlign.end,
+                  ),
                 ),
               ],
             ),
@@ -92,9 +97,22 @@ class DbcTableSelectList extends StatelessWidget {
   static void reportCountErrors(List<DbcExportItem> items) {
     final failed = items.where((item) => item.countFailed).toList();
     if (failed.isEmpty) return;
+    final summary = FoxyTexts.msg.sync.dbcSyncSummary;
     final details = failed
-        .map((item) => '${item.dbcFileName}：${item.countError}')
-        .join('\n');
-    DialogUtil.instance.error('${failed.length} 张表统计失败，已禁用勾选。\n$details');
+        .map(
+          (item) => summary.sourceError(
+            source: item.dbcFileName,
+            failure:
+                item.countFailure ??
+                FoxyTexts.msg.errors.detail(item.countError!),
+          ),
+        )
+        .reduce((first, second) => summary.join(first: first, second: second));
+    DialogUtil.instance.errorMessage(
+      FoxyTexts.msg.sync.dbcTableSelectList.reportCountErrors(
+        value: '${failed.length}',
+        details: details,
+      ),
+    );
   }
 }

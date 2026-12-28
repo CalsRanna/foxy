@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:foxy_game/asset_messages.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
 
@@ -42,7 +43,7 @@ abstract final class MpqFilePacker {
       return 0;
     }
 
-    onStatus?.call('packing', '正在打包 MPQ 补丁');
+    onStatus?.call('packing', AssetMessages.packing().fallback);
     final tmpPath =
         '$mpqFilePath.foxy.${DateTime.now().microsecondsSinceEpoch}.tmp';
     var replaced = false;

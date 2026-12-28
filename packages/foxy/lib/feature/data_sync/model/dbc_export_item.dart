@@ -3,26 +3,26 @@ import 'package:foxy_core/foxy_core.dart';
 class DbcExportItem {
   final DbcDefinition definition;
   final int? recordCount;
-  final String? countError;
+  final String? _countError;
+  final FoxyMessage? countFailure;
   final bool selected;
 
   const DbcExportItem({
     required this.definition,
     this.recordCount,
-    this.countError,
+    this._countError,
+    this.countFailure,
     this.selected = true,
   });
 
   bool get canSelect => !countFailed;
-  bool get countFailed => countError != null;
+  String? get countError => countFailure == null
+      ? _countError
+      : FoxyTexts.chinese.resolve(countFailure!);
+  bool get countFailed => _countError != null || countFailure != null;
   String get dbcFileName => definition.fileName;
 
-  String get recordCountLabel {
-    if (countFailed) return '计数失败';
-    final count = recordCount ?? 0;
-    if (count == 0) return '空表';
-    return '$count 条';
-  }
+  String get recordCountLabel => countLabel(FoxyTexts.chinese);
 
   String get tableName => definition.tableName;
 
@@ -30,8 +30,20 @@ class DbcExportItem {
     return DbcExportItem(
       definition: definition,
       recordCount: recordCount,
-      countError: countError,
+      countError: _countError,
+      countFailure: countFailure,
       selected: selected ?? this.selected,
     );
+  }
+
+  String countLabel(FoxyTexts texts) {
+    if (countFailed) {
+      return texts.metadata(FoxyDefaults.metadataDbcExportItemCountingFailed);
+    }
+    final count = recordCount ?? 0;
+    if (count == 0) {
+      return texts.metadata(FoxyDefaults.metadataDbcExportItemEmptyTable);
+    }
+    return texts.sync.dbcExportItem.rule('$count');
   }
 }

@@ -1,3 +1,5 @@
+import 'package:foxy_core/foxy_core.dart';
+
 class DbcSyncCount extends DbcSyncProgress {
   final DbcSyncOperation operation;
   final String fileName;
@@ -21,13 +23,21 @@ class DbcSyncError {
   final String? fileName;
   final DbcSyncStage stage;
   final String message;
+  final FoxyMessage? failure;
 
   const DbcSyncError({
     this.tableName,
     this.fileName,
     required this.stage,
     required this.message,
-  });
+  }) : failure = null;
+
+  DbcSyncError.localized({
+    this.tableName,
+    this.fileName,
+    required this.stage,
+    required FoxyMessage this.failure,
+  }) : message = FoxyTexts.chinese.resolve(failure);
 
   @override
   String toString() {
@@ -77,7 +87,9 @@ class DbcSyncStatus extends DbcSyncProgress {
   final String message;
   final String? fileName;
 
+  final FoxyMessage? statusText;
   const DbcSyncStatus({
+    this.statusText,
     required this.operation,
     required this.stage,
     required this.message,
@@ -95,7 +107,13 @@ class DbcSyncWarning {
   final String? fileName;
   final String message;
 
-  const DbcSyncWarning({this.tableName, this.fileName, required this.message});
+  final FoxyMessage? warningText;
+  const DbcSyncWarning({
+    this.warningText,
+    this.tableName,
+    this.fileName,
+    required this.message,
+  });
 
   @override
   String toString() => message;
@@ -104,13 +122,18 @@ class DbcSyncWarning {
 class DbcTableCheckResult {
   final String tableName;
   final DbcTableState state;
-  final String? message;
+  final String? _message;
+  final FoxyMessage? failure;
 
   const DbcTableCheckResult({
     required this.tableName,
     required this.state,
-    this.message,
+    this._message,
+    this.failure,
   });
+
+  String? get message =>
+      failure == null ? _message : FoxyTexts.chinese.resolve(failure!);
 }
 
 enum DbcTableState { missing, empty, ready, incompatible, error }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -29,7 +30,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
         if (!_ready.value) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '正在导入 DBC',
+            title: context.t.sync.dbcImportDialog.importingDbc,
             dismissible: false,
             child: FoxyDialog.loadingPanel(context),
           );
@@ -45,38 +46,49 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
         if (workflowStatus == WorkflowStatus.cancelled) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '导入已取消',
+            title: context.t.sync.dbcImportDialog.importCancelled,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
-            child: SelectionArea(child: FoxyDialog.body('DBC 导入已取消。')),
+            child: SelectionArea(
+              child: FoxyDialog.body(
+                context.t.sync.dbcImportDialog.dbcImportCancelled,
+              ),
+            ),
           );
         }
 
         if (workflowStatus == WorkflowStatus.failed) {
           return DialogUtil.errorDialog(
             context,
-            _vm.errorMessage.value ?? 'DBC 导入失败。',
+            _vm.failure == null
+                ? _vm.errorMessage.value ??
+                      context.t.sync.dbcImportDialog.importFailed
+                : context.t.resolve(_vm.failure!),
           );
         }
 
         if (success) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '导入完成',
+            title: context.t.sync.dbcImportDialog.importComplete,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                '导入完成：写入 ${_vm.result.value?.completed ?? 0} 个文件'
-                '${(_vm.result.value?.skipped ?? 0) > 0 ? '，跳过 ${_vm.result.value!.skipped} 个' : ''}。',
+                context.t.sync.dbcImportDialog.importCompletedWriteFiles(
+                  completed: '${_vm.result.value?.completed ?? 0}',
+                  skipped: (_vm.result.value?.skipped ?? 0) > 0
+                      ? context.t.sync.skipped.files(_vm.result.value!.skipped)
+                      : '',
+                ),
               ),
             ),
           );
@@ -87,36 +99,40 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
           // state. Cancel (the only exit shown here) is in-dialog.
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '正在导入 DBC',
+            title: context.t.sync.dbcImportDialog.importingDbc,
             dismissible: false,
             actions: [
               FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消导入',
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? context.t.common.canceling
+                      : context.t.common.cancelImport,
                 ),
               ),
             ],
             child: FoxyDialog.progressPanel(
               context,
               ratio: _vm.progress.value,
-              label: _vm.progressLabel.value,
-              detail: _vm.progressDetail.value,
+              label: _vm.progressTitle(context.t),
+              detail: _vm.progressText(context.t),
             ),
           );
         }
         return FoxyDialog(
           size: DialogSize.medium,
-          title: '未配置服务端 DBC 目录',
+          title: context.t.sync.dbcImportDialog.noServerDbcDirectoryConfigured,
           actions: [
             FoxyButton(
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('确定'),
+              child: Text(context.t.common.confirm),
             ),
           ],
           child: SelectionArea(
-            child: FoxyDialog.body('请在「设置 → 游戏环境」中选择包含 DBC 文件的服务端目录。'),
+            child: FoxyDialog.body(
+              context.t.sync.dbcImportDialog.chooseServerDirectory,
+            ),
           ),
         );
       },

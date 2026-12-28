@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:foxy_game/asset_messages.dart';
 import 'package:foxy_game/src/asset/game_icon_extract_progress.dart';
 import 'package:foxy_game/src/asset/game_icon_paths.dart';
 import 'package:foxy_game/src/asset/game_mpq_source.dart';
@@ -71,10 +72,7 @@ class GameIconExtractor {
         extracted: 0,
         skipped: 0,
         failed: 1,
-        errors: [
-          '未在客户端目录中找到 Data/<locale> 归档目录：$clientDir'
-              '（${_describeMissingLocaleDataDir(clientDir)}）',
-        ],
+        errors: [_describeMissingLocaleDataDir(clientDir)],
         cancelled: false,
       );
     }
@@ -89,13 +87,13 @@ class GameIconExtractor {
         extracted: 0,
         skipped: 0,
         failed: 1,
-        errors: ['$localeDataDir 中没有找到 MPQ 归档'],
+        errors: [AssetMessages.noArchives(localeDataDir)],
         cancelled: false,
       );
     }
 
-    onProgress?.call(GameIconExtractStatus('正在扫描 $locale 客户端归档'));
-    final errors = <String>[];
+    onProgress?.call(GameIconExtractStatus(AssetMessages.scanning(locale)));
+    final errors = <AssetMessage>[];
     var failed = 0;
 
     // Bare file name → (archive path, in-archive path). Later-opened
@@ -117,13 +115,16 @@ class GameIconExtractor {
         }
       } catch (error) {
         failed++;
-        _recordError(errors, '${p.basename(archivePath)}: $error');
+        _recordError(
+          errors,
+          AssetMessages.diagnostic('${p.basename(archivePath)}: $error'),
+        );
       } finally {
         source?.close();
       }
     }
 
-    onProgress?.call(GameIconExtractStatus('正在提取图标'));
+    onProgress?.call(GameIconExtractStatus(AssetMessages.extracting()));
     Directory(outputDir).createSync(recursive: true);
     final byArchive = <String, List<MapEntry<String, String>>>{};
     for (final entry in index.entries) {
@@ -157,7 +158,7 @@ class GameIconExtractor {
               final bytes = source.extract(entry.value);
               if (bytes.isEmpty) {
                 failed++;
-                _recordError(errors, '${entry.value}: 提取结果为空');
+                _recordError(errors, AssetMessages.emptyFile(entry.value));
               } else {
                 // Atomic-ish write: write to a `.part` file first, then
                 // rename into place, so an interruption never leaves a
@@ -169,7 +170,10 @@ class GameIconExtractor {
               }
             } catch (error) {
               failed++;
-              _recordError(errors, '${entry.value}: $error');
+              _recordError(
+                errors,
+                AssetMessages.diagnostic('${entry.value}: $error'),
+              );
             }
           }
           onProgress?.call(
@@ -182,7 +186,10 @@ class GameIconExtractor {
         }
       } catch (error) {
         failed += entries.length;
-        _recordError(errors, '${p.basename(archivePath)}: $error');
+        _recordError(
+          errors,
+          AssetMessages.diagnostic('${p.basename(archivePath)}: $error'),
+        );
       } finally {
         source?.close();
       }
@@ -318,7 +325,7 @@ class GameIconExtractor {
     int extracted,
     int skipped,
     int failed,
-    List<String> errors,
+    List<AssetMessage> errors,
   ) {
     return GameIconExtractResult(
       extracted: extracted,
@@ -335,11 +342,11 @@ class GameIconExtractor {
   /// Distinguishes a wrong client root (`Data` missing entirely) from a
   /// client whose `Data` has no archive-bearing locale directory (an
   /// unusual repack layout) — the two need different fixes.
-  static String _describeMissingLocaleDataDir(String clientDir) {
+  static AssetMessage _describeMissingLocaleDataDir(String clientDir) {
     final dataDir = p.join(clientDir, 'Data');
     try {
       if (!Directory(dataDir).existsSync()) {
-        return '没有 Data 目录，请确认选择的是客户端根目录（含 Data 目录）';
+        return AssetMessages.missingData(clientDir);
       }
       final subDirs =
           Directory(dataDir)
@@ -349,10 +356,16 @@ class GameIconExtractor {
               .toList()
             ..sort();
       return subDirs.isEmpty
-          ? 'Data 目录下没有子目录'
-          : 'Data 下没有含 MPQ 归档的子目录，现有子目录：${subDirs.join('、')}';
+          ? AssetMessages.emptyData(clientDir)
+          : AssetMessages.noLocaleArchives(
+              clientDir: clientDir,
+              folders: subDirs.join('、'),
+            );
     } on FileSystemException catch (error) {
-      return '读取 Data 目录失败：$error';
+      return AssetMessages.unreadableData(
+        clientDir: clientDir,
+        error: '$error',
+      );
     }
   }
 
@@ -372,11 +385,11 @@ class GameIconExtractor {
   static bool _isIconPath(String lower) =>
       _iconPrefixes.any(lower.startsWith) && lower.endsWith('.blp');
 
-  static void _recordError(List<String> errors, String message) {
+  static void _recordError(List<AssetMessage> errors, AssetMessage message) {
     if (errors.length < _maxRecordedErrors) {
       errors.add(message);
     } else if (errors.length == _maxRecordedErrors) {
-      errors.add('其余错误已省略');
+      errors.add(AssetMessages.omitted());
     }
   }
 }

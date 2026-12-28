@@ -1,3 +1,5 @@
+import 'package:foxy_game/asset_messages.dart';
+
 /// Per-file count progress.
 final class GameIconExtractCount extends GameIconExtractProgress {
   final String fileName;
@@ -21,23 +23,25 @@ final class GameIconExtractResult extends GameIconExtractProgress {
   final int extracted;
   final int skipped;
   final int failed;
-  final List<String> errors;
+  final List<AssetMessage> issues;
   final bool cancelled;
-
   const GameIconExtractResult({
     required this.extracted,
     required this.skipped,
     required this.failed,
-    required this.errors,
+    required List<AssetMessage> errors,
     required this.cancelled,
-  });
+  }) : issues = errors;
+
+  List<String> get errors => [for (final issue in issues) issue.fallback];
 
   bool get success => !cancelled && failed == 0;
 }
 
 /// Phase status (scanning / preparing).
 final class GameIconExtractStatus extends GameIconExtractProgress {
-  final String message;
+  final AssetMessage status;
+  const GameIconExtractStatus(this.status);
 
-  const GameIconExtractStatus(this.message);
+  String get message => status.fallback;
 }

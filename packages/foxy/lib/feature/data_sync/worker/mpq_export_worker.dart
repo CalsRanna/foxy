@@ -35,7 +35,11 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
 
   try {
     workerStage = 'scanning';
-    MpqExportWorker._sendStatus(sendPort, workerStage, '正在准备导出 MPQ');
+    MpqExportWorker._sendStatus(
+      sendPort,
+      workerStage,
+      FoxyDefaults.metadataMpqExportWorkerPreparingToExportMpq,
+    );
 
     final definitions = <DbcDefinition>[
       for (final table in tableNames)
@@ -94,7 +98,7 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
     MpqExportWorker._sendResult(sendPort, 0, 0, [
       MpqExportWorker._workerError(
         stage: workerStage,
-        message: 'Worker 错误: $error',
+        message: FoxyTexts.msg.sync.mpqExportWorker.error('$error'),
       ),
     ], false);
   } finally {
@@ -143,7 +147,7 @@ Future<void> runMpqPackWorker(MpqPackWorkerArgs args) async {
     MpqExportWorker._sendResult(sendPort, 0, 0, [
       MpqExportWorker._workerError(
         stage: workerStage,
-        message: 'Worker 错误: $error',
+        message: FoxyTexts.msg.sync.mpqExportWorker.error('$error'),
       ),
     ], false);
   } finally {
@@ -269,7 +273,7 @@ abstract final class MpqExportWorker {
     SendPort sendPort,
     int completed,
     int skipped,
-    List<Map<String, String?>> errors,
+    List<Map<String, Object?>> errors,
     bool cancelled,
   ) {
     sendPort.send(('result', completed, skipped, errors, cancelled));
@@ -284,11 +288,11 @@ abstract final class MpqExportWorker {
     sendPort.send(('status', stage, message, fileName));
   }
 
-  static Map<String, String?> _workerError({
+  static Map<String, Object?> _workerError({
     String? tableName,
     String? fileName,
     required String stage,
-    required String message,
+    required Object message,
   }) {
     return {
       'tableName': tableName,

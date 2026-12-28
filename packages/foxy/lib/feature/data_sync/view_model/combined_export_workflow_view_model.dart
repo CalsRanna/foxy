@@ -14,18 +14,22 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
 
   final loadingTables = signal(false);
   final errorMessage = signal<String?>(null);
+  FoxyMessage? _failure;
+
   final dbcOutputDirectory = signal<String?>(null);
+
   final mpqOutputDirectory = signal<String?>(null);
+
   final fileName = signal(MpqExportWorkflowViewModel.defaultPatchFileName);
   final result = signal<DbcSyncResult?>(null);
-
   var _attemptToken = 0;
-
   CombinedExportWorkflowViewModel({
     CombinedExportUseCase? useCase,
     ConfigUtil? configUtil,
   }) : _useCase = useCase ?? GetIt.instance.get<CombinedExportUseCase>(),
        _configUtil = configUtil ?? GetIt.instance.get<ConfigUtil>();
+
+  FoxyMessage? get failure => errorMessage.value == null ? null : _failure;
 
   bool get isRunning => _isActive || _useCase.isRunning;
 
@@ -53,6 +57,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
     mpqOutputDirectory.value = null;
     fileName.value = MpqExportWorkflowViewModel.defaultPatchFileName;
     status.value = WorkflowStatus.preparing;
+    _failure = null;
     errorMessage.value = null;
     result.value = null;
     try {
@@ -81,7 +86,11 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '读取 DBC 表统计失败：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.combinedExportWorkflow.prepare(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
       rethrow;
     } finally {
@@ -98,11 +107,13 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
     progress.value = null;
     progressLabel.value = '';
     progressDetail.value = '';
+    _failure = null;
     errorMessage.value = null;
     result.value = null;
   }
 
   Future<void> retry() async {
+    _failure = null;
     errorMessage.value = null;
     await start();
   }
@@ -126,6 +137,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
 
   Future<void> start() async {
     if (_isActive || _useCase.isRunning) return;
+    _failure = null;
     errorMessage.value = null;
     final selected = selectedExportableItems;
     final dbcDirectory = dbcOutputDirectory.value?.trim();
@@ -135,7 +147,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
       final error = ValidationException(
         'select at least one DBC table to export',
       );
-      errorMessage.value = FoxyExceptions.message(error);
+      _fail(FoxyExceptions.describe(error));
       status.value = WorkflowStatus.failed;
       throw error;
     }
@@ -143,7 +155,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
       final error = ValidationException(
         'select the DBC output directory first',
       );
-      errorMessage.value = FoxyExceptions.message(error);
+      _fail(FoxyExceptions.describe(error));
       status.value = WorkflowStatus.failed;
       throw error;
     }
@@ -151,7 +163,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
       final error = ValidationException(
         'select the MPQ output directory first',
       );
-      errorMessage.value = FoxyExceptions.message(error);
+      _fail(FoxyExceptions.describe(error));
       status.value = WorkflowStatus.failed;
       throw error;
     }
@@ -159,7 +171,8 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value = '准备导出';
+    progressLabel.value =
+        FoxyDefaults.metadataCombinedExportWorkflowViewModelPrepareToExport;
     progressDetail.value = '';
     result.value = null;
     try {
@@ -185,9 +198,8 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
         if (token != _attemptToken) return;
         status.value = WorkflowStatus.succeeded;
       } else {
-        errorMessage.value = DbcSyncSummary.mpqExportFailureSummary(
-          nextResult,
-          combined: true,
+        _fail(
+          DbcSyncSummary.mpqExportFailureSummary(nextResult, combined: true),
         );
         status.value = WorkflowStatus.failed;
       }
@@ -196,10 +208,19 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
       progress.value = null;
       progressLabel.value = '';
       progressDetail.value = '';
-      errorMessage.value = '导出出错：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.combinedExportWorkflow.exportError(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
       rethrow;
     }
+  }
+
+  void _fail(FoxyMessage failure) {
+    _failure = failure;
+    errorMessage.value = FoxyTexts.chinese.resolve(failure);
   }
 
   /// Remembers the file name for the next export; failures are ignored since

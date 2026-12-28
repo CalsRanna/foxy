@@ -197,7 +197,9 @@ class DbcSyncUtil {
             DbcTableCheckResult(
               tableName: table,
               state: DbcTableState.incompatible,
-              message: '缺少字段: ${missingColumns.join(', ')}',
+              failure: FoxyTexts.msg.sync.dbcSyncUtil.missingFields(
+                missingColumns.join(', '),
+              ),
             ),
           );
         } else {
@@ -272,14 +274,16 @@ class DbcSyncUtil {
     if (running.value) {
       controller
         ..add(
-          const DbcSyncResult(
+          DbcSyncResult(
             operation: DbcSyncOperation.export,
             completed: 0,
             skipped: 0,
             errors: [
-              DbcSyncError(
+              DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                message: '已有 DBC 任务正在运行',
+                failure: FoxyTexts.metadataMessage(
+                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
+                ),
               ),
             ],
           ),
@@ -342,14 +346,16 @@ class DbcSyncUtil {
     if (running.value) {
       controller
         ..add(
-          const DbcSyncResult(
+          DbcSyncResult(
             operation: DbcSyncOperation.export,
             completed: 0,
             skipped: 0,
             errors: [
-              DbcSyncError(
+              DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                message: '已有 DBC 任务正在运行',
+                failure: FoxyTexts.metadataMessage(
+                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
+                ),
               ),
             ],
           ),
@@ -412,14 +418,16 @@ class DbcSyncUtil {
     if (running.value) {
       controller
         ..add(
-          const DbcSyncResult(
+          DbcSyncResult(
             operation: DbcSyncOperation.export,
             completed: 0,
             skipped: 0,
             errors: [
-              DbcSyncError(
+              DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                message: '已有 DBC 任务正在运行',
+                failure: FoxyTexts.metadataMessage(
+                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
+                ),
               ),
             ],
           ),
@@ -460,10 +468,12 @@ class DbcSyncUtil {
             operation: DbcSyncOperation.import,
             completed: 0,
             skipped: 0,
-            errors: const [
-              DbcSyncError(
+            errors: [
+              DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                message: '已有 DBC 任务正在运行',
+                failure: FoxyTexts.metadataMessage(
+                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
+                ),
               ),
             ],
           ),
@@ -568,6 +578,9 @@ class DbcSyncUtil {
                 DbcSyncStatus(
                   operation: DbcSyncOperation.export,
                   stage: _parseStage(stage),
+                  statusText: stage == 'packing'
+                      ? FoxyTexts.msg.assets.packing
+                      : null,
                   message: text,
                   fileName: fileName,
                 ),
@@ -618,9 +631,12 @@ class DbcSyncUtil {
             pendingWarnings = [
               DbcSyncWarning(
                 fileName: missingRowOrder.join(', '),
-                message:
-                    '以下 DBC 表缺少行顺序数据（未在更新后重新导入），'
-                    '导出的行序可能不正确：\n${missingRowOrder.join('\n')}',
+                warningText: FoxyTexts.msg.sync.dbcSyncUtil.startExportMessage(
+                  missingRowOrder.join('\n'),
+                ),
+                message: FoxyTexts.chinese.sync.dbcSyncUtil.startExportMessage(
+                  missingRowOrder.join('\n'),
+                ),
               ),
             ];
         }
@@ -651,9 +667,11 @@ class DbcSyncUtil {
               completed: 0,
               skipped: 0,
               errors: [
-                DbcSyncError(
+                DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  message: 'Worker 异常退出: $text',
+                  failure: FoxyTexts.msg.sync.dbcSyncUtil.startExportMessage2(
+                    text,
+                  ),
                 ),
               ],
             ),
@@ -677,14 +695,17 @@ class DbcSyncUtil {
             return;
           }
           await finish(
-            const DbcSyncResult(
+            DbcSyncResult(
               operation: DbcSyncOperation.export,
               completed: 0,
               skipped: 0,
               errors: [
-                DbcSyncError(
+                DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  message: 'Worker 未返回结果就已退出',
+                  failure: FoxyTexts.metadataMessage(
+                    FoxyDefaults
+                        .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
+                  ),
                 ),
               ],
             ),
@@ -764,6 +785,18 @@ class DbcSyncUtil {
           case ('control', SendPort controlPort):
             job.controlPort = controlPort;
             if (job.cancelRequested) controlPort.send('cancel');
+          case ('status', String stage, FoxyMessage text, String? fileName):
+            if (!controller.isClosed) {
+              controller.add(
+                DbcSyncStatus(
+                  operation: DbcSyncOperation.import,
+                  stage: _parseStage(stage),
+                  message: FoxyTexts.chinese.resolve(text),
+                  statusText: text,
+                  fileName: fileName,
+                ),
+              );
+            }
           case ('status', String stage, String text, String? fileName):
             if (!controller.isClosed) {
               controller.add(
@@ -843,9 +876,11 @@ class DbcSyncUtil {
               completed: 0,
               skipped: 0,
               errors: [
-                DbcSyncError(
+                DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  message: 'Worker 异常退出: $text',
+                  failure: FoxyTexts.msg.sync.dbcSyncUtil.startImportMessage(
+                    text,
+                  ),
                 ),
               ],
             ),
@@ -869,14 +904,17 @@ class DbcSyncUtil {
             return;
           }
           await finish(
-            const DbcSyncResult(
+            DbcSyncResult(
               operation: DbcSyncOperation.import,
               completed: 0,
               skipped: 0,
               errors: [
-                DbcSyncError(
+                DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  message: 'Worker 未返回结果就已退出',
+                  failure: FoxyTexts.metadataMessage(
+                    FoxyDefaults
+                        .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
+                  ),
                 ),
               ],
             ),
@@ -933,17 +971,21 @@ class DbcSyncUtil {
   }
 
   static DbcSyncError _parseWorkerError(Object? value) {
-    if (value is Map) {
-      return DbcSyncError(
-        tableName: value['tableName']?.toString(),
-        fileName: value['fileName']?.toString(),
-        stage: _parseStage(value['stage']?.toString() ?? ''),
-        message: value['message']?.toString() ?? '未知 Worker 错误',
-      );
-    }
-    return DbcSyncError(
-      stage: DbcSyncStage.writing,
-      message: value?.toString() ?? '未知 Worker 错误',
+    final record = value is Map ? value : null;
+    final message = record == null ? value : record['message'];
+    return DbcSyncError.localized(
+      tableName: record?['tableName']?.toString(),
+      fileName: record?['fileName']?.toString(),
+      stage: record == null
+          ? DbcSyncStage.writing
+          : _parseStage(record['stage']?.toString() ?? ''),
+      failure: switch (message) {
+        FoxyMessage failure => failure,
+        null => FoxyTexts.metadataMessage(
+          FoxyDefaults.metadataDbcSyncUtilUnknownWriterError,
+        ),
+        _ => FoxyTexts.msg.errors.detail(message.toString()),
+      },
     );
   }
 

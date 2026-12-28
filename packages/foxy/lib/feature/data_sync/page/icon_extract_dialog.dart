@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -29,7 +30,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
         if (!_ready.value) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '正在提取图标',
+            title: context.t.sync.iconExtractDialog.extractingIcons,
             dismissible: false,
             child: FoxyDialog.loadingPanel(context),
           );
@@ -45,21 +46,28 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
         if (workflowStatus == WorkflowStatus.cancelled) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '提取已取消',
+            title: context.t.sync.iconExtractDialog.extractCancelled,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
-            child: SelectionArea(child: FoxyDialog.body('游戏图标提取已取消。')),
+            child: SelectionArea(
+              child: FoxyDialog.body(
+                context.t.sync.iconExtractDialog.gameIconExtractionCancelled,
+              ),
+            ),
           );
         }
 
         if (workflowStatus == WorkflowStatus.failed) {
           return DialogUtil.errorDialog(
             context,
-            _vm.errorMessage.value ?? '图标提取失败。',
+            _vm.failure == null
+                ? _vm.errorMessage.value ??
+                      context.t.sync.iconExtractDialog.iconHasFailed
+                : context.t.resolve(_vm.failure!),
           );
         }
 
@@ -67,18 +75,21 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           final result = _vm.result.value;
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '提取完成',
+            title: context.t.sync.iconExtractDialog.extractionComplete,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                '提取完成：成功 ${result?.extracted ?? 0} 个'
-                '${(result?.skipped ?? 0) > 0 ? '，跳过已存在 ${result!.skipped} 个' : ''}。'
-                '图标已缓存到应用数据目录，直接显示在列表页。',
+                context.t.sync.iconExtractDialog.iconsExtracted(
+                  extracted: '${result?.extracted ?? 0}',
+                  skipped: (result?.skipped ?? 0) > 0
+                      ? context.t.sync.skipped.existing(result!.skipped)
+                      : '',
+                ),
               ),
             ),
           );
@@ -89,36 +100,40 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           // state. Cancel (the only exit shown here) is in-dialog.
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '正在提取图标',
+            title: context.t.sync.iconExtractDialog.extractingIcons,
             dismissible: false,
             actions: [
               FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消提取',
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? context.t.common.canceling
+                      : context.t.common.cancelExtraction,
                 ),
               ),
             ],
             child: FoxyDialog.progressPanel(
               context,
               ratio: _vm.progress.value,
-              label: _vm.progressLabel.value,
-              detail: _vm.progressDetail.value,
+              label: _vm.progressTitle(context.t),
+              detail: _vm.progressText(context.t),
             ),
           );
         }
         return FoxyDialog(
           size: DialogSize.medium,
-          title: '未配置客户端目录',
+          title: context.t.sync.iconExtractDialog.noClientDirectoryConfigured,
           actions: [
             FoxyButton(
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('确定'),
+              child: Text(context.t.common.confirm),
             ),
           ],
           child: SelectionArea(
-            child: FoxyDialog.body('请先在「设置 → 游戏环境」中配置客户端目录。'),
+            child: FoxyDialog.body(
+              context.t.sync.iconExtractDialog.configureClient,
+            ),
           ),
         );
       },

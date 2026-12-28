@@ -7,6 +7,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -32,10 +33,11 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
   final _fileName = signal('');
   final _loaded = signal(false);
   final _query = signal('');
-  late final _selection = computed(() => _vm.selectionFor(_query.value));
 
   @override
   ReadonlySignal<String?> get dialogError => _vm.errorMessage;
+  @override
+  FoxyMessage? get dialogFailure => _vm.failure;
 
   CombinedExportWorkflowViewModel get _vm => widget.vm;
 
@@ -57,9 +59,12 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
 
         if (loadingTables || (!_loaded.value && !exporting)) {
           return FoxyDialog(
-            title: '一键导出 DBC + MPQ',
+            title: context.t.sync.combinedExportDialog.exportDbcAndMpq,
             dismissible: false,
-            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
+            child: FoxyDialog.loadingPanel(
+              context,
+              label: context.t.sync.combinedExportDialog.readingTableStatistics,
+            ),
           );
         }
 
@@ -68,11 +73,11 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           final result = _vm.result.value;
           final warnings = result?.warnings ?? const <DbcSyncWarning>[];
           return FoxyDialog(
-            title: '导出完成',
+            title: context.t.sync.combinedExportDialog.exportComplete,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
             child: SelectionArea(
@@ -82,12 +87,18 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 spacing: FoxyTheme.spacingLg,
                 children: [
                   if ((result?.completed ?? 0) == 0)
-                    FoxyDialog.body('所选表均为空，未生成 MPQ 补丁。')
+                    FoxyDialog.body(
+                      context.t.sync.combinedExportDialog.emptySelection,
+                    )
                   else
                     FoxyDialog.body(
-                      '已导出 ${result!.completed} 个 DBC 文件'
-                      '${result.skipped > 0 ? '，跳过 ${result.skipped} 个空表' : ''}'
-                      '，并生成 MPQ 补丁 $name。',
+                      context.t.sync.combinedExportDialog.filesAndPatchCreated(
+                        completed: '${result!.completed}',
+                        skipped: result.skipped > 0
+                            ? context.t.sync.skipped.emptyTables(result.skipped)
+                            : '',
+                        name: name,
+                      ),
                     ),
                   if (warnings.isNotEmpty)
                     Row(
@@ -101,7 +112,13 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                         ),
                         Expanded(
                           child: FoxyDialog.body(
-                            warnings.map((w) => w.message).join('\n\n'),
+                            warnings
+                                .map(
+                                  (w) => w.warningText == null
+                                      ? w.message
+                                      : context.t.resolve(w.warningText!),
+                                )
+                                .join('\n\n'),
                           ),
                         ),
                       ],
@@ -115,15 +132,15 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
         if (workflowStatus == WorkflowStatus.cancelled) {
           final copied = _vm.result.value?.completed ?? 0;
           return FoxyDialog(
-            title: '导出已取消',
+            title: context.t.sync.combinedExportDialog.exportCancelled,
             actions: [
               FoxyButton.outline(
                 onPressed: _vm.reset,
-                child: const Text('重新选择'),
+                child: Text(context.t.sync.combinedExportDialog.reselect),
               ),
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
             child: SelectionArea(
@@ -132,8 +149,15 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: FoxyTheme.spacingSm,
                 children: [
-                  FoxyDialog.body('一键导出已取消。'),
-                  if (copied > 0) FoxyDialog.body('已拷贝 $copied 个 DBC 文件。'),
+                  FoxyDialog.body(
+                    context.t.sync.combinedExportDialog.oneKeyExportCancelled,
+                  ),
+                  if (copied > 0)
+                    FoxyDialog.body(
+                      context.t.sync.combinedExportDialog.copiedFiles(
+                        '$copied',
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -145,27 +169,29 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           // leave the export running in the background with no visible
           // state. Cancel (the only exit shown here) is in-dialog.
           return FoxyDialog(
-            title: '正在一键导出 DBC + MPQ',
+            title: context.t.sync.combinedExportDialog.exportingDbcAndMpq,
             dismissible: false,
             actions: [
               FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消导出',
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? context.t.common.canceling
+                      : context.t.common.cancelExport,
                 ),
               ),
             ],
             child: FoxyDialog.progressPanel(
               context,
               ratio: _vm.progress.value,
-              label: _vm.progressLabel.value,
-              detail: _vm.progressDetail.value,
+              label: _vm.progressTitle(context.t),
+              detail: _vm.progressText(context.t),
             ),
           );
         }
 
-        final selection = _selection.value;
+        final selection = _vm.selectionFor(_query.value, texts: context.t);
         final hasOutputDirectories =
             _vm.dbcOutputDirectory.value != null &&
             _vm.mpqOutputDirectory.value != null;
@@ -173,7 +199,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
         final fileNameReady = _vm.fileName.value.trim().isNotEmpty;
 
         return FoxyDialog(
-          title: '一键导出 DBC + MPQ',
+          title: context.t.sync.combinedExportDialog.exportDbcAndMpq,
           scrollable: false,
           actions: [
             FoxyButton.outline(
@@ -182,7 +208,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 !selection.allVisibleSelected,
                 query: _query.value,
               ),
-              child: Text(selection.toggleLabel),
+              child: Text(context.t.metadata(selection.toggleLabel)),
             ),
             Expanded(
               child: Text(
@@ -198,7 +224,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
             ),
             FoxyButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('取消'),
+              child: Text(context.t.common.cancel),
             ),
             FoxyButton(
               enabled:
@@ -206,11 +232,11 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                   hasOutputDirectories &&
                   fileNameReady,
               disabledTooltip: !hasOutputDirectories
-                  ? '请先在「设置 → 游戏环境」中配置服务端和客户端目录'
+                  ? context.t.sync.combinedExportDialog.configureDirectories
                   : !fileNameReady
-                  ? '请输入有效的 MPQ 文件名'
+                  ? context.t.sync.combinedExportDialog.invalidFilename
                   : selection.selectedCount == 0
-                  ? '请至少选择一张要导出的表'
+                  ? context.t.sync.combinedExportDialog.selectTables
                   : null,
               onPressed: () async {
                 _vm.setFileName(_fileName.value);
@@ -220,7 +246,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                   // The workflow exposes the failure through errorMessage.
                 }
               },
-              child: const Text('导出'),
+              child: Text(context.t.sync.combinedExportDialog.export),
             ),
           ],
           child: Column(
@@ -234,7 +260,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   FoxyFormItem(
-                    label: 'MPQ 文件名',
+                    label: context.t.sync.combinedExportDialog.mpqFilename,
                     child: FoxyStringInput(
                       controller: _fileNameController,
                       placeholder:
@@ -248,7 +274,9 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                   if (fileNameBlank)
                     FoxyDialog.hint(
                       context,
-                      '留空将使用默认文件名 ${MpqExportWorkflowViewModel.defaultPatchFileName}',
+                      context.t.sync.combinedExportDialog.defaultFilename(
+                        MpqExportWorkflowViewModel.defaultPatchFileName,
+                      ),
                     ),
                 ],
               ),
@@ -262,7 +290,8 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                       fields: [
                         FoxyDialog.filterInput(
                           controller: _searchController,
-                          placeholder: '表名',
+                          placeholder:
+                              context.t.sync.combinedExportDialog.table,
                           onSubmitted: _doSearch,
                         ),
                       ],
@@ -273,7 +302,17 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                       child: DbcTableSelectList(
                         items: selection.visible,
                         totalCount: allItems.length,
-                        emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
+                        emptyText: _query.value.isEmpty
+                            ? context
+                                  .t
+                                  .sync
+                                  .combinedExportDialog
+                                  .noTablesToExport
+                            : context
+                                  .t
+                                  .sync
+                                  .combinedExportDialog
+                                  .noMatchingTables,
                         onToggle: (item) =>
                             _vm.setItemSelected(item.tableName, !item.selected),
                       ),

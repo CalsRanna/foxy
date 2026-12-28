@@ -4,6 +4,7 @@ import 'package:foxy/feature/data_sync/page/dbc_table_select_list.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -26,10 +27,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
   /// didUpdateWidget→recompute chain that would break the subscription.
   final _loaded = signal(false);
   final _query = signal('');
-  late final _selection = computed(() => _vm.selectionFor(_query.value));
 
   @override
   ReadonlySignal<String?> get dialogError => _vm.errorMessage;
+  @override
+  FoxyMessage? get dialogFailure => _vm.failure;
 
   DbcExportWorkflowViewModel get _vm => widget.vm;
 
@@ -51,9 +53,12 @@ class _DbcExportDialogState extends State<DbcExportDialog>
 
         if (loadingTables || (!_loaded.value && !exporting)) {
           return FoxyDialog(
-            title: '导出 DBC',
+            title: context.t.sync.dbcExportDialog.exportDbc,
             dismissible: false,
-            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
+            child: FoxyDialog.loadingPanel(
+              context,
+              label: context.t.sync.dbcExportDialog.readingTableStatistics,
+            ),
           );
         }
 
@@ -61,11 +66,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           final result = _vm.result.value;
           final warnings = result?.warnings ?? const <DbcSyncWarning>[];
           return FoxyDialog(
-            title: '导出完成',
+            title: context.t.sync.dbcExportDialog.exportComplete,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
             child: SelectionArea(
@@ -75,8 +80,12 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 spacing: FoxyTheme.spacingLg,
                 children: [
                   FoxyDialog.body(
-                    '成功导出 ${result?.completed ?? 0} 个文件'
-                    '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}。',
+                    context.t.sync.dbcExportDialog.filesExported(
+                      completed: '${result?.completed ?? 0}',
+                      skipped: (result?.skipped ?? 0) > 0
+                          ? context.t.sync.skipped.emptyTables(result!.skipped)
+                          : '',
+                    ),
                   ),
                   if (warnings.isNotEmpty)
                     Row(
@@ -90,7 +99,13 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                         ),
                         Expanded(
                           child: FoxyDialog.body(
-                            warnings.map((w) => w.message).join('\n\n'),
+                            warnings
+                                .map(
+                                  (w) => w.warningText == null
+                                      ? w.message
+                                      : context.t.resolve(w.warningText!),
+                                )
+                                .join('\n\n'),
                           ),
                         ),
                       ],
@@ -104,15 +119,15 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         if (workflowStatus == WorkflowStatus.cancelled) {
           final copied = _vm.result.value?.completed ?? 0;
           return FoxyDialog(
-            title: '导出已取消',
+            title: context.t.sync.dbcExportDialog.exportCancelled,
             actions: [
               FoxyButton.outline(
                 onPressed: _vm.reset,
-                child: const Text('重新选择'),
+                child: Text(context.t.sync.dbcExportDialog.reselect),
               ),
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
             child: SelectionArea(
@@ -121,8 +136,13 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: FoxyTheme.spacingSm,
                 children: [
-                  FoxyDialog.body('DBC 导出已取消。'),
-                  if (copied > 0) FoxyDialog.body('已拷贝 $copied 个 DBC 文件。'),
+                  FoxyDialog.body(
+                    context.t.sync.dbcExportDialog.dbcExportCancelled,
+                  ),
+                  if (copied > 0)
+                    FoxyDialog.body(
+                      context.t.sync.dbcExportDialog.copiedFiles('$copied'),
+                    ),
                 ],
               ),
             ),
@@ -135,31 +155,33 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           // running in the background with no visible state. Cancel (the
           // only exit shown here) is in-dialog.
           return FoxyDialog(
-            title: '正在导出 DBC',
+            title: context.t.sync.dbcExportDialog.exportingDbc,
             dismissible: false,
             actions: [
               FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消导出',
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? context.t.common.canceling
+                      : context.t.common.cancelExport,
                 ),
               ),
             ],
             child: FoxyDialog.progressPanel(
               context,
               ratio: _vm.progress.value,
-              label: _vm.progressLabel.value,
-              detail: _vm.progressDetail.value,
+              label: _vm.progressTitle(context.t),
+              detail: _vm.progressText(context.t),
             ),
           );
         }
 
-        final selection = _selection.value;
+        final selection = _vm.selectionFor(_query.value, texts: context.t);
         final hasOutputDirectory = _vm.outputDirectory.value != null;
 
         return FoxyDialog(
-          title: '导出 DBC',
+          title: context.t.sync.dbcExportDialog.exportDbc,
           scrollable: false,
           actions: [
             FoxyButton.outline(
@@ -168,7 +190,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 !selection.allVisibleSelected,
                 query: _query.value,
               ),
-              child: Text(selection.toggleLabel),
+              child: Text(context.t.metadata(selection.toggleLabel)),
             ),
             Expanded(
               child: Text(
@@ -184,14 +206,14 @@ class _DbcExportDialogState extends State<DbcExportDialog>
             ),
             FoxyButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('取消'),
+              child: Text(context.t.common.cancel),
             ),
             FoxyButton(
               enabled: selection.selectedCount > 0 && hasOutputDirectory,
               disabledTooltip: !hasOutputDirectory
-                  ? '请先在「设置 → 游戏环境」中配置服务端目录'
+                  ? context.t.sync.dbcExportDialog.configureServer
                   : selection.selectedCount == 0
-                  ? '请至少选择一张要导出的表'
+                  ? context.t.sync.dbcExportDialog.selectTables
                   : null,
               onPressed: () async {
                 try {
@@ -200,7 +222,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                   // The workflow exposes the failure through errorMessage.
                 }
               },
-              child: const Text('导出'),
+              child: Text(context.t.sync.dbcExportDialog.export),
             ),
           ],
           child: Column(
@@ -218,7 +240,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                       fields: [
                         FoxyDialog.filterInput(
                           controller: _searchController,
-                          placeholder: '表名',
+                          placeholder: context.t.sync.dbcExportDialog.table,
                           onSubmitted: _doSearch,
                         ),
                       ],
@@ -229,7 +251,9 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                       child: DbcTableSelectList(
                         items: selection.visible,
                         totalCount: allItems.length,
-                        emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
+                        emptyText: _query.value.isEmpty
+                            ? context.t.sync.dbcExportDialog.noTablesToExport
+                            : context.t.sync.dbcExportDialog.noMatchingTables,
                         onToggle: (item) =>
                             _vm.setItemSelected(item.tableName, !item.selected),
                       ),

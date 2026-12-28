@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -65,7 +66,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
             SizedBox(
               width: 96,
               child: Text(
-                failed ? '—' : item.recordCountLabel,
+                failed ? '—' : item.countLabel(context.t),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                   fontSize: FoxyTheme.fontSizeSmall,

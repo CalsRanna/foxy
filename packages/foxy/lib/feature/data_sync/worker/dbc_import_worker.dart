@@ -38,20 +38,33 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
   try {
     DbcImportWorker._throwIfCancelled(cancelled);
     workerStage = 'scanning';
-    DbcImportWorker._sendStatus(sendPort, 'scanning', '正在扫描 DBC 目录');
+    DbcImportWorker._sendStatus(
+      sendPort,
+      'scanning',
+      FoxyDefaults.metadataDbcImportWorkerScanningDbcDirectory,
+    );
     final files = await DbcImportWorker._scanDirectory(directory);
     if (files.isEmpty) {
       errors.add(
         DbcImportWorker._workerError(
           stage: 'scanning',
-          message: '未在目录中找到需要的 DBC 文件。\n目录：$directory',
+          message: FoxyTexts.msg.sync.dbcImportWorker.runDbcImportWorkerMessage(
+            directory,
+          ),
         ),
       );
       DbcImportWorker._sendResult(sendPort, completed, skipped, errors, false);
       return;
     }
 
-    DbcImportWorker._sendCount(sendPort, '扫描完成', 0, files.length, 0, null);
+    DbcImportWorker._sendCount(
+      sendPort,
+      FoxyDefaults.metadataDbcImportWorkerScanComplete,
+      0,
+      files.length,
+      0,
+      null,
+    );
     DbcImportWorker._throwIfCancelled(cancelled);
     workerStage = 'preparing';
 
@@ -91,7 +104,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
       DbcImportWorker._sendStatus(
         sendPort,
         'reading',
-        '正在处理 ${file.name}.dbc',
+        FoxyTexts.msg.sync.dbcImportWorker.processingDbc(file.name),
         '${file.name}.dbc',
       );
 
@@ -130,7 +143,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
         DbcImportWorker._sendStatus(
           sendPort,
           'writing',
-          '正在准备 ${file.name}.dbc 导入表',
+          FoxyTexts.msg.sync.dbcImportWorker.runDbcImportWorker(file.name),
           '${file.name}.dbc',
         );
         // Compatible and existing: LIKE preserves indexes/constraints/collation.
@@ -178,7 +191,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
         DbcImportWorker._sendStatus(
           sendPort,
           stage,
-          '正在验证 ${file.name}.dbc',
+          FoxyTexts.msg.sync.dbcImportWorker.verifyingDbc(file.name),
           '${file.name}.dbc',
         );
         final storedRows = await connection.table(staging).count();
@@ -202,7 +215,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
         DbcImportWorker._sendStatus(
           sendPort,
           'committing',
-          '正在提交 ${file.name}.dbc',
+          FoxyTexts.msg.sync.dbcImportWorker.presentingDbc(file.name),
           '${file.name}.dbc',
         );
         if (targetExists) {
@@ -265,7 +278,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
     errors.add(
       DbcImportWorker._workerError(
         stage: workerStage,
-        message: 'Worker 错误: $error',
+        message: FoxyTexts.msg.sync.dbcImportWorker.error('$error'),
       ),
     );
     DbcImportWorker._sendResult(sendPort, completed, skipped, errors, false);
@@ -298,7 +311,7 @@ typedef _FileDef = ({
   List<_FieldDef> fields,
 });
 
-typedef _WorkerError = Map<String, String?>;
+typedef _WorkerError = Map<String, Object?>;
 
 /// DbcImportWorker helper functions.
 abstract final class DbcImportWorker {
@@ -525,7 +538,7 @@ abstract final class DbcImportWorker {
   static void _sendStatus(
     SendPort sendPort,
     String stage,
-    String message, [
+    Object message, [
     String? fileName,
   ]) {
     sendPort.send(('status', stage, message, fileName));
@@ -584,7 +597,7 @@ abstract final class DbcImportWorker {
     String? tableName,
     String? fileName,
     required String stage,
-    required String message,
+    required Object message,
   }) {
     return {
       'tableName': tableName,

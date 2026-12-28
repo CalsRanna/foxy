@@ -27,7 +27,7 @@ abstract final class DbcExportShared {
         const DbcSyncStatus(
           operation: DbcSyncOperation.export,
           stage: DbcSyncStage.committing,
-          message: '正在拷贝到 DBC 目录',
+          message: FoxyDefaults.metadataDbcExportSharedCopyingToDbcDirectory,
         ),
       );
       final copy = await DbcFileWriter.copyDbcFiles(

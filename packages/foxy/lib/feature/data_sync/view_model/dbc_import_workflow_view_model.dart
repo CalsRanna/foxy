@@ -14,10 +14,17 @@ class DbcImportWorkflowViewModel {
   final progress = signal<double?>(null);
   final progressLabel = signal('');
   final progressDetail = signal('');
+  DbcSyncCount? _lastCount;
+  FoxyMessage? _statusText;
   final errorMessage = signal<String?>(null);
+
+  FoxyMessage? _failure;
+
   final path = signal<String?>(null);
+
   final result = signal<DbcSyncResult?>(null);
   final tableCheckResults = signal<List<DbcTableCheckResult>>([]);
+
   var _attemptToken = 0;
 
   DbcImportWorkflowViewModel({
@@ -33,9 +40,8 @@ class DbcImportWorkflowViewModel {
             result.state == DbcTableState.incompatible,
       )
       .toList();
-
+  FoxyMessage? get failure => errorMessage.value == null ? null : _failure;
   bool get isRunning => _isActive || _useCase.isRunning;
-
   bool get tablesReady =>
       tableCheckResults.value.isNotEmpty &&
       tableCheckResults.value.every(
@@ -57,6 +63,7 @@ class DbcImportWorkflowViewModel {
     if (_isActive) return;
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
+    _failure = null;
     errorMessage.value = null;
     try {
       final checks = await _useCase.checkTables();
@@ -64,14 +71,18 @@ class DbcImportWorkflowViewModel {
       tableCheckResults.value = List.unmodifiable(checks);
       final blocking = blockingTableChecks;
       if (blocking.isNotEmpty) {
-        errorMessage.value = formatBlockingMessage(blocking);
+        _fail(blockingFailure(blocking));
         status.value = WorkflowStatus.failed;
       } else {
         status.value = WorkflowStatus.idle;
       }
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '检查 DBC 导入状态失败：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.dbcImportWorkflow.checkTables(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
     }
   }
@@ -84,6 +95,7 @@ class DbcImportWorkflowViewModel {
     if (_isActive) return;
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
+    _failure = null;
     errorMessage.value = null;
     try {
       final config = await _configUtil.load();
@@ -95,10 +107,30 @@ class DbcImportWorkflowViewModel {
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '加载 DBC 配置失败：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.dbcImportWorkflow.failedToLoadDbcConfiguration(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
       rethrow;
     }
+  }
+
+  String progressText(FoxyTexts texts) {
+    final detail = progressDetail.value;
+    final event = _lastCount;
+    if (event == null || detail.isEmpty) return detail;
+    return _formatCount(event, texts);
+  }
+
+  String progressTitle(FoxyTexts texts) {
+    final current = progressLabel.value;
+    final message = _statusText;
+    if (message != null && current == FoxyTexts.chinese.resolve(message)) {
+      return texts.resolve(message);
+    }
+    return texts.metadata(current);
   }
 
   void reset() {
@@ -108,11 +140,13 @@ class DbcImportWorkflowViewModel {
     progress.value = null;
     progressLabel.value = '';
     progressDetail.value = '';
+    _failure = null;
     errorMessage.value = null;
     result.value = null;
   }
 
   Future<void> retry() async {
+    _failure = null;
     errorMessage.value = null;
     await start();
   }
@@ -124,11 +158,12 @@ class DbcImportWorkflowViewModel {
 
   Future<void> start() async {
     if (_isActive || _useCase.isRunning) return;
+    _failure = null;
     errorMessage.value = null;
     final directory = path.value?.trim();
     if (directory == null || directory.isEmpty) {
       final error = ValidationException('select the DBC file directory first');
-      errorMessage.value = FoxyExceptions.message(error);
+      _fail(FoxyExceptions.describe(error));
       status.value = WorkflowStatus.failed;
       throw error;
     }
@@ -136,7 +171,8 @@ class DbcImportWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value = '准备导入';
+    progressLabel.value =
+        FoxyDefaults.metadataDbcImportWorkflowViewModelReadyForImport;
     progressDetail.value = '';
     result.value = null;
     try {
@@ -156,9 +192,11 @@ class DbcImportWorkflowViewModel {
       } else if (nextResult.success) {
         status.value = WorkflowStatus.succeeded;
       } else {
-        errorMessage.value = DbcSyncSummary.dbcSyncFailureSummary(
-          nextResult,
-          '导入',
+        _fail(
+          DbcSyncSummary.dbcSyncFailureSummary(
+            nextResult,
+            FoxyDefaults.metadataDbcImportWorkflowViewModelImport,
+          ),
         );
         status.value = WorkflowStatus.failed;
       }
@@ -167,7 +205,11 @@ class DbcImportWorkflowViewModel {
       progress.value = null;
       progressLabel.value = '';
       progressDetail.value = '';
-      errorMessage.value = '导入出错：${FoxyExceptions.message(error)}';
+      _fail(
+        FoxyTexts.msg.sync.dbcImportWorkflow.importError(
+          FoxyExceptions.describe(error),
+        ),
+      );
       status.value = WorkflowStatus.failed;
       rethrow;
     }
@@ -177,42 +219,72 @@ class DbcImportWorkflowViewModel {
     if (token != _attemptToken) return;
     status.value = WorkflowStatus.running;
     switch (event) {
-      case DbcSyncStatus(:final message):
+      case DbcSyncStatus(:final message, :final statusText):
+        _statusText = statusText;
         progressLabel.value = message;
-      case DbcSyncCount(
-        :final fileName,
-        :final completedFiles,
-        :final totalFiles,
-        :final processedRows,
-        :final totalRows,
-      ):
+      case final DbcSyncCount count:
+        _statusText = null;
+        _lastCount = count;
+        final completedFiles = count.completedFiles;
+        final totalFiles = count.totalFiles;
         progress.value = totalFiles > 0 ? completedFiles / totalFiles : null;
-        progressLabel.value = fileName;
-        final rowText = totalRows == null
-            ? '$processedRows 行'
-            : '$processedRows / $totalRows 行';
-        progressDetail.value = '已处理 $completedFiles / $totalFiles 个文件，$rowText';
+        progressLabel.value = count.fileName;
+        progressDetail.value = _formatCount(count, FoxyTexts.chinese);
       case DbcSyncResult():
         break;
     }
   }
 
-  static String formatBlockingMessage(List<DbcTableCheckResult> blocking) {
+  void _fail(FoxyMessage failure) {
+    _failure = failure;
+    errorMessage.value = FoxyTexts.chinese.resolve(failure);
+  }
+
+  String _formatCount(DbcSyncCount event, FoxyTexts texts) {
+    final rowText = event.totalRows == null
+        ? texts.sync.dbcImportWorkflow.okay('${event.processedRows}')
+        : texts.sync.dbcImportWorkflow.line(
+            processedRows: '${event.processedRows}',
+            totalRows: '${event.totalRows}',
+          );
+    return texts.sync.dbcImportWorkflow.applyProgress(
+      completedFiles: '${event.completedFiles}',
+      totalFiles: '${event.totalFiles}',
+      rowText: rowText,
+    );
+  }
+
+  static FoxyMessage blockingFailure(List<DbcTableCheckResult> blocking) {
+    const msg = FoxyTexts.msg;
+    final summary = msg.sync.dbcSyncSummary;
     final hasIncompatible = blocking.any(
       (result) => result.state == DbcTableState.incompatible,
     );
-    final title = hasIncompatible ? 'DBC 表结构不兼容' : 'DBC 表检查失败';
-    final details = blocking
-        .take(5)
-        .map((result) {
-          final message = result.message;
-          if (message == null || message.isEmpty) {
-            return '${result.tableName} (${result.state.name})';
-          }
-          return '${result.tableName}: $message';
-        })
-        .join('\n');
-    final suffix = blocking.length > 5 ? '\n等 ${blocking.length} 张表' : '';
-    return '$title\n$details$suffix';
+    final title = hasIncompatible
+        ? FoxyDefaults
+              .metadataDbcImportWorkflowViewModelDbcTableStructureIsIncompatible
+        : FoxyDefaults.metadataDbcImportWorkflowViewModelDbcTableCheckFailed;
+    final details = blocking.take(5).map((result) {
+      final message = result.message;
+      if (message == null || message.isEmpty) {
+        return msg.errors.detail('${result.tableName} (${result.state.name})');
+      }
+      return summary.sourceError(
+        source: result.tableName,
+        failure: result.failure ?? msg.errors.detail(message),
+      );
+    });
+    final text = details.fold(
+      FoxyTexts.metadataMessage(title),
+      (first, second) => summary.join(first: first, second: second),
+    );
+    if (blocking.length <= 5) return text;
+    return summary.label(
+      top: text,
+      value: msg.sync.dbcImportWorkflow.waitTable('${blocking.length}'),
+    );
   }
+
+  static String formatBlockingMessage(List<DbcTableCheckResult> blocking) =>
+      FoxyTexts.chinese.resolve(blockingFailure(blocking));
 }

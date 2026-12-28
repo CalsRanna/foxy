@@ -15,6 +15,7 @@ void main() {
       expect(empty.recordCountLabel, '空表');
 
       expect(filled.recordCountLabel, '12 条');
+      expect(filled.countLabel(FoxyTexts.english), '12 rows');
       expect(filled.canSelect, isTrue);
     });
 

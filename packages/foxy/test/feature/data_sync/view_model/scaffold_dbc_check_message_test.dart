@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 void main() {
   test(
@@ -24,6 +25,24 @@ void main() {
       expect(message, contains('dbc_map: timeout'));
     },
   );
+
+  test('Missing column names stay unchanged across editions', () {
+    final failure = DbcImportWorkflowViewModel.blockingFailure([
+      DbcTableCheckResult(
+        tableName: 'dbc_spell',
+        state: DbcTableState.incompatible,
+        failure: FoxyTexts.msg.sync.dbcSyncUtil.missingFields('ID, Name'),
+      ),
+    ]);
+    expect(
+      FoxyTexts.chinese.resolve(failure),
+      contains('dbc_spell: 缺少字段: ID, Name'),
+    );
+    expect(
+      FoxyTexts.english.resolve(failure),
+      contains('dbc_spell: Missing columns: ID, Name'),
+    );
+  });
 
   test('Query errors alone use the check-failed title', () {
     final message = DbcImportWorkflowViewModel.formatBlockingMessage([

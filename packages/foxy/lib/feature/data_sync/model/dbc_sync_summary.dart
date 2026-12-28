@@ -1,40 +1,70 @@
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
 
-/// Failure-summary formatting for the DBC/icon workflows.
+/// Keep summaries translatable while the result dialog is open or queued.
 abstract final class DbcSyncSummary {
-  static String dbcSyncFailureSummary(DbcSyncResult result, String operation) {
-    return '$operation结束，部分文件失败（成功 ${result.completed}，跳过 ${result.skipped}）：\n'
-        '${_errorDetails(result)}';
+  static const _msg = FoxyTexts.msg;
+  static final _terms = _msg.sync.dbcSyncSummary;
+
+  static FoxyMessage dbcSyncFailureSummary(
+    DbcSyncResult result,
+    String operation,
+  ) {
+    return _terms.dbcSyncFailureSummary(
+      operation: FoxyTexts.metadataMessage(operation),
+      completed: '${result.completed}',
+      skipped: '${result.skipped}',
+      result: _errorDetails(result),
+    );
   }
 
-  /// Failure summary for the icon-extraction workflow (its result-type
-  /// fields differ, so implemented separately).
-  static String iconExtractionFailureSummary(GameIconExtractResult result) {
-    final top = result.errors.take(5).join('\n');
-    final suffix = result.errors.length > 5
-        ? '\n等 ${result.errors.length} 个错误'
-        : '';
-    return '提取结束，部分文件失败（成功 ${result.extracted}，跳过 ${result.skipped}）：\n'
-        '$top$suffix';
+  static FoxyMessage iconExtractionFailureSummary(
+    GameIconExtractResult result,
+  ) {
+    return _terms.iconExtractionFailureSummary(
+      extracted: '${result.extracted}',
+      skipped: '${result.skipped}',
+      top: _lines(result.issues.take(5).map(FoxyTexts.assetMessage)),
+      suffix: _suffix(result.issues.length),
+    );
   }
 
-  /// Only combined exports leave successful DBC copies on disk. The standalone
-  /// worker counts staged tables, which are discarded on failure.
-  static String mpqExportFailureSummary(
+  /// Only combined exports leave successful DBC copies on disk.
+  static FoxyMessage mpqExportFailureSummary(
     DbcSyncResult result, {
     required bool combined,
   }) {
-    return [
-      '本次未生成 MPQ 补丁，已有补丁保持不变。',
-      if (combined && result.completed > 0) '已拷贝 ${result.completed} 个 DBC 文件。',
-      if (result.skipped > 0) '跳过 ${result.skipped} 个空表。',
+    return _lines([
+      FoxyTexts.metadataMessage(
+        FoxyDefaults.metadataDbcSyncSummaryNoMpqPatchesWereGeneratedThis,
+      ),
+      if (combined && result.completed > 0)
+        _terms.mpqExportFailureSummary('${result.completed}'),
+      if (result.skipped > 0) _terms.skipAnEmptyTable('${result.skipped}'),
       _errorDetails(result),
-    ].join('\n');
+    ]);
   }
 
-  static String _errorDetails(DbcSyncResult result) {
-    final top = result.errors.take(5).join('\n');
-    return '$top${result.errors.length > 5 ? '\n等 ${result.errors.length} 个错误' : ''}';
-  }
+  static FoxyMessage _errorDetails(DbcSyncResult result) => _terms.label(
+    top: _lines(
+      result.errors.take(5).map((error) {
+        final source = error.fileName ?? error.tableName;
+        final failure = error.failure ?? _msg.errors.detail(error.message);
+        return source == null
+            ? failure
+            : _terms.sourceError(source: source, failure: failure);
+      }),
+    ),
+    value: _suffix(result.errors.length),
+  );
+
+  static FoxyMessage _lines(Iterable<FoxyMessage> lines) => lines.isEmpty
+      ? _msg.errors.detail('')
+      : lines.reduce(
+          (first, second) => _terms.join(first: first, second: second),
+        );
+
+  static FoxyMessage _suffix(int count) =>
+      count > 5 ? _terms.errorCount('$count') : _msg.errors.detail('');
 }

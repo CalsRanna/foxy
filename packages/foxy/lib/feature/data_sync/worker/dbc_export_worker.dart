@@ -38,7 +38,11 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
 
   try {
     workerStage = 'scanning';
-    DbcExportWorker._sendStatus(sendPort, workerStage, '正在准备导出');
+    DbcExportWorker._sendStatus(
+      sendPort,
+      workerStage,
+      FoxyDefaults.metadataDbcExportWorkerPreparingForExport,
+    );
 
     final definitions = <DbcDefinition>[
       for (final table in tableNames)
@@ -95,7 +99,7 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
     DbcExportWorker._sendResult(sendPort, 0, 0, [
       DbcExportWorker._workerError(
         stage: workerStage,
-        message: 'Worker 错误: $error',
+        message: FoxyTexts.msg.sync.dbcExportWorker.error('$error'),
       ),
     ], false);
   } finally {
@@ -132,7 +136,7 @@ typedef DbcExportWorkerEntry = Future<void> Function(DbcExportWorkerArgs args);
 final class DbcExportSummary {
   final int completed;
   final int skipped;
-  final List<Map<String, String?>> errors;
+  final List<Map<String, Object?>> errors;
 
   const DbcExportSummary({
     required this.completed,
@@ -229,7 +233,7 @@ final class DbcExportWorker {
 
     var completed = 0;
     var skipped = 0;
-    final errors = <Map<String, String?>>[];
+    final errors = <Map<String, Object?>>[];
 
     for (var index = 0; index < definitions.length; index++) {
       if (isCancelled()) break;
@@ -298,7 +302,7 @@ final class DbcExportWorker {
     SendPort sendPort,
     int completed,
     int skipped,
-    List<Map<String, String?>> errors,
+    List<Map<String, Object?>> errors,
     bool cancelled,
   ) {
     sendPort.send(('result', completed, skipped, errors, cancelled));
@@ -313,11 +317,11 @@ final class DbcExportWorker {
     sendPort.send(('status', stage, message, fileName));
   }
 
-  static Map<String, String?> _workerError({
+  static Map<String, Object?> _workerError({
     String? tableName,
     String? fileName,
     required String stage,
-    required String message,
+    required Object message,
   }) {
     return {
       'tableName': tableName,
