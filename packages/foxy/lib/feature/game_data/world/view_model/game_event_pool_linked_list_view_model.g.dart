@@ -47,6 +47,9 @@ mixin _GameEventPoolLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'game_event_pool';
+
   Future<void> copy(GameEventPoolKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

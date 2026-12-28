@@ -92,6 +92,9 @@ mixin _SmartScriptDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'smart_scripts';
+
   void dispose() {
     disposeControllers();
   }

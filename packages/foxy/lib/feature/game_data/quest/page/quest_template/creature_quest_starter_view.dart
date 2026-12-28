@@ -163,6 +163,7 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增接取 NPC',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -178,6 +179,7 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑接取 NPC',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

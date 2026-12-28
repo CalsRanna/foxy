@@ -34,6 +34,7 @@ void main() {
                 contains(
                   'bool get canSave => !loading.value && entity.value != null;',
                 ),
+                contains("String get formTableName => 'foxy.addon';"),
                 contains('if (linkSnapshot == null || !canSave)'),
                 contains('entity.value = null;'),
                 contains(

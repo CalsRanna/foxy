@@ -28,6 +28,9 @@ mixin _TrainerDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'trainer';
+
   void dispose() {
     disposeControllers();
   }

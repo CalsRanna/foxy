@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_field_help_resolver.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -83,9 +84,22 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final actionBar = _buildActionBar(context);
+        final tableName = widget.viewModel.formTableName;
+        final resolver =
+            tableName != null &&
+                GetIt.instance.isRegistered<FoxyFieldHelpResolver>()
+            ? GetIt.instance.get<FoxyFieldHelpResolver>()
+            : null;
         final body = SignalBuilder(
           builder: (_) {
-            if (!widget.loading.value) return widget.child;
+            if (!widget.loading.value) {
+              if (resolver == null || tableName == null) return widget.child;
+              return FoxyFormHelpScope(
+                resolve: (child, fieldKey) =>
+                    resolver.resolveForWidget(tableName, child, fieldKey),
+                child: widget.child,
+              );
+            }
             if (constraints.hasBoundedHeight) {
               return const Center(child: FoxyLoadingIndicator());
             }

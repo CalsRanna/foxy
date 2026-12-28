@@ -50,6 +50,9 @@ mixin _AreaTriggerTavernLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'areatrigger_tavern';
+
   void dispose() {
     disposeControllers();
   }

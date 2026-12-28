@@ -26,6 +26,9 @@ mixin _GemPropertyDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_gem_properties';
+
   void dispose() {
     disposeControllers();
   }

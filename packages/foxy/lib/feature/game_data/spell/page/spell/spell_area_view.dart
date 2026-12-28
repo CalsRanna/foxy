@@ -282,6 +282,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增区域施法条件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -297,6 +298,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑区域施法条件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

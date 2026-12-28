@@ -230,6 +230,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增事件商品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -245,6 +246,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑事件商品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

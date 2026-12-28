@@ -194,6 +194,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增生物成员',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -209,6 +210,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑生物成员',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

@@ -47,6 +47,9 @@ mixin _CreatureQuestEnderLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'creature_questender';
+
   Future<void> copy(CreatureQuestEnderKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

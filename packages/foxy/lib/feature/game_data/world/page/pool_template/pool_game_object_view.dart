@@ -194,6 +194,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增物体成员',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -209,6 +210,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑物体成员',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

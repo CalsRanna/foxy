@@ -24,6 +24,9 @@ mixin _DungeonAccessTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'dungeon_access_template';
+
   void dispose() {
     disposeControllers();
   }

@@ -276,6 +276,7 @@ class _DungeonAccessRequirementViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增准入条件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -291,6 +292,7 @@ class _DungeonAccessRequirementViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑准入条件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

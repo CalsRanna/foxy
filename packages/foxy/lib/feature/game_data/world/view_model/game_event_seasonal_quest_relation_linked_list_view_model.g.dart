@@ -53,6 +53,9 @@ mixin _GameEventSeasonalQuestRelationLinkedListViewModelMixin
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'game_event_seasonal_questrelation';
+
   Future<void> copy(GameEventSeasonalQuestRelationKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

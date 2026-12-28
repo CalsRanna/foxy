@@ -293,6 +293,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增掉落',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -309,6 +310,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑掉落',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

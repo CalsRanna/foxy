@@ -153,6 +153,10 @@ mixin FieldControllerMixin {
   /// clean baseline is refreshed.
   ValueListenable<bool> get dirtyListenable => _dirty;
 
+  /// Physical table key for this form's semantics lookup (e.g. `item_template`
+  /// or `foxy.dbc_spell`), overridden by generated form ViewModels.
+  String? get formTableName => null;
+
   /// Whether any tracked controller differs from the last clean snapshot.
   bool get hasUnsavedChanges {
     final snapshots = _cleanSnapshots;

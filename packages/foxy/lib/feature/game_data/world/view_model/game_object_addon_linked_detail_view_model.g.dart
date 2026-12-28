@@ -69,6 +69,9 @@ mixin _GameObjectAddonLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'gameobject_addon';
+
   void dispose() {
     disposeControllers();
   }

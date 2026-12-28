@@ -9,6 +9,9 @@ mixin _PlayerCreateInfoSpellCustomLinkedListViewModelMixin
   late final spellController = registerController(IntFieldController());
   late final noteController = registerController(StringFieldController());
 
+  @override
+  String get formTableName => 'playercreateinfo_spell_custom';
+
   void _afterApplyCandidate(
     PlayerCreateInfoSpellCustomEntity playerCreateInfoSpellCustom,
   ) {}

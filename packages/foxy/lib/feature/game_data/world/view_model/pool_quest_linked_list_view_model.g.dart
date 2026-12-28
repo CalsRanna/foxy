@@ -52,6 +52,9 @@ mixin _PoolQuestLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'pool_quest';
+
   Future<void> copy(PoolQuestKey key) => EntityWrittenEvent.capture(() async {
     if (submitting.value) {
       throw BusyException('operation already in progress');

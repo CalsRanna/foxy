@@ -100,6 +100,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
 
   Widget _buildDialog(BuildContext dialogContext, {required bool isEditing}) {
     return FoxyFormDialog(
+      tableName: viewModel.formTableName,
       title: isEditing ? '编辑动作' : '新增动作',
       actions: FoxyFormDialog.saveActions(
         context: dialogContext,

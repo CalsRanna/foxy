@@ -33,7 +33,7 @@ final class FormEmitter {
   /// declaration; emitting the body structurally (instead of extracting it
   /// from [emit]'s output by brace positions) keeps the two emitters
   /// robust to shape changes in the form output.
-  String emitBody(FormGenerationModel model) {
+  String emitBody(FormGenerationModel model, {bool emitTableName = true}) {
     final buffer = StringBuffer();
     if (model.skeletonEnabled) {
       _emitSkeletonFields(buffer, model);
@@ -52,13 +52,28 @@ final class FormEmitter {
         ..writeln('  @override')
         ..writeln(
           '  bool get canSave => !loading.value && entity.value != null;',
-        )
-        ..writeln();
+        );
+      if (emitTableName) {
+        buffer
+          ..writeln()
+          ..writeln('  @override')
+          ..writeln(
+            '  String get formTableName => ${dartStringLiteral(model.table)};',
+          );
+      }
+      buffer.writeln();
       _emitDispose(buffer, model);
       buffer.writeln();
       _emitInitSignals(buffer, model);
       buffer.writeln();
       _emitPersist(buffer, model);
+    } else if (emitTableName) {
+      buffer
+        ..writeln()
+        ..writeln('  @override')
+        ..writeln(
+          '  String get formTableName => ${dartStringLiteral(model.table)};',
+        );
     }
     buffer.writeln();
     _emitAfterApply(buffer, model);

@@ -69,6 +69,9 @@ mixin _EmoteTextDataDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_emotes_text_data';
+
   void dispose() {
     disposeControllers();
   }

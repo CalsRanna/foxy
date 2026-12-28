@@ -163,6 +163,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增接取物体',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -178,6 +179,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑接取物体',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

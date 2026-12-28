@@ -203,6 +203,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
     await DialogUtil.show<void>(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: editor.formTableName,
         title: key == null ? '新增路径点' : '编辑路径点',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

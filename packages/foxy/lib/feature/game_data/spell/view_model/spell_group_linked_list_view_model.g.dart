@@ -47,6 +47,9 @@ mixin _SpellGroupLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'spell_group';
+
   Future<void> copy(SpellGroupKey key) => EntityWrittenEvent.capture(() async {
     if (submitting.value) {
       throw BusyException('operation already in progress');

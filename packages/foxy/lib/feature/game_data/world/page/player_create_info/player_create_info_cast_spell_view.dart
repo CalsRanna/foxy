@@ -162,6 +162,7 @@ class _PlayerCreateInfoCastSpellViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: title,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

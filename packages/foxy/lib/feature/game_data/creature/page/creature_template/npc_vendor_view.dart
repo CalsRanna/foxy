@@ -166,6 +166,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增商品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -181,6 +182,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑商品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

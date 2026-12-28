@@ -13,6 +13,9 @@ mixin _PlayerCreateInfoItemLinkedListViewModelMixin on FieldControllerMixin {
   late final amountController = registerController(IntFieldController());
   late final noteController = registerController(StringFieldController());
 
+  @override
+  String get formTableName => 'playercreateinfo_item';
+
   void _afterApplyCandidate(PlayerCreateInfoItemEntity playerCreateInfoItem) {}
 
   void _applyCandidate(PlayerCreateInfoItemEntity playerCreateInfoItem) {

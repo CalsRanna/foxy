@@ -90,6 +90,9 @@ mixin _DungeonAccessRequirementLinkedListViewModelMixin
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'dungeon_access_requirements';
+
   Future<void> copy(DungeonAccessRequirementKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

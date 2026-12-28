@@ -97,6 +97,9 @@ mixin _CreatureOnKillReputationLinkedDetailViewModelMixin
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'creature_onkill_reputation';
+
   void dispose() {
     disposeControllers();
   }

@@ -31,6 +31,9 @@ mixin _FishingLootTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'fishing_loot_template';
+
   void dispose() {
     disposeControllers();
   }

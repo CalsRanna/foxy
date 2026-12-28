@@ -197,6 +197,7 @@ class _CreatureListViewState extends State<CreatureListView>
     await DialogUtil.show<void>(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: editor.formTableName,
         title: key == null ? '新增生物实例' : '编辑生物实例',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

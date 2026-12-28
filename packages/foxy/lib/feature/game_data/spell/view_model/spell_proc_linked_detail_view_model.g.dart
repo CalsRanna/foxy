@@ -102,6 +102,9 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'spell_proc';
+
   void dispose() {
     disposeControllers();
   }

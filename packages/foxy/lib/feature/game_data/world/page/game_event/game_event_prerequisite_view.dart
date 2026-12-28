@@ -157,6 +157,7 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增前置事件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -172,6 +173,7 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑前置事件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

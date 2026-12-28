@@ -159,6 +159,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增组成员',
         description: '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
         actions: FoxyFormDialog.saveActions(
@@ -175,6 +176,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑组成员',
         description: '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
         actions: FoxyFormDialog.saveActions(

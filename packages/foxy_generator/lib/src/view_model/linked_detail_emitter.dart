@@ -1,3 +1,4 @@
+import 'package:foxy_generator/src/shared/dart_literal.dart';
 import 'package:foxy_generator/src/shared/log_activity_hook.dart';
 import 'package:foxy_generator/src/view_model/form_emitter.dart';
 import 'package:foxy_generator/src/view_model/form_model.dart';
@@ -56,7 +57,7 @@ final class LinkedDetailEmitter {
       emitLogActivity: false,
     );
     buffer.writeln();
-    buffer.write(const FormEmitter().emitBody(form));
+    buffer.write(const FormEmitter().emitBody(form, emitTableName: false));
 
     buffer
       ..writeln('  int _refreshToken = 0;')
@@ -64,6 +65,11 @@ final class LinkedDetailEmitter {
       ..writeln()
       ..writeln('  @override')
       ..writeln('  bool get canSave => !loading.value && entity.value != null;')
+      ..writeln()
+      ..writeln('  @override')
+      ..writeln(
+        '  String get formTableName => ${dartStringLiteral(model.table)};',
+      )
       ..writeln()
       ..writeln('  void dispose() {')
       ..writeln('    disposeControllers();')

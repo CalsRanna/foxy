@@ -35,6 +35,9 @@ mixin _GameEventDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'game_event';
+
   void dispose() {
     disposeControllers();
   }

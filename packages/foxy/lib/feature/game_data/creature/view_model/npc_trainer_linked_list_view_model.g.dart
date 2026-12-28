@@ -71,6 +71,9 @@ mixin _NpcTrainerLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'trainer_spell';
+
   Future<void> copy(NpcTrainerKey key) => EntityWrittenEvent.capture(() async {
     if (submitting.value) {
       throw BusyException('operation already in progress');

@@ -291,6 +291,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增法术掉落',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -306,6 +307,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑法术掉落',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

@@ -55,6 +55,9 @@ mixin _SpellLinkedSpellLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'spell_linked_spell';
+
   Future<void> copy(SpellLinkedSpellKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

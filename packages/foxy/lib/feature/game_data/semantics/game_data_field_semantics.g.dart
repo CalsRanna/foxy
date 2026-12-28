@@ -1446,17 +1446,59 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'creature_template': {
+      'AIName': ColumnSemantics.text(
+        label: 'AI 名称',
+        description: '服务端 AI 控制器名；常用 SmartAI（由 smart_scripts 驱动）、NullAI 或留空使用默认 AI。若填写了 ScriptName 则以 C++ 脚本为准。',
+      ),
+      'ArmorModifier': ColumnSemantics.number(
+        label: '护甲倍率',
+        description: '按生物等级与资料片基准护甲乘算的倍率（1.0 为标准护甲）。',
+      ),
+      'BaseAttackTime': ColumnSemantics.number(
+        label: '近战攻击间隔',
+        description: '生物近战普通攻击间隔，单位为毫秒（例如 2000 表示 2.0 秒）。',
+      ),
+      'BaseVariance': ColumnSemantics.number(
+        label: '近战伤害浮动',
+        description: '近战伤害随机浮动系数；1.0 为默认浮动幅度，数值越大伤害上下限差距越宽。',
+      ),
       'CreatureImmunitiesId': ColumnSemantics.reference(
         label: '生物免疫配置',
         reference: ColumnReference(table: 'creature_immunities', column: 'ID'),
       ),
+      'DamageModifier': ColumnSemantics.number(
+        label: '伤害倍率',
+        description: '按生物等级与资料片基准伤害乘算的倍率（1.0 为标准伤害；精英和首领通常高于 1）。',
+      ),
+      'ExperienceModifier': ColumnSemantics.number(
+        label: '经验值倍率',
+        description: '击杀经验倍率（1.0 为标准经验，0 表示击杀不提供经验）。',
+      ),
+      'HealthModifier': ColumnSemantics.number(
+        label: '生命值倍率',
+        description: '按生物等级、职业与资料片基准生命值乘算的倍率（1.0 为标准普通怪血量）。',
+      ),
+      'HoverHeight': ColumnSemantics.number(
+        label: '悬浮高度',
+        description: '悬浮单位距离地面的高度，单位为码；仅在开启悬浮状态时生效。',
+      ),
+      'IconName': ColumnSemantics.text(
+        label: '鼠标悬停图标',
+        description: '鼠标悬停在 NPC 上时覆盖默认光标（如 Speak、Buy、Repair、Taxi、Trainer、Interact）；留空则由 NPC 功能标志自动决定。',
+      ),
       'KillCredit1': ColumnSemantics.reference(
         label: '击杀计数生物',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
+        description: '击杀该生物时同步计入任务击杀目标的代理生物模板编号，常用于多种怪共享同一任务目标。',
       ),
       'KillCredit2': ColumnSemantics.reference(
         label: '击杀计数生物',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
+        description: '击杀该生物时同步计入任务击杀目标的代理生物模板编号，常用于多种怪共享同一任务目标。',
+      ),
+      'ManaModifier': ColumnSemantics.number(
+        label: '法力值倍率',
+        description: '按生物等级、职业与资料片基准法力值乘算的倍率（1.0 为标准蓝量，0 表示无法力值）。',
       ),
       'MovementType': ColumnSemantics.enumValues(
         label: '默认移动方式',
@@ -1473,25 +1515,48 @@ abstract final class GameDataFieldSemantics {
         label: '种族领袖',
         values: {0: '否', 1: '是'},
       ),
+      'RangeAttackTime': ColumnSemantics.number(
+        label: '远程攻击间隔',
+        description: '生物远程普通攻击间隔，单位为毫秒（例如 2000 表示 2.0 秒）。',
+      ),
+      'RangeVariance': ColumnSemantics.number(
+        label: '远程伤害浮动',
+        description: '远程伤害随机浮动系数；1.0 为默认浮动幅度。',
+      ),
       'RegenHealth': ColumnSemantics.enumValues(
         label: '自动回复生命',
         values: {0: '否', 1: '是'},
+      ),
+      'ScriptName': ColumnSemantics.text(
+        label: '脚本名称',
+        description: '绑定服务端 C++ 生物脚本名称，优先级高于 AIName（如 SmartAI）；无 C++ 脚本时留空。',
       ),
       'VehicleId': ColumnSemantics.reference(
         label: '载具数据',
         reference: ColumnReference(table: 'foxy.dbc_vehicle', column: 'ID'),
       ),
+      'VerifiedBuild': ColumnSemantics.number(
+        label: '校验版本号',
+        description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+      ),
+      'detection_range': ColumnSemantics.number(
+        label: '仇恨探测范围',
+        description: '主动敌对生物的仇恨警戒半径，单位为码（默认 20 码，实际还会随双方等级差增减）。',
+      ),
       'difficulty_entry_1': ColumnSemantics.reference(
         label: '难度生物1',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
+        description: '5 人英雄或 25 人普通难度下替换使用的生物模板编号；填 0 表示沿用当前模板。',
       ),
       'difficulty_entry_2': ColumnSemantics.reference(
         label: '难度生物2',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
+        description: '10 人英雄难度下替换使用的生物模板编号；填 0 表示沿用当前模板。',
       ),
       'difficulty_entry_3': ColumnSemantics.reference(
         label: '难度生物3',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
+        description: '25 人英雄难度下替换使用的生物模板编号；填 0 表示沿用当前模板。',
       ),
       'dmgschool': ColumnSemantics.enumValues(
         label: '伤害学派',
@@ -1615,6 +1680,14 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
       ),
+      'maxgold': ColumnSemantics.number(
+        label: '最大金钱掉落',
+        description: '击杀后掉落金钱的上限，单位为铜币（1 金 = 10000 铜）；填 0 时不掉落金钱。',
+      ),
+      'mingold': ColumnSemantics.number(
+        label: '最小金钱掉落',
+        description: '击杀后掉落金钱的下限，单位为铜币（1 金 = 10000 铜）。',
+      ),
       'movementId': ColumnSemantics.reference(
         label: '生物移动信息',
         reference: ColumnReference(
@@ -1671,6 +1744,22 @@ abstract final class GameDataFieldSemantics {
           table: 'skinning_loot_template',
           column: 'Entry',
         ),
+      ),
+      'speed_flight': ColumnSemantics.number(
+        label: '飞行速度倍率',
+        description: '飞行速度倍率，基准值为 7.0 码/秒（1.0 为标准飞速）。',
+      ),
+      'speed_run': ColumnSemantics.number(
+        label: '奔跑速度倍率',
+        description: '奔跑速度倍率，基准值为 7.0 码/秒（标准 NPC 默认约 1.14286，即 8.0 码/秒）。',
+      ),
+      'speed_swim': ColumnSemantics.number(
+        label: '游泳速度倍率',
+        description: '游泳速度倍率，基准值为 4.72 码/秒（1.0 为标准游速）。',
+      ),
+      'speed_walk': ColumnSemantics.number(
+        label: '行走速度倍率',
+        description: '行走速度倍率，基准值为 2.5 码/秒（1.0 = 2.5 码/秒）。',
       ),
       'type': ColumnSemantics.enumValues(
         label: '生物类型',
@@ -4364,6 +4453,10 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 2147483648, label: '离开战斗'),
         ],
       ),
+      'BaseLevel': ColumnSemantics.number(
+        label: '基础等级',
+        description: '法术数值开始随等级成长的起始等级；低于此等级时按基础值计算。',
+      ),
       'CasterAuraSpell': ColumnSemantics.reference(
         label: '施法者光环法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
@@ -4399,12 +4492,21 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
         ),
       ),
+      'CategoryRecoveryTime': ColumnSemantics.number(
+        label: '分类冷却',
+        specialValues: {0: '无分类共享冷却'},
+        description: '同 Category 分类下所有法术的共享冷却时间，单位为毫秒；需同时设置非 0 的 Category。',
+      ),
       'ChannelInterruptFlags': ColumnSemantics.flags(
         label: '引导打断标志',
         flags: [
           ColumnFlag(value: 8, label: '打断'),
           ColumnFlag(value: 16384, label: '延迟'),
         ],
+      ),
+      'CumulativeAura': ColumnSemantics.number(
+        label: '最大堆叠层数',
+        description: '光环最大可叠加层数；填 0 或 1 表示不可叠加。',
       ),
       'DefenseType': ColumnSemantics.enumValues(
         label: '伤害类型',
@@ -5909,6 +6011,78 @@ abstract final class GameDataFieldSemantics {
           316: '周期性急速',
         },
       ),
+      'EffectAuraPeriod0': ColumnSemantics.number(
+        label: '周期触发间隔 0',
+        description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+      ),
+      'EffectAuraPeriod1': ColumnSemantics.number(
+        label: '周期触发间隔 1',
+        description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+      ),
+      'EffectAuraPeriod2': ColumnSemantics.number(
+        label: '周期触发间隔 2',
+        description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+      ),
+      'EffectBasePoints0': ColumnSemantics.number(
+        label: '基础点数 0',
+        description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+      ),
+      'EffectBasePoints1': ColumnSemantics.number(
+        label: '基础点数 1',
+        description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+      ),
+      'EffectBasePoints2': ColumnSemantics.number(
+        label: '基础点数 2',
+        description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+      ),
+      'EffectBonusCoefficient0': ColumnSemantics.number(
+        label: '法术强度加成系数 0',
+        description: '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+      ),
+      'EffectBonusCoefficient1': ColumnSemantics.number(
+        label: '法术强度加成系数 1',
+        description: '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+      ),
+      'EffectBonusCoefficient2': ColumnSemantics.number(
+        label: '法术强度加成系数 2',
+        description: '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+      ),
+      'EffectChainAmplitude0': ColumnSemantics.number(
+        label: '链式衰减倍率 0',
+        description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+      ),
+      'EffectChainAmplitude1': ColumnSemantics.number(
+        label: '链式衰减倍率 1',
+        description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+      ),
+      'EffectChainAmplitude2': ColumnSemantics.number(
+        label: '链式衰减倍率 2',
+        description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+      ),
+      'EffectChainTargets0': ColumnSemantics.number(
+        label: '链式目标数 0',
+        description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+      ),
+      'EffectChainTargets1': ColumnSemantics.number(
+        label: '链式目标数 1',
+        description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+      ),
+      'EffectChainTargets2': ColumnSemantics.number(
+        label: '链式目标数 2',
+        description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+      ),
+      'EffectDieSides0': ColumnSemantics.number(
+        label: '随机骰子面数 0',
+        description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+      ),
+      'EffectDieSides1': ColumnSemantics.number(
+        label: '随机骰子面数 1',
+        description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+      ),
+      'EffectDieSides2': ColumnSemantics.number(
+        label: '随机骰子面数 2',
+        description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+      ),
       'EffectItemType0': ColumnSemantics.reference(
         label: '效果制造物品 1',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
@@ -6076,6 +6250,18 @@ abstract final class GameDataFieldSemantics {
         label: '杂项值 B 2',
         dependsOn: ['Effect2', 'EffectAura2'],
         branches: SpellFieldSemantics.miscValueB,
+      ),
+      'EffectRealPointsPerLevel0': ColumnSemantics.number(
+        label: '每级成长值 0',
+        description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+      ),
+      'EffectRealPointsPerLevel1': ColumnSemantics.number(
+        label: '每级成长值 1',
+        description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+      ),
+      'EffectRealPointsPerLevel2': ColumnSemantics.number(
+        label: '每级成长值 2',
+        description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
       ),
       'EffectSpellClassMaskA0': ColumnSemantics.flags(
         label: '效果 0 分类掩码 A',
@@ -7214,6 +7400,24 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 32, label: '雕文相关'),
         ],
       ),
+      'ManaCost': ColumnSemantics.number(
+        label: '基础消耗',
+        description: '固定资源消耗量；怒气和符文能量在 DBC 中按 10 倍存储（例如 100 表示 10 点怒气）。',
+      ),
+      'ManaCostPct': ColumnSemantics.number(
+        label: '百分比消耗',
+        description: '按基础法力值（或基础资源上限）百分比消耗的数值（0–100）；可与固定消耗叠加。',
+      ),
+      'MaxLevel': ColumnSemantics.number(
+        label: '最高等级',
+        specialValues: {0: '不限成长等级'},
+        description: '法术数值随等级成长的封顶等级；超过该等级后不再享受每级成长加成，填 0 表示不限制。',
+      ),
+      'MaxTargets': ColumnSemantics.number(
+        label: '最大目标数',
+        specialValues: {0: '不限目标数'},
+        description: '范围法术单次最多命中的目标数量；填 0 表示不限制目标数。',
+      ),
       'Mechanic': ColumnSemantics.enumValues(
         label: '机制',
         values: {
@@ -7295,6 +7499,15 @@ abstract final class GameDataFieldSemantics {
         label: '防止类型',
         values: {0: '无', 1: '沉默', 2: '平静'},
       ),
+      'ProcChance': ColumnSemantics.number(
+        label: '触发几率',
+        description: '满足触发标志（ProcTypeMask）时的触发百分比（0–100）。',
+      ),
+      'ProcCharges': ColumnSemantics.number(
+        label: '触发次数',
+        specialValues: {0: '不限触发次数'},
+        description: '光环在消失前可触发的总次数；填 0 表示不限制次数。',
+      ),
       'ProcTypeMask': ColumnSemantics.flags(
         label: '触发标志',
         flags: [
@@ -7360,6 +7573,11 @@ abstract final class GameDataFieldSemantics {
       'Reagent7': ColumnSemantics.reference(
         label: '施法材料 8',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RecoveryTime': ColumnSemantics.number(
+        label: '独立冷却',
+        specialValues: {0: '无独立冷却'},
+        description: '法术自身独立冷却时间，单位为毫秒（例如 15000 表示 15 秒）；填 0 表示无独立冷却。',
       ),
       'RequiredTotemCategoryID0': ColumnSemantics.reference(
         label: '需求图腾类别 1',
@@ -7538,6 +7756,10 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 2147483648, label: '位 31'),
         ],
       ),
+      'Speed': ColumnSemantics.number(
+        label: '弹道速度',
+        description: '法术弹道飞行速度，单位为码/秒；填 0 表示瞬间命中、无弹道飞行时间。',
+      ),
       'SpellClassMask0': ColumnSemantics.flags(
         label: '分类掩码 0',
         flags: [
@@ -7672,6 +7894,21 @@ abstract final class GameDataFieldSemantics {
       'SpellIconID': ColumnSemantics.reference(
         label: '法术图标',
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
+      ),
+      'SpellLevel': ColumnSemantics.number(
+        label: '法术等级',
+        specialValues: {0: '随施法者等级'},
+        description: '法术自身等级，用于计算命中、抵抗与等级差惩罚；填 0 表示随施法者等级。',
+      ),
+      'StartRecoveryCategory': ColumnSemantics.number(
+        label: '公共冷却分类',
+        description:
+            '公共冷却（GCD）所属分类编号；常规技能多为 133，与 StartRecoveryTime 配合决定是否触发 GCD。',
+      ),
+      'StartRecoveryTime': ColumnSemantics.number(
+        label: '公共冷却时间',
+        specialValues: {0: '不触发公共冷却'},
+        description: '施法后触发的公共冷却（GCD）时长，单位为毫秒（常规为 1500，盗贼/死骑常为 1000）；需配合 StartRecoveryCategory。',
       ),
       'TargetAuraSpell': ColumnSemantics.reference(
         label: '目标光环法术',
@@ -8659,6 +8896,10 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
       ),
+      'ArmorDamageModifier': ColumnSemantics.number(
+        label: '额外护甲',
+        description: '装备提供的额外护甲值（绿字护甲），不参与基础护甲倍率计算；普通装备填 0。',
+      ),
       'BagFamily': ColumnSemantics.flags(
         label: '背包类别',
         flags: [
@@ -8679,12 +8920,22 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 16384, label: '任务物品'),
         ],
       ),
+      'BuyCount': ColumnSemantics.number(
+        label: '每次购买数量',
+        description: '从商人处每次购买获得的堆叠数量，不是背包最大堆叠上限（堆叠上限看 stackable）。',
+      ),
+      'BuyPrice': ColumnSemantics.number(
+        label: '购买价格',
+        description: '从商人购买的单件价格，单位为铜币（1 金 = 10000 铜）。',
+      ),
       'DisenchantID': ColumnSemantics.reference(
         label: '分解掉落模板',
         reference: ColumnReference(
           table: 'disenchant_loot_template',
           column: 'Entry',
         ),
+        description:
+            '分解掉落模板编号；必须同时设置有效的分解所需附魔技能（RequiredDisenchantSkill ≥ 0）才能在游戏内分解。',
       ),
       'Flags': ColumnSemantics.flags(
         label: '物品标志',
@@ -8913,6 +9164,16 @@ abstract final class GameDataFieldSemantics {
           column: 'entry',
         ),
       ),
+      'RangedModRange': ColumnSemantics.number(
+        label: '远程射程修正',
+        description: '远程武器额外射程修正值（单位码）；多数弓、枪、弩填 100，投掷武器填 0。',
+      ),
+      'RequiredDisenchantSkill': ColumnSemantics.number(
+        label: '分解所需附魔技能',
+        specialValues: {-1: '不可分解'},
+        description:
+            '分解该物品所需的最低附魔技能点数；填 -1 表示不可分解，且必须同时配置分解掉落模板（DisenchantID）。',
+      ),
       'RequiredReputationFaction': ColumnSemantics.reference(
         label: '需求声望阵营',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
@@ -8968,12 +9229,30 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 8388608, label: '板甲胸部护甲'),
         ],
       ),
+      'ScriptName': ColumnSemantics.text(
+        label: '脚本名称',
+        description: '绑定服务端 C++ 自定义物品脚本名称；无自定义脚本时留空。',
+      ),
+      'SellPrice': ColumnSemantics.number(
+        label: '出售价格',
+        specialValues: {0: '不可出售给商人'},
+        description: '出售给商人的回收价格，单位为铜币；填 0 表示无法出售。',
+      ),
+      'SoundOverrideSubclass': ColumnSemantics.number(
+        label: '声音覆盖',
+        specialValues: {-1: '沿用子类默认音效'},
+        description: '覆盖该物品交互时的默认音效子类；-1 表示沿用物品子类默认音效。',
+      ),
       'TotemCategory': ColumnSemantics.reference(
         label: '图腾类别',
         reference: ColumnReference(
           table: 'foxy.dbc_totem_category',
           column: 'ID',
         ),
+      ),
+      'VerifiedBuild': ColumnSemantics.number(
+        label: '校验版本号',
+        description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
       ),
       'ammo_type': ColumnSemantics.enumValues(
         label: '弹药类型',
@@ -9016,6 +9295,10 @@ abstract final class GameDataFieldSemantics {
           16: '雕文',
         },
       ),
+      'delay': ColumnSemantics.number(
+        label: '攻击间隔',
+        description: '武器两次普通攻击的间隔，单位为毫秒（例如 2000 表示 2.0 秒）。',
+      ),
       'displayid': ColumnSemantics.reference(
         label: '物品外观',
         reference: ColumnReference(
@@ -9030,6 +9313,11 @@ abstract final class GameDataFieldSemantics {
       'dmg_type2': ColumnSemantics.enumValues(
         label: '伤害类型2',
         values: {0: '物理', 1: '神圣', 2: '火焰', 3: '自然', 4: '冰霜', 5: '暗影', 6: '奥术'},
+      ),
+      'duration': ColumnSemantics.number(
+        label: '存在时长',
+        specialValues: {0: '永久存在'},
+        description: '物品存在时长，单位为秒；填 0 表示永久存在。默认仅在线计时，在自定义标志中启用实时计时才会离线倒计时。',
       ),
       'flagsCustom': ColumnSemantics.flags(
         label: '自定义标志',
@@ -9046,6 +9334,11 @@ abstract final class GameDataFieldSemantics {
       'lockid': ColumnSemantics.reference(
         label: '锁类型',
         reference: ColumnReference(table: 'foxy.dbc_lock', column: 'ID'),
+      ),
+      'maxcount': ColumnSemantics.number(
+        label: '持有上限',
+        specialValues: {0: '不限持有数量'},
+        description: '角色身上和银行合计最多可持有的数量；填 0 表示不限制，填 1 即唯一物品。',
       ),
       'requiredspell': ColumnSemantics.reference(
         label: '需求法术',
@@ -9098,6 +9391,86 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 8, label: '蓝色'),
         ],
       ),
+      'spellcategorycooldown_1': ColumnSemantics.number(
+        label: '分类冷却 1',
+        specialValues: {-1: '沿用分类默认冷却'},
+        description:
+            '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+      ),
+      'spellcategorycooldown_2': ColumnSemantics.number(
+        label: '分类冷却 2',
+        specialValues: {-1: '沿用分类默认冷却'},
+        description:
+            '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+      ),
+      'spellcategorycooldown_3': ColumnSemantics.number(
+        label: '分类冷却 3',
+        specialValues: {-1: '沿用分类默认冷却'},
+        description:
+            '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+      ),
+      'spellcategorycooldown_4': ColumnSemantics.number(
+        label: '分类冷却 4',
+        specialValues: {-1: '沿用分类默认冷却'},
+        description:
+            '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+      ),
+      'spellcategorycooldown_5': ColumnSemantics.number(
+        label: '分类冷却 5',
+        specialValues: {-1: '沿用分类默认冷却'},
+        description:
+            '共享冷却分类的冷却时间，单位为毫秒；需配合法术分类（spellcategory）生效，-1 表示沿用法术默认设置。',
+      ),
+      'spellcharges_1': ColumnSemantics.number(
+        label: '法术充能 1',
+        specialValues: {0: '无限次使用'},
+        description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+      ),
+      'spellcharges_2': ColumnSemantics.number(
+        label: '法术充能 2',
+        specialValues: {0: '无限次使用'},
+        description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+      ),
+      'spellcharges_3': ColumnSemantics.number(
+        label: '法术充能 3',
+        specialValues: {0: '无限次使用'},
+        description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+      ),
+      'spellcharges_4': ColumnSemantics.number(
+        label: '法术充能 4',
+        specialValues: {0: '无限次使用'},
+        description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+      ),
+      'spellcharges_5': ColumnSemantics.number(
+        label: '法术充能 5',
+        specialValues: {0: '无限次使用'},
+        description: '法术可用次数；填 0 表示无限次，正数用完后保留物品，负数用完后自动销毁物品（如 -1 表示消耗品）。',
+      ),
+      'spellcooldown_1': ColumnSemantics.number(
+        label: '法术冷却 1',
+        specialValues: {-1: '沿用法术默认冷却'},
+        description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+      ),
+      'spellcooldown_2': ColumnSemantics.number(
+        label: '法术冷却 2',
+        specialValues: {-1: '沿用法术默认冷却'},
+        description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+      ),
+      'spellcooldown_3': ColumnSemantics.number(
+        label: '法术冷却 3',
+        specialValues: {-1: '沿用法术默认冷却'},
+        description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+      ),
+      'spellcooldown_4': ColumnSemantics.number(
+        label: '法术冷却 4',
+        specialValues: {-1: '沿用法术默认冷却'},
+        description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+      ),
+      'spellcooldown_5': ColumnSemantics.number(
+        label: '法术冷却 5',
+        specialValues: {-1: '沿用法术默认冷却'},
+        description: '单个法术冷却时间，单位为毫秒；填 -1 表示沿用法术 DBC 中的默认冷却。',
+      ),
       'spellid_1': ColumnSemantics.conditional(
         label: '附带法术 1',
         dependsOn: ['spellid_1'],
@@ -9123,6 +9496,26 @@ abstract final class GameDataFieldSemantics {
         dependsOn: ['spellid_1', 'spellid_5'],
         branches: ItemFieldSemantics.spell,
       ),
+      'spellppmRate_1': ColumnSemantics.number(
+        label: '每分钟触发率 1',
+        description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+      ),
+      'spellppmRate_2': ColumnSemantics.number(
+        label: '每分钟触发率 2',
+        description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+      ),
+      'spellppmRate_3': ColumnSemantics.number(
+        label: '每分钟触发率 3',
+        description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+      ),
+      'spellppmRate_4': ColumnSemantics.number(
+        label: '每分钟触发率 4',
+        description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+      ),
+      'spellppmRate_5': ColumnSemantics.number(
+        label: '每分钟触发率 5',
+        description: '每分钟期望触发次数（PPM），仅用于击中触发类法术；按武器攻速换算单次触发率，填 0 表示不使用 PPM。',
+      ),
       'spelltrigger_1': ColumnSemantics.conditional(
         label: '触发类型 1',
         dependsOn: ['spellid_1'],
@@ -9147,6 +9540,10 @@ abstract final class GameDataFieldSemantics {
         label: '触发类型 5',
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.trigger,
+      ),
+      'stackable': ColumnSemantics.number(
+        label: '每格堆叠上限',
+        description: '背包中单个格子最多可堆叠的数量；装备类物品通常为 1。',
       ),
       'startquest': ColumnSemantics.reference(
         label: '触发任务',
@@ -10507,6 +10904,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 512, label: '血精灵'),
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
+        description: '允许接取该任务的种族位掩码；填 0 表示所有种族均可接取。',
       ),
       'Flags': ColumnSemantics.flags(
         label: '任务标志',
@@ -10549,13 +10947,31 @@ abstract final class GameDataFieldSemantics {
         label: '额外掉落物品 4',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
+      'LogDescription': ColumnSemantics.text(
+        label: '目标简介',
+        description: '任务日志中的简短目标说明；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
+      'MinLevel': ColumnSemantics.number(
+        label: '最低等级',
+        description: '角色接取该任务所需的最低等级。',
+      ),
       'POIContinent': ColumnSemantics.reference(
         label: '标记地图',
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
+      'QuestDescription': ColumnSemantics.text(
+        label: '任务描述',
+        description:
+            '接取任务时 NPC 展示的完整正文；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+      ),
       'QuestInfoID': ColumnSemantics.reference(
         label: '任务类型',
         reference: ColumnReference(table: 'foxy.dbc_quest_info', column: 'ID'),
+      ),
+      'QuestLevel': ColumnSemantics.number(
+        label: '任务等级',
+        specialValues: {-1: '随玩家等级动态缩放'},
+        description: '任务显示等级，决定任务颜色与经验衰减；填 -1 表示随玩家当前等级动态缩放。',
       ),
       'QuestSortID': ColumnSemantics.conditional(
         label: '所属区域或任务分类',
@@ -10573,6 +10989,14 @@ abstract final class GameDataFieldSemantics {
       'RequiredFactionId2': ColumnSemantics.reference(
         label: '需求阵营 2',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RequiredFactionValue1': ColumnSemantics.number(
+        label: '需求声望值 1',
+        description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
+      ),
+      'RequiredFactionValue2': ColumnSemantics.number(
+        label: '需求声望值 2',
+        description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
       ),
       'RequiredItemId1': ColumnSemantics.reference(
         label: '需求物品 1',
@@ -10645,6 +11069,7 @@ abstract final class GameDataFieldSemantics {
       'RewardDisplaySpell': ColumnSemantics.reference(
         label: '显示奖励法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        description: '仅显示在任务奖励面板中的预览法术图标与说明，交任务时不会自动施放；实际生效法术需填在 RewardSpell。',
       ),
       'RewardFactionID1': ColumnSemantics.reference(
         label: '奖励声望阵营 1',
@@ -10666,6 +11091,51 @@ abstract final class GameDataFieldSemantics {
         label: '奖励声望阵营 5',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
+      'RewardFactionOverride1': ColumnSemantics.number(
+        label: '声望覆盖值 1',
+        description:
+            '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+      ),
+      'RewardFactionOverride2': ColumnSemantics.number(
+        label: '声望覆盖值 2',
+        description:
+            '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+      ),
+      'RewardFactionOverride3': ColumnSemantics.number(
+        label: '声望覆盖值 3',
+        description:
+            '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+      ),
+      'RewardFactionOverride4': ColumnSemantics.number(
+        label: '声望覆盖值 4',
+        description:
+            '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+      ),
+      'RewardFactionOverride5': ColumnSemantics.number(
+        label: '声望覆盖值 5',
+        description:
+            '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+      ),
+      'RewardFactionValue1': ColumnSemantics.number(
+        label: '奖励声望档位 1',
+        description: '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+      ),
+      'RewardFactionValue2': ColumnSemantics.number(
+        label: '奖励声望档位 2',
+        description: '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+      ),
+      'RewardFactionValue3': ColumnSemantics.number(
+        label: '奖励声望档位 3',
+        description: '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+      ),
+      'RewardFactionValue4': ColumnSemantics.number(
+        label: '奖励声望档位 4',
+        description: '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+      ),
+      'RewardFactionValue5': ColumnSemantics.number(
+        label: '奖励声望档位 5',
+        description: '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+      ),
       'RewardItem1': ColumnSemantics.reference(
         label: '奖励物品 1',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
@@ -10681,6 +11151,10 @@ abstract final class GameDataFieldSemantics {
       'RewardItem4': ColumnSemantics.reference(
         label: '奖励物品 4',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardMoney': ColumnSemantics.number(
+        label: '奖励金钱',
+        description: '任务金钱奖励，单位为铜币（1 金 = 10000 铜）；填正数为奖励，填负数表示交任务时扣除对应金币。',
       ),
       'RewardMoneyDifficulty': ColumnSemantics.enumValues(
         label: '金钱奖励档位',
@@ -10704,6 +11178,7 @@ abstract final class GameDataFieldSemantics {
       'RewardSpell': ColumnSemantics.reference(
         label: '奖励法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        description: '提交任务时服务端实际对玩家施放的法术编号（常用于学会技能、传送或触发剧情）。',
       ),
       'RewardTitle': ColumnSemantics.reference(
         label: '奖励称号',
@@ -10727,6 +11202,20 @@ abstract final class GameDataFieldSemantics {
       'StartItem': ColumnSemantics.reference(
         label: '起始物品',
         reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'SuggestedGroupNum': ColumnSemantics.number(
+        label: '建议组队人数',
+        specialValues: {0: '不显示建议人数'},
+        description: '任务日志中提示的建议队伍人数；填 0 表示不显示建议人数。',
+      ),
+      'TimeAllowed': ColumnSemantics.number(
+        label: '时间限制',
+        specialValues: {0: '无时间限制'},
+        description: '限时任务的倒计时上限，单位为秒；填 0 表示不限时。',
+      ),
+      'VerifiedBuild': ColumnSemantics.number(
+        label: '校验版本号',
+        description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
       ),
     },
     'quest_template_addon': {

@@ -15,6 +15,9 @@ mixin _PlayerCreateInfoActionLinkedListViewModelMixin on FieldControllerMixin {
     EnumFieldController<int>(fallback: 0),
   );
 
+  @override
+  String get formTableName => 'playercreateinfo_action';
+
   void _afterApplyCandidate(
     PlayerCreateInfoActionEntity playerCreateInfoAction,
   ) {}

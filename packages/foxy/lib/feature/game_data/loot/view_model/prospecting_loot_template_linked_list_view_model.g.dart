@@ -75,6 +75,9 @@ mixin _ProspectingLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'prospecting_loot_template';
+
   Future<void> copy(ProspectingLootTemplateKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

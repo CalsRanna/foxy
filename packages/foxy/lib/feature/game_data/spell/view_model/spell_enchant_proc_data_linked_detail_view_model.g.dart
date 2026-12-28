@@ -53,6 +53,9 @@ mixin _SpellEnchantProcDataLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'spell_enchant_proc_data';
+
   void dispose() {
     disposeControllers();
   }

@@ -66,6 +66,9 @@ mixin _QuestDetailsLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'quest_details';
+
   void dispose() {
     disposeControllers();
   }

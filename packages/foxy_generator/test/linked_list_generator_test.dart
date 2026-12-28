@@ -32,6 +32,7 @@ void main() {
                 contains('items.value = [];'),
                 contains('total.value = 0;'),
                 contains('Future<void> copy(ChildItemKey key) =>'),
+                contains("String get formTableName => 'foxy.child';"),
                 contains('await _repository.copyChildItem(key);'),
                 contains('sourceKey: _repository.activityKey(key)'),
                 contains('await _repository.createChildItem(link);'),

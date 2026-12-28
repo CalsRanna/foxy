@@ -632,6 +632,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
           ),
           FoxyFormItem(
             label: '触发类型',
+            fieldKey: 'spelltrigger_$number',
             child: ValueListenableBuilder(
               valueListenable: viewModel.spellId1Controller.controller,
               builder: (_, value, _) => FoxyEnumPicker<int>(

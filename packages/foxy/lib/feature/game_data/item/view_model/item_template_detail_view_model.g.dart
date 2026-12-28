@@ -293,6 +293,9 @@ mixin _ItemTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'item_template';
+
   void dispose() {
     disposeControllers();
   }

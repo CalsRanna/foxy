@@ -31,6 +31,9 @@ mixin _CreatureLootTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'creature_loot_template';
+
   void dispose() {
     disposeControllers();
   }

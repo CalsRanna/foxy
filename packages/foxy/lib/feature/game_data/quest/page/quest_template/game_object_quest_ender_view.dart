@@ -163,6 +163,7 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增交付物体',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -178,6 +179,7 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑交付物体',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

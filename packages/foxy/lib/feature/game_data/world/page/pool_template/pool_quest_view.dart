@@ -176,6 +176,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增任务成员',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -191,6 +192,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑任务成员',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

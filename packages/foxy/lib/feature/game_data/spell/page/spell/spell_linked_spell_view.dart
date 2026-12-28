@@ -210,6 +210,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增关联法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -225,6 +226,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑关联法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

@@ -55,6 +55,9 @@ mixin _GameEventGameObjectQuestLinkedListViewModelMixin
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'game_event_gameobject_quest';
+
   Future<void> copy(GameEventGameObjectQuestKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

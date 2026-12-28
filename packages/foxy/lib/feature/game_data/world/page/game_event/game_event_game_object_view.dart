@@ -164,6 +164,7 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增事件物体',
         description: '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
         actions: FoxyFormDialog.saveActions(
@@ -180,6 +181,7 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑事件物体',
         description: '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
         actions: FoxyFormDialog.saveActions(

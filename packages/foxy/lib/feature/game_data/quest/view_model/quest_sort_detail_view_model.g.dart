@@ -26,6 +26,9 @@ mixin _QuestSortDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_quest_sort';
+
   void dispose() {
     disposeControllers();
   }

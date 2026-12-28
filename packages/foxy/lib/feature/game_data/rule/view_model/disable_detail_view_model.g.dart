@@ -27,6 +27,9 @@ mixin _DisableDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'disables';
+
   void dispose() {
     disposeControllers();
   }

@@ -194,6 +194,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增生物法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -210,6 +211,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑生物法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

@@ -122,6 +122,9 @@ mixin _QuestTemplateAddonLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'quest_template_addon';
+
   void dispose() {
     disposeControllers();
   }

@@ -197,6 +197,7 @@ class _GameObjectListViewState extends State<GameObjectListView>
     await DialogUtil.show<void>(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: editor.formTableName,
         title: key == null ? '新增游戏对象实例' : '编辑游戏对象实例',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

@@ -49,6 +49,9 @@ mixin _GameObjectQuestStarterLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'gameobject_queststarter';
+
   Future<void> copy(GameObjectQuestStarterKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

@@ -75,6 +75,7 @@ class ItemTemplateView extends StatelessWidget {
     );
     final subclassInput = FoxyFormItem(
       label: '子类别',
+      fieldKey: 'subclass',
       child: ListenableBuilder(
         listenable: viewModel.classNameController.controller,
         builder: (context, child) => FoxyEnumPicker<int>(

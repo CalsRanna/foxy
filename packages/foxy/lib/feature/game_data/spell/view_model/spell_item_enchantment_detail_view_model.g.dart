@@ -72,6 +72,9 @@ mixin _SpellItemEnchantmentDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_spell_item_enchantment';
+
   void dispose() {
     disposeControllers();
   }

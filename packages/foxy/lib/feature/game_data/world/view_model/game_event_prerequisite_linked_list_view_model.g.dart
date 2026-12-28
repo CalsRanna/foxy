@@ -51,6 +51,9 @@ mixin _GameEventPrerequisiteLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'game_event_prerequisite';
+
   Future<void> copy(GameEventPrerequisiteKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

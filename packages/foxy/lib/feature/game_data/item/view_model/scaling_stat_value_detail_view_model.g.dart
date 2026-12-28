@@ -71,6 +71,9 @@ mixin _ScalingStatValueDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_scaling_stat_values';
+
   void dispose() {
     disposeControllers();
   }

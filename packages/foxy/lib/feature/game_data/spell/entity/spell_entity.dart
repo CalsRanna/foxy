@@ -181,9 +181,19 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('CastingTimeIndex')
   final int castingTimeIndex;
 
+  @FoxyFieldMeaning.number(
+    '独立冷却',
+    specialValues: {0: '无独立冷却'},
+    description: '法术自身独立冷却时间，单位为毫秒（例如 15000 表示 15 秒）；填 0 表示无独立冷却。',
+  )
   @FoxyFullField('RecoveryTime')
   final int recoveryTime;
 
+  @FoxyFieldMeaning.number(
+    '分类冷却',
+    specialValues: {0: '无分类共享冷却'},
+    description: '同 Category 分类下所有法术的共享冷却时间，单位为毫秒；需同时设置非 0 的 Category。',
+  )
   @FoxyFullField('CategoryRecoveryTime')
   final int categoryRecoveryTime;
 
@@ -209,18 +219,41 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('ProcTypeMask')
   final int procTypeMask;
 
+  @FoxyFieldMeaning.number(
+    '触发几率',
+    description: '满足触发标志（ProcTypeMask）时的触发百分比（0–100）。',
+  )
   @FoxyFullField('ProcChance')
   final int procChance;
 
+  @FoxyFieldMeaning.number(
+    '触发次数',
+    specialValues: {0: '不限触发次数'},
+    description: '光环在消失前可触发的总次数；填 0 表示不限制次数。',
+  )
   @FoxyFullField('ProcCharges')
   final int procCharges;
 
+  @FoxyFieldMeaning.number(
+    '最高等级',
+    specialValues: {0: '不限成长等级'},
+    description: '法术数值随等级成长的封顶等级；超过该等级后不再享受每级成长加成，填 0 表示不限制。',
+  )
   @FoxyFullField('MaxLevel')
   final int maxLevel;
 
+  @FoxyFieldMeaning.number(
+    '基础等级',
+    description: '法术数值开始随等级成长的起始等级；低于此等级时按基础值计算。',
+  )
   @FoxyFullField('BaseLevel')
   final int baseLevel;
 
+  @FoxyFieldMeaning.number(
+    '法术等级',
+    specialValues: {0: '随施法者等级'},
+    description: '法术自身等级，用于计算命中、抵抗与等级差惩罚；填 0 表示随施法者等级。',
+  )
   @FoxyFullField('SpellLevel')
   final int spellLevel;
 
@@ -236,6 +269,10 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('PowerType')
   final int powerType;
 
+  @FoxyFieldMeaning.number(
+    '基础消耗',
+    description: '固定资源消耗量；怒气和符文能量在 DBC 中按 10 倍存储（例如 100 表示 10 点怒气）。',
+  )
   @FoxyFullField('ManaCost')
   final int manaCost;
 
@@ -256,6 +293,10 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('RangeIndex')
   final int rangeIndex;
 
+  @FoxyFieldMeaning.number(
+    '弹道速度',
+    description: '法术弹道飞行速度，单位为码/秒；填 0 表示瞬间命中、无弹道飞行时间。',
+  )
   @FoxyFullField('Speed')
   final double speed;
 
@@ -263,6 +304,7 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('ModalNextSpell')
   final int modalNextSpell;
 
+  @FoxyFieldMeaning.number('最大堆叠层数', description: '光环最大可叠加层数；填 0 或 1 表示不可叠加。')
   @FoxyFullField('CumulativeAura')
   final int cumulativeAura;
 
@@ -366,30 +408,66 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('Effect2')
   final int effect2;
 
+  @FoxyFieldMeaning.number(
+    '随机骰子面数 0',
+    description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+  )
   @FoxyFullField('EffectDieSides0')
   final int effectDieSides0;
 
+  @FoxyFieldMeaning.number(
+    '随机骰子面数 1',
+    description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+  )
   @FoxyFullField('EffectDieSides1')
   final int effectDieSides1;
 
+  @FoxyFieldMeaning.number(
+    '随机骰子面数 2',
+    description: '效果随机骰子面数；最终值在 BasePoints + 1 到 BasePoints + DieSides 之间随机，填 0 表示不加随机偏移。',
+  )
   @FoxyFullField('EffectDieSides2')
   final int effectDieSides2;
 
+  @FoxyFieldMeaning.number(
+    '每级成长值 0',
+    description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+  )
   @FoxyFullField('EffectRealPointsPerLevel0')
   final double effectRealPointsPerLevel0;
 
+  @FoxyFieldMeaning.number(
+    '每级成长值 1',
+    description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+  )
   @FoxyFullField('EffectRealPointsPerLevel1')
   final double effectRealPointsPerLevel1;
 
+  @FoxyFieldMeaning.number(
+    '每级成长值 2',
+    description: '施法者每高于 BaseLevel 1 级时，该效果额外增加的数值（受 MaxLevel 封顶限制）。',
+  )
   @FoxyFullField('EffectRealPointsPerLevel2')
   final double effectRealPointsPerLevel2;
 
+  @FoxyFieldMeaning.number(
+    '基础点数 0',
+    description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+  )
   @FoxyFullField('EffectBasePoints0')
   final int effectBasePoints0;
 
+  @FoxyFieldMeaning.number(
+    '基础点数 1',
+    description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+  )
   @FoxyFullField('EffectBasePoints1')
   final int effectBasePoints1;
 
+  @FoxyFieldMeaning.number(
+    '基础点数 2',
+    description: '效果基础数值；3.3.5a 实际结果 = BasePoints + 随机(1..DieSides)，因此当 DieSides = 1 时，想得到 100 应填 99。',
+  )
   @FoxyFullField('EffectBasePoints2')
   final int effectBasePoints2;
 
@@ -477,12 +555,24 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectAura2')
   final int effectAura2;
 
+  @FoxyFieldMeaning.number(
+    '周期触发间隔 0',
+    description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+  )
   @FoxyFullField('EffectAuraPeriod0')
   final int effectAuraPeriod0;
 
+  @FoxyFieldMeaning.number(
+    '周期触发间隔 1',
+    description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+  )
   @FoxyFullField('EffectAuraPeriod1')
   final int effectAuraPeriod1;
 
+  @FoxyFieldMeaning.number(
+    '周期触发间隔 2',
+    description: '周期性光环（DoT/HoT）每跳之间的间隔，单位为毫秒（例如 3000 表示每 3 秒生效一次）。',
+  )
   @FoxyFullField('EffectAuraPeriod2')
   final int effectAuraPeriod2;
 
@@ -495,12 +585,24 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectAmplitude2')
   final double effectAmplitude2;
 
+  @FoxyFieldMeaning.number(
+    '链式目标数 0',
+    description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+  )
   @FoxyFullField('EffectChainTargets0')
   final int effectChainTargets0;
 
+  @FoxyFieldMeaning.number(
+    '链式目标数 1',
+    description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+  )
   @FoxyFullField('EffectChainTargets1')
   final int effectChainTargets1;
 
+  @FoxyFieldMeaning.number(
+    '链式目标数 2',
+    description: '链式法术（如闪电链）最多可弹跳命中的目标总数（含首个目标）。',
+  )
   @FoxyFullField('EffectChainTargets2')
   final int effectChainTargets2;
 
@@ -862,12 +964,25 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('AuraDescription_lang_Flags')
   final int auraDescriptionLangFlags;
 
+  @FoxyFieldMeaning.number(
+    '百分比消耗',
+    description: '按基础法力值（或基础资源上限）百分比消耗的数值（0–100）；可与固定消耗叠加。',
+  )
   @FoxyFullField('ManaCostPct')
   final int manaCostPct;
 
+  @FoxyFieldMeaning.number(
+    '公共冷却分类',
+    description: '公共冷却（GCD）所属分类编号；常规技能多为 133，与 StartRecoveryTime 配合决定是否触发 GCD。',
+  )
   @FoxyFullField('StartRecoveryCategory')
   final int startRecoveryCategory;
 
+  @FoxyFieldMeaning.number(
+    '公共冷却时间',
+    specialValues: {0: '不触发公共冷却'},
+    description: '施法后触发的公共冷却（GCD）时长，单位为毫秒（常规为 1500，盗贼/死骑常为 1000）；需配合 StartRecoveryCategory。',
+  )
   @FoxyFullField('StartRecoveryTime')
   final int startRecoveryTime;
 
@@ -890,6 +1005,11 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('SpellClassMask2')
   final int spellClassMask2;
 
+  @FoxyFieldMeaning.number(
+    '最大目标数',
+    specialValues: {0: '不限目标数'},
+    description: '范围法术单次最多命中的目标数量；填 0 表示不限制目标数。',
+  )
   @FoxyFullField('MaxTargets')
   final int maxTargets;
 
@@ -907,12 +1027,24 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('StanceBarOrder')
   final int stanceBarOrder;
 
+  @FoxyFieldMeaning.number(
+    '链式衰减倍率 0',
+    description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+  )
   @FoxyFullField('EffectChainAmplitude0')
   final double effectChainAmplitude0;
 
+  @FoxyFieldMeaning.number(
+    '链式衰减倍率 1',
+    description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+  )
   @FoxyFullField('EffectChainAmplitude1')
   final double effectChainAmplitude1;
 
+  @FoxyFieldMeaning.number(
+    '链式衰减倍率 2',
+    description: '链式法术每次弹跳后的伤害或治疗倍率（例如 0.7 表示下一跳衰减为上一跳的 70%）。',
+  )
   @FoxyFullField('EffectChainAmplitude2')
   final double effectChainAmplitude2;
 
@@ -962,12 +1094,27 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('PowerDisplayID')
   final int powerDisplayID;
 
+  @FoxyFieldMeaning.number(
+    '法术强度加成系数 0',
+    description:
+        '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+  )
   @FoxyFullField('EffectBonusCoefficient0')
   final double effectBonusCoefficient0;
 
+  @FoxyFieldMeaning.number(
+    '法术强度加成系数 1',
+    description:
+        '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+  )
   @FoxyFullField('EffectBonusCoefficient1')
   final double effectBonusCoefficient1;
 
+  @FoxyFieldMeaning.number(
+    '法术强度加成系数 2',
+    description:
+        '法术强度或攻击强度加成系数（例如 0.5 表示 50% 加成）；填 0 时由服务端按默认规则或 spell_bonus_data 计算。',
+  )
   @FoxyFullField('EffectBonusCoefficient2')
   final double effectBonusCoefficient2;
 

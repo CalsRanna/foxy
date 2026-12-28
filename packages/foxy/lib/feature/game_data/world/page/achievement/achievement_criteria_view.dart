@@ -315,6 +315,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增达成条件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -330,6 +331,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑达成条件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

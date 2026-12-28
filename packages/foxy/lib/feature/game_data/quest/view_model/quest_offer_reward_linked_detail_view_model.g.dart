@@ -69,6 +69,9 @@ mixin _QuestOfferRewardLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'quest_offer_reward';
+
   void dispose() {
     disposeControllers();
   }

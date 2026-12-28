@@ -31,6 +31,9 @@ mixin _ReferenceLootTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'reference_loot_template';
+
   void dispose() {
     disposeControllers();
   }

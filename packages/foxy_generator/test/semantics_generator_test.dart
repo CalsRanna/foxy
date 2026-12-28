@@ -189,6 +189,97 @@ void main() {
       );
     });
   }
+
+  test(
+    'generates descriptions on number (int/double), text, and reference fields',
+    () async {
+      final source = _meaningEntitySource
+          .replaceFirst(
+            "negativeMeaning: 'Negative ID',",
+            "negativeMeaning: 'Negative ID', description: '关联掉落表编号',",
+          )
+          .replaceFirst('  final int payload;', """  final int payload;
+
+  @FoxyFieldMeaning.number('倍率', description: '基础数值乘算倍率')
+  @FoxyFullField('modifier')
+  final double modifier = 1.0;
+
+  @FoxyFieldMeaning.text('脚本名', description: '绑定服务端 C++ 脚本名称')
+  @FoxyFullField('ScriptName')
+  final String scriptName = '';""");
+      await testBuilder(
+        foxySemanticsBuilder(BuilderOptions.empty),
+        _assets(source),
+        isInput: (assetId) => assetId == _semanticsInputAsset,
+        outputs: {
+          _semanticsOutputAsset: decodedMatches(
+            allOf(
+              contains("'modifier': ColumnSemantics.number("),
+              contains("description: '基础数值乘算倍率'"),
+              contains("'ScriptName': ColumnSemantics.text("),
+              contains("description: '绑定服务端 C++ 脚本名称'"),
+              contains("description: '关联掉落表编号'"),
+            ),
+          ),
+        },
+      );
+    },
+  );
+
+  test('rejects empty description and invalid text/number storage', () async {
+    final emptyDesc = _meaningEntitySource.replaceFirst(
+      "negativeMeaning: 'Negative ID',",
+      "negativeMeaning: 'Negative ID', description: '   ',",
+    );
+    final emptyLogs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      _assets(emptyDesc),
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => emptyLogs.add(record.toString()),
+    );
+    expect(logContains(emptyLogs, 'empty description'), isTrue);
+
+    final bareNumber = _meaningEntitySource.replaceFirst(
+      '  final int payload;',
+      """  final int payload;
+
+  @FoxyFieldMeaning.number('纯数字')
+  @FoxyFullField('bare')
+  final int bare = 0;""",
+    );
+    final bareLogs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      _assets(bareNumber),
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => bareLogs.add(record.toString()),
+    );
+    expect(
+      logContains(bareLogs, 'requires specialValues or a description'),
+      isTrue,
+    );
+
+    final wrongText = _meaningEntitySource.replaceFirst(
+      '  final int payload;',
+      """  final int payload;
+
+  @FoxyFieldMeaning.text('错误文本', description: '说明')
+  @FoxyFullField('wrong_text')
+  final int wrongText = 0;""",
+    );
+    final textLogs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      _assets(wrongText),
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => textLogs.add(record.toString()),
+    );
+    expect(logContains(textLogs, 'requires a String field'), isTrue);
+  });
 }
 
 const _meaningEntityAsset =

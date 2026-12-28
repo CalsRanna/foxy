@@ -61,6 +61,9 @@ mixin _CreatureTemplateResistanceLinkedListViewModelMixin
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'creature_template_resistance';
+
   Future<void> copy(CreatureTemplateResistanceKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

@@ -185,6 +185,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增法术等阶',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -200,6 +201,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑法术等阶',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

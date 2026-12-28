@@ -53,6 +53,9 @@ mixin _CreatureQuestItemLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'creature_questitem';
+
   Future<void> copy(CreatureQuestItemKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

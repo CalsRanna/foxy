@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/form/foxy_field_help_resolver.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
@@ -14,6 +16,7 @@ import 'package:signals_flutter/signals_flutter.dart';
 class FoxyFormDialog extends StatefulWidget {
   final String title;
   final String? description;
+  final String? tableName;
   final ReadonlySignal<bool>? submitting;
   final bool dismissible;
 
@@ -30,6 +33,7 @@ class FoxyFormDialog extends StatefulWidget {
     super.key,
     required this.title,
     this.description,
+    this.tableName,
     this.submitting,
     this.dismissible = true,
     this.actions = const [],
@@ -152,13 +156,26 @@ class _FoxyFormDialogState extends State<FoxyFormDialog> {
             actions: widget.actions,
             child: LayoutBuilder(
               builder: (context, constraints) {
+                final table = widget.tableName;
+                final resolver =
+                    table != null &&
+                        GetIt.instance.isRegistered<FoxyFieldHelpResolver>()
+                    ? GetIt.instance.get<FoxyFieldHelpResolver>()
+                    : null;
+                final content = resolver == null || table == null
+                    ? widget.child
+                    : FoxyFormHelpScope(
+                        resolve: (child, fieldKey) =>
+                            resolver.resolveForWidget(table, child, fieldKey),
+                        child: widget.child,
+                      );
                 // Keep the three fields inline even when the viewport shrinks.
                 const minWidth =
                     3 * FoxyFormItem.minInlineWidth + 2 * FoxyTheme.spacingSm;
-                if (constraints.maxWidth >= minWidth) return widget.child;
+                if (constraints.maxWidth >= minWidth) return content;
                 return SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: SizedBox(width: minWidth, child: widget.child),
+                  child: SizedBox(width: minWidth, child: content),
                 );
               },
             ),

@@ -62,6 +62,9 @@ mixin _AchievementRewardLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'achievement_reward';
+
   void dispose() {
     disposeControllers();
   }

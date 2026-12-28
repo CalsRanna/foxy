@@ -23,6 +23,9 @@ mixin _PageTextDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'page_text';
+
   void dispose() {
     disposeControllers();
   }

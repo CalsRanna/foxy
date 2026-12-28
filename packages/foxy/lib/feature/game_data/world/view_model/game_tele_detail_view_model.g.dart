@@ -28,6 +28,9 @@ mixin _GameTeleDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'game_tele';
+
   void dispose() {
     disposeControllers();
   }

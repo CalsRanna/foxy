@@ -75,6 +75,9 @@ mixin _ItemRandomPropertiesDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_item_random_properties';
+
   void dispose() {
     disposeControllers();
   }

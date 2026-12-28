@@ -610,6 +610,7 @@ class SpellView extends StatelessWidget {
     );
     final equippedItemSubclassInput = FoxyFormItem(
       label: '装备子类',
+      fieldKey: 'EquippedItemSubclass',
       child: ValueListenableBuilder(
         valueListenable: vm.equippedItemClassController.controller,
         builder: (context, itemClass, _) {

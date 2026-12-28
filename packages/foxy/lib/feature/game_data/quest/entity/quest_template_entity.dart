@@ -18,10 +18,16 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int questType;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number(
+    '任务等级',
+    specialValues: {-1: '随玩家等级动态缩放'},
+    description: '任务显示等级，决定任务颜色与经验衰减；填 -1 表示随玩家当前等级动态缩放。',
+  )
   @FoxyFullField('QuestLevel')
   final int questLevel;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.number('最低等级', description: '角色接取该任务所需的最低等级。')
   @FoxyFullField('MinLevel')
   final int minLevel;
 
@@ -41,6 +47,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('QuestInfoID')
   final int questInfoId;
 
+  @FoxyFieldMeaning.number(
+    '建议组队人数',
+    specialValues: {0: '不显示建议人数'},
+    description: '任务日志中提示的建议队伍人数；填 0 表示不显示建议人数。',
+  )
   @FoxyFullField('SuggestedGroupNum')
   final int suggestedGroupNum;
 
@@ -52,9 +63,17 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RequiredFactionId2')
   final int requiredFactionId2;
 
+  @FoxyFieldMeaning.number(
+    '需求声望值 1',
+    description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
+  )
   @FoxyFullField('RequiredFactionValue1')
   final int requiredFactionValue1;
 
+  @FoxyFieldMeaning.number(
+    '需求声望值 2',
+    description: '接取任务所需的最低声望点数（3000 友善、9000 尊敬、21000 崇敬、42000 崇拜）。',
+  )
   @FoxyFullField('RequiredFactionValue2')
   final int requiredFactionValue2;
 
@@ -69,6 +88,10 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardXPDifficulty')
   final int rewardXpDifficulty;
 
+  @FoxyFieldMeaning.number(
+    '奖励金钱',
+    description: '任务金钱奖励，单位为铜币（1 金 = 10000 铜）；填正数为奖励，填负数表示交任务时扣除对应金币。',
+  )
   @FoxyFullField('RewardMoney')
   final int rewardMoney;
 
@@ -79,11 +102,21 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardMoneyDifficulty')
   final int rewardMoneyDifficulty;
 
-  @FoxyFieldMeaning.reference('显示奖励法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    '显示奖励法术',
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+    description: '仅显示在任务奖励面板中的预览法术图标与说明，交任务时不会自动施放；实际生效法术需填在 RewardSpell。',
+  )
   @FoxyFullField('RewardDisplaySpell')
   final int rewardDisplaySpell;
 
-  @FoxyFieldMeaning.reference('奖励法术', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    '奖励法术',
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+    description: '提交任务时服务端实际对玩家施放的法术编号（常用于学会技能、传送或触发剧情）。',
+  )
   @FoxyFullField('RewardSpell')
   final int rewardSpell;
 
@@ -277,9 +310,19 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionID1')
   final int rewardFactionId1;
 
+  @FoxyFieldMeaning.number(
+    '奖励声望档位 1',
+    description:
+        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+  )
   @FoxyFullField('RewardFactionValue1')
   final int rewardFactionValue1;
 
+  @FoxyFieldMeaning.number(
+    '声望覆盖值 1',
+    description:
+        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+  )
   @FoxyFullField('RewardFactionOverride1')
   final int rewardFactionOverride1;
 
@@ -291,9 +334,19 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionID2')
   final int rewardFactionId2;
 
+  @FoxyFieldMeaning.number(
+    '奖励声望档位 2',
+    description:
+        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+  )
   @FoxyFullField('RewardFactionValue2')
   final int rewardFactionValue2;
 
+  @FoxyFieldMeaning.number(
+    '声望覆盖值 2',
+    description:
+        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+  )
   @FoxyFullField('RewardFactionOverride2')
   final int rewardFactionOverride2;
 
@@ -305,9 +358,19 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionID3')
   final int rewardFactionId3;
 
+  @FoxyFieldMeaning.number(
+    '奖励声望档位 3',
+    description:
+        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+  )
   @FoxyFullField('RewardFactionValue3')
   final int rewardFactionValue3;
 
+  @FoxyFieldMeaning.number(
+    '声望覆盖值 3',
+    description:
+        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+  )
   @FoxyFullField('RewardFactionOverride3')
   final int rewardFactionOverride3;
 
@@ -319,9 +382,19 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionID4')
   final int rewardFactionId4;
 
+  @FoxyFieldMeaning.number(
+    '奖励声望档位 4',
+    description:
+        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+  )
   @FoxyFullField('RewardFactionValue4')
   final int rewardFactionValue4;
 
+  @FoxyFieldMeaning.number(
+    '声望覆盖值 4',
+    description:
+        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+  )
   @FoxyFullField('RewardFactionOverride4')
   final int rewardFactionOverride4;
 
@@ -333,16 +406,35 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionID5')
   final int rewardFactionId5;
 
+  @FoxyFieldMeaning.number(
+    '奖励声望档位 5',
+    description:
+        '查表声望奖励档位（非直接点数）；正数加声望、负数扣声望，需在下方 RewardFactionOverride 填值才能按精确点数覆盖。',
+  )
   @FoxyFullField('RewardFactionValue5')
   final int rewardFactionValue5;
 
+  @FoxyFieldMeaning.number(
+    '声望覆盖值 5',
+    description:
+        '直接覆盖声望奖励的精确数值，单位为 1/100 声望点（例如填 25000 表示实际奖励 250 点声望）；填 0 时按档位计算。',
+  )
   @FoxyFullField('RewardFactionOverride5')
   final int rewardFactionOverride5;
 
+  @FoxyFieldMeaning.number(
+    '时间限制',
+    specialValues: {0: '无时间限制'},
+    description: '限时任务的倒计时上限，单位为秒；填 0 表示不限时。',
+  )
   @FoxyFullField('TimeAllowed')
   final int timeAllowed;
 
-  @FoxyFieldMeaning.flags('允许种族', flags: ItemFlags.allowableRaceOptions)
+  @FoxyFieldMeaning.flags(
+    '允许种族',
+    flags: ItemFlags.allowableRaceOptions,
+    description: '允许接取该任务的种族位掩码；填 0 表示所有种族均可接取。',
+  )
   @FoxyFullField('AllowableRaces')
   final int allowableRaces;
 
@@ -350,10 +442,18 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('LogTitle')
   final String logTitle;
 
+  @FoxyFieldMeaning.text(
+    '目标简介',
+    description: '任务日志中的简短目标说明；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('LogDescription')
   final String logDescription;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.text(
+    '任务描述',
+    description: '接取任务时 NPC 展示的完整正文；支持 \$N（玩家名）、\$C（职业）、\$R（种族）、\$B（换行）等占位符。',
+  )
   @FoxyFullField('QuestDescription')
   final String questDescription;
 
@@ -464,6 +564,10 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('ObjectiveText4')
   final String objectiveText4;
 
+  @FoxyFieldMeaning.number(
+    '校验版本号',
+    description: '数据来源的客户端版本号，仅用于数据溯源标记，不影响游戏内行为。',
+  )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;
 

@@ -21,6 +21,9 @@ mixin _GossipMenuDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'gossip_menu';
+
   void dispose() {
     disposeControllers();
   }

@@ -226,6 +226,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
     DialogUtil.show<void>(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: editing ? '编辑生物编队' : '新增生物编队',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

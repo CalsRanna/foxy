@@ -10,6 +10,9 @@ mixin _PlayerCreateInfoCastSpellLinkedListViewModelMixin
   String? _noteOriginal;
   late final noteController = registerController(StringFieldController());
 
+  @override
+  String get formTableName => 'playercreateinfo_cast_spell';
+
   void _afterApplyCandidate(
     PlayerCreateInfoCastSpellEntity playerCreateInfoCastSpell,
   ) {}

@@ -160,6 +160,7 @@ class _PlayerCreateInfoSpellCustomViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: isEditing ? '编辑自定义法术' : '新增自定义法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

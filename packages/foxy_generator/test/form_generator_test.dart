@@ -100,6 +100,7 @@ void main() {
               contains(
                 'bool get canSave => !loading.value && entity.value != null;',
               ),
+              contains("String get formTableName => 'sample';"),
               contains('if (!canSave)'),
               contains('entity.value = null;'),
               contains('name: nameController.collect(),'),

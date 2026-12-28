@@ -67,6 +67,9 @@ mixin _SkillRaceClassInfoLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'foxy.dbc_skill_race_class_info';
+
   Future<void> copy(SkillRaceClassInfoKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

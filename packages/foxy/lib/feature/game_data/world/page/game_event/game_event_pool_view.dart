@@ -162,6 +162,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增事件刷新池',
         description: '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
         actions: FoxyFormDialog.saveActions(
@@ -178,6 +179,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑事件刷新池',
         description: '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
         actions: FoxyFormDialog.saveActions(

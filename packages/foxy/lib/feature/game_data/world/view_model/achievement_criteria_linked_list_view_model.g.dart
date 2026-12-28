@@ -172,6 +172,9 @@ mixin _AchievementCriteriaLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'foxy.dbc_achievement_criteria';
+
   Future<void> copy(AchievementCriteriaKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

@@ -42,6 +42,9 @@ mixin _SpellCustomAttrLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'spell_custom_attr';
+
   void dispose() {
     disposeControllers();
   }

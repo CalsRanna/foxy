@@ -24,6 +24,9 @@ mixin _PoolTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'pool_template';
+
   void dispose() {
     disposeControllers();
   }

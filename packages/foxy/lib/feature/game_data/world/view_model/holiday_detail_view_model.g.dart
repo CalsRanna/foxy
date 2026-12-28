@@ -100,6 +100,9 @@ mixin _HolidayDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_holidays';
+
   void dispose() {
     disposeControllers();
   }

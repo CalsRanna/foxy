@@ -127,6 +127,7 @@ enum ColumnSemanticKind {
   flags,
   reference,
   number,
+  text,
   unused,
   conditional,
 }
@@ -140,6 +141,9 @@ enum ColumnSemanticKind {
 final class ColumnSemantics {
   /// Human-readable label, such as `Creature type`.
   final String label;
+
+  /// Optional concise explanation of units, formulas, special values, or rules.
+  final String? description;
 
   final ColumnSemanticKind _kind;
 
@@ -160,12 +164,14 @@ final class ColumnSemantics {
     required String label,
     required List<String> dependsOn,
     required List<ColumnSemanticBranch> Function(List<String>) branches,
+    String? description,
   }) : this._(
          label,
          ColumnSemanticKind.conditional,
          const {},
          const [],
          null,
+         description: description,
          dependsOn: dependsOn,
          buildBranches: branches,
        );
@@ -173,35 +179,55 @@ final class ColumnSemantics {
   const ColumnSemantics.enumList({
     required String label,
     required Map<int, String> values,
-  }) : this._(label, ColumnSemanticKind.enumList, values, const [], null);
+    String? description,
+  }) : this._(
+         label,
+         ColumnSemanticKind.enumList,
+         values,
+         const [],
+         null,
+         description: description,
+       );
 
   const ColumnSemantics.enumValues({
     required String label,
     required Map<int, String> values,
-  }) : this._(label, ColumnSemanticKind.enumValues, values, const [], null);
+    String? description,
+  }) : this._(
+         label,
+         ColumnSemanticKind.enumValues,
+         values,
+         const [],
+         null,
+         description: description,
+       );
 
   const ColumnSemantics.flags({
     required String label,
     required List<ColumnFlag> flags,
     Map<int, String> specialValues = const {},
+    String? description,
   }) : this._(
          label,
          ColumnSemanticKind.flags,
          const {},
          flags,
          null,
+         description: description,
          specialValues: specialValues,
        );
 
   const ColumnSemantics.number({
     required String label,
     Map<int, String> specialValues = const {},
+    String? description,
   }) : this._(
          label,
          ColumnSemanticKind.number,
          const {},
          const [],
          null,
+         description: description,
          specialValues: specialValues,
        );
 
@@ -209,17 +235,38 @@ final class ColumnSemantics {
     required String label,
     required ColumnReference reference,
     Map<int, String> specialValues = const {},
+    String? description,
   }) : this._(
          label,
          ColumnSemanticKind.reference,
          const {},
          const [],
          reference,
+         description: description,
          specialValues: specialValues,
        );
 
-  const ColumnSemantics.unused({required String label})
-    : this._(label, ColumnSemanticKind.unused, const {}, const [], null);
+  const ColumnSemantics.text({
+    required String label,
+    required String description,
+  }) : this._(
+         label,
+         ColumnSemanticKind.text,
+         const {},
+         const [],
+         null,
+         description: description,
+       );
+
+  const ColumnSemantics.unused({required String label, String? description})
+    : this._(
+        label,
+        ColumnSemanticKind.unused,
+        const {},
+        const [],
+        null,
+        description: description,
+      );
 
   const ColumnSemantics._(
     this.label,
@@ -227,6 +274,7 @@ final class ColumnSemantics {
     this._values,
     this.flags,
     this.reference, {
+    this.description,
     this.dependsOn = const [],
     this._buildBranches,
     this._specialValues = const {},
@@ -238,6 +286,8 @@ final class ColumnSemantics {
 
   ColumnSemanticKind get kind => _kind;
 
+  Map<int, String> get specialValues => _specialValues;
+
   Map<int, String> get values => _values;
 
   String get _kindName => switch (_kind) {
@@ -246,6 +296,7 @@ final class ColumnSemantics {
     ColumnSemanticKind.flags => 'flags',
     ColumnSemanticKind.reference => 'reference',
     ColumnSemanticKind.number => 'number',
+    ColumnSemanticKind.text => 'text',
     ColumnSemanticKind.unused => 'unused',
     ColumnSemanticKind.conditional => 'conditional',
   };
@@ -309,6 +360,7 @@ final class ColumnSemantics {
     'kind': _kindName,
     if (_kind == ColumnSemanticKind.enumList) 'separator': ',',
     'label': label,
+    'description': ?description,
     if (reference != null) 'reference': reference!.toJson(matchMode: matchMode),
     if (dependsOn.isNotEmpty) 'dependsOn': dependsOn,
     if (_specialValues.isNotEmpty)

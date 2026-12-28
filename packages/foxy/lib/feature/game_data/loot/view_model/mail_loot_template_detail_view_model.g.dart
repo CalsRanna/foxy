@@ -31,6 +31,9 @@ mixin _MailLootTemplateDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'mail_loot_template';
+
   void dispose() {
     disposeControllers();
   }

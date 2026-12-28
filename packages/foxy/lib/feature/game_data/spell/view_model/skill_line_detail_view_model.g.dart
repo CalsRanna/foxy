@@ -42,6 +42,9 @@ mixin _SkillLineDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_skill_line';
+
   void dispose() {
     disposeControllers();
   }

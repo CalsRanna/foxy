@@ -55,6 +55,9 @@ mixin _CreatureTemplateSpellLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'creature_template_spell';
+
   Future<void> copy(CreatureTemplateSpellKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

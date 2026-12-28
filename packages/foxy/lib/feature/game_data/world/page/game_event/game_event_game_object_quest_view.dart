@@ -176,6 +176,7 @@ class _GameEventGameObjectQuestViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增物体任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -191,6 +192,7 @@ class _GameEventGameObjectQuestViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑物体任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

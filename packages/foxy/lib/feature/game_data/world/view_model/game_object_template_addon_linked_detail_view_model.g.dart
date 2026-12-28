@@ -66,6 +66,9 @@ mixin _GameObjectTemplateAddonLinkedDetailViewModelMixin
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'gameobject_template_addon';
+
   void dispose() {
     disposeControllers();
   }

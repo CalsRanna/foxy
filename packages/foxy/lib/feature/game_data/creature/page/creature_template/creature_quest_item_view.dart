@@ -202,6 +202,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增任务物品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -218,6 +219,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑任务物品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

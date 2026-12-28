@@ -61,6 +61,9 @@ mixin _CreatureEquipTemplateLinkedListViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'creature_equip_template';
+
   Future<void> copy(CreatureEquipTemplateKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

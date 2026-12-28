@@ -182,6 +182,9 @@ mixin _DbcFactionDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_faction';
+
   void dispose() {
     disposeControllers();
   }

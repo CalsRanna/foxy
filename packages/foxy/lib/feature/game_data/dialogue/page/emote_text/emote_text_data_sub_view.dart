@@ -253,6 +253,7 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
     await DialogUtil.show<void>(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: detailViewModel.formTableName,
         title: isNew
             ? '新建 EmoteText${row.slotIndex} 文本'
             : '编辑 EmoteText${row.slotIndex} 文本',

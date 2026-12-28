@@ -12,8 +12,14 @@ final class FoxyFieldMeaning {
   /// Human-readable label, such as `Creature type`.
   final String label;
 
+  /// Optional concise explanation of units, formulas, special values, or rules.
+  final String? description;
+
   /// A comma-separated sequence of enum IDs in a string column.
   final bool isEnumList;
+
+  /// Plain text column documented with [description].
+  final bool isText;
 
   /// Exceptional numeric values, set by [FoxyFieldMeaning.number].
   final Map<int, String>? specialValues;
@@ -43,12 +49,14 @@ final class FoxyFieldMeaning {
     String label, {
     required List<String> dependsOn,
     required Object Function(List<String>) branches,
+    String? description,
   }) : this._(
          label,
          null,
          null,
          null,
          null,
+         description: description,
          dependsOn: dependsOn,
          branches: branches,
        );
@@ -56,34 +64,69 @@ final class FoxyFieldMeaning {
   const FoxyFieldMeaning.enumList(
     String label, {
     required Map<int, String> values,
-  }) : this._(label, values, null, null, null, isEnumList: true);
+    String? description,
+  }) : this._(
+         label,
+         values,
+         null,
+         null,
+         null,
+         description: description,
+         isEnumList: true,
+       );
 
   const FoxyFieldMeaning.enumValues(
     String label, {
     required Map<int, String> values,
-  }) : this._(label, values, null, null, null);
+    String? description,
+  }) : this._(label, values, null, null, null, description: description);
 
-  const FoxyFieldMeaning.flags(String label, {required List<FlagItem> flags})
-    : this._(label, null, flags, null, null);
+  const FoxyFieldMeaning.flags(
+    String label, {
+    required List<FlagItem> flags,
+    String? description,
+  }) : this._(label, null, flags, null, null, description: description);
 
   const FoxyFieldMeaning.number(
     String label, {
     Map<int, String> specialValues = const {},
-  }) : this._(label, null, null, null, null, specialValues: specialValues);
+    String? description,
+  }) : this._(
+         label,
+         null,
+         null,
+         null,
+         null,
+         description: description,
+         specialValues: specialValues,
+       );
 
   const FoxyFieldMeaning.reference(
     String label, {
     required String table,
     required String column,
     String? negativeMeaning,
+    String? description,
   }) : this._(
          label,
          null,
          null,
          table,
          column,
+         description: description,
          negativeMeaning: negativeMeaning,
        );
+
+  const FoxyFieldMeaning.text(String label, {required String description})
+    : this._(
+        label,
+        null,
+        null,
+        null,
+        null,
+        description: description,
+        isText: true,
+      );
 
   const FoxyFieldMeaning._(
     this.label,
@@ -91,8 +134,10 @@ final class FoxyFieldMeaning {
     this.flags,
     this.referenceTable,
     this.referenceColumn, {
+    this.description,
     this.negativeMeaning,
     this.isEnumList = false,
+    this.isText = false,
     this.specialValues,
     this.dependsOn,
     this.branches,

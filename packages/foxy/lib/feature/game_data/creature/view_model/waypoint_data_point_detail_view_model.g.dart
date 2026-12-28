@@ -38,6 +38,9 @@ mixin _WaypointDataPointDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'waypoint_data';
+
   void dispose() {
     disposeControllers();
   }

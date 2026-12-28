@@ -315,6 +315,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增生物台词',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -330,6 +331,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑生物台词',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

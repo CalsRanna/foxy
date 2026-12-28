@@ -27,6 +27,9 @@ mixin _CreatureTextLinkedListViewModelMixin on FieldControllerMixin {
   );
   late final commentController = registerController(StringFieldController());
 
+  @override
+  String get formTableName => 'creature_text';
+
   void _afterApplyCandidate(CreatureTextEntity creatureText) {}
 
   void _applyCandidate(CreatureTextEntity creatureText) {

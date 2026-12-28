@@ -175,6 +175,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增生物任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -190,6 +191,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑生物任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

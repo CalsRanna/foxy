@@ -157,6 +157,9 @@ mixin _NpcTextDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'npc_text';
+
   void dispose() {
     disposeControllers();
   }

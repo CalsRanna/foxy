@@ -159,6 +159,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: isEditing ? '编辑起始物品' : '新增起始物品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

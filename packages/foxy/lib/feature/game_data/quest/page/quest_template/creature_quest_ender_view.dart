@@ -161,6 +161,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增交付 NPC',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -176,6 +177,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑交付 NPC',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

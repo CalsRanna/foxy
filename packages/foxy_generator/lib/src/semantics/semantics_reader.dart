@@ -114,6 +114,31 @@ final class SemanticsReader {
         element: field,
       );
     }
+    final rawDescription = annotation.getField('description')?.toStringValue();
+    final description = rawDescription?.trim();
+    if (rawDescription != null &&
+        (description == null || description.isEmpty)) {
+      throw InvalidGenerationSourceError(
+        '@FoxyFieldMeaning on $field has an empty description.',
+        todo: 'Fix: provide a non-empty description or omit description.',
+        element: field,
+      );
+    }
+    if (annotation.getField('isText')?.toBoolValue() == true) {
+      if (!field.type.isDartCoreString) {
+        throw InvalidGenerationSourceError(
+          '@FoxyFieldMeaning.text requires a String field.',
+          element: field,
+        );
+      }
+      if (description == null) {
+        throw InvalidGenerationSourceError(
+          '@FoxyFieldMeaning.text requires a non-empty description.',
+          element: field,
+        );
+      }
+      return TextMeaning(label, description: description);
+    }
     final branches = annotation.getField('branches')?.toFunctionValue();
     if (branches != null) {
       final owner = branches.enclosingElement;
@@ -163,18 +188,40 @@ final class SemanticsReader {
         label,
         dependsOn: columns.toList(),
         branches: '${owner.name}.$method',
+        description: description,
       );
     }
     final specialValues = annotation.getField('specialValues');
     if (specialValues?.toMapValue() != null) {
       final options = _intStringMap(specialValues);
-      if (!field.type.isDartCoreInt || options == null) {
+      if (options == null) {
         throw InvalidGenerationSourceError(
           '@FoxyFieldMeaning.number requires an int field and int→String special values.',
           element: field,
         );
       }
-      return NumberMeaning(label, options);
+      if (options.isNotEmpty) {
+        if (!field.type.isDartCoreInt) {
+          throw InvalidGenerationSourceError(
+            '@FoxyFieldMeaning.number requires an int field and int→String special values.',
+            element: field,
+          );
+        }
+      } else {
+        if (!field.type.isDartCoreInt && !field.type.isDartCoreDouble) {
+          throw InvalidGenerationSourceError(
+            '@FoxyFieldMeaning.number requires an int or double field.',
+            element: field,
+          );
+        }
+        if (description == null) {
+          throw InvalidGenerationSourceError(
+            '@FoxyFieldMeaning.number requires specialValues or a description.',
+            element: field,
+          );
+        }
+      }
+      return NumberMeaning(label, options, description: description);
     }
     final values = annotation.getField('values');
     if (values?.toMapValue()?.isNotEmpty ?? false) {
@@ -193,7 +240,12 @@ final class SemanticsReader {
           element: field,
         );
       }
-      return EnumMeaning(label, options, isList: isList);
+      return EnumMeaning(
+        label,
+        options,
+        isList: isList,
+        description: description,
+      );
     }
     final flags = annotation.getField('flags');
     if (flags?.toListValue()?.isNotEmpty ?? false) {
@@ -205,7 +257,7 @@ final class SemanticsReader {
           element: field,
         );
       }
-      return FlagsMeaning(label, items);
+      return FlagsMeaning(label, items, description: description);
     }
     final referenceTable = annotation
         .getField('referenceTable')
@@ -233,12 +285,13 @@ final class SemanticsReader {
         table: referenceTable,
         column: referenceColumn,
         negativeMeaning: negativeMeaning,
+        description: description,
       );
     }
     throw InvalidGenerationSourceError(
       '@FoxyFieldMeaning on $field declares no values, flags or reference '
       'target or conditional branches.',
-      todo: 'Fix: use FoxyFieldMeaning.enumValues / .flags / .reference / .conditional.',
+      todo: 'Fix: use FoxyFieldMeaning.enumValues / .flags / .reference / .conditional / .number / .text.',
       element: field,
     );
   }

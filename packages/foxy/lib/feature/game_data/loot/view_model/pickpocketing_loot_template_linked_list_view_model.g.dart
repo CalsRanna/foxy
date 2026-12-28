@@ -80,6 +80,9 @@ mixin _PickpocketingLootTemplateLinkedListViewModelMixin
   int _refreshToken = 0;
   int _interactionToken = 0;
 
+  @override
+  String get formTableName => 'pickpocketing_loot_template';
+
   Future<void> copy(PickpocketingLootTemplateKey key) =>
       EntityWrittenEvent.capture(() async {
         if (submitting.value) {

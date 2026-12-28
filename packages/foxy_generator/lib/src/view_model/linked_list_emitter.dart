@@ -1,3 +1,4 @@
+import 'package:foxy_generator/src/shared/dart_literal.dart';
 import 'package:foxy_generator/src/shared/log_activity_hook.dart';
 import 'package:foxy_generator/src/shared/naming.dart';
 import 'package:foxy_generator/src/view_model/form_emitter.dart';
@@ -65,11 +66,16 @@ final class LinkedListEmitter {
       emitLogActivity: false,
     );
     buffer.writeln();
-    buffer.write(const FormEmitter().emitBody(form));
+    buffer.write(const FormEmitter().emitBody(form, emitTableName: false));
 
     buffer
       ..writeln('  int _refreshToken = 0;')
       ..writeln('  int _interactionToken = 0;')
+      ..writeln()
+      ..writeln('  @override')
+      ..writeln(
+        '  String get formTableName => ${dartStringLiteral(model.table)};',
+      )
       ..writeln()
       ..writeln(
         '  Future<void> copy(${model.keyType} key) => EntityWrittenEvent.capture(() async {',

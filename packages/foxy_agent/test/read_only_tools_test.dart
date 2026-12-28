@@ -480,6 +480,57 @@ void main() {
       'sessionTimeZone': '+08:00',
     });
   });
+
+  test(
+    'describe_table and describe_field_values include column description',
+    () async {
+      const catalog = TableCatalog([
+        TableInfo(
+          name: 'item_template',
+          label: '物品模板',
+          columns: [
+            ColumnInfo(
+              name: 'delay',
+              label: '攻击速度',
+              type: 'int',
+              semantics: ColumnSemantics.number(
+                label: '攻击速度',
+                description: '单位毫秒，2000 表示 2.0 秒。',
+              ),
+            ),
+            ColumnInfo(
+              name: 'ScriptName',
+              label: '脚本名',
+              type: 'varchar',
+              semantics: ColumnSemantics.text(
+                label: '脚本名',
+                description: '绑定服务端 C++ 脚本名称。',
+              ),
+            ),
+          ],
+        ),
+      ]);
+
+      final tableResult = _asMap(
+        await const DescribeTableTool(catalog).call({'table': 'item_template'}),
+      );
+      final columns = _asList(_asMap(tableResult['table'])['columns']);
+      final delay = _asMap(columns.first);
+      expect(_asMap(delay['semantics'])['description'], '单位毫秒，2000 表示 2.0 秒。');
+      final script = _asMap(columns.last);
+      expect(_asMap(script['semantics'])['kind'], 'text');
+      expect(_asMap(script['semantics'])['description'], '绑定服务端 C++ 脚本名称。');
+
+      final fieldResult = _asMap(
+        await const DescribeFieldValuesTool(catalog)
+            .call({'table': 'item_template', 'column': 'delay'}),
+      );
+      expect(
+        _asMap(fieldResult['semantics'])['description'],
+        '单位毫秒，2000 表示 2.0 秒。',
+      );
+    },
+  );
 }
 
 const _catalog = TableCatalog([

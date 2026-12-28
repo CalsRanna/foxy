@@ -33,6 +33,9 @@ mixin _PlayerCreateInfoDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'playercreateinfo';
+
   void dispose() {
     disposeControllers();
   }

@@ -296,6 +296,7 @@ class SpellEffectSectionView extends StatelessWidget {
               children: [
                 FoxyFormItem(
                   label: misc.label,
+                  fieldKey: 'EffectMiscValue$i',
                   child: _MiscValueInput(
                     title: '$title · ${misc.label}',
                     placeholder: 'EffectMiscValue$i',
@@ -305,6 +306,7 @@ class SpellEffectSectionView extends StatelessWidget {
                 ),
                 FoxyFormItem(
                   label: miscB.label,
+                  fieldKey: 'EffectMiscValueB$i',
                   child: _MiscValueInput(
                     title: '$title · ${miscB.label}',
                     placeholder: 'EffectMiscValueB$i',

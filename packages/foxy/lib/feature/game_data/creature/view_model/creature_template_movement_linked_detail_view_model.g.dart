@@ -81,6 +81,9 @@ mixin _CreatureTemplateMovementLinkedDetailViewModelMixin
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'creature_template_movement';
+
   void dispose() {
     disposeControllers();
   }

@@ -26,6 +26,9 @@ mixin _SpellGroupStackRuleDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'spell_group_stack_rules';
+
   void dispose() {
     disposeControllers();
   }

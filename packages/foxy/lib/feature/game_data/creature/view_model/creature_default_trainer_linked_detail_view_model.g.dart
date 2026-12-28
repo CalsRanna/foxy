@@ -45,6 +45,9 @@ mixin _CreatureDefaultTrainerLinkedDetailViewModelMixin
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'creature_default_trainer';
+
   void dispose() {
     disposeControllers();
   }

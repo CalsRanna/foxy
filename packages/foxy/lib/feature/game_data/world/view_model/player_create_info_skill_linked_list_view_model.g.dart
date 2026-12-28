@@ -9,6 +9,9 @@ mixin _PlayerCreateInfoSkillLinkedListViewModelMixin on FieldControllerMixin {
   late final rankController = registerController(IntFieldController());
   late final commentController = registerController(StringFieldController());
 
+  @override
+  String get formTableName => 'playercreateinfo_skills';
+
   void _afterApplyCandidate(
     PlayerCreateInfoSkillEntity playerCreateInfoSkill,
   ) {}

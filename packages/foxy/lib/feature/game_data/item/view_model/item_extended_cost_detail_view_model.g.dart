@@ -41,6 +41,9 @@ mixin _ItemExtendedCostDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_item_extended_cost';
+
   void dispose() {
     disposeControllers();
   }

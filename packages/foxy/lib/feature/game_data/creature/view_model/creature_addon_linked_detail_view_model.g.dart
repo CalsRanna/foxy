@@ -65,6 +65,9 @@ mixin _CreatureAddonLinkedDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'creature_addon';
+
   void dispose() {
     disposeControllers();
   }

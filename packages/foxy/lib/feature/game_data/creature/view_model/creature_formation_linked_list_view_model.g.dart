@@ -11,6 +11,9 @@ mixin _CreatureFormationLinkedListViewModelMixin on FieldControllerMixin {
   late final point1Controller = registerController(IntFieldController());
   late final point2Controller = registerController(IntFieldController());
 
+  @override
+  String get formTableName => 'creature_formations';
+
   void _afterApplyCandidate(CreatureFormationEntity creatureFormation) {}
 
   void _applyCandidate(CreatureFormationEntity creatureFormation) {

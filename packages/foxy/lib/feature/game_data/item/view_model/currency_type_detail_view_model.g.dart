@@ -23,6 +23,9 @@ mixin _CurrencyTypeDetailViewModelMixin on FieldControllerMixin {
   @override
   bool get canSave => !loading.value && entity.value != null;
 
+  @override
+  String get formTableName => 'foxy.dbc_currency_types';
+
   void dispose() {
     disposeControllers();
   }

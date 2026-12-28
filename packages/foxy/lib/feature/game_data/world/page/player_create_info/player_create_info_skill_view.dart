@@ -161,6 +161,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: title,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,

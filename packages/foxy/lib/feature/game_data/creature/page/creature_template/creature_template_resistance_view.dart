@@ -201,6 +201,7 @@ class _CreatureTemplateResistanceViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '新增抗性',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
@@ -217,6 +218,7 @@ class _CreatureTemplateResistanceViewState
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
+        tableName: viewModel.formTableName,
         title: '编辑抗性',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
