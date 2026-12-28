@@ -5,6 +5,7 @@ import 'package:foxy/feature/shell/page/component/directory_setting_row.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -61,13 +62,13 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       builder: (_) {
         if (!_checked.value) {
           return FoxyDialog(
-            title: '首次设置引导',
+            title: context.t.shell.setupWizardDialog.firstTimeSetup,
             dismissible: false,
             child: FoxyDialog.loadingPanel(context),
           );
         }
         return FoxyDialog(
-          title: '首次设置引导',
+          title: context.t.shell.setupWizardDialog.firstTimeSetup,
           dismissible: false,
           actions: _buildActions(),
           child: Column(
@@ -102,13 +103,13 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         FoxyButton.outline(
           enabled: !saving,
           onPressed: () => _step.value = 1,
-          child: const Text('上一步'),
+          child: Text(context.t.shell.setupWizardDialog.back),
         ),
         const Spacer(),
         FoxyButton(
           enabled: !saving,
           onPressed: _enterApp,
-          child: const Text('进入应用'),
+          child: Text(context.t.shell.setupWizardDialog.openFoxy),
         ),
       ];
     }
@@ -117,12 +118,16 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         FoxyButton.outline(
           enabled: !saving,
           onPressed: () => _saveAndAdvance(0, skip: true),
-          child: const Text('跳过'),
+          child: Text(context.t.shell.setupWizardDialog.skip),
         ),
         FoxyButton(
           enabled: !saving,
           onPressed: () => _saveAndAdvance(0),
-          child: Text(saving ? '保存中' : '下一步'),
+          child: Text(
+            saving
+                ? context.t.common.saving
+                : context.t.shell.setupWizardDialog.next,
+          ),
         ),
       ];
     }
@@ -130,18 +135,22 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       FoxyButton.outline(
         enabled: !saving,
         onPressed: () => _step.value = 0,
-        child: const Text('上一步'),
+        child: Text(context.t.shell.setupWizardDialog.back),
       ),
       const Spacer(),
       FoxyButton.outline(
         enabled: !saving,
         onPressed: () => _saveAndAdvance(1, skip: true),
-        child: const Text('跳过'),
+        child: Text(context.t.shell.setupWizardDialog.skip),
       ),
       FoxyButton(
         enabled: !saving,
         onPressed: () => _saveAndAdvance(1),
-        child: Text(saving ? '保存中' : '下一步'),
+        child: Text(
+          saving
+              ? context.t.common.saving
+              : context.t.shell.setupWizardDialog.next,
+        ),
       ),
     ];
   }
@@ -157,7 +166,10 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       children: [
         FoxyDialog.sectionTitle(
           context,
-          '第 ${stepIndex + 1} 步：设置${target.title}',
+          context.t.shell.setupWizardDialog.ruleStepSettings(
+            stepIndex: '${stepIndex + 1}',
+            title: context.t.metadata(target.title),
+          ),
         ),
         DirectoryPathForm(
           key: stepIndex == 0 ? _step1FormKey : _step2FormKey,
@@ -174,7 +186,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         if (task.value == _SetupTask.checkDbc) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '正在检查 DBC 数据',
+            title: context.t.shell.setupWizardDialog.checkingDbcData,
             dismissible: false,
             child: FoxyDialog.loadingPanel(context),
           );
@@ -186,7 +198,9 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         final cancelling = status == WorkflowStatus.cancelling;
         return FoxyDialog(
           size: DialogSize.medium,
-          title: importing ? '正在导入 DBC' : '正在提取图标',
+          title: importing
+              ? context.t.shell.setupWizardDialog.importingDbc
+              : context.t.shell.setupWizardDialog.extractingIcons,
           dismissible: false,
           actions: [
             FoxyButton.outline(
@@ -194,10 +208,10 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
               onPressed: importing ? _importVm.cancel : _iconVm.cancel,
               child: Text(
                 cancelling
-                    ? '正在取消'
+                    ? context.t.common.canceling
                     : importing
-                    ? '取消导入'
-                    : '取消提取',
+                    ? context.t.common.cancelImport
+                    : context.t.common.cancelExtraction,
               ),
             ),
           ],
@@ -207,11 +221,11 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
                 ? _importVm.progress.value
                 : _iconVm.progress.value,
             label: importing
-                ? _importVm.progressLabel.value
-                : _iconVm.progressLabel.value,
+                ? _importVm.progressTitle(context.t)
+                : _iconVm.progressTitle(context.t),
             detail: importing
-                ? _importVm.progressDetail.value
-                : _iconVm.progressDetail.value,
+                ? _importVm.progressText(context.t)
+                : _iconVm.progressText(context.t),
           ),
         );
       },
@@ -226,19 +240,36 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingSm,
       children: [
-        FoxyDialog.sectionTitle(context, '第 3 步：完成设置'),
+        FoxyDialog.sectionTitle(
+          context,
+          context.t.shell.setupWizardDialog.step3CompleteSettings,
+        ),
         if (importsDbc)
-          FoxyDialog.hint(context, '将检查并按需导入 DBC 数据。导入会覆盖 Foxy 数据库中的对应表。'),
-        if (extractsIcons) FoxyDialog.hint(context, '将从客户端目录提取游戏图标。'),
+          FoxyDialog.hint(
+            context,
+            context.t.shell.setupWizardDialog.buildStep3Children,
+          ),
+        if (extractsIcons)
+          FoxyDialog.hint(
+            context,
+            context.t.shell.setupWizardDialog.drawsTheGameIconFromThe,
+          ),
         if (!importsDbc && !extractsIcons)
-          FoxyDialog.hint(context, '可随时在设置中配置目录并准备游戏数据。'),
+          FoxyDialog.hint(
+            context,
+            context.t.shell.setupWizardDialog.buildStep3Children2,
+          ),
       ],
     );
   }
 
   Widget _buildStepIndicator() {
     final theme = FoxyTheme.of(context);
-    final labels = ['客户端目录', '服务端目录', '完成设置'];
+    final labels = [
+      context.t.shell.setupWizardDialog.clientDirectory,
+      context.t.shell.setupWizardDialog.serverDirectory,
+      context.t.shell.setupWizardDialog.finishSetup,
+    ];
     return Row(
       children: [
         for (var i = 0; i < labels.length; i++) ...[
@@ -321,7 +352,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         return _buildProgressDialog(task);
       },
     );
-    final errors = <String>[];
+    final errors = <FoxyMessage>[];
     try {
       if (dbcPath != null) {
         await _importVm.checkTables();
@@ -337,7 +368,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           }
         }
         if (_importVm.errorMessage.value case final message?) {
-          errors.add(message);
+          errors.add(_importVm.failure ?? FoxyTexts.msg.errors.detail(message));
         }
       }
       if (mounted && clientDir != null) {
@@ -349,7 +380,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           // The workflow exposes the failure through errorMessage.
         }
         if (_iconVm.errorMessage.value case final message?) {
-          errors.add(message);
+          errors.add(_iconVm.failure ?? FoxyTexts.msg.errors.detail(message));
         }
       }
     } finally {
@@ -374,7 +405,9 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         barrierDismissible: false,
         builder: (context) => DialogUtil.errorDialog(
           context,
-          '${errors.join('\n\n')}\n\n进入应用后可在设置中重试。',
+          context.t.shell.setupWizardDialog.prepareGameDataBuilder(
+            errors.map(context.t.resolve).join('\n\n'),
+          ),
         ),
       );
     }

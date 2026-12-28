@@ -3,8 +3,7 @@
 ///
 /// Shared by the update dialog ([UpdateDialog]) and the startup auto-check
 /// ([DashboardPage]).
-/// Failure messages are mapped to Chinese copy via [FoxyExceptions.message] and
-/// written into [errorMessage].
+/// Failures stay in [errorMessage] until the dialog resolves its language.
 library;
 
 import 'dart:io';
@@ -68,9 +67,8 @@ class UpdateViewModel {
   /// New version downloaded and extracted; a restart completes the update.
   final readyToRestart = signal<bool>(false);
 
-  /// Failure message (Chinese copy already mapped via
-  /// [FoxyExceptions.message]).
-  final errorMessage = signal<String?>(null);
+  /// Pending failure for the active check or download.
+  final errorMessage = signal<FoxyMessage?>(null);
 
   /// Extracted new-version payload root (passed to the helper program on
   /// restart).
@@ -146,7 +144,7 @@ class UpdateViewModel {
       if (error is UpdateException && error.code == UpdateErrorKind.canceled) {
         return false;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       return false;
     }
   }
@@ -187,7 +185,10 @@ class UpdateViewModel {
           ? stagedUpdater
           : installedUpdater;
       if (!await updaterExe.exists()) {
-        errorMessage.value = '更新程序文件缺失，请重新下载完整版本';
+        errorMessage.value = FoxyTexts.metadataMessage(
+          FoxyDefaults
+              .metadataUpdateViewModelUpdateProgramFileMissingPleaseDownload,
+        );
         LoggerUtil.instance.e(
           'Update helper is missing: ${stagedUpdater.path} and '
           '${installedUpdater.path}',
@@ -207,7 +208,9 @@ class UpdateViewModel {
         ], mode: ProcessStartMode.detached);
         _exitProcess(0);
       } catch (error) {
-        errorMessage.value = '启动更新程序失败，请重试';
+        errorMessage.value = FoxyTexts.metadataMessage(
+          FoxyDefaults.metadataUpdateViewModelFailedToStartUpdateProgramPlease,
+        );
         LoggerUtil.instance.e('Failed to launch update helper: $error');
       }
     } finally {
@@ -240,7 +243,7 @@ class UpdateViewModel {
       }
     } catch (error) {
       availableUpdate.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       if (!manual) {
         LoggerUtil.instance.w('Automatic update check failed: $error');
       }

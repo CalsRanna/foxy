@@ -31,6 +31,7 @@ import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -133,6 +134,79 @@ void main() {
     await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('open settings groups follow the selected edition', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final language = ValueNotifier(FoxyTexts.english);
+    addTearDown(language.dispose);
+    await tester.pumpWidget(
+      ValueListenableBuilder(
+        valueListenable: language,
+        builder: (_, texts, child) =>
+            FoxyTextScope(texts: texts, child: child!),
+        child: ShadApp(
+          home: const Scaffold(
+            body: SettingPage(initialSection: SettingSection.environment),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Directories'), findsOneWidget);
+    expect(find.text('Game environment'), findsWidgets);
+    expect(find.text('Client directory'), findsOneWidget);
+    expect(find.text('Server directory'), findsOneWidget);
+    for (final section in SettingSection.values) {
+      final title = FoxyTexts.english.metadata(section.label);
+      await tester.tap(find.text(title).first);
+      await tester.pumpAndSettle();
+      final untranslated = tester
+          .widgetList<Text>(
+            find.descendant(
+              of: find.byType(SettingPage),
+              matching: find.byType(Text),
+            ),
+          )
+          .map((text) => text.data ?? '')
+          .where((text) => RegExp(r'[一-鿿]').hasMatch(text));
+      expect(untranslated, isEmpty, reason: title);
+      expect(find.text(title), findsNWidgets(2));
+    }
+    await tester.tap(find.text('Game environment'));
+    await tester.pumpAndSettle();
+    language.value = FoxyTexts.community('en-US', {
+      'metadata.yaml': 'directoryConfigTarget:\n  groupLabel: Folders\nsettingSection:\n  environment: Installation',
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Folders'), findsOneWidget);
+    expect(find.text('Installation'), findsWidgets);
+    language.value = FoxyTexts.chinese;
+    await tester.pumpAndSettle();
+    expect(find.text('目录设置'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Appearance allows choosing a translation independently of game locales',
+    (tester) async {
+      await pumpAppearance(tester);
+      await tester.ensureVisible(find.text('管理语言包'));
+      await tester.tap(find.text('管理语言包'));
+      await tester.pumpAndSettle();
+      expect(find.text('选择并校验'), findsOneWidget);
+      expect(find.text('导出翻译模板'), findsOneWidget);
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+      expect(config.data['interface_language'], 'official:en-US');
+      expect(stateVm.language.current('zh').common.save, 'Save');
+      expect(stateVm.localeEnabled.value, isFalse);
+      expect(find.text('导出翻译模板'), findsNothing);
+    },
+  );
 
   testWidgets('Appearance section switches and persists theme mode', (
     tester,

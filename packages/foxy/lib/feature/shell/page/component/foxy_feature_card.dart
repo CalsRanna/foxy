@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -81,7 +82,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     final child = Semantics(
       button: true,
-      label: widget.feature.name,
+      label: widget.feature.displayName(context.t),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
@@ -207,7 +208,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       spacing: FoxyTheme.spacingXs,
       children: [
         Text(
-          widget.feature.name,
+          widget.feature.displayName(context.t),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -251,7 +252,9 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                       : colors.mutedForeground,
                   // Identify the sidebar as the pin destination.
                   // ignore: foxy_lint/no_unapproved_tooltip
-                  tooltip: widget.feature.isPinned ? '取消固定' : '钉到侧边栏',
+                  tooltip: widget.feature.isPinned
+                      ? context.t.shell.featureCard.unpin
+                      : context.t.shell.featureCard.pinToSidebar,
                   onTap: widget.onTogglePinned,
                 ),
               if (showFavorite)
@@ -262,7 +265,9 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                       : colors.mutedForeground,
                   // Identify the home page as the favorite destination.
                   // ignore: foxy_lint/no_unapproved_tooltip
-                  tooltip: widget.feature.isFavorite ? '取消收藏' : '收藏到首页',
+                  tooltip: widget.feature.isFavorite
+                      ? context.t.shell.featureCard.removeFromFavorites
+                      : context.t.shell.featureCard.addToFavorites,
                   onTap: widget.onToggleFavorite,
                 ),
             ],
@@ -289,7 +294,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                   .floor()
                   .clamp(1, 20);
               return Text(
-                widget.feature.description,
+                widget.feature.displayDescription(context.t),
                 maxLines: maxLines,
                 overflow: TextOverflow.ellipsis,
                 style: descriptionStyle,

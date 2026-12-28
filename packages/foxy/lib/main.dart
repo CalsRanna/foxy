@@ -33,9 +33,10 @@ void main() async {
   DI.ensureInitialized();
   SignalsObserver.instance = null;
   UpdateSwapper.cleanupStaleTemp();
-  await GetIt.instance.get<FoxyStateViewModel>().loadPreferences(
-    GetIt.instance.get<ConfigUtil>(),
-  );
+  final appState = GetIt.instance.get<FoxyStateViewModel>();
+  final config = GetIt.instance.get<ConfigUtil>();
+  await appState.language.loadInstalled(config);
+  await appState.loadPreferences(config);
   await WindowInitializer.ensureInitialized();
   runApp(FoxyApp());
   await WindowInitializer.showWhenReady();

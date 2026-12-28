@@ -69,7 +69,10 @@ void main() {
 
       final found = await vm.checkManually();
       expect(found, isFalse);
-      expect(vm.errorMessage.value, '无法连接更新服务器，请检查网络后重试');
+      expect(
+        FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+        '无法连接更新服务器，请检查网络后重试',
+      );
     });
   });
 
@@ -171,7 +174,10 @@ void main() {
 
       final found = await vm.checkSilently();
       expect(found, isFalse);
-      expect(vm.errorMessage.value, '无法连接更新服务器，请检查网络后重试');
+      expect(
+        FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+        '无法连接更新服务器，请检查网络后重试',
+      );
     });
   });
 
@@ -212,7 +218,7 @@ void main() {
 
       final ok = await vm.downloadAndPrepare();
       expect(ok, isFalse);
-      expect(vm.errorMessage.value, '更新文件校验失败，请重试');
+      expect(FoxyTexts.chinese.resolve(vm.errorMessage.value!), '更新文件校验失败，请重试');
       expect(vm.readyToRestart.value, isFalse);
     });
 
@@ -259,7 +265,10 @@ void main() {
         await vm.downloadAndPrepare();
 
         await vm.restartToApply();
-        expect(vm.errorMessage.value, '更新程序文件缺失，请重新下载完整版本');
+        expect(
+          FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+          '更新程序文件缺失，请重新下载完整版本',
+        );
         expect(exitCode, isNull);
       },
     );
@@ -380,7 +389,10 @@ void main() {
 
         await vm.restartToApply();
 
-        expect(vm.errorMessage.value, '启动更新程序失败，请重试');
+        expect(
+          FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+          '启动更新程序失败，请重试',
+        );
         expect(exitCode, isNull);
       },
     );

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/feature/shell/model/feedback_report.dart';
 import 'package:foxy/shared/form/field_controller.dart';
-import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -77,28 +77,28 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.t;
     final canSubmit = _canSubmit && !_submitting;
     return FoxyDialog(
       size: DialogSize.large,
-      title: l10n.feedbackDialogTitle,
+      title: l10n.feedback.dialogTitle,
       actions: [
         FoxyButton.outline(
           enabled: !_submitting,
           onPressed: _copyFeedback,
-          child: Text(l10n.feedbackCopyButton),
+          child: Text(l10n.feedback.copyButton),
         ),
         const Spacer(),
         FoxyButton.outline(
           enabled: !_submitting,
           onPressed: () => Navigator.of(context).maybePop(),
-          child: Text(l10n.feedbackCancelButton),
+          child: Text(l10n.feedback.cancelButton),
         ),
         FoxyButton(
           enabled: canSubmit,
-          disabledTooltip: !_canSubmit ? l10n.feedbackTitleRequired : null,
+          disabledTooltip: !_canSubmit ? l10n.feedback.titleRequired : null,
           onPressed: _submitToGitHub,
-          child: Text(l10n.feedbackSubmitButton),
+          child: Text(l10n.feedback.submitButton),
         ),
       ],
       child: Column(
@@ -107,38 +107,44 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
         spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormItem(
-            label: l10n.feedbackKindLabel,
+            label: l10n.feedback.kindLabel,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FoxySegmentedControl<FeedbackKind>(
                 value: _kind,
                 options: [
                   for (final kind in FeedbackKind.values)
-                    FoxySegmentedOption(value: kind, label: kind.label),
+                    FoxySegmentedOption(
+                      value: kind,
+                      label: context.t.metadata(kind.label),
+                    ),
                 ],
                 onChanged: (value) => setState(() => _kind = value),
               ),
             ),
           ),
           FoxyFormItem(
-            label: l10n.feedbackServerOriginLabel,
+            label: l10n.feedback.serverOriginLabel,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FoxySegmentedControl<FeedbackServerOrigin>(
                 value: _serverOrigin,
                 options: [
                   for (final origin in FeedbackServerOrigin.values)
-                    FoxySegmentedOption(value: origin, label: origin.label),
+                    FoxySegmentedOption(
+                      value: origin,
+                      label: context.t.metadata(origin.label),
+                    ),
                 ],
                 onChanged: (value) => setState(() => _serverOrigin = value),
               ),
             ),
           ),
           FoxyFormItem(
-            label: l10n.feedbackTitleLabel,
+            label: l10n.feedback.titleLabel,
             child: FoxyStringInput(
               controller: _titleController,
-              placeholder: _kind.titlePlaceholder,
+              placeholder: context.t.metadata(_kind.titlePlaceholder),
               maxLength: _maxTitleLength,
               onChanged: (value) => setState(() => _title = value),
             ),
@@ -149,10 +155,12 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             spacing: FoxyTheme.spacingXs,
             children: [
               FoxyFormItem(
-                label: l10n.feedbackDescriptionLabel,
+                label: l10n.feedback.descriptionLabel,
                 child: ShadInput(
                   controller: _descriptionController,
-                  placeholder: Text(_kind.descriptionPlaceholder),
+                  placeholder: Text(
+                    context.t.metadata(_kind.descriptionPlaceholder),
+                  ),
                   minLines: 4,
                   maxLines: 6,
                   keyboardType: TextInputType.multiline,
@@ -163,7 +171,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                 child: FoxyButton.ghost(
                   size: FoxyButtonSize.sm,
                   onPressed: _fillTemplate,
-                  child: Text(l10n.feedbackFillTemplateButton),
+                  child: Text(l10n.feedback.fillTemplateButton),
                 ),
               ),
             ],
@@ -189,10 +197,10 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
   }
 
   Widget _buildDiagnosticsRow(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.t;
     final diagnostics = _diagnostics;
     return FoxyFormItem(
-      label: l10n.feedbackEnvironmentSection,
+      label: l10n.feedback.environmentSection,
       child: FoxyDialog.panel(
         context,
         readOnly: true,
@@ -206,35 +214,37 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
           spacing: FoxyTheme.spacingXs,
           children: [
             if (_loadingDiagnostics || diagnostics == null)
-              FoxyDialog.hint(context, l10n.feedbackEnvironmentLoading)
+              FoxyDialog.hint(context, l10n.feedback.environmentLoading)
             else
               Wrap(
                 spacing: FoxyTheme.spacingLg,
                 runSpacing: FoxyTheme.spacingXs,
                 children: [
                   _DiagnosticItem(
-                    label: l10n.feedbackAppLabel,
+                    label: l10n.feedback.appLabel,
                     value: '${diagnostics.appVersion}（${diagnostics.channel}）',
                   ),
                   _DiagnosticItem(
-                    label: l10n.feedbackSystemLabel,
+                    label: l10n.feedback.systemLabel,
                     value: diagnostics.operatingSystem,
                   ),
                   _DiagnosticItem(
-                    label: l10n.feedbackDatabaseLabel,
-                    value: diagnostics.databaseLabel,
+                    label: l10n.feedback.databaseLabel,
+                    value:
+                        diagnostics.databaseVersion ??
+                        l10n.metadata(diagnostics.databaseLabel),
                   ),
                   _DiagnosticItem(
-                    label: l10n.feedbackLocaleTablesLabel,
-                    value: diagnostics.localeLabel,
+                    label: l10n.feedback.localeTablesLabel,
+                    value: l10n.metadata(diagnostics.localeLabel),
                   ),
                   _DiagnosticItem(
-                    label: l10n.feedbackDbcTablesLabel,
-                    value: diagnostics.dbcStatusLabel,
+                    label: l10n.feedback.dbcTablesLabel,
+                    value: diagnostics.dbcStatus(l10n),
                   ),
                 ],
               ),
-            FoxyDialog.hint(context, l10n.feedbackEnvironmentHint),
+            FoxyDialog.hint(context, l10n.feedback.environmentHint),
           ],
         ),
       ),
@@ -242,17 +252,17 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
   }
 
   Widget _buildErrorLogRow(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.t;
     final colors = FoxyTheme.colorsOf(context);
     final diagnostics = _diagnostics;
     final hasLog = diagnostics?.hasErrorLog ?? false;
     final logLabel = _loadingDiagnostics
-        ? l10n.feedbackErrorLogChecking
+        ? l10n.feedback.errorLogChecking
         : hasLog
-        ? l10n.feedbackErrorLogIncluded(diagnostics!.errorLogLineCount)
-        : l10n.feedbackErrorLogEmpty;
+        ? l10n.feedback.errorLogIncluded(diagnostics!.errorLogLineCount)
+        : l10n.feedback.errorLogEmpty;
     return FoxyFormItem(
-      label: l10n.feedbackErrorLogSection,
+      label: l10n.feedback.errorLogSection,
       child: Align(
         alignment: Alignment.centerLeft,
         child: ShadCheckbox(
@@ -272,9 +282,10 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
     );
   }
 
-  FeedbackReport _buildReport(AppLocalizations l10n) {
+  FeedbackReport _buildReport(FoxyTexts l10n) {
     final diagnostics = _effectiveDiagnostics(l10n);
     return FeedbackReport(
+      texts: l10n,
       kind: _kind,
       serverOrigin: _serverOrigin,
       title: _title,
@@ -286,35 +297,37 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
   Future<void> _copyFeedback() async {
     if (_submitting) return;
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.t;
     setState(() => _submitting = true);
     try {
       final markdown = _buildReport(l10n).buildMarkdown(includeHeading: true);
       final copy = widget.copyToClipboard ?? _defaultCopyToClipboard;
       await copy(markdown);
       if (!mounted) return;
-      DialogUtil.instance.success(l10n.feedbackCopiedToast);
+      DialogUtil.instance.success(l10n.feedback.copiedToast);
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error(
-        l10n.feedbackCopyFailed(FoxyExceptions.message(error)),
+        l10n.feedback.copyFailed(
+          context.t.resolve(FoxyExceptions.describe(error)),
+        ),
       );
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
   }
 
-  FeedbackDiagnostics _effectiveDiagnostics(AppLocalizations l10n) =>
+  FeedbackDiagnostics _effectiveDiagnostics(FoxyTexts l10n) =>
       _diagnostics ??
       FeedbackDiagnostics(
-        appVersion: l10n.feedbackUnknownVersion,
+        appVersion: l10n.feedback.unknownVersion,
         channel: ReleaseChannel.installed.name,
-        operatingSystem: l10n.feedbackUnknownSystem,
+        operatingSystem: l10n.feedback.unknownSystem,
         localeEnabled: false,
       );
 
   void _fillTemplate() {
-    _descriptionController.text = _kind.template;
+    _descriptionController.text = context.t.metadata(_kind.template);
     _descriptionController.selection = TextSelection.collapsed(
       offset: _descriptionController.text.length,
     );
@@ -331,7 +344,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
       });
     } catch (_) {
       if (!mounted) return;
-      final l10n = AppLocalizations.of(context);
+      final l10n = context.t;
       setState(() {
         _diagnostics = _effectiveDiagnostics(l10n);
         _includeErrorLog = false;
@@ -342,7 +355,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
   Future<void> _submitToGitHub() async {
     if (!_canSubmit || _submitting) return;
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.t;
     setState(() => _submitting = true);
     try {
       final uri = _buildReport(l10n).buildGitHubIssueUri();
@@ -351,7 +364,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
       if (!mounted) return;
       if (!ok) {
         DialogUtil.instance.error(
-          l10n.feedbackOpenFailed(l10n.feedbackCopyButton),
+          l10n.feedback.openFailed(l10n.feedback.copyButton),
         );
         return;
       }
@@ -359,7 +372,9 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error(
-        l10n.feedbackOpenPageFailed(FoxyExceptions.message(error)),
+        l10n.feedback.openPageFailed(
+          context.t.resolve(FoxyExceptions.describe(error)),
+        ),
       );
     } finally {
       if (mounted) setState(() => _submitting = false);

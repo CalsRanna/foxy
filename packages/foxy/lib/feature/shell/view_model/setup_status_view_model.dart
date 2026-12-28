@@ -47,8 +47,8 @@ class SetupStatusViewModel {
   final serverSetupSkipped = signal<bool>(false);
   final iconsExtracted = signal<bool>(false);
 
-  final clientDirError = signal<String?>(null);
-  final serverDirError = signal<String?>(null);
+  final clientDirError = signal<FoxyMessage?>(null);
+  final serverDirError = signal<FoxyMessage?>(null);
 
   SetupStatusViewModel({
     ConfigUtil? configUtil,
@@ -112,10 +112,18 @@ class SetupStatusViewModel {
   /// directory at all (mirrors [saveServerDir]'s DBC check: a client
   /// directory without archives can only make icon extraction fail).
   Future<bool> saveClientDir(String path) async {
-    if (!await _validatePath(clientDirError, '客户端目录', path)) return false;
+    if (!await _validatePath(
+      clientDirError,
+      FoxyDefaults.metadataSetupStatusViewModelClientDirectory,
+      path,
+    )) {
+      return false;
+    }
     final mpq = _findMpqDir(path.trim());
     if (mpq == null) {
-      clientDirError.value = '在客户端目录中未找到 MPQ 归档(如 Data/zhCN),请确认选择的是客户端根目录';
+      clientDirError.value = FoxyTexts.metadataMessage(
+        FoxyDefaults.metadataSetupStatusViewModelNoMpqArchiveFoundInClient,
+      );
       return false;
     }
     await _configUtil.update({
@@ -134,10 +142,18 @@ class SetupStatusViewModel {
   /// DBC file directory inside it and persisting both `server_dir` and
   /// `dbc_dir`; returns false on failure and writes [serverDirError].
   Future<bool> saveServerDir(String path) async {
-    if (!await _validatePath(serverDirError, '服务端目录', path)) return false;
+    if (!await _validatePath(
+      serverDirError,
+      FoxyDefaults.metadataSetupStatusViewModelServerDirectory,
+      path,
+    )) {
+      return false;
+    }
     final dbc = await _findDbcDir(path.trim());
     if (dbc == null) {
-      serverDirError.value = '在服务端目录中未找到 DBC 文件(如 data/dbc),请确认 DBC 数据已放置';
+      serverDirError.value = FoxyTexts.metadataMessage(
+        FoxyDefaults.metadataSetupStatusViewModelNoDbcFilesEGData,
+      );
       return false;
     }
     await _configUtil.update({
@@ -166,17 +182,21 @@ class SetupStatusViewModel {
   /// Shared directory validation: non-empty and existing, writing the
   /// error through [errorSignal] on failure.
   Future<bool> _validatePath(
-    Signal<String?> errorSignal,
+    Signal<FoxyMessage?> errorSignal,
     String label,
     String path,
   ) async {
     final trimmed = path.trim();
     if (trimmed.isEmpty) {
-      errorSignal.value = '请选择$label。';
+      errorSignal.value = FoxyTexts.msg.shell.setupStatus.pleaseChoose(
+        FoxyTexts.metadataMessage(label),
+      );
       return false;
     }
     if (!await Directory(trimmed).exists()) {
-      errorSignal.value = '目录不存在：$trimmed';
+      errorSignal.value = FoxyTexts.msg.shell.setupStatus.directoryDoesNotExist(
+        trimmed,
+      );
       return false;
     }
     errorSignal.value = null;

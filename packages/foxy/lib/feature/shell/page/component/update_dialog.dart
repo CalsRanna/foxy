@@ -12,6 +12,7 @@ import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -43,7 +44,11 @@ class _ReleaseNotes extends StatelessWidget {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(FoxyTheme.spacingLg),
           child: trimmed.isEmpty
-              ? SelectionArea(child: FoxyDialog.body('（本次更新没有说明）'))
+              ? SelectionArea(
+                  child: FoxyDialog.body(
+                    context.t.shell.updateDialog.notSpecifiedInThisUpdate,
+                  ),
+                )
               : FoxyMarkdown(trimmed),
         ),
       ),
@@ -60,9 +65,14 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
   // Only a failed download needs an overlay so the user can retry underneath.
   @override
-  late final dialogError = computed(
-    () => _canRetryDownload ? _vm.errorMessage.value : null,
-  );
+  late final dialogError = computed(() {
+    final message = dialogFailure;
+    return message == null ? null : FoxyTexts.chinese.resolve(message);
+  });
+
+  @override
+  FoxyMessage? get dialogFailure =>
+      _canRetryDownload ? _vm.errorMessage.value : null;
 
   @override
   bool get showInitialDialogError => true;
@@ -89,12 +99,14 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (checking) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '检查更新',
+            title: context.t.shell.updateDialog.checkForUpdates,
             child: FoxyDialog.loadingPanel(
               context,
-              label: '正在检查更新',
+              label: context.t.shell.updateDialog.checkingForUpdates,
               detail: _currentVersion.value != null
-                  ? '当前版本 ${_currentVersion.value}'
+                  ? context.t.shell.updateDialog.currentVersion(
+                      '${_currentVersion.value}',
+                    )
                   : null,
             ),
           );
@@ -104,49 +116,64 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
           final progress = vm.downloadProgress.value ?? 0;
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '正在下载更新',
+            title: context.t.shell.updateDialog.downloadingUpdate,
             dismissible: false,
             actions: [
               FoxyButton.outline(
                 enabled: !cancelling,
                 onPressed: vm.cancelDownload,
-                child: Text(cancelling ? '正在取消' : '取消下载'),
+                child: Text(
+                  cancelling
+                      ? context.t.common.canceling
+                      : context.t.shell.updateDialog.cancelDownload,
+                ),
               ),
             ],
             child: FoxyDialog.progressPanel(
               context,
               ratio: progress,
-              label: '正在下载 Foxy ${update?.displayVersion ?? ''}',
-              detail: '下载完成后需要重启应用以完成更新',
+              label: context.t.shell.updateDialog.downloadingFoxy(
+                update?.displayVersion ?? '',
+              ),
+              detail: context
+                  .t
+                  .shell
+                  .updateDialog
+                  .rebootApplicationToCompleteUpdateAfter,
             ),
           );
         }
 
         if (error != null && !_canRetryDownload) {
-          return DialogUtil.errorDialog(context, error);
+          return DialogUtil.errorDialog(context, context.t.resolve(error));
         }
 
         if (readyToRestart) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '更新已就绪',
+            title: context.t.shell.updateDialog.updateReady,
             dismissible: !restarting,
             actions: [
               FoxyButton.outline(
                 enabled: !restarting,
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('稍后再说'),
+                child: Text(context.t.shell.updateDialog.later),
               ),
               FoxyButton(
                 enabled: !restarting,
                 onPressed: _vm.restartToApply,
-                child: Text(restarting ? '正在重启' : '立即重启'),
+                child: Text(
+                  restarting
+                      ? context.t.shell.updateDialog.restarting
+                      : context.t.shell.updateDialog.rebootImmediately,
+                ),
               ),
             ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                '新版本 ${update?.displayVersion ?? ''} 已下载并校验完毕。'
-                '点击「立即重启」将关闭 Foxy 并自动完成更新，请先保存正在编辑的内容。',
+                context.t.shell.updateDialog.theNewVersionHasBeenDownloaded(
+                  update?.displayVersion ?? '',
+                ),
               ),
             ),
           );
@@ -155,32 +182,45 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (update != null) {
           final switching = update.channel != ReleaseChannel.installed.name;
           final nightly = update.channel == ReleaseChannel.nightly.name;
-          final target = nightly ? 'Nightly' : '稳定版';
+          final target = nightly
+              ? 'Nightly'
+              : context.t.shell.updateDialog.stable;
           final versionText = nightly
               ? update.displayVersion
               : '${update.version}（${update.buildNumber}）';
           final notice = nightly
-              ? '重启后使用 foxy_nightly 库，首次使用需重新导入 DBC。'
-              : '重启后使用 foxy 库，部分测试功能可能不可用。';
+              ? context.t.shell.updateDialog.useTheFoxyNightlyLibraryAfter
+              : context.t.shell.updateDialog.useTheFoxyLibraryAfterRestart;
           return FoxyDialog(
             size: DialogSize.large,
-            title: switching ? '切换至 $target' : '发现新版本 ${update.displayVersion}',
+            title: switching
+                ? context.t.shell.updateDialog.switchTo(target)
+                : context.t.shell.updateDialog.newVersionFound(
+                    update.displayVersion,
+                  ),
             description: switching
-                ? '当前版本 ${_currentVersion.value ?? '未知'} → '
-                      '${nightly ? versionText : '$target $versionText'}\n'
-                      '$notice'
-                      '对共享世界库的改动会保留。'
-                : '当前版本 ${_currentVersion.value ?? '未知'} → '
-                      '新版本 $versionText',
+                ? context.t.shell.updateDialog.currentVersionChangesToTheShared(
+                    value: _currentVersion.value ?? context.t.common.unknown,
+                    versionText: nightly ? versionText : '$target $versionText',
+                    notice: notice,
+                  )
+                : context.t.shell.updateDialog.currentVersionValue(
+                    value: _currentVersion.value ?? context.t.common.unknown,
+                    versionText: versionText,
+                  ),
             scrollable: false,
             actions: [
               FoxyButton.outline(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('稍后再说'),
+                child: Text(context.t.shell.updateDialog.later),
               ),
               FoxyButton(
                 onPressed: _download,
-                child: Text(switching ? '下载并切换' : '下载并更新'),
+                child: Text(
+                  switching
+                      ? context.t.shell.updateDialog.downloadAndSwitch
+                      : context.t.shell.updateDialog.downloadAndUpdate,
+                ),
               ),
             ],
             child: _ReleaseNotes(notes: update.notes),
@@ -190,14 +230,18 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (upToDate) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: '已是最新版本',
+            title: context.t.shell.updateDialog.itSTheLatestVersion,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
+                child: Text(context.t.common.confirm),
               ),
             ],
-            child: SelectionArea(child: FoxyDialog.body('当前已是最新版本，无需更新。')),
+            child: SelectionArea(
+              child: FoxyDialog.body(
+                context.t.shell.updateDialog.theCurrentVersionIsTheLatest,
+              ),
+            ),
           );
         }
 
@@ -205,7 +249,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         // state was reset).
         return FoxyDialog(
           size: DialogSize.medium,
-          title: '检查更新',
+          title: context.t.shell.updateDialog.checkForUpdates,
           child: const SizedBox(height: DialogContentHeight.small),
         );
       },

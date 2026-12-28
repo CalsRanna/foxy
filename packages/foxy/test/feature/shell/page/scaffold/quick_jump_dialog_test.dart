@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -16,6 +18,79 @@ void main() {
       home: Scaffold(body: dialog),
     );
   }
+
+  testWidgets(
+    'open search hits change type labels without repeating the query',
+    (tester) async {
+      final language = ValueNotifier(FoxyTexts.chinese);
+      addTearDown(language.dispose);
+      var searches = 0;
+      await tester.pumpWidget(
+        ValueListenableBuilder(
+          valueListenable: language,
+          builder: (_, texts, child) =>
+              FoxyTextScope(texts: texts, child: child!),
+          child: buildHarness(
+            dialog: QuickJumpDialog(
+              features: const [],
+              activeMenu: RouterMenu.dashboard,
+              entitySearchDebounce: Duration.zero,
+              onSelect: (_, {parentMenu}) {},
+              onSearchEntities:
+                  (query, {types, offsetByMenu = const {}}) async {
+                    searches++;
+                    return QuickJumpEntitySearchPage(
+                      entries: [
+                        QuickJumpEntityEntry(
+                          id: 19019,
+                          menu: RouterMenu.itemTemplate,
+                          route: ItemTemplateDetailRoute(
+                            itemTemplateKey: 19019,
+                          ),
+                          typeLabel: RouterMenu.itemTemplate.title,
+                          title: '雷霆之怒',
+                          subtitle: '#19019',
+                        ),
+                      ],
+                    );
+                  },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(ShadInput), '19019');
+      await tester.pumpAndSettle();
+      expect(find.text(RouterMenu.itemTemplate.title), findsOneWidget);
+      language.value = FoxyTexts.english;
+      await tester.pumpAndSettle();
+      expect(find.text('Item template'), findsOneWidget);
+      expect(find.text('雷霆之怒'), findsOneWidget);
+      expect(find.text('Results (1)'), findsOneWidget);
+      expect(searches, 1);
+    },
+  );
+
+  testWidgets('localized list titles are searchable in quick jump', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      FoxyTextScope(
+        texts: FoxyTexts.english,
+        child: buildHarness(
+          dialog: QuickJumpDialog(
+            features: const [],
+            activeMenu: RouterMenu.dashboard,
+            onSelect: (_, {parentMenu}) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(ShadInput), 'Creature template list');
+    await tester.pumpAndSettle();
+    expect(find.text('Creature template'), findsOneWidget);
+  });
 
   group('QuickJumpDialog entity search', () {
     testWidgets('searches entities after debounce and opens detail on Enter', (

@@ -1,6 +1,8 @@
 /// Models and formatters for in-app feedback submission.
 library;
 
+import 'package:foxy_core/foxy_core.dart';
+
 /// Environment snapshot and sanitized error-log excerpt attached to feedback.
 final class FeedbackDiagnostics {
   final String appVersion;
@@ -25,46 +27,59 @@ final class FeedbackDiagnostics {
     this.errorLogLineCount = 0,
   });
 
-  String get databaseLabel => databaseVersion ?? '未连接';
+  String get databaseLabel =>
+      databaseVersion ?? FoxyDefaults.metadataFeedbackReportDisconnected;
 
-  String get dbcStatusLabel {
-    final imported = dbcImportedCount;
-    final total = dbcTotalCount;
-    if (imported == null || total == null) return '未检测';
-    return '已导入 $imported / $total';
-  }
-
+  String get dbcStatusLabel => dbcStatus(FoxyTexts.chinese);
   bool get hasErrorLog => errorLog.trim().isNotEmpty;
 
-  String get localeLabel => localeEnabled ? '已启用' : '未启用';
+  String get localeLabel => localeEnabled
+      ? FoxyDefaults.metadataFeedbackReportEnabled
+      : FoxyDefaults.metadataFeedbackReportDisabled;
+
+  String dbcStatus(FoxyTexts texts) {
+    final imported = dbcImportedCount;
+    final total = dbcTotalCount;
+    if (imported == null || total == null) {
+      return texts.metadata(FoxyDefaults.metadataFeedbackReportNotChecked);
+    }
+    return texts.feedback.report.imported(
+      imported: '$imported',
+      total: '$total',
+    );
+  }
 }
 
 /// Category of user feedback, mapped to a GitHub Issue label and prefix.
 enum FeedbackKind {
   bug(
-    label: '缺陷报告',
+    label: FoxyDefaults.metadataFeedbackReportBugLabel,
     githubLabel: 'bug',
     titlePrefix: '[Bug] ',
-    titlePlaceholder: '例：导出 MPQ 时提示文件被占用',
-    descriptionPlaceholder: '请描述操作步骤、预期结果与实际现象；如涉及具体表或记录，可附带表名或 ID。',
-    template:
-        '### 复现步骤\n1. 打开 ...\n2. 修改 ...\n3. 点击 ...\n\n### 预期结果\n\n### 实际现象\n',
+    titlePlaceholder: FoxyDefaults.metadataFeedbackReportBugTitlePlaceholder,
+    descriptionPlaceholder:
+        FoxyDefaults.metadataFeedbackReportBugDescriptionPlaceholder,
+    template: FoxyDefaults.metadataFeedbackReportBugTemplate,
   ),
   feature(
-    label: '功能建议',
+    label: FoxyDefaults.metadataFeedbackReportFeatureLabel,
     githubLabel: 'enhancement',
-    titlePrefix: '[建议] ',
-    titlePlaceholder: '例：希望能批量修改同一掉落组的掉落概率',
-    descriptionPlaceholder: '请描述使用场景、当前痛点，以及希望 Foxy 如何支持。',
-    template: '### 使用场景\n\n### 期望效果\n\n### 补充说明\n',
+    titlePrefix: FoxyDefaults.metadataFeedbackReportFeatureTitlePrefix,
+    titlePlaceholder:
+        FoxyDefaults.metadataFeedbackReportFeatureTitlePlaceholder,
+    descriptionPlaceholder:
+        FoxyDefaults.metadataFeedbackReportFeatureDescriptionPlaceholder,
+    template: FoxyDefaults.metadataFeedbackReportFeatureTemplate,
   ),
   question(
-    label: '使用疑问',
+    label: FoxyDefaults.metadataFeedbackReportQuestionLabel,
     githubLabel: 'question',
-    titlePrefix: '[咨询] ',
-    titlePlaceholder: '例：一键端里同时有 patch-zhCN-Z.MPQ 时该怎么命名',
-    descriptionPlaceholder: '请描述正在尝试完成的操作和卡住的地方。',
-    template: '### 想实现的目标\n\n### 目前已尝试的步骤\n',
+    titlePrefix: FoxyDefaults.metadataFeedbackReportQuestionTitlePrefix,
+    titlePlaceholder:
+        FoxyDefaults.metadataFeedbackReportQuestionTitlePlaceholder,
+    descriptionPlaceholder:
+        FoxyDefaults.metadataFeedbackReportQuestionDescriptionPlaceholder,
+    template: FoxyDefaults.metadataFeedbackReportQuestionTemplate,
   );
 
   final String label;
@@ -111,7 +126,9 @@ final class FeedbackReport {
   final FeedbackDiagnostics diagnostics;
   final bool includeErrorLog;
 
+  final FoxyTexts? texts;
   const FeedbackReport({
+    this.texts,
     required this.kind,
     required this.serverOrigin,
     required this.title,
@@ -119,13 +136,14 @@ final class FeedbackReport {
     required this.diagnostics,
     required this.includeErrorLog,
   });
-
   String get formattedTitle {
     final trimmed = title.trim();
     if (trimmed.isEmpty) return '';
     if (trimmed.startsWith('[')) return trimmed;
-    return '${kind.titlePrefix}$trimmed';
+    return '${_texts.metadata(kind.titlePrefix)}$trimmed';
   }
+
+  FoxyTexts get _texts => texts ?? FoxyTexts.chinese;
 
   /// Builds a GitHub new-issue URL with title, label, and body prefilled.
   ///
@@ -157,6 +175,7 @@ final class FeedbackReport {
     // Extreme fallback: user wrote a very long description; keep environment
     // intact and trim description to fit URL limit.
     final withoutLog = FeedbackReport(
+      texts: texts,
       kind: kind,
       serverOrigin: serverOrigin,
       title: title,
@@ -173,6 +192,7 @@ final class FeedbackReport {
         : description.trim();
     return encodeWith(
       FeedbackReport(
+        texts: texts,
         kind: kind,
         serverOrigin: serverOrigin,
         title: title,
@@ -188,8 +208,10 @@ final class FeedbackReport {
     final desc = description.trim();
     final sections = <String>[
       if (includeHeading && formattedTitle.isNotEmpty) '# $formattedTitle',
-      '### 反馈类型\n${kind.label}',
-      '### 详细描述\n${desc.isEmpty ? '（未填写）' : desc}',
+      _texts.feedback.report.typeOfFeedback(_texts.metadata(kind.label)),
+      _texts.feedback.report.detailedDescription(
+        desc.isEmpty ? _texts.feedback.report.empty : desc,
+      ),
       _buildEnvironmentSection(),
     ];
 
@@ -199,20 +221,24 @@ final class FeedbackReport {
         maxChars: maxLogChars ?? defaultMaxLogChars,
       );
       if (log.isNotEmpty) {
-        sections.add('### 错误日志（data/error.log）\n```text\n$log\n```');
+        sections.add(_texts.feedback.report.buildMarkdown(log));
       }
     }
     return sections.join('\n\n');
   }
 
   String _buildEnvironmentSection() {
-    return '### 环境信息\n'
-        '- Foxy 版本：${diagnostics.appVersion}（${diagnostics.channel}）\n'
-        '- 操作系统：${diagnostics.operatingSystem}\n'
-        '- 服务端来源：${serverOrigin.reportText}\n'
-        '- 数据库：${diagnostics.databaseLabel}\n'
-        '- 独立本地化表：${diagnostics.localeLabel}\n'
-        '- DBC 状态：${diagnostics.dbcStatusLabel}';
+    return _texts.feedback.report.buildEnvironmentSection(
+      appVersion: diagnostics.appVersion,
+      channel: diagnostics.channel,
+      operatingSystem: diagnostics.operatingSystem,
+      reportText: _texts.metadata(serverOrigin.reportText),
+      databaseLabel:
+          diagnostics.databaseVersion ??
+          _texts.metadata(diagnostics.databaseLabel),
+      localeLabel: _texts.metadata(diagnostics.localeLabel),
+      dbcStatusLabel: diagnostics.dbcStatus(_texts),
+    );
   }
 
   /// Replaces local directory prefixes and common secret values, then extracts
@@ -293,10 +319,22 @@ final class FeedbackReport {
 
 /// How the user's AzerothCore server was obtained or deployed.
 enum FeedbackServerOrigin {
-  oneClick(label: '一键端', reportText: 'AzerothCore 一键端'),
-  sourceBuild(label: '自行编译', reportText: '官方源码自行编译（AzerothCore）'),
-  docker(label: 'Docker', reportText: 'Docker 本地环境'),
-  other(label: '其他', reportText: '其他 / 不确定');
+  oneClick(
+    label: FoxyDefaults.metadataFeedbackReportOneClickLabel,
+    reportText: FoxyDefaults.metadataFeedbackReportOneClickReportText,
+  ),
+  sourceBuild(
+    label: FoxyDefaults.metadataFeedbackReportSourceBuildLabel,
+    reportText: FoxyDefaults.metadataFeedbackReportSourceBuildReportText,
+  ),
+  docker(
+    label: 'Docker',
+    reportText: FoxyDefaults.metadataFeedbackReportDockerReportText,
+  ),
+  other(
+    label: FoxyDefaults.metadataFeedbackReportOtherLabel,
+    reportText: FoxyDefaults.metadataFeedbackReportOtherReportText,
+  );
 
   final String label;
   final String reportText;

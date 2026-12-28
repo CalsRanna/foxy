@@ -181,12 +181,13 @@ void main() {
           laconic: Laconic(driver),
           eventBus: bus,
         );
-        await useCase.execute(activity);
+        await useCase.execute(activity, texts: FoxyTexts.english);
 
         expect(driver.commitCount, 1);
         expect(driver.writes.single.sql, startsWith('insert into `game_tele`'));
         expect(driver.writes.single.params, [5, 'Stormwind', 0]);
         expect(published.single.actionType, ActivityActionType.create);
+        expect(published.single.entityName, 'Undo #50 Stormwind');
       },
     );
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
@@ -86,7 +87,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                       spacing: FoxyTheme.spacingXs,
                       children: [
                         Text(
-                          '欢迎使用 Foxy',
+                          context.t.shell.bootstrapSimulatorForm.welcomeToFoxy,
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeTitle,
                             fontWeight: FoxyTheme.fontWeightSemibold,
@@ -94,7 +95,11 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                           ),
                         ),
                         Text(
-                          '连接到 AzerothCore MySQL 数据库',
+                          context
+                              .t
+                              .shell
+                              .bootstrapSimulatorForm
+                              .connectToAzerothcoreMysqlDatabase,
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeSmall,
                             color: colors.mutedForeground,
@@ -115,7 +120,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                     children: [
                       Expanded(
                         child: _BootstrapField(
-                          label: '主机地址',
+                          label: context.t.shell.bootstrapSimulatorForm.host,
                           child: FoxyStringInput(
                             controller: widget.hostController,
                             focusNode: _hostFocusNode,
@@ -128,7 +133,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                       SizedBox(
                         width: 112,
                         child: _BootstrapField(
-                          label: '端口',
+                          label: context.t.shell.bootstrapSimulatorForm.port,
                           child: FoxyStringInput(
                             controller: widget.portController,
                             focusNode: _portFocusNode,
@@ -142,7 +147,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                     ],
                   ),
                   _BootstrapField(
-                    label: '世界数据库',
+                    label: context.t.shell.bootstrapSimulatorForm.worldDatabase,
                     child: FoxyStringInput(
                       controller: widget.databaseController,
                       focusNode: _databaseFocusNode,
@@ -152,7 +157,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                     ),
                   ),
                   _BootstrapField(
-                    label: '用户名',
+                    label: context.t.shell.bootstrapSimulatorForm.username,
                     child: FoxyStringInput(
                       controller: widget.usernameController,
                       focusNode: _usernameFocusNode,
@@ -162,11 +167,15 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                     ),
                   ),
                   _BootstrapField(
-                    label: '密码',
+                    label: context.t.shell.bootstrapSimulatorForm.password,
                     child: FoxyStringInput(
                       controller: widget.passwordController,
                       focusNode: _passwordFocusNode,
-                      placeholder: '输入数据库密码',
+                      placeholder: context
+                          .t
+                          .shell
+                          .bootstrapSimulatorForm
+                          .enterDatabasePassword,
                       obscureText: _obscurePassword,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => widget.onConnect?.call(),
@@ -175,7 +184,17 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                             ? HugeIcons.strokeRoundedEye
                             : HugeIcons.strokeRoundedEyeOff,
                         size: FoxyIconButtonSize.xs,
-                        semanticLabel: _obscurePassword ? '显示密码' : '隐藏密码',
+                        semanticLabel: _obscurePassword
+                            ? context
+                                  .t
+                                  .shell
+                                  .bootstrapSimulatorForm
+                                  .showPassword
+                            : context
+                                  .t
+                                  .shell
+                                  .bootstrapSimulatorForm
+                                  .hidePassword,
                         foregroundColor: colors.mutedForeground,
                         onPressed: _togglePasswordVisibility,
                       ),
@@ -187,7 +206,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                 width: double.infinity,
                 enabled: widget.onConnect != null,
                 onPressed: widget.onConnect,
-                child: const Text('连接数据库'),
+                child: Text(context.t.shell.bootstrapSimulatorForm.connect),
               ),
             ],
           ),

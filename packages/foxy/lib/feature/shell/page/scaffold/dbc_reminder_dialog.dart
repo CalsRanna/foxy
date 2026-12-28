@@ -4,6 +4,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
@@ -20,16 +21,18 @@ class DbcReminderDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final shown = result.missingTables.take(5).join('\n');
     final suffix = result.missingTables.length > 5
-        ? '\n等 ${result.missingTables.length} 张表'
+        ? context.t.shell.dbcReminderDialog.waitTable(
+            '${result.missingTables.length}',
+          )
         : '';
     return FoxyDialog(
       size: DialogSize.medium,
-      title: '发现未导入的 DBC 数据',
-      description: '请前往「设置 → 数据工具」导入最新的 DBC 文件。',
+      title: context.t.shell.dbcReminderDialog.unimportedDbcDataFound,
+      description: context.t.shell.dbcReminderDialog.goToSetupDataToolTo,
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('稍后提醒'),
+          child: Text(context.t.shell.dbcReminderDialog.remindMeLater),
         ),
         FoxyButton(
           onPressed: () {
@@ -38,7 +41,7 @@ class DbcReminderDialog extends StatelessWidget {
               SettingSection.data,
             );
           },
-          child: const Text('前往导入'),
+          child: Text(context.t.shell.dbcReminderDialog.goToImport),
         ),
       ],
       child: SelectionArea(
@@ -48,8 +51,9 @@ class DbcReminderDialog extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyDialog.body(
-              '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'
-              '相关模块可能无法正常使用。',
+              context.t.shell.dbcReminderDialog.theDbcTableHasNotBeen(
+                '${result.missingTables.length}',
+              ),
             ),
             Text(
               shown + suffix,

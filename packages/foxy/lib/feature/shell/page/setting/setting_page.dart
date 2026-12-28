@@ -16,6 +16,7 @@ import 'package:foxy/feature/shell/page/component/directory_setting_row.dart';
 import 'package:foxy/feature/shell/page/component/feedback_dialog.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
+import 'package:foxy/feature/shell/page/setting/language_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_case.dart';
@@ -26,6 +27,7 @@ import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -93,14 +95,14 @@ class _SettingPageState extends State<SettingPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: FoxyTheme.spacingXs,
                 children: [
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(
                       FoxyTheme.spacingMd,
                       FoxyTheme.spacingXs,
                       FoxyTheme.spacingMd,
                       FoxyTheme.spacingMd,
                     ),
-                    child: FoxyHeader('设置'),
+                    child: FoxyHeader(context.t.shell.setting.settings),
                   ),
                   ...SettingSection.values.map(_buildSectionButton),
                 ],
@@ -126,7 +128,7 @@ class _SettingPageState extends State<SettingPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: FoxyTheme.spacingLg,
                   children: [
-                    FoxyHeader(_section.label),
+                    FoxyHeader(context.t.metadata(_section.label)),
                     switch (_section) {
                       SettingSection.environment => _buildEnvironmentSection(),
                       SettingSection.data => _buildDataSection(),
@@ -170,8 +172,9 @@ class _SettingPageState extends State<SettingPage> {
       children: [
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: SettingEntry.themeMode.title,
-            description: '选择界面深浅外观，或跟随系统设置自动切换。',
+            title: context.t.metadata(SettingEntry.themeMode.title),
+            description:
+                context.t.shell.setting.buildAppearanceSectionDescription,
             trailing: SettingThemeModeSelector(
               value: stateViewModel.themeMode.value,
               enabled: !_savingThemeMode,
@@ -181,8 +184,9 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: SettingEntry.themePreset.title,
-            description: '选择艾泽拉斯风格配色主题，与明暗模式自由组合并立即生效。',
+            title: context.t.metadata(SettingEntry.themePreset.title),
+            description:
+                context.t.shell.setting.buildAppearanceSectionDescription2,
             content: SettingThemePresetSelector(
               value: stateViewModel.themePreset.value,
               enabled: !_savingThemePreset,
@@ -196,11 +200,13 @@ class _SettingPageState extends State<SettingPage> {
             final label = FontFamilyPickerDialog.labelFor(
               stateViewModel.fontFamily.value,
               _systemFonts,
+              texts: context.t,
               loading: _loadingFonts || _fontsLoadFailed,
             );
             return SettingItem(
-              title: SettingEntry.fontFamily.title,
-              description: '搜索并切换为本机已安装字体，选择后立即生效。',
+              title: context.t.metadata(SettingEntry.fontFamily.title),
+              description:
+                  context.t.shell.setting.buildAppearanceSectionDescription3,
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 spacing: FoxyTheme.spacingSm,
@@ -221,12 +227,27 @@ class _SettingPageState extends State<SettingPage> {
                     size: FoxyButtonSize.sm,
                     enabled: !_savingFontFamily,
                     onPressed: _showFontFamilyPicker,
-                    child: const Text('选择'),
+                    child: Text(context.t.common.select),
                   ),
                 ],
               ),
             );
           },
+        ),
+        SettingItem(
+          title: context.t.language.title,
+          description: context.t.language.description,
+          trailing: FoxyButton.outline(
+            size: FoxyButtonSize.sm,
+            onPressed: () => DialogUtil.show<void>(
+              context: context,
+              builder: (_) => LanguageDialog(
+                model: stateViewModel.language,
+                config: GetIt.instance.get<ConfigUtil>(),
+              ),
+            ),
+            child: Text(context.t.language.manage),
+          ),
         ),
       ],
     );
@@ -237,23 +258,31 @@ class _SettingPageState extends State<SettingPage> {
       builder: (_) {
         final config = databaseSession.config;
         final summary = config == null
-            ? '尚未连接数据库'
+            ? context.t.shell.setting.noDatabaseConnection
             : '${config.username}@${config.host}:${config.port} / ${config.database}'
                   '${config.useSsl ? ' · SSL' : ''}';
         return SettingGroup(
-          title: '数据库',
+          title: context.t.shell.setting.database,
           children: [
             SettingItem(
-              title: SettingEntry.databaseConnection.title,
+              title: context.t.metadata(SettingEntry.databaseConnection.title),
               description: summary,
               trailing: FoxyButton.outline(
                 size: FoxyButtonSize.sm,
                 enabled: databaseSession.canDisconnect && !_disconnecting,
                 disabledTooltip: !databaseSession.canDisconnect
-                    ? '有正在进行的同步任务，请等待完成后再退出连接'
+                    ? context
+                          .t
+                          .shell
+                          .setting
+                          .buildDatabaseSectionDisabledTooltip
                     : null,
                 onPressed: _disconnectDatabase,
-                child: Text(SettingEntry.databaseConnection.actionLabel),
+                child: Text(
+                  context.t.metadata(
+                    SettingEntry.databaseConnection.actionLabel,
+                  ),
+                ),
               ),
             ),
           ],
@@ -271,66 +300,89 @@ class _SettingPageState extends State<SettingPage> {
           spacing: FoxyTheme.spacingLg,
           children: [
             SettingGroup(
-              title: '快捷导出',
+              title: context.t.shell.setting.quickExport,
               children: [
                 SettingItem(
-                  title: SettingEntry.combinedExport.title,
-                  description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
+                  title: context.t.metadata(SettingEntry.combinedExport.title),
+                  description:
+                      context.t.shell.setting.buildDataSectionDescription,
                   trailing: FoxyButton(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
-                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
+                    disabledTooltip: busy
+                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        : null,
                     onPressed: _showCombinedExportDialog,
-                    child: Text(SettingEntry.combinedExport.actionLabel),
+                    child: Text(
+                      context.t.metadata(
+                        SettingEntry.combinedExport.actionLabel,
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
             SettingGroup(
-              title: '单独导入或导出',
+              title: context.t.shell.setting.individualImportsAndExports,
               children: [
                 SettingItem(
-                  title: SettingEntry.dbcImport.title,
-                  description: '从服务端目录读取 DBC 文件，覆盖 Foxy 数据库中的对应表。',
+                  title: context.t.metadata(SettingEntry.dbcImport.title),
+                  description:
+                      context.t.shell.setting.buildDataSectionDescription2,
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
-                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
+                    disabledTooltip: busy
+                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        : null,
                     onPressed: _showImportDialog,
-                    child: Text(SettingEntry.dbcImport.actionLabel),
+                    child: Text(
+                      context.t.metadata(SettingEntry.dbcImport.actionLabel),
+                    ),
                   ),
                 ),
                 SettingItem(
-                  title: SettingEntry.dbcExport.title,
-                  description: '将选中的数据库表导出到服务端 DBC 目录。',
+                  title: context.t.metadata(SettingEntry.dbcExport.title),
+                  description:
+                      context.t.shell.setting.buildDataSectionDescription3,
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
-                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
+                    disabledTooltip: busy
+                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        : null,
                     onPressed: _showExportDialog,
-                    child: Text(SettingEntry.dbcExport.actionLabel),
+                    child: Text(
+                      context.t.metadata(SettingEntry.dbcExport.actionLabel),
+                    ),
                   ),
                 ),
                 SettingItem(
-                  title: SettingEntry.mpqExport.title,
-                  description: '将选中的 DBC 表打包到客户端 MPQ 归档目录。',
+                  title: context.t.metadata(SettingEntry.mpqExport.title),
+                  description:
+                      context.t.shell.setting.buildDataSectionDescription4,
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
-                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
+                    disabledTooltip: busy
+                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        : null,
                     onPressed: _showMpqExportDialog,
-                    child: Text(SettingEntry.mpqExport.actionLabel),
+                    child: Text(
+                      context.t.metadata(SettingEntry.mpqExport.actionLabel),
+                    ),
                   ),
                 ),
               ],
             ),
             SettingGroup(
-              title: '导入提醒',
+              title: context.t.shell.setting.importReminders,
               children: [
                 SignalBuilder(
                   builder: (_) => SettingItem(
-                    title: SettingEntry.dbcReminder.title,
-                    description: '启动时如检测到从未导入的 DBC 表，弹出提醒。',
+                    title: context.t.metadata(SettingEntry.dbcReminder.title),
+                    description:
+                        context.t.shell.setting.buildDataSectionDescription5,
                     trailing: ShadSwitch(
                       value: stateViewModel.dbcReminderEnabled.value,
                       enabled: !_savingDbcReminder,
@@ -354,7 +406,7 @@ class _SettingPageState extends State<SettingPage> {
       children: [
         _buildDatabaseSection(),
         SettingGroup(
-          title: DirectoryConfigTarget.groupLabel,
+          title: context.t.metadata(DirectoryConfigTarget.groupLabel),
           children: [
             DirectorySettingRow(
               vm: setupViewModel,
@@ -373,19 +425,21 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildIconSection() {
     return SignalBuilder(
       builder: (_) => SettingGroup(
-        title: '游戏图标',
+        title: context.t.shell.setting.gameIcons,
         children: [
           SettingItem(
-            title: SettingEntry.iconExtract.title,
-            description: '从客户端 MPQ 归档提取图标，用于游戏数据列表。',
+            title: context.t.metadata(SettingEntry.iconExtract.title),
+            description: context.t.shell.setting.buildIconSectionDescription,
             trailing: FoxyButton.outline(
               size: FoxyButtonSize.sm,
               enabled: !dataSync.iconExtract.isRunning,
               disabledTooltip: dataSync.iconExtract.isRunning
-                  ? '正在提取游戏图标'
+                  ? context.t.shell.setting.extractingGameIcons
                   : null,
               onPressed: _showIconExtractDialog,
-              child: Text(SettingEntry.iconExtract.actionLabel),
+              child: Text(
+                context.t.metadata(SettingEntry.iconExtract.actionLabel),
+              ),
             ),
           ),
         ],
@@ -399,16 +453,20 @@ class _SettingPageState extends State<SettingPage> {
       spacing: FoxyTheme.spacingLg,
       children: [
         SettingGroup(
-          title: '数据编辑',
+          title: context.t.shell.setting.dataEditing,
           children: [
             SignalBuilder(
               builder: (_) {
                 final hasLocaleTables = stateViewModel.hasLocaleTables.value;
                 return SettingItem(
-                  title: SettingEntry.localeTables.title,
+                  title: context.t.metadata(SettingEntry.localeTables.title),
                   description: hasLocaleTables
-                      ? '优先显示本地化表中的文本，下次查询生效。'
-                      : '当前数据库未检测到本地化表。',
+                      ? context
+                            .t
+                            .shell
+                            .setting
+                            .buildPreferencesSectionDescription
+                      : context.t.shell.setting.noLocaleTablesWereFoundIn,
                   trailing: ShadSwitch(
                     value: stateViewModel.localeEnabled.value,
                     enabled: hasLocaleTables && !_savingLocale,
@@ -420,16 +478,19 @@ class _SettingPageState extends State<SettingPage> {
           ],
         ),
         SettingGroup(
-          title: '博学者助手',
+          title: context.t.shell.setting.lorekeeper,
           children: [
             SettingItem(
-              title: SettingEntry.aiModel.title,
-              description: '设置模型服务商的 Base URL、模型名称和 API Key。',
+              title: context.t.metadata(SettingEntry.aiModel.title),
+              description:
+                  context.t.shell.setting.buildPreferencesSectionDescription2,
               trailing: FoxyButton.outline(
                 size: FoxyButtonSize.sm,
                 enabled: !_editingAgentProvider,
                 onPressed: _showAgentProviderDialog,
-                child: Text(SettingEntry.aiModel.actionLabel),
+                child: Text(
+                  context.t.metadata(SettingEntry.aiModel.actionLabel),
+                ),
               ),
             ),
           ],
@@ -440,7 +501,7 @@ class _SettingPageState extends State<SettingPage> {
 
   Widget _buildSectionButton(SettingSection section) {
     return _SettingSectionTile(
-      label: section.label,
+      label: context.t.metadata(section.label),
       selected: section == _section,
       onTap: () {
         setState(() => _section = section);
@@ -458,8 +519,10 @@ class _SettingPageState extends State<SettingPage> {
           builder: (_) {
             final version = updateViewModel.currentVersion.value;
             return SettingItem(
-              title: SettingEntry.appUpdates.title,
-              description: version == null ? '应用更新' : '当前版本 $version',
+              title: context.t.metadata(SettingEntry.appUpdates.title),
+              description: version == null
+                  ? context.t.shell.setting.updates
+                  : context.t.shell.setting.currentVersion(version),
               trailing: FoxyButton.outline(
                 size: FoxyButtonSize.sm,
                 enabled:
@@ -468,15 +531,17 @@ class _SettingPageState extends State<SettingPage> {
                   updateViewModel.checkManually();
                   _showUpdateDialog();
                 },
-                child: Text(SettingEntry.appUpdates.actionLabel),
+                child: Text(
+                  context.t.metadata(SettingEntry.appUpdates.actionLabel),
+                ),
               ),
             );
           },
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: SettingEntry.updateChannel.title,
-            description: '下次检查更新时使用所选渠道。两个渠道的 DBC、收藏和活动日志独立保存，世界库仍共享。',
+            title: context.t.metadata(SettingEntry.updateChannel.title),
+            description: context.t.shell.setting.buildUpdateSectionDescription,
             trailing: FoxySegmentedControl<ReleaseChannel>(
               value: stateViewModel.updateChannel.value,
               enabled:
@@ -484,8 +549,11 @@ class _SettingPageState extends State<SettingPage> {
                   !updateViewModel.checking.value &&
                   updateViewModel.downloadProgress.value == null &&
                   !updateViewModel.restarting.value,
-              options: const [
-                FoxySegmentedOption(value: ReleaseChannel.stable, label: '稳定版'),
+              options: [
+                FoxySegmentedOption(
+                  value: ReleaseChannel.stable,
+                  label: context.t.shell.setting.stable,
+                ),
                 FoxySegmentedOption(
                   value: ReleaseChannel.nightly,
                   label: 'Nightly',
@@ -497,8 +565,8 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: SettingEntry.autoUpdateCheck.title,
-            description: '启动后在后台静默检查新版本，每 24 小时最多一次；关闭后仍可手动检查更新。',
+            title: context.t.metadata(SettingEntry.autoUpdateCheck.title),
+            description: context.t.shell.setting.buildUpdateSectionDescription2,
             trailing: ShadSwitch(
               value: stateViewModel.autoUpdateCheckEnabled.value,
               enabled: !_savingAutoUpdateCheck,
@@ -507,17 +575,17 @@ class _SettingPageState extends State<SettingPage> {
           ),
         ),
         SettingItem(
-          title: SettingEntry.feedback.title,
-          description: '提交缺陷报告或功能建议，自动附带环境诊断信息与错误日志。',
+          title: context.t.metadata(SettingEntry.feedback.title),
+          description: context.t.shell.setting.buildUpdateSectionDescription3,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _showFeedbackDialog,
-            child: Text(SettingEntry.feedback.actionLabel),
+            child: Text(context.t.metadata(SettingEntry.feedback.actionLabel)),
           ),
         ),
         SettingItem(
-          title: SettingEntry.changelog.title,
-          description: '在 GitHub 查看各版本的发布说明与变更记录。',
+          title: context.t.metadata(SettingEntry.changelog.title),
+          description: context.t.shell.setting.buildUpdateSectionDescription4,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _openChangelog,
@@ -525,12 +593,12 @@ class _SettingPageState extends State<SettingPage> {
               HugeIcons.strokeRoundedExternalLink,
               size: FoxyTheme.iconSizeSm,
             ),
-            child: Text(SettingEntry.changelog.actionLabel),
+            child: Text(context.t.metadata(SettingEntry.changelog.actionLabel)),
           ),
         ),
         SettingItem(
-          title: SettingEntry.projectPage.title,
-          description: '在 GitHub 查看项目文档、源码和问题反馈。',
+          title: context.t.metadata(SettingEntry.projectPage.title),
+          description: context.t.shell.setting.buildUpdateSectionDescription5,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _openProjectPage,
@@ -538,7 +606,9 @@ class _SettingPageState extends State<SettingPage> {
               HugeIcons.strokeRoundedExternalLink,
               size: FoxyTheme.iconSizeSm,
             ),
-            child: Text(SettingEntry.projectPage.actionLabel),
+            child: Text(
+              context.t.metadata(SettingEntry.projectPage.actionLabel),
+            ),
           ),
         ),
       ],
@@ -549,9 +619,9 @@ class _SettingPageState extends State<SettingPage> {
     if (_disconnecting) return;
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
-      title: '退出当前连接',
-      description: '退出后将关闭当前数据库连接并返回连接页面，以便切换其他数据库。',
-      confirmText: '退出连接',
+      title: context.t.shell.setting.quitTheCurrentConnection,
+      description: context.t.shell.setting.disconnectDatabaseDescription,
+      confirmText: context.t.shell.setting.disconnect,
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -566,7 +636,11 @@ class _SettingPageState extends State<SettingPage> {
       await AutoRouter.of(context).root.replaceAll([const BootstrapRoute()]);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('退出连接失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.exitingConnectionFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _disconnecting = false);
     }
@@ -618,7 +692,7 @@ class _SettingPageState extends State<SettingPage> {
             ? 'https://github.com/CalsRanna/foxy/releases/tag/nightly'
             : 'https://github.com/CalsRanna/foxy/releases',
       ),
-      '无法打开更新日志',
+      context.t.shell.setting.couldNotOpenUpdateLog,
     );
   }
 
@@ -632,7 +706,7 @@ class _SettingPageState extends State<SettingPage> {
   Future<void> _openProjectPage() {
     return _openExternalUrl(
       Uri.parse('https://github.com/CalsRanna/foxy'),
-      '无法打开项目主页',
+      context.t.shell.setting.openHomepageFailed,
     );
   }
 
@@ -648,7 +722,11 @@ class _SettingPageState extends State<SettingPage> {
     } catch (error) {
       stateViewModel.setAutoUpdateCheckEnabled(previous);
       if (!mounted) return;
-      DialogUtil.instance.error('保存更新设置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.saveUpdateSettingsFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingAutoUpdateCheck = false);
     }
@@ -666,7 +744,11 @@ class _SettingPageState extends State<SettingPage> {
     } catch (error) {
       stateViewModel.setDbcReminderEnabled(previous);
       if (!mounted) return;
-      DialogUtil.instance.error('保存提醒设置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.saveReminderFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingDbcReminder = false);
     }
@@ -685,7 +767,11 @@ class _SettingPageState extends State<SettingPage> {
     } catch (error) {
       stateViewModel.setFontFamily(previous);
       if (!mounted) return;
-      DialogUtil.instance.error('保存字体设置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.savingFontSettingsFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingFontFamily = false);
     }
@@ -703,7 +789,11 @@ class _SettingPageState extends State<SettingPage> {
       );
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('保存本地化设置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.saveLocaleSettingsFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingLocale = false);
     }
@@ -721,7 +811,11 @@ class _SettingPageState extends State<SettingPage> {
     } catch (error) {
       stateViewModel.setThemeMode(previous);
       if (!mounted) return;
-      DialogUtil.instance.error('保存主题设置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.savingThemeSettingsFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingThemeMode = false);
     }
@@ -739,7 +833,11 @@ class _SettingPageState extends State<SettingPage> {
     } catch (error) {
       stateViewModel.setThemePreset(previous);
       if (!mounted) return;
-      DialogUtil.instance.error('保存配色设置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.failedToSaveColourSettings(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingThemePreset = false);
     }
@@ -752,16 +850,15 @@ class _SettingPageState extends State<SettingPage> {
       return;
     }
     final nightly = channel == ReleaseChannel.nightly;
-    final label = nightly ? 'Nightly' : '稳定版';
+    final label = nightly ? 'Nightly' : context.t.shell.setting.stable;
     final warning = nightly && ReleaseChannel.installed != channel
-        ? '\n\nNightly 可能不稳定。首次连接会初始化独立的 foxy_nightly 数据库，需重新导入 DBC。'
-              '对同一世界库的编辑会影响稳定版，请先备份数据。'
+        ? context.t.shell.setting.setUpdateChannel
         : '';
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
-      title: '将更新渠道切换为「$label」？',
-      description: '仅在本地保存选择，不会立即检查更新或更改当前版本。$warning',
-      confirmText: '保存',
+      title: context.t.shell.setting.switchingTheUpdatedChannelTo(label),
+      description: context.t.shell.setting.setUpdateChannelDescription(warning),
+      confirmText: context.t.common.save,
     );
     if (!confirmed || !mounted) return;
 
@@ -773,7 +870,11 @@ class _SettingPageState extends State<SettingPage> {
       stateViewModel.updateChannel.value = channel;
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('保存更新渠道失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.saveUpdateChannelFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _savingUpdateChannel = false);
     }
@@ -791,10 +892,16 @@ class _SettingPageState extends State<SettingPage> {
       if (config == null || !mounted) return;
       await agentProviderState.save(config);
       if (!mounted) return;
-      DialogUtil.instance.success('模型服务商配置已保存');
+      DialogUtil.instance.successMessage(
+        FoxyTexts.msg.shell.setting.modelServerConfigurationSaved,
+      );
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('模型服务商配置失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.setting.modelServerConfigurationFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _editingAgentProvider = false);
     }
@@ -849,9 +956,9 @@ class _SettingPageState extends State<SettingPage> {
   Future<void> _showIconExtractDialog() async {
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
-      title: '提取游戏图标',
-      description: '将从客户端 MPQ 归档提取图标并缓存到应用数据目录，已存在的图标会被跳过。',
-      confirmText: '开始提取',
+      title: context.t.shell.setting.extractGameIcons,
+      description: context.t.shell.setting.showIconExtractDialogDescription,
+      confirmText: context.t.shell.setting.startExtraction,
     );
     if (!confirmed || !mounted || dataSync.iconExtract.isRunning) return;
     DialogUtil.show(
@@ -864,9 +971,9 @@ class _SettingPageState extends State<SettingPage> {
   Future<void> _showImportDialog() async {
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
-      title: '导入 DBC 文件',
-      description: '将从服务端目录读取 DBC 文件，并覆盖 Foxy 数据库中的对应表，此操作无法撤销。',
-      confirmText: '开始导入',
+      title: context.t.shell.setting.importDbcFiles,
+      description: context.t.shell.setting.showImportDialogDescription,
+      confirmText: context.t.shell.setting.startImport,
       destructive: true,
     );
     if (!confirmed || !mounted || dataSync.dbcImport.isRunning) return;

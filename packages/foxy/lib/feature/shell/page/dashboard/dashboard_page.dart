@@ -13,6 +13,7 @@ import 'package:foxy/feature/shell/page/dashboard/component/welcome.dart';
 import 'package:foxy/feature/shell/view_model/dashboard_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -39,7 +40,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: FoxyTheme.spacingLg,
         children: [
-          const FoxyHeader('工作台'),
+          FoxyHeader(context.t.shell.dashboard.dashboard),
           SignalBuilder(
             builder: (context) => Welcome(
               activityLogCount: viewModel.activityCount.value,
@@ -132,7 +133,11 @@ class _DashboardPageRoute extends State<DashboardPage> {
       await viewModel.initSignals();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('加载仪表板数据失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.dashboard.failedToLoadDashboardData(
+          FoxyExceptions.describe(error),
+        ),
+      );
     }
     _checkForUpdate();
   }

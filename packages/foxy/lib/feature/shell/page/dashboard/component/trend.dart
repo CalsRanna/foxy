@@ -3,6 +3,7 @@ import 'package:foxy/feature/activity_log/page/activity_log_detail.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_presentation.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -18,8 +19,8 @@ class Trend extends StatelessWidget {
     final colors = FoxyTheme.colorsOf(context);
 
     if (loading && activities.isEmpty) {
-      return const DashboardCard(
-        title: Text('动态'),
+      return DashboardCard(
+        title: Text(context.t.shell.trend.developments),
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingLg,
@@ -32,7 +33,7 @@ class Trend extends StatelessWidget {
 
     if (activities.isEmpty) {
       return DashboardCard(
-        title: const Text('动态'),
+        title: Text(context.t.shell.trend.developments),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingLg,
@@ -51,7 +52,7 @@ class Trend extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '暂无动态',
+                  context.t.shell.trend.noActivity,
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeBody,
                     fontWeight: FoxyTheme.fontWeightMedium,
@@ -59,7 +60,7 @@ class Trend extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '编辑、复制或删除数据后的变更记录将显示在这里',
+                  context.t.shell.trend.theRecordsOfChangesThatEdit,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,
@@ -84,7 +85,7 @@ class Trend extends StatelessWidget {
     }
 
     return DashboardCard(
-      title: const Text('动态'),
+      title: Text(context.t.shell.trend.developments),
       child: Column(children: children),
     );
   }
@@ -115,8 +116,8 @@ class _TrendItemState extends State<_TrendItem> {
 
     final changes = activity.details?.fieldCount ?? 0;
     final summary = [
-      '${activity.actionType.label} ${activity.entityName}',
-      if (changes > 0) '$changes 个字段',
+      '${context.t.metadata(activity.actionType.label)} ${activity.entityName}',
+      if (changes > 0) context.t.shell.trend.fields('$changes'),
     ].join(' · ');
 
     final hoverBg = colors.accent.withValues(alpha: FoxyTheme.alphaStrong);
@@ -206,7 +207,10 @@ class _TrendItemState extends State<_TrendItem> {
                     ),
                   ),
                   Text(
-                    ActivityLogPresentation.timeAgo(activity.createdAt),
+                    ActivityLogPresentation.timeAgo(
+                      activity.createdAt,
+                      texts: context.t,
+                    ),
                     style: TextStyle(
                       color: colors.mutedForeground,
                       fontSize: FoxyTheme.fontSizeSmall,

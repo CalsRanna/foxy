@@ -281,7 +281,7 @@ void main() {
     await tester.pump();
     expect(find.text('正在检查更新'), findsOneWidget);
 
-    vm.errorMessage.value = error;
+    vm.errorMessage.value = FoxyTexts.msg.errors.detail(error);
     vm.checking.value = false;
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
@@ -317,7 +317,7 @@ void main() {
     const error = '更新程序文件缺失，请重新下载完整版本';
     final vm = UpdateViewModel();
     vm.readyToRestart.value = true;
-    vm.errorMessage.value = error;
+    vm.errorMessage.value = FoxyTexts.msg.errors.detail(error);
 
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
@@ -337,7 +337,7 @@ void main() {
     const error = '下载失败，请重试';
     final vm = UpdateViewModel();
     vm.availableUpdate.value = sameChannelUpdate;
-    vm.errorMessage.value = error;
+    vm.errorMessage.value = FoxyTexts.msg.errors.detail(error);
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
@@ -351,8 +351,8 @@ void main() {
     expect(find.text('错误'), findsNothing);
 
     vm.errorMessage.value = null;
-    vm.errorMessage.value = error;
-    vm.errorMessage.value = '更新文件校验失败';
+    vm.errorMessage.value = FoxyTexts.msg.errors.detail(error);
+    vm.errorMessage.value = FoxyTexts.msg.errors.detail('更新文件校验失败');
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
     await tester.tap(find.text('确定'));

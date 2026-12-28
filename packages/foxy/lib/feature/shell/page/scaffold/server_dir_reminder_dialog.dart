@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
@@ -20,12 +21,16 @@ class ServerDirReminderDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return FoxyDialog(
       size: DialogSize.medium,
-      title: '未配置服务端目录',
-      description: '请前往「设置 → 游戏环境」配置服务端目录，程序会自动搜索 DBC 文件所在位置。',
+      title: context.t.shell.serverDirReminderDialog.serverDirectoryMissing,
+      description: context
+          .t
+          .shell
+          .serverDirReminderDialog
+          .goToTheSettingsGameEnvironment,
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('稍后提醒'),
+          child: Text(context.t.shell.serverDirReminderDialog.remindMeLater),
         ),
         FoxyButton(
           onPressed: () {
@@ -34,11 +39,17 @@ class ServerDirReminderDialog extends StatelessWidget {
               SettingSection.environment,
             );
           },
-          child: const Text('前往设置'),
+          child: Text(context.t.common.openSettings),
         ),
       ],
       child: SelectionArea(
-        child: FoxyDialog.body('未检测到服务端 DBC 目录配置，DBC 导入/导出功能不可用。'),
+        child: FoxyDialog.body(
+          context
+              .t
+              .shell
+              .serverDirReminderDialog
+              .theServerDbcDirectoryConfigurationHas,
+        ),
       ),
     );
   }

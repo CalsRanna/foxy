@@ -121,7 +121,7 @@ class RouterFacade {
     // Inherit the list page's highlight parent: null for pinned modules,
     // "More" for unpinned ones
     final detailNode = RouterNode(
-      label: parentMenu.detailLabel,
+      detailMenu: parentMenu,
       route: route,
       parentMenu: parentIndex >= 0
           ? currentPath[parentIndex].parentMenu
@@ -170,7 +170,7 @@ class RouterFacade {
   }) {
     final currentPath = path.value;
     final detailNode = RouterNode(
-      label: menu.detailLabel,
+      detailMenu: menu,
       route: route,
       parentMenu: currentPath.isNotEmpty ? currentPath.last.parentMenu : menu,
     );

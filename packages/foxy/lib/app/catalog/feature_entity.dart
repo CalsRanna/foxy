@@ -1,4 +1,5 @@
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// A registered module with this database's display and navigation preferences.
 class FeatureEntity {
@@ -49,4 +50,10 @@ class FeatureEntity {
       sortOrder: sortOrder,
     );
   }
+
+  String displayDescription(FoxyTexts texts) => description == menu.description
+      ? texts.metadata(menu.description)
+      : description;
+  String displayName(FoxyTexts texts) =>
+      name == menu.title ? texts.metadata(menu.title) : name;
 }

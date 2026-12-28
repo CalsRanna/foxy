@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class ShortcutGuide extends StatelessWidget {
@@ -14,7 +15,7 @@ class ShortcutGuide extends StatelessWidget {
     final isMac = !kIsWeb && Platform.isMacOS;
 
     return DashboardCard(
-      title: const Text('快捷操作'),
+      title: Text(context.t.shell.shortcutGuide.quickAction),
       child: Padding(
         padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Column(
@@ -24,7 +25,7 @@ class ShortcutGuide extends StatelessWidget {
               .where((shortcut) => shortcut.showInGuide)
               .map(
                 (shortcut) => _ShortcutRow(
-                  label: shortcut.label,
+                  label: context.t.metadata(shortcut.label),
                   shortcut: shortcut.displayLabel(isMac: isMac),
                 ),
               )

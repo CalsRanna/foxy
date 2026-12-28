@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -27,7 +28,7 @@ class Welcome extends StatelessWidget {
           spacing: FoxyTheme.spacingSm,
           children: [
             Text(
-              '欢迎使用 Foxy',
+              context.t.shell.welcome.welcomeToFoxy,
               style: TextStyle(
                 color: colors.foreground,
                 fontSize: FoxyTheme.fontSizeTitle,
@@ -61,9 +62,15 @@ class Welcome extends StatelessWidget {
         children: [
           const FoxyLogo(size: 38),
           Expanded(child: support),
-          _StatBlock(label: '模块数', value: loading ? '—' : '$featureCount'),
+          _StatBlock(
+            label: context.t.shell.welcome.numberOfModules,
+            value: loading ? '—' : '$featureCount',
+          ),
           const SizedBox(height: 32, child: VerticalDivider(width: 1)),
-          _StatBlock(label: '使用次数', value: loading ? '—' : '$activityLogCount'),
+          _StatBlock(
+            label: context.t.shell.welcome.numberOfUses,
+            value: loading ? '—' : '$activityLogCount',
+          ),
         ],
       ),
     );

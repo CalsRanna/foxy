@@ -51,7 +51,10 @@ final class ActivityFlagDiffItem {
 /// activity logs.
 abstract final class ActivityLogPresentation {
   static const _fallbackFieldLabels = <String, Map<String, String>>{
-    'creature_template': {'minlevel': '最低等级', 'maxlevel': '最高等级'},
+    'creature_template': {
+      'minlevel': FoxyDefaults.metadataActivityLogPresentationMinLevel,
+      'maxlevel': FoxyDefaults.metadataActivityLogPresentationMaxLevel,
+    },
   };
 
   static Color actionColor(
@@ -259,21 +262,37 @@ abstract final class ActivityLogPresentation {
   }
 
   /// Formats a primary-key scalar without semantic translation.
-  static String formatKeyValue(Object? value) => switch (value) {
+  static String formatKeyValue(
+    Object? value, {
+    FoxyTexts? texts,
+  }) => switch (value) {
     null => 'NULL',
-    '' => '空字符串',
+    '' =>
+      (texts ?? FoxyTexts.chinese).activity.activityLogPresentation.emptyString,
     _ => '$value',
   };
 
   /// Formats enum labels and special numeric values with their stored ID.
-  static String formatValue(Object? value, {ColumnSemantics? semantics}) {
+  static String formatValue(
+    Object? value, {
+    ColumnSemantics? semantics,
+    FoxyTexts? texts,
+  }) {
     if (value == null) return 'NULL';
-    if (value == '') return '空字符串';
+    if (value == '') {
+      return (texts ?? FoxyTexts.chinese)
+          .activity
+          .activityLogPresentation
+          .emptyString;
+    }
     if (semantics != null) {
       final stored = semantics.kind == ColumnSemanticKind.enumList
           ? value
           : _asInt(value);
-      final label = semantics.valueLabel(stored);
+      final rawLabel = semantics.valueLabel(stored);
+      final label = rawLabel == null
+          ? null
+          : (texts ?? FoxyTexts.chinese).definition(rawLabel);
       if (label != null) {
         // Some options already include their ID to distinguish identical labels.
         if (stored is int && label.endsWith('（$stored）')) return label;
@@ -291,16 +310,32 @@ abstract final class ActivityLogPresentation {
 
   /// Resolves a Chinese display name for a table or module identifier,
   /// returning null when no label is known.
-  static String? tableDisplayName(String tableOrModule) =>
-      TableDisplayNames.of(tableOrModule);
+  static String? tableDisplayName(String tableOrModule, {FoxyTexts? texts}) =>
+      TableDisplayNames.of(tableOrModule, texts: texts);
 
-  static String timeAgo(DateTime dateTime, {DateTime? now}) {
+  static String timeAgo(DateTime dateTime, {DateTime? now, FoxyTexts? texts}) {
     final current = now ?? DateTime.now();
     final diff = current.difference(dateTime);
-    if (diff.inMinutes < 1) return '刚刚';
-    if (diff.inMinutes < 60) return '${diff.inMinutes} 分钟前';
-    if (diff.inHours < 24) return '${diff.inHours} 小时前';
-    if (diff.inDays < 30) return '${diff.inDays} 天前';
+    if (diff.inMinutes < 1) {
+      return (texts ?? FoxyTexts.chinese)
+          .activity
+          .activityLogPresentation
+          .justNow;
+    }
+    if (diff.inMinutes < 60) {
+      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
+          .minAgo('${diff.inMinutes}');
+    }
+    if (diff.inHours < 24) {
+      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation.hAgo(
+        '${diff.inHours}',
+      );
+    }
+    if (diff.inDays < 30) {
+      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation.dAgo(
+        '${diff.inDays}',
+      );
+    }
     return '${dateTime.month}-${dateTime.day}';
   }
 

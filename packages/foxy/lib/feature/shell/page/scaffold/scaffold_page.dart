@@ -28,6 +28,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/common/window_button.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -97,7 +98,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
         },
         child: Semantics(
           button: true,
-          label: '快速跳转',
+          label: context.t.shell.scaffold.quickJump,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onPressed,
@@ -127,7 +128,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
                     color: colors.mutedForeground,
                   ),
                   Text(
-                    '快速跳转',
+                    context.t.shell.scaffold.quickJump,
                     style: TextStyle(
                       fontSize: FoxyTheme.fontSizeSmall,
                       color: colors.mutedForeground,
@@ -341,7 +342,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       final node = nodes[i];
       final isLast = i == nodes.length - 1;
       var text = Text(
-        node.label,
+        node.labelFor(context.t),
         style: TextStyle(
           fontSize: FoxyTheme.fontSizeBody,
           fontWeight: isLast
@@ -473,7 +474,8 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final activeMenu = routerFacade.activeMenu;
     final pinnedFeatures = featureState.pinnedFeatures.value;
     final featureLabels = {
-      for (final feature in pinnedFeatures) feature.menu: feature.name,
+      for (final feature in pinnedFeatures)
+        feature.menu: feature.displayName(context.t),
     };
     final menus = RouterMenu.sidebarMenus(
       pinnedFeatures.map((feature) => feature.menu),
@@ -653,7 +655,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final featureName = featureLabels[menu];
     final label = (featureName != null && featureName.isNotEmpty)
         ? featureName
-        : menu.title;
+        : context.t.metadata(menu.title);
     return _SidebarTile(
       key: _sidebarTileKeys.putIfAbsent(menu, () => GlobalKey()),
       menu: menu,
@@ -775,10 +777,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     if (!mounted) return true;
     return DialogUtil.instance.confirm(
       context: context,
-      title: '未保存的更改',
-      description: '当前页面有尚未保存的更改，确定离开吗？离开后未保存的内容将丢失。',
-      confirmText: '放弃更改',
-      cancelText: '留下',
+      title: context.t.shell.scaffold.unsavedChanges,
+      description: context.t.shell.scaffold.confirmLeaveDescription,
+      confirmText: context.t.shell.scaffold.discardChanges,
+      cancelText: context.t.shell.scaffold.stay,
       destructive: true,
     );
   }
@@ -926,7 +928,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   Future<void> _requestExitApp() async {
     if (ModalRoute.of(context)?.isCurrent != true) return;
     if (dataSync.isTransferRunning) {
-      DialogUtil.instance.error('有正在进行的同步任务，请等待完成或取消后再退出。');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.scaffold.requestExitApp,
+      );
       return;
     }
     if (routerFacade.hasUnsavedChanges) {
@@ -1271,8 +1275,12 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final expanded = widget.expanded;
-    final label = expanded ? '收起' : '展开';
-    final tooltipLabel = expanded ? '收起侧栏' : '展开侧栏';
+    final label = expanded
+        ? context.t.shell.scaffold.collapse
+        : context.t.shell.scaffold.expand;
+    final tooltipLabel = expanded
+        ? context.t.shell.scaffold.collapseSidebar
+        : context.t.shell.scaffold.expandSidebar;
     // The glyph names describe the current panel state. Point toward the action.
     final icon = expanded
         ? HugeIcons.strokeRoundedPanelLeftOpen

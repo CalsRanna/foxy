@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:foxy/app/router/router.dart';
-import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/state/language_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -28,6 +31,7 @@ class FoxyApp extends StatelessWidget {
         FoxyTheme.toThemeMode(stateViewModel.themeMode.value),
         stateViewModel.themePreset.value,
         stateViewModel.fontFamily.value,
+        selected: stateViewModel.language.active,
       ),
     );
   }
@@ -36,8 +40,9 @@ class FoxyApp extends StatelessWidget {
     BuildContext context,
     ThemeMode themeMode,
     FoxyThemePreset themePreset,
-    String? fontFamily,
-  ) {
+    String? fontFamily, {
+    FoxyTexts? selected,
+  }) {
     final lightTheme = FoxyTheme.light(
       preset: themePreset,
       fontFamily: fontFamily,
@@ -58,8 +63,11 @@ class FoxyApp extends StatelessWidget {
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: _routerConfig,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      locale: selected == null
+          ? null
+          : Locale(selected.locale.split('-').first),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('en'), Locale('zh')],
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,
@@ -93,7 +101,14 @@ class FoxyApp extends StatelessWidget {
               data: activeMaterialTheme,
               child: ColoredBox(
                 color: activeColors.background,
-                child: child ?? const SizedBox.shrink(),
+                child: FoxyTextScope(
+                  texts:
+                      selected ??
+                      LanguageViewModel.systemTexts(
+                        Localizations.localeOf(context).languageCode,
+                      ),
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),

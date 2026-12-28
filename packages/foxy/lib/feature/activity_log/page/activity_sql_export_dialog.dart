@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:foxy/feature/activity_log/use_case/activity_sql_exporter.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,6 +33,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   var _excludeDbc = false;
   var _idempotent = true;
   var _generationToken = 0;
+  FoxyTexts? _texts;
 
   @override
   Widget build(BuildContext context) {
@@ -44,13 +46,17 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     final exportDisabledTooltip = _saving
         ? null
         : _generating
-        ? '正在生成 SQL'
+        ? context.t.activity.activitySqlExportDialog.generatingSql
         : !hasSql
-        ? '当前没有可导出的 SQL 语句'
+        ? context
+              .t
+              .activity
+              .activitySqlExportDialog
+              .thereIsCurrentlyNoSqlStatement
         : null;
 
     return FoxyDialog(
-      title: '导出 SQL',
+      title: context.t.activity.activitySqlExportDialog.exportSql,
       scrollable: false,
       dismissible: !_saving,
       actions: [
@@ -58,19 +64,23 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           enabled: hasSql && !_generating && !_saving,
           disabledTooltip: exportDisabledTooltip,
           onPressed: _copySql,
-          child: const Text('复制 SQL'),
+          child: Text(context.t.activity.activitySqlExportDialog.copySql),
         ),
         const Spacer(),
         FoxyButton.outline(
           enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('关闭'),
+          child: Text(context.t.common.close),
         ),
         FoxyButton(
           enabled: hasSql && !_generating && !_saving,
           disabledTooltip: exportDisabledTooltip,
           onPressed: _saveSqlFile,
-          child: Text(_saving ? '保存中' : '另存为'),
+          child: Text(
+            _saving
+                ? context.t.common.saving
+                : context.t.activity.activitySqlExportDialog.saveAs,
+          ),
         ),
       ],
       child: Column(
@@ -87,8 +97,10 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   }
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_texts == context.t) return;
+    _texts = context.t;
     _regenerateSql(initial: true);
   }
 
@@ -99,9 +111,16 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     final colors = FoxyTheme.colorsOf(context);
     final summary = result.skippedCount > 0
         ? result.statementCount > 0
-              ? '已跳过 ${result.skippedCount} 条记录（已生成 ${result.statementCount} 条 SQL 语句）'
-              : '已跳过 ${result.skippedCount} 条记录，没有可导出的 SQL 语句'
-        : '导出包含 ${result.warnings.length} 条警告';
+              ? context.t.activity.activitySqlExportDialog.buildNoticeSection(
+                  skippedCount: '${result.skippedCount}',
+                  statementCount: '${result.statementCount}',
+                )
+              : context.t.activity.activitySqlExportDialog.buildNoticeSection2(
+                  '${result.skippedCount}',
+                )
+        : context.t.activity.activitySqlExportDialog.exportContainsWarning(
+            '${result.warnings.length}',
+          );
     return SelectionArea(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,7 +178,9 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
             setState(() => _excludeDbc = value);
             _regenerateSql();
           },
-          label: const Text('排除 DBC 表（仅导出世界库）'),
+          label: Text(
+            context.t.activity.activitySqlExportDialog.buildOptionBarLabel,
+          ),
         ),
         ShadCheckbox(
           icon: FoxyTheme.checkboxIcon(context),
@@ -169,7 +190,9 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
             setState(() => _idempotent = value);
             _regenerateSql();
           },
-          label: const Text('新增语句前附带 DELETE（幂等重放）'),
+          label: Text(
+            context.t.activity.activitySqlExportDialog.buildOptionBarLabel2,
+          ),
         ),
       ],
     );
@@ -191,12 +214,28 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
                 child: FoxyDialog.hint(
                   context,
                   result == null
-                      ? 'SQL 生成失败，请关闭后重试。'
+                      ? context
+                            .t
+                            .activity
+                            .activitySqlExportDialog
+                            .buildPreviewPanelChild
                       : result.skippedCount > 0
-                      ? '所有变更均已跳过，当前没有可导出的 SQL 语句。'
+                      ? context
+                            .t
+                            .activity
+                            .activitySqlExportDialog
+                            .buildPreviewPanelChild2
                       : _excludeDbc
-                      ? '当前条件下没有可导出的世界库 SQL 语句。'
-                      : '当前记录没有可导出的 SQL 语句。',
+                      ? context
+                            .t
+                            .activity
+                            .activitySqlExportDialog
+                            .buildPreviewPanelChild3
+                      : context
+                            .t
+                            .activity
+                            .activitySqlExportDialog
+                            .buildPreviewPanelChild4,
                 ),
               ),
             )
@@ -220,7 +259,9 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     if (sql == null || sql.isEmpty) return;
     await Clipboard.setData(ClipboardData(text: sql));
     if (!mounted) return;
-    DialogUtil.instance.success('已复制 SQL 到剪贴板');
+    DialogUtil.instance.successMessage(
+      FoxyTexts.msg.activity.activitySqlExportDialog.copyedSqlToClipboard,
+    );
   }
 
   Future<void> _regenerateSql({bool initial = false}) async {
@@ -241,6 +282,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       final result = await useCase.execute(
         [widget.activity],
         options: ActivitySqlExportOptions(
+          texts: _texts,
           excludeDbc: _excludeDbc,
           idempotent: _idempotent,
         ),
@@ -256,7 +298,11 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         _generating = false;
         _failed = true;
       });
-      DialogUtil.instance.error('生成 SQL 失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.activity.activitySqlExportDialog.failedToGenerateSql(
+          FoxyExceptions.describe(error),
+        ),
+      );
     }
   }
 
@@ -272,8 +318,11 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           '${pad(now.hour)}${pad(now.minute)}.sql';
       final location = await getSaveLocation(
         suggestedName: suggestedName,
-        acceptedTypeGroups: const [
-          XTypeGroup(label: 'SQL 脚本', extensions: ['sql']),
+        acceptedTypeGroups: [
+          XTypeGroup(
+            label: context.t.activity.activitySqlExportDialog.sqlScript,
+            extensions: ['sql'],
+          ),
         ],
       );
       if (location == null) return;
@@ -282,10 +331,14 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           : '${location.path}.sql';
       await File(targetPath).writeAsString('$sql\n');
       if (!mounted) return;
-      DialogUtil.instance.success('SQL 文件已保存');
+      DialogUtil.instance.successMessage(
+        FoxyTexts.msg.activity.activitySqlExportDialog.sqlFileSaved,
+      );
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.errors.saveFailed(FoxyExceptions.describe(error)),
+      );
     } finally {
       if (mounted) setState(() => _saving = false);
     }

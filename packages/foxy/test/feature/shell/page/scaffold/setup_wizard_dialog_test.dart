@@ -14,6 +14,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/shell/page/scaffold/setup_wizard_dialog.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
@@ -83,9 +84,11 @@ void main() {
 
   final launcher = find.text('打开向导').hitTestable();
 
-  Future<void> openWizard(WidgetTester tester) async {
+  Future<void> openWizard(WidgetTester tester, {FoxyTexts? texts}) async {
     await tester.pumpWidget(
       ShadApp(
+        builder: (context, child) =>
+            FoxyTextScope(texts: texts ?? FoxyTexts.chinese, child: child!),
         navigatorKey: FoxyRouter.router.navigatorKey,
         home: Scaffold(
           body: Builder(
@@ -110,6 +113,20 @@ void main() {
     await tester.tap(launcher);
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'English setup displays the directory field and validates an empty path',
+    (tester) async {
+      await openWizard(tester, texts: FoxyTexts.english);
+      expect(find.text('Step 1 · Client directory'), findsOneWidget);
+      expect(find.text('Path'), findsOneWidget);
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Client directory is required.'), findsOneWidget);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    },
+  );
 
   testWidgets(
     'First-time users start at step one and cannot dismiss the dialog',
@@ -148,9 +165,11 @@ void main() {
           p.join(tempDir.path, '不存在'),
         );
         await tester.tap(find.text('下一步'));
-        await _waitFor(
-          () => setupVm.clientDirError.value?.contains('不存在') ?? false,
-        );
+        await _waitFor(() {
+          final error = setupVm.clientDirError.value;
+          return error != null &&
+              FoxyTexts.chinese.resolve(error).contains('不存在');
+        });
         await tester.pump();
       });
       expect(find.textContaining('目录不存在'), findsOneWidget);

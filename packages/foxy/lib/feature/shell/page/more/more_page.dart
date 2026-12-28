@@ -9,6 +9,7 @@ import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -32,7 +33,7 @@ class _MorePageState extends State<MorePage> {
   @override
   Widget build(BuildContext context) {
     final children = [
-      FoxyHeader('更多功能'),
+      FoxyHeader(context.t.shell.more.moreFeatures),
       _buildSearch(),
       Expanded(child: _buildGrid()),
     ];
@@ -58,9 +59,12 @@ class _MorePageState extends State<MorePage> {
       builder: (_) {
         return FoxySegmentedControl<String?>(
           value: viewModel.selectedCategory.value,
-          options: const [
-            FoxySegmentedOption(value: null, label: '全部'),
-            FoxySegmentedOption(value: 'database', label: '世界库'),
+          options: [
+            FoxySegmentedOption(value: null, label: context.t.shell.more.all),
+            FoxySegmentedOption(
+              value: 'database',
+              label: context.t.shell.more.world,
+            ),
             FoxySegmentedOption(value: 'dbc', label: 'DBC'),
           ],
           onChanged: viewModel.setCategory,
@@ -73,13 +77,13 @@ class _MorePageState extends State<MorePage> {
     return SignalBuilder(
       builder: (_) {
         final groups = FeatureDomain.groupFeatures(
-          viewModel.filteredModules.value,
+          viewModel.filtered(context.t),
         );
         final colors = FoxyTheme.colorsOf(context);
         if (groups.isEmpty) {
           return Center(
             child: Text(
-              '没有匹配的模块',
+              context.t.shell.more.noMatchingModules,
               style: TextStyle(
                 fontSize: FoxyTheme.fontSizeBody,
                 color: colors.mutedForeground,
@@ -101,7 +105,7 @@ class _MorePageState extends State<MorePage> {
                     spacing: FoxyTheme.spacingSm,
                     children: [
                       Text(
-                        groups[i].domain.label,
+                        context.t.metadata(groups[i].domain.label),
                         style: TextStyle(
                           color: colors.foreground,
                           fontSize: FoxyTheme.fontSizeBody,
@@ -153,17 +157,17 @@ class _MorePageState extends State<MorePage> {
   Widget _buildSearch() {
     var searchInput = FoxyStringInput(
       controller: viewModel.searchController,
-      placeholder: '搜索模块名称或说明',
+      placeholder: context.t.shell.more.searchByModuleNameOrDescription,
       onChanged: (_) => viewModel.search(),
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = FoxyButton(
       onPressed: viewModel.search,
-      child: const Text('查询'),
+      child: Text(context.t.common.search),
     );
     var resetButton = FoxyButton.ghost(
       onPressed: viewModel.reset,
-      child: const Text('重置'),
+      child: Text(context.t.common.reset),
     );
     return ShadCard(
       padding: const EdgeInsets.all(FoxyTheme.spacingLg),
@@ -204,7 +208,11 @@ class _MorePageState extends State<MorePage> {
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: () => _togglePinned(feature),
-          child: Text(feature.isPinned ? '取消固定' : '钉到侧边栏'),
+          child: Text(
+            feature.isPinned
+                ? context.t.shell.more.unpin
+                : context.t.shell.more.pinToSidebar,
+          ),
         ),
         ShadContextMenuItem(
           leading: Icon(
@@ -214,7 +222,11 @@ class _MorePageState extends State<MorePage> {
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: () => _toggleFavorite(feature),
-          child: Text(feature.isFavorite ? '取消收藏' : '收藏到首页'),
+          child: Text(
+            feature.isFavorite
+                ? context.t.shell.more.removeFromFavorites
+                : context.t.shell.more.addToFavorites,
+          ),
         ),
       ],
     );
@@ -225,7 +237,11 @@ class _MorePageState extends State<MorePage> {
       await featureState.toggleFavorite(feature.menu);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('更新收藏状态失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.more.updateFavoritesFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     }
   }
 
@@ -234,7 +250,11 @@ class _MorePageState extends State<MorePage> {
       await featureState.togglePinned(feature.menu);
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('更新固定状态失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.shell.more.updatePinFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     }
   }
 }

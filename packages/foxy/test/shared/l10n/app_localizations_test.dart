@@ -1,78 +1,49 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/feature_entity.dart';
+import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 
 void main() {
-  final zhArb = _ArbCatalog.read('app_zh.arb');
-  final enArb = _ArbCatalog.read('app_en.arb');
-
-  test('the Chinese and English catalogs share the same keys', () {
-    expect(enArb.keys, zhArb.keys);
+  test('feedback uses the active edition including placeholders', () {
+    final custom = FoxyTexts.community('en-US', {
+      'feedback.yaml': 'dialogTitle: Report\nerrorLogIncluded: "Logs ({count})"\ncopyFailed: "Error: {wrong}"',
+    });
+    expect(custom.feedback.dialogTitle, 'Report');
+    expect(custom.feedback.errorLogIncluded(4), 'Logs (4)');
+    expect(custom.feedback.copyFailed('user {input}'), '复制反馈内容失败：user {input}');
+    expect(custom.invalid, ['feedback.copyFailed']);
+    expect(FoxyTexts.english.feedback.dialogTitle, 'Feedback');
   });
-
-  test('every key carries the same placeholder metadata', () {
-    for (final key in zhArb.keys) {
+  test(
+    'menu and filter labels change without translating database overrides',
+    () {
+      final t = FoxyTexts.english;
+      final menu = RouterMenu.itemTemplate;
+      expect(menu.listTitle(t), 'Item template list');
+      expect(menu.detailTitle(t), 'Item template details');
+      expect(FeatureEntity(menu: menu).displayName(t), 'Item template');
+      final custom = FeatureEntity(menu: menu, name: '设置', description: '物品模板');
+      expect(custom.displayName(t), '设置');
+      expect(custom.displayDescription(t), '物品模板');
       expect(
-        enArb.metadata[key]?.placeholderTypes ?? const {},
-        zhArb.metadata[key]?.placeholderTypes ?? const {},
-        reason: '$key has mismatched placeholder types',
+        FoxyTexts.chinese.metadata(FoxyDefaults.filtersPageTextText),
+        '文本（Text）',
       );
-    }
+      expect(t.metadata(FoxyDefaults.filtersPageTextText), 'Text');
+    },
+  );
+  test('static option labels and refresh failures resolve at display time', () {
+    final label = ItemEnums.itemStatTypeOptions[4]!;
+    expect(FoxyTexts.english.definition(label), 'Strength');
+    expect(FoxyTexts.chinese.definition(label), '力量');
+    final failure = FoxyTexts.msg.errors.refreshFailed(
+      FoxyExceptions.describe(const FormatException()),
+    );
+    expect(FoxyTexts.chinese.resolve(failure), startsWith('刷新列表失败'));
+    expect(
+      FoxyTexts.english.resolve(failure),
+      startsWith('Could not refresh the list.'),
+    );
   });
-
-  test('the generated localizations expose every catalog key', () {
-    final generated = File('lib/shared/l10n/generated/app_localizations.g.dart')
-        .readAsStringSync();
-    for (final key in zhArb.keys) {
-      expect(
-        generated.contains('get $key;') || generated.contains(' $key('),
-        isTrue,
-        reason: '$key is missing from the generated localizations',
-      );
-    }
-  });
-}
-
-class _ArbCatalog {
-  final Set<String> keys;
-  final Map<String, _ArbMetadata> metadata;
-
-  const _ArbCatalog({required this.keys, required this.metadata});
-
-  factory _ArbCatalog.read(String fileName) {
-    final file = File('lib/shared/l10n/$fileName');
-    if (!file.existsSync()) {
-      throw StateError('$fileName is missing');
-    }
-    final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-    final keys = <String>{};
-    final metadata = <String, _ArbMetadata>{};
-    for (final entry in json.entries) {
-      if (entry.key.startsWith('@@')) continue;
-      if (entry.key.startsWith('@')) {
-        metadata[entry.key.substring(1)] = _ArbMetadata(
-          (entry.value as Map<String, dynamic>)['placeholders'],
-        );
-        continue;
-      }
-      keys.add(entry.key);
-    }
-    return _ArbCatalog(keys: keys, metadata: metadata);
-  }
-}
-
-class _ArbMetadata {
-  final Map<String, String> placeholderTypes;
-
-  _ArbMetadata(Object? placeholders)
-    : placeholderTypes = placeholders is Map<String, dynamic>
-          ? placeholders.map(
-              (name, definition) => MapEntry(
-                name,
-                (definition as Map<String, dynamic>)['type'] as String? ??
-                    'String',
-              ),
-            )
-          : const {};
 }

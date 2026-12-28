@@ -69,13 +69,20 @@ class CollectFeedbackDiagnosticsUseCase {
 
   Future<String> _safeLoadAppVersion() async {
     final loader = _loadAppVersion;
-    if (loader == null) return '未知版本';
+    if (loader == null) {
+      return FoxyDefaults
+          .metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion;
+    }
     try {
       final version = (await loader())?.trim();
-      if (version == null || version.isEmpty) return '未知版本';
+      if (version == null || version.isEmpty) {
+        return FoxyDefaults
+            .metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion;
+      }
       return version;
     } catch (_) {
-      return '未知版本';
+      return FoxyDefaults
+          .metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion;
     }
   }
 

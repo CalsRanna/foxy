@@ -154,6 +154,22 @@ void main() {
       expect(result.skippedCount, 1);
       expect(result.warnings, hasLength(1));
       expect(result.sql, contains('缺少新增时的快照'));
+      final english = await ActivitySqlExporter.export([
+        log,
+      ], options: ActivitySqlExportOptions(texts: FoxyTexts.english));
+      expect(
+        english.warnings.single,
+        contains('The original snapshot is missing.'),
+      );
+      final custom = FoxyTexts.community('en-US', {
+        'activity.yaml': 'activitySqlExporter:\n  export: |\n    {table}\n    {keyDesc}\n    second line',
+      });
+      final localized = await ActivitySqlExporter.export([
+        log,
+      ], options: ActivitySqlExportOptions(texts: custom));
+      expect(localized.warnings.single, contains('\nsecond line'));
+      expect(localized.sql, contains('second line'));
+      expect(localized.sql, isNot(contains('\nsecond line')));
       expect(result.sql, isNot(contains('DELETE FROM')));
     });
 

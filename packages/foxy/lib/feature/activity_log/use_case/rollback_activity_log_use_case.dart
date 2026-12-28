@@ -17,7 +17,7 @@ class RollbackActivityLogUseCase {
   EventBus get _bus => _eventBus ?? GetIt.instance.get<EventBus>();
   Laconic get _database => _laconic ?? Database.instance.laconic;
 
-  Future<void> execute(ActivityLogEntity activity) async {
+  Future<void> execute(ActivityLogEntity activity, {FoxyTexts? texts}) async {
     if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
       throw const ActivityDatabaseException('missing activity world database');
     }
@@ -50,7 +50,10 @@ class RollbackActivityLogUseCase {
             worldDatabase: activity.worldDatabase,
             module: activity.module,
             actionType: _inverseActionType(activity.actionType),
-            entityName: '撤销 $suffix',
+            entityName: (texts ?? FoxyTexts.chinese)
+                .activity
+                .rollbackActivityLogUseCase
+                .undo(suffix),
             createdAt: DateTime.now(),
           ),
         );
@@ -226,10 +229,16 @@ class RollbackActivityLogUseCase {
   static RollbackEligibility checkEligibility(ActivityLogEntity activity) {
     final rows = activity.details?.rows ?? const <ActivityRowChange>[];
     if (rows.isEmpty) {
-      return const RollbackEligibility.ineligible('该条动态未记录变更明细，无法撤销');
+      return const RollbackEligibility.ineligible(
+        FoxyDefaults
+            .metadataRollbackActivityLogUseCaseThisDevelopmentIsNotRecordedIn,
+      );
     }
     if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
-      return const RollbackEligibility.ineligible('历史动态未记录来源世界库，无法撤销');
+      return const RollbackEligibility.ineligible(
+        FoxyDefaults
+            .metadataRollbackActivityLogUseCaseHistoricalDynamicUnrecordedSourceWorldBank,
+      );
     }
     for (final row in rows) {
       final beforeKey = row.beforeKey;
@@ -237,22 +246,34 @@ class RollbackActivityLogUseCase {
       if ((beforeKey == null && afterKey == null) ||
           beforeKey?.isEmpty == true ||
           afterKey?.isEmpty == true) {
-        return const RollbackEligibility.ineligible('该条动态缺少主键信息，无法撤销');
+        return const RollbackEligibility.ineligible(
+          FoxyDefaults
+              .metadataRollbackActivityLogUseCaseThisDynamicLacksPrimaryKeyInformation,
+        );
       }
       if (beforeKey == null &&
           (row.afterRow == null || row.afterRow!.isEmpty)) {
-        return const RollbackEligibility.ineligible('该条动态缺少新增时的快照，无法安全撤销');
+        return const RollbackEligibility.ineligible(
+          FoxyDefaults
+              .metadataRollbackActivityLogUseCaseTheDynamicsOfTheArticleLacked,
+        );
       }
       if (beforeKey != null && afterKey == null) {
         if (row.beforeRow == null || row.beforeRow!.isEmpty) {
-          return const RollbackEligibility.ineligible('该历史删除记录缺少删前快照，无法恢复');
+          return const RollbackEligibility.ineligible(
+            FoxyDefaults
+                .metadataRollbackActivityLogUseCaseTheHistoryDeletesTheRecordWithout,
+          );
         }
       }
       if (beforeKey != null &&
           afterKey != null &&
           row.changes.isEmpty &&
           _equality.equals(beforeKey, afterKey)) {
-        return const RollbackEligibility.ineligible('该条动态没有可撤销的字段变更');
+        return const RollbackEligibility.ineligible(
+          FoxyDefaults
+              .metadataRollbackActivityLogUseCaseNoRevocableFieldChangesToThis,
+        );
       }
     }
     return const RollbackEligibility.eligible();

@@ -9,6 +9,7 @@ import 'package:foxy/feature/shell/view_model/bootstrap_workflow_view_model.dart
 import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/shared_preferences_util.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -174,7 +175,9 @@ class _BootstrapPageState extends State<BootstrapPage> {
     setState(() => _connecting = true);
     var loadingShown = false;
     try {
-      DialogUtil.instance.loading(message: '正在连接数据库');
+      DialogUtil.instance.loading(
+        message: context.t.shell.bootstrap.connectingToDatabase,
+      );
       loadingShown = true;
       await viewModel.start();
       final result = viewModel.result.value;
@@ -187,8 +190,8 @@ class _BootstrapPageState extends State<BootstrapPage> {
       if (!mounted) return;
       if (!result.configSaved) {
         await DialogUtil.instance.alert(
-          title: '警告',
-          message: '数据库连接成功，但配置文件保存失败。本次可继续使用；下次启动可能需要重新填写连接信息。',
+          title: context.t.shell.bootstrap.warning,
+          message: context.t.shell.bootstrap.connectMessage,
         );
       }
       if (!mounted) return;
@@ -198,8 +201,8 @@ class _BootstrapPageState extends State<BootstrapPage> {
         await DialogUtil.instance.dismiss();
       }
       if (!mounted) return;
-      DialogUtil.instance.error(
-        viewModel.errorMessage.value ?? FoxyExceptions.message(error),
+      DialogUtil.instance.errorMessage(
+        viewModel.errorMessage.value ?? FoxyExceptions.describe(error),
       );
     } finally {
       if (mounted) {
@@ -213,7 +216,10 @@ class _BootstrapPageState extends State<BootstrapPage> {
       await viewModel.prepare();
     } catch (_) {
       if (!mounted) return;
-      DialogUtil.instance.error(viewModel.errorMessage.value ?? '加载连接配置失败');
+      DialogUtil.instance.errorMessage(
+        viewModel.errorMessage.value ??
+            FoxyTexts.msg.shell.bootstrap.loadingConnectionConfigurationFailed,
+      );
     }
   }
 
@@ -222,10 +228,8 @@ class _BootstrapPageState extends State<BootstrapPage> {
     try {
       if (await preferences.getNightlyNoticeSeen() || !mounted) return;
       await DialogUtil.instance.alert(
-        title: '欢迎使用 Foxy Nightly',
-        message:
-            'Nightly 使用独立的 foxy_nightly 数据库。首次使用需重新导入 DBC，收藏和活动日志与稳定版分开保存。'
-            '两个版本仍可编辑同一世界库，建议使用测试环境并提前备份。',
+        title: context.t.shell.bootstrap.showNightlyNoticeTitle,
+        message: context.t.shell.bootstrap.showNightlyNoticeMessage,
       );
       await preferences.setNightlyNoticeSeen();
     } finally {

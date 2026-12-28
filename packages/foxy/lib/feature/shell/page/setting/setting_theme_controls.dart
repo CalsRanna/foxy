@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
@@ -20,7 +21,12 @@ class SettingThemeModeSelector extends StatelessWidget {
       value: value,
       enabled: enabled,
       options: FoxyThemeMode.values
-          .map((mode) => FoxySegmentedOption(value: mode, label: mode.label))
+          .map(
+            (mode) => FoxySegmentedOption(
+              value: mode,
+              label: context.t.metadata(mode.label),
+            ),
+          )
           .toList(),
       onChanged: onChanged,
     );
@@ -116,7 +122,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
             button: true,
             selected: widget.selected,
             enabled: widget.enabled,
-            label: widget.preset.label,
+            label: context.t.metadata(widget.preset.label),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: widget.enabled ? widget.onTap : null,
@@ -268,7 +274,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            widget.preset.label,
+                            context.t.metadata(widget.preset.label),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

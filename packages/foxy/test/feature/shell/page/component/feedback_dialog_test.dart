@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router.dart';
@@ -29,8 +30,8 @@ import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_cas
 import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
-import 'package:foxy/shared/l10n/generated/app_localizations.g.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -64,10 +65,15 @@ void main() {
   Widget wrap(Widget child, {Locale locale = const Locale('zh')}) {
     return ShadApp(
       navigatorKey: FoxyRouter.router.navigatorKey,
-      home: Scaffold(body: Center(child: child)),
+      home: FoxyTextScope(
+        texts: locale.languageCode == 'en'
+            ? FoxyTexts.english
+            : FoxyTexts.chinese,
+        child: Scaffold(body: Center(child: child)),
+      ),
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('en'), Locale('zh')],
     );
   }
 
@@ -296,8 +302,8 @@ void main() {
       ShadApp.router(
         routerConfig: router.config(),
         locale: const Locale('zh'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: const [Locale('en'), Locale('zh')],
       ),
     );
     await tester.pumpAndSettle();

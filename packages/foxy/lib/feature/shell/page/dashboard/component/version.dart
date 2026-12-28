@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class Version extends StatelessWidget {
@@ -19,13 +20,22 @@ class Version extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rows = [
-      _VersionRow(label: '核心版本', value: coreVersion),
-      _VersionRow(label: '核心修订', value: revision),
-      _VersionRow(label: '数据库版本', value: databaseVersion),
-      _VersionRow(label: '软件版本', value: softwareVersion),
+      _VersionRow(
+        label: context.t.shell.version.coreVersion,
+        value: coreVersion,
+      ),
+      _VersionRow(label: context.t.shell.version.coreRevision, value: revision),
+      _VersionRow(
+        label: context.t.shell.version.databaseVersion,
+        value: databaseVersion,
+      ),
+      _VersionRow(
+        label: context.t.shell.version.softwareVersion,
+        value: softwareVersion,
+      ),
     ];
     return DashboardCard(
-      title: const Text('版本信息'),
+      title: Text(context.t.shell.version.versionInformation),
       child: Padding(
         padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Column(

@@ -7,6 +7,8 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -80,10 +82,8 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   final _queryController = TextEditingController();
   final _scrollController = ScrollController();
   late final _inputFocusNode = FocusNode(onKeyEvent: _handleKeyEvent);
-  late final List<_QuickJumpModuleEntry> _allModules = _buildModuleEntries(
-    widget.features,
-  );
-  late List<_QuickJumpModuleEntry> _filteredModules = _allModules;
+  late List<_QuickJumpModuleEntry> _allModules;
+  late List<_QuickJumpModuleEntry> _filteredModules;
   List<QuickJumpEntityEntry> _entityEntries = const [];
   Set<RouterMenu> _hasMoreMenus = const {};
   String _activeEntityQuery = '';
@@ -152,6 +152,16 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _allModules = _buildModuleEntries(widget.features, context.t);
+    final query = _queryController.text.trim().toLowerCase();
+    _filteredModules = query.isEmpty
+        ? _allModules
+        : _filterAndRank(_allModules, query);
+  }
+
+  @override
   void dispose() {
     _debounceTimer?.cancel();
     _inputFocusNode.dispose();
@@ -172,7 +182,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   children: [
                     const FoxyLoadingIndicator(size: FoxyTheme.iconSizeSm),
                     Text(
-                      '正在搜索实体…',
+                      context.t.shell.quickJumpDialog.searchingEntity,
                       style: TextStyle(
                         fontSize: FoxyTheme.fontSizeBody,
                         color: colors.mutedForeground,
@@ -217,12 +227,13 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   ) {
     final colors = FoxyTheme.colorsOf(context);
     final selected = index == _selectedIndex;
+    final typeLabel = context.t.metadata(entry.typeLabel);
 
     return _buildSelectableRow(
       context: context,
       index: index,
       selected: selected,
-      semanticLabel: '${entry.typeLabel} ${entry.title}',
+      semanticLabel: '$typeLabel ${entry.title}',
       onTap: () => _selectEntityEntry(entry),
       child: Row(
         spacing: FoxyTheme.spacingSm,
@@ -264,7 +275,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             ),
           ),
           FoxyBadge.tinted(
-            entry.typeLabel,
+            typeLabel,
             color: colors.primary,
             size: FoxyBadgeSize.compact,
           ),
@@ -291,7 +302,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             spacing: FoxyTheme.spacingXs,
             children: [
               const FoxyKbd('↑↓'),
-              Text('选择', style: hintStyle),
+              Text(context.t.common.select, style: hintStyle),
             ],
           ),
           Row(
@@ -299,7 +310,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             spacing: FoxyTheme.spacingXs,
             children: [
               const FoxyKbd('↵'),
-              Text('跳转', style: hintStyle),
+              Text(context.t.shell.quickJumpDialog.goTo, style: hintStyle),
             ],
           ),
           Row(
@@ -307,7 +318,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             spacing: FoxyTheme.spacingXs,
             children: [
               const FoxyKbd('Esc'),
-              Text('关闭', style: hintStyle),
+              Text(context.t.common.close, style: hintStyle),
             ],
           ),
           const Spacer(),
@@ -320,13 +331,16 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   Widget _buildLoadMoreItem(BuildContext context, int index) {
     final colors = FoxyTheme.colorsOf(context);
     final selected = index == _selectedIndex;
-    const subtitle = '继续查找更多匹配实体';
+    final subtitle =
+        context.t.shell.quickJumpDialog.continueToFindMoreMatchingEntities;
 
     return _buildSelectableRow(
       context: context,
       index: index,
       selected: selected,
-      semanticLabel: _loadingMore ? '正在加载更多' : '查询更多',
+      semanticLabel: _loadingMore
+          ? context.t.shell.quickJumpDialog.loadingMore
+          : context.t.shell.quickJumpDialog.moreQuery,
       onTap: _loadMoreEntities,
       child: Row(
         spacing: FoxyTheme.spacingSm,
@@ -347,7 +361,9 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
               spacing: FoxyTheme.spacingXs,
               children: [
                 Text(
-                  _loadingMore ? '正在加载更多…' : '查询更多',
+                  _loadingMore
+                      ? context.t.shell.quickJumpDialog.loadingMore2
+                      : context.t.shell.quickJumpDialog.moreQuery,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -439,7 +455,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             ),
           if (isCurrent)
             Text(
-              '当前',
+              context.t.shell.quickJumpDialog.current,
               style: TextStyle(
                 fontSize: FoxyTheme.fontSizeSmall,
                 fontWeight: FoxyTheme.fontWeightMedium,
@@ -453,8 +469,8 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   Widget _buildSearchHeader(FoxyColorScheme colors) {
     final placeholder = _entitySearchEnabled
-        ? '搜索模块，或按编号 / 名称查找物品、生物模板、任务、法术'
-        : '搜索模块名称或英文标识';
+        ? context.t.shell.quickJumpDialog.buildSearchHeader
+        : context.t.shell.quickJumpDialog.searchByModuleNameOrIdentifier;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: FoxyTheme.spacingMd,
@@ -557,29 +573,44 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   }
 
   String _emptyMessage() {
-    if (!_entitySearchEnabled) return '没有匹配的模块';
+    if (!_entitySearchEnabled) {
+      return context.t.shell.quickJumpDialog.noMatchingModules;
+    }
     final trimmed = _queryController.text.trim();
-    if (_entitySearchFailed) return '没有匹配的模块，实体搜索暂不可用';
+    if (_entitySearchFailed) {
+      return context.t.shell.quickJumpDialog.emptyMessage;
+    }
     if (trimmed.isNotEmpty &&
         !GlobalEntitySearchUseCase.shouldSearch(trimmed)) {
-      return '没有匹配的模块，输入编号或至少 ${GlobalEntitySearchUseCase.minAsciiQueryLength} 个字符可搜索实体';
+      return context.t.shell.quickJumpDialog.emptyMessage2(
+        '${GlobalEntitySearchUseCase.minAsciiQueryLength}',
+      );
     }
-    return '没有匹配的模块或实体';
+    return context.t.shell.quickJumpDialog.noModulesOrEntitiesMatched;
   }
 
   String _footerSummary() {
     if (_searchingEntities) {
       if (_filteredModules.isNotEmpty) {
-        return '${_filteredModules.length} 个模块 · 搜索实体中…';
+        return context.t.shell.quickJumpDialog.footerSummary(
+          '${_filteredModules.length}',
+        );
       }
-      return '正在搜索实体…';
+      return context.t.shell.quickJumpDialog.searchingEntity;
     }
     final visibleResultCount = _filteredModules.length + _entityEntries.length;
     final suffix = _canLoadMore ? '+' : '';
     if (_filteredModules.isNotEmpty && _entityEntries.isNotEmpty) {
-      return '共 $visibleResultCount$suffix 项（${_entityEntries.length}$suffix 个实体）';
+      return context.t.shell.quickJumpDialog.footerSummary2(
+        visibleResultCount: '$visibleResultCount',
+        suffix: suffix,
+        value: '${_entityEntries.length}',
+      );
     }
-    return '共 $visibleResultCount$suffix 项';
+    return context.t.shell.quickJumpDialog.totalItem(
+      visibleResultCount: '$visibleResultCount',
+      suffix: suffix,
+    );
   }
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
@@ -778,6 +809,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   static List<_QuickJumpModuleEntry> _buildModuleEntries(
     List<FeatureEntity> features,
+    FoxyTexts texts,
   ) {
     final fixedMenus = RouterMenu.sidebarMenus(const []).toSet();
     final featureByMenu = {
@@ -787,15 +819,18 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       final feature = featureByMenu[menu];
       final isFixed = fixedMenus.contains(menu);
       final isPinned = isFixed || (feature?.isPinned ?? false);
-      final featureName = feature?.name;
+      final featureName = feature?.displayName(texts);
       final title = (featureName != null && featureName.isNotEmpty)
           ? featureName
-          : menu.title;
-      final subtitle = feature?.description ?? menu.description;
+          : texts.metadata(menu.title);
+      final subtitle =
+          feature?.displayDescription(texts) ??
+          texts.metadata(menu.description);
       return _QuickJumpModuleEntry(
         menu: menu,
         title: title,
         subtitle: subtitle,
+        menuLabel: menu.listTitle(texts),
         category: isFixed ? '' : menu.category,
         parentMenu: isPinned ? null : RouterMenu.more,
       );
@@ -822,7 +857,7 @@ final class _QuickJumpModuleEntry {
   final String category;
   final RouterMenu? parentMenu;
   late final String _lowerTitle = title.toLowerCase();
-  late final String _lowerMenuLabel = menu.label.toLowerCase();
+  final String _lowerMenuLabel;
   late final String _lowerMenuName = menu.name.toLowerCase();
   late final String searchText = [
     _lowerTitle,
@@ -837,8 +872,9 @@ final class _QuickJumpModuleEntry {
     required this.title,
     required this.subtitle,
     required this.category,
+    required String menuLabel,
     required this.parentMenu,
-  });
+  }) : _lowerMenuLabel = menuLabel.toLowerCase();
 
   int rankFor(String query) {
     if (_lowerTitle == query || _lowerMenuLabel == query) return 0;

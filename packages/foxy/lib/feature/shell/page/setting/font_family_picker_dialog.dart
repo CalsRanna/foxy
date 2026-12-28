@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -12,8 +14,10 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// when canceled.
 class FontFamilyPickerDialog extends StatefulWidget {
   static const defaultOptionValue = '';
-  static const defaultOptionLabel = '默认字体';
-  static const previewSample = 'Foxy 界面预览 0123';
+  static const defaultOptionLabel =
+      FoxyDefaults.metadataFontFamilyPickerDialogDefaultFont;
+  static const previewSample =
+      FoxyDefaults.metadataFontFamilyPickerDialogValue0123;
 
   final String? initialValue;
   final List<SystemFont> fonts;
@@ -34,11 +38,17 @@ class FontFamilyPickerDialog extends StatefulWidget {
     String? family,
     List<SystemFont> fonts, {
     bool loading = false,
+    FoxyTexts? texts,
   }) {
-    if (family == null || family.isEmpty) return defaultOptionLabel;
+    if (family == null || family.isEmpty) {
+      return (texts ?? FoxyTexts.chinese).metadata(defaultOptionLabel);
+    }
     final match = fonts.where((font) => font.family == family).firstOrNull;
     if (match != null) return match.displayName;
-    return loading ? family : '$family（未安装）';
+    return loading
+        ? family
+        : (texts ?? FoxyTexts.chinese).shell.fontFamilyPickerDialog
+              .notInstalled(family);
   }
 }
 
@@ -60,7 +70,7 @@ class _FontFamilyOption {
     if (q.isEmpty) return true;
     if (isDefault) {
       return label.toLowerCase().contains(q) ||
-          '跟随系统'.contains(q) ||
+          FoxyTexts.chinese.shell.fontFamilyPickerDialog.system.contains(q) ||
           'default'.contains(q) ||
           'system'.contains(q);
     }
@@ -71,6 +81,7 @@ class _FontFamilyOption {
 class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
   final _searchController = TextEditingController();
   final _selectionController = ShadRadioController<String>();
+  List<SystemFont>? _loadedFonts;
   late List<_FontFamilyOption> _allOptions;
   late List<_FontFamilyOption> _rows;
   var _loading = false;
@@ -84,29 +95,32 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
   Widget build(BuildContext context) {
     if (_loading) {
       return FoxyDialog(
-        title: '选择界面字体',
+        title: context.t.shell.fontFamilyPickerDialog.selectInterfaceFont,
         actions: [
           FoxyButton.outline(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('取消'),
+            child: Text(context.t.common.cancel),
           ),
         ],
-        child: FoxyDialog.loadingPanel(context, label: '正在读取系统字体'),
+        child: FoxyDialog.loadingPanel(
+          context,
+          label: context.t.shell.fontFamilyPickerDialog.readingSystemFonts,
+        ),
       );
     }
 
     return FoxyDialog(
-      title: '选择界面字体',
+      title: context.t.shell.fontFamilyPickerDialog.selectInterfaceFont,
       scrollable: false,
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(context.t.common.cancel),
         ),
         FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
-          child: const Text('确定'),
+          child: Text(context.t.common.confirm),
         ),
       ],
       child: Column(
@@ -118,7 +132,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
               FoxyDialog.filterInput(
                 controller: _searchController,
                 autofocus: true,
-                placeholder: '字体名称',
+                placeholder: context.t.shell.fontFamilyPickerDialog.fontName,
                 onSubmitted: _doSearch,
               ),
             ],
@@ -131,7 +145,8 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
               child: FoxyDataTable<_FontFamilyOption>(
                 rows: _rows,
                 queryVersion: _queryVersion,
-                emptyText: '未找到匹配字体',
+                emptyText:
+                    context.t.shell.fontFamilyPickerDialog.noMatchingFonts,
                 keyOf: (row) => row.value,
                 selectedKey: _selectedValue,
                 onRowTap: (row) => _selectionController.value = row.value,
@@ -149,7 +164,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
                     ),
                   ),
                   FoxyTableColumn.fixed(
-                    label: '字体名称',
+                    label: context.t.shell.fontFamilyPickerDialog.fontName,
                     width: 260,
                     cell: (_, row) => Text(
                       row.label,
@@ -158,9 +173,9 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
                     ),
                   ),
                   FoxyTableColumn.flex(
-                    label: '效果预览',
+                    label: context.t.shell.fontFamilyPickerDialog.preview,
                     cell: (_, row) => Text(
-                      FontFamilyPickerDialog.previewSample,
+                      context.t.metadata(FontFamilyPickerDialog.previewSample),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -181,6 +196,16 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _allOptions = _buildOptions(_loadedFonts ?? widget.fonts);
+    final q = _searchController.text.trim().toLowerCase();
+    _rows = q.isEmpty
+        ? _allOptions
+        : _allOptions.where((row) => row.matchesQuery(q)).toList();
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     _selectionController.dispose();
@@ -190,8 +215,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
   @override
   void initState() {
     super.initState();
-    _allOptions = _buildOptions(widget.fonts);
-    _rows = _allOptions;
+
     _selectionController.value =
         widget.initialValue ?? FontFamilyPickerDialog.defaultOptionValue;
     _selectionController.addListener(_onSelectionChanged);
@@ -207,12 +231,15 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
     return [
       _FontFamilyOption(
         value: FontFamilyPickerDialog.defaultOptionValue,
-        label: FontFamilyPickerDialog.defaultOptionLabel,
+        label: context.t.metadata(FontFamilyPickerDialog.defaultOptionLabel),
         previewFontFamily: FoxyTheme.defaultFontFamily,
         isDefault: true,
       ),
       if (current != null && current.isNotEmpty && !hasCurrentInInstalled)
-        _FontFamilyOption(value: current, label: '$current（未安装）'),
+        _FontFamilyOption(
+          value: current,
+          label: context.t.shell.fontFamilyPickerDialog.notInstalled2(current),
+        ),
       ...fonts.map(
         (font) => _FontFamilyOption(
           value: font.family,
@@ -237,6 +264,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
       final loaded = await widget.loadFonts!();
       if (!mounted) return;
       setState(() {
+        _loadedFonts = loaded;
         _allOptions = _buildOptions(loaded);
         _rows = _allOptions;
         _loading = false;

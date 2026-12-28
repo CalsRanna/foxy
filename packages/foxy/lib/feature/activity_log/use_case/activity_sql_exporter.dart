@@ -12,6 +12,8 @@ abstract final class ActivitySqlExporter {
     ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
     DateTime? exportedAt,
   }) async {
+    final terms =
+        (options.texts ?? FoxyTexts.chinese).activity.activitySqlExporter;
     final ordered = logs.toList()..sort(_compareChronologically);
     final now = exportedAt ?? DateTime.now();
     final body = StringBuffer();
@@ -23,7 +25,7 @@ abstract final class ActivitySqlExporter {
       final rows = log.details?.rows ?? const <ActivityRowChange>[];
       if (rows.isEmpty) {
         skippedCount++;
-        warnings.add('Skipped #${log.id} (${log.entityName}): no row details');
+        warnings.add(terms.noDetails(id: '${log.id}', name: log.entityName));
         continue;
       }
 
@@ -39,9 +41,13 @@ abstract final class ActivitySqlExporter {
         if (generated == null) {
           skippedCount++;
           final keyDesc = _formatKeySummary(row.afterKey ?? row.beforeKey);
-          final warning = '已跳过 ${row.table} ($keyDesc)，缺少新增时的快照，无法还原原始数据';
+          final warning = terms.export(table: row.table, keyDesc: keyDesc);
           warnings.add(warning);
-          logStatements.add('-- $warning');
+          // A community translation can contain line breaks. Keep the entire
+          // warning inside a SQL comment.
+          logStatements.add(
+            '-- ${warning.replaceAll(RegExp(r'[\r\n]+'), ' ')}',
+          );
           continue;
         }
         if (generated.isEmpty) continue;
@@ -215,10 +221,12 @@ abstract final class ActivitySqlExporter {
 final class ActivitySqlExportOptions {
   final bool excludeDbc;
   final bool idempotent;
+  final FoxyTexts? texts;
 
   const ActivitySqlExportOptions({
     this.excludeDbc = false,
     this.idempotent = true,
+    this.texts,
   });
 }
 

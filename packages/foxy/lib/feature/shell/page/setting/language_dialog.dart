@@ -1,0 +1,213 @@
+import 'dart:io';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/material.dart';
+import 'package:foxy/shared/l10n/language_pack.dart';
+import 'package:foxy/shared/state/language_view_model.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
+import 'package:signals/signals_flutter.dart';
+
+class LanguageDialog extends StatefulWidget {
+  final LanguageViewModel model;
+  final ConfigUtil config;
+  const LanguageDialog({super.key, required this.model, required this.config});
+
+  @override
+  State<LanguageDialog> createState() => _LanguageDialogState();
+}
+
+class _LanguageDialogState extends State<LanguageDialog> {
+  static const _types = [
+    XTypeGroup(label: 'Foxy', extensions: ['foxylang']),
+  ];
+  LanguagePack? _preview;
+  bool _busy = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final labels = t.language;
+    final preview = _preview;
+    return SignalBuilder(
+      builder: (_) {
+        final model = widget.model;
+        final selected = model.selected.value;
+        final installed = model.installed.value;
+        final enabled = !_busy && !model.saving.value;
+        Widget option(String? id, String name) {
+          return FoxyButton.outline(
+            enabled: enabled,
+            onPressed: () => _run(() async {
+              await model.select(widget.config, id);
+              if (context.mounted) Navigator.of(context).pop();
+            }),
+            leading: selected == id
+                ? const Icon(HugeIcons.strokeRoundedTick01)
+                : null,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth:
+                    DialogUtil.constraints(
+                      context,
+                      size: DialogSize.medium,
+                    ).maxWidth *
+                    .6,
+              ),
+              child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+          );
+        }
+
+        return FoxyDialog(
+          title: labels.title,
+          size: DialogSize.medium,
+          description: labels.description,
+          actions: [
+            FoxyButton.outline(
+              enabled: enabled,
+              onPressed: () {
+                if (preview == null) {
+                  Navigator.of(context).pop();
+                } else {
+                  setState(() => _preview = null);
+                }
+              },
+              child: Text(t.common.cancel),
+            ),
+            if (preview != null)
+              FoxyButton(
+                enabled: enabled,
+                onPressed: () => _run(() async {
+                  await model.select(
+                    widget.config,
+                    preview.id,
+                    install: preview,
+                  );
+                  if (context.mounted) Navigator.of(context).pop();
+                }),
+                child: Text(labels.install),
+              ),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: FoxyTheme.spacingSm,
+            children: [
+              if (preview == null) ...[
+                option(null, labels.system),
+                option(LanguageViewModel.zh, labels.officialZh),
+                option(LanguageViewModel.en, labels.officialEn),
+                for (final pack in installed.values)
+                  option(
+                    pack.id,
+                    '${pack.name} · ${pack.texts.locale} · ${pack.id}',
+                  ),
+                const Divider(),
+                Wrap(
+                  spacing: FoxyTheme.spacingSm,
+                  runSpacing: FoxyTheme.spacingSm,
+                  children: [
+                    FoxyButton(
+                      enabled: enabled,
+                      onPressed: () => _run(_open),
+                      child: Text(labels.check),
+                    ),
+                    FoxyButton.outline(
+                      enabled: enabled,
+                      onPressed: () => _run(() => _export()),
+                      child: Text(labels.exportTemplate),
+                    ),
+                    if (installed[selected] case final pack?)
+                      FoxyButton.outline(
+                        enabled: enabled,
+                        onPressed: () => _run(() => _export(pack)),
+                        child: Text(labels.exportPack),
+                      ),
+                  ],
+                ),
+              ] else ...[
+                FoxyDialog.sectionTitle(
+                  context,
+                  '${preview.name} · ${preview.texts.locale}',
+                ),
+                FoxyDialog.hint(context, preview.id),
+                FoxyDialog.body(
+                  labels.report(
+                    current: preview.texts.translated,
+                    total: preview.texts.total,
+                    invalid: preview.texts.invalid.length,
+                  ),
+                ),
+                if (installed.containsKey(preview.id))
+                  FoxyDialog.body(labels.replace),
+                if (preview.texts.invalid.isNotEmpty) ...[
+                  FoxyDialog.sectionTitle(context, labels.issues),
+                  SelectionArea(
+                    child: FoxyDialog.body(preview.texts.invalid.join('\n')),
+                  ),
+                ],
+                if (preview.texts.missing.isNotEmpty) ...[
+                  FoxyDialog.sectionTitle(context, labels.missing),
+                  SelectionArea(
+                    child: FoxyDialog.body(preview.texts.missing.join('\n')),
+                  ),
+                ],
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _export([LanguagePack? pack]) async {
+    final chinese = context.t.locale.startsWith('zh');
+    final target = await getSaveLocation(
+      suggestedName: '${pack?.id ?? 'template'}.foxylang',
+      acceptedTypeGroups: _types,
+    );
+    if (target == null || !mounted) return;
+    final path = target.path.toLowerCase().endsWith('.foxylang')
+        ? target.path
+        : '${target.path}.foxylang';
+    await File(path).writeAsBytes(
+      pack?.export() ?? LanguagePack.template(chinese: chinese),
+      flush: true,
+    );
+    if (mounted) {
+      DialogUtil.instance.successMessage(FoxyTexts.msg.language.exported);
+    }
+  }
+
+  Future<void> _open() async {
+    final file = await openFile(acceptedTypeGroups: _types);
+    if (file == null || !mounted) return;
+    final pack = await LanguagePack.read(File(file.path));
+    if (mounted) setState(() => _preview = pack);
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await action();
+    } on FormatException {
+      if (mounted) {
+        DialogUtil.instance.errorMessage(FoxyTexts.msg.language.invalid);
+      }
+    } catch (error) {
+      if (mounted) {
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.language.failed(FoxyExceptions.describe(error)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+}

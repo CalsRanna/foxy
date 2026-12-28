@@ -5,6 +5,7 @@ import 'package:foxy/feature/activity_log/page/activity_sql_export_dialog.dart';
 import 'package:foxy/feature/activity_log/use_case/rollback_activity_log_use_case.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -17,17 +18,17 @@ class ActivityLogDetail extends StatefulWidget {
   @override
   State<ActivityLogDetail> createState() => _ActivityLogDetailState();
 
-  static String _rowActionLabel(ActivityRowChange row) {
+  static String _rowActionLabel(ActivityRowChange row, FoxyTexts texts) {
     final before = row.beforeKey;
     final after = row.afterKey;
-    if (before == null && after != null) return '新增';
-    if (before != null && after == null) return '删除';
+    if (before == null && after != null) return texts.common.create;
+    if (before != null && after == null) return texts.common.delete;
     if (before != null &&
         after != null &&
         !const DeepCollectionEquality().equals(before, after)) {
-      return '主键变更';
+      return texts.activity.activityLogDetail.primaryKeyChanged;
     }
-    return '更新';
+    return texts.common.update;
   }
 }
 
@@ -42,12 +43,12 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
     final source = details?.sourceKey;
     final rows = details?.rows ?? const <ActivityRowChange>[];
     final entityName = activity.entityName.trim().isEmpty
-        ? '未命名记录'
+        ? context.t.activity.activityLogDetail.untitledRecord
         : activity.entityName;
     final eligibility = RollbackActivityLogUseCase.checkEligibility(activity);
 
     return FoxyDialog(
-      title: '${activity.actionType.label} $entityName',
+      title: '${context.t.metadata(activity.actionType.label)} $entityName',
       description: _descriptionText(),
       dismissible: !_rollingBack,
       actions: [
@@ -55,20 +56,26 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
           FoxyButton.outline(
             enabled: !_rollingBack,
             onPressed: _openExportDialog,
-            child: const Text('导出 SQL'),
+            child: Text(context.t.activity.activityLogDetail.exportSql),
           ),
           const Spacer(),
         ],
         FoxyButton.outline(
           enabled: !_rollingBack,
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('关闭'),
+          child: Text(context.t.common.close),
         ),
         FoxyButton.destructive(
           enabled: eligibility.canRollback && !_rollingBack,
-          disabledTooltip: eligibility.canRollback ? null : eligibility.reason,
+          disabledTooltip: eligibility.reason == null
+              ? null
+              : context.t.metadata(eligibility.reason!),
           onPressed: _rollback,
-          child: Text(_rollingBack ? '撤销中' : '撤销变更'),
+          child: Text(
+            _rollingBack
+                ? context.t.activity.activityLogDetail.undoing
+                : context.t.activity.activityLogDetail.undoChange,
+          ),
         ),
       ],
       child: SelectionArea(
@@ -91,8 +98,8 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
                           ),
                   showRowAction:
                       rows.length > 1 ||
-                      ActivityLogDetail._rowActionLabel(row) !=
-                          activity.actionType.label,
+                      ActivityLogDetail._rowActionLabel(row, context.t) !=
+                          context.t.metadata(activity.actionType.label),
                 ),
               ),
           ],
@@ -106,16 +113,20 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
     final rows = details?.rows ?? const <ActivityRowChange>[];
     final fieldCount = details?.fieldCount ?? 0;
     final moduleLabel =
-        ActivityLogPresentation.tableDisplayName(activity.module) ??
+        ActivityLogPresentation.tableDisplayName(
+          activity.module,
+          texts: context.t,
+        ) ??
         activity.module;
     final parts = <String>[
       moduleLabel,
-      activity.worldDatabase ?? '来源世界库未知',
+      activity.worldDatabase ??
+          context.t.activity.activityLogDetail.sourceWorldBankUnknown,
       ActivityLogPresentation.timestamp(activity.createdAt),
       if (fieldCount > 0)
-        '$fieldCount 个字段'
+        context.t.activity.activityLogDetail.fields('$fieldCount')
       else if (rows.isNotEmpty)
-        '影响 ${rows.length} 条记录',
+        context.t.activity.activityLogDetail.impactLog('${rows.length}'),
     ];
     return parts.join(' · ');
   }
@@ -129,21 +140,32 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
 
   Future<void> _rollback() async {
     final confirmed = await DialogUtil.instance.confirm(
-      title: '确认撤销变更',
-      description: '确定要撤销这条「${activity.actionType.label}」变更并写回数据库吗？',
-      confirmText: '撤销',
+      title: context.t.activity.activityLogDetail.confirmUndo,
+      description: context.t.activity.activityLogDetail.rollbackDescription(
+        context.t.metadata(activity.actionType.label),
+      ),
+      confirmText: context.t.activity.activityLogDetail.undo,
       destructive: true,
     );
     if (!confirmed || !mounted) return;
     setState(() => _rollingBack = true);
     try {
-      await GetIt.instance.get<RollbackActivityLogUseCase>().execute(activity);
+      await GetIt.instance.get<RollbackActivityLogUseCase>().execute(
+        activity,
+        texts: context.t,
+      );
       if (!mounted) return;
-      DialogUtil.instance.success('已撤销该变更');
+      DialogUtil.instance.successMessage(
+        FoxyTexts.msg.activity.activityLogDetail.theChangeWasCancelled,
+      );
       Navigator.of(context).pop();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error('撤销失败：${FoxyExceptions.message(error)}');
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.activity.activityLogDetail.undoingFailed(
+          FoxyExceptions.describe(error),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _rollingBack = false);
     }
@@ -167,7 +189,9 @@ class _CollapsedDiffToggleState extends State<_CollapsedDiffToggle> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final label = '展开 ${widget.count} 行未变更内容';
+    final label = context.t.activity.activityLogDetail.expandLineUnchanged(
+      '${widget.count}',
+    );
     final background = _hovered || _focused
         ? colors.accent
         : colors.muted.withValues(alpha: FoxyTheme.alphaStrong);
@@ -242,7 +266,7 @@ class _CopySourceRow extends StatelessWidget {
     final keyText = sourceKey.entries
         .map(
           (entry) =>
-              '${entry.key}=${ActivityLogPresentation.formatKeyValue(entry.value)}',
+              '${entry.key}=${ActivityLogPresentation.formatKeyValue(entry.value, texts: context.t)}',
         )
         .join(' · ');
 
@@ -257,7 +281,7 @@ class _CopySourceRow extends StatelessWidget {
         spacing: FoxyTheme.spacingSm,
         children: [
           Text(
-            '复制来源',
+            context.t.activity.activityLogDetail.copySource,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               fontWeight: FoxyTheme.fontWeightMedium,
@@ -295,7 +319,7 @@ class _EmptyDetailState extends StatelessWidget {
         spacing: FoxyTheme.spacingXs,
         children: [
           Text(
-            '暂无变更明细',
+            context.t.activity.activityLogDetail.noChangeAtThisTime,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeBody,
               fontWeight: FoxyTheme.fontWeightMedium,
@@ -303,7 +327,7 @@ class _EmptyDetailState extends StatelessWidget {
             ),
           ),
           Text(
-            '该条动态未记录字段级变更明细',
+            context.t.activity.activityLogDetail.thisDynamicDoesNotRecordThe,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               color: colors.mutedForeground,
@@ -338,7 +362,9 @@ class _FieldChangeRow extends StatelessWidget {
       row,
       column,
     );
-    final label = ActivityLogPresentation.fieldLabel(row.table, column);
+    final label = context.t.metadata(
+      ActivityLogPresentation.fieldLabel(row.table, column),
+    );
     final flagDiff = identical(before, after)
         ? ActivityLogPresentation.diffFlags(change, before)
         : null;
@@ -394,10 +420,12 @@ class _FieldChangeRow extends StatelessWidget {
 
     final beforeText = ActivityLogPresentation.formatValue(
       change.before,
+      texts: context.t,
       semantics: before,
     );
     final afterText = ActivityLogPresentation.formatValue(
       change.after,
+      texts: context.t,
       semantics: after,
     );
     final isShortSingleLine =
@@ -557,7 +585,7 @@ class _FlagDiffView extends StatelessWidget {
             ...diff.added.map(
               (item) => _FlagChip(
                 marker: '+',
-                label: item.label,
+                label: context.t.definition(item.label),
                 markerColor: addedColor,
                 textColor: colors.foreground,
                 background: addedColor.withValues(alpha: FoxyTheme.alphaSubtle),
@@ -566,7 +594,7 @@ class _FlagDiffView extends StatelessWidget {
             ...diff.removed.map(
               (item) => _FlagChip(
                 marker: '-',
-                label: item.label,
+                label: context.t.definition(item.label),
                 markerColor: removedColor,
                 textColor: colors.mutedForeground,
                 background: removedColor.withValues(
@@ -740,9 +768,14 @@ class _RowSection extends StatelessWidget {
         !const DeepCollectionEquality().equals(before, after);
 
     final tableLabel = showTableLabel
-        ? ActivityLogPresentation.tableDisplayName(row.table)
+        ? ActivityLogPresentation.tableDisplayName(row.table, texts: context.t)
         : null;
-    final keySummary = _formatKeySummary(before, after, isKeyRenamed);
+    final keySummary = _formatKeySummary(
+      before,
+      after,
+      isKeyRenamed,
+      context.t,
+    );
     final changeEntries = row.changes.entries.toList();
 
     return Column(
@@ -774,7 +807,7 @@ class _RowSection extends StatelessWidget {
               FoxyBadge.neutral(keySummary, size: FoxyBadgeSize.compact),
             if (showRowAction)
               FoxyBadge.outline(
-                ActivityLogDetail._rowActionLabel(row),
+                ActivityLogDetail._rowActionLabel(row, context.t),
                 size: FoxyBadgeSize.compact,
               ),
           ],
@@ -798,13 +831,23 @@ class _RowSection extends StatelessWidget {
                             context,
                             child: Row(
                               spacing: FoxyTheme.spacingSm,
-                              children: const [
+                              children: [
                                 SizedBox(
                                   width: _FieldChangeRow._labelWidth,
-                                  child: Text('字段'),
+                                  child: Text(
+                                    context.t.activity.activityLogDetail.field,
+                                  ),
                                 ),
-                                Expanded(child: Text('变更前')),
-                                Expanded(child: Text('变更后')),
+                                Expanded(
+                                  child: Text(
+                                    context.t.activity.activityLogDetail.before,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    context.t.activity.activityLogDetail.after,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -837,9 +880,9 @@ class _RowSection extends StatelessWidget {
   }) {
     final colors = FoxyTheme.colorsOf(context);
     final message = switch ((isInsert, isDelete)) {
-      (true, _) => '已写入新记录（未记录字段级初始值）',
-      (_, true) => '已删除该记录',
-      _ => '差异暂不可用',
+      (true, _) => context.t.activity.activityLogDetail.buildEmptyChangesBody,
+      (_, true) => context.t.activity.activityLogDetail.deleted,
+      _ => context.t.activity.activityLogDetail.discrepanciesNotAvailable,
     };
     return Padding(
       padding: const EdgeInsets.all(FoxyTheme.spacingMd),
@@ -853,10 +896,10 @@ class _RowSection extends StatelessWidget {
     );
   }
 
-  String _formatKey(Map<String, Object?> key) => key.entries
+  String _formatKey(Map<String, Object?> key, FoxyTexts texts) => key.entries
       .map(
         (entry) =>
-            '${entry.key}=${ActivityLogPresentation.formatKeyValue(entry.value)}',
+            '${entry.key}=${ActivityLogPresentation.formatKeyValue(entry.value, texts: texts)}',
       )
       .join(' · ');
 
@@ -864,12 +907,13 @@ class _RowSection extends StatelessWidget {
     Map<String, Object?>? before,
     Map<String, Object?>? after,
     bool isKeyRenamed,
+    FoxyTexts texts,
   ) {
     if (isKeyRenamed && before != null && after != null) {
-      return '${_formatKey(before)} → ${_formatKey(after)}';
+      return '${_formatKey(before, texts)} → ${_formatKey(after, texts)}';
     }
     final key = after ?? before;
-    return key == null ? '' : _formatKey(key);
+    return key == null ? '' : _formatKey(key, texts);
   }
 
   List<Widget> _interleaveDividers(BuildContext context, List<Widget> items) {

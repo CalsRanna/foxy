@@ -81,7 +81,10 @@ void main() {
       final ok = await vm.saveClientDir(p.join(tempDir.path, '不存在'));
 
       expect(ok, isFalse);
-      expect(vm.clientDirError.value, contains('不存在'));
+      expect(
+        FoxyTexts.chinese.resolve(vm.clientDirError.value!),
+        contains('不存在'),
+      );
       expect(vm.isClientDirConfigured, isFalse);
     },
   );
@@ -89,7 +92,13 @@ void main() {
   test('saveClientDir rejects an empty path and shows an error', () async {
     final vm = buildVm();
     expect(await vm.saveClientDir('   '), isFalse);
-    expect(vm.clientDirError.value, contains('客户端目录'));
+    final error = vm.clientDirError.value!;
+    expect(FoxyTexts.chinese.resolve(error), contains('客户端目录'));
+    expect(FoxyTexts.english.resolve(error), 'Client directory is required.');
+    final custom = FoxyTexts.community('en-US', {
+      'shell.yaml': 'setupStatus:\n  pleaseChoose: "Select {label}"',
+    });
+    expect(custom.resolve(error), FoxyTexts.chinese.resolve(error));
   });
 
   test(
@@ -118,13 +127,24 @@ void main() {
     final vm = buildVm();
 
     expect(await vm.saveClientDir(client.path), isFalse);
-    expect(vm.clientDirError.value, contains('未找到 MPQ'));
+    expect(
+      FoxyTexts.chinese.resolve(vm.clientDirError.value!),
+      contains('未找到 MPQ'),
+    );
     expect(vm.isClientDirConfigured, isFalse);
     // Nothing is persisted, so the stale mpq_dir is left untouched instead
     // of being emptied into a half-configured state.
     final config = await configUtil.load();
     expect(config['client_dir'], isNull);
     expect(config['mpq_dir'], p.join('旧', 'mpq'));
+  });
+
+  test('the missing server directory uses the active field label', () async {
+    final vm = buildVm();
+    expect(await vm.saveServerDir(' '), isFalse);
+    final error = vm.serverDirError.value!;
+    expect(FoxyTexts.english.resolve(error), 'Server directory is required.');
+    expect(FoxyTexts.chinese.resolve(error), contains('服务端目录'));
   });
 
   test(
@@ -151,7 +171,10 @@ void main() {
     final vm = buildVm(findDbcDir: (_) async => null);
 
     expect(await vm.saveServerDir(server.path), isFalse);
-    expect(vm.serverDirError.value, contains('未找到 DBC'));
+    expect(
+      FoxyTexts.chinese.resolve(vm.serverDirError.value!),
+      contains('未找到 DBC'),
+    );
     expect(vm.isServerDirConfigured, isFalse);
     expect((await configUtil.load())['server_dir'], isNull);
   });
@@ -161,7 +184,10 @@ void main() {
     () async {
       final vm = buildVm();
       expect(await vm.saveServerDir(p.join(tempDir.path, '不存在')), isFalse);
-      expect(vm.serverDirError.value, contains('不存在'));
+      expect(
+        FoxyTexts.chinese.resolve(vm.serverDirError.value!),
+        contains('不存在'),
+      );
     },
   );
 

@@ -1,3 +1,4 @@
+import 'package:foxy/shared/state/language_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_theme_model.dart';
 import 'package:get_it/get_it.dart';
@@ -12,6 +13,7 @@ class FoxyStateViewModel {
   static const updateChannelConfigKey = 'update_channel';
   static const dbcReminderConfigKey = 'dbc_reminder_enabled';
 
+  final language = LanguageViewModel();
   final initialized = signal(false);
   final loading = signal(false);
   final errorMessage = signal<String?>(null);
@@ -36,6 +38,7 @@ class FoxyStateViewModel {
   Future<void> loadPreferences(ConfigUtil configUtil) async {
     try {
       final config = await configUtil.load();
+      language.restore(config);
       themeMode.value = FoxyThemeMode.fromConfig(config[themeModeConfigKey]);
       themePreset.value = FoxyThemePreset.fromConfig(
         config[themePresetConfigKey],

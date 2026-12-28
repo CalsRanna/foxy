@@ -5,6 +5,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -35,19 +36,23 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingSm,
       children: [
-        FoxyDialog.hint(context, target.description),
+        FoxyDialog.hint(context, context.t.metadata(target.description)),
         FoxyFormItem(
-          label: '目录路径',
+          label: context.t.shell.directorySettingRow.directoryPath,
           child: Row(
             spacing: FoxyTheme.spacingSm,
             children: [
               Expanded(
                 child: FoxyStringInput(
                   controller: controller,
-                  placeholder: '选择或输入${target.title}路径',
+                  placeholder: context.t.shell.directorySettingRow
+                      .selectOrEnterPath(context.t.metadata(target.title)),
                 ),
               ),
-              FoxyButton.outline(onPressed: _browse, child: const Text('浏览目录')),
+              FoxyButton.outline(
+                onPressed: _browse,
+                child: Text(context.t.shell.directorySettingRow.browse),
+              ),
             ],
           ),
         ),
@@ -130,7 +135,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   Text(
-                    target.title,
+                    context.t.metadata(target.title),
                     style: const TextStyle(
                       fontWeight: FoxyTheme.fontWeightSemibold,
                     ),
@@ -138,8 +143,16 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                   if (path == null)
                     Text(
                       target == DirectoryConfigTarget.clientDir
-                          ? '尚未配置 · 用于提取图标和导出 MPQ 补丁'
-                          : '尚未配置 · 用于导入和导出 DBC 文件',
+                          ? context
+                                .t
+                                .shell
+                                .directorySettingRow
+                                .notConfiguredToExtractIconsAnd
+                          : context
+                                .t
+                                .shell
+                                .directorySettingRow
+                                .notConfiguredForImportingAndExporting,
                       style: detailStyle,
                     )
                   else
@@ -151,7 +164,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                     ),
                   if (missing)
                     Text(
-                      '目录不存在，请重新设置。',
+                      context.t.shell.directorySettingRow.directoryMissing,
                       style: detailStyle.copyWith(color: colors.destructive),
                     ),
                 ],
@@ -161,7 +174,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
               size: FoxyButtonSize.sm,
               enabled: !_selecting,
               onPressed: _selectDirectory,
-              child: Text('浏览目录'),
+              child: Text(context.t.shell.directorySettingRow.browse),
             ),
           ],
         );
@@ -182,7 +195,11 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
       await target.save(context, vm, path);
     } catch (error) {
       if (mounted) {
-        DialogUtil.instance.error('选择目录失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.shell.directorySettingRow.chooseDirectoryFailed(
+            FoxyExceptions.describe(error),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _selecting = false);
@@ -205,7 +222,7 @@ extension DirectoryConfigTargetBehavior on DirectoryConfigTarget {
       ? vm.isClientDirConfigured
       : vm.isServerDirConfigured;
 
-  String? errorOf(SetupStatusViewModel vm) =>
+  FoxyMessage? errorOf(SetupStatusViewModel vm) =>
       this == DirectoryConfigTarget.clientDir
       ? vm.clientDirError.value
       : vm.serverDirError.value;
@@ -226,12 +243,16 @@ extension DirectoryConfigTargetBehavior on DirectoryConfigTarget {
           : vm.saveServerDir(path));
       if (!saved && context.mounted) {
         final error = errorOf(vm);
-        if (error != null) DialogUtil.instance.error(error);
+        if (error != null) DialogUtil.instance.errorMessage(error);
       }
       return saved;
     } catch (error) {
       if (context.mounted) {
-        DialogUtil.instance.error('保存目录失败：${FoxyExceptions.message(error)}');
+        DialogUtil.instance.errorMessage(
+          FoxyTexts.msg.shell.directorySettingRow.saveDirectoryFailed(
+            FoxyExceptions.describe(error),
+          ),
+        );
       }
       return false;
     }

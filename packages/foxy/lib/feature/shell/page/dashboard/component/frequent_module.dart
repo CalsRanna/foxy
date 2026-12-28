@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
@@ -26,7 +27,7 @@ class FrequentModuleComponent extends StatelessWidget {
 
     if (features.isEmpty) {
       return DashboardCard(
-        title: const Text('常用功能'),
+        title: Text(context.t.shell.frequentModule.commonFunctions),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingLg,
@@ -45,7 +46,7 @@ class FrequentModuleComponent extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '还没有收藏的功能，在「更多功能」中点击星标或右键即可收藏。',
+                  context.t.shell.frequentModule.noFavorites,
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeBody,
                     color: colors.mutedForeground,
@@ -85,7 +86,7 @@ class FrequentModuleComponent extends StatelessWidget {
     }
 
     return DashboardCard(
-      title: const Text('常用功能'),
+      title: Text(context.t.shell.frequentModule.commonFunctions),
       child: Padding(
         padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Column(

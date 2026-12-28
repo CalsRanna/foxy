@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.dart';
@@ -40,11 +41,13 @@ import 'package:foxy/feature/game_data/rule/view_model/smart_script_detail_view_
 import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/shortcut_guide.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/scaffold_page.dart';
 import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -169,6 +172,144 @@ void main() {
     if (shift) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
     await tester.sendKeyUpEvent(modifier);
   }
+
+  testWidgets('shortcut guide and record buttons translate the same commands', (
+    tester,
+  ) async {
+    final graph = ReferenceGraph.fromSemantics(const {
+      'npc_vendor': {
+        'item': ColumnSemantics.reference(
+          label: '物品',
+          reference: ColumnReference(table: 'item_template', column: 'entry'),
+        ),
+      },
+    }, matchModeOverrides: const {});
+    final language = ValueNotifier(FoxyTexts.chinese);
+    addTearDown(language.dispose);
+    await tester.pumpWidget(
+      ValueListenableBuilder(
+        valueListenable: language,
+        builder: (_, texts, child) =>
+            FoxyTextScope(texts: texts, child: child!),
+        child: ShadApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                const ShortcutGuide(),
+                const AskAgentActionButton(
+                  recordContext: AgentRecordContext(
+                    table: 'item_template',
+                    tableLabel: '物品模板',
+                    recordKey: '#42',
+                  ),
+                ),
+                WhereUsedActionButton(
+                  table: 'item_template',
+                  id: 42,
+                  graph: graph,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    for (final t in [
+      FoxyTexts.english,
+      FoxyTexts.community('en-US', {
+        'metadata.yaml': 'shortcut:\n  askAgentLabel: Ask about this\n  whereUsedLabel: References',
+      }),
+    ]) {
+      language.value = t;
+      await tester.pumpAndSettle();
+      for (final shortcut in FoxyShortcut.values.where((s) => s.showInGuide)) {
+        expect(find.text(t.metadata(shortcut.label)), findsOneWidget);
+      }
+      final tooltips = tester
+          .widgetList<FoxyIconButton>(find.byType(FoxyIconButton))
+          .map((b) => b.tooltip);
+      expect(
+        tooltips,
+        containsAll([
+          t.metadata(FoxyShortcut.askAgent.label),
+          t.metadata(FoxyShortcut.whereUsed.label),
+        ]),
+      );
+    }
+  });
+
+  testWidgets('open breadcrumbs follow editions and preserve nested routes', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1680, 960);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final language = ValueNotifier(FoxyTexts.chinese);
+    addTearDown(language.dispose);
+    await tester.pumpWidget(
+      ValueListenableBuilder(
+        valueListenable: language,
+        builder: (_, texts, child) =>
+            FoxyTextScope(texts: texts, child: child!),
+        child: ShadApp.router(routerConfig: router.config()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final facade = GetIt.instance.get<RouterFacade>();
+    facade.navigateToMenu(RouterMenu.itemTemplate, parentMenu: RouterMenu.more);
+    final item = ItemTemplateDetailRoute(itemTemplateKey: 123);
+    facade.navigateToDetail(route: item, parentMenu: RouterMenu.itemTemplate);
+    facade.pushDetail(
+      route: SpellDetailRoute(spellKey: 42),
+      menu: RouterMenu.spell,
+    );
+    await tester.pumpAndSettle();
+    final path = facade.path.value;
+    List<String> crumbs() => tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byType(ShadBreadcrumb),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((e) => e.data!)
+        .toList();
+    final original = crumbs();
+    expect(original.last, RouterMenu.spell.detailLabel);
+    language.value = FoxyTexts.english;
+    await tester.pumpAndSettle();
+    expect(crumbs(), [
+      'Dashboard',
+      'More',
+      'Item template list',
+      'Item template details',
+      'Spell details',
+    ]);
+    language.value = FoxyTexts.community('en-US', {
+      'metadata.yaml':
+          'menu:\n  itemTemplateTitle: Gear\n  dashboardTitle: Home',
+      'navigation.yaml': 'list: "All {title}"\ndetails: "Inspect {title}"',
+    });
+    await tester.pumpAndSettle();
+    expect(crumbs(), [
+      'Home',
+      original[1],
+      'All Gear',
+      'Inspect Gear',
+      original.last,
+    ]);
+    expect(facade.path.value, same(path));
+    expect(facade.activeMenu, RouterMenu.more);
+    await tester.tap(find.text('Inspect Gear'));
+    // The window title bar also recognizes double taps to maximize.
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(facade.path.value.last.route, same(item));
+    language.value = FoxyTexts.chinese;
+    await tester.pumpAndSettle();
+    expect(crumbs(), original.take(4));
+  });
 
   testWidgets(
     'Startup honors saved skip choices without showing setup or checking DBC',

@@ -1,4 +1,5 @@
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 /// Shared Chinese display names for world and `foxy` tables, consumed by both
 /// dashboard activity logs and the agent's `TableCatalog` (`TableInfo.label`).
@@ -7,86 +8,135 @@ abstract final class TableDisplayNames {
     for (final menu in RouterMenu.modules)
       _stripSchema(menu.primaryTable): menu.title,
     'achievement': RouterMenu.achievement.title,
-    'achievement_reward': '成就奖励',
+    'achievement_reward': FoxyDefaults.metadataTableDisplayNamesRewards,
     'area_table': RouterMenu.areaTable.title,
-    'areatrigger_involvedrelation': '触发器任务关联',
-    'areatrigger_tavern': '触发器旅店',
-    'areatrigger_teleport': '触发器传送目标',
-    'creature_default_trainer': '生物训练师',
-    'creature_equip_template': '生物装备',
-    'creature_formations': '生物编队',
-    'creature_onkill_reputation': '生物击杀声望',
-    'creature_questender': '生物交付任务',
-    'creature_questitem': '生物任务物品',
-    'creature_queststarter': '生物接取任务',
-    'creature_addon': '生物实例附加属性',
-    'creature_movement_override': '生物实例移动覆盖',
-    'creature_template_addon': '生物模板附加属性',
-    'creature_template_model': '生物模型',
-    'creature_template_movement': '生物移动参数',
-    'creature_template_resistance': '生物抗性',
-    'creature_template_spell': '生物法术',
-    'dbc_achievement_criteria': '成就条件',
-    'dbc_emotes_text_data': '表情文本数据',
-    'dbc_skill_line_ability': '技能线关联法术',
-    'dbc_skill_race_class_info': '技能线种族与职业限制',
-    'dungeon_access_requirements': '副本准入条件',
-    'game_event_creature': '事件生物',
-    'game_event_creature_quest': '事件生物任务',
-    'game_event_gameobject': '事件物体',
-    'game_event_gameobject_quest': '事件物体任务',
-    'game_event_npc_vendor': '事件商品',
-    'game_event_pool': '事件刷新池',
-    'game_event_prerequisite': '事件前置依赖',
-    'game_event_seasonal_questrelation': '事件季节任务',
-    'gameobject_questender': '游戏对象交付任务',
-    'gameobject_questitem': '游戏对象任务物品',
-    'gameobject_queststarter': '游戏对象接取任务',
-    'gameobject_addon': '游戏对象实例附加属性',
-    'gameobject_template_addon': '游戏对象模板附加属性',
-    'item_loot_template': '物品开启掉落',
-    'milling_loot_template': '研磨掉落',
-    'playercreateinfo_action': '出生动作条',
-    'playercreateinfo_cast_spell': '出生施放法术',
-    'playercreateinfo_item': '出生物品',
-    'playercreateinfo_skills': '出生技能',
-    'playercreateinfo_spell_custom': '出生法术',
-    'pool_creature': '刷新池生物成员',
-    'pool_gameobject': '刷新池物体成员',
-    'pool_pool': '刷新池子池成员',
-    'pool_quest': '刷新池任务成员',
-    'prospecting_loot_template': '选矿掉落',
-    'quest_details': '任务详情表现',
+    'areatrigger_involvedrelation':
+        FoxyDefaults.metadataTableDisplayNamesTriggerTaskAssociation,
+    'areatrigger_tavern': FoxyDefaults.metadataTableDisplayNamesTriggerInn,
+    'areatrigger_teleport':
+        FoxyDefaults.metadataTableDisplayNamesTriggerTransferTarget,
+    'creature_default_trainer':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalTrainer,
+    'creature_equip_template':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalEquipment,
+    'creature_formations':
+        FoxyDefaults.metadataTableDisplayNamesCreatureFormation,
+    'creature_onkill_reputation':
+        FoxyDefaults.metadataTableDisplayNamesBiokillingReputation,
+    'creature_questender':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalDeliveryTasks,
+    'creature_questitem':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalMissionItems,
+    'creature_queststarter':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalPickUpMission,
+    'creature_addon':
+        FoxyDefaults.metadataTableDisplayNamesBioexecutionProperties,
+    'creature_movement_override':
+        FoxyDefaults.metadataTableDisplayNamesBioexecutionMobileOverwrite,
+    'creature_template_addon': FoxyDefaults
+        .metadataTableDisplayNamesAdditionalPropertiesForBiologicalTemplates,
+    'creature_template_model':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalModel,
+    'creature_template_movement':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalTransportParameters,
+    'creature_template_resistance':
+        FoxyDefaults.metadataTableDisplayNamesBiologicalResistance,
+    'creature_template_spell':
+        FoxyDefaults.metadataTableDisplayNamesCreatureSpells,
+    'dbc_achievement_criteria':
+        FoxyDefaults.metadataTableDisplayNamesConditionsOfAchievement,
+    'dbc_emotes_text_data':
+        FoxyDefaults.metadataTableDisplayNamesEmoticonTextData,
+    'dbc_skill_line_ability':
+        FoxyDefaults.metadataTableDisplayNamesSkillsLineAssociationTechnique,
+    'dbc_skill_race_class_info': FoxyDefaults
+        .metadataTableDisplayNamesSkillLineRacesAndOccupationalRestrictions,
+    'dungeon_access_requirements':
+        FoxyDefaults.metadataTableDisplayNamesCopyAccessConditions,
+    'game_event_creature': FoxyDefaults.metadataTableDisplayNamesEventCreatures,
+    'game_event_creature_quest':
+        FoxyDefaults.metadataTableDisplayNamesIncidentBiotask,
+    'game_event_gameobject': FoxyDefaults.metadataTableDisplayNamesEventObjects,
+    'game_event_gameobject_quest':
+        FoxyDefaults.metadataTableDisplayNamesEventObjectMission,
+    'game_event_npc_vendor': FoxyDefaults.metadataTableDisplayNamesEventItems,
+    'game_event_pool':
+        FoxyDefaults.metadataTableDisplayNamesSynchronisingFolder,
+    'game_event_prerequisite':
+        FoxyDefaults.metadataTableDisplayNamesEventPreReliance,
+    'game_event_seasonal_questrelation':
+        FoxyDefaults.metadataTableDisplayNamesIncidentSeasonTask,
+    'gameobject_questender':
+        FoxyDefaults.metadataTableDisplayNamesOtherOrganiser,
+    'gameobject_questitem':
+        FoxyDefaults.metadataTableDisplayNamesOtherOrganiser2,
+    'gameobject_queststarter':
+        FoxyDefaults.metadataTableDisplayNamesOtherOrganiser3,
+    'gameobject_addon': FoxyDefaults
+        .metadataTableDisplayNamesAdditionalPropertiesForGameObjectInstances,
+    'gameobject_template_addon': FoxyDefaults
+        .metadataTableDisplayNamesAdditionalPropertiesForGameObjectTemplates,
+    'item_loot_template':
+        FoxyDefaults.metadataTableDisplayNamesTheObjectIsTurnedOnAnd,
+    'milling_loot_template': FoxyDefaults.metadataTableDisplayNamesMillingLoot,
+    'playercreateinfo_action':
+        FoxyDefaults.metadataTableDisplayNamesBirthActionStrips,
+    'playercreateinfo_cast_spell':
+        FoxyDefaults.metadataTableDisplayNamesTheArtOfBirth,
+    'playercreateinfo_item': FoxyDefaults.metadataTableDisplayNamesBirthItems,
+    'playercreateinfo_skills':
+        FoxyDefaults.metadataTableDisplayNamesBirthSkills,
+    'playercreateinfo_spell_custom':
+        FoxyDefaults.metadataTableDisplayNamesBirthMagic,
+    'pool_creature':
+        FoxyDefaults.metadataTableDisplayNamesRefreshThePoolBiomember,
+    'pool_gameobject':
+        FoxyDefaults.metadataTableDisplayNamesRefreshPoolObjectsMembers,
+    'pool_pool': FoxyDefaults.metadataTableDisplayNamesRefreshThePoolMembers,
+    'pool_quest': FoxyDefaults.metadataTableDisplayNamesRefreshPoolTasks,
+    'prospecting_loot_template':
+        FoxyDefaults.metadataTableDisplayNamesProspectingLoot,
+    'quest_details': FoxyDefaults.metadataTableDisplayNamesMissionDetails,
     'quest_info': RouterMenu.questInfo.title,
-    'quest_offer_reward': '任务奖励对话',
-    'quest_request_items': '任务交付对话',
+    'quest_offer_reward':
+        FoxyDefaults.metadataTableDisplayNamesMissionAwardDialogue,
+    'quest_request_items':
+        FoxyDefaults.metadataTableDisplayNamesMissionDeliveringDialogue,
     'quest_sort': RouterMenu.questSort.title,
-    'quest_template_addon': '任务附加属性',
+    'quest_template_addon':
+        FoxyDefaults.metadataTableDisplayNamesOtherOrganiser4,
     'skill_line': RouterMenu.skillLine.title,
     'spell': RouterMenu.spell.title,
-    'spell_area': '区域施法条件',
-    'spell_bonus_data': '法术加成系数',
-    'spell_custom_attr': '法术自定义属性',
-    'spell_enchant_proc_data': '附魔触发数据',
-    'spell_group': '法术分组',
+    'spell_area': FoxyDefaults.metadataTableDisplayNamesAreaRequirements,
+    'spell_bonus_data':
+        FoxyDefaults.metadataTableDisplayNamesTherapyPlusCoefficient,
+    'spell_custom_attr':
+        FoxyDefaults.metadataTableDisplayNamesMagicCustomProperties,
+    'spell_enchant_proc_data':
+        FoxyDefaults.metadataTableDisplayNamesAuxiliaryTriggerData,
+    'spell_group': FoxyDefaults.metadataTableDisplayNamesMagicGroup,
     'spell_item_enchantment': RouterMenu.spellItemEnchantment.title,
-    'spell_linked_spell': '关联法术',
-    'spell_loot_template': '法术掉落',
-    'spell_proc': '法术触发',
-    'spell_ranks': '法术等阶',
-    'trainer_spell': '训练师法术',
+    'spell_linked_spell': FoxyDefaults.metadataTableDisplayNamesLinkedSpells,
+    'spell_loot_template': FoxyDefaults.metadataTableDisplayNamesSpellLoot,
+    'spell_proc':
+        FoxyDefaults.metadataTableDisplayNamesConditionSourceTypeSpellProc,
+    'spell_ranks': FoxyDefaults.metadataTableDisplayNamesSpellRanks,
+    'trainer_spell': FoxyDefaults.metadataTableDisplayNamesTrainerInMagic,
   };
 
   /// Resolves a Chinese display name for a table or module identifier,
   /// stripping any leading schema qualifier and handling `*_locale` suffixes.
-  static String? of(String tableOrModule) {
+  static String? of(String tableOrModule, {FoxyTexts? texts}) {
     final bare = _stripSchema(tableOrModule);
     final exact = _labels[bare];
-    if (exact != null) return exact;
+    if (exact != null) return texts?.metadata(exact) ?? exact;
     if (bare.endsWith('_locale')) {
       final base = bare.substring(0, bare.length - '_locale'.length);
       final baseLabel = _labels[base];
-      if (baseLabel != null) return '$baseLabel本地化';
+      if (baseLabel != null) {
+        final t = texts ?? FoxyTexts.chinese;
+        return t.shared.tableDisplayNames.localize(t.metadata(baseLabel));
+      }
     }
     return null;
   }
