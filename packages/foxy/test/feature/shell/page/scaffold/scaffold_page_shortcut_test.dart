@@ -217,9 +217,9 @@ void main() {
     );
     for (final t in [
       FoxyTexts.english,
-      FoxyTexts.community('en-US', {
+      LanguageEdition.community('en-US', {
         'metadata.yaml': 'shortcut:\n  askAgentLabel: Ask about this\n  whereUsedLabel: References',
-      }),
+      }).texts,
     ]) {
       language.value = t;
       await tester.pumpAndSettle();
@@ -287,11 +287,11 @@ void main() {
       'Item template details',
       'Spell details',
     ]);
-    language.value = FoxyTexts.community('en-US', {
+    language.value = LanguageEdition.community('en-US', {
       'metadata.yaml':
           'menu:\n  itemTemplateTitle: Gear\n  dashboardTitle: Home',
       'navigation.yaml': 'list: "All {title}"\ndetails: "Inspect {title}"',
-    });
+    }).texts;
     await tester.pumpAndSettle();
     expect(crumbs(), [
       'Home',

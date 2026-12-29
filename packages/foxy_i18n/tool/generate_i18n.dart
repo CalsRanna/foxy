@@ -38,34 +38,24 @@ GeneratedTexts generate(
   Map<String, String> english, {
   Map<String, String> aliases = const {},
 }) {
-  final base = LanguageSource.read(chinese);
-  final translated = LanguageSource.read(english, leaves: base.keys.toSet());
-  final entries = <String, _Entry>{};
+  final base = LanguageSchema.parse(chinese);
+  final schema = base.schema;
+  final compiler = LanguageCompiler(schema);
+  final compiledZh = _official(compiler, 'zh-CN', base.source);
+  final compiledEn = _official(compiler, 'en-US', schema.read(english));
+  final entryList = schema.terms;
+  final entries = {for (final entry in entryList) entry.path: entry};
   final groups = <String, Set<String>>{'': <String>{}};
   final symbols = <String>{};
   final qualityKeys = <int>[];
-  for (final path in base.keys.toList()..sort()) {
-    final raw = base[path];
-    if (raw is! String || raw.isEmpty) {
-      throw FormatException('Invalid base text: $path');
-    }
-    if (path.startsWith('filters.') && !_filterLabel.hasMatch(raw)) {
+  for (final entry in entryList) {
+    final path = entry.path;
+    final params = base.parameters[path]!;
+    final ref = entry.ref;
+    if (path.startsWith('filters.') &&
+        (ref != null || !_filterLabel.hasMatch(base.source[path]!))) {
       throw FormatException('Invalid filter label format: $path');
     }
-    final ref = raw.startsWith('@') && !raw.startsWith('@@')
-        ? raw.substring(1)
-        : null;
-    final params = <String, String>{};
-    final explicitPlural = <String>{};
-    final text = ref == null
-        ? LanguageSource.normalize(
-            raw,
-            params,
-            pluralParameters: explicitPlural,
-          )
-        : null;
-    final entry = _Entry(path, ref, params, explicitPlural, text);
-    entries[path] = entry;
     if (!symbols.add(entry.id)) {
       throw FormatException('Duplicate symbol: $path');
     }
@@ -97,17 +87,13 @@ GeneratedTexts generate(
         throw FormatException('Invalid member: $path');
       }
       groups.putIfAbsent(group, () => {}).add(part);
-      if (group.isNotEmpty && base.containsKey(group)) {
+      if (group.isNotEmpty && entries.containsKey(group)) {
         throw FormatException('Group is a leaf: $group');
       }
       group = group.isEmpty ? part : '$group.$part';
     }
   }
   qualityKeys.sort();
-  final unknown = translated.keys.where((k) => !base.containsKey(k));
-  if (unknown.isNotEmpty) {
-    throw FormatException('Unknown translations: $unknown');
-  }
 
   for (final pair in aliases.entries) {
     if (entries.containsKey(pair.key)) {
@@ -118,57 +104,14 @@ GeneratedTexts generate(
     }
   }
 
-  final compiledZh = <String, Object>{};
-  final compiledEn = <String, Object>{};
   final idOut = _partHeader('foxy_text_id.dart')..writeln('enum FoxyTextId {');
-  final entryList = entries.values.toList();
   for (final entry in entryList) {
     final ref = entry.ref;
-    if (ref != null) {
-      final target = entries[ref];
-      if (!ref.startsWith('common.') || target == null || target.ref != null) {
-        throw FormatException('Invalid reference: ${entry.path} -> $ref');
-      }
-      entry.parameters.addAll(target.parameters);
-      entry.explicitPlural.addAll(target.explicitPlural);
-    }
-    final pluralName = LanguageSource.resolvePluralParameter(
-      entry.parameters,
-      entry.explicitPlural,
-    );
-    final plural = pluralName != null;
-    if (entry.text != null) {
-      final parts = LanguageSource.compile(
-        entry.path,
-        entry.text!,
-        entry.names,
-      );
-      compiledZh[entry.path] = _packParts(parts);
-    }
-    if (ref == null || translated.containsKey(entry.path)) {
-      try {
-        final forms = LanguageSource.variants(
-          translated[entry.path],
-          plural: plural,
-        );
-        final compiledForms = <String, List<Object>>{
-          for (final pair in forms.entries)
-            pair.key: LanguageSource.compile(
-              entry.path,
-              pair.value,
-              entry.names,
-            ),
-        };
-        compiledEn[entry.path] = _packForms(compiledForms);
-      } on FormatException catch (error) {
-        throw FormatException('${entry.path}: ${error.message}');
-      }
-    }
-    final isField = LanguageSource.isFieldLabel(entry.path);
+    final isField = LanguageSchema.isFieldLabel(entry.path);
     final options = [
       if (ref != null) 'ref: ${_symbol(ref)}',
       if (entry.names.isNotEmpty) 'names: ${_literal(entry.names)}',
-      if (plural) 'pluralSlot: ${entry.names.indexOf(pluralName)}',
+      if (entry.pluralSlot != null) 'pluralSlot: ${entry.pluralSlot}',
       if (isField) 'isField: true',
     ];
     final suffix = entry == entryList.last ? ';' : ',';
@@ -194,8 +137,8 @@ GeneratedTexts generate(
     )
     ..writeln('abstract final class FoxyMsg {');
   for (final entry in entryList) {
-    if (entry.parameters.isNotEmpty) continue;
-    final ctor = LanguageSource.isFieldLabel(entry.path)
+    if (entry.names.isNotEmpty) continue;
+    final ctor = LanguageSchema.isFieldLabel(entry.path)
         ? 'FoxyFieldLabel.of'
         : 'FoxyMessage.of';
     msgOut.writeln(
@@ -223,7 +166,7 @@ GeneratedTexts generate(
       final path = group.key.isEmpty ? member : '${group.key}.$member';
       final type = '${_upper(_symbol(path))}Terms';
       final line =
-          entries[path]?.accessor(member) ??
+          entries[path]?.accessor(member, base.parameters[path]!) ??
           '$type<R> get $member => $type._(_emit);';
       termsOut.writeln('  $line');
     }
@@ -248,18 +191,7 @@ GeneratedTexts generate(
     ..writeln()
     ..writeln('const _filePaths = <String, String>{');
   final filePrefixes = <String, String>{
-    for (final name in chinese.keys)
-      name
-              .substring(0, name.length - 5)
-              .split('/')
-              .map(
-                (part) => part.replaceAllMapped(
-                  RegExp('_([a-z0-9])'),
-                  (m) => m[1]!.toUpperCase(),
-                ),
-              )
-              .join('.'):
-          name,
+    for (final name in chinese.keys) LanguageSource.prefixOf(name): name,
   };
   for (final prefix in filePrefixes.keys.toList()..sort()) {
     lookupsOut.writeln(
@@ -271,13 +203,11 @@ GeneratedTexts generate(
   final zhOut = _writeCatalog(
     owner: 'foxy_catalog_zh.dart',
     className: 'FoxyCatalogZh',
-    entries: entryList,
     compiled: compiledZh,
   );
   final enOut = _writeCatalog(
     owner: 'foxy_catalog_en.dart',
     className: 'FoxyCatalogEn',
-    entries: entryList,
     compiled: compiledEn,
   );
 
@@ -322,16 +252,23 @@ Map<String, String> _files(String locale) {
 
 String _literal(Object value) => jsonEncode(value).replaceAll(r'$', r'\$');
 
-Object _packForms(Map<String, List<Object>> forms) {
-  if (forms.length == 1) return _packParts(forms['other']!);
-  final keys = forms.keys.toList()..sort();
-  return <String, Object>{for (final key in keys) key: _packParts(forms[key]!)};
-}
-
-Object _packParts(List<Object> parts) {
-  if (parts.isEmpty) return '';
-  if (parts.length == 1 && parts.first is String) return parts.first;
-  return parts;
+CompiledCatalog _official(
+  LanguageCompiler compiler,
+  String locale,
+  Map<String, Object?> source,
+) {
+  final result = compiler.compile(locale, source);
+  final report = result.report;
+  if (report.issues.isNotEmpty) {
+    final issue = report.issues.first;
+    throw FormatException('${issue.path}: ${issue.detail}');
+  }
+  if (report.missing.isNotEmpty) {
+    throw FormatException(
+      'Missing $locale translation: ${report.missing.first}',
+    );
+  }
+  return result.catalog;
 }
 
 StringBuffer _partHeader(String owner) => StringBuffer()
@@ -370,15 +307,13 @@ String _upper(String value) => value[0].toUpperCase() + value.substring(1);
 String _writeCatalog({
   required String owner,
   required String className,
-  required List<_Entry> entries,
-  required Map<String, Object> compiled,
+  required CompiledCatalog compiled,
 }) {
   final out = _partHeader(owner)
     ..writeln('abstract final class $className {')
     ..writeln('  static const entries = <Object>[');
-  for (final entry in entries) {
-    final value = compiled[entry.path] ?? compiled[entry.ref!]!;
-    out.writeln('    ${_literal(value)},');
+  for (final value in compiled.entries) {
+    out.writeln('    ${_literal(value!)},');
   }
   out
     ..writeln('  ];')
@@ -404,18 +339,10 @@ final class GeneratedTexts {
   });
 }
 
-final class _Entry {
-  final String path;
-  final String? ref;
-  final Map<String, String> parameters;
-  final Set<String> explicitPlural;
-  final String? text;
-
-  _Entry(this.path, this.ref, this.parameters, this.explicitPlural, this.text);
+extension _DartTerm on LanguageTerm {
   String get id => _symbol(path);
-  List<String> get names => parameters.keys.toList()..sort();
 
-  String accessor(String name) {
+  String accessor(String name, Map<String, String> parameters) {
     if (parameters.isEmpty) return 'R get $name => _emit(FoxyTextId.$id);';
     final arguments = names.map((key) {
       final kind = parameters[key]!;

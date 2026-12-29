@@ -95,10 +95,10 @@ void main() {
           expect(find.text('Name'), findsOneWidget);
         }
         expect(find.text('Edit translations'), findsOneWidget);
-        language.value = FoxyTexts.community('en-US', {
+        language.value = LanguageEdition.community('en-US', {
           'shared.yaml':
               'localePicker:\n  editTranslations: Translate this field',
-        });
+        }).texts;
         await tester.pumpAndSettle();
         expect(find.text('Translate this field'), findsOneWidget);
         expect(tester.widget<EditableText>(input).controller.text, '未保存');

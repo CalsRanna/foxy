@@ -180,9 +180,9 @@ void main() {
     }
     await tester.tap(find.text('Game environment'));
     await tester.pumpAndSettle();
-    language.value = FoxyTexts.community('en-US', {
+    language.value = LanguageEdition.community('en-US', {
       'metadata.yaml': 'directoryConfigTarget:\n  groupLabel: Folders\nsettingSection:\n  environment: Installation',
-    });
+    }).texts;
     await tester.pumpAndSettle();
     expect(find.text('Folders'), findsOneWidget);
     expect(find.text('Installation'), findsWidgets);

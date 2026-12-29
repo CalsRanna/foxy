@@ -16,9 +16,9 @@ void main() {
     expect(race.conditionValue1Text(en), 'Human, Orc');
     expect(ref.conditionTypeText(en), 'Reference -8');
     expect(ref.sourceTypeText(en), 'Reference -3');
-    final edition = FoxyTexts.community('en-US', {
+    final edition = LanguageEdition.community('en-US', {
       'game/condition.yaml': 'values:\n  conditionRaceFlagsValue1: Custom',
-    });
+    }).texts;
     expect(race.conditionValue1Text(edition), 'Custom, 兽人');
   });
 

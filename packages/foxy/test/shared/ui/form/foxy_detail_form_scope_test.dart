@@ -420,9 +420,9 @@ void main() {
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
       expect(find.text('An operation is already in progress.'), findsOneWidget);
-      language.value = FoxyTexts.community('en-US', {
+      language.value = LanguageEdition.community('en-US', {
         'errors.yaml': 'busy: Please wait',
-      });
+      }).texts;
       await tester.pumpAndSettle();
       expect(find.text('Please wait'), findsOneWidget);
       await tester.tap(find.text('确定'));

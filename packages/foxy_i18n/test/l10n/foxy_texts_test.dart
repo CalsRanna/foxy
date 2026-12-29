@@ -6,15 +6,9 @@ import '../../tool/generate_i18n.dart' as generator;
 void main() {
   const msg = FoxyTexts.msg;
 
-  test('official packs have complete coverage and a shared typed API', () {
+  test('official packs share the same typed API', () {
     final en = FoxyTexts.english;
     final zh = FoxyTexts.chinese;
-    expect(zh.missing, isEmpty);
-    expect(en.missing, isEmpty);
-    expect(zh.invalid, isEmpty);
-    expect(en.invalid, isEmpty);
-    expect(zh.issues, isEmpty);
-    expect(en.issues, isEmpty);
     final String label = en.modules.itemTemplate.fields.name;
     final FoxyMessage pending = msg.modules.itemTemplate.fields.name;
     expect(label, 'Name');
@@ -91,19 +85,19 @@ void main() {
     );
     expect(FoxyTexts.chinese.resolve(message), contains('/games/{folders}'));
     expect(FoxyTexts.english.resolve(message), contains('/games/{folders}'));
-    final pack = FoxyTexts.community('de', {
+    final pack = LanguageEdition.community('de', {
       'assets.yaml': 'noLocaleArchives: "{folders} in {clientDir}"',
     });
-    expect(pack.resolve(message), 'zhCN in /games/{folders}');
+    expect(pack.texts.resolve(message), 'zhCN in /games/{folders}');
     expect(
-      pack.resolve(FoxyMsg.assetsExtracting),
+      pack.texts.resolve(FoxyMsg.assetsExtracting),
       FoxyTexts.chinese.assets.extracting,
     );
   });
 
   test('form field labels validate width without rejecting long descriptions', () {
     const long = '1234567890123';
-    final pack = FoxyTexts.community('en', {
+    final pack = LanguageEdition.community('en', {
       'shell.yaml':
           'directorySettingRow:\n  fields:\n    directoryPath: "$long"\n  pathInputHint: "$long {title}"',
       'modules/item_display_info.yaml':
@@ -115,7 +109,7 @@ void main() {
           'agentProviderDialog:\n  fields:\n    reasoningSummary: "$long"',
     });
     expect(
-      pack.invalid,
+      pack.report.invalid,
       unorderedEquals([
         'shell.directorySettingRow.fields.directoryPath',
         'modules.itemDisplayInfo.fields.subIcon',
@@ -126,20 +120,25 @@ void main() {
       ]),
     );
     expect(
-      pack.issues.every((issue) => issue.kind == PackIssueKind.fieldTooWide),
+      pack.report.issues.every(
+        (issue) => issue.kind == PackIssueKind.fieldTooWide,
+      ),
       isTrue,
     );
-    expect(pack.shell.directorySettingRow.fields.directoryPath, '目录路径');
-    expect(pack.modules.itemDisplayInfo.titles.iconsAndModels, long);
-    expect(pack.shell.directorySettingRow.pathInputHint('Path'), '$long Path');
+    expect(pack.texts.shell.directorySettingRow.fields.directoryPath, '目录路径');
+    expect(pack.texts.modules.itemDisplayInfo.titles.iconsAndModels, long);
+    expect(
+      pack.texts.shell.directorySettingRow.pathInputHint('Path'),
+      '$long Path',
+    );
   });
 
   test('numbered fields validate placeholders and rendered width', () {
-    final pack = FoxyTexts.community('en', {
+    final pack = LanguageEdition.community('en', {
       'modules/item_template.yaml': 'fields:\n  firstType: "12345678901{firstNumber}"\n  firstValue: "123456789012{firstNumber}"',
     });
-    expect(pack.invalid, ['modules.itemTemplate.fields.firstValue']);
-    final fields = pack.modules.itemTemplate.fields;
+    expect(pack.report.invalid, ['modules.itemTemplate.fields.firstValue']);
+    final fields = pack.texts.modules.itemTemplate.fields;
     expect(fields.firstType('1'), '123456789011');
     expect(fields.firstType('10'), '属性类型 10');
     expect(fields.firstValue('10'), '属性值 10');
@@ -147,39 +146,40 @@ void main() {
 
   test('lookup keeps the original id across same-locale switches', () {
     final name = msg.modules.itemTemplate.fields.name;
-    FoxyTexts pack(String override) => FoxyTexts.community('de-DE', {
-      'modules/item_template.yaml': 'fields:\n  name: "$override"',
-      'common.yaml': 'fields:\n  name: Name',
-    });
+    LanguageEdition pack(String override) =>
+        LanguageEdition.community('de-DE', {
+          'modules/item_template.yaml': 'fields:\n  name: "$override"',
+          'common.yaml': 'fields:\n  name: Name',
+        });
     final first = pack('Gegenstand');
     final second = pack('Titel');
-    expect(first.resolve(name), 'Gegenstand');
-    expect(second.resolve(name), 'Titel');
-    expect(first.common.fields.name, 'Name');
-    expect(first.common.cancel, '取消');
+    expect(first.texts.resolve(name), 'Gegenstand');
+    expect(second.texts.resolve(name), 'Titel');
+    expect(first.texts.common.fields.name, 'Name');
+    expect(first.texts.common.cancel, '取消');
     final invalid = pack('{wrong}');
-    expect(invalid.invalid, ['modules.itemTemplate.fields.name']);
-    expect(invalid.issues.single.kind, PackIssueKind.invalidPlaceholder);
-    expect(invalid.resolve(name), 'Name');
+    expect(invalid.report.invalid, ['modules.itemTemplate.fields.name']);
+    expect(invalid.report.issues.single.kind, PackIssueKind.invalidPlaceholder);
+    expect(invalid.texts.resolve(name), 'Name');
   });
 
   test('only the root message falls back and user text is never reparsed', () {
     final error = msg.errors.saveFailed(msg.errors.detail('boom'));
-    final partial = FoxyTexts.community('en', {
+    final partial = LanguageEdition.community('en', {
       'errors.yaml': 'saveFailed: "Failed: {reason}"',
     });
-    expect(partial.resolve(error), '保存失败：boom');
-    final englishFallback = FoxyTexts.community('de-DE', {
+    expect(partial.texts.resolve(error), '保存失败：boom');
+    final englishFallback = LanguageEdition.community('de-DE', {
       'common.yaml': 'save: Speichern',
     }, fallback: FoxyTexts.english);
-    expect(englishFallback.fallbackLocale, 'en-US');
-    expect(englishFallback.common.save, 'Speichern');
-    expect(englishFallback.common.cancel, 'Cancel');
-    expect(englishFallback.resolve(error), 'Could not save. boom');
+    expect(englishFallback.texts.fallbackLocale, 'en-US');
+    expect(englishFallback.texts.common.save, 'Speichern');
+    expect(englishFallback.texts.common.cancel, 'Cancel');
+    expect(englishFallback.texts.resolve(error), 'Could not save. boom');
     expect(
-      () => FoxyTexts.community('de-DE', {
+      () => LanguageEdition.community('de-DE', {
         'common.yaml': 'save: Speichern',
-      }, fallback: englishFallback),
+      }, fallback: englishFallback.texts),
       throwsArgumentError,
     );
     expect(FoxyTexts.english.resolve(error), 'Could not save. boom');
@@ -192,16 +192,17 @@ void main() {
   test(
     'translation may reorder and repeat arguments but cannot change options',
     () {
-      final t = FoxyTexts.community('en', {
+      final edition = LanguageEdition.community('en', {
         'language.yaml': 'report: "{total} {current} {current} {invalid}"',
         'game/item.yaml': 'quality:\n  "99": Fake\n  "4": Purple',
         'common.yaml': 'results:\n  one: "{count}"\nsave: "@common.cancel"',
       });
+      final t = edition.texts;
       expect(t.language.report(total: 6, current: 4, invalid: 2), '6 4 4 2');
       expect(t.game.item.quality[4], 'Purple');
       expect(t.game.item.quality.containsKey(99), isFalse);
       expect(
-        t.invalid,
+        edition.report.invalid,
         unorderedEquals([
           'common.save',
           'common.results',
@@ -209,7 +210,7 @@ void main() {
         ]),
       );
       expect(
-        {for (final issue in t.issues) issue.path: issue.kind},
+        {for (final issue in edition.report.issues) issue.path: issue.kind},
         equals({
           'common.save': PackIssueKind.disallowedReference,
           'common.results': PackIssueKind.invalidPlural,
@@ -294,14 +295,14 @@ void main() {
 
   test('ambiguous sources, invalid paths and invalid generation inputs are rejected', () {
     expect(
-      () => FoxyTexts.community('en', {
+      () => LanguageEdition.community('en', {
         'common.yaml': 'fields:\n  name: X',
         'common/fields.yaml': 'name: Y',
       }),
       throwsFormatException,
     );
     expect(
-      () => FoxyTexts.community('en', {'../outside.yaml': 'text: bad'}),
+      () => LanguageEdition.community('en', {'../outside.yaml': 'text: bad'}),
       throwsFormatException,
     );
     final files = {
@@ -322,10 +323,8 @@ void main() {
     );
     expect(escaped.zh, contains('"@literal"'));
     expect(escaped.en, contains('"@literal"'));
-    expect(FoxyTexts.source.length, FoxyTexts.chinese.total);
-    expect(FoxyTexts.template.length, FoxyTexts.english.total);
-    expect(FoxyTexts.chinese.translated, FoxyTexts.chinese.total);
-    expect(FoxyTexts.english.translated, FoxyTexts.english.total);
+    expect(LanguageTemplate.chinese.terms.length, FoxyTextId.values.length);
+    expect(LanguageTemplate.english.terms.length, FoxyTextId.values.length);
     for (final bad in [
       '"@common.missing"',
       '"@common.results"',

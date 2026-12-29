@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('no official label is empty', () {
-    final empty = FoxyTexts.template.entries
+    final empty = LanguageTemplate.english.terms.entries
         .where(
           (entry) =>
               entry.value is String && (entry.value as String).trim().isEmpty,
@@ -27,25 +27,24 @@ void main() {
   });
 
   test('a locale intl has no rules for still selects a branch', () {
-    final pack = FoxyTexts.community('xx-YY', {
+    final pack = LanguageEdition.community('xx-YY', {
       'common.yaml':
           'results:\n  one: "{count} result"\n  other: "{count} results"',
     });
-    expect(pack.common.results(1), '1 result');
-    expect(pack.common.results(2), '2 results');
-    expect(pack.unreachablePluralForms, isEmpty);
+    expect(pack.texts.common.results(1), '1 result');
+    expect(pack.texts.common.results(2), '2 results');
+    expect(pack.report.unreachablePluralForms, isEmpty);
   });
 
   test('a branch the locale can never select is reported', () {
-    final pack = FoxyTexts.community('en', {
+    final pack = LanguageEdition.community('en', {
       'common.yaml': 'results:\n  one: "{count} result"\n  few: "{count} few"\n  other: "{count} results"',
     });
-    expect(pack.unreachablePluralForms, ['few']);
-    expect(FoxyTexts.english.unreachablePluralForms, isEmpty);
+    expect(pack.report.unreachablePluralForms, ['few']);
   });
 
   test('the export template offers every overridable reference', () {
-    final template = FoxyTexts.template;
+    final template = LanguageTemplate.english.terms;
     expect(template['modules.itemDisplayInfo.fields.id'], 'ID');
     expect(template['modules.gameTele.fields.name'], 'Name');
     expect(
@@ -55,7 +54,7 @@ void main() {
   });
 
   test('catalogFiles groups entries by their exact source yaml paths', () {
-    final files = FoxyTexts.catalogFiles();
+    final files = LanguageTemplate.english.catalogFiles();
     expect(
       files.keys,
       containsAll([
@@ -73,7 +72,7 @@ void main() {
 
   test('catalog keys differ by more than case', () {
     final seen = <String, String>{};
-    for (final key in FoxyTexts.source.keys) {
+    for (final key in LanguageTemplate.chinese.terms.keys) {
       final lower = key.toLowerCase();
       final previous = seen[lower];
       expect(

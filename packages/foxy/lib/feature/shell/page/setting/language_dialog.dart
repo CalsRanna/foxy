@@ -175,57 +175,57 @@ class _LanguageDialogState extends State<LanguageDialog> {
                 FoxyDialog.hint(context, preview.id),
                 FoxyDialog.body(
                   labels.report(
-                    current: preview.texts.translated,
-                    total: preview.texts.total,
-                    invalid: preview.texts.invalid.length,
+                    current: preview.report.translated,
+                    total: preview.report.total,
+                    invalid: preview.report.invalid.length,
                   ),
                 ),
                 if (installed.containsKey(preview.id))
                   FoxyDialog.body(labels.replace),
-                if (preview.texts.issues.isNotEmpty) ...[
+                if (preview.report.issues.isNotEmpty) ...[
                   FoxyDialog.sectionTitle(context, labels.issues),
                   SelectionArea(
                     child: FoxyDialog.body(
                       [
-                        for (final issue in preview.texts.issues.take(
+                        for (final issue in preview.report.issues.take(
                           LanguageDialog.previewLimit,
                         ))
                           '${issue.path} · ${issue.kind.name}: ${issue.detail}',
-                        if (preview.texts.issues.length >
+                        if (preview.report.issues.length >
                             LanguageDialog.previewLimit)
                           labels.moreNotShown(
-                            preview.texts.issues.length -
+                            preview.report.issues.length -
                                 LanguageDialog.previewLimit,
                           ),
                       ].join('\n'),
                     ),
                   ),
                 ],
-                if (preview.texts.missing.isNotEmpty) ...[
+                if (preview.report.missing.isNotEmpty) ...[
                   FoxyDialog.sectionTitle(context, labels.missing),
                   SelectionArea(
                     child: FoxyDialog.body(
                       [
-                        for (final path in preview.texts.missing.take(
+                        for (final path in preview.report.missing.take(
                           LanguageDialog.previewLimit,
                         ))
                           path,
-                        if (preview.texts.missing.length >
+                        if (preview.report.missing.length >
                             LanguageDialog.previewLimit)
                           labels.moreNotShown(
-                            preview.texts.missing.length -
+                            preview.report.missing.length -
                                 LanguageDialog.previewLimit,
                           ),
                       ].join('\n'),
                     ),
                   ),
                 ],
-                if (preview.texts.unreachablePluralForms.isNotEmpty) ...[
+                if (preview.report.unreachablePluralForms.isNotEmpty) ...[
                   FoxyDialog.sectionTitle(context, labels.pluralFormsTitle),
                   SelectionArea(
                     child: FoxyDialog.body(
                       labels.pluralForms(
-                        preview.texts.unreachablePluralForms.join(', '),
+                        preview.report.unreachablePluralForms.join(', '),
                       ),
                     ),
                   ),

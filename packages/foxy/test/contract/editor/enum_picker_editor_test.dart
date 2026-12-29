@@ -82,12 +82,12 @@ void main() {
         ),
         'Epic',
       );
-      language.value = FoxyTexts.community('en-US', {
+      language.value = LanguageEdition.community('en-US', {
         'modules/item_template.yaml':
             'fields:\n  quality: Rarity\n  material: Substance',
         'common.yaml': 'basicInfo: Overview',
         'game/item.yaml': 'quality:\n  "4": Extraordinary\n  "99": Unknown',
-      });
+      }).texts;
       await tester.pumpAndSettle();
       expect(_picker('Substance'), findsOneWidget);
       expect(find.text('Overview'), findsOneWidget);
@@ -96,15 +96,16 @@ void main() {
           .options;
       expect(options.keys, orderedEquals(ItemEnums.itemQualityOptions.keys));
       expect(language.value.resolve(options[4]!), 'Extraordinary');
-      language.value = FoxyTexts.community('de-DE', {
+      final german = LanguageEdition.community('de-DE', {
         'common.yaml': 'fields:\n  name: Name',
         'modules/item_template.yaml':
             'fields:\n  quality: Gegenstandsqualitätsstufe\n  name: 这个物品的完整名称',
       });
+      language.value = german.texts;
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(
-        language.value.invalid,
+        german.report.invalid,
         unorderedEquals([
           'modules.itemTemplate.fields.quality',
           'modules.itemTemplate.fields.name',

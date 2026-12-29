@@ -15,8 +15,12 @@ void main() {
     for (final chinese in [true, false]) {
       final bytes = LanguagePack.template(chinese: chinese);
       final pack = LanguagePack.decode(bytes);
-      expect(pack.texts.invalid, isEmpty);
-      expect(pack.texts.missing, isEmpty);
+      expect(pack.report.total, FoxyTextId.values.length);
+      expect(pack.report.translated, pack.report.total);
+      expect(pack.report.issues, isEmpty);
+      expect(pack.report.unreachablePluralForms, isEmpty);
+      expect(pack.report.invalid, isEmpty);
+      expect(pack.report.missing, isEmpty);
       expect(pack.texts.common.results(1), chinese ? '共 1 条' : '1 result');
       expect(
         pack.texts.modules.itemTemplate.fields.name,
@@ -43,7 +47,7 @@ void main() {
 
     expect(pack.id, 'mac');
     expect(pack.texts.common.save, 'OK');
-    expect(pack.texts.invalid, isEmpty);
+    expect(pack.report.invalid, isEmpty);
   });
 
   test('invalid zip, identity, paths, duplicate ids and unusable files are rejected', () {
@@ -73,14 +77,14 @@ void main() {
     final defaultFallback = LanguagePack.decode(_archive('de-zh', 'save: OK'));
     expect(defaultFallback.texts.fallbackLocale, 'zh-CN');
     expect(defaultFallback.texts.common.cancel, '取消');
-    expect(defaultFallback.texts.missing, contains('common.cancel'));
-    expect(defaultFallback.texts.missing, isNot(contains('common.save')));
+    expect(defaultFallback.report.missing, contains('common.cancel'));
+    expect(defaultFallback.report.missing, isNot(contains('common.save')));
     final englishFallback = LanguagePack.decode(
       _archive('de-en', 'save: OK', fallback: 'en-US'),
     );
     expect(englishFallback.texts.fallbackLocale, 'en-US');
     expect(englishFallback.texts.common.cancel, 'Cancel');
-    expect(englishFallback.texts.missing, contains('common.cancel'));
+    expect(englishFallback.report.missing, contains('common.cancel'));
   });
 
   test('invalid entries expose structured diagnostics', () {
@@ -89,10 +93,10 @@ void main() {
     );
 
     expect(
-      pack.texts.invalid,
+      pack.report.invalid,
       unorderedEquals(['common.results', 'common.copy']),
     );
-    final issues = {for (final issue in pack.texts.issues) issue.path: issue};
+    final issues = {for (final issue in pack.report.issues) issue.path: issue};
     expect(issues['common.results']!.kind, PackIssueKind.invalidPlaceholder);
     expect(issues['common.results']!.detail, contains('{bad}'));
     expect(issues['common.copy']!.kind, PackIssueKind.disallowedReference);
@@ -113,7 +117,7 @@ void main() {
         _archive('one', 'save: First\nresults: "{bad}"'),
       );
       final second = LanguagePack.decode(_archive('two', 'save: Second'));
-      expect(first.texts.invalid, ['common.results']);
+      expect(first.report.invalid, ['common.results']);
       expect(first.texts.common.results(3), '共 3 条');
       for (final pack in [first, second]) {
         await model.language.select(config, pack.id, install: pack);

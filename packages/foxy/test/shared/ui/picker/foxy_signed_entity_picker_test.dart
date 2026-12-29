@@ -70,9 +70,9 @@ void main() {
       expect(find.text('Creature template'), findsOneWidget);
       expect(find.text('Game object template'), findsOneWidget);
       expect(find.text('某某生物'), findsOneWidget);
-      edition.value = FoxyTexts.community('en-US', {
+      edition.value = LanguageEdition.community('en-US', {
         'metadata.yaml': 'menu:\n  creatureTemplateTitle: NPCs\n  gameObjectTemplateTitle: Objects',
-      });
+      }).texts;
       await tester.pumpAndSettle();
       expect(find.text('NPCs'), findsOneWidget);
       expect(find.text('Objects'), findsOneWidget);

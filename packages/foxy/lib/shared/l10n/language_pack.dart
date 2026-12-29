@@ -18,9 +18,12 @@ final class LanguagePack {
   final String id;
   final String name;
   final FoxyTexts texts;
+  final LanguageReport report;
   final Uint8List _bytes;
 
-  LanguagePack._(this.id, this.name, this.texts, this._bytes);
+  LanguagePack._(this.id, this.name, LanguageEdition edition, this._bytes)
+    : texts = edition.texts,
+      report = edition.report;
 
   Uint8List export() => Uint8List.fromList(_bytes);
 
@@ -83,11 +86,20 @@ final class LanguagePack {
         'en-US' => FoxyTexts.english,
         _ => throw const FormatException('Invalid pack fallback'),
       };
-      final texts = FoxyTexts.community(locale, files, fallback: fallback);
-      if (texts.translated == 0) {
+      final edition = LanguageEdition.community(
+        locale,
+        files,
+        fallback: fallback,
+      );
+      if (edition.report.translated == 0) {
         throw const FormatException('No usable translations');
       }
-      return LanguagePack._(id, label.trim(), texts, Uint8List.fromList(bytes));
+      return LanguagePack._(
+        id,
+        label.trim(),
+        edition,
+        Uint8List.fromList(bytes),
+      );
     } on FormatException {
       rethrow;
     } on Object catch (error) {
@@ -122,7 +134,10 @@ final class LanguagePack {
         'format: 1\nid: my-translation\nlocale: $locale\nname: "My translation"\nfallback: zh-CN\n',
       ),
     );
-    final files = FoxyTexts.catalogFiles(chinese: chinese);
+    final template = chinese
+        ? LanguageTemplate.chinese
+        : LanguageTemplate.english;
+    final files = template.catalogFiles();
     void emit(Map<Object?, Object?> map, String indent, StringBuffer out) {
       for (final e in map.entries) {
         final value = e.value;

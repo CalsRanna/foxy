@@ -10,13 +10,14 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('feedback uses the active edition including placeholders', () {
-    final custom = FoxyTexts.community('en-US', {
+    final edition = LanguageEdition.community('en-US', {
       'feedback.yaml': 'dialogTitle: Report\nerrorLogIncluded: "Logs ({count})"\ncopyFailed: "Error: {wrong}"',
     });
+    final custom = edition.texts;
     expect(custom.feedback.dialogTitle, 'Report');
     expect(custom.feedback.errorLogIncluded(4), 'Logs (4)');
     expect(custom.feedback.copyFailed('user {input}'), '复制反馈内容失败：user {input}');
-    expect(custom.invalid, ['feedback.copyFailed']);
+    expect(edition.report.invalid, ['feedback.copyFailed']);
     expect(FoxyTexts.english.feedback.dialogTitle, 'Feedback');
   });
   test(

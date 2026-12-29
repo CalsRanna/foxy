@@ -21,13 +21,13 @@ void main() {
       final pack = LanguagePack.decode(
         _archive('huge', {'common.yaml': 'save: OK'}),
       );
-      final missing = pack.texts.missing;
+      final missing = pack.report.missing;
       expect(missing.length, greaterThan(8000));
 
       await _pumpPreview(tester, pack);
 
       expect(find.text('缺少翻译'), findsOneWidget);
-      final missingText = pack.texts.missing.take(LanguageDialog.previewLimit);
+      final missingText = pack.report.missing.take(LanguageDialog.previewLimit);
       expect(find.textContaining(missing.first), findsOneWidget);
       expect(find.textContaining(missingText.last), findsOneWidget);
       expect(
@@ -56,7 +56,7 @@ void main() {
         'extra.yaml': 'unknownKey: Value',
       }),
     );
-    final issues = pack.texts.issues;
+    final issues = pack.report.issues;
     expect(issues, hasLength(3));
 
     await _pumpPreview(tester, pack);

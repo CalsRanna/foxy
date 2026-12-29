@@ -162,9 +162,9 @@ void main() {
         english.warnings.single,
         contains('The original snapshot is missing.'),
       );
-      final custom = FoxyTexts.community('en-US', {
+      final custom = LanguageEdition.community('en-US', {
         'activity.yaml': 'activitySqlExporter:\n  skippedMissingSnapshot: |\n    {table}\n    {keyDesc}\n    second line',
-      });
+      }).texts;
       final localized = await ActivitySqlExporter.export([
         log,
       ], options: ActivitySqlExportOptions(texts: custom));
