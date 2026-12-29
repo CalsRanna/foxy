@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
-  test('every generated i18n default constant and namespace is referenced', () {
+  test('every generated i18n catalog entry and namespace is referenced', () {
     final current = Directory.current.path.replaceAll('\\', '/');
     final repoRoot = current.endsWith('/packages/foxy')
         ? p.normalize(p.join(Directory.current.path, '..', '..'))
@@ -46,10 +46,6 @@ void main() {
           normalized.endsWith('.g.dart')) {
         continue;
       }
-      if (normalized.endsWith('foxy_defaults.g.dart') ||
-          normalized.endsWith('game_defaults.g.dart')) {
-        continue;
-      }
       final content = entity.readAsStringSync();
       buffer.writeln(content);
       for (final m in RegExp(
@@ -60,22 +56,22 @@ void main() {
     }
     final compact = buffer.toString().replaceAll(RegExp(r'\s*\.\s*'), '.');
 
-    final unusedDefaults = <String>[];
+    final unusedEntries = <String>[];
     final namespaces = <String>{};
     for (final entry in entries) {
       final parts = entry.path.split('.');
       final root = parts.first;
       final leaf = parts.last;
       switch (root) {
-        case 'metadata' || 'filters' || 'definitions' || 'uiDefaults':
-          if (!tokens.contains(entry.symbol)) unusedDefaults.add(entry.path);
+        case 'metadata' || 'filters' || 'uiDefaults':
+          if (!tokens.contains(entry.symbol)) unusedEntries.add(entry.path);
         case 'tabs':
           if (!tokens.contains(entry.symbol) && !tokens.contains(leaf)) {
-            unusedDefaults.add(entry.path);
+            unusedEntries.add(entry.path);
           }
         case 'assets':
           if (!tokens.contains(entry.symbol) && !tokens.contains(leaf)) {
-            unusedDefaults.add(entry.path);
+            unusedEntries.add(entry.path);
           }
         case 'game':
           break;
@@ -91,7 +87,7 @@ void main() {
           ns,
     ];
 
-    expect(unusedDefaults, isEmpty);
+    expect(unusedEntries, isEmpty);
     expect(deadNamespaces, isEmpty);
   });
 }

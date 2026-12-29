@@ -37,7 +37,7 @@ class FoxyTexts {
   CommonTerms<String> get common => CommonTerms._(this);
   ModulesTerms<String> get modules => ModulesTerms._(this);
   String resolveField(String label) => label;
-  String metadata(String label) => label;
+  String lookup(String label) => label;
 }
 class BuildContext {
   FoxyTexts get t => FoxyTexts();
@@ -120,18 +120,18 @@ Object build(BuildContext context) => [
     ]);
   }
 
-  void test_resolveOrMetadataLookup_reports() async {
+  void test_unrecognizedLookup_reports() async {
     const source =
         '$_stubs\n'
         r'''
 Object build(BuildContext context) => [
-  FoxyFormItem(label: context.t.metadata('bar')),
+  FoxyFormItem(label: context.t.lookup('bar')),
 ];
 ''';
     await assertDiagnostics(source, [
       lint(
-        source.indexOf("label: context.t.metadata('bar')"),
-        "label: context.t.metadata('bar')".length,
+        source.indexOf("label: context.t.lookup('bar')"),
+        "label: context.t.lookup('bar')".length,
       ),
     ]);
   }
