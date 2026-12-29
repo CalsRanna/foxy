@@ -7,16 +7,34 @@ import 'package:path/path.dart' as p;
 
 import 'generate_defaults.dart';
 
-Future<void> main(List<String> args) async {
-  final code = generate(_files('zh-CN'), _files('en-US'));
+void main(List<String> args) {
+  final zhFiles = _files('zh-CN');
+  final enFiles = _files('en-US');
+  final generated = generate(zhFiles, enFiles);
   final check = args.contains('--check');
-  await writeGenerated('lib/src/l10n/foxy_texts.g.dart', code, check);
-  await generateDefaults(_files('zh-CN'), check);
-  await _generateAssetMessages(_files('zh-CN'), check);
+  writeGenerated('lib/src/l10n/foxy_texts_id.g.dart', generated.id, check);
+  writeGenerated(
+    'lib/src/l10n/foxy_texts_terms.g.dart',
+    generated.terms,
+    check,
+  );
+  writeGenerated(
+    'lib/src/l10n/foxy_texts_lookups.g.dart',
+    generated.lookups,
+    check,
+  );
+  writeGenerated('lib/src/l10n/foxy_texts_zh.g.dart', generated.zh, check);
+  writeGenerated('lib/src/l10n/foxy_texts_en.g.dart', generated.en, check);
+  generateDefaults(zhFiles, check);
+  _generateAssetMessages(zhFiles, check);
 }
 
-/// Produces a single accessor tree and two data tables from the same schema.
-String generate(Map<String, String> chinese, Map<String, String> english) {
+/// Produces a single accessor tree and two precompiled tables from the same
+/// schema, split across part files for faster analysis and cleaner diffs.
+GeneratedTexts generate(
+  Map<String, String> chinese,
+  Map<String, String> english,
+) {
   final base = LanguageSource.read(chinese);
   final translated = LanguageSource.read(english, leaves: base.keys.toSet());
   final entries = <String, _Entry>{};
@@ -70,11 +88,12 @@ String generate(Map<String, String> chinese, Map<String, String> english) {
   if (unknown.isNotEmpty) {
     throw FormatException('Unknown translations: $unknown');
   }
-  final out = StringBuffer()
-    ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
-    ..writeln("part of 'foxy_texts.dart';")
-    ..writeln('enum _Id {');
-  for (final entry in entries.values) {
+
+  final compiledZh = <String, Object>{};
+  final compiledEn = <String, Object>{};
+  final idOut = _partHeader('foxy_texts.dart')..writeln('enum _Id {');
+  final entryList = entries.values.toList();
+  for (final entry in entryList) {
     final ref = entry.ref;
     if (ref != null) {
       final target = entries[ref];
@@ -85,7 +104,12 @@ String generate(Map<String, String> chinese, Map<String, String> english) {
     }
     final plural = entry.parameters['count'] == 'int';
     if (entry.text != null) {
-      LanguageSource.compile(entry.path, entry.text!, entry.names);
+      final parts = LanguageSource.compile(
+        entry.path,
+        entry.text!,
+        entry.names,
+      );
+      compiledZh[entry.path] = _packParts(parts);
     }
     if (ref == null || translated.containsKey(entry.path)) {
       try {
@@ -93,9 +117,15 @@ String generate(Map<String, String> chinese, Map<String, String> english) {
           translated[entry.path],
           plural: plural,
         );
-        for (final text in forms.values) {
-          LanguageSource.compile(entry.path, text, entry.names);
-        }
+        final compiledForms = <String, List<Object>>{
+          for (final pair in forms.entries)
+            pair.key: LanguageSource.compile(
+              entry.path,
+              pair.value,
+              entry.names,
+            ),
+        };
+        compiledEn[entry.path] = _packForms(compiledForms);
       } on FormatException catch (error) {
         throw FormatException('${entry.path}: ${error.message}');
       }
@@ -105,72 +135,82 @@ String generate(Map<String, String> chinese, Map<String, String> english) {
       if (entry.names.isNotEmpty) 'names: ${_literal(entry.names)}',
       if (plural) 'countSlot: ${entry.names.indexOf('count')}',
     ];
-    out.writeln(
-      '${entry.id}(${[_literal(entry.path), ...options].join(', ')})${entry == entries.values.last ? ';' : ','}',
+    final suffix = entry == entryList.last ? ';' : ',';
+    idOut.writeln(
+      '  ${entry.id}(${[_literal(entry.path), ...options].join(', ')})$suffix',
     );
   }
-  out.writeln('''
-  final String path;
-  final _Id? ref;
-  final List<String> names;
-  final int? countSlot;
-  const _Id(this.path,{this.ref,this.names=const [],this.countSlot});
-}
+  idOut
+    ..writeln()
+    ..writeln('  final String path;')
+    ..writeln('  final _Id? ref;')
+    ..writeln('  final List<String> names;')
+    ..writeln('  final int? countSlot;')
+    ..writeln(
+      '  const _Id(this.path, {this.ref, this.names = const [], this.countSlot});',
+    )
+    ..writeln('}');
 
-''');
+  final termsOut = _partHeader('foxy_texts.dart');
+  var firstGroup = true;
   for (final group in groups.entries) {
+    if (!firstGroup) termsOut.writeln();
+    firstGroup = false;
     if (group.key.isEmpty) {
-      out.writeln(
-        'class FoxyTerms<R> { final _Emit<R> _emit; const FoxyTerms._(this._emit);',
-      );
+      termsOut
+        ..writeln('class FoxyTerms<R> {')
+        ..writeln('  final _Emit<R> _emit;')
+        ..writeln('  const FoxyTerms._(this._emit);');
     } else {
-      out.writeln(
+      termsOut.writeln(
         'extension type ${_upper(_symbol(group.key))}Terms<R>._(_Emit<R> _emit) {',
       );
     }
     for (final member in group.value) {
       final path = group.key.isEmpty ? member : '${group.key}.$member';
       final type = '${_upper(_symbol(path))}Terms';
-      out.writeln(
-        entries[path]?.accessor(member) ??
-            '$type<R> get $member => $type._(_emit);',
-      );
+      final line =
+          entries[path]?.accessor(member) ??
+          '$type<R> get $member => $type._(_emit);';
+      termsOut.writeln('  $line');
     }
-    out.writeln('}');
+    termsOut.writeln('}');
   }
+
+  final lookupsOut = _partHeader('foxy_texts.dart');
   for (final (group, roots) in [
     ('_metadata', {'metadata', 'filters', 'uiDefaults'}),
     ('_definitions', {'definitions'}),
   ]) {
-    out.writeln('const $group = <String,_Id>{');
+    lookupsOut.writeln('const $group = <String, _Id>{');
     final seen = <String>{};
-    for (final e in entries.values) {
+    for (final e in entryList) {
       if (!roots.contains(e.path.split('.').first)) continue;
       if (!seen.add(e.text!)) {
         throw FormatException('Duplicate metadata in $group: ${e.path}');
       }
-      out.writeln('${_literal(e.text!)}:_Id.${e.id},');
+      lookupsOut.writeln('  ${_literal(e.text!)}: _Id.${e.id},');
     }
-    out.writeln('};');
+    lookupsOut
+      ..writeln('};')
+      ..writeln();
   }
-  out.writeln('const _qualities = <int,_Id>{');
+  lookupsOut.writeln('const _qualities = <int, _Id>{');
   for (final value in quality) {
-    out.writeln('$value:_Id.gameItemQuality$value,');
+    lookupsOut.writeln('  $value: _Id.gameItemQuality$value,');
   }
-  out.writeln('};');
-  for (final (locale, data) in [
-    (
-      'zh',
-      <String, Object?>{
-        for (final e in entries.values)
-          if (e.ref == null) e.path: e.text,
-      },
-    ),
-    ('en', translated),
-  ]) {
-    out.writeln('const _${locale}Data = <String,Object>${_literal(data)};');
-  }
-  return out.toString();
+  lookupsOut.writeln('};');
+
+  final zhOut = _writeEntries('_zhEntries', entryList, compiledZh);
+  final enOut = _writeEntries('_enEntries', entryList, compiledEn);
+
+  return GeneratedTexts(
+    id: idOut.toString(),
+    terms: termsOut.toString(),
+    lookups: lookupsOut.toString(),
+    zh: zhOut,
+    en: enOut,
+  );
 }
 
 Map<String, String> _files(String locale) {
@@ -186,14 +226,10 @@ Map<String, String> _files(String locale) {
 
 /// Workers belong to foxy_game, which cannot import the core runtime.
 /// Send the same catalog path and ordered arguments across the isolate.
-Future<void> _generateAssetMessages(
-  Map<String, String> files,
-  bool check,
-) async {
+void _generateAssetMessages(Map<String, String> files, bool check) {
   final data = LanguageSource.read(files);
-  final out = StringBuffer(
-    "// GENERATED CODE - DO NOT MODIFY BY HAND\npart of 'asset_messages.dart';\nabstract final class AssetMessages {\n",
-  );
+  final out = _partHeader('asset_messages.dart')
+    ..writeln('abstract final class AssetMessages {');
   for (final path
       in data.keys.where((k) => k.startsWith('assets.')).toList()..sort()) {
     final params = <String, String>{};
@@ -206,7 +242,7 @@ Future<void> _generateAssetMessages(
     final values = parts.map((p) => p is int ? entry.names[p] : _literal(p));
     final expression = parts.length == 1
         ? values.single
-        : "[${values.join(', ')}].join()";
+        : '[${values.join(', ')}].join()';
     final signature = entry.names.map((key) => 'String $key');
     final args = entry.names.isEmpty
         ? ''
@@ -215,11 +251,11 @@ Future<void> _generateAssetMessages(
         : '{required ${signature.join(', required ')}}';
     final key = path.split('.').last;
     out.writeln(
-      'static AssetMessage $key($args) => AssetMessage._("$path", $expression, [${entry.names.join(', ')}]);',
+      '  static AssetMessage $key($args) => AssetMessage._("$path", $expression, [${entry.names.join(', ')}]);',
     );
   }
   out.writeln('}');
-  await writeGenerated(
+  writeGenerated(
     '../foxy_game/lib/asset_message.g.dart',
     out.toString(),
     check,
@@ -228,12 +264,61 @@ Future<void> _generateAssetMessages(
 
 String _literal(Object value) => jsonEncode(value).replaceAll(r'$', r'\$');
 
+Object _packForms(Map<String, List<Object>> forms) {
+  if (forms.length == 1) return _packParts(forms['other']!);
+  final keys = forms.keys.toList()..sort();
+  return <String, Object>{for (final key in keys) key: _packParts(forms[key]!)};
+}
+
+Object _packParts(List<Object> parts) {
+  if (parts.isEmpty) return '';
+  if (parts.length == 1 && parts.first is String) return parts.first;
+  return parts;
+}
+
+StringBuffer _partHeader(String owner) => StringBuffer()
+  ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
+  ..writeln('// dart format off')
+  ..writeln("part of '$owner';")
+  ..writeln();
+
 String _symbol(String path) {
   final parts = path.split('.');
   return parts.first + parts.skip(1).map(_upper).join();
 }
 
 String _upper(String value) => value[0].toUpperCase() + value.substring(1);
+
+String _writeEntries(
+  String name,
+  List<_Entry> entries,
+  Map<String, Object> compiled,
+) {
+  final out = _partHeader('foxy_texts.dart')
+    ..writeln('const $name = <Object>[');
+  for (final entry in entries) {
+    final value = compiled[entry.path] ?? compiled[entry.ref!]!;
+    out.writeln('  ${_literal(value)},');
+  }
+  out.writeln('];');
+  return out.toString();
+}
+
+final class GeneratedTexts {
+  final String id;
+  final String terms;
+  final String lookups;
+  final String zh;
+  final String en;
+
+  const GeneratedTexts({
+    required this.id,
+    required this.terms,
+    required this.lookups,
+    required this.zh,
+    required this.en,
+  });
+}
 
 final class _Entry {
   final String path;

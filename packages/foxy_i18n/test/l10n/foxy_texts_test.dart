@@ -268,7 +268,23 @@ void main() {
       'common.yaml': 'results: "Total {count:int}"',
     };
     final en = {...files, 'common.yaml': 'results: "{count}"'};
-    expect(generator.generate(files, en), contains('R results(int count)'));
+    expect(
+      generator.generate(files, en).terms,
+      contains('R results(int count)'),
+    );
+    final escaped = generator.generate(
+      {
+        ...files,
+        'common.yaml': 'results: "Total {count:int}"\ntag: "@@literal"',
+      },
+      {...en, 'common.yaml': 'results: "{count}"\ntag: "@@literal"'},
+    );
+    expect(escaped.zh, contains('"@literal"'));
+    expect(escaped.en, contains('"@literal"'));
+    expect(FoxyTexts.source.length, FoxyTexts.chinese.total);
+    expect(FoxyTexts.template.length, FoxyTexts.english.total);
+    expect(FoxyTexts.chinese.translated, FoxyTexts.chinese.total);
+    expect(FoxyTexts.english.translated, FoxyTexts.english.total);
     for (final bad in [
       '"@common.missing"',
       '"@common.results"',

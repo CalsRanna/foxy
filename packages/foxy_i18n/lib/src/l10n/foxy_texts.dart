@@ -2,7 +2,11 @@ import 'package:foxy_game/asset.dart';
 import 'package:foxy_i18n/language_source.dart';
 import 'package:intl/intl.dart';
 
-part 'foxy_texts.g.dart';
+part 'foxy_texts_en.g.dart';
+part 'foxy_texts_id.g.dart';
+part 'foxy_texts_lookups.g.dart';
+part 'foxy_texts_terms.g.dart';
+part 'foxy_texts_zh.g.dart';
 
 typedef _Emit<R> = R Function(_Id id, [List<Object> args]);
 
@@ -18,15 +22,15 @@ final class FoxyMessage {
 /// switch, including switches between two packs with the same locale.
 final class FoxyTexts extends FoxyTerms<String> {
   static const msg = FoxyTerms<FoxyMessage>._(FoxyMessage._);
-  static final chinese = FoxyTexts._(_Table('zh-CN', _zhData, official: true));
-  static final english = FoxyTexts._(_Table('en-US', _enData, official: true));
+  static final chinese = FoxyTexts._(_Table.precompiled('zh-CN', _zhEntries));
+  static final english = FoxyTexts._(_Table.precompiled('en-US', _enEntries));
 
   /// The full catalog for translator templates. Entries that reference a
   /// public word are included with the referenced text so a translator can
   /// see every key a pack is allowed to override on its own.
-  static Map<String, Object> get source => _resolved(_zhData);
+  static Map<String, Object> get source => _decompileCatalog(_zhEntries);
 
-  static Map<String, Object> get template => _resolved(_enData);
+  static Map<String, Object> get template => _decompileCatalog(_enEntries);
 
   final _Table _table;
 
@@ -40,7 +44,7 @@ final class FoxyTexts extends FoxyTerms<String> {
 
   factory FoxyTexts.community(String locale, Map<String, String> files) {
     final data = LanguageSource.read(files, leaves: _Table.paths.keys.toSet());
-    return FoxyTexts._(_Table(locale, data));
+    return FoxyTexts._(_Table.community(locale, data));
   }
 
   FoxyTexts._(this._table) : super._(_table.render);
@@ -51,7 +55,7 @@ final class FoxyTexts extends FoxyTerms<String> {
       if (_table.entries[id.index] == null) id.path,
   ];
   int get total => _Id.values.length;
-  int get translated => _table.entries.whereType<_Template>().length;
+  int get translated => _table.entries.where((e) => e != null).length;
 
   /// Plural branches this pack declares that the active locale can never
   /// select, so a translator would never see them.
@@ -93,6 +97,32 @@ final class FoxyTexts extends FoxyTerms<String> {
     return id == null ? msg.errors.detail(label) : FoxyMessage._(id);
   }
 
+  static Map<String, Object> _decompileCatalog(List<Object> entries) => {
+    for (final id in _Id.values)
+      id.path: _decompileEntry(entries[id.index], id.names),
+  };
+
+  static Object _decompileEntry(Object entry, List<String> names) =>
+      switch (entry) {
+        Map<String, Object> forms => {
+          for (final pair in forms.entries)
+            pair.key: _decompileTemplate(pair.value, names),
+        },
+        _ => _decompileTemplate(entry, names),
+      };
+
+  static String _decompileTemplate(Object template, List<String> names) {
+    final text = switch (template) {
+      String literal => literal,
+      List<Object> parts => [
+        for (final part in parts)
+          part is int ? '{${names[part]}}' : part as String,
+      ].join(),
+      _ => throw StateError('Unexpected compiled template: $template'),
+    };
+    return text.startsWith('@') ? '@$text' : text;
+  }
+
   /// The plural categories a locale can actually produce, probed over the
   /// counts that distinguish them.
   static Set<String> _reachablePluralForms(String locale) {
@@ -115,16 +145,6 @@ final class FoxyTexts extends FoxyTerms<String> {
     }
     return out;
   }
-
-  static Map<String, Object> _resolved(Map<String, Object> data) {
-    final out = <String, Object>{};
-    for (final id in _Id.values) {
-      final ref = id.ref;
-      final value = data[ref == null ? id.path : ref.path];
-      if (value != null) out[id.path] = value;
-    }
-    return out;
-  }
 }
 
 final class _Table {
@@ -136,16 +156,15 @@ final class _Table {
   /// one item is singular.
   static final _pluralLocales = <String, String>{};
   final String locale;
-  final List<_Template?> entries;
 
+  /// Each non-null slot holds either a literal `String`, a compiled parts
+  /// `List<Object>` (literals and argument slot ints), or a plural-branch
+  /// `Map<String, Object>` whose values are literal strings or parts lists.
+  final List<Object?> entries;
   final List<String> invalid;
 
-  factory _Table(
-    String locale,
-    Map<String, Object?> data, {
-    bool official = false,
-  }) {
-    final items = List<_Template?>.filled(_Id.values.length, null);
+  factory _Table.community(String locale, Map<String, Object?> data) {
+    final items = List<Object?>.filled(_Id.values.length, null);
     final issues = <String>[];
     for (final entry in data.entries) {
       final id = paths[entry.key];
@@ -158,10 +177,11 @@ final class _Table {
           entry.value,
           plural: id.countSlot != null,
         );
-        items[id.index] = _Template({
+        final compiled = <String, List<Object>>{
           for (final pair in forms.entries)
             pair.key: LanguageSource.compile(id.path, pair.value, id.names),
-        });
+        };
+        items[id.index] = _packForms(compiled);
       } on FormatException {
         issues.add(id.path);
       }
@@ -170,9 +190,6 @@ final class _Table {
       final ref = id.ref;
       if (ref != null) items[id.index] ??= items[ref.index];
     }
-    if (official && (issues.isNotEmpty || items.contains(null))) {
-      throw StateError('Incomplete built-in catalog: $locale');
-    }
     return _Table._(
       locale,
       List.unmodifiable(items),
@@ -180,27 +197,48 @@ final class _Table {
     );
   }
 
+  _Table.precompiled(this.locale, List<Object> this.entries)
+    : invalid = const [];
+
   _Table._(this.locale, this.entries, this.invalid);
 
   /// The plural branches each message declares, keyed by its catalog path.
   Map<String, Set<String>> get pluralForms => {
     for (final id in _Id.values)
       if (id.countSlot != null)
-        if (entries[id.index] case final template?)
-          id.path: template.forms.keys.toSet(),
+        if (entries[id.index] case final entry?)
+          id.path: entry is Map<String, Object>
+              ? entry.keys.toSet()
+              : const {'other'},
   };
 
   String render(_Id id, [List<Object> args = const []]) =>
       _tryRender(id, args) ?? FoxyTexts.chinese._table._tryRender(id, args)!;
 
+  Object _selectPlural(Map<String, Object> forms, _Id id, List<Object> args) {
+    final category = Intl.pluralLogic<String>(
+      args[id.countSlot!] as int,
+      locale: _Table.pluralLocaleOf(locale),
+      useExplicitNumberCases: false,
+      zero: 'zero',
+      one: 'one',
+      two: 'two',
+      few: 'few',
+      many: 'many',
+      other: 'other',
+    );
+    return forms[category] ?? forms['other']!;
+  }
+
   String? _tryRender(_Id id, List<Object> args) {
-    final template = entries[id.index];
-    if (template == null) return null;
-    final parts = template.select(locale, id, args);
-    if (parts.isEmpty) return '';
-    if (parts.length == 1 && parts.first is String) {
-      return parts.first as String;
-    }
+    final entry = entries[id.index];
+    if (entry == null) return null;
+    final selected = switch (entry) {
+      Map<String, Object> forms => _selectPlural(forms, id, args),
+      _ => entry,
+    };
+    if (selected is String) return selected;
+    final parts = selected as List<Object>;
     final result = StringBuffer();
     for (final part in parts) {
       if (part is int) {
@@ -246,26 +284,17 @@ final class _Table {
             ? 'en'
             : locale;
       });
-}
 
-final class _Template {
-  final Map<String, List<Object>> forms;
+  static Object _packForms(Map<String, List<Object>> forms) {
+    if (forms.length == 1) return _packParts(forms['other']!);
+    return <String, Object>{
+      for (final entry in forms.entries) entry.key: _packParts(entry.value),
+    };
+  }
 
-  _Template(this.forms);
-
-  List<Object> select(String locale, _Id id, List<Object> args) {
-    if (forms.length == 1) return forms['other']!;
-    final category = Intl.pluralLogic<String>(
-      args[id.countSlot!] as int,
-      locale: _Table.pluralLocaleOf(locale),
-      useExplicitNumberCases: false,
-      zero: 'zero',
-      one: 'one',
-      two: 'two',
-      few: 'few',
-      many: 'many',
-      other: 'other',
-    );
-    return forms[category] ?? forms['other']!;
+  static Object _packParts(List<Object> parts) {
+    if (parts.isEmpty) return '';
+    if (parts.length == 1 && parts.first is String) return parts.first;
+    return parts;
   }
 }

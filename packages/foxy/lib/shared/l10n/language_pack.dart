@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -85,11 +86,21 @@ final class LanguagePack {
     }
   }
 
+  static bool isValidId(String id) => _id.hasMatch(id);
+
   static Future<LanguagePack> read(File file) async {
     if (await file.length() > maxBytes) {
       throw const FormatException('Pack too large');
     }
     return decode(await file.readAsBytes());
+  }
+
+  static Future<LanguagePack> readAsync(File file) async {
+    if (await file.length() > maxBytes) {
+      throw const FormatException('Pack too large');
+    }
+    final bytes = await file.readAsBytes();
+    return Isolate.run(() => decode(bytes));
   }
 
   /// Emit translator-facing placeholders, never the typed base syntax.

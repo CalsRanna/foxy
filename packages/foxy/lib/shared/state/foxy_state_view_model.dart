@@ -39,7 +39,7 @@ class FoxyStateViewModel {
   Future<void> loadPreferences(ConfigUtil configUtil) async {
     try {
       final config = await configUtil.load();
-      language.restore(config);
+      await language.restoreActive(configUtil, config);
       themeMode.value = FoxyThemeMode.fromConfig(config[themeModeConfigKey]);
       themePreset.value = FoxyThemePreset.fromConfig(
         config[themePresetConfigKey],

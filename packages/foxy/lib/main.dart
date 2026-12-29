@@ -35,7 +35,6 @@ void main() async {
   UpdateSwapper.cleanupStaleTemp();
   final appState = GetIt.instance.get<FoxyStateViewModel>();
   final config = GetIt.instance.get<ConfigUtil>();
-  await appState.language.loadInstalled(config);
   await appState.loadPreferences(config);
   await WindowInitializer.ensureInitialized();
   runApp(FoxyApp());

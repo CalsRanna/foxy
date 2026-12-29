@@ -1,4 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 part of 'foxy_ui_defaults.dart';
 
 abstract final class FoxyUiDefaults {

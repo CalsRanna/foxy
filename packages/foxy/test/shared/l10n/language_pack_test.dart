@@ -111,6 +111,68 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  test(
+    'startup restores only the active community pack and defers full scan',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('foxy_languages_');
+      addTearDown(() => dir.delete(recursive: true));
+      final config = _Config(dir);
+      final setup = FoxyStateViewModel();
+      final first = LanguagePack.decode(_archive('one', 'save: First'));
+      final second = LanguagePack.decode(_archive('two', 'save: Second'));
+      await setup.language.select(config, first.id, install: first);
+      await setup.language.select(config, second.id, install: second);
+
+      // Active community pack 'two' is loaded on startup without loading 'one'.
+      final restoredActive = FoxyStateViewModel();
+      await restoredActive.loadPreferences(config);
+      expect(restoredActive.language.selected.value, 'two');
+      expect(restoredActive.language.installed.value.keys, ['two']);
+      expect(restoredActive.language.current('zh').common.save, 'Second');
+
+      // Opening the manager scans the directory and reuses the already-loaded pack.
+      final activeInstance = restoredActive.language.installed.value['two'];
+      await restoredActive.language.loadInstalled(config);
+      expect(
+        restoredActive.language.installed.value.keys,
+        unorderedEquals(['one', 'two']),
+      );
+      expect(
+        identical(
+          restoredActive.language.installed.value['two'],
+          activeInstance,
+        ),
+        isTrue,
+      );
+
+      // Switching back to an official edition skips scanning the languages directory.
+      await setup.language.select(config, LanguageViewModel.en);
+      final restoredOfficial = FoxyStateViewModel();
+      await restoredOfficial.loadPreferences(config);
+      expect(restoredOfficial.language.selected.value, LanguageViewModel.en);
+      expect(restoredOfficial.language.installed.value, isEmpty);
+
+      // Invalid or missing saved IDs safely fall back to system selection.
+      await config.update({'interface_language': '../escape'});
+      final restoredInvalid = FoxyStateViewModel();
+      await restoredInvalid.loadPreferences(config);
+      expect(restoredInvalid.language.selected.value, isNull);
+      expect(restoredInvalid.language.installed.value, isEmpty);
+
+      await config.update({'interface_language': 'missing'});
+      final restoredMissing = FoxyStateViewModel();
+      await restoredMissing.loadPreferences(config);
+      expect(restoredMissing.language.selected.value, isNull);
+      expect(restoredMissing.language.installed.value, isEmpty);
+
+      // Background isolate decoding matches synchronous decode output.
+      final packFile = File(p.join(dir.path, 'languages', 'pack-one.foxylang'));
+      final asyncPack = await LanguagePack.readAsync(packFile);
+      expect(asyncPack.id, 'one');
+      expect(asyncPack.texts.common.save, 'First');
+    },
+  );
 }
 
 Uint8List _archive(

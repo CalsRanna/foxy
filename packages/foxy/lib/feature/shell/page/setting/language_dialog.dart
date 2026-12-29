@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
@@ -39,6 +40,7 @@ class _LanguageDialogState extends State<LanguageDialog> {
         final model = widget.model;
         final selected = model.selected.value;
         final installed = model.installed.value;
+        final loadingInstalled = model.loading.value;
         final enabled = !_busy && !model.saving.value;
         Widget option(String? id, String name, {Widget? trailing}) {
           final button = FoxyButton.outline(
@@ -123,6 +125,15 @@ class _LanguageDialogState extends State<LanguageDialog> {
                       onPressed: () => _run(() => _remove(pack.id)),
                     ),
                   ),
+                if (loadingInstalled)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: FoxyTheme.spacingSm,
+                    ),
+                    child: Center(
+                      child: FoxyLoadingIndicator(size: FoxyTheme.iconSizeMd),
+                    ),
+                  ),
                 const Divider(),
                 Wrap(
                   spacing: FoxyTheme.spacingSm,
@@ -191,6 +202,12 @@ class _LanguageDialogState extends State<LanguageDialog> {
     );
   }
 
+  @override
+  void initState() {
+    super.initState();
+    unawaited(widget.model.loadInstalled(widget.config));
+  }
+
   Future<void> _export([LanguagePack? pack]) async {
     final chinese = context.t.locale.startsWith('zh');
     final target = await getSaveLocation(
@@ -213,7 +230,7 @@ class _LanguageDialogState extends State<LanguageDialog> {
   Future<void> _open() async {
     final file = await openFile(acceptedTypeGroups: _types);
     if (file == null || !mounted) return;
-    final pack = await LanguagePack.read(File(file.path));
+    final pack = await LanguagePack.readAsync(File(file.path));
     if (mounted) setState(() => _preview = pack);
   }
 
