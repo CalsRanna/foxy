@@ -35,13 +35,16 @@ final class LanguagePack {
       var total = 0;
       for (final header in directory.fileHeaders) {
         final path = header.filename;
-        final file = header.file!;
         total += header.uncompressedSize;
+        if (total > maxBytes) {
+          throw FormatException('Invalid pack entry: $path');
+        }
+        if (_isIgnoredEntry(path)) continue;
+        final file = header.file!;
         if (path.isEmpty ||
             !_path.hasMatch(path) ||
             path != file.filename ||
             files.containsKey(path) ||
-            total > maxBytes ||
             (header.externalFileAttributes >> 16) & 0xf000 == 0xa000 ||
             header.generalPurposeBitFlag & 1 != 0 ||
             !{0, 8}.contains(header.compressionMethod)) {
@@ -141,5 +144,16 @@ final class LanguagePack {
       archive.add(ArchiveFile.string(file.key, out.toString()));
     }
     return ZipEncoder().encodeBytes(archive);
+  }
+
+  /// Archive metadata written by Finder and other desktop archivers.
+  static bool _isIgnoredEntry(String path) {
+    final segments = path.split('/');
+    if (segments.first == '__MACOSX') return true;
+    final name = segments.last;
+    return name == '.DS_Store' ||
+        name == 'Thumbs.db' ||
+        name == 'desktop.ini' ||
+        name.startsWith('._');
   }
 }

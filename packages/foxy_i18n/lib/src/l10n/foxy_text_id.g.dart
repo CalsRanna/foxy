@@ -4227,6 +4227,7 @@ enum FoxyTextId {
   languageIssues("language.issues"),
   languageManage("language.manage"),
   languageMissing("language.missing"),
+  languageMoreNotShown("language.moreNotShown", names: ["count"], pluralSlot: 0),
   languageOfficialEn("language.officialEn"),
   languageOfficialZh("language.officialZh"),
   languagePluralForms("language.pluralForms", names: ["forms"]),

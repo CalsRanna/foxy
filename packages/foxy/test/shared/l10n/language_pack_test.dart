@@ -7,6 +7,7 @@ import 'package:foxy/shared/l10n/language_pack.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/state/language_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -25,10 +26,40 @@ void main() {
     }
   });
 
+  test('macOS archive metadata entries are ignored', () {
+    final archive = Archive();
+    void add(String path, String content) =>
+        archive.add(ArchiveFile.string(path, content));
+    add('manifest.yaml', 'format: 1\nid: "mac"\nlocale: en-US\nname: "Mac"\n');
+    archive.add(ArchiveFile.directory('__MACOSX/'));
+    add('__MACOSX/._common.yaml', 'resource fork');
+    add('.DS_Store', 'finder metadata');
+    add('common/.DS_Store', 'finder metadata');
+    add('._common.yaml', 'resource fork');
+    add('Thumbs.db', 'windows metadata');
+    add('common.yaml', 'save: OK');
+
+    final pack = LanguagePack.decode(ZipEncoder().encodeBytes(archive));
+
+    expect(pack.id, 'mac');
+    expect(pack.texts.common.save, 'OK');
+    expect(pack.texts.invalid, isEmpty);
+  });
+
   test('invalid zip, identity, paths, duplicate ids and unusable files are rejected', () {
+    final symlinkArchive = Archive()
+      ..add(
+        ArchiveFile.string(
+          'manifest.yaml',
+          'format: 1\nid: "bad"\nlocale: en-US\nname: "bad"\n',
+        ),
+      )
+      ..add(ArchiveFile.string('common.yaml', 'save: OK'))
+      ..add(ArchiveFile.string('link.yaml', 'common.yaml')..mode = 0xa1ff);
     for (final bytes in [
       Uint8List.fromList([1, 2, 3]),
       Uint8List(LanguagePack.maxBytes + 1),
+      ZipEncoder().encodeBytes(symlinkArchive),
       _archive('bad', 'save: OK', path: '../common.yaml'),
       _archive('../bad', 'save: OK'),
       _archive('official:en-US', 'save: OK'),
@@ -42,11 +73,30 @@ void main() {
     final defaultFallback = LanguagePack.decode(_archive('de-zh', 'save: OK'));
     expect(defaultFallback.texts.fallbackLocale, 'zh-CN');
     expect(defaultFallback.texts.common.cancel, '取消');
+    expect(defaultFallback.texts.missing, contains('common.cancel'));
+    expect(defaultFallback.texts.missing, isNot(contains('common.save')));
     final englishFallback = LanguagePack.decode(
       _archive('de-en', 'save: OK', fallback: 'en-US'),
     );
     expect(englishFallback.texts.fallbackLocale, 'en-US');
     expect(englishFallback.texts.common.cancel, 'Cancel');
+    expect(englishFallback.texts.missing, contains('common.cancel'));
+  });
+
+  test('invalid entries expose structured diagnostics', () {
+    final pack = LanguagePack.decode(
+      _archive('issues', 'save: OK\nresults: "{bad}"\ncopy: "@common.cancel"'),
+    );
+
+    expect(
+      pack.texts.invalid,
+      unorderedEquals(['common.results', 'common.copy']),
+    );
+    final issues = {for (final issue in pack.texts.issues) issue.path: issue};
+    expect(issues['common.results']!.kind, PackIssueKind.invalidPlaceholder);
+    expect(issues['common.results']!.detail, contains('{bad}'));
+    expect(issues['common.copy']!.kind, PackIssueKind.disallowedReference);
+    expect(pack.texts.common.results(2), '共 2 条');
   });
 
   test(

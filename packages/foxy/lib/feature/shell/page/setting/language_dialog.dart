@@ -15,9 +15,19 @@ import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:signals/signals_flutter.dart';
 
 class LanguageDialog extends StatefulWidget {
+  /// Maximum diagnostic entries rendered per section before truncation.
+  static const previewLimit = 100;
+
   final LanguageViewModel model;
   final ConfigUtil config;
-  const LanguageDialog({super.key, required this.model, required this.config});
+  final Future<LanguagePack?> Function()? loadPack;
+
+  const LanguageDialog({
+    super.key,
+    required this.model,
+    required this.config,
+    this.loadPack,
+  });
 
   @override
   State<LanguageDialog> createState() => _LanguageDialogState();
@@ -172,16 +182,42 @@ class _LanguageDialogState extends State<LanguageDialog> {
                 ),
                 if (installed.containsKey(preview.id))
                   FoxyDialog.body(labels.replace),
-                if (preview.texts.invalid.isNotEmpty) ...[
+                if (preview.texts.issues.isNotEmpty) ...[
                   FoxyDialog.sectionTitle(context, labels.issues),
                   SelectionArea(
-                    child: FoxyDialog.body(preview.texts.invalid.join('\n')),
+                    child: FoxyDialog.body(
+                      [
+                        for (final issue in preview.texts.issues.take(
+                          LanguageDialog.previewLimit,
+                        ))
+                          '${issue.path} · ${issue.kind.name}: ${issue.detail}',
+                        if (preview.texts.issues.length >
+                            LanguageDialog.previewLimit)
+                          labels.moreNotShown(
+                            preview.texts.issues.length -
+                                LanguageDialog.previewLimit,
+                          ),
+                      ].join('\n'),
+                    ),
                   ),
                 ],
                 if (preview.texts.missing.isNotEmpty) ...[
                   FoxyDialog.sectionTitle(context, labels.missing),
                   SelectionArea(
-                    child: FoxyDialog.body(preview.texts.missing.join('\n')),
+                    child: FoxyDialog.body(
+                      [
+                        for (final path in preview.texts.missing.take(
+                          LanguageDialog.previewLimit,
+                        ))
+                          path,
+                        if (preview.texts.missing.length >
+                            LanguageDialog.previewLimit)
+                          labels.moreNotShown(
+                            preview.texts.missing.length -
+                                LanguageDialog.previewLimit,
+                          ),
+                      ].join('\n'),
+                    ),
                   ),
                 ],
                 if (preview.texts.unreachablePluralForms.isNotEmpty) ...[
@@ -228,10 +264,15 @@ class _LanguageDialogState extends State<LanguageDialog> {
   }
 
   Future<void> _open() async {
+    final loader = widget.loadPack;
+    final pack = await (loader != null ? loader() : _pickPack());
+    if (pack != null && mounted) setState(() => _preview = pack);
+  }
+
+  Future<LanguagePack?> _pickPack() async {
     final file = await openFile(acceptedTypeGroups: _types);
-    if (file == null || !mounted) return;
-    final pack = await LanguagePack.readAsync(File(file.path));
-    if (mounted) setState(() => _preview = pack);
+    if (file == null || !mounted) return null;
+    return LanguagePack.readAsync(File(file.path));
   }
 
   Future<void> _remove(String id) async {

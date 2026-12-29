@@ -4228,6 +4228,7 @@ abstract final class FoxyCatalogEn {
     "Invalid entries",
     "Manage languages",
     "Missing translations",
+    [0," more not shown"],
     "English",
     "简体中文",
     ["This language never selects the ",0," plural forms. Remove them or use another language."],

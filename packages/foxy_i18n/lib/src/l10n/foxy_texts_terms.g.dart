@@ -477,6 +477,7 @@ extension type LanguageTerms<R>._(_Emit<R> _emit) {
   R get issues => _emit(FoxyTextId.languageIssues);
   R get manage => _emit(FoxyTextId.languageManage);
   R get missing => _emit(FoxyTextId.languageMissing);
+  R moreNotShown(int count) => _emit(FoxyTextId.languageMoreNotShown, [count]);
   R get officialEn => _emit(FoxyTextId.languageOfficialEn);
   R get officialZh => _emit(FoxyTextId.languageOfficialZh);
   R pluralForms(String forms) => _emit(FoxyTextId.languagePluralForms, [forms]);
