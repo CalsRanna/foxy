@@ -124,7 +124,6 @@ conditionFieldSemantics:
   conditionSourceTypeSpellImplicitTarget: "法术隐式目标"
   conditionSourceTypeVehicleSpell: "载具法术"
   droppedFromSource: "来源掉落物品"
-  idTemplateId: "模板"
   noObjectEntriesRestrictedNoList: "不限制对象条目，无需联表"
   quoteConditionTemplate: "引用条件模板"
   salesFromSources: "来源出售物品"

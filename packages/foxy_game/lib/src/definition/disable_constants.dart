@@ -2,96 +2,50 @@
 //
 // Source: AzerothCore `DisableMgr.h`.
 
-import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class DisableConstants {
   /// Target domain of a row in `disables.sourceType`.
-  static const sourceTypes = <int, String>{
-    0: GameDefaults
-        .definitionsConditionSourceTypesConditionSourceTypeOptionsValue17,
-    1: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue2,
-    2: GameDefaults.definitionsConditionTypesConditionTypeOptionsValue22,
-    3: GameDefaults.definitionsDisableConstantsSourceTypesValue3,
-    4: GameDefaults.definitionsDisableConstantsSourceTypesValue4,
-    5: GameDefaults.definitionsDisableConstantsSourceTypesValue5,
-    6: 'VMAP',
-    7: GameDefaults.definitionsDisableConstantsSourceTypesValue7,
-    8: GameDefaults.definitionsDisableConstantsSourceTypesValue8,
-    9: GameDefaults.definitionsDisableConstantsSourceTypesValue9,
-    10: GameDefaults.definitionsDisableConstantsSourceTypesValue10,
+  static const sourceTypes = <int, FoxyMessage>{
+    0: FoxyMsg.gameDisableOptionsConditionSourceTypeOptionsValue17,
+    1: FoxyMsg.gameDisableOptionsNpcFlagOptionsValue2,
+    2: FoxyMsg.gameDisableOptionsConditionTypeOptionsValue22,
+    3: FoxyMsg.gameDisableOptionsSourceTypesValue3,
+    4: FoxyMsg.gameDisableOptionsSourceTypesValue4,
+    5: FoxyMsg.gameDisableOptionsSourceTypesValue5,
+    6: FoxyMessage.literal('VMAP'),
+    7: FoxyMsg.gameDisableOptionsSourceTypesValue7,
+    8: FoxyMsg.gameDisableOptionsSourceTypesValue8,
+    9: FoxyMsg.gameDisableOptionsSourceTypesValue9,
+    10: FoxyMsg.gameDisableOptionsSourceTypesValue10,
   };
 
   /// Bitmask options for `disables.flags` when `sourceType == 0` (Spell).
   static const spellFlagOptions = <FlagItem>[
-    FlagItem(
-      0x01,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue1,
-    ),
-    FlagItem(
-      0x02,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue2,
-    ),
-    FlagItem(
-      0x04,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue4,
-    ),
-    FlagItem(
-      0x08,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue8,
-    ),
-    FlagItem(
-      0x10,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue16,
-    ),
-    FlagItem(
-      0x20,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue32,
-    ),
-    FlagItem(
-      0x40,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue64,
-    ),
+    FlagItem(0x01, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue1),
+    FlagItem(0x02, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue2),
+    FlagItem(0x04, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue4),
+    FlagItem(0x08, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue8),
+    FlagItem(0x10, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue16),
+    FlagItem(0x20, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue32),
+    FlagItem(0x40, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue64),
   ];
 
   /// Bitmask options for `disables.flags` when `sourceType == 2` (Map).
   static const mapFlagOptions = <FlagItem>[
-    FlagItem(
-      0x01,
-      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue1,
-    ),
-    FlagItem(
-      0x02,
-      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue2,
-    ),
-    FlagItem(
-      0x04,
-      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue4,
-    ),
-    FlagItem(
-      0x08,
-      GameDefaults.definitionsDisableConstantsMapFlagOptionsValue8,
-    ),
+    FlagItem(0x01, FoxyMsg.gameDisableOptionsMapFlagOptionsValue1),
+    FlagItem(0x02, FoxyMsg.gameDisableOptionsMapFlagOptionsValue2),
+    FlagItem(0x04, FoxyMsg.gameDisableOptionsMapFlagOptionsValue4),
+    FlagItem(0x08, FoxyMsg.gameDisableOptionsMapFlagOptionsValue8),
   ];
 
   /// Bitmask options for `disables.flags` when `sourceType == 6` (VMAP).
   static const vmapFlagOptions = <FlagItem>[
-    FlagItem(
-      0x01,
-      GameDefaults.definitionsDisableConstantsVmapFlagOptionsValue1,
-    ),
-    FlagItem(
-      0x02,
-      GameDefaults.definitionsDisableConstantsVmapFlagOptionsValue2,
-    ),
-    FlagItem(
-      0x04,
-      GameDefaults.definitionsDisableConstantsSpellFlagOptionsValue64,
-    ),
-    FlagItem(
-      0x08,
-      GameDefaults.definitionsDisableConstantsVmapFlagOptionsValue8,
-    ),
+    FlagItem(0x01, FoxyMsg.gameDisableOptionsVmapFlagOptionsValue1),
+    FlagItem(0x02, FoxyMsg.gameDisableOptionsVmapFlagOptionsValue2),
+    FlagItem(0x04, FoxyMsg.gameDisableOptionsSpellFlagOptionsValue64),
+    FlagItem(0x08, FoxyMsg.gameDisableOptionsVmapFlagOptionsValue8),
   ];
 
   /// Returns flag definitions for [sourceType], or an empty list when flags

@@ -13,10 +13,10 @@ import 'package:signals/signals.dart';
 /// Manages quest starter/ender relations viewed from a creature or gameobject.
 class EntityQuestRelationViewModel
     with FieldControllerMixin, QueryVersionMixin {
-  static const roleOptions = <int, String>{
-    1: FoxyDefaults.metadataEntityQuestRelationOtherOrganiser,
-    2: FoxyDefaults.metadataEntityQuestRelationDeliveryOfTasks,
-    3: FoxyDefaults.metadataEntityQuestRelationReceivingAndDelivery,
+  static const roleOptions = <int, FoxyMessage>{
+    1: FoxyMsg.metadataEntityQuestRelationOtherOrganiser,
+    2: FoxyMsg.metadataEntityQuestRelationDeliveryOfTasks,
+    3: FoxyMsg.metadataEntityQuestRelationReceivingAndDelivery,
   };
 
   final _creatureStarterRepo = GetIt.instance

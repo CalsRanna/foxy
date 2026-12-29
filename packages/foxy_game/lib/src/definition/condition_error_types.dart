@@ -1,572 +1,300 @@
 // AzerothCore master@a0b6553b5b83771e5a4a59bf3b68e76c6ce90826
 
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class ConditionErrorTypes {
-  static const conditionErrorTypeOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue1,
-    2: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue2,
-    3: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue3,
-    4: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue4,
-    5: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue5,
-    6: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue6,
-    7: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue7,
-    8: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue8,
-    9: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue9,
-    10: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue10,
-    11: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue11,
-    12: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue12,
-    13: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue13,
-    14: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue14,
-    15: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue15,
-    16: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue16,
-    17: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue17,
-    18: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue18,
-    19: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue19,
-    20: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue20,
-    21: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue21,
-    22: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue22,
-    23: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue23,
-    24: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue24,
-    25: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue25,
-    26: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue26,
-    27: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue27,
-    28: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue28,
-    29: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue29,
-    30: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue30,
-    31: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue31,
-    32: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue32,
-    33: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue33,
-    34: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue34,
-    35: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue35,
-    36: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue36,
-    37: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue37,
-    38: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue38,
-    39: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue39,
-    40: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue40,
-    41: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue41,
-    42: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue42,
-    43: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue43,
-    44: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue44,
-    45: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue45,
-    46: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue46,
-    47: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue47,
-    48: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue48,
-    49: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue49,
-    50: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue50,
-    51: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue51,
-    52: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue52,
-    53: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue53,
-    54: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue54,
-    55: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue55,
-    56: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue56,
-    57: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue57,
-    58: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue58,
-    59: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue59,
-    60: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue60,
-    61: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue61,
-    62: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue62,
-    63: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue63,
-    64: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue64,
-    65: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue65,
-    66: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue66,
-    67: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue67,
-    68: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue68,
-    69: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue69,
-    70: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue70,
-    71: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue71,
-    72: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue72,
-    73: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue73,
-    74: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue74,
-    75: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue75,
-    76: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue76,
-    77: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue77,
-    78: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue78,
-    79: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue79,
-    80: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue80,
-    81: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue81,
-    82: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue82,
-    83: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue83,
-    84: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue84,
-    85: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue85,
-    86: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue86,
-    87: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue87,
-    88: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue88,
-    89: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue89,
-    90: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue90,
-    91: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue91,
-    92: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue92,
-    93: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue93,
-    94: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue94,
-    95: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue95,
-    96: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue96,
-    97: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue97,
-    98: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue98,
-    99: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue99,
-    100: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue100,
-    101: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue101,
-    102: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue102,
-    103: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue103,
-    104: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue104,
-    105: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue105,
-    106: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue106,
-    107: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue107,
-    108: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue108,
-    109: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue109,
-    110: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue110,
-    111: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue111,
-    112: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue112,
-    113: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue113,
-    114: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue114,
-    115: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue115,
-    116: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue116,
-    117: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue117,
-    118: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue118,
-    119: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue119,
-    120: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue120,
-    121: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue121,
-    122: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue122,
-    123: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue123,
-    124: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue124,
-    125: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue125,
-    126: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue126,
-    127: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue127,
-    128: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue128,
-    129: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue129,
-    130: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue130,
-    131: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue131,
-    132: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue132,
-    133: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue133,
-    134: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue134,
-    135: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue135,
-    136: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue136,
-    137: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue137,
-    138: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue138,
-    139: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue139,
-    140: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue140,
-    141: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue141,
-    142: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue142,
-    143: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue143,
-    144: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue144,
-    145: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue145,
-    146: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue146,
-    147: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue147,
-    148: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue148,
-    149: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue149,
-    150: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue150,
-    151: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue151,
-    152: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue152,
-    153: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue153,
-    154: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue154,
-    155: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue155,
-    156: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue156,
-    157: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue157,
-    158: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue158,
-    159: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue159,
-    160: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue160,
-    161: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue161,
-    162: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue162,
-    163: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue163,
-    164: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue164,
-    165: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue165,
-    166: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue166,
-    167: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue167,
-    168: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue168,
-    169: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue169,
-    170: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue170,
-    171: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue171,
-    172: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue172,
-    173: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue173,
-    174: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue174,
-    175: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue175,
-    176: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue176,
-    177: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue177,
-    178: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue178,
-    179: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue179,
-    180: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue180,
-    181: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue181,
-    182: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue182,
-    183: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue183,
-    184: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue184,
-    185: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue185,
-    186: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue186,
-    187: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue187,
+  static const conditionErrorTypeOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue0,
+    1: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue1,
+    2: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue2,
+    3: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue3,
+    4: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue4,
+    5: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue5,
+    6: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue6,
+    7: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue7,
+    8: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue8,
+    9: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue9,
+    10: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue10,
+    11: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue11,
+    12: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue12,
+    13: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue13,
+    14: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue14,
+    15: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue15,
+    16: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue16,
+    17: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue17,
+    18: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue18,
+    19: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue19,
+    20: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue20,
+    21: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue21,
+    22: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue22,
+    23: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue23,
+    24: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue24,
+    25: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue25,
+    26: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue26,
+    27: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue27,
+    28: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue28,
+    29: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue29,
+    30: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue30,
+    31: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue31,
+    32: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue32,
+    33: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue33,
+    34: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue34,
+    35: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue35,
+    36: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue36,
+    37: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue37,
+    38: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue38,
+    39: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue39,
+    40: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue40,
+    41: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue41,
+    42: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue42,
+    43: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue43,
+    44: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue44,
+    45: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue45,
+    46: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue46,
+    47: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue47,
+    48: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue48,
+    49: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue49,
+    50: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue50,
+    51: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue51,
+    52: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue52,
+    53: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue53,
+    54: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue54,
+    55: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue55,
+    56: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue56,
+    57: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue57,
+    58: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue58,
+    59: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue59,
+    60: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue60,
+    61: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue61,
+    62: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue62,
+    63: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue63,
+    64: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue64,
+    65: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue65,
+    66: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue66,
+    67: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue67,
+    68: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue68,
+    69: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue69,
+    70: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue70,
+    71: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue71,
+    72: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue72,
+    73: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue73,
+    74: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue74,
+    75: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue75,
+    76: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue76,
+    77: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue77,
+    78: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue78,
+    79: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue79,
+    80: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue80,
+    81: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue81,
+    82: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue82,
+    83: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue83,
+    84: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue84,
+    85: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue85,
+    86: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue86,
+    87: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue87,
+    88: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue88,
+    89: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue89,
+    90: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue90,
+    91: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue91,
+    92: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue92,
+    93: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue93,
+    94: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue94,
+    95: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue95,
+    96: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue96,
+    97: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue97,
+    98: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue98,
+    99: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue99,
+    100: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue100,
+    101: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue101,
+    102: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue102,
+    103: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue103,
+    104: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue104,
+    105: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue105,
+    106: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue106,
+    107: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue107,
+    108: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue108,
+    109: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue109,
+    110: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue110,
+    111: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue111,
+    112: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue112,
+    113: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue113,
+    114: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue114,
+    115: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue115,
+    116: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue116,
+    117: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue117,
+    118: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue118,
+    119: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue119,
+    120: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue120,
+    121: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue121,
+    122: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue122,
+    123: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue123,
+    124: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue124,
+    125: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue125,
+    126: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue126,
+    127: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue127,
+    128: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue128,
+    129: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue129,
+    130: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue130,
+    131: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue131,
+    132: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue132,
+    133: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue133,
+    134: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue134,
+    135: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue135,
+    136: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue136,
+    137: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue137,
+    138: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue138,
+    139: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue139,
+    140: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue140,
+    141: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue141,
+    142: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue142,
+    143: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue143,
+    144: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue144,
+    145: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue145,
+    146: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue146,
+    147: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue147,
+    148: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue148,
+    149: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue149,
+    150: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue150,
+    151: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue151,
+    152: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue152,
+    153: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue153,
+    154: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue154,
+    155: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue155,
+    156: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue156,
+    157: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue157,
+    158: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue158,
+    159: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue159,
+    160: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue160,
+    161: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue161,
+    162: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue162,
+    163: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue163,
+    164: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue164,
+    165: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue165,
+    166: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue166,
+    167: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue167,
+    168: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue168,
+    169: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue169,
+    170: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue170,
+    171: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue171,
+    172: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue172,
+    173: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue173,
+    174: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue174,
+    175: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue175,
+    176: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue176,
+    177: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue177,
+    178: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue178,
+    179: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue179,
+    180: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue180,
+    181: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue181,
+    182: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue182,
+    183: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue183,
+    184: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue184,
+    185: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue185,
+    186: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue186,
+    187: FoxyMsg.gameConditionErrorTypesConditionErrorTypeOptionsValue187,
   };
 
-  static const conditionCustomErrorOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue1,
-    2: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue2,
-    3: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue3,
-    4: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue4,
-    5: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue5,
-    6: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue6,
-    7: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue7,
-    8: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue8,
-    9: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue9,
-    10: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue10,
-    11: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue11,
-    12: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue12,
-    13: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue13,
-    14: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue14,
-    15: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue15,
-    16: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue16,
-    17: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue17,
-    18: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue18,
-    19: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue19,
-    20: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue20,
-    21: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue21,
-    22: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue22,
-    23: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue23,
-    24: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue24,
-    25: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue25,
-    26: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue26,
-    27: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue27,
-    28: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue28,
-    29: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue29,
-    30: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue30,
-    31: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue31,
-    32: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue32,
-    33: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue33,
-    34: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue34,
-    35: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue35,
-    36: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue36,
-    37: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue37,
-    38: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue38,
-    39: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue39,
-    40: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue40,
-    41: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue41,
-    42: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue42,
-    43: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue43,
-    44: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue44,
-    45: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue45,
-    46: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue46,
-    47: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue47,
-    48: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue48,
-    49: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue49,
-    50: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue50,
-    51: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue51,
-    52: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue52,
-    53: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue53,
-    54: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue54,
-    55: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue55,
-    56: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue56,
-    57: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue57,
-    58: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue58,
-    59: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue59,
-    60: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue60,
-    61: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue61,
-    62: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue62,
-    63: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue63,
-    64: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue64,
-    65: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue65,
-    66: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue66,
-    67: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue67,
-    68: '68',
-    69: '69',
-    70: '70',
-    71: '71',
-    72: '72',
-    73: '73',
-    74: '74',
-    75: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue75,
-    76: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue76,
-    77: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue77,
-    78: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue78,
-    79: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue79,
-    80: '80',
-    81: '81',
-    82: '82',
-    83: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue83,
-    84: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue84,
-    85: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue85,
-    86: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue86,
-    87: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue87,
-    88: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue88,
-    89: '89',
-    90: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue90,
-    91: '91',
-    92: '92',
-    93: '93',
-    94: '94',
-    95: '95',
-    96: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue96,
-    97: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue97,
-    98: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue98,
-    99: GameDefaults
-        .definitionsConditionErrorTypesConditionCustomErrorOptionsValue99,
+  static const conditionCustomErrorOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue0,
+    1: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue1,
+    2: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue2,
+    3: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue3,
+    4: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue4,
+    5: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue5,
+    6: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue6,
+    7: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue7,
+    8: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue8,
+    9: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue9,
+    10: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue10,
+    11: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue11,
+    12: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue12,
+    13: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue13,
+    14: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue14,
+    15: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue15,
+    16: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue16,
+    17: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue17,
+    18: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue18,
+    19: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue19,
+    20: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue20,
+    21: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue21,
+    22: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue22,
+    23: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue23,
+    24: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue24,
+    25: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue25,
+    26: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue26,
+    27: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue27,
+    28: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue28,
+    29: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue29,
+    30: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue30,
+    31: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue31,
+    32: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue32,
+    33: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue33,
+    34: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue34,
+    35: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue35,
+    36: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue36,
+    37: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue37,
+    38: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue38,
+    39: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue39,
+    40: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue40,
+    41: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue41,
+    42: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue42,
+    43: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue43,
+    44: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue44,
+    45: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue45,
+    46: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue46,
+    47: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue47,
+    48: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue48,
+    49: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue49,
+    50: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue50,
+    51: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue51,
+    52: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue52,
+    53: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue53,
+    54: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue54,
+    55: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue55,
+    56: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue56,
+    57: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue57,
+    58: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue58,
+    59: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue59,
+    60: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue60,
+    61: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue61,
+    62: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue62,
+    63: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue63,
+    64: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue64,
+    65: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue65,
+    66: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue66,
+    67: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue67,
+    68: FoxyMessage.literal('68'),
+    69: FoxyMessage.literal('69'),
+    70: FoxyMessage.literal('70'),
+    71: FoxyMessage.literal('71'),
+    72: FoxyMessage.literal('72'),
+    73: FoxyMessage.literal('73'),
+    74: FoxyMessage.literal('74'),
+    75: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue75,
+    76: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue76,
+    77: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue77,
+    78: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue78,
+    79: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue79,
+    80: FoxyMessage.literal('80'),
+    81: FoxyMessage.literal('81'),
+    82: FoxyMessage.literal('82'),
+    83: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue83,
+    84: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue84,
+    85: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue85,
+    86: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue86,
+    87: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue87,
+    88: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue88,
+    89: FoxyMessage.literal('89'),
+    90: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue90,
+    91: FoxyMessage.literal('91'),
+    92: FoxyMessage.literal('92'),
+    93: FoxyMessage.literal('93'),
+    94: FoxyMessage.literal('94'),
+    95: FoxyMessage.literal('95'),
+    96: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue96,
+    97: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue97,
+    98: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue98,
+    99: FoxyMsg.gameConditionErrorTypesConditionCustomErrorOptionsValue99,
   };
 }
 

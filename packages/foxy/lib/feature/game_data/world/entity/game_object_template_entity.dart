@@ -15,14 +15,14 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreaturePickerType,
+    FoxyMsg.metadataCreaturePickerType,
     values: GameObjectConstants.gameObjectTypeOptions,
   )
   @FoxyFullField('type')
   final int type;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGameObjectTemplateDisplayId,
+    FoxyMsg.metadataGameObjectTemplateDisplayId,
     table: 'foxy.dbc_game_object_display_info',
     column: 'ID',
   )
@@ -34,16 +34,15 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final String name;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataGameObjectTemplateIconName,
-    description: FoxyDefaults.metadataGameObjectTemplateIconNameDescription,
+    FoxyMsg.metadataGameObjectTemplateIconName,
+    description: FoxyMsg.metadataGameObjectTemplateIconNameDescription,
   )
   @FoxyFullField('IconName')
   final String iconName;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataGameObjectTemplateCastBarCaption,
-    description:
-        FoxyDefaults.metadataGameObjectTemplateCastBarCaptionDescription,
+    FoxyMsg.metadataGameObjectTemplateCastBarCaption,
+    description: FoxyMsg.metadataGameObjectTemplateCastBarCaptionDescription,
   )
   @FoxyFullField('castBarCaption')
   final String castBarCaption;
@@ -53,14 +52,14 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataGameObjectTemplateSize,
-    description: FoxyDefaults.metadataGameObjectTemplateSizeDescription,
+    FoxyMsg.metadataGameObjectTemplateSize,
+    description: FoxyMsg.metadataGameObjectTemplateSizeDescription,
   )
   @FoxyFullField('size')
   final double size;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData0,
+    FoxyMsg.metadataGameObjectTemplateData0,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data0,
   )
@@ -68,7 +67,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData1,
+    FoxyMsg.metadataGameObjectTemplateData1,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data1,
   )
@@ -76,7 +75,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData2,
+    FoxyMsg.metadataGameObjectTemplateData2,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data2,
   )
@@ -84,7 +83,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData3,
+    FoxyMsg.metadataGameObjectTemplateData3,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data3,
   )
@@ -92,7 +91,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData4,
+    FoxyMsg.metadataGameObjectTemplateData4,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data4,
   )
@@ -100,7 +99,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData5,
+    FoxyMsg.metadataGameObjectTemplateData5,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data5,
   )
@@ -108,7 +107,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data5;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData6,
+    FoxyMsg.metadataGameObjectTemplateData6,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data6,
   )
@@ -116,7 +115,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data6;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData7,
+    FoxyMsg.metadataGameObjectTemplateData7,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data7,
   )
@@ -124,7 +123,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data7;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData8,
+    FoxyMsg.metadataGameObjectTemplateData8,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data8,
   )
@@ -132,7 +131,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data8;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData9,
+    FoxyMsg.metadataGameObjectTemplateData9,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data9,
   )
@@ -140,7 +139,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data9;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData10,
+    FoxyMsg.metadataGameObjectTemplateData10,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data10,
   )
@@ -148,7 +147,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data10;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData11,
+    FoxyMsg.metadataGameObjectTemplateData11,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data11,
   )
@@ -156,7 +155,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data11;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData12,
+    FoxyMsg.metadataGameObjectTemplateData12,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data12,
   )
@@ -164,7 +163,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data12;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData13,
+    FoxyMsg.metadataGameObjectTemplateData13,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data13,
   )
@@ -172,7 +171,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data13;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData14,
+    FoxyMsg.metadataGameObjectTemplateData14,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data14,
   )
@@ -180,7 +179,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data14;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData15,
+    FoxyMsg.metadataGameObjectTemplateData15,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data15,
   )
@@ -188,7 +187,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data15;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData16,
+    FoxyMsg.metadataGameObjectTemplateData16,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data16,
   )
@@ -196,7 +195,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data16;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData17,
+    FoxyMsg.metadataGameObjectTemplateData17,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data17,
   )
@@ -204,7 +203,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data17;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData18,
+    FoxyMsg.metadataGameObjectTemplateData18,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data18,
   )
@@ -212,7 +211,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data18;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData19,
+    FoxyMsg.metadataGameObjectTemplateData19,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data19,
   )
@@ -220,7 +219,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data19;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData20,
+    FoxyMsg.metadataGameObjectTemplateData20,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data20,
   )
@@ -228,7 +227,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data20;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData21,
+    FoxyMsg.metadataGameObjectTemplateData21,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data21,
   )
@@ -236,7 +235,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data21;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData22,
+    FoxyMsg.metadataGameObjectTemplateData22,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data22,
   )
@@ -244,7 +243,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data22;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGameObjectTemplateData23,
+    FoxyMsg.metadataGameObjectTemplateData23,
     dependsOn: ['type'],
     branches: GameObjectFieldSemantics.data23,
   )
@@ -252,22 +251,22 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int data23;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataCreatureTemplateAiName,
-    description: FoxyDefaults.metadataGameObjectTemplateAiNameDescription,
+    FoxyMsg.metadataCreatureTemplateAiName,
+    description: FoxyMsg.metadataGameObjectTemplateAiNameDescription,
   )
   @FoxyFullField('AIName')
   final String aiName;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataCreatureTemplateScriptName,
-    description: FoxyDefaults.metadataGameObjectTemplateScriptNameDescription,
+    FoxyMsg.metadataCreatureTemplateScriptName,
+    description: FoxyMsg.metadataGameObjectTemplateScriptNameDescription,
   )
   @FoxyFullField('ScriptName')
   final String scriptName;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureTemplateVerifiedBuild,
-    description: FoxyDefaults.metadataCreatureTemplateVerifiedBuildDescription,
+    FoxyMsg.metadataCreatureTemplateVerifiedBuild,
+    description: FoxyMsg.metadataCreatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;
@@ -321,6 +320,7 @@ extension BriefGameObjectTemplateEntityDisplay
 
 extension BriefGameObjectTemplateEntityLabel on BriefGameObjectTemplateEntity {
   /// Game object type label, with the numeric value as a fallback.
-  String get typeLabel =>
-      GameObjectConstants.gameObjectTypeOptions[type] ?? type.toString();
+  FoxyMessage get typeLabel =>
+      GameObjectConstants.gameObjectTypeOptions[type] ??
+      FoxyMessage.literal(type.toString());
 }

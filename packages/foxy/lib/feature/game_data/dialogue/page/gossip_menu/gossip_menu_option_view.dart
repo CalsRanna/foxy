@@ -102,9 +102,9 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
             label: context.t.modules.gossipMenu.columns.icon,
             width: 120,
             cell: (context, o) => Text(
-              context.t.definition(
-                GossipMenuOptionConstants.gossipOptionIcons[o.optionIcon] ??
-                    o.optionIcon.toString(),
+              context.t.resolveOr(
+                GossipMenuOptionConstants.gossipOptionIcons[o.optionIcon],
+                o.optionIcon.toString(),
               ),
             ),
           ),
@@ -120,9 +120,9 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
             label: context.t.modules.gossipMenu.columns.type,
             width: 120,
             cell: (context, o) => Text(
-              context.t.definition(
-                GossipMenuOptionConstants.gossipOptionTypes[o.optionType] ??
-                    o.optionType.toString(),
+              context.t.resolveOr(
+                GossipMenuOptionConstants.gossipOptionTypes[o.optionType],
+                o.optionType.toString(),
               ),
             ),
           ),

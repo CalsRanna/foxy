@@ -11,7 +11,7 @@ part 'game_event_pool_entity.g.dart';
 class GameEventPoolEntity with _GameEventPoolEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuGameEventTitle,
+    FoxyMsg.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
   )
@@ -20,7 +20,7 @@ class GameEventPoolEntity with _GameEventPoolEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuPoolTemplateTitle,
+    FoxyMsg.metadataMenuPoolTemplateTitle,
     table: 'pool_template',
     column: 'entry',
   )

@@ -16,6 +16,7 @@ import 'package:foxy/feature/game_data/world/semantics/dungeon_access_field_sema
 import 'package:foxy/feature/game_data/world/semantics/game_object_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/player_create_info_action_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/message.dart';
 
 // Shared by the reference graph, activity log and agent table catalog.
 // Domain-specific conditional branches are imported here for the generated part.

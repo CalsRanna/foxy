@@ -27,7 +27,7 @@ class LiquidTypeEntity with _LiquidTypeEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuSpellTitle,
+    FoxyMsg.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

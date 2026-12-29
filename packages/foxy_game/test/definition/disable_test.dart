@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -17,7 +18,10 @@ void main() {
         9,
         10,
       ]);
-      expect(DisableConstants.sourceTypes[7], contains('GO_LOS'));
+      expect(
+        FoxyTexts.chinese.resolve(DisableConstants.sourceTypes[7]!),
+        contains('GO_LOS'),
+      );
     });
 
     test('flagsForSourceType maps spell, map, and vmap bitmasks', () {

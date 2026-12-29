@@ -30,16 +30,16 @@ class ItemEnchantmentTemplateEntity with _ItemEnchantmentTemplateEntityMixin {
   // whether the owning item uses RandomProperty or RandomSuffix.
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataItemEnchantmentTemplateEnch,
-    description: FoxyDefaults.metadataItemEnchantmentTemplateEnchDescription,
+    FoxyMsg.metadataItemEnchantmentTemplateEnch,
+    description: FoxyMsg.metadataItemEnchantmentTemplateEnchDescription,
   )
   @FoxyFullField('ench', key: true)
   final int ench;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataItemEnchantmentTemplateChance,
-    description: FoxyDefaults.metadataItemEnchantmentTemplateChanceDescription,
+    FoxyMsg.metadataItemEnchantmentTemplateChance,
+    description: FoxyMsg.metadataItemEnchantmentTemplateChanceDescription,
   )
   @FoxyFullField('chance')
   final double chance;

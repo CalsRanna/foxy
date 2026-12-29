@@ -18,21 +18,21 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataSpellItemEnchantmentEffect0,
+    FoxyMsg.metadataSpellItemEnchantmentEffect0,
     values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
   )
   @FoxyFullField('Effect0')
   final int effect0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataSpellItemEnchantmentEffect1,
+    FoxyMsg.metadataSpellItemEnchantmentEffect1,
     values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
   )
   @FoxyFullField('Effect1')
   final int effect1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataSpellItemEnchantmentEffect2,
+    FoxyMsg.metadataSpellItemEnchantmentEffect2,
     values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
   )
   @FoxyFullField('Effect2')
@@ -57,7 +57,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int effectPointsMax2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataSpellItemEnchantmentEffectArg0,
+    FoxyMsg.metadataSpellItemEnchantmentEffectArg0,
     dependsOn: ['effect0'],
     branches: SpellItemEnchantmentFieldSemantics.argument,
   )
@@ -65,7 +65,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int effectArg0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataSpellItemEnchantmentEffectArg1,
+    FoxyMsg.metadataSpellItemEnchantmentEffectArg1,
     dependsOn: ['effect1'],
     branches: SpellItemEnchantmentFieldSemantics.argument,
   )
@@ -73,7 +73,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int effectArg1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataSpellItemEnchantmentEffectArg2,
+    FoxyMsg.metadataSpellItemEnchantmentEffectArg2,
     dependsOn: ['effect2'],
     branches: SpellItemEnchantmentFieldSemantics.argument,
   )
@@ -133,7 +133,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int nameLangFlags;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataItemPickerObjectVisualization,
+    FoxyMsg.metadataItemPickerObjectVisualization,
     table: 'foxy.dbc_item_visuals',
     column: 'ID',
   )
@@ -141,14 +141,14 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int itemVisual;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSpellItemEnchantmentFlags,
+    FoxyMsg.metadataSpellItemEnchantmentFlags,
     flags: SpellItemEnchantmentConstants.spellItemEnchantmentFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataSpellItemEnchantmentSrcItemId,
+    FoxyMsg.metadataSpellItemEnchantmentSrcItemId,
     table: 'item_template',
     column: 'entry',
   )
@@ -156,7 +156,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int srcItemId;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataSpellItemEnchantmentConditionId,
+    FoxyMsg.metadataSpellItemEnchantmentConditionId,
     table: 'foxy.dbc_spell_item_enchantment_condition',
     column: 'ID',
   )
@@ -164,7 +164,7 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int conditionId;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataSpellItemEnchantmentRequiredSkillId,
+    FoxyMsg.metadataSpellItemEnchantmentRequiredSkillId,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -225,8 +225,8 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
 extension BriefSpellItemEnchantmentEntityLabel
     on BriefSpellItemEnchantmentEntity {
   /// Enchantment effect type label, with the numeric value as a fallback.
-  String get effect0Label =>
+  FoxyMessage get effect0Label =>
       SpellItemEnchantmentConstants
           .spellItemEnchantmentEffectTypeOptions[effect0] ??
-      effect0.toString();
+      FoxyMessage.literal(effect0.toString());
 }

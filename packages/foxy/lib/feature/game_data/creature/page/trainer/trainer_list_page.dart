@@ -99,7 +99,7 @@ class _TrainerListPageState extends State<TrainerListPage>
           FoxyTableColumn.fixed(
             label: context.t.modules.trainer.columns.type,
             width: 140,
-            cell: (_, trainer) => Text(context.t.definition(trainer.typeLabel)),
+            cell: (_, trainer) => Text(context.t.resolve(trainer.typeLabel)),
           ),
           FoxyTableColumn.fixed(
             label: context.t.modules.trainer.columns.learningRequirements,

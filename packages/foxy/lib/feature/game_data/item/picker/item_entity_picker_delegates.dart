@@ -210,7 +210,7 @@ class ItemEntityPickerDelegates {
                 final label = GlyphPropertyConstants
                     .glyphPropertySlotTypeOptions[t.glyphSlotFlags];
                 return Text(
-                  context.t.definition(label ?? t.glyphSlotFlags.toString()),
+                  context.t.resolveOr(label, t.glyphSlotFlags.toString()),
                 );
               },
             ),
@@ -363,9 +363,9 @@ class ItemEntityPickerDelegates {
             header: FoxyDefaults.metadataItemExtendedCostArenaBracket,
             cell: (BriefItemExtendedCostEntity t) => Builder(
               builder: (context) => Text(
-                context.t.definition(
-                  ItemExtendedCostConstants.arenaSlotOptions[t.arenaBracket] ??
-                      t.arenaBracket.toString(),
+                context.t.resolveOr(
+                  ItemExtendedCostConstants.arenaSlotOptions[t.arenaBracket],
+                  t.arenaBracket.toString(),
                 ),
               ),
             ),

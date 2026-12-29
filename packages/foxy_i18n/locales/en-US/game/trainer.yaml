@@ -1,0 +1,11 @@
+fields:
+  ethnicRequirements: "Req. race"
+  learningRequirements: "Requirements"
+  premeditation: "Req. spell"
+  professionalRequirements: "Req. class"
+options:
+  conditionErrorTypeOptionsValue0: "None"
+  trainerTypeOptionsValue0: "Class trainer"
+  trainerTypeOptionsValue1: "Riding trainer"
+  trainerTypeOptionsValue2: "Profession trainer"
+  trainerTypeOptionsValue3: "Pet trainer"

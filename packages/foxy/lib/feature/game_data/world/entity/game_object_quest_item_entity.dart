@@ -12,7 +12,7 @@ part 'game_object_quest_item_entity.g.dart';
 class GameObjectQuestItemEntity with _GameObjectQuestItemEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGameObjectQuestEnderId,
+    FoxyMsg.metadataGameObjectQuestEnderId,
     table: 'gameobject_template',
     column: 'entry',
   )
@@ -25,7 +25,7 @@ class GameObjectQuestItemEntity with _GameObjectQuestItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureQuestItemItemId,
+    FoxyMsg.metadataCreatureQuestItemItemId,
     table: 'item_template',
     column: 'entry',
   )

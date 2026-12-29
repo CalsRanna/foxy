@@ -17,6 +17,6 @@ void main() {
     expect(field, isA<FoxyFieldLabel>());
     expect(save.id, FoxyTextId.commonSave);
     expect(save.key, 'common.save');
-    expect(field.id.isField, isTrue);
+    expect(field.id!.isField, isTrue);
   });
 }

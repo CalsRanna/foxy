@@ -8,11 +8,11 @@ abstract final class TrainerFieldSemantics {
     final [type, requirement] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: FoxyDefaults.metadataTrainerFieldSemanticsNoLearningRequirements,
+        label: FoxyMsg.metadataTrainerFieldSemanticsNoLearningRequirements,
         when: [ColumnSemanticCondition.equals(requirement, 0)],
         semantics: const ColumnSemantics.number(
-          label: FoxyDefaults.metadataTrainerRequirement,
-          specialValues: {0: FoxyDefaults.metadataTrainerFieldSemanticsNone},
+          label: FoxyMsg.metadataTrainerRequirement,
+          specialValues: {0: FoxyMsg.metadataTrainerFieldSemanticsNone},
         ),
       ),
       for (final entry in TrainerConstants.trainerTypeOptions.entries)
@@ -24,21 +24,20 @@ abstract final class TrainerFieldSemantics {
           ],
           semantics: switch (entry.key) {
             0 || 3 => const ColumnSemantics.enumValues(
-              label: FoxyDefaults
-                  .metadataTrainerFieldSemanticsProfessionalRequirements,
+              label:
+                  FoxyMsg.metadataTrainerFieldSemanticsProfessionalRequirements,
               values: TrainerConstants.trainerClassRequirementOptions,
             ),
             1 => const ColumnSemantics.enumValues(
-              label:
-                  FoxyDefaults.metadataTrainerFieldSemanticsEthnicRequirements,
+              label: FoxyMsg.metadataTrainerFieldSemanticsEthnicRequirements,
               values: TrainerConstants.trainerRaceRequirementOptions,
             ),
             2 => const ColumnSemantics.reference(
-              label: FoxyDefaults.metadataTrainerFieldSemanticsPremeditation,
+              label: FoxyMsg.metadataTrainerFieldSemanticsPremeditation,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             _ => const ColumnSemantics.number(
-              label: FoxyDefaults.metadataTrainerRequirement,
+              label: FoxyMsg.metadataTrainerRequirement,
             ),
           },
         ),

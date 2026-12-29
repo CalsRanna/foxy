@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_group_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_group_stack_rule_entity.dart';
 import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_detail_page.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('SpellGroupStackRuleEntity maps physical columns and stack labels', () {
@@ -16,19 +17,23 @@ void main() {
       'description': 'Battle Elixirs',
     });
     expect(
-      const BriefSpellGroupStackRuleEntity(
-        groupId: 1001,
-        stackRule: 1,
-        description: 'Battle Elixirs',
-      ).stackRuleLabel,
+      FoxyTexts.chinese.resolve(
+        const BriefSpellGroupStackRuleEntity(
+          groupId: 1001,
+          stackRule: 1,
+          description: 'Battle Elixirs',
+        ).stackRuleLabel,
+      ),
       '同组互斥',
     );
     expect(
-      const BriefSpellGroupStackRuleEntity(
-        groupId: 1012,
-        hasStackRule: false,
-        memberCount: 3,
-      ).stackRuleLabel,
+      FoxyTexts.chinese.resolve(
+        const BriefSpellGroupStackRuleEntity(
+          groupId: 1012,
+          hasStackRule: false,
+          memberCount: 3,
+        ).stackRuleLabel,
+      ),
       '未配置',
     );
   });

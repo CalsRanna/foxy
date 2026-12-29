@@ -8,7 +8,7 @@ part 'area_trigger_teleport_entity.g.dart';
 class AreaTriggerTeleportEntity with _AreaTriggerTeleportEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataAreaTriggerQuestId,
+    FoxyMsg.metadataAreaTriggerQuestId,
     table: 'areatrigger',
     column: 'entry',
   )
@@ -19,7 +19,7 @@ class AreaTriggerTeleportEntity with _AreaTriggerTeleportEntityMixin {
   final String? name;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataAreaTriggerTeleportTargetMap,
+    FoxyMsg.metadataAreaTriggerTeleportTargetMap,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -36,9 +36,9 @@ class AreaTriggerTeleportEntity with _AreaTriggerTeleportEntityMixin {
   final double targetPositionZ;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataSmartScriptTargetO,
+    FoxyMsg.metadataSmartScriptTargetO,
     description:
-        FoxyDefaults.metadataAreaTriggerTeleportTargetOrientationDescription,
+        FoxyMsg.metadataAreaTriggerTeleportTargetOrientationDescription,
   )
   @FoxyFullField('target_orientation')
   final double targetOrientation;

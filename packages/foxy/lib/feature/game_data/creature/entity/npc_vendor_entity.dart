@@ -22,43 +22,43 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcVendorSlot,
-    specialValues: {0: FoxyDefaults.metadataNpcVendorSlotSpecialValues},
-    description: FoxyDefaults.metadataNpcVendorSlotDescription,
+    FoxyMsg.metadataNpcVendorSlot,
+    specialValues: {0: FoxyMsg.metadataNpcVendorSlotSpecialValues},
+    description: FoxyMsg.metadataNpcVendorSlotDescription,
   )
   @FoxyFullField('slot')
   final int slot;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataNpcVendorItem,
+    FoxyMsg.metadataNpcVendorItem,
     dependsOn: ['item'],
     branches: NpcVendorFieldSemantics.item,
-    description: FoxyDefaults.metadataNpcVendorItemDescription,
+    description: FoxyMsg.metadataNpcVendorItemDescription,
   )
   @FoxyFullField('item', key: true)
   final int item;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcVendorMaxcount,
-    specialValues: {0: FoxyDefaults.metadataNpcVendorMaxcountSpecialValues},
-    description: FoxyDefaults.metadataNpcVendorMaxcountDescription,
+    FoxyMsg.metadataNpcVendorMaxcount,
+    specialValues: {0: FoxyMsg.metadataNpcVendorMaxcountSpecialValues},
+    description: FoxyMsg.metadataNpcVendorMaxcountDescription,
   )
   @FoxyFullField('maxcount')
   final int maxcount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcVendorIncrtime,
-    description: FoxyDefaults.metadataNpcVendorIncrtimeDescription,
+    FoxyMsg.metadataNpcVendorIncrtime,
+    description: FoxyMsg.metadataNpcVendorIncrtimeDescription,
   )
   @FoxyFullField('incrtime')
   final int incrtime;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcVendorExtendedCost,
+    FoxyMsg.metadataNpcVendorExtendedCost,
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

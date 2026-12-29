@@ -1,18 +1,15 @@
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// ObjectMgr::LoadAccessRequirements and TeamId in SharedDefines.h.
 abstract final class DungeonAccessConstants {
   static const requirementTypes = {
-    0: GameDefaults.definitionsConditionTypesConditionTypeOptionsValue17,
-    1: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue2,
-    2: GameDefaults.definitionsConditionTypesConditionTypeOptionsValue2,
+    0: FoxyMsg.gameDungeonAccessOptionsConditionTypeOptionsValue17,
+    1: FoxyMsg.gameDungeonAccessOptionsNpcFlagOptionsValue2,
+    2: FoxyMsg.gameDungeonAccessOptionsConditionTypeOptionsValue2,
   };
   static const factions = {
-    0: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsValue1,
-    1: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsValue0,
-    2: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsMinus1,
+    0: FoxyMsg.gameDungeonAccessOptionsAchievementFactionOptionsValue1,
+    1: FoxyMsg.gameDungeonAccessOptionsAchievementFactionOptionsValue0,
+    2: FoxyMsg.gameDungeonAccessOptionsAchievementFactionOptionsMinus1,
   };
 }

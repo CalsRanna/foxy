@@ -14,7 +14,7 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuAchievementTitle,
+    FoxyMsg.metadataMenuAchievementTitle,
     table: 'foxy.dbc_achievement',
     column: 'ID',
   )
@@ -23,7 +23,7 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataAchievementCriteriaType,
+    FoxyMsg.metadataAchievementCriteriaType,
     values: AchievementConstants.achievementCriteriaTypeOptions,
   )
   @FoxyFullField('Type')
@@ -31,7 +31,7 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataAchievementCriteriaAssetId,
+    FoxyMsg.metadataAchievementCriteriaAssetId,
     dependsOn: ['type'],
     branches: AchievementFieldSemantics.asset,
   )
@@ -43,14 +43,14 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int quantity;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataAchievementCriteriaStartEvent,
+    FoxyMsg.metadataAchievementCriteriaStartEvent,
     values: AchievementConstants.achievementCriteriaConditionOptions,
   )
   @FoxyFullField('Start_event')
   final int startEvent;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataAchievementCriteriaStartAsset,
+    FoxyMsg.metadataAchievementCriteriaStartAsset,
     dependsOn: ['startEvent'],
     branches: AchievementFieldSemantics.conditionAsset,
   )
@@ -58,14 +58,14 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int startAsset;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataAchievementCriteriaFailEvent,
+    FoxyMsg.metadataAchievementCriteriaFailEvent,
     values: AchievementConstants.achievementCriteriaConditionOptions,
   )
   @FoxyFullField('Fail_event')
   final int failEvent;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataAchievementCriteriaFailAsset,
+    FoxyMsg.metadataAchievementCriteriaFailAsset,
     dependsOn: ['failEvent'],
     branches: AchievementFieldSemantics.conditionAsset,
   )
@@ -125,21 +125,21 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int descriptionLangFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataAchievementCriteriaFlags,
+    FoxyMsg.metadataAchievementCriteriaFlags,
     flags: AchievementConstants.achievementCriteriaFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataAchievementCriteriaTimerStartEvent,
+    FoxyMsg.metadataAchievementCriteriaTimerStartEvent,
     values: AchievementConstants.achievementCriteriaTimedTypeOptions,
   )
   @FoxyFullField('Timer_start_event')
   final int timerStartEvent;
 
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataAchievementCriteriaTimerAssetId,
+    FoxyMsg.metadataAchievementCriteriaTimerAssetId,
     dependsOn: ['timerStartEvent', 'timerTime'],
     branches: AchievementFieldSemantics.timerAsset,
   )
@@ -147,9 +147,9 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int timerAssetId;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataAchievementCriteriaTimerTime,
+    FoxyMsg.metadataAchievementCriteriaTimerTime,
     specialValues: {
-      0: FoxyDefaults.metadataAchievementCriteriaTimerTimeSpecialValues,
+      0: FoxyMsg.metadataAchievementCriteriaTimerTimeSpecialValues,
     },
   )
   @FoxyFullField('Timer_time')

@@ -6,11 +6,6 @@ import 'package:foxy_i18n/language_source.dart';
 const _targets = [
   ('FoxyDefaults', 'lib/foxy_defaults.g.dart', {'metadata', 'filters', 'tabs'}),
   (
-    'GameDefaults',
-    '../foxy_game/lib/game_defaults.g.dart',
-    {'definitions', 'game'},
-  ),
-  (
     'FoxyUiDefaults',
     '../foxy_ui/lib/src/foxy_ui_defaults.g.dart',
     {'uiDefaults'},

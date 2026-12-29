@@ -104,7 +104,7 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
           FoxyTableColumn.fixed(
             label: context.t.modules.spellGroup.columns.overlayingRules,
             width: 160,
-            cell: (_, item) => Text(context.t.definition(item.stackRuleLabel)),
+            cell: (_, item) => Text(context.t.resolve(item.stackRuleLabel)),
           ),
           FoxyTableColumn.flex(
             label: context.t.common.fields.description,

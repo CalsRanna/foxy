@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:meta/meta_meta.dart';
 
 /// Declares the machine-readable meaning of a physical column.
@@ -6,14 +7,14 @@ import 'package:meta/meta_meta.dart';
 /// The semantics generator aggregates these declarations into the runtime
 /// table used by references, activity logs and the agent. UI editors keep
 /// their own wiring; the label data itself stays defined in
-/// `foxy_game` (`definition.dart`).
+/// `foxy_game` (`definition.dart`) and `foxy_i18n` (`message.dart`).
 @Target({TargetKind.field})
 final class FoxyFieldMeaning {
-  /// Human-readable label, such as `Creature type`.
-  final String label;
+  /// Typed localized label, such as `FoxyMsg.metadataCreatureMapId`.
+  final FoxyMessage label;
 
   /// Optional concise explanation of units, formulas, special values, or rules.
-  final String? description;
+  final FoxyMessage? description;
 
   /// A comma-separated sequence of enum IDs in a string column.
   final bool isEnumList;
@@ -22,10 +23,10 @@ final class FoxyFieldMeaning {
   final bool isText;
 
   /// Exceptional numeric values, set by [FoxyFieldMeaning.number].
-  final Map<int, String>? specialValues;
+  final Map<int, FoxyMessage>? specialValues;
 
   /// Enum value → label, for scalar and list fields.
-  final Map<int, String>? values;
+  final Map<int, FoxyMessage>? values;
 
   /// Bit flags, set by [FoxyFieldMeaning.flags].
   final List<FlagItem>? flags;
@@ -37,7 +38,7 @@ final class FoxyFieldMeaning {
   final String? referenceColumn;
 
   /// When both signs reference the same row, explains a negative value.
-  final String? negativeMeaning;
+  final FoxyMessage? negativeMeaning;
 
   /// Entity field names used to determine a conditional meaning.
   final List<String>? dependsOn;
@@ -46,10 +47,10 @@ final class FoxyFieldMeaning {
   final Object Function(List<String>)? branches;
 
   const FoxyFieldMeaning.conditional(
-    String label, {
+    FoxyMessage label, {
     required List<String> dependsOn,
     required Object Function(List<String>) branches,
-    String? description,
+    FoxyMessage? description,
   }) : this._(
          label,
          null,
@@ -62,9 +63,9 @@ final class FoxyFieldMeaning {
        );
 
   const FoxyFieldMeaning.enumList(
-    String label, {
-    required Map<int, String> values,
-    String? description,
+    FoxyMessage label, {
+    required Map<int, FoxyMessage> values,
+    FoxyMessage? description,
   }) : this._(
          label,
          values,
@@ -76,21 +77,21 @@ final class FoxyFieldMeaning {
        );
 
   const FoxyFieldMeaning.enumValues(
-    String label, {
-    required Map<int, String> values,
-    String? description,
+    FoxyMessage label, {
+    required Map<int, FoxyMessage> values,
+    FoxyMessage? description,
   }) : this._(label, values, null, null, null, description: description);
 
   const FoxyFieldMeaning.flags(
-    String label, {
+    FoxyMessage label, {
     required List<FlagItem> flags,
-    String? description,
+    FoxyMessage? description,
   }) : this._(label, null, flags, null, null, description: description);
 
   const FoxyFieldMeaning.number(
-    String label, {
-    Map<int, String> specialValues = const {},
-    String? description,
+    FoxyMessage label, {
+    Map<int, FoxyMessage> specialValues = const {},
+    FoxyMessage? description,
   }) : this._(
          label,
          null,
@@ -102,11 +103,11 @@ final class FoxyFieldMeaning {
        );
 
   const FoxyFieldMeaning.reference(
-    String label, {
+    FoxyMessage label, {
     required String table,
     required String column,
-    String? negativeMeaning,
-    String? description,
+    FoxyMessage? negativeMeaning,
+    FoxyMessage? description,
   }) : this._(
          label,
          null,
@@ -117,16 +118,18 @@ final class FoxyFieldMeaning {
          negativeMeaning: negativeMeaning,
        );
 
-  const FoxyFieldMeaning.text(String label, {required String description})
-    : this._(
-        label,
-        null,
-        null,
-        null,
-        null,
-        description: description,
-        isText: true,
-      );
+  const FoxyFieldMeaning.text(
+    FoxyMessage label, {
+    required FoxyMessage description,
+  }) : this._(
+         label,
+         null,
+         null,
+         null,
+         null,
+         description: description,
+         isText: true,
+       );
 
   const FoxyFieldMeaning._(
     this.label,

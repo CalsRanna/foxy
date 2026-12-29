@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_group_stack_rule_entity.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_group_stack_rule_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 
@@ -34,12 +35,12 @@ void main() {
 
     expect(rows[0].hasStackRule, isTrue);
     expect(rows[0].memberCount, 2);
-    expect(rows[0].stackRuleLabel, '同组互斥');
+    expect(FoxyTexts.chinese.resolve(rows[0].stackRuleLabel), '同组互斥');
     expect(rows[0].description, 'Well Fed');
 
     expect(rows[1].hasStackRule, isFalse);
     expect(rows[1].memberCount, 3);
-    expect(rows[1].stackRuleLabel, '未配置');
+    expect(FoxyTexts.chinese.resolve(rows[1].stackRuleLabel), '未配置');
     expect(rows[1].description, isEmpty);
   });
 

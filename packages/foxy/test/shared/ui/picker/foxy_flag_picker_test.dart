@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -55,7 +56,7 @@ void main() {
     Iterable<String> results() => tester
         .widget<FoxyDataTable<FlagItem>>(table)
         .rows
-        .map((flag) => flag.label);
+        .map((flag) => FoxyTexts.chinese.resolve(flag.label));
 
     await tester.enterText(find.byType(EditableText).last, '标志三');
     await tester.tap(find.widgetWithText(ShadButton, '查询'));
@@ -128,9 +129,9 @@ Future<void> _pumpPicker(
           controller: controller,
           title: '选择标志',
           flags: const [
-            FlagItem(1, '标志一'),
-            FlagItem(2, '标志二'),
-            FlagItem(4, '标志三'),
+            FlagItem(1, FoxyMessage.literal('标志一')),
+            FlagItem(2, FoxyMessage.literal('标志二')),
+            FlagItem(4, FoxyMessage.literal('标志三')),
           ],
         ),
       ),

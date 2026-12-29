@@ -11,7 +11,7 @@ part 'player_create_info_entity.g.dart';
 class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataPlayerCreateInfoActionRace,
+    FoxyMsg.metadataPlayerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -19,7 +19,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataPlayerCreateInfoActionLabelClass,
+    FoxyMsg.metadataPlayerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -27,7 +27,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataReferencePickerMapOfBirth,
+    FoxyMsg.metadataReferencePickerMapOfBirth,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -36,7 +36,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataPlayerCreateInfoZone,
+    FoxyMsg.metadataPlayerCreateInfoZone,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -76,10 +76,12 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
 extension BriefPlayerCreateInfoEntityLabel on BriefPlayerCreateInfoEntity {
   /// Class label, with the numeric value as a fallback.
-  String get classLabel =>
-      PlayerCreateInfoConstants.playerClassOptions[class_] ?? class_.toString();
+  FoxyMessage get classLabel =>
+      PlayerCreateInfoConstants.playerClassOptions[class_] ??
+      FoxyMessage.literal(class_.toString());
 
   /// Race label, with the numeric value as a fallback.
-  String get raceLabel =>
-      PlayerCreateInfoConstants.playerRaceOptions[race] ?? race.toString();
+  FoxyMessage get raceLabel =>
+      PlayerCreateInfoConstants.playerRaceOptions[race] ??
+      FoxyMessage.literal(race.toString());
 }

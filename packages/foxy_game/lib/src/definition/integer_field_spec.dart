@@ -1,8 +1,9 @@
 import 'package:foxy_game/src/definition/flag_item.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// Strict enum picker ([FoxyEnumPicker]).
 final class IntegerEnumFieldSpec<R> extends IntegerFieldSpec<R> {
-  final Map<int, String> options;
+  final Map<int, FoxyMessage> options;
 
   const IntegerEnumFieldSpec(super.label, {required this.options});
 
@@ -25,7 +26,7 @@ enum IntegerFieldEditor { number, enumValue, flags, reference }
 /// This is a pure data class with no Flutter dependency; the View's
 /// exhaustive switch renders it as the corresponding existing component.
 sealed class IntegerFieldSpec<R> {
-  final String label;
+  final FoxyFieldLabel label;
 
   const IntegerFieldSpec(this.label);
 

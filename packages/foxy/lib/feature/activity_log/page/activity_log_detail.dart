@@ -586,7 +586,7 @@ class _FlagDiffView extends StatelessWidget {
             ...diff.added.map(
               (item) => _FlagChip(
                 marker: '+',
-                label: context.t.definition(item.label),
+                label: context.t.resolve(item.label),
                 markerColor: addedColor,
                 textColor: colors.foreground,
                 background: addedColor.withValues(alpha: FoxyTheme.alphaSubtle),
@@ -595,7 +595,7 @@ class _FlagDiffView extends StatelessWidget {
             ...diff.removed.map(
               (item) => _FlagChip(
                 marker: '-',
-                label: context.t.definition(item.label),
+                label: context.t.resolve(item.label),
                 markerColor: removedColor,
                 textColor: colors.mutedForeground,
                 background: removedColor.withValues(

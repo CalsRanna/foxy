@@ -18,7 +18,7 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuSpellTitle,
+    FoxyMsg.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -27,7 +27,7 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataGlyphPropertyGlyphSlotFlags,
+    FoxyMsg.metadataGlyphPropertyGlyphSlotFlags,
     values: GlyphPropertyConstants.glyphPropertySlotTypeOptions,
   )
   @FoxyFullField('GlyphSlotFlags')
@@ -35,7 +35,7 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGlyphPropertySpellIconId,
+    FoxyMsg.metadataGlyphPropertySpellIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )

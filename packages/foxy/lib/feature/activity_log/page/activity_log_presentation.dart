@@ -42,7 +42,7 @@ final class ActivityFlagDiff {
 
 /// One flag bit that was added or removed in an [ActivityFlagDiff].
 final class ActivityFlagDiffItem {
-  final String label;
+  final FoxyMessage label;
   final int value;
 
   const ActivityFlagDiffItem({required this.label, required this.value});
@@ -181,7 +181,9 @@ abstract final class ActivityLogPresentation {
     if (unknownAdded != 0) {
       added.add(
         ActivityFlagDiffItem(
-          label: '0x${unknownAdded.toRadixString(16).toUpperCase()}',
+          label: FoxyMessage.literal(
+            '0x${unknownAdded.toRadixString(16).toUpperCase()}',
+          ),
           value: unknownAdded,
         ),
       );
@@ -190,7 +192,9 @@ abstract final class ActivityLogPresentation {
     if (unknownRemoved != 0) {
       removed.add(
         ActivityFlagDiffItem(
-          label: '0x${unknownRemoved.toRadixString(16).toUpperCase()}',
+          label: FoxyMessage.literal(
+            '0x${unknownRemoved.toRadixString(16).toUpperCase()}',
+          ),
           value: unknownRemoved,
         ),
       );
@@ -255,11 +259,13 @@ abstract final class ActivityLogPresentation {
   }
 
   /// Resolves a human-readable field label, falling back to the column name.
-  static String fieldLabel(String table, String column) {
+  static String fieldLabel(String table, String column, {FoxyTexts? texts}) {
     final bareTable = _stripSchema(table);
-    return _fallbackFieldLabels[bareTable]?[column] ??
-        columnSemantics(table, column)?.label ??
-        column;
+    final fallback = _fallbackFieldLabels[bareTable]?[column];
+    if (fallback != null) return fallback;
+    final label = columnSemantics(table, column)?.label;
+    if (label == null) return column;
+    return (texts ?? FoxyTexts.chinese).resolve(label);
   }
 
   /// Formats a primary-key scalar without semantic translation.
@@ -290,10 +296,7 @@ abstract final class ActivityLogPresentation {
       final stored = semantics.kind == ColumnSemanticKind.enumList
           ? value
           : _asInt(value);
-      final rawLabel = semantics.valueLabel(stored);
-      final label = rawLabel == null
-          ? null
-          : (texts ?? FoxyTexts.chinese).definition(rawLabel);
+      final label = semantics.valueLabel(stored, texts: texts);
       if (label != null) {
         // Some options already include their ID to distinguish identical labels.
         if (stored is int && label.endsWith('（$stored）')) return label;

@@ -170,7 +170,6 @@ abstract final class FoxyDefaults {
   static const metadataConditionFieldSemanticsConditionSourceTypeSpellImplicitTarget = "法术隐式目标";
   static const metadataConditionFieldSemanticsConditionSourceTypeVehicleSpell = "载具法术";
   static const metadataConditionFieldSemanticsDroppedFromSource = "来源掉落物品";
-  static const metadataConditionFieldSemanticsIdTemplateId = "模板";
   static const metadataConditionFieldSemanticsNoObjectEntriesRestrictedNoList = "不限制对象条目，无需联表";
   static const metadataConditionFieldSemanticsQuoteConditionTemplate = "引用条件模板";
   static const metadataConditionFieldSemanticsSalesFromSources = "来源出售物品";

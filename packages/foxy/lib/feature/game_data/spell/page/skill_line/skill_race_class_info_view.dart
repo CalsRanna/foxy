@@ -169,7 +169,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
                   : FlagItem.maskLabel(
                       item.raceMask,
                       PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                      translate: context.t.definition,
+                      translate: context.t.resolve,
                     ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -183,7 +183,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
                   : FlagItem.maskLabel(
                       item.classMask,
                       PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                      translate: context.t.definition,
+                      translate: context.t.resolve,
                     ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

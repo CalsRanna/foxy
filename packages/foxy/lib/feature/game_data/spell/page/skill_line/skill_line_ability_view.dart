@@ -236,10 +236,10 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
             label: context.t.modules.skillLine.columns.access,
             width: 120,
             cell: (_, item) => Text(
-              context.t.definition(
+              context.t.resolveOr(
                 SkillLineConstants.skillAcquireMethodOptions[item
-                        .acquireMethod] ??
-                    item.acquireMethod.toString(),
+                    .acquireMethod],
+                item.acquireMethod.toString(),
               ),
             ),
           ),

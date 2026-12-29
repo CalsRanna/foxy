@@ -65,7 +65,9 @@ void main() {
       );
       expect(find.text('共 21 条'), findsOneWidget);
       expect(
-        tester.widget<FoxyEnumPicker<int>>(_picker('品质')).options[4],
+        FoxyTexts.chinese.resolve(
+          tester.widget<FoxyEnumPicker<int>>(_picker('品质')).options[4]!,
+        ),
         '史诗',
       );
       expect(_picker('材质'), findsOneWidget);
@@ -75,7 +77,9 @@ void main() {
       expect(_picker('Material'), findsOneWidget);
       expect(find.text('Basic info'), findsOneWidget);
       expect(
-        tester.widget<FoxyEnumPicker<int>>(_picker('Quality')).options[4],
+        FoxyTexts.english.resolve(
+          tester.widget<FoxyEnumPicker<int>>(_picker('Quality')).options[4]!,
+        ),
         'Epic',
       );
       language.value = FoxyTexts.community('en-US', {
@@ -91,7 +95,7 @@ void main() {
           .widget<FoxyEnumPicker<int>>(_picker('Rarity'))
           .options;
       expect(options.keys, orderedEquals(ItemEnums.itemQualityOptions.keys));
-      expect(options[4], 'Extraordinary');
+      expect(language.value.resolve(options[4]!), 'Extraordinary');
       language.value = FoxyTexts.community('de-DE', {
         'common.yaml': 'fields:\n  name: Name',
         'modules/item_template.yaml':
@@ -460,12 +464,13 @@ Future<void> _pick(
   );
   await tester.pumpAndSettle();
   expect(find.text('${field.label}选择器'), findsOneWidget);
+  final resolvedLabel = FoxyTexts.chinese.resolve(label);
   await tester.enterText(
     find.descendant(
       of: find.byType(ShadDialog),
       matching: find.byType(EditableText),
     ),
-    label,
+    resolvedLabel,
   );
   await tester.tap(
     find.descendant(
@@ -476,8 +481,8 @@ Future<void> _pick(
   await tester.pumpAndSettle();
   await tester.tap(
     find.descendant(
-      of: find.byType(FoxyDataTable<MapEntry<int, String>>),
-      matching: find.text(label),
+      of: find.byType(FoxyDataTable<MapEntry<int, FoxyMessage>>),
+      matching: find.text(resolvedLabel),
     ),
   );
   await tester.pumpAndSettle();

@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -128,21 +129,27 @@ void main() {
     });
     expect(_valuesOf(CreatureFlags.mechanicImmuneMaskOptions), _bits(1, 36));
     expect(
-      CreatureFlags.mechanicImmuneMaskOptions
-          .firstWhere((item) => item.value == (1 << 16))
-          .label,
+      FoxyTexts.chinese.resolve(
+        CreatureFlags.mechanicImmuneMaskOptions
+            .firstWhere((item) => item.value == (1 << 16))
+            .label,
+      ),
       '绷带',
     );
     expect(
-      CreatureFlags.mechanicImmuneMaskOptions
-          .firstWhere((item) => item.value == (1 << 30))
-          .label,
+      FoxyTexts.chinese.resolve(
+        CreatureFlags.mechanicImmuneMaskOptions
+            .firstWhere((item) => item.value == (1 << 30))
+            .label,
+      ),
       '闷棍',
     );
     expect(
-      CreatureFlags.mechanicImmuneMaskOptions
-          .firstWhere((item) => item.value == (1 << 36))
-          .label,
+      FoxyTexts.chinese.resolve(
+        CreatureFlags.mechanicImmuneMaskOptions
+            .firstWhere((item) => item.value == (1 << 36))
+            .label,
+      ),
       '嘲讽',
     );
     expect(_valuesOf(CreatureFlags.inhabitTypeOptions), {1, 2, 4, 8});

@@ -8,6 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  foxy_i18n:
+    path: ../foxy_i18n
   http: ^1.6.0
 
 dev_dependencies:

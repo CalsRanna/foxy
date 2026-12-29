@@ -1,8 +1,10 @@
+import 'package:foxy_i18n/message.dart';
+
 /// An individual bit displayable by the Flags picker.
 class FlagItem {
   final int value;
-  final String label;
-  final String? group;
+  final FoxyMessage label;
+  final FoxyMessage? group;
 
   const FlagItem(this.value, this.label, [this.group]);
 
@@ -12,11 +14,11 @@ class FlagItem {
   static String maskLabel(
     int mask,
     List<FlagItem> flags, {
-    String Function(String)? translate,
+    required String Function(FoxyMessage) translate,
   }) {
     final names = flags
         .where((f) => (mask & f.value) != 0)
-        .map((f) => translate?.call(f.label) ?? f.label);
+        .map((f) => translate(f.label));
     return names.isEmpty ? mask.toString() : names.join(', ');
   }
 }

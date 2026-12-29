@@ -75,7 +75,7 @@ void main() {
         localeGreeting: '你好',
         requirementSpellName: '炼金术',
       );
-      expect(brief.typeLabel, '专业技能训练师');
+      expect(FoxyTexts.chinese.resolve(brief.typeLabel), '专业技能训练师');
       expect(brief.displayGreeting, '你好');
       expect(brief.displayRequirement, '炼金术');
       final en = FoxyTexts.english;

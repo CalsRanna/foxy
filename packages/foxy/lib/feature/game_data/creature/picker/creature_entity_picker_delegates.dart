@@ -321,9 +321,8 @@ class CreatureEntityPickerDelegates {
       FoxyEntityPickerColumn(
         header: FoxyDefaults.metadataCreaturePickerType,
         width: 140,
-        cell: (BriefTrainerEntity t) => Builder(
-          builder: (context) => Text(context.t.definition(t.typeLabel)),
-        ),
+        cell: (BriefTrainerEntity t) =>
+            Builder(builder: (context) => Text(context.t.resolve(t.typeLabel))),
       ),
       FoxyEntityPickerColumn(
         header: FoxyDefaults.metadataCreaturePickerTribute,

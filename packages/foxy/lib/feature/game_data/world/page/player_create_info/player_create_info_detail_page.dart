@@ -44,9 +44,9 @@ class _PlayerCreateInfoDetailPageState
       final key = viewModel.persistedKey.value;
       final recordName = key == null
           ? null
-          : '${context.t.definition(PlayerCreateInfoConstants.playerRaceOptions[key.race] ?? key.race.toString())}'
+          : '${context.t.resolveOr(PlayerCreateInfoConstants.playerRaceOptions[key.race], key.race.toString())}'
                 ' · '
-                '${context.t.definition(PlayerCreateInfoConstants.playerClassOptions[key.class_] ?? key.class_.toString())}';
+                '${context.t.resolveOr(PlayerCreateInfoConstants.playerClassOptions[key.class_], key.class_.toString())}';
       final tabs = [
         Text(context.t.common.basicInfo),
         Text(context.t.tabs.actionButtons),

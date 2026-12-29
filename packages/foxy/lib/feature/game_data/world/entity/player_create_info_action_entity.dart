@@ -12,7 +12,7 @@ part 'player_create_info_action_entity.g.dart';
 class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataPlayerCreateInfoActionRace,
+    FoxyMsg.metadataPlayerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -20,7 +20,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataPlayerCreateInfoActionLabelClass,
+    FoxyMsg.metadataPlayerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -32,7 +32,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataPlayerCreateInfoActionAction,
+    FoxyMsg.metadataPlayerCreateInfoActionAction,
     dependsOn: ['type'],
     branches: PlayerCreateInfoActionFieldSemantics.action,
   )
@@ -41,7 +41,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreaturePickerType,
+    FoxyMsg.metadataCreaturePickerType,
     values: PlayerCreateInfoConstants.playerActionButtonTypeOptions,
   )
   @FoxyFullField('type')
@@ -68,7 +68,7 @@ extension BriefPlayerCreateInfoActionEntityLabel
   };
 
   /// Action button type label, with the numeric value as a fallback.
-  String get typeLabel =>
+  FoxyMessage get typeLabel =>
       PlayerCreateInfoConstants.playerActionButtonTypeOptions[type] ??
-      type.toString();
+      FoxyMessage.literal(type.toString());
 }

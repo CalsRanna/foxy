@@ -12,6 +12,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -76,7 +77,9 @@ void main() {
       );
       expect(
         _editableTextValue(tester, _enumPicker('EffectArg1')),
-        SpellItemEnchantmentConstants.spellItemEnchantmentSchoolOptions[6],
+        FoxyTexts.chinese.resolve(
+          SpellItemEnchantmentConstants.spellItemEnchantmentSchoolOptions[6]!,
+        ),
       );
 
       // Slot 2: Effect 5 (enumValue -> stat options).
@@ -96,7 +99,9 @@ void main() {
       );
       expect(
         _editableTextValue(tester, _enumPicker('EffectArg2')),
-        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[29],
+        FoxyTexts.chinese.resolve(
+          SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[29]!,
+        ),
       );
 
       // Switching slot 0 through number (2), reference (3, 7), resistance (4), stat (5)

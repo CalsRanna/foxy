@@ -102,9 +102,9 @@ class _DisableListPageState extends State<DisableListPage>
             label: context.t.modules.disable.columns.disableType,
             width: 160,
             cell: (context, item) => Text(
-              context.t.definition(
-                DisableConstants.sourceTypes[item.sourceType] ??
-                    item.sourceType.toString(),
+              context.t.resolveOr(
+                DisableConstants.sourceTypes[item.sourceType],
+                item.sourceType.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

@@ -1,13 +1,10 @@
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class SkillLineConstants {
   /// SkillLineAbility.dbc `AcquireMethod` values (DBCEnums.h `AbilytyLearnType`).
-  static const skillAcquireMethodOptions = <int, String>{
-    0: GameDefaults
-        .definitionsSkillLineConstantsSkillAcquireMethodOptionsValue0,
-    1: GameDefaults
-        .definitionsSkillLineConstantsSkillAcquireMethodOptionsValue1,
-    2: GameDefaults
-        .definitionsSkillLineConstantsSkillAcquireMethodOptionsValue2,
+  static const skillAcquireMethodOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameSkillLineOptionsSkillAcquireMethodOptionsValue0,
+    1: FoxyMsg.gameSkillLineOptionsSkillAcquireMethodOptionsValue1,
+    2: FoxyMsg.gameSkillLineOptionsSkillAcquireMethodOptionsValue2,
   };
 }

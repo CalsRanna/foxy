@@ -13,7 +13,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataScalingStatDistributionStatId0,
+    FoxyMsg.metadataScalingStatDistributionStatId0,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID0')
@@ -21,7 +21,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataScalingStatDistributionStatId1,
+    FoxyMsg.metadataScalingStatDistributionStatId1,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID1')
@@ -29,7 +29,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType2,
+    FoxyMsg.metadataItemTemplateStatType2,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID2')
@@ -37,7 +37,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType3,
+    FoxyMsg.metadataItemTemplateStatType3,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID3')
@@ -45,7 +45,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType4,
+    FoxyMsg.metadataItemTemplateStatType4,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID4')
@@ -53,7 +53,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType5,
+    FoxyMsg.metadataItemTemplateStatType5,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID5')
@@ -61,7 +61,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType6,
+    FoxyMsg.metadataItemTemplateStatType6,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID6')
@@ -69,7 +69,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType7,
+    FoxyMsg.metadataItemTemplateStatType7,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID7')
@@ -77,7 +77,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType8,
+    FoxyMsg.metadataItemTemplateStatType8,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID8')
@@ -85,7 +85,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataItemTemplateStatType9,
+    FoxyMsg.metadataItemTemplateStatType9,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID9')
@@ -204,7 +204,9 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
       final name = ScalingStatDistributionConstants
           .scalingStatDistributionStatOptions[statId];
       if (result.isNotEmpty) result.write(', ');
-      result.write('${name ?? '$statId'}($bonus)');
+      result.write(
+        '${name == null ? '$statId' : FoxyTexts.chinese.resolve(name)}($bonus)',
+      );
     }
     return result.isEmpty ? '-' : result.toString();
   }

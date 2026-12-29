@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_item_enchantment_entity.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test(
@@ -26,9 +27,11 @@ void main() {
 
   test('Effect types map to labels and unknown values fall back', () {
     const item = BriefSpellItemEnchantmentEntity(effect0: 1);
-    expect(item.effect0Label, '战斗触发法术');
+    expect(FoxyTexts.chinese.resolve(item.effect0Label), '战斗触发法术');
     expect(
-      const BriefSpellItemEnchantmentEntity(effect0: 99).effect0Label,
+      FoxyTexts.chinese.resolve(
+        const BriefSpellItemEnchantmentEntity(effect0: 99).effect0Label,
+      ),
       '99',
     );
   });

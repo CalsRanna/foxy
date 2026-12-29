@@ -10,7 +10,10 @@ void main() {
       en.game.item.quality.keys,
       orderedEquals(ItemEnums.itemQualityOptions.keys),
     );
-    expect(zh.game.item.quality, ItemEnums.itemQualityOptions);
+    expect(zh.game.item.quality, {
+      for (final entry in ItemEnums.itemQualityOptions.entries)
+        entry.key: zh.resolve(entry.value),
+    });
     expect(en.game.item.quality[4], 'Epic');
   });
 
@@ -18,20 +21,20 @@ void main() {
     'English terminology follows game IDs and distinguishes numbered fields',
     () {
       final t = FoxyTexts.english;
-      expect(t.definition(ItemEnums.itemInventoryTypeOptions[5]!), 'Chest');
-      expect(t.definition(ItemEnums.itemInventoryTypeOptions[12]!), 'Trinket');
+      expect(t.resolve(ItemEnums.itemInventoryTypeOptions[5]!), 'Chest');
+      expect(t.resolve(ItemEnums.itemInventoryTypeOptions[12]!), 'Trinket');
       expect(
-        t.definition(GlyphPropertyConstants.glyphPropertySlotTypeOptions[0]!),
+        t.resolve(GlyphPropertyConstants.glyphPropertySlotTypeOptions[0]!),
         'Major glyph',
       );
-      expect(t.definition(SpellEnums.spellEffectOptions[6]!), 'Apply aura');
-      expect(t.definition(SpellEnums.spellPowerTypeOptions[5]!), 'Runes');
+      expect(t.resolve(SpellEnums.spellEffectOptions[6]!), 'Apply aura');
+      expect(t.resolve(SpellEnums.spellPowerTypeOptions[5]!), 'Runes');
       expect(
-        t.definition(SpellEnums.spellAuraTypeOptions[77]!),
+        t.resolve(SpellEnums.spellAuraTypeOptions[77]!),
         'Mechanic immunity',
       );
       expect(
-        t.definition(SmartScriptConstants.actionTypes[28]!),
+        t.resolve(SmartScriptConstants.actionTypes[28]!),
         'Remove auras from spell (REMOVEAURASFROMSPELL)',
       );
       expect(t.modules.dbcFaction.fields.value0, 'Base rep. 0');
@@ -41,7 +44,7 @@ void main() {
 
   test('English dynamic field labels fit without falling back to Chinese', () {
     final t = FoxyTexts.english;
-    final labels = <String>{
+    final labels = <FoxyFieldLabel>{
       for (final type in [...TrainerConstants.trainerTypeOptions.keys, -1])
         TrainerConstants.requirementLabel(type),
       for (final schema in GameObjectConstants.gameObjectDataSchemas.values)
@@ -82,7 +85,7 @@ void main() {
     }
     final han = RegExp(r'[一-鿿]');
     expect(
-      labels.where((label) => han.hasMatch(t.fieldDefinition(label))),
+      labels.where((label) => han.hasMatch(t.resolveField(label))),
       isEmpty,
     );
   });

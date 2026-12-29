@@ -3446,6 +3446,7 @@ extension type SharedTerms<R>._(_Emit<R> _emit) {
   SharedNpcVendorEntityTerms<R> get npcVendorEntity => SharedNpcVendorEntityTerms._(_emit);
   SharedNpcVendorPickerSourcesTerms<R> get npcVendorPickerSources => SharedNpcVendorPickerSourcesTerms._(_emit);
   SharedSignedEntityPickerTerms<R> get signedEntityPicker => SharedSignedEntityPickerTerms._(_emit);
+  SharedSmartScriptFieldSemanticsTerms<R> get smartScriptFieldSemantics => SharedSmartScriptFieldSemanticsTerms._(_emit);
   SharedSpellFieldSemanticsTerms<R> get spellFieldSemantics => SharedSpellFieldSemanticsTerms._(_emit);
   SharedSpellGroupEntityTerms<R> get spellGroupEntity => SharedSpellGroupEntityTerms._(_emit);
   SharedTableDisplayNamesTerms<R> get tableDisplayNames => SharedTableDisplayNamesTerms._(_emit);
@@ -3457,8 +3458,8 @@ extension type SharedConditionEntityTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SharedConditionFieldSemanticsTerms<R>._(_Emit<R> _emit) {
-  R source(String label) => _emit(FoxyTextId.sharedConditionFieldSemanticsSource, [label]);
-  R sourceTemplate(String label) => _emit(FoxyTextId.sharedConditionFieldSemanticsSourceTemplate, [label]);
+  R source(FoxyMessage label) => _emit(FoxyTextId.sharedConditionFieldSemanticsSource, [label]);
+  R sourceTemplate(FoxyMessage label) => _emit(FoxyTextId.sharedConditionFieldSemanticsSourceTemplate, [label]);
 }
 
 extension type SharedCreatureFormationLinkedListTerms<R>._(_Emit<R> _emit) {
@@ -3488,7 +3489,7 @@ extension type SharedDialogUtilTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SharedDisableFieldSemanticsTerms<R>._(_Emit<R> _emit) {
-  R disableSign(String value) => _emit(FoxyTextId.sharedDisableFieldSemanticsDisableSign, [value]);
+  R disableSign(FoxyMessage value) => _emit(FoxyTextId.sharedDisableFieldSemanticsDisableSign, [value]);
 }
 
 extension type SharedEntityPickerTerms<R>._(_Emit<R> _emit) {
@@ -3517,7 +3518,7 @@ extension type SharedFormDialogTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SharedItemFieldSemanticsTerms<R>._(_Emit<R> _emit) {
-  R subclass(String value) => _emit(FoxyTextId.sharedItemFieldSemanticsSubclass, [value]);
+  R subclass(FoxyMessage value) => _emit(FoxyTextId.sharedItemFieldSemanticsSubclass, [value]);
 }
 
 extension type SharedLocalePickerTerms<R>._(_Emit<R> _emit) {
@@ -3550,8 +3551,13 @@ extension type SharedSignedEntityPickerTerms<R>._(_Emit<R> _emit) {
   R get writePositiveValueAfterSelection => _emit(FoxyTextId.sharedSignedEntityPickerWritePositiveValueAfterSelection);
 }
 
+extension type SharedSmartScriptFieldSemanticsTerms<R>._(_Emit<R> _emit) {
+  R flagAction({required FoxyMessage action, required String flag}) => _emit(FoxyTextId.sharedSmartScriptFieldSemanticsFlagAction, [action, flag]);
+}
+
 extension type SharedSpellFieldSemanticsTerms<R>._(_Emit<R> _emit) {
-  R subclassMask(String value) => _emit(FoxyTextId.sharedSpellFieldSemanticsSubclassMask, [value]);
+  R effectAura({required FoxyMessage aura, required FoxyMessage effect}) => _emit(FoxyTextId.sharedSpellFieldSemanticsEffectAura, [aura, effect]);
+  R subclassMask(FoxyMessage value) => _emit(FoxyTextId.sharedSpellFieldSemanticsSubclassMask, [value]);
 }
 
 extension type SharedSpellGroupEntityTerms<R>._(_Emit<R> _emit) {

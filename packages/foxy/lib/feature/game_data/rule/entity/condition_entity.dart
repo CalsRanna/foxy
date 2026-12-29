@@ -10,17 +10,16 @@ part 'condition_entity.g.dart';
 class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataConditionSourceTypeOrReferenceId,
+    FoxyMsg.metadataConditionSourceTypeOrReferenceId,
     values: ConditionSourceTypes.conditionSourceTypeOptions,
-    description:
-        FoxyDefaults.metadataConditionSourceTypeOrReferenceIdDescription,
+    description: FoxyMsg.metadataConditionSourceTypeOrReferenceIdDescription,
   )
   @FoxyFullField('SourceTypeOrReferenceId', key: true)
   final int sourceTypeOrReferenceId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataConditionSourceGroup,
+    FoxyMsg.metadataConditionSourceGroup,
     dependsOn: ['sourceTypeOrReferenceId'],
     branches: ConditionFieldSemantics.sourceGroup,
   )
@@ -29,7 +28,7 @@ class ConditionEntity with _ConditionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataConditionSourceEntry,
+    FoxyMsg.metadataConditionSourceEntry,
     dependsOn: ['sourceTypeOrReferenceId', 'sourceId', 'sourceEntry'],
     branches: ConditionFieldSemantics.sourceEntry,
   )
@@ -42,25 +41,24 @@ class ConditionEntity with _ConditionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataConditionElseGroup,
-    description: FoxyDefaults.metadataConditionElseGroupDescription,
+    FoxyMsg.metadataConditionElseGroup,
+    description: FoxyMsg.metadataConditionElseGroupDescription,
   )
   @FoxyFullField('ElseGroup', key: true)
   final int elseGroup;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataConditionConditionTypeOrReference,
+    FoxyMsg.metadataConditionConditionTypeOrReference,
     values: ConditionTypes.conditionTypeOptions,
-    description:
-        FoxyDefaults.metadataConditionConditionTypeOrReferenceDescription,
+    description: FoxyMsg.metadataConditionConditionTypeOrReferenceDescription,
   )
   @FoxyFullField('ConditionTypeOrReference', key: true)
   final int conditionTypeOrReference;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataConditionConditionTarget,
+    FoxyMsg.metadataConditionConditionTarget,
     values: ConditionSourceTypes.conditionTargetOptions,
   )
   @FoxyFullField('ConditionTarget', key: true)
@@ -69,7 +67,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFullField('ConditionValue1', key: true)
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataConditionConditionValue1,
+    FoxyMsg.metadataConditionConditionValue1,
     dependsOn: ['conditionTypeOrReference'],
     branches: ConditionFieldSemantics.value1,
   )
@@ -78,7 +76,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFullField('ConditionValue2', key: true)
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataConditionConditionValue2,
+    FoxyMsg.metadataConditionConditionValue2,
     dependsOn: ['conditionTypeOrReference', 'conditionValue1'],
     branches: ConditionFieldSemantics.value2,
   )
@@ -87,37 +85,37 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFullField('ConditionValue3', key: true)
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataConditionConditionValue3,
+    FoxyMsg.metadataConditionConditionValue3,
     dependsOn: ['conditionTypeOrReference'],
     branches: ConditionFieldSemantics.value3,
   )
   final int conditionValue3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataConditionNegativeCondition,
+    FoxyMsg.metadataConditionNegativeCondition,
     values: ConditionValueConfig.conditionBooleanOptions,
-    description: FoxyDefaults.metadataConditionNegativeConditionDescription,
+    description: FoxyMsg.metadataConditionNegativeConditionDescription,
   )
   @FoxyFullField('NegativeCondition')
   final int negativeCondition;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataConditionErrorType,
+    FoxyMsg.metadataConditionErrorType,
     values: ConditionErrorTypes.conditionErrorTypeOptions,
   )
   @FoxyFullField('ErrorType')
   final int errorType;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataConditionErrorTextId,
+    FoxyMsg.metadataConditionErrorTextId,
     values: ConditionErrorTypes.conditionCustomErrorOptions,
   )
   @FoxyFullField('ErrorTextId')
   final int errorTextId;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataCreatureTemplateScriptName,
-    description: FoxyDefaults.metadataConditionScriptNameDescription,
+    FoxyMsg.metadataCreatureTemplateScriptName,
+    description: FoxyMsg.metadataConditionScriptNameDescription,
   )
   @FoxyFullField('ScriptName')
   final String scriptName;
@@ -169,8 +167,9 @@ extension BriefConditionEntityLabel on BriefConditionEntity {
     if (id < 0) {
       return texts.shared.conditionEntity.reference('$id');
     }
-    return texts.definition(
-      ConditionTypes.conditionTypeOptions[id] ?? id.toString(),
+    return texts.resolveOr(
+      ConditionTypes.conditionTypeOptions[id],
+      id.toString(),
     );
   }
 
@@ -182,13 +181,14 @@ extension BriefConditionEntityLabel on BriefConditionEntity {
       value1: conditionValue1,
     ).value1;
     return switch (spec) {
-      IntegerEnumFieldSpec(:final options) => texts.definition(
-        options[conditionValue1] ?? conditionValue1.toString(),
+      IntegerEnumFieldSpec(:final options) => texts.resolveOr(
+        options[conditionValue1],
+        conditionValue1.toString(),
       ),
       IntegerFlagsFieldSpec(:final flags) => FlagItem.maskLabel(
         conditionValue1,
         flags,
-        translate: texts.definition,
+        translate: texts.resolve,
       ),
       IntegerNumberFieldSpec() => conditionValue1.toString(),
       IntegerReferenceFieldSpec() => conditionValue1.toString(),
@@ -200,8 +200,9 @@ extension BriefConditionEntityLabel on BriefConditionEntity {
     if (id < 0) {
       return texts.shared.conditionEntity.reference('$id');
     }
-    return texts.definition(
-      ConditionSourceTypes.conditionSourceTypeOptions[id] ?? id.toString(),
+    return texts.resolveOr(
+      ConditionSourceTypes.conditionSourceTypeOptions[id],
+      id.toString(),
     );
   }
 }

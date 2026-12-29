@@ -1,10 +1,10 @@
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// ArenaSlot indices used by `ItemExtendedCostEntry::reqarenaslot`.
 abstract final class ItemExtendedCostConstants {
   static const arenaSlotOptions = {
-    0: GameDefaults.definitionsItemExtendedCostConstantsArenaSlotOptionsValue0,
-    1: GameDefaults.definitionsItemExtendedCostConstantsArenaSlotOptionsValue1,
-    2: '2 - 5v5',
+    0: FoxyMsg.gameItemExtendedCostArenaSlotOptionsValue0,
+    1: FoxyMsg.gameItemExtendedCostArenaSlotOptionsValue1,
+    2: FoxyMessage.literal('2 - 5v5'),
   };
 }

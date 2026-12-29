@@ -186,7 +186,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
         ),
         FoxyTableColumn.flex(
           label: context.t.modules.playerCreateInfo.columns.type,
-          cell: (_, item) => Text(context.t.definition(item.typeLabel)),
+          cell: (_, item) => Text(context.t.resolve(item.typeLabel)),
         ),
         FoxyTableColumn.flex(
           label: context.t.modules.playerCreateInfo.columns.actions,

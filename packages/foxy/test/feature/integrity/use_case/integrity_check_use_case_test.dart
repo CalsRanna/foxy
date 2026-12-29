@@ -571,7 +571,7 @@ void main() {
     'checks only quest relation columns without relying on world-to-DBC edges',
     () async {
       const quest = ColumnSemantics.reference(
-        label: '任务',
+        label: FoxyMessage.literal('任务'),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       );
       final graph = ReferenceGraph.fromSemantics(const {
@@ -691,7 +691,7 @@ void main() {
       final graph = ReferenceGraph.fromSemantics({
         'creature_template': const {
           'faction': ColumnSemantics.reference(
-            label: '阵营模板',
+            label: FoxyMessage.literal('阵营模板'),
             reference: ColumnReference(
               table: 'foxy.dbc_faction_template',
               column: 'ID',

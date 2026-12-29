@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('LoadRecordContextSummaryUseCase', () {
@@ -25,8 +26,10 @@ void main() {
                 label: '法术学派',
                 type: 'int',
                 semantics: ColumnSemantics.flags(
-                  label: '法术学派',
-                  flags: [ColumnFlag(value: 16, label: 'Frost')],
+                  label: FoxyMessage.literal('法术学派'),
+                  flags: [
+                    ColumnFlag(value: 16, label: FoxyMessage.literal('Frost')),
+                  ],
                 ),
               ),
               ColumnInfo(name: 'Effect1', label: '', type: 'int'),

@@ -14,7 +14,7 @@ class CreatureEntity with _CreatureEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuCreatureTemplateTitle,
+    FoxyMsg.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -23,7 +23,7 @@ class CreatureEntity with _CreatureEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureMapId,
+    FoxyMsg.metadataCreatureMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -32,7 +32,7 @@ class CreatureEntity with _CreatureEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuAreaTableTitle,
+    FoxyMsg.metadataMenuAreaTableTitle,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -41,7 +41,7 @@ class CreatureEntity with _CreatureEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureAreaId,
+    FoxyMsg.metadataCreatureAreaId,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -49,31 +49,31 @@ class CreatureEntity with _CreatureEntityMixin {
   final int areaId;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataCreatureSpawnMask,
+    FoxyMsg.metadataCreatureSpawnMask,
     flags: ConditionValueConfig.conditionSpawnMaskFlags,
-    description: FoxyDefaults.metadataCreatureSpawnMaskDescription,
+    description: FoxyMsg.metadataCreatureSpawnMaskDescription,
   )
   @FoxyFullField('spawnMask')
   final int spawnMask;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreaturePhaseMask,
+    FoxyMsg.metadataCreaturePhaseMask,
     specialValues: {
-      1: FoxyDefaults.metadataCreaturePhaseMaskSpecialValues,
-      65535: FoxyDefaults.metadataCreaturePhaseMaskSpecialValues2,
+      1: FoxyMsg.metadataCreaturePhaseMaskSpecialValues,
+      65535: FoxyMsg.metadataCreaturePhaseMaskSpecialValues2,
     },
-    description: FoxyDefaults.metadataCreaturePhaseMaskDescription,
+    description: FoxyMsg.metadataCreaturePhaseMaskDescription,
   )
   @FoxyFullField('phaseMask')
   final int phaseMask;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureEquipmentId,
+    FoxyMsg.metadataCreatureEquipmentId,
     specialValues: {
-      -1: FoxyDefaults.metadataCreatureEquipmentIdSpecialValues,
-      0: FoxyDefaults.metadataCreatureEquipmentIdSpecialValues2,
+      -1: FoxyMsg.metadataCreatureEquipmentIdSpecialValues,
+      0: FoxyMsg.metadataCreatureEquipmentIdSpecialValues2,
     },
-    description: FoxyDefaults.metadataCreatureEquipmentIdDescription,
+    description: FoxyMsg.metadataCreatureEquipmentIdDescription,
   )
   @FoxyFullField('equipment_id')
   final int equipmentId;
@@ -91,23 +91,23 @@ class CreatureEntity with _CreatureEntityMixin {
   final double positionZ;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureOrientation,
-    description: FoxyDefaults.metadataCreatureOrientationDescription,
+    FoxyMsg.metadataCreatureOrientation,
+    description: FoxyMsg.metadataCreatureOrientationDescription,
   )
   @FoxyFullField('orientation')
   final double orientation;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureSpawnTimeSecs,
-    description: FoxyDefaults.metadataCreatureSpawnTimeSecsDescription,
+    FoxyMsg.metadataCreatureSpawnTimeSecs,
+    description: FoxyMsg.metadataCreatureSpawnTimeSecsDescription,
   )
   @FoxyFullField('spawntimesecs')
   final int spawnTimeSecs;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureWanderDistance,
-    description: FoxyDefaults.metadataCreatureWanderDistanceDescription,
+    FoxyMsg.metadataCreatureWanderDistance,
+    description: FoxyMsg.metadataCreatureWanderDistanceDescription,
   )
   @FoxyFullField('wander_distance')
   final double wanderDistance;
@@ -116,44 +116,44 @@ class CreatureEntity with _CreatureEntityMixin {
   final int currentWaypoint;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureCurHealth,
-    specialValues: {0: FoxyDefaults.metadataCreatureCurHealthSpecialValues},
-    description: FoxyDefaults.metadataCreatureCurHealthDescription,
+    FoxyMsg.metadataCreatureCurHealth,
+    specialValues: {0: FoxyMsg.metadataCreatureCurHealthSpecialValues},
+    description: FoxyMsg.metadataCreatureCurHealthDescription,
   )
   @FoxyFullField('curhealth')
   final int curHealth;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataCreatureCurMana,
-    specialValues: {0: FoxyDefaults.metadataCreatureCurManaSpecialValues},
-    description: FoxyDefaults.metadataCreatureCurManaDescription,
+    FoxyMsg.metadataCreatureCurMana,
+    specialValues: {0: FoxyMsg.metadataCreatureCurManaSpecialValues},
+    description: FoxyMsg.metadataCreatureCurManaDescription,
   )
   @FoxyFullField('curmana')
   final int curMana;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreatureMovementType,
+    FoxyMsg.metadataCreatureMovementType,
     values: CreatureEnums.movementTypeOptions,
   )
   @FoxyFullField('MovementType')
   final int movementType;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataCreatureNpcFlag,
+    FoxyMsg.metadataCreatureNpcFlag,
     flags: CreatureFlags.npcFlagOptions,
   )
   @FoxyFullField('npcflag')
   final int npcFlag;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataCreatureUnitFlags,
+    FoxyMsg.metadataCreatureUnitFlags,
     flags: CreatureFlags.unitFlagOptions,
   )
   @FoxyFullField('unit_flags')
   final int unitFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataCreatureDynamicFlags,
+    FoxyMsg.metadataCreatureDynamicFlags,
     flags: CreatureFlags.dynamicFlagOptions,
   )
   @FoxyFullField('dynamicflags')
@@ -166,7 +166,7 @@ class CreatureEntity with _CreatureEntityMixin {
   final int? verifiedBuild;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreatureCreateObject,
+    FoxyMsg.metadataCreatureCreateObject,
     values: CreatureEnums.booleanOptions,
   )
   @FoxyFullField('CreateObject')

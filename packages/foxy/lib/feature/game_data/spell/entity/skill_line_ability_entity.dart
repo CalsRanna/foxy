@@ -19,7 +19,7 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuSkillLineTitle,
+    FoxyMsg.metadataMenuSkillLineTitle,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -28,7 +28,7 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuSpellTitle,
+    FoxyMsg.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -36,28 +36,28 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
   final int spell;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityRaceMask,
+    FoxyMsg.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('RaceMask')
   final int raceMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityClassMask,
+    FoxyMsg.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ClassMask')
   final int classMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityExcludeRace,
+    FoxyMsg.metadataSkillLineAbilityExcludeRace,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ExcludeRace')
   final int excludeRace;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityExcludeClass,
+    FoxyMsg.metadataSkillLineAbilityExcludeClass,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ExcludeClass')
@@ -68,7 +68,7 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
   final int minSkillLineRank;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataSkillLineAbilitySupercededBySpell,
+    FoxyMsg.metadataSkillLineAbilitySupercededBySpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -77,7 +77,7 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataSkillLineAbilityAcquireMethod,
+    FoxyMsg.metadataSkillLineAbilityAcquireMethod,
     values: SkillLineConstants.skillAcquireMethodOptions,
   )
   @FoxyFullField('AcquireMethod')

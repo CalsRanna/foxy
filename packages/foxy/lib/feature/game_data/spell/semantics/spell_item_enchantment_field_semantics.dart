@@ -5,7 +5,7 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 /// An effect argument belongs only to the effect in its own slot.
 abstract final class SpellItemEnchantmentFieldSemantics {
   static const _unused = ColumnSemantics.unused(
-    label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+    label: FoxyMsg.metadataItemSetItemId10SpecialValues,
   );
 
   static List<ColumnSemanticBranch> argument(List<String> dependsOn) {
@@ -22,25 +22,25 @@ abstract final class SpellItemEnchantmentFieldSemantics {
             entry.key,
           )) {
             IntegerFieldEditor.reference => const ColumnSemantics.reference(
-              label: FoxyDefaults.metadataMenuSpellTitle,
+              label: FoxyMsg.metadataMenuSpellTitle,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             IntegerFieldEditor.enumValue when entry.key == 4 =>
               const ColumnSemantics.enumValues(
-                label: FoxyDefaults
+                label: FoxyMsg
                     .metadataSpellItemEnchantmentFieldSemanticsTheResistanceIsDifferent,
                 values: SpellItemEnchantmentConstants
                     .spellItemEnchantmentSchoolOptions,
               ),
             IntegerFieldEditor.enumValue when entry.key == 5 =>
               const ColumnSemantics.enumValues(
-                label: FoxyDefaults
+                label: FoxyMsg
                     .metadataSpellItemEnchantmentFieldSemanticsAuxiliaryProperties,
                 values: SpellItemEnchantmentConstants
                     .spellItemEnchantmentStatOptions,
               ),
             _ => const ColumnSemantics.number(
-              label: FoxyDefaults
+              label: FoxyMsg
                   .metadataSpellItemEnchantmentFieldSemanticsAuxiliaryArguments,
             ),
           },
@@ -53,7 +53,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
   ) => _forColor(
     dependsOn.single,
     const ColumnSemantics.enumValues(
-      label: FoxyDefaults
+      label: FoxyMsg
           .metadataSpellItemEnchantmentFieldSemanticsComparisonOfCalculations,
       values: SpellItemEnchantmentConstants.gemComparators,
     ),
@@ -72,7 +72,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
           ],
           semantics: type.key == 0
               ? const ColumnSemantics.number(
-                  label: FoxyDefaults
+                  label: FoxyMsg
                       .metadataSpellItemEnchantmentFieldSemanticsNumberOfFixedStones,
                 )
               : _unused,
@@ -84,8 +84,8 @@ abstract final class SpellItemEnchantmentFieldSemantics {
       _forColor(
         dependsOn.single,
         const ColumnSemantics.enumValues(
-          label: FoxyDefaults
-              .metadataSpellItemEnchantmentFieldSemanticsRightContrast,
+          label:
+              FoxyMsg.metadataSpellItemEnchantmentFieldSemanticsRightContrast,
           values: SpellItemEnchantmentConstants.rightOperands,
         ),
       );
@@ -96,7 +96,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
   ];
 
   static ColumnSemanticBranch _disabled(String left) => ColumnSemanticBranch(
-    label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+    label: FoxyMsg.metadataItemSetItemId10SpecialValues,
     when: [ColumnSemanticCondition.equals(left, 0)],
     semantics: _unused,
   );
@@ -107,7 +107,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
   ) => [
     _disabled(left),
     ColumnSemanticBranch(
-      label: FoxyDefaults
+      label: FoxyMsg
           .metadataSpellItemEnchantmentFieldSemanticsCompareNumberOfGemstones,
       when: _active(left),
       semantics: meaning,

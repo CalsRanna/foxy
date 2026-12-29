@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -12,36 +13,52 @@ void main() {
       orderedEquals([0, 1, 2, 3, 4, 5, 6]),
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(29, '远程急速等级'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[29]!,
+      ),
+      '远程急速等级',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(30, '法术急速等级'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[30]!,
+      ),
+      '法术急速等级',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(31, '命中等级'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[31]!,
+      ),
+      '命中等级',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(32, '暴击等级'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[32]!,
+      ),
+      '暴击等级',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(41, '法术治疗加成'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[41]!,
+      ),
+      '法术治疗加成',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(42, '法术伤害加成'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[42]!,
+      ),
+      '法术伤害加成',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(45, '法术强度'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[45]!,
+      ),
+      '法术强度',
     );
     expect(
-      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(48, '格挡值'),
+      FoxyTexts.chinese.resolve(
+        SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions[48]!,
+      ),
+      '格挡值',
     );
     expect(
       SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,

@@ -13,7 +13,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// Only confirmation writes the dialog's selection back to [controller].
 class FoxyEnumPicker<T> extends StatefulWidget {
   final EnumFieldController<T> controller;
-  final Map<T, String> options;
+  final Map<T, FoxyMessage> options;
   final String title;
   final String? placeholder;
   final bool nullable;
@@ -33,7 +33,7 @@ class FoxyEnumPicker<T> extends StatefulWidget {
 
 class _EnumPickerDialog<T> extends StatefulWidget {
   final String title;
-  final Map<T, String> options;
+  final Map<T, FoxyMessage> options;
   final T? initialValue;
   final bool nullable;
 
@@ -52,18 +52,18 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
   final _searchController = TextEditingController();
   final _selectionController = ShadRadioController<T>();
   String _query = '';
-  late List<MapEntry<T, String>> _rows;
+  late List<MapEntry<T, FoxyMessage>> _rows;
 
   int _queryVersion = 0;
   bool get _hasSelection => _rows.any((row) => row.key == _selectedValue);
 
-  Iterable<MapEntry<T, String>> get _matches {
+  Iterable<MapEntry<T, FoxyMessage>> get _matches {
     if (_query.isEmpty) return widget.options.entries;
     final texts = context.t;
     return widget.options.entries.where(
       (entry) =>
           entry.key.toString().toLowerCase().contains(_query) ||
-          texts.definition(entry.value).toLowerCase().contains(_query),
+          texts.resolve(entry.value).toLowerCase().contains(_query),
     );
   }
 
@@ -112,7 +112,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
           Flexible(
             child: SizedBox(
               height: DialogUtil.listHeight(widget.options.length),
-              child: FoxyDataTable<MapEntry<T, String>>(
+              child: FoxyDataTable<MapEntry<T, FoxyMessage>>(
                 rows: _rows,
                 queryVersion: _queryVersion,
                 emptyText: context.t.shared.enumPicker.noMatchingOptions,
@@ -146,7 +146,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                   FoxyTableColumn.flex(
                     label: context.t.common.fields.name,
                     cell: (_, row) => Text(
-                      context.t.definition(row.value),
+                      context.t.resolve(row.value),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -335,6 +335,6 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         ? ''
         : widget.options[value] == null
         ? value.toString()
-        : _texts.definition(widget.options[value]!);
+        : _texts.resolve(widget.options[value]!);
   }
 }

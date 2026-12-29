@@ -17,7 +17,7 @@ class CurrencyTypeEntity with _CurrencyTypeEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCurrencyTypeItemId,
+    FoxyMsg.metadataCurrencyTypeItemId,
     table: 'item_template',
     column: 'entry',
   )
@@ -26,7 +26,7 @@ class CurrencyTypeEntity with _CurrencyTypeEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCurrencyTypeCategoryId,
+    FoxyMsg.metadataCurrencyTypeCategoryId,
     table: 'foxy.dbc_currency_category',
     column: 'ID',
   )

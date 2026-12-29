@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -29,7 +30,10 @@ void main() {
         orderedEquals([0x01, 0x02, 0x08, 0x20, 0x40]),
       );
       expect(SpellEnums.spellPowerTypeOptions.keys, containsAll([127, -2]));
-      expect(SpellEnums.spellPowerTypeOptions[-2], '生命值');
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.spellPowerTypeOptions[-2]!),
+        '生命值',
+      );
       expect(
         SpellFlags.spellProcTypeMaskOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02, 0x04]),
@@ -52,23 +56,47 @@ void main() {
         SpellFlags.enchantProcAttributeMaskOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02]),
       );
-      expect(
-        SpellEnums.statsEnumOptions,
-        equals({0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}),
-      );
+      expect({
+        for (final e in SpellEnums.statsEnumOptions.entries)
+          e.key: FoxyTexts.chinese.resolve(e.value),
+      }, equals({0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}));
       expect(SpellEnums.modStatOptions.keys, [-2, -1, 0, 1, 2, 3, 4]);
+      expect({
+        for (final e in SpellEnums.statTypeOptions.entries)
+          e.key: FoxyTexts.chinese.resolve(e.value),
+      }, equals({-1: '全部属性', 0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}));
       expect(
-        SpellEnums.statTypeOptions,
-        equals({-1: '全部属性', 0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}),
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[0]!),
+        '无形态',
       );
-      expect(SpellEnums.shapeshiftFormOptions[0], '无形态');
-      expect(SpellEnums.shapeshiftFormOptions[1], '猎豹形态');
-      expect(SpellEnums.shapeshiftFormOptions[2], '生命之树形态');
-      expect(SpellEnums.shapeshiftFormOptions[5], '熊形态');
-      expect(SpellEnums.shapeshiftFormOptions[8], '巨熊形态');
-      expect(SpellEnums.shapeshiftFormOptions[27], '迅捷飞行形态');
-      expect(SpellEnums.shapeshiftFormOptions[29], '飞行形态');
-      expect(SpellEnums.shapeshiftFormOptions[31], '枭兽形态');
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[1]!),
+        '猎豹形态',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[2]!),
+        '生命之树形态',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[5]!),
+        '熊形态',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[8]!),
+        '巨熊形态',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[27]!),
+        '迅捷飞行形态',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[29]!),
+        '飞行形态',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.shapeshiftFormOptions[31]!),
+        '枭兽形态',
+      );
       expect(
         SpellFlags.inventoryTypeOptions.first.value,
         1 << 1, // INVTYPE_HEAD
@@ -82,27 +110,37 @@ void main() {
         orderedEquals([for (var i = 0; i < 13; i++) 1 << i]),
       );
       expect(
-        SpellFlags.spellAttr5Options
-            .firstWhere((item) => item.value == 0x04000000)
-            .label,
+        FoxyTexts.chinese.resolve(
+          SpellFlags.spellAttr5Options
+              .firstWhere((item) => item.value == 0x04000000)
+              .label,
+        ),
         '忽略视线检查',
       );
+      expect({
+        for (final e in SkillLineConstants.skillAcquireMethodOptions.entries)
+          e.key: FoxyTexts.chinese.resolve(e.value),
+      }, equals({0: '普通学习', 1: '随技能等级习得', 2: '习得技能时自动学会'}));
       expect(
-        SkillLineConstants.skillAcquireMethodOptions,
-        equals({0: '普通学习', 1: '随技能等级习得', 2: '习得技能时自动学会'}),
+        FoxyTexts.chinese.resolve(SpellEnums.spellImplicitTargetOptions[0]!),
+        '无',
       );
-      expect(SpellEnums.spellImplicitTargetOptions[0], '无');
       expect(SpellEnums.spellModOpOptions[29], isNotNull);
       expect(SpellEnums.auraStateTypeOptions[19], isNotNull);
-      expect(SpellEnums.spellAuraTypeOptions[170], '侦测爱情');
+      expect(
+        FoxyTexts.chinese.resolve(SpellEnums.spellAuraTypeOptions[170]!),
+        '侦测爱情',
+      );
       expect(
         SpellFlags.spellProcDisableEffectsMaskOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02, 0x04]),
       );
       expect(
-        SpellFlags.spellAttr6Options
-            .firstWhere((item) => item.value == 0x00002000)
-            .label,
+        FoxyTexts.chinese.resolve(
+          SpellFlags.spellAttr6Options
+              .firstWhere((item) => item.value == 0x00002000)
+              .label,
+        ),
         '可目标隐形单位',
       );
     },

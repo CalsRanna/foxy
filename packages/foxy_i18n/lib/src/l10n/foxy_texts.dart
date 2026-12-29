@@ -81,25 +81,22 @@ final class FoxyTexts extends FoxyTerms<String> {
   int get total => FoxyTextId.values.length;
   int get translated => _table.entries.where((e) => e != null).length;
 
-  String definition(String label) {
-    final id = _definitions[label] ?? _metadata[label];
-    return id == null ? label : _emit(id);
-  }
-
-  /// A parameter can become a form label only for a particular game type.
-  String fieldDefinition(String label) {
-    final value = definition(label);
-    return LanguageSource.fitsField(value) ? value : label;
-  }
-
   String metadata(String label) {
-    final id = _metadata[label] ?? _definitions[label];
+    final id = _metadata[label];
     return id == null ? label : _emit(id);
   }
 
-  String resolve(FoxyMessage message) => _emit(message.id, message.args);
+  String resolve(FoxyMessage message) =>
+      message.literal ?? _emit(message.id!, message.args);
 
-  String resolveField(FoxyFieldLabel label) => _emit(label.id, label.args);
+  String resolveField(FoxyFieldLabel label) {
+    final literal = label.literal;
+    if (literal != null) return literal;
+    return _emit(label.id!, label.args);
+  }
+
+  String resolveOr(FoxyMessage? message, String fallback) =>
+      message == null ? fallback : resolve(message);
 
   List<String> _computeUnreachablePluralForms() {
     final reachable = _reachablePluralForms(locale);
@@ -155,7 +152,7 @@ final class FoxyTexts extends FoxyTerms<String> {
 
   /// Only for fixed labels from const declarations, never user or record data.
   static FoxyMessage metadataMessage(String label) {
-    final id = _metadata[label] ?? _definitions[label];
+    final id = _metadata[label];
     return id == null ? msg.errors.detail(label) : FoxyMessage.of(id);
   }
 
@@ -334,10 +331,14 @@ final class _Table {
       if (part is int) {
         final value = args[part];
         if (value is FoxyMessage) {
-          // Only the outer call may fall back to another language.
-          final text = _tryRender(value.id, value.args);
-          if (text == null) return null;
-          result.write(text);
+          if (value.literal != null) {
+            result.write(value.literal);
+          } else {
+            // Only the outer call may fall back to another language.
+            final text = _tryRender(value.id!, value.args);
+            if (text == null) return null;
+            result.write(text);
+          }
         } else {
           result.write(value);
         }

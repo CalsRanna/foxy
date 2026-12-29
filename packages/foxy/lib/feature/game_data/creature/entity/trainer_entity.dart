@@ -16,7 +16,7 @@ class TrainerEntity with _TrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataTrainerType,
+    FoxyMsg.metadataTrainerType,
     values: TrainerConstants.trainerTypeOptions,
   )
   @FoxyFullField('Type')
@@ -24,7 +24,7 @@ class TrainerEntity with _TrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataTrainerRequirement,
+    FoxyMsg.metadataTrainerRequirement,
     dependsOn: ['type', 'requirement'],
     branches: TrainerFieldSemantics.requirement,
   )
@@ -56,14 +56,15 @@ extension BriefTrainerEntityDisplay on BriefTrainerEntity {
 
   String get displayRequirement => displayRequirementFor(FoxyTexts.chinese);
 
-  String get typeLabel =>
-      TrainerConstants.trainerTypeOptions[type] ?? type.toString();
+  FoxyMessage get typeLabel =>
+      TrainerConstants.trainerTypeOptions[type] ??
+      FoxyMessage.literal(type.toString());
 
   String displayRequirementFor(FoxyTexts texts) {
     if (type == 2 && requirement > 0 && requirementSpellName.isNotEmpty) {
       return requirementSpellName;
     }
-    return texts.definition(
+    return texts.resolve(
       TrainerConstants.requirementValueLabel(type, requirement),
     );
   }

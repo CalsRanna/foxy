@@ -110,9 +110,9 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
           FoxyTableColumn.flex(
             label: context.t.modules.gemProperty.columns.jewelColour,
             cell: (_, item) => Text(
-              context.t.definition(
-                GemPropertyConstants.gemPropertyColorOptions[item.type] ??
-                    item.type.toString(),
+              context.t.resolveOr(
+                GemPropertyConstants.gemPropertyColorOptions[item.type],
+                item.type.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

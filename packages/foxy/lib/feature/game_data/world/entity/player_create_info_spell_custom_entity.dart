@@ -12,7 +12,7 @@ class PlayerCreateInfoSpellCustomEntity
     with _PlayerCreateInfoSpellCustomEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityRaceMask,
+    FoxyMsg.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('racemask', key: true)
@@ -20,7 +20,7 @@ class PlayerCreateInfoSpellCustomEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityClassMask,
+    FoxyMsg.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('classmask', key: true)
@@ -28,7 +28,7 @@ class PlayerCreateInfoSpellCustomEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuSpellTitle,
+    FoxyMsg.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -62,12 +62,12 @@ extension BriefPlayerCreateInfoSpellCustomEntityLabel
   String classMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     classMask,
     PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-    translate: texts.definition,
+    translate: texts.resolve,
   );
 
   String raceMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     raceMask,
     PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-    translate: texts.definition,
+    translate: texts.resolve,
   );
 }

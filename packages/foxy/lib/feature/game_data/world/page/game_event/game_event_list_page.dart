@@ -131,9 +131,9 @@ class _GameEventListPageState extends State<GameEventListPage>
             label: context.t.modules.gameEvent.columns.eventType,
             width: 150,
             cell: (context, item) => Text(
-              context.t.definition(
-                GameEventConstants.worldEventTypes[item.worldEvent] ??
-                    '${item.worldEvent}',
+              context.t.resolveOr(
+                GameEventConstants.worldEventTypes[item.worldEvent],
+                '${item.worldEvent}',
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

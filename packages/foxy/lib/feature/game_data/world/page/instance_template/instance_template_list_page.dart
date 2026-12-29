@@ -110,9 +110,9 @@ class _InstanceTemplateListPageState extends State<InstanceTemplateListPage>
             width: 120,
             label: context.t.modules.instanceTemplate.columns.permissionToRide,
             cell: (_, item) => Text(
-              context.t.definition(
-                CreatureEnums.booleanOptions[item.allowMount] ??
-                    item.allowMount.toString(),
+              context.t.resolveOr(
+                CreatureEnums.booleanOptions[item.allowMount],
+                item.allowMount.toString(),
               ),
             ),
           ),

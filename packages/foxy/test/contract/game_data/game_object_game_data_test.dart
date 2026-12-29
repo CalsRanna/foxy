@@ -1,11 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
 import 'package:foxy/feature/game_data/world/page/game_object_template/game_object_template_detail_page.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('Game object types map to labels and unknown values fall back', () {
-    expect(const BriefGameObjectTemplateEntity(type: 2).typeLabel, '任务发放者');
-    expect(const BriefGameObjectTemplateEntity(type: 99).typeLabel, '99');
+    expect(
+      FoxyTexts.chinese.resolve(
+        const BriefGameObjectTemplateEntity(type: 2).typeLabel,
+      ),
+      '任务发放者',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(
+        const BriefGameObjectTemplateEntity(type: 99).typeLabel,
+      ),
+      '99',
+    );
   });
 
   test('Game object loot template ID resolves from Data1 only for Chest and FishingHole', () {

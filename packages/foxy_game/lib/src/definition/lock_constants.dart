@@ -1,36 +1,36 @@
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// AzerothCore SharedDefines.h: LockKeyType, LockType and SkillByLockType.
 abstract final class LockConstants {
   static const keyTypes = {
-    0: GameDefaults.definitionsConditionValueConfigUnused,
-    1: GameDefaults.definitionsLockConstantsKeyTypesValue1,
-    2: GameDefaults.definitionsLockConstantsKeyTypesValue2,
-    3: GameDefaults.definitionsLockConstantsKeyTypesValue3,
+    0: FoxyMsg.gameLockOptionsUnused,
+    1: FoxyMsg.gameLockOptionsKeyTypesValue1,
+    2: FoxyMsg.gameLockOptionsKeyTypesValue2,
+    3: FoxyMsg.gameLockOptionsKeyTypesValue3,
   };
 
   static const lockTypes = {
-    1: GameDefaults.definitionsLockConstantsLockTypesValue1,
-    2: GameDefaults.definitionsLockConstantsLockTypesValue2,
-    3: GameDefaults.definitionsLockConstantsLockTypesValue3,
-    4: GameDefaults.definitionsLockConstantsLockTypesValue4,
-    5: GameDefaults.definitionsLockConstantsLockTypesValue5,
-    6: GameDefaults.definitionsLockConstantsLockTypesValue6,
-    7: GameDefaults.definitionsLockConstantsLockTypesValue7,
-    8: GameDefaults.definitionsLockConstantsLockTypesValue8,
-    9: GameDefaults.definitionsLockConstantsLockTypesValue9,
-    10: GameDefaults.definitionsLockConstantsLockTypesValue10,
-    11: GameDefaults.definitionsLockConstantsLockTypesValue11,
-    12: GameDefaults.definitionsLockConstantsLockTypesValue12,
-    13: GameDefaults.definitionsLockConstantsLockTypesValue13,
-    14: GameDefaults.definitionsLockConstantsLockTypesValue14,
-    15: GameDefaults.definitionsLockConstantsLockTypesValue15,
-    16: GameDefaults.definitionsLockConstantsLockTypesValue16,
-    17: GameDefaults.definitionsLockConstantsLockTypesValue17,
-    18: GameDefaults.definitionsLockConstantsLockTypesValue18,
-    19: GameDefaults.definitionsItemConstantsFishing,
-    20: GameDefaults.definitionsLockConstantsLockTypesValue20,
-    21: GameDefaults.definitionsLockConstantsLockTypesValue21,
+    1: FoxyMsg.gameLockOptionsLockTypesValue1,
+    2: FoxyMsg.gameLockOptionsLockTypesValue2,
+    3: FoxyMsg.gameLockOptionsLockTypesValue3,
+    4: FoxyMsg.gameLockOptionsLockTypesValue4,
+    5: FoxyMsg.gameLockOptionsLockTypesValue5,
+    6: FoxyMsg.gameLockOptionsLockTypesValue6,
+    7: FoxyMsg.gameLockOptionsLockTypesValue7,
+    8: FoxyMsg.gameLockOptionsLockTypesValue8,
+    9: FoxyMsg.gameLockOptionsLockTypesValue9,
+    10: FoxyMsg.gameLockOptionsLockTypesValue10,
+    11: FoxyMsg.gameLockOptionsLockTypesValue11,
+    12: FoxyMsg.gameLockOptionsLockTypesValue12,
+    13: FoxyMsg.gameLockOptionsLockTypesValue13,
+    14: FoxyMsg.gameLockOptionsLockTypesValue14,
+    15: FoxyMsg.gameLockOptionsLockTypesValue15,
+    16: FoxyMsg.gameLockOptionsLockTypesValue16,
+    17: FoxyMsg.gameLockOptionsLockTypesValue17,
+    18: FoxyMsg.gameLockOptionsLockTypesValue18,
+    19: FoxyMsg.gameLockOptionsFishing,
+    20: FoxyMsg.gameLockOptionsLockTypesValue20,
+    21: FoxyMsg.gameLockOptionsLockTypesValue21,
   };
 
   static const skillLockTypes = {1, 2, 3, 19, 20};

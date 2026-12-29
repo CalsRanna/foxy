@@ -13,7 +13,7 @@ part 'quest_template_addon_entity.g.dart';
 class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    FoxyMsg.metadataCreatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )
@@ -22,26 +22,23 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataActivityLogPresentationMaxLevel,
-    specialValues: {
-      0: FoxyDefaults.metadataQuestTemplateAddonMaxLevelSpecialValues,
-    },
-    description: FoxyDefaults.metadataQuestTemplateAddonMaxLevelDescription,
+    FoxyMsg.metadataActivityLogPresentationMaxLevel,
+    specialValues: {0: FoxyMsg.metadataQuestTemplateAddonMaxLevelSpecialValues},
+    description: FoxyMsg.metadataQuestTemplateAddonMaxLevelDescription,
   )
   @FoxyFullField('MaxLevel')
   final int maxLevel;
 
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataItemTemplateAllowableClass,
+    FoxyMsg.metadataItemTemplateAllowableClass,
     flags: ItemFlags.allowableClassOptions,
-    description:
-        FoxyDefaults.metadataQuestTemplateAddonAllowableClassesDescription,
+    description: FoxyMsg.metadataQuestTemplateAddonAllowableClassesDescription,
   )
   @FoxyFullField('AllowableClasses')
   final int allowableClasses;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonSourceSpellId,
+    FoxyMsg.metadataQuestTemplateAddonSourceSpellId,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -50,49 +47,48 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonPrevQuestId,
+    FoxyMsg.metadataQuestTemplateAddonPrevQuestId,
     table: 'quest_template',
     column: 'ID',
     negativeMeaning:
-        FoxyDefaults.metadataQuestTemplateAddonPrevQuestIdNegativeMeaning,
-    description: FoxyDefaults.metadataQuestTemplateAddonPrevQuestIdDescription,
+        FoxyMsg.metadataQuestTemplateAddonPrevQuestIdNegativeMeaning,
+    description: FoxyMsg.metadataQuestTemplateAddonPrevQuestIdDescription,
   )
   @FoxyFullField('PrevQuestID')
   final int prevQuestId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonNextQuestId,
+    FoxyMsg.metadataQuestTemplateAddonNextQuestId,
     table: 'quest_template',
     column: 'ID',
-    description: FoxyDefaults.metadataQuestTemplateAddonNextQuestIdDescription,
+    description: FoxyMsg.metadataQuestTemplateAddonNextQuestIdDescription,
   )
   @FoxyFullField('NextQuestID')
   final int nextQuestId;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataQuestTemplateAddonExclusiveGroup,
+    FoxyMsg.metadataQuestTemplateAddonExclusiveGroup,
     specialValues: {
-      0: FoxyDefaults.metadataQuestTemplateAddonExclusiveGroupSpecialValues,
+      0: FoxyMsg.metadataQuestTemplateAddonExclusiveGroupSpecialValues,
     },
-    description:
-        FoxyDefaults.metadataQuestTemplateAddonExclusiveGroupDescription,
+    description: FoxyMsg.metadataQuestTemplateAddonExclusiveGroupDescription,
   )
   @FoxyFullField('ExclusiveGroup')
   final int exclusiveGroup;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonBreadcrumbForQuestId,
+    FoxyMsg.metadataQuestTemplateAddonBreadcrumbForQuestId,
     table: 'quest_template',
     column: 'ID',
     description:
-        FoxyDefaults.metadataQuestTemplateAddonBreadcrumbForQuestIdDescription,
+        FoxyMsg.metadataQuestTemplateAddonBreadcrumbForQuestIdDescription,
   )
   @FoxyFullField('BreadcrumbForQuestId')
   final int breadcrumbForQuestId;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonRewardMailTemplateId,
+    FoxyMsg.metadataQuestTemplateAddonRewardMailTemplateId,
     table: 'foxy.dbc_mail_template',
     column: 'ID',
   )
@@ -100,15 +96,14 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int rewardMailTemplateId;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataQuestTemplateAddonRewardMailDelay,
-    description:
-        FoxyDefaults.metadataQuestTemplateAddonRewardMailDelayDescription,
+    FoxyMsg.metadataQuestTemplateAddonRewardMailDelay,
+    description: FoxyMsg.metadataQuestTemplateAddonRewardMailDelayDescription,
   )
   @FoxyFullField('RewardMailDelay')
   final int rewardMailDelay;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonRequiredSkillId,
+    FoxyMsg.metadataQuestTemplateAddonRequiredSkillId,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -119,7 +114,7 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int requiredSkillPoints;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonRequiredMinRepFaction,
+    FoxyMsg.metadataQuestTemplateAddonRequiredMinRepFaction,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -127,7 +122,7 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int requiredMinRepFaction;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestTemplateAddonRequiredMaxRepFaction,
+    FoxyMsg.metadataQuestTemplateAddonRequiredMaxRepFaction,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -135,32 +130,31 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int requiredMaxRepFaction;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataQuestTemplateAddonRequiredMinRepValue,
+    FoxyMsg.metadataQuestTemplateAddonRequiredMinRepValue,
     description:
-        FoxyDefaults.metadataQuestTemplateAddonRequiredMinRepValueDescription,
+        FoxyMsg.metadataQuestTemplateAddonRequiredMinRepValueDescription,
   )
   @FoxyFullField('RequiredMinRepValue')
   final int requiredMinRepValue;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataQuestTemplateAddonRequiredMaxRepValue,
+    FoxyMsg.metadataQuestTemplateAddonRequiredMaxRepValue,
     description:
-        FoxyDefaults.metadataQuestTemplateAddonRequiredMaxRepValueDescription,
+        FoxyMsg.metadataQuestTemplateAddonRequiredMaxRepValueDescription,
   )
   @FoxyFullField('RequiredMaxRepValue')
   final int requiredMaxRepValue;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataQuestTemplateAddonProvidedItemCount,
-    description:
-        FoxyDefaults.metadataQuestTemplateAddonProvidedItemCountDescription,
+    FoxyMsg.metadataQuestTemplateAddonProvidedItemCount,
+    description: FoxyMsg.metadataQuestTemplateAddonProvidedItemCountDescription,
   )
   @FoxyFullField('ProvidedItemCount')
   final int providedItemCount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataQuestTemplateAddonSpecialFlags,
+    FoxyMsg.metadataQuestTemplateAddonSpecialFlags,
     flags: QuestFlags.questSpecialFlagOptions,
   )
   @FoxyFullField('SpecialFlags')

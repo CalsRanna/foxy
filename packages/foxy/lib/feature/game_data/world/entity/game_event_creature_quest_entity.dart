@@ -11,7 +11,7 @@ part 'game_event_creature_quest_entity.g.dart';
 class GameEventCreatureQuestEntity with _GameEventCreatureQuestEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuGameEventTitle,
+    FoxyMsg.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
   )
@@ -20,7 +20,7 @@ class GameEventCreatureQuestEntity with _GameEventCreatureQuestEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuCreatureTemplateTitle,
+    FoxyMsg.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -29,7 +29,7 @@ class GameEventCreatureQuestEntity with _GameEventCreatureQuestEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    FoxyMsg.metadataCreatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )

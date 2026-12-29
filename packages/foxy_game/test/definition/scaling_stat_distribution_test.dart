@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -6,20 +7,32 @@ void main() {
     'Stat types use this table\'s empty slot and the actual ItemModType domain',
     () {
       expect(
-        ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
-        containsPair(-1, '空槽'),
+        FoxyTexts.chinese.resolve(
+          ScalingStatDistributionConstants
+              .scalingStatDistributionStatOptions[-1]!,
+        ),
+        '空槽',
       );
       expect(
-        ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
-        containsPair(0, '法力值'),
+        FoxyTexts.chinese.resolve(
+          ScalingStatDistributionConstants
+              .scalingStatDistributionStatOptions[0]!,
+        ),
+        '法力值',
       );
       expect(
-        ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
-        containsPair(40, '野性攻击强度（客户端兼容）'),
+        FoxyTexts.chinese.resolve(
+          ScalingStatDistributionConstants
+              .scalingStatDistributionStatOptions[40]!,
+        ),
+        '野性攻击强度（客户端兼容）',
       );
       expect(
-        ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
-        containsPair(48, '格挡值'),
+        FoxyTexts.chinese.resolve(
+          ScalingStatDistributionConstants
+              .scalingStatDistributionStatOptions[48]!,
+        ),
+        '格挡值',
       );
       expect(
         ScalingStatDistributionConstants.scalingStatDistributionStatOptions,

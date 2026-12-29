@@ -15,6 +15,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -363,9 +364,9 @@ class ConditionView extends StatelessWidget {
         child: FoxyEnumPicker<int>(
           title: context.t.modules.condition.fields.sourceGroup,
           controller: viewModel.sourceGroupController.enumController,
-          options: {
-            0: context.t.modules.condition.creature,
-            1: context.t.modules.condition.fields.gameObject,
+          options: const {
+            0: FoxyMsg.modulesConditionCreature,
+            1: FoxyMsg.modulesConditionFieldsGameObject,
           },
           placeholder: 'SourceGroup',
         ),
@@ -410,7 +411,7 @@ class ConditionView extends StatelessWidget {
     );
   }
 
-  Map<int, String> _targetOptions(
+  Map<int, FoxyMessage> _targetOptions(
     BuildContext context,
     int sourceType, {
     required bool referenceTemplate,
@@ -419,9 +420,9 @@ class ConditionView extends StatelessWidget {
         ? 1
         : ConditionSourceTypes.targetCount(sourceType);
     return {
-      0: context.t.modules.condition.objective0,
-      if (count > 1) 1: context.t.modules.condition.objective1,
-      if (count > 2) 2: context.t.modules.condition.objective2,
+      0: FoxyMsg.modulesConditionObjective0,
+      if (count > 1) 1: FoxyMsg.modulesConditionObjective1,
+      if (count > 2) 2: FoxyMsg.modulesConditionObjective2,
     };
   }
 
@@ -437,7 +438,7 @@ class ConditionView extends StatelessWidget {
         placeholder: column,
       ),
       IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
-        title: context.t.fieldDefinition(spec.label),
+        title: context.t.resolveField(spec.label),
         controller: controllers.enumController,
         options: options,
         placeholder: column,
@@ -445,7 +446,7 @@ class ConditionView extends StatelessWidget {
       IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
         controller: controllers.flagController,
         flags: flags,
-        title: context.t.fieldDefinition(spec.label),
+        title: context.t.resolveField(spec.label),
         placeholder: column,
       ),
       IntegerReferenceFieldSpec(:final reference) => switch (reference) {
@@ -515,7 +516,7 @@ class ConditionView extends StatelessWidget {
     IntFieldControllerGroup controllers,
   ) {
     return FoxyFormItem(
-      label: context.t.fieldDefinition(spec.label),
+      label: context.t.resolveField(spec.label),
       child: _valueEditor(context, column, spec, controllers),
     );
   }

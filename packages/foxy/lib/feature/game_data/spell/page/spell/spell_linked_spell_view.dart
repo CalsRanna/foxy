@@ -153,7 +153,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
           FoxyTableColumn.fixed(
             label: context.t.modules.spell.columns.type,
             width: 120,
-            cell: (_, item) => Text(context.t.definition(item.typeLabel)),
+            cell: (_, item) => Text(context.t.resolve(item.typeLabel)),
           ),
           FoxyTableColumn.flex(
             label: context.t.modules.spell.columns.comment,

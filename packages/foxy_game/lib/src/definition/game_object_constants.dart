@@ -1,122 +1,117 @@
-import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
 import 'package:foxy_game/src/definition/integer_field_spec.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class GameObjectConstants {
   static const unusedGameObjectDataField =
       IntegerNumberFieldSpec<GameObjectDataReference>(
-        GameDefaults.definitionsConditionValueConfigUnused,
+        FoxyMsg.gameGameObjectFieldsUnused,
       );
 
   /// GameObjectData.h::GOState
-  static const stateOptions = <int, String>{
-    0: GameDefaults.definitionsGameObjectConstantsStateOptionsValue0,
-    1: GameDefaults.definitionsConditionValueConfigReady,
-    2: GameDefaults.definitionsGameObjectConstantsStateOptionsValue2,
+  static const stateOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGameObjectOptionsStateOptionsValue0,
+    1: FoxyMsg.gameGameObjectOptionsReady,
+    2: FoxyMsg.gameGameObjectOptionsStateOptionsValue2,
   };
 
-  static const invisibilityTypeOptions = <int, String>{
-    0: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue0,
-    1: GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue2,
-    2: GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue4,
-    3: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue3,
-    4: GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue524288,
-    5: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue5,
-    6: GameDefaults.definitionsConditionValueConfigDrunk,
-    7: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue7,
-    8: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue8,
-    9: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue9,
-    10: GameDefaults
-        .definitionsGameObjectConstantsInvisibilityTypeOptionsValue10,
-    11: GameDefaults
-        .definitionsGameObjectConstantsInvisibilityTypeOptionsValue11,
+  static const invisibilityTypeOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue0,
+    1: FoxyMsg.gameGameObjectOptionsAreaFlagOptionsValue2,
+    2: FoxyMsg.gameGameObjectOptionsAreaFlagOptionsValue4,
+    3: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue3,
+    4: FoxyMsg.gameGameObjectOptionsAreaFlagOptionsValue524288,
+    5: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue5,
+    6: FoxyMsg.gameGameObjectOptionsDrunk,
+    7: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue7,
+    8: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue8,
+    9: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue9,
+    10: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue10,
+    11: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue11,
   };
 
   /// `SharedDefines.h::GameobjectTypes`, 0..35 in 3.3.5a.
-  static const gameObjectTypeOptions = <int, String>{
-    0: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue0,
-    1: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue1,
-    2: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue2,
-    3: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue3,
-    4: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue4,
-    5: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue0,
-    6: GameDefaults.definitionsGameObjectConstantsInvisibilityTypeOptionsValue3,
-    7: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue7,
-    8: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue8,
-    9: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue9,
-    10: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue10,
-    11: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue11,
-    12: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue12,
-    13: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue13,
-    14: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue14,
-    15: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue15,
-    16: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue16,
-    17: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue17,
-    18: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue18,
-    19: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue67108864,
-    20: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue20,
-    21: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue21,
-    22: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue22,
-    23: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue23,
-    24: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue24,
-    25: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue25,
-    26: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue26,
-    27: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue27,
-    28: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue28,
-    29: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue29,
-    30: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue30,
-    31: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue31,
-    32: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue32,
-    33: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue33,
-    34: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue8388608,
-    35: GameDefaults.definitionsGameObjectConstantsGameObjectTypeOptionsValue35,
+  static const gameObjectTypeOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue0,
+    1: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue1,
+    2: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue2,
+    3: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue3,
+    4: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue4,
+    5: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue0,
+    6: FoxyMsg.gameGameObjectOptionsInvisibilityTypeOptionsValue3,
+    7: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue7,
+    8: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue8,
+    9: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue9,
+    10: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue10,
+    11: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue11,
+    12: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue12,
+    13: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue13,
+    14: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue14,
+    15: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue15,
+    16: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue16,
+    17: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue17,
+    18: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue18,
+    19: FoxyMsg.gameGameObjectOptionsNpcFlagOptionsValue67108864,
+    20: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue20,
+    21: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue21,
+    22: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue22,
+    23: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue23,
+    24: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue24,
+    25: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue25,
+    26: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue26,
+    27: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue27,
+    28: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue28,
+    29: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue29,
+    30: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue30,
+    31: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue31,
+    32: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue32,
+    33: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue33,
+    34: FoxyMsg.gameGameObjectOptionsNpcFlagOptionsValue8388608,
+    35: FoxyMsg.gameGameObjectOptionsGameObjectTypeOptionsValue35,
   };
-  static const gameObjectTrapTypeOptions = <int, String>{
-    0: GameDefaults
-        .definitionsGameObjectConstantsGameObjectTrapTypeOptionsValue0,
-    1: GameDefaults
-        .definitionsGameObjectConstantsGameObjectTrapTypeOptionsValue1,
-    2: GameDefaults
-        .definitionsGameObjectConstantsGameObjectTrapTypeOptionsValue2,
+  static const gameObjectTrapTypeOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGameObjectOptionsGameObjectTrapTypeOptionsValue0,
+    1: FoxyMsg.gameGameObjectOptionsGameObjectTrapTypeOptionsValue1,
+    2: FoxyMsg.gameGameObjectOptionsGameObjectTrapTypeOptionsValue2,
   };
 
   /// Bits of `GameObjectFlags` actually used by AzerothCore.
   static const gameObjectFlagItems = <FlagItem>[
     FlagItem(
       0x00000001,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue1,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue1,
     ),
     FlagItem(
       0x00000002,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue2,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue2,
     ),
     FlagItem(
       0x00000004,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue4,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue4,
     ),
     FlagItem(
       0x00000008,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue8,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue8,
     ),
     FlagItem(
       0x00000010,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue16,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue16,
     ),
     FlagItem(
       0x00000020,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue32,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue32,
     ),
     FlagItem(
       0x00000040,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue64,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue64,
     ),
     FlagItem(
       0x00000200,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue512,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue512,
     ),
     FlagItem(
       0x00000400,
-      GameDefaults.definitionsGameObjectConstantsGameObjectFlagItemsValue1024,
+      FoxyMsg.gameGameObjectOptionsGameObjectFlagItemsValue1024,
     ),
   ];
 
@@ -126,925 +121,854 @@ abstract final class GameObjectConstants {
     // GameObjectDoor
     0: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue5,
       ),
       6: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue6,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue6,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectButton
     1: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
       3: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       4: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       5: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       7: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue5,
       ),
       8: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue8,
         options: {
-          0: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
-          1: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+          0: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue02,
+          1: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue12,
         },
       ),
     }),
     // GameObjectQuestGiver
     2: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue13,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue13,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue22,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue22,
       ),
       3: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsConditionSourceTypesConditionSourceTypeOptionsValue14,
+        FoxyMsg.gameGameObjectFieldsConditionSourceTypeOptionsValue14,
         reference: GameObjectDataReference.gossipMenu,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue42,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue42,
       ),
       5: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       7: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue8,
         options: {
-          0: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
-          1: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+          0: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue02,
+          1: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue12,
         },
       ),
       8: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       9: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectChest
     3: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue14,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue14,
         reference: GameObjectDataReference.gameObjectLoot,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue23,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue23,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue33,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue33,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue43,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue43,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue53,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue53,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue62,
       ),
       7: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       8: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigQuestId,
+        FoxyMsg.gameGameObjectFieldsQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
       9: IntegerNumberFieldSpec(
-        GameDefaults.definitionsConditionTypesConditionTypeOptionsValue27,
+        FoxyMsg.gameGameObjectFieldsConditionTypeOptionsValue27,
       ),
       10: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue8,
         options: {
-          0: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
-          1: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+          0: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue02,
+          1: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue12,
         },
       ),
       11: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue11,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue11,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerEnumFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue122,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue122,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       13: IntegerEnumFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue132,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue132,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       14: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       15: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue15,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue15,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       16: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectGeneric
     5: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue17,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue17,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       2: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue44,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue44,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       5: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigQuestId,
+        FoxyMsg.gameGameObjectFieldsQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
     }),
     // GameObjectTrap
     6: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults.definitionsConditionTypesConditionTypeOptionsValue27,
+        FoxyMsg.gameGameObjectFieldsConditionTypeOptionsValue27,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue25,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue25,
       ),
       3: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigSpellId,
+        FoxyMsg.gameGameObjectFieldsSpellId,
         reference: GameObjectDataReference.spell,
       ),
       4: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue45,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue45,
         options: GameObjectConstants.gameObjectTrapTypeOptions,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue54,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue54,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
       7: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue7,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue7,
       ),
       8: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       9: IntegerEnumFieldSpec(
-        GameDefaults.definitionsCreatureFlagsDive,
+        FoxyMsg.gameGameObjectFieldsDive,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       10: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       11: IntegerEnumFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue112,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue112,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       13: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue5,
       ),
       14: IntegerEnumFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue142,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue142,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectChair
     7: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue03,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue03,
       ),
       1: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue18,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue18,
         options: GameObjectConstants.gameObjectChairHeightOptions,
       ),
       2: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue26,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue26,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue34,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue34,
       ),
     }),
     // GameObjectSpellFocus
     8: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue04,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue04,
         reference: GameObjectDataReference.spellFocusObject,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue19,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue19,
       ),
       2: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigQuestId,
+        FoxyMsg.gameGameObjectFieldsQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
       5: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectText
     9: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue05,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue05,
         reference: GameObjectDataReference.pageText,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue110,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue110,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue22,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue22,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectGoober
     10: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigQuestId,
+        FoxyMsg.gameGameObjectFieldsQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue62,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue42,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue42,
       ),
       5: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue33,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue33,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue54,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue54,
       ),
       7: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue05,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue05,
         reference: GameObjectDataReference.pageText,
       ),
       8: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue110,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue110,
       ),
       9: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue22,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue22,
       ),
       10: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigSpellId,
+        FoxyMsg.gameGameObjectFieldsSpellId,
         reference: GameObjectDataReference.spell,
       ),
       11: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue32,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue32,
         reference: GameObjectDataReference.gameObjectTemplate,
       ),
       13: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       14: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       15: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue5,
       ),
       16: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue8,
         options: {
-          0: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
-          1: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+          0: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue02,
+          1: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue12,
         },
       ),
       17: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       18: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue16,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue16,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       19: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsConditionSourceTypesConditionSourceTypeOptionsValue14,
+        FoxyMsg.gameGameObjectFieldsConditionSourceTypeOptionsValue14,
         reference: GameObjectDataReference.gossipMenu,
       ),
       20: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue20,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue20,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectTransport
     11: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue06,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue06,
       ),
       1: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue35,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue35,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue46,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue46,
       ),
     }),
     // GameObjectAreaDamage
     12: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue111,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue27,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue27,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue36,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue36,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue47,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue47,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       7: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue5,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue5,
       ),
     }),
     // GameObjectCamera
     13: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue113,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue113,
         reference: GameObjectDataReference.cinematicSequence,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue62,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
     }),
     // GameObjectMapObjTransport
     15: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue07,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue07,
         reference: GameObjectDataReference.taxiPath,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue114,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue114,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue28,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue28,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue37,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue37,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue48,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue48,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue55,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue55,
       ),
       6: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigMapId,
+        FoxyMsg.gameGameObjectFieldsMapId,
         reference: GameObjectDataReference.map,
       ),
-      7: IntegerNumberFieldSpec(
-        GameDefaults.definitionsConditionValueConfigStateOfTheWorldId,
-      ),
+      7: IntegerNumberFieldSpec(FoxyMsg.gameGameObjectFieldsStateOfTheWorldId),
       8: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue83,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue83,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectRitual
     18: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue08,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue08,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigSpellId,
+        FoxyMsg.gameGameObjectFieldsSpellId,
         reference: GameObjectDataReference.spell,
       ),
       2: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue29,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue29,
         reference: GameObjectDataReference.spell,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue38,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue38,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue49,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue49,
         reference: GameObjectDataReference.spell,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue56,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue56,
       ),
       6: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue63,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue63,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       7: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue72,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue72,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectGuardPost
     21: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue09,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue09,
         reference: GameObjectDataReference.creatureTemplate,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue115,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue115,
       ),
     }),
     // GameObjectSpellCaster
     22: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigSpellId,
+        FoxyMsg.gameGameObjectFieldsSpellId,
         reference: GameObjectDataReference.spell,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue115,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue115,
       ),
       2: IntegerEnumFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue210,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue210,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue82,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue82,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectMeetingStone
     23: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue010,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue010,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue116,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue116,
       ),
       2: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigRegionalId,
+        FoxyMsg.gameGameObjectFieldsRegionalId,
         reference: GameObjectDataReference.area,
       ),
     }),
     // GameObjectFlagStand
     24: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue117,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue117,
         reference: GameObjectDataReference.spell,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue211,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue211,
       ),
       3: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue39,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue39,
         reference: GameObjectDataReference.spell,
       ),
       4: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue410,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue410,
         reference: GameObjectDataReference.spell,
       ),
       5: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
       7: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue8,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue8,
         options: {
-          0: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue02,
-          1: GameDefaults
-              .definitionsGameObjectConstantsGameObjectDataSchemasValue12,
+          0: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue02,
+          1: FoxyMsg.gameGameObjectOptionsGameObjectDataSchemasValue12,
         },
       ),
     }),
     // GameObjectFishingHole
     25: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue111,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue14,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue14,
         reference: GameObjectDataReference.gameObjectLoot,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue212,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue212,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue310,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue310,
       ),
       4: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
     }),
     // GameObjectFlagDrop
     26: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue1,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue62,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue62,
       ),
       2: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue117,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue117,
         reference: GameObjectDataReference.spell,
       ),
       3: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue3,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue3,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue4,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue4,
       ),
     }),
     // GameObjectMiniGame
     27: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue011,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue011,
       ),
     }),
     // GameObjectCapturePoint
     29: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue111,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigSpellId,
+        FoxyMsg.gameGameObjectFieldsSpellId,
         reference: GameObjectDataReference.spell,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue213,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue213,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue311,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue311,
       ),
       4: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue411,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue411,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue57,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue57,
       ),
       6: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue64,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue64,
       ),
       7: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue73,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue73,
       ),
       8: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue84,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue84,
       ),
       9: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue9,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue9,
       ),
       10: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue10,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue10,
       ),
       11: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue118,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue118,
       ),
       12: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue123,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue123,
       ),
       13: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue133,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue133,
       ),
       14: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue143,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue143,
       ),
       15: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue152,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue152,
       ),
       16: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue162,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue162,
       ),
       17: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue172,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue172,
       ),
       18: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue52,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue52,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       19: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue17,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue17,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       20: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue202,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue202,
       ),
       21: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue21,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue21,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectAuraGenerator
     30: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue111,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue111,
       ),
       2: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue214,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue214,
         reference: GameObjectDataReference.spell,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue312,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue312,
       ),
       4: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue412,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue412,
         reference: GameObjectDataReference.spell,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue58,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue58,
       ),
       6: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue24,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue24,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
     }),
     // GameObjectDungeonDifficulty
     31: GameObjectDataSchema({
       0: IntegerReferenceFieldSpec(
-        GameDefaults.definitionsConditionValueConfigMapId,
+        FoxyMsg.gameGameObjectFieldsMapId,
         reference: GameObjectDataReference.map,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue119,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue119,
       ),
     }),
     // GameObjectBarberChair
     32: GameObjectDataSchema({
       0: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue18,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue18,
         options: GameObjectConstants.gameObjectChairHeightOptions,
       ),
       1: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue120,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue120,
       ),
     }),
     // GameObjectDestructibleBuilding
     33: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue012,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue012,
       ),
       1: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue121,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue121,
         reference: GameObjectDataReference.creatureTemplate,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue215,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue215,
       ),
       3: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue313,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue313,
       ),
       4: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue413,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue413,
         reference: GameObjectDataReference.gameObjectDisplayInfo,
       ),
       5: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue59,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue59,
       ),
       9: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue92,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue92,
       ),
       10: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue102,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue102,
         reference: GameObjectDataReference.gameObjectDisplayInfo,
       ),
       14: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue144,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue144,
       ),
       16: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue163,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue163,
       ),
       18: IntegerReferenceFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue182,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue182,
         reference: GameObjectDataReference.destructibleModelData,
       ),
       19: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue192,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue192,
       ),
       22: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue222,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue222,
       ),
     }),
     // GameObjectTrapDoor
     35: GameObjectDataSchema({
       0: IntegerNumberFieldSpec(
-        GameDefaults
-            .definitionsGameObjectConstantsGameObjectDataSchemasValue013,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue013,
       ),
       1: IntegerEnumFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue0,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue0,
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       2: IntegerNumberFieldSpec(
-        GameDefaults.definitionsGameObjectConstantsGameObjectDataSchemasValue2,
+        FoxyMsg.gameGameObjectFieldsGameObjectDataSchemasValue2,
       ),
     }),
   };
-  static const gameObjectChairHeightOptions = <int, String>{
-    0: GameDefaults
-        .definitionsGameObjectConstantsGameObjectChairHeightOptionsValue0,
-    1: GameDefaults
-        .definitionsGameObjectConstantsGameObjectChairHeightOptionsValue1,
-    2: GameDefaults
-        .definitionsGameObjectConstantsGameObjectChairHeightOptionsValue2,
+  static const gameObjectChairHeightOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGameObjectOptionsGameObjectChairHeightOptionsValue0,
+    1: FoxyMsg.gameGameObjectOptionsGameObjectChairHeightOptionsValue1,
+    2: FoxyMsg.gameGameObjectOptionsGameObjectChairHeightOptionsValue2,
   };
-  static const gameObjectBooleanOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  static const gameObjectBooleanOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGameObjectOptionsConditionBooleanOptionsValue0,
+    1: FoxyMsg.gameGameObjectOptionsConditionBooleanOptionsValue1,
   };
 
   /// Looks up the edit spec for a Data slot of a GameObject type.

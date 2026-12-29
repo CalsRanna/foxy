@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/feature/game_data/item/entity/item_set_entity.dart';
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('all slots round-trip but the core only indexes the first ten', () {
@@ -23,7 +24,9 @@ void main() {
     );
     for (var i = 10; i < 17; i++) {
       expect(
-        GameDataFieldSemantics.values[name]!['ItemID$i']?.label,
+        FoxyTexts.chinese.resolve(
+          GameDataFieldSemantics.values[name]!['ItemID$i']!.label,
+        ),
         contains('客户端'),
       );
     }

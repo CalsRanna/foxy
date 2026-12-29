@@ -12,7 +12,7 @@ part 'quest_offer_reward_entity.g.dart';
 class QuestOfferRewardEntity with _QuestOfferRewardEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureQuestEnderQuest,
+    FoxyMsg.metadataCreatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )
@@ -21,7 +21,7 @@ class QuestOfferRewardEntity with _QuestOfferRewardEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestDetailsEmote1,
+    FoxyMsg.metadataQuestDetailsEmote1,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -29,7 +29,7 @@ class QuestOfferRewardEntity with _QuestOfferRewardEntityMixin {
   final int emote1;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestDetailsEmote2,
+    FoxyMsg.metadataQuestDetailsEmote2,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -37,7 +37,7 @@ class QuestOfferRewardEntity with _QuestOfferRewardEntityMixin {
   final int emote2;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestDetailsEmote3,
+    FoxyMsg.metadataQuestDetailsEmote3,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -45,7 +45,7 @@ class QuestOfferRewardEntity with _QuestOfferRewardEntityMixin {
   final int emote3;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataQuestDetailsEmote4,
+    FoxyMsg.metadataQuestDetailsEmote4,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )

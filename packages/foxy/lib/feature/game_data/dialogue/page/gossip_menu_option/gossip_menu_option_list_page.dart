@@ -114,9 +114,9 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
             label: context.t.modules.gossipMenuOption.columns.type,
             width: 140,
             cell: (context, item) => Text(
-              context.t.definition(
-                GossipMenuOptionConstants.gossipOptionTypes[item.optionType] ??
-                    item.optionType.toString(),
+              context.t.resolveOr(
+                GossipMenuOptionConstants.gossipOptionTypes[item.optionType],
+                item.optionType.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

@@ -14,6 +14,7 @@ import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -265,7 +266,9 @@ void main() {
       // Interactive enum selection on slot 1 MiscValueB1 updates the group and saves after clearing slot 0.
       await tester.tap(_enumPicker('EffectMiscValueB1'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(SpellEnums.statsEnumOptions[2]!));
+      await tester.tap(
+        find.text(FoxyTexts.chinese.resolve(SpellEnums.statsEnumOptions[2]!)),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();

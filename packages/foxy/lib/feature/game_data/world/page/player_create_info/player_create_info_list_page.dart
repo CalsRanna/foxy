@@ -94,12 +94,12 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
           FoxyTableColumn.fixed(
             label: context.t.modules.playerCreateInfo.columns.race,
             width: 120,
-            cell: (_, info) => Text(context.t.definition(info.raceLabel)),
+            cell: (_, info) => Text(context.t.resolve(info.raceLabel)),
           ),
           FoxyTableColumn.fixed(
             label: context.t.modules.playerCreateInfo.columns.labelClass,
             width: 120,
-            cell: (_, info) => Text(context.t.definition(info.classLabel)),
+            cell: (_, info) => Text(context.t.resolve(info.classLabel)),
           ),
           FoxyTableColumn.flex(
             label: context.t.modules.playerCreateInfo.columns.map,

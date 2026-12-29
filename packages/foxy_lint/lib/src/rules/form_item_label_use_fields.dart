@@ -9,16 +9,16 @@ import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Enforces that `FoxyFormItem(label: ...)` reads localized copy from a
-/// `.fields.` namespace or `fieldDefinition(...)` (or uses a short ASCII
+/// `.fields.` namespace or `resolveField(...)` (or uses a short ASCII
 /// technical literal fitting within the 12-unit label budget).
 class FormItemLabelUseFields extends AnalysisRule {
   static const LintCode code = LintCode(
     'form_item_label_use_fields',
     'FoxyFormItem label must come from a `.fields.` i18n entry, '
-        '`fieldDefinition(...)`, or a short ASCII literal.',
+        '`resolveField(...)`, or a short ASCII literal.',
     correctionMessage:
         'Move the label under a `fields:` section in the locale YAML and read '
-        'it via `.fields.<name>`, or use `context.t.fieldDefinition(...)`.',
+        'it via `.fields.<name>`, or use `context.t.resolveField(...)`.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -27,7 +27,7 @@ class FormItemLabelUseFields extends AnalysisRule {
         name: 'form_item_label_use_fields',
         description:
             'Enforces that FoxyFormItem labels use `.fields.` i18n entries, '
-            'fieldDefinition(...), or short ASCII literals so width validation '
+            'resolveField(...), or short ASCII literals so width validation '
             'stays uniform across official and community packs.',
       );
 
@@ -213,7 +213,7 @@ class _UnitVisitor extends RecursiveAstVisitor<void> {
       final targetType = target?.staticType?.getDisplayString();
       final name = value.methodName.name;
       if (_isTermsType(targetType)) {
-        if (name == 'fieldDefinition') return;
+        if (name == 'resolveField') return;
         if (_isFieldsTermsType(targetType) ||
             (target != null && _chainHasFields(target))) {
           return;

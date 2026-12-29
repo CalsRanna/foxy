@@ -12,7 +12,7 @@ class AchievementCategoryEntity with _AchievementCategoryEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataAchievementCategoryParent,
+    FoxyMsg.metadataAchievementCategoryParent,
     table: 'foxy.dbc_achievement_category',
     column: 'ID',
   )

@@ -130,11 +130,11 @@ class _CreatureTemplateResistanceViewState
           FoxyTableColumn.flex(
             label: context.t.modules.creatureTemplate.columns.typeOfResistance,
             cell: (_, resistance) => Text(
-              context.t.definition(
-                CreatureEnums.resistanceSchoolOptions[resistance.school] ??
-                    context.t.modules.creatureTemplate.unknown(
-                      '${resistance.school}',
-                    ),
+              context.t.resolveOr(
+                CreatureEnums.resistanceSchoolOptions[resistance.school],
+                context.t.modules.creatureTemplate.unknown(
+                  '${resistance.school}',
+                ),
               ),
             ),
           ),

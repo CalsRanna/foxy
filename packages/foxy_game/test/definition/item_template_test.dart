@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -29,22 +30,49 @@ void main() {
     expect(ItemEnums.itemMaterialOptions.keys.toSet(), {
       for (var value = -1; value <= 8; value++) value,
     });
-    expect(ItemEnums.itemAmmoTypeOptions, {0: '无', 2: '箭', 3: '子弹'});
+    expect(
+      {
+        for (final e in ItemEnums.itemAmmoTypeOptions.entries)
+          e.key: FoxyTexts.chinese.resolve(e.value),
+      },
+      {0: '无', 2: '箭', 3: '子弹'},
+    );
     expect(
       ItemEnums.itemPageMaterialOptions.keys,
       orderedEquals([0, 1, 2, 3, 4, 5, 6, 7]),
     );
-    expect(ItemEnums.itemPageMaterialOptions[1], '羊皮纸');
-    expect(ItemEnums.itemPageMaterialOptions[7], '伊利丹');
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemPageMaterialOptions[1]!),
+      '羊皮纸',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemPageMaterialOptions[7]!),
+      '伊利丹',
+    );
     expect(ItemEnums.itemSpellTriggerOptions.keys.toSet(), {0, 1, 2, 4, 5, 6});
     expect(ItemEnums.itemStatTypeOptions.keys.toSet(), {
       for (var value = 0; value < 49; value++) value,
     });
-    expect(ItemEnums.itemStatTypeOptions[22], '近战被命中等级');
-    expect(ItemEnums.itemStatTypeOptions[28], '近战急速等级');
-    expect(ItemEnums.itemStatTypeOptions[40], contains('3.3.5a 未使用'));
-    expect(ItemEnums.itemStatTypeOptions[41], contains('已弃用'));
-    expect(ItemEnums.itemStatTypeOptions[42], contains('已弃用'));
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemStatTypeOptions[22]!),
+      '近战被命中等级',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemStatTypeOptions[28]!),
+      '近战急速等级',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemStatTypeOptions[40]!),
+      contains('3.3.5a 未使用'),
+    );
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemStatTypeOptions[41]!),
+      contains('已弃用'),
+    );
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemStatTypeOptions[42]!),
+      contains('已弃用'),
+    );
     expect(ItemEnums.itemReputationRankOptions.keys.toSet(), {
       for (var value = 0; value < 8; value++) value,
     });
@@ -56,7 +84,7 @@ void main() {
     expect(
       {
         for (final flag in ItemFlags.allowableRaceOptions)
-          flag.value: flag.label,
+          flag.value: FoxyTexts.chinese.resolve(flag.label),
       },
       equals({
         1: '人类',
@@ -71,19 +99,30 @@ void main() {
         1024: '德莱尼',
       }),
     );
-    expect(ItemEnums.itemInventoryTypeOptions[19], '战袍');
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemInventoryTypeOptions[19]!),
+      '战袍',
+    );
     expect(ItemEnums.itemSheathOptions.keys.toSet(), {0, 1, 2, 3, 4, 5, 6, 7});
-    expect(ItemEnums.itemSheathOptions[7], contains('拳套'));
-    expect(ItemEnums.itemClassOptions[5], '施法材料');
-    expect(ItemConstants.itemSubclasses[6][1], '弩箭-弃用');
+    expect(
+      FoxyTexts.chinese.resolve(ItemEnums.itemSheathOptions[7]!),
+      contains('拳套'),
+    );
+    expect(FoxyTexts.chinese.resolve(ItemEnums.itemClassOptions[5]!), '施法材料');
+    expect(
+      FoxyTexts.chinese.resolve(ItemConstants.itemSubclasses[6][1]),
+      '弩箭-弃用',
+    );
     expect(
       ItemConstants.itemSubclassOptions(16).keys.toSet(),
       equals({1, 2, 3, 4, 5, 6, 7, 8, 9, 11}),
     );
     expect(
-      ItemFlags.itemFlagsCustomOptions
-          .firstWhere((item) => item.value == 4)
-          .label,
+      FoxyTexts.chinese.resolve(
+        ItemFlags.itemFlagsCustomOptions
+            .firstWhere((item) => item.value == 4)
+            .label,
+      ),
       '遵循队伍/需求优先拾取规则',
     );
   });

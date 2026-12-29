@@ -58,7 +58,10 @@ signedEntityPicker:
   searchAndSelect: "Search and select"
   writeNegativeValuesAfterSelection: "Stores a negative ID"
   writePositiveValueAfterSelection: "Stores a positive ID"
+smartScriptFieldSemantics:
+  flagAction: "{action} ({flag})"
 spellFieldSemantics:
+  effectAura: "{effect} · {aura}"
   subclassMask: "{value} Subclass Mask"
 spellGroupEntity:
   subTechnology: "Nested spell group #{spellId}"

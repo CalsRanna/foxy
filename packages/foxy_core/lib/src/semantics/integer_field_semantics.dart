@@ -1,5 +1,6 @@
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// Shared converter from `IntegerFieldSpec<R>` UI definitions to agent
 /// [ColumnSemantics], keeping dynamic editors and `describe_field_values`
@@ -9,7 +10,7 @@ abstract final class IntegerFieldSemantics {
     IntegerFieldSpec<R> spec, {
     required ColumnReference? Function(R reference) resolveReference,
     required bool Function(IntegerFieldSpec<R> spec) isUnused,
-    Map<int, String> specialValues = const {},
+    Map<int, FoxyMessage> specialValues = const {},
   }) => switch (spec) {
     IntegerEnumFieldSpec(:final label, :final options) =>
       ColumnSemantics.enumValues(label: label, values: options),

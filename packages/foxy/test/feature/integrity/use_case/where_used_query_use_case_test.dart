@@ -18,7 +18,7 @@ void main() {
       final graph = ReferenceGraph.fromSemantics(const {
         'npc_vendor': {
           'item': ColumnSemantics.reference(
-            label: '物品',
+            label: FoxyMessage.literal('物品'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },
@@ -200,25 +200,24 @@ void main() {
       final graph = ReferenceGraph.fromSemantics({
         'quest_template': {
           'RewardItem1': const ColumnSemantics.reference(
-            label: '奖励物品 1',
+            label: FoxyMessage.literal('奖励物品 1'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
           'RequiredItemId1': const ColumnSemantics.reference(
-            label: '需求物品 1',
+            label: FoxyMessage.literal('需求物品 1'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },
         'creature_loot_template': {
           'Item': ColumnSemantics.conditional(
-            label: '掉落物品',
+            label: FoxyMessage.literal('掉落物品'),
             dependsOn: const ['Reference'],
             branches: (_) => const [
               ColumnSemanticBranch(
-                label:
-                    FoxyDefaults.metadataLootFieldSemanticsDirectDropReference0,
+                label: FoxyMsg.metadataLootFieldSemanticsDirectDropReference0,
                 when: [ColumnSemanticCondition.equals('Reference', 0)],
                 semantics: ColumnSemantics.reference(
-                  label: '物品',
+                  label: FoxyMessage.literal('物品'),
                   reference: ColumnReference(
                     table: 'item_template',
                     column: 'entry',
@@ -230,7 +229,7 @@ void main() {
         },
         'foxy.dbc_currency_types': {
           'ItemID': const ColumnSemantics.reference(
-            label: '货币物品',
+            label: FoxyMessage.literal('货币物品'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },
@@ -370,7 +369,7 @@ void main() {
         for (final table in counts.keys)
           table: const {
             'item': ColumnSemantics.reference(
-              label: '物品',
+              label: FoxyMessage.literal('物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -443,7 +442,7 @@ void main() {
           for (var i = 0; i < 6; i++)
             'source_table_$i': const {
               'item': ColumnSemantics.reference(
-                label: '物品',
+                label: FoxyMessage.literal('物品'),
                 reference: ColumnReference(
                   table: 'item_template',
                   column: 'entry',
@@ -512,7 +511,7 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'npc_vendor': {
             'item': ColumnSemantics.reference(
-              label: '物品',
+              label: FoxyMessage.literal('物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -521,7 +520,7 @@ void main() {
           },
           'achievement_reward': {
             'ItemID': ColumnSemantics.reference(
-              label: '物品',
+              label: FoxyMessage.literal('物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',

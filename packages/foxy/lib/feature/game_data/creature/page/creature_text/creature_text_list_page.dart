@@ -127,9 +127,9 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
             label: context.t.modules.creatureText.columns.chatType,
             width: 140,
             cell: (context, item) => Text(
-              context.t.definition(
-                CreatureTextConstants.chatTypes[item.type] ??
-                    item.type.toString(),
+              context.t.resolveOr(
+                CreatureTextConstants.chatTypes[item.type],
+                item.type.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

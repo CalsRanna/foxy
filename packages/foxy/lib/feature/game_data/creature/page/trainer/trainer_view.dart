@@ -93,7 +93,7 @@ class TrainerView extends StatelessWidget {
       listenable: viewModel.typeController.controller,
       builder: (context, child) {
         final type = viewModel.typeController.collect();
-        final label = context.t.fieldDefinition(
+        final label = context.t.resolveField(
           TrainerConstants.requirementLabel(type),
         );
         if (type == 0 || type == 3) {

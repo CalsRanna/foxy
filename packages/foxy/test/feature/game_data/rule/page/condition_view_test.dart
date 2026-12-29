@@ -10,6 +10,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -64,7 +65,7 @@ void main() {
       final targetPickerBefore = tester.widget<FoxyEnumPicker<int>>(
         _enumPicker('条件目标'),
       );
-      expect(targetPickerBefore.options, const {0: '目标 0', 1: '目标 1'});
+      expect(_resolved(targetPickerBefore.options), {0: '目标 0', 1: '目标 1'});
 
       // Switch to referenceTemplate mode.
       viewModel.sourceModeController.init(1);
@@ -116,7 +117,7 @@ void main() {
       final targetPickerAfter = tester.widget<FoxyEnumPicker<int>>(
         _enumPicker('条件目标'),
       );
-      expect(targetPickerAfter.options, const {0: '目标 0', 1: '目标 1'});
+      expect(_resolved(targetPickerAfter.options), {0: '目标 0', 1: '目标 1'});
 
       await tester.pumpWidget(const SizedBox());
     },
@@ -137,7 +138,9 @@ void main() {
       expect(_formItem('SmartAI/GUID'), findsOneWidget);
       expect(_formItem('SmartAI 类型'), findsOneWidget);
       expect(
-        tester.widget<FoxyEnumPicker<int>>(_enumPicker('条件目标')).options,
+        _resolved(
+          tester.widget<FoxyEnumPicker<int>>(_enumPicker('条件目标')).options,
+        ),
         const {0: '目标 0', 1: '目标 1', 2: '目标 2'},
       );
 
@@ -155,7 +158,9 @@ void main() {
       expect(_formItem('SmartAI 事件'), findsOneWidget);
       expect(_formItem('SmartAI 类型'), findsOneWidget);
       expect(
-        tester.widget<FoxyEnumPicker<int>>(_enumPicker('条件目标')).options,
+        _resolved(
+          tester.widget<FoxyEnumPicker<int>>(_enumPicker('条件目标')).options,
+        ),
         const {0: '目标 0', 1: '目标 1', 2: '目标 2'},
       );
 
@@ -203,6 +208,11 @@ Future<void> _pumpConditionView(
   await tester.pumpAndSettle();
   expect(tester.takeException(), isNull);
 }
+
+Map<int, String> _resolved(Map<int, FoxyMessage> options) => {
+  for (final entry in options.entries)
+    entry.key: FoxyTexts.chinese.resolve(entry.value),
+};
 
 class _FakeConditionRepository extends ConditionRepository {
   ConditionEntity? lastStored;

@@ -68,7 +68,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
     final q = _query.trim().toLowerCase();
     if (q.isEmpty) return widget.flags;
     return widget.flags.where((flag) {
-      return context.t.definition(flag.label).toLowerCase().contains(q) ||
+      return context.t.resolve(flag.label).toLowerCase().contains(q) ||
           flag.value.toString().contains(q);
     }).toList();
   }
@@ -145,7 +145,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                   FoxyTableColumn.flex(
                     label: context.t.common.fields.name,
                     cell: (_, flag) => Text(
-                      context.t.definition(flag.label),
+                      context.t.resolve(flag.label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

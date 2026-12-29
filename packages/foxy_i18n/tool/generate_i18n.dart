@@ -76,7 +76,7 @@ GeneratedTexts generate(
       continue;
     }
     if (path.startsWith('game.')) {
-      if (params.isNotEmpty || ref != null) {
+      if (params.isNotEmpty) {
         throw FormatException('Invalid game option: $path');
       }
       continue;
@@ -229,7 +229,6 @@ GeneratedTexts generate(
   final lookupsOut = _partHeader('foxy_texts.dart');
   for (final (group, roots) in [
     ('_metadata', {'metadata', 'filters', 'uiDefaults'}),
-    ('_definitions', {'definitions'}),
   ]) {
     lookupsOut.writeln('const $group = <String, FoxyTextId>{');
     final seen = <String>{};

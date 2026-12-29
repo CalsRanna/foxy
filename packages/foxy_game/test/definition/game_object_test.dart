@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -133,27 +134,35 @@ void main() {
       GameObjectConstants.dataFieldSpec(6, 3),
       isA<IntegerReferenceFieldSpec<GameObjectDataReference>>(),
     );
+    expect({
+      for (final e in GameObjectConstants.gameObjectTrapTypeOptions.entries)
+        e.key: FoxyTexts.chinese.resolve(e.value),
+    }, equals({0: '触发后不消失', 1: '触发后消失', 2: '炸弹（生成即施法并消失）'}));
     expect(
-      GameObjectConstants.gameObjectTrapTypeOptions,
-      equals({0: '触发后不消失', 1: '触发后消失', 2: '炸弹（生成即施法并消失）'}),
-    );
-    expect(
-      GameObjectConstants.gameObjectFlagItems
-          .firstWhere((item) => item.value == 0x00000020)
-          .label,
+      FoxyTexts.chinese.resolve(
+        GameObjectConstants.gameObjectFlagItems
+            .firstWhere((item) => item.value == 0x00000020)
+            .label,
+      ),
       '永不消失',
     );
     for (final (type, index) in [(1, 8), (2, 7), (3, 10), (10, 16), (24, 7)]) {
       expect(
         GameObjectConstants.dataFieldSpec(type, index),
         isA<IntegerEnumFieldSpec<GameObjectDataReference>>().having(
-          (spec) => spec.options,
+          (spec) => {
+            for (final e in spec.options.entries)
+              e.key: FoxyTexts.chinese.resolve(e.value),
+          },
           'options',
           equals({0: '忽略视线', 1: '检查视线'}),
         ),
       );
     }
-    expect(GameObjectConstants.dataFieldSpec(3, 12).label, '禁战中开启');
+    expect(
+      FoxyTexts.chinese.resolve(GameObjectConstants.dataFieldSpec(3, 12).label),
+      '禁战中开启',
+    );
   });
 }
 

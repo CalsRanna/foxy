@@ -118,10 +118,10 @@ class _DungeonAccessTemplateListPageState
                 .columns
                 .conditionDifficultyId,
             cell: (_, item) => Text(
-              context.t.definition(
+              context.t.resolveOr(
                 ConditionValueConfig.conditionDifficultyOptions[item
-                        .difficulty] ??
-                    item.difficulty.toString(),
+                    .difficulty],
+                item.difficulty.toString(),
               ),
             ),
           ),

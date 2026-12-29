@@ -7,6 +7,7 @@ import 'package:foxy/feature/activity_log/page/activity_log_detail.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/trend.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -56,7 +57,7 @@ void main() {
       );
       expect(
         find.text(
-          '${SpellEnums.spellAuraTypeOptions[1]}、9999 (1,9999)',
+          '${FoxyTexts.chinese.resolve(SpellEnums.spellAuraTypeOptions[1]!)}、9999 (1,9999)',
           findRichText: true,
         ),
         findsOneWidget,

@@ -37,7 +37,7 @@ void main() {
     final graph = ReferenceGraph.fromSemantics(const {
       'npc_vendor': {
         'item': ColumnSemantics.reference(
-          label: '物品',
+          label: FoxyMessage.literal('物品'),
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       },
@@ -181,7 +181,7 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'quest_template': {
             'RewardItem1': ColumnSemantics.reference(
-              label: '奖励物品 1',
+              label: FoxyMessage.literal('奖励物品 1'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -190,7 +190,7 @@ void main() {
           },
           'foxy.dbc_currency_types': {
             'ItemID': ColumnSemantics.reference(
-              label: '货币物品',
+              label: FoxyMessage.literal('货币物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -289,7 +289,7 @@ void main() {
       final graph = ReferenceGraph.fromSemantics(const {
         'quest_template': {
           'RewardItem1': ColumnSemantics.reference(
-            label: '奖励物品 1',
+            label: FoxyMessage.literal('奖励物品 1'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },
@@ -353,7 +353,7 @@ void main() {
       final graph = ReferenceGraph.fromSemantics(const {
         'quest_template': {
           'RewardItem1': ColumnSemantics.reference(
-            label: '奖励物品 1',
+            label: FoxyMessage.literal('奖励物品 1'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },
@@ -407,7 +407,7 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'game_event_seasonal_questrelation': {
             'eventEntry': ColumnSemantics.reference(
-              label: '节日事件',
+              label: FoxyMessage.literal('节日事件'),
               reference: ColumnReference(
                 table: 'game_event',
                 column: 'eventEntry',
@@ -507,14 +507,14 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'quest_template': {
             'RewardItem1': ColumnSemantics.reference(
-              label: '奖励物品 1',
+              label: FoxyMessage.literal('奖励物品 1'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
               ),
             ),
             'RequiredItemId1': ColumnSemantics.reference(
-              label: '需要物品 1',
+              label: FoxyMessage.literal('需要物品 1'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -523,7 +523,7 @@ void main() {
           },
           'creature_loot_template': {
             'Item': ColumnSemantics.reference(
-              label: '物品',
+              label: FoxyMessage.literal('物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -675,7 +675,7 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'quest_template': {
             'RewardItem1': ColumnSemantics.reference(
-              label: '奖励物品 1',
+              label: FoxyMessage.literal('奖励物品 1'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -684,7 +684,7 @@ void main() {
           },
           'npc_vendor': {
             'item': ColumnSemantics.reference(
-              label: '出售物品',
+              label: FoxyMessage.literal('出售物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -693,7 +693,7 @@ void main() {
           },
           'creature_loot_template': {
             'Item': ColumnSemantics.reference(
-              label: '掉落物品',
+              label: FoxyMessage.literal('掉落物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -702,7 +702,7 @@ void main() {
           },
           'skinning_loot_template': {
             'Item': ColumnSemantics.reference(
-              label: '剥皮物品',
+              label: FoxyMessage.literal('剥皮物品'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -853,7 +853,7 @@ void main() {
       final graph = ReferenceGraph.fromSemantics(const {
         'skinning_loot_template': {
           'Item': ColumnSemantics.reference(
-            label: '剥皮物品',
+            label: FoxyMessage.literal('剥皮物品'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },
@@ -924,7 +924,7 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'smart_scripts': {
             'action_param1': ColumnSemantics.reference(
-              label: '动作参数 1',
+              label: FoxyMessage.literal('动作参数 1'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',
@@ -1045,7 +1045,7 @@ void main() {
         final graph = ReferenceGraph.fromSemantics(const {
           'quest_template': {
             'RewardItem1': ColumnSemantics.reference(
-              label: '奖励物品 1',
+              label: FoxyMessage.literal('奖励物品 1'),
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',

@@ -9,7 +9,7 @@ part 'creature_model_info_entity.g.dart';
 class CreatureModelInfoEntity with _CreatureModelInfoEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureModelInfoDisplayId,
+    FoxyMsg.metadataCreatureModelInfoDisplayId,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )
@@ -26,7 +26,7 @@ class CreatureModelInfoEntity with _CreatureModelInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreatureModelInfoGender,
+    FoxyMsg.metadataCreatureModelInfoGender,
     values: SpellEnums.spellAreaGenderOptions,
   )
   @FoxyFullField('Gender')
@@ -34,7 +34,7 @@ class CreatureModelInfoEntity with _CreatureModelInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureModelInfoDisplayIdOtherGender,
+    FoxyMsg.metadataCreatureModelInfoDisplayIdOtherGender,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )

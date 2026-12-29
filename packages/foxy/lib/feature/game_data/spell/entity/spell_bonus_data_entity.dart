@@ -10,7 +10,7 @@ part 'spell_bonus_data_entity.g.dart';
 class SpellBonusDataEntity with _SpellBonusDataEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuSpellTitle,
+    FoxyMsg.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -19,32 +19,32 @@ class SpellBonusDataEntity with _SpellBonusDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataSpellBonusDataDirectBonus,
-    description: FoxyDefaults.metadataSpellBonusDataDirectBonusDescription,
+    FoxyMsg.metadataSpellBonusDataDirectBonus,
+    description: FoxyMsg.metadataSpellBonusDataDirectBonusDescription,
   )
   @FoxyFullField('direct_bonus')
   final double directBonus;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataSpellBonusDataDotBonus,
-    description: FoxyDefaults.metadataSpellBonusDataDotBonusDescription,
+    FoxyMsg.metadataSpellBonusDataDotBonus,
+    description: FoxyMsg.metadataSpellBonusDataDotBonusDescription,
   )
   @FoxyFullField('dot_bonus')
   final double dotBonus;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataSpellBonusDataApBonus,
-    description: FoxyDefaults.metadataSpellBonusDataApBonusDescription,
+    FoxyMsg.metadataSpellBonusDataApBonus,
+    description: FoxyMsg.metadataSpellBonusDataApBonusDescription,
   )
   @FoxyFullField('ap_bonus')
   final double apBonus;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataSpellBonusDataApDotBonus,
-    description: FoxyDefaults.metadataSpellBonusDataApDotBonusDescription,
+    FoxyMsg.metadataSpellBonusDataApDotBonus,
+    description: FoxyMsg.metadataSpellBonusDataApDotBonusDescription,
   )
   @FoxyFullField('ap_dot_bonus')
   final double apDotBonus;

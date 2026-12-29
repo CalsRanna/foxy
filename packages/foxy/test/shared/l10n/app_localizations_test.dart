@@ -39,8 +39,8 @@ void main() {
   );
   test('static option labels and refresh failures resolve at display time', () {
     final label = ItemEnums.itemStatTypeOptions[4]!;
-    expect(FoxyTexts.english.definition(label), 'Strength');
-    expect(FoxyTexts.chinese.definition(label), '力量');
+    expect(FoxyTexts.english.resolve(label), 'Strength');
+    expect(FoxyTexts.chinese.resolve(label), '力量');
     final failure = FoxyTexts.msg.errors.refreshFailed(
       FoxyExceptions.describe(const FormatException()),
     );

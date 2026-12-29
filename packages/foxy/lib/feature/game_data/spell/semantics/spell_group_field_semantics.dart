@@ -10,21 +10,20 @@ abstract final class SpellGroupFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyDefaults
+        label: FoxyMsg
             .metadataSpellGroupFieldSemanticsPositiveMembersOfTheMagicArts,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyDefaults.metadataMenuSpellTitle,
+          label: FoxyMsg.metadataMenuSpellTitle,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyDefaults
-            .metadataSpellGroupFieldSemanticsNegativeEmbeddedSubgroups,
+        label:
+            FoxyMsg.metadataSpellGroupFieldSemanticsNegativeEmbeddedSubgroups,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label:
-              FoxyDefaults.metadataSpellGroupFieldSemanticsSubTechnologyGroup,
+          label: FoxyMsg.metadataSpellGroupFieldSemanticsSubTechnologyGroup,
           reference: ColumnReference(table: 'spell_group', column: 'id'),
         ),
       ),

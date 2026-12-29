@@ -1,0 +1,7 @@
+options:
+  conditionBooleanOptionsValue0: "否"
+  conditionBooleanOptionsValue1: "是"
+  creatureGroundMovementOptionsValue1: "奔跑"
+  moveTypesValue0: "行走"
+  moveTypesValue2: "降落"
+  moveTypesValue3: "起飞"

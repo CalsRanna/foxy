@@ -101,9 +101,9 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
             label: context.t.modules.broadcastText.columns.language,
             width: 140,
             cell: (context, item) => Text(
-              context.t.definition(
-                GossipMenuOptionConstants.npcTextLanguages[item.languageId] ??
-                    item.languageId.toString(),
+              context.t.resolveOr(
+                GossipMenuOptionConstants.npcTextLanguages[item.languageId],
+                item.languageId.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

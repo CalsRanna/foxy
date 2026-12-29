@@ -1,4 +1,4 @@
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// Interpretation of ActionMenuID in PlayerGossip.cpp::OnGossipSelect.
 enum GossipActionTarget {
@@ -17,123 +17,92 @@ abstract final class GossipMenuOptionConstants {
   /// Server languages storable in npc_text.lang0..lang7.
   /// Source: AzerothCore SharedDefines.h `Language`; LANG_ADDON exceeds the
   /// tinyint range.
-  static const npcTextLanguages = <int, String>{
-    0: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue0,
-    1: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue1,
-    2: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue2,
-    3: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue3,
-    6: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue6,
-    7: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue7,
-    8: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue8,
-    9: GameDefaults.definitionsGossipMenuOptionConstantsNpcTextLanguagesValue9,
-    10: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue10,
-    11: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue11,
-    12: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue12,
-    13: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue13,
-    14: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue14,
-    33: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue33,
-    35: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue35,
-    36: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue36,
-    37: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue37,
-    38: GameDefaults
-        .definitionsGossipMenuOptionConstantsNpcTextLanguagesValue38,
+  static const npcTextLanguages = <int, FoxyMessage>{
+    0: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
+    1: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue1,
+    2: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue2,
+    3: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue3,
+    6: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue6,
+    7: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue7,
+    8: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue8,
+    9: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue9,
+    10: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue10,
+    11: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue11,
+    12: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue12,
+    13: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue13,
+    14: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue14,
+    33: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue33,
+    35: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue35,
+    36: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue36,
+    37: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue37,
+    38: FoxyMsg.gameGossipMenuOptionOptionsNpcTextLanguagesValue38,
   };
 
   /// GossipMenuOption type names (OptionType value → name)
   /// Source: AzerothCore Gossip_Option enum
   static const gossipOptionTypes = {
-    0: GameDefaults
-        .definitionsConditionErrorTypesConditionErrorTypeOptionsValue0, // None
-    1: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue1, // Gossip
-    2: GameDefaults.definitionsGossipMenuOptionConstantsGossipOptionTypesValue2, // Questgiver
-    3: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue128, // Vendor
-    4: GameDefaults
-        .definitionsCreatureFlagsNpcFlagOptionsValue8192, // Taxivendor
-    5: GameDefaults.definitionsCreatureFlagsNpcFlagOptionsValue16, // Trainer
-    6: GameDefaults.definitionsGossipMenuOptionConstantsGossipOptionTypesValue6, // Spirithealer
-    7: GameDefaults.definitionsGossipMenuOptionConstantsGossipOptionTypesValue7, // Spiritguide
-    8: GameDefaults
-        .definitionsCreatureFlagsNpcFlagOptionsValue65536, // Innkeeper
-    9: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue9, // Banker
-    10: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue10, // Petitioner
-    11: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue11, // Tabarddesigner
-    12: GameDefaults
-        .definitionsCreatureFlagsNpcFlagOptionsValue1048576, // Battlefield
-    13: GameDefaults
-        .definitionsCreatureFlagsNpcFlagOptionsValue2097152, // Auctioneer
-    14: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue14, // Stablepet
-    15: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue15, // Armorer
-    16: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue16, // Unlearntalents
-    17: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue17, // Unlearnpettalents
-    18: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue18, // LearnDualspec
-    19: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue19, // OutdoorPVP
-    20: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionTypesValue20, // DualspecInfo
+    0: FoxyMsg
+        .gameGossipMenuOptionOptionsConditionErrorTypeOptionsValue0, // None
+    1: FoxyMsg.gameGossipMenuOptionOptionsNpcFlagOptionsValue1, // Gossip
+    2: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionTypesValue2, // Questgiver
+    3: FoxyMsg.gameGossipMenuOptionOptionsNpcFlagOptionsValue128, // Vendor
+    4: FoxyMsg.gameGossipMenuOptionOptionsNpcFlagOptionsValue8192, // Taxivendor
+    5: FoxyMsg.gameGossipMenuOptionOptionsNpcFlagOptionsValue16, // Trainer
+    6: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue6, // Spirithealer
+    7: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue7, // Spiritguide
+    8: FoxyMsg.gameGossipMenuOptionOptionsNpcFlagOptionsValue65536, // Innkeeper
+    9: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionTypesValue9, // Banker
+    10: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue10, // Petitioner
+    11: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue11, // Tabarddesigner
+    12: FoxyMsg
+        .gameGossipMenuOptionOptionsNpcFlagOptionsValue1048576, // Battlefield
+    13: FoxyMsg
+        .gameGossipMenuOptionOptionsNpcFlagOptionsValue2097152, // Auctioneer
+    14: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue14, // Stablepet
+    15: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionTypesValue15, // Armorer
+    16: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue16, // Unlearntalents
+    17: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionTypesValue17, // Unlearnpettalents
+    18: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue18, // LearnDualspec
+    19: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue19, // OutdoorPVP
+    20: FoxyMsg
+        .gameGossipMenuOptionOptionsGossipOptionTypesValue20, // DualspecInfo
   };
 
   /// GossipMenuOption icon names (OptionIcon value → name)
   /// Source: AzerothCore GossipOptionIcon enum
   static const gossipOptionIcons = {
-    0: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    1: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue1, // Vendor
-    2: GameDefaults
-        .definitionsConditionTypesConditionTypeOptionsValue46, // Taxi
-    3: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue3, // Trainer
-    4: GameDefaults.definitionsGossipMenuOptionConstantsGossipOptionIconsValue4, // Interact
-    5: GameDefaults.definitionsGossipMenuOptionConstantsGossipOptionIconsValue4, // Interact
-    6: GameDefaults.definitionsGossipMenuOptionConstantsGossipOptionIconsValue6, // Money Bag
-    7: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue7, // Talk
-    8: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue8, // Tabard
-    9: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue9, // Battle
-    10: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue10, // Dot
-    11: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    12: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    13: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    16: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    17: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    18: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    19: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
-    20: GameDefaults
-        .definitionsGossipMenuOptionConstantsGossipOptionIconsValue0, // Chat
+    0: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    1: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue1, // Vendor
+    2: FoxyMsg.gameGossipMenuOptionOptionsConditionTypeOptionsValue46, // Taxi
+    3: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue3, // Trainer
+    4: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue4, // Interact
+    5: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue4, // Interact
+    6: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue6, // Money Bag
+    7: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue7, // Talk
+    8: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue8, // Tabard
+    9: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue9, // Battle
+    10: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue10, // Dot
+    11: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    12: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    13: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    16: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    17: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    18: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    19: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
+    20: FoxyMsg.gameGossipMenuOptionOptionsGossipOptionIconsValue0, // Chat
   };
 
-  static const gossipBooleanOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  static const gossipBooleanOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameGossipMenuOptionOptionsConditionBooleanOptionsValue0,
+    1: FoxyMsg.gameGossipMenuOptionOptionsConditionBooleanOptionsValue1,
   };
 }
 

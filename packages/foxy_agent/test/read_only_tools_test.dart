@@ -1,6 +1,7 @@
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_agent/src/tools/describe_references_tool.dart';
 import 'package:foxy_agent/src/tools/read_only_tools.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -156,7 +157,7 @@ void main() {
     'the same target retains distinct positive and negative joins',
     () async {
       const target = ColumnSemantics.reference(
-        label: '目标',
+        label: FoxyMessage.literal('目标'),
         reference: ColumnReference(table: 'records', column: 'id'),
       );
       final tool = DescribeReferencesTool(
@@ -168,16 +169,16 @@ void main() {
               ColumnInfo(
                 name: 'link',
                 semantics: ColumnSemantics.conditional(
-                  label: '关联',
+                  label: FoxyMessage.literal('关联'),
                   dependsOn: const ['link'],
                   branches: (_) => const [
                     ColumnSemanticBranch(
-                      label: '正值',
+                      label: FoxyMessage.literal('正值'),
                       when: [ColumnSemanticCondition.greaterThan('link', 0)],
                       semantics: target,
                     ),
                     ColumnSemanticBranch(
-                      label: '负值',
+                      label: FoxyMessage.literal('负值'),
                       when: [ColumnSemanticCondition.lessThan('link', 0)],
                       semantics: target,
                     ),
@@ -216,7 +217,7 @@ void main() {
             name: 'item',
             type: 'int',
             semantics: ColumnSemantics.reference(
-              label: '物品',
+              label: FoxyMessage.literal('物品'),
               reference: ColumnReference(table: 'foxy.items', column: 'id'),
             ),
           ),
@@ -224,7 +225,7 @@ void main() {
             name: 'many',
             type: 'int',
             semantics: ColumnSemantics.reference(
-              label: '多项',
+              label: FoxyMessage.literal('多项'),
               reference: ColumnReference(table: 'foxy.items', column: 'name'),
             ),
           ),
@@ -272,14 +273,14 @@ void main() {
               type: 'int',
               primaryKey: true,
               semantics: ColumnSemantics.conditional(
-                label: '目标 ID',
+                label: FoxyMessage.literal('目标 ID'),
                 dependsOn: const ['sourceType'],
                 branches: (_) => const [
                   ColumnSemanticBranch(
-                    label: '法术',
+                    label: FoxyMessage.literal('法术'),
                     when: [ColumnSemanticCondition.equals('sourceType', 0)],
                     semantics: ColumnSemantics.reference(
-                      label: '法术 ID',
+                      label: FoxyMessage.literal('法术 ID'),
                       reference: ColumnReference(
                         table: 'foxy.dbc_spell',
                         column: 'ID',
@@ -287,10 +288,10 @@ void main() {
                     ),
                   ),
                   ColumnSemanticBranch(
-                    label: '法术（重复目标）',
+                    label: FoxyMessage.literal('法术（重复目标）'),
                     when: [ColumnSemanticCondition.equals('sourceType', 9)],
                     semantics: ColumnSemantics.reference(
-                      label: '法术 ID',
+                      label: FoxyMessage.literal('法术 ID'),
                       reference: ColumnReference(
                         table: 'foxy.dbc_spell',
                         column: 'ID',
@@ -298,10 +299,10 @@ void main() {
                     ),
                   ),
                   ColumnSemanticBranch(
-                    label: '任务',
+                    label: FoxyMessage.literal('任务'),
                     when: [ColumnSemanticCondition.equals('sourceType', 1)],
                     semantics: ColumnSemantics.reference(
-                      label: '任务 ID',
+                      label: FoxyMessage.literal('任务 ID'),
                       reference: ColumnReference(
                         table: 'quest_template',
                         column: 'ID',
@@ -361,7 +362,7 @@ void main() {
             name: 'lootid',
             type: 'int',
             semantics: ColumnSemantics.reference(
-              label: '击杀掉落',
+              label: FoxyMessage.literal('击杀掉落'),
               reference: ColumnReference(
                 table: 'creature_loot_template',
                 column: 'entry',
@@ -414,14 +415,14 @@ void main() {
               name: 'Item',
               type: 'int',
               semantics: ColumnSemantics.conditional(
-                label: '掉落物品或引用槽位',
+                label: FoxyMessage.literal('掉落物品或引用槽位'),
                 dependsOn: const ['Reference'],
                 branches: (deps) => [
                   ColumnSemanticBranch(
-                    label: '直接掉落',
+                    label: FoxyMessage.literal('直接掉落'),
                     when: [ColumnSemanticCondition.equals(deps.single, 0)],
                     semantics: const ColumnSemantics.reference(
-                      label: '物品',
+                      label: FoxyMessage.literal('物品'),
                       reference: ColumnReference(
                         table: 'item_template',
                         column: 'entry',
@@ -429,9 +430,11 @@ void main() {
                     ),
                   ),
                   ColumnSemanticBranch(
-                    label: '引用槽位',
+                    label: FoxyMessage.literal('引用槽位'),
                     when: [ColumnSemanticCondition.greaterThan(deps.single, 0)],
-                    semantics: const ColumnSemantics.number(label: '槽位标识'),
+                    semantics: const ColumnSemantics.number(
+                      label: FoxyMessage.literal('槽位标识'),
+                    ),
                   ),
                 ],
               ),
@@ -494,8 +497,8 @@ void main() {
               label: '攻击速度',
               type: 'int',
               semantics: ColumnSemantics.number(
-                label: '攻击速度',
-                description: '单位毫秒，2000 表示 2.0 秒。',
+                label: FoxyMessage.literal('攻击速度'),
+                description: FoxyMessage.literal('单位毫秒，2000 表示 2.0 秒。'),
               ),
             ),
             ColumnInfo(
@@ -503,8 +506,8 @@ void main() {
               label: '脚本名',
               type: 'varchar',
               semantics: ColumnSemantics.text(
-                label: '脚本名',
-                description: '绑定服务端 C++ 脚本名称。',
+                label: FoxyMessage.literal('脚本名'),
+                description: FoxyMessage.literal('绑定服务端 C++ 脚本名称。'),
               ),
             ),
           ],
@@ -546,8 +549,11 @@ const _catalog = TableCatalog([
         label: '生物类型',
         type: 'int',
         semantics: ColumnSemantics.enumValues(
-          label: '生物类型',
-          values: {1: '野兽', 4: '元素生物'},
+          label: FoxyMessage.literal('生物类型'),
+          values: {
+            1: FoxyMessage.literal('野兽'),
+            4: FoxyMessage.literal('元素生物'),
+          },
         ),
       ),
       ColumnInfo(
@@ -555,10 +561,10 @@ const _catalog = TableCatalog([
         label: '单位标志',
         type: 'int',
         semantics: ColumnSemantics.flags(
-          label: '单位标志',
+          label: FoxyMessage.literal('单位标志'),
           flags: [
-            ColumnFlag(value: 1, label: '不可攻击'),
-            ColumnFlag(value: 64, label: '不可选择'),
+            ColumnFlag(value: 1, label: FoxyMessage.literal('不可攻击')),
+            ColumnFlag(value: 64, label: FoxyMessage.literal('不可选择')),
           ],
         ),
       ),

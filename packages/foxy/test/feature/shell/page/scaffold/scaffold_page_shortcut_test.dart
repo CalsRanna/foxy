@@ -180,7 +180,7 @@ void main() {
     final graph = ReferenceGraph.fromSemantics(const {
       'npc_vendor': {
         'item': ColumnSemantics.reference(
-          label: '物品',
+          label: FoxyMessage.literal('物品'),
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       },
@@ -874,7 +874,7 @@ void main() {
         ReferenceGraph.fromSemantics({
           'spell_group': {
             'spell_id': const ColumnSemantics.reference(
-              label: '子法术组',
+              label: FoxyMessage.literal('子法术组'),
               reference: ColumnReference(table: 'spell_group', column: 'id'),
             ),
           },
@@ -909,7 +909,7 @@ void main() {
       final graph = ReferenceGraph.fromSemantics(const {
         'npc_vendor': {
           'item': ColumnSemantics.reference(
-            label: '物品',
+            label: FoxyMessage.literal('物品'),
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         },

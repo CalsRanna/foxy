@@ -289,7 +289,7 @@ class GameObjectTemplateView extends StatelessWidget {
         placeholder: column,
       ),
       IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
-        title: context.t.fieldDefinition(spec.label),
+        title: context.t.resolveField(spec.label),
         controller: controllers.enumController,
         options: options,
         placeholder: column,
@@ -297,7 +297,7 @@ class GameObjectTemplateView extends StatelessWidget {
       IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
         controller: controllers.flagController,
         flags: flags,
-        title: context.t.fieldDefinition(spec.label),
+        title: context.t.resolveField(spec.label),
         placeholder: column,
       ),
       IntegerReferenceFieldSpec(:final reference) => switch (reference) {
@@ -396,7 +396,7 @@ class GameObjectTemplateView extends StatelessWidget {
       index,
     );
     return FoxyFormItem(
-      label: context.t.fieldDefinition(spec.label),
+      label: context.t.resolveField(spec.label),
       child: _dataEditor(context, spec, controllers, index),
     );
   }

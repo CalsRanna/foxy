@@ -1,0 +1,4 @@
+options:
+  skillAcquireMethodOptionsValue0: "普通学习"
+  skillAcquireMethodOptionsValue1: "随技能等级习得"
+  skillAcquireMethodOptionsValue2: "习得技能时自动学会"

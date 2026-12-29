@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -14,8 +15,10 @@ void main() {
     });
     expect(SmartScriptConstants.eventTypesForSource(2).keys.toSet(), {46, 61});
     expect(
-      SmartScriptConstants.eventTypesForSource(1),
-      containsPair(70, contains('GO_STATE_CHANGED')),
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.eventTypesForSource(1)[70]!,
+      ),
+      contains('GO_STATE_CHANGED'),
     );
     expect(SmartScriptConstants.eventTypesForSource(1), isNot(contains(4)));
     expect(
@@ -89,8 +92,18 @@ void main() {
       referenceOf(SmartScriptConstants.targetParameterConfig(201).param1),
       SmartParameterReference.spell,
     );
-    expect(SmartScriptConstants.eventParameterConfig(4).param1.label, '未使用');
-    expect(SmartScriptConstants.targetParameterConfig(8).param1.label, '未使用');
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.eventParameterConfig(4).param1.label,
+      ),
+      '未使用',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.targetParameterConfig(8).param1.label,
+      ),
+      '未使用',
+    );
     expect(
       SmartScriptConstants.actionParameterConfig(53).param2,
       isA<IntegerNumberFieldSpec<SmartParameterReference>>(),
@@ -103,11 +116,19 @@ void main() {
       referenceOf(SmartScriptConstants.eventParameterConfig(108).param2),
       SmartParameterReference.waypointPath,
     );
-    expect(SmartScriptConstants.actionParameterConfig(38).param1.label, '未使用');
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.actionParameterConfig(38).param1.label,
+      ),
+      '未使用',
+    );
     expect(
       SmartScriptConstants.actionParameterConfig(29).param6,
       isA<IntegerEnumFieldSpec<SmartParameterReference>>().having(
-        (spec) => spec.options,
+        (spec) => {
+          for (final e in spec.options.entries)
+            e.key: FoxyTexts.chinese.resolve(e.value),
+        },
         'options',
         equals({0: '必须存活', 1: '允许死亡'}),
       ),
@@ -124,11 +145,23 @@ void main() {
         equals({0, 1, 2}),
       ),
     );
-    expect(SmartScriptConstants.eventParameterConfig(74).param1.label, '最小值');
-    expect(SmartScriptConstants.eventParameterConfig(110).param6.label, '反向');
     expect(
-      SmartScriptConstants.eventParameterConfig(32).param5.label,
-      '生命百分比阈值',
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.eventParameterConfig(74).param1.label,
+      ),
+      '最小值',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.eventParameterConfig(110).param6.label,
+      ),
+      '反向',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.eventParameterConfig(32).param5.label,
+      ),
+      '生命值阈值',
     );
     expect(
       SmartScriptConstants.actionParameterConfig(18, param2: 0).param1,
@@ -147,19 +180,36 @@ void main() {
       ),
     );
     expect(
-      SmartScriptConstants.actionParameterConfig(132).param2.label,
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.actionParameterConfig(132).param2.label,
+      ),
       '删除重生计时',
     );
-    expect(SmartScriptConstants.actionParameterConfig(132).param3.label, '未使用');
     expect(
-      SmartScriptConstants.actionParameterConfig(86).param3.label,
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.actionParameterConfig(132).param3.label,
+      ),
+      '未使用',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.actionParameterConfig(86).param3.label,
+      ),
       '施法目标类型',
     );
-    expect(SmartScriptConstants.targetParameterConfig(29).param1.label, '座位编号');
+    expect(
+      FoxyTexts.chinese.resolve(
+        SmartScriptConstants.targetParameterConfig(29).param1.label,
+      ),
+      '座位编号',
+    );
     expect(
       SmartScriptConstants.targetParameterConfig(207).param1,
       isA<IntegerEnumFieldSpec<SmartParameterReference>>().having(
-        (spec) => spec.options,
+        (spec) => {
+          for (final e in spec.options.entries)
+            e.key: FoxyTexts.chinese.resolve(e.value),
+        },
         'options',
         equals({1: '生物', 2: '游戏对象'}),
       ),

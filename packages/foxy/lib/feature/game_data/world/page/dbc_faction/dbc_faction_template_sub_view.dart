@@ -138,7 +138,7 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
     if (mask == 0) return '-';
     final labels = [
       for (final item in options)
-        if ((mask & item.value) != 0) context.t.definition(item.label),
+        if ((mask & item.value) != 0) context.t.resolve(item.label),
     ];
     return labels.isEmpty
         ? mask.toString()

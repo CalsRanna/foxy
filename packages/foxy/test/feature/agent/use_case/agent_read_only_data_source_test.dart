@@ -3,6 +3,7 @@ import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 
@@ -323,15 +324,18 @@ void main() {
       worldDatabase: 'acore_world',
       semantics: const {
         'creature_template': {
-          'type': ColumnSemantics.enumValues(label: '生物类型', values: {1: '野兽'}),
+          'type': ColumnSemantics.enumValues(
+            label: FoxyMessage.literal('生物类型'),
+            values: {1: FoxyMessage.literal('野兽')},
+          ),
         },
       },
     );
 
     final column = catalog.find('creature_template')!.findColumn('type')!;
     expect(column.semantics, isNotNull);
-    expect(column.semantics!.label, '生物类型');
-    expect(column.semantics!.values[1], '野兽');
+    expect(FoxyTexts.chinese.resolve(column.semantics!.label), '生物类型');
+    expect(FoxyTexts.chinese.resolve(column.semantics!.values[1]!), '野兽');
   });
 
   group('conditional field meanings', () {

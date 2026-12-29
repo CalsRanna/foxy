@@ -36,8 +36,7 @@ extension type ModulesTerms<R>._(Object _) {
 class FoxyTexts {
   CommonTerms<String> get common => CommonTerms._(this);
   ModulesTerms<String> get modules => ModulesTerms._(this);
-  String definition(String label) => label;
-  String fieldDefinition(String label) => label;
+  String resolveField(String label) => label;
   String metadata(String label) => label;
 }
 class BuildContext {
@@ -68,27 +67,6 @@ Object build() => [
       lint(
         source.indexOf("label: 'VeryLongFieldLabel'"),
         "label: 'VeryLongFieldLabel'".length,
-      ),
-    ]);
-  }
-
-  void test_definitionOrMetadataLookup_reports() async {
-    const source =
-        '$_stubs\n'
-        r'''
-Object build(BuildContext context) => [
-  FoxyFormItem(label: context.t.definition('foo')),
-  FoxyFormItem(label: context.t.metadata('bar')),
-];
-''';
-    await assertDiagnostics(source, [
-      lint(
-        source.indexOf("label: context.t.definition('foo')"),
-        "label: context.t.definition('foo')".length,
-      ),
-      lint(
-        source.indexOf("label: context.t.metadata('bar')"),
-        "label: context.t.metadata('bar')".length,
       ),
     ]);
   }
@@ -142,20 +120,36 @@ Object build(BuildContext context) => [
     ]);
   }
 
+  void test_resolveOrMetadataLookup_reports() async {
+    const source =
+        '$_stubs\n'
+        r'''
+Object build(BuildContext context) => [
+  FoxyFormItem(label: context.t.metadata('bar')),
+];
+''';
+    await assertDiagnostics(source, [
+      lint(
+        source.indexOf("label: context.t.metadata('bar')"),
+        "label: context.t.metadata('bar')".length,
+      ),
+    ]);
+  }
+
   void test_validFieldsAndShortAscii_doesNotReport() async {
     await assertNoDiagnostics(
       '$_stubs\n'
       r'''
 Object _row(String label) => FoxyFormItem(label: label);
 String _pick(BuildContext context, bool flag) =>
-    flag ? context.t.modules.sample.fields.name : context.t.fieldDefinition('x');
+    flag ? context.t.modules.sample.fields.name : context.t.resolveField('x');
 Object build(BuildContext context, bool flag) {
   final fields = context.t.modules.sample.fields;
   return [
     FoxyFormItem(label: context.t.modules.sample.fields.name),
     FoxyFormItem(label: fields.name),
     FoxyFormItem(label: fields.slot('1')),
-    FoxyFormItem(label: context.t.fieldDefinition('foo')),
+    FoxyFormItem(label: context.t.resolveField('foo')),
     const FoxyFormItem(label: 'Base URL'),
     const FoxyFormItem(label: 'POI X'),
     _row(context.t.modules.sample.fields.name),

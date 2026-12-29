@@ -2,22 +2,20 @@
 //
 // Source: AzerothCore `WaypointMgr.h`.
 
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class WaypointConstants {
   /// Movement types for `waypoint_data.move_type`.
-  static const moveTypes = <int, String>{
-    0: GameDefaults.definitionsWaypointConstantsMoveTypesValue0,
-    1: GameDefaults.definitionsCreatureEnumsCreatureGroundMovementOptionsValue1,
-    2: GameDefaults.definitionsWaypointConstantsMoveTypesValue2,
-    3: GameDefaults.definitionsWaypointConstantsMoveTypesValue3,
+  static const moveTypes = <int, FoxyMessage>{
+    0: FoxyMsg.gameWaypointOptionsMoveTypesValue0,
+    1: FoxyMsg.gameWaypointOptionsCreatureGroundMovementOptionsValue1,
+    2: FoxyMsg.gameWaypointOptionsMoveTypesValue2,
+    3: FoxyMsg.gameWaypointOptionsMoveTypesValue3,
   };
 
   /// Smooth transition toggle for `waypoint_data.smoothTransition`.
-  static const smoothTransitionOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  static const smoothTransitionOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameWaypointOptionsConditionBooleanOptionsValue0,
+    1: FoxyMsg.gameWaypointOptionsConditionBooleanOptionsValue1,
   };
 }

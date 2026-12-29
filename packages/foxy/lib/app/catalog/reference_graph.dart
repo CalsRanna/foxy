@@ -1,5 +1,6 @@
 import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 export 'package:foxy_agent/foxy_agent.dart' show ReferenceMatchMode;
 
@@ -125,7 +126,7 @@ final class ReferenceGraph {
             ReferenceEdge(
               sourceTable: sourceTable,
               sourceColumn: sourceColumn,
-              fieldLabel: columnSemantics.label,
+              fieldLabel: FoxyTexts.chinese.resolve(columnSemantics.label),
               targetTable: reference.table,
               targetColumn: reference.column,
               matchMode: overrideMode ?? reference.matchMode,
@@ -142,9 +143,12 @@ final class ReferenceGraph {
               continue;
             }
             final reference = branchSemantics.reference!;
-            final label = branchSemantics.label.isNotEmpty
-                ? branchSemantics.label
-                : columnSemantics.label;
+            final resolvedBranchLabel = FoxyTexts.chinese.resolve(
+              branchSemantics.label,
+            );
+            final label = resolvedBranchLabel.isNotEmpty
+                ? resolvedBranchLabel
+                : FoxyTexts.chinese.resolve(columnSemantics.label);
             final matchMode =
                 overrideMode ??
                 reference.matchModeFor(sourceColumn, branch.when);
@@ -156,7 +160,7 @@ final class ReferenceGraph {
                 targetTable: reference.table,
                 targetColumn: reference.column,
                 conditions: branch.when,
-                branchLabel: branch.label,
+                branchLabel: FoxyTexts.chinese.resolve(branch.label),
                 matchMode: matchMode,
               ),
             );

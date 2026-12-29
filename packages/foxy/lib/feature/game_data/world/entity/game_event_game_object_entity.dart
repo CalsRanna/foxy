@@ -12,18 +12,17 @@ part 'game_event_game_object_entity.g.dart';
 class GameEventGameObjectEntity with _GameEventGameObjectEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuGameEventTitle,
+    FoxyMsg.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
-    negativeMeaning:
-        FoxyDefaults.metadataGameEventCreatureEventEntryNegativeMeaning,
+    negativeMeaning: FoxyMsg.metadataGameEventCreatureEventEntryNegativeMeaning,
   )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuGameObjectTitle,
+    FoxyMsg.metadataMenuGameObjectTitle,
     table: 'gameobject',
     column: 'guid',
   )

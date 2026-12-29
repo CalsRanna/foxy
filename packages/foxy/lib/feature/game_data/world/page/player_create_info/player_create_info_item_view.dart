@@ -93,12 +93,12 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         FoxyTableColumn.fixed(
           label: context.t.modules.playerCreateInfo.columns.race,
           width: 120,
-          cell: (_, item) => Text(context.t.definition(item.raceLabel)),
+          cell: (_, item) => Text(context.t.resolve(item.raceLabel)),
         ),
         FoxyTableColumn.fixed(
           label: context.t.modules.playerCreateInfo.columns.labelClass,
           width: 120,
-          cell: (_, item) => Text(context.t.definition(item.classLabel)),
+          cell: (_, item) => Text(context.t.resolve(item.classLabel)),
         ),
         FoxyTableColumn.fixed(
           label: context.t.modules.playerCreateInfo.columns.itemId,

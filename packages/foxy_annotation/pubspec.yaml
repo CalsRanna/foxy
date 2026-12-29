@@ -10,6 +10,8 @@ resolution: workspace
 dependencies:
   foxy_game:
     path: ../foxy_game
+  foxy_i18n:
+    path: ../foxy_i18n
   meta: ^1.17.0
 
 dev_dependencies:

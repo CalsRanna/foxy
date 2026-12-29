@@ -9,7 +9,7 @@ part 'creature_addon_entity.g.dart';
 class CreatureAddonEntity with _CreatureAddonEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuCreatureTitle,
+    FoxyMsg.metadataMenuCreatureTitle,
     table: 'creature',
     column: 'guid',
   )
@@ -18,7 +18,7 @@ class CreatureAddonEntity with _CreatureAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureAddonPathId,
+    FoxyMsg.metadataCreatureAddonPathId,
     table: 'waypoint_data',
     column: 'id',
   )
@@ -27,7 +27,7 @@ class CreatureAddonEntity with _CreatureAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureAddonMount,
+    FoxyMsg.metadataCreatureAddonMount,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )
@@ -42,7 +42,7 @@ class CreatureAddonEntity with _CreatureAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureAddonEmote,
+    FoxyMsg.metadataCreatureAddonEmote,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -50,7 +50,7 @@ class CreatureAddonEntity with _CreatureAddonEntityMixin {
   final int emote;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreatureAddonVisibilityDistanceType,
+    FoxyMsg.metadataCreatureAddonVisibilityDistanceType,
     values: CreatureEnums.visibilityDistanceTypeOptions,
   )
   @FoxyFullField('visibilityDistanceType')

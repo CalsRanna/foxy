@@ -12,7 +12,7 @@ part 'game_event_npc_vendor_entity.g.dart';
 class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataMenuGameEventTitle,
+    FoxyMsg.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
   )
@@ -21,7 +21,7 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGameEventNpcVendorGuid,
+    FoxyMsg.metadataGameEventNpcVendorGuid,
     table: 'creature',
     column: 'guid',
   )
@@ -34,7 +34,7 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureQuestItemItemId,
+    FoxyMsg.metadataCreatureQuestItemItemId,
     table: 'item_template',
     column: 'entry',
   )
@@ -51,7 +51,7 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcVendorExtendedCost,
+    FoxyMsg.metadataNpcVendorExtendedCost,
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

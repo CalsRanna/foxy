@@ -13,6 +13,7 @@ import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class ItemTemplateView extends StatelessWidget {
@@ -21,7 +22,7 @@ class ItemTemplateView extends StatelessWidget {
   const ItemTemplateView({super.key, required this.viewModel});
 
   // Get subclass options based on selected class
-  Map<int, String> get _currentSubclassOptions =>
+  Map<int, FoxyMessage> get _currentSubclassOptions =>
       ItemConstants.itemSubclassOptions(
         viewModel.classNameController.collect(),
       );
@@ -63,7 +64,7 @@ class ItemTemplateView extends StatelessWidget {
       child: FoxyEnumPicker<int>(
         title: fields.quality,
         controller: viewModel.qualityController,
-        options: context.t.game.item.quality,
+        options: ItemEnums.itemQualityOptions,
         placeholder: 'Quality',
       ),
     );

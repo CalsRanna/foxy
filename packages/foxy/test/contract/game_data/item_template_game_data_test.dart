@@ -14,6 +14,7 @@ import 'package:foxy/feature/game_data/loot/repository/prospecting_loot_template
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test(
@@ -25,14 +26,14 @@ void main() {
         columns['InventoryType']!.values,
         ItemEnums.itemInventoryTypeOptions,
       );
-      expect(columns['ammo_type']!.label, '弹药类型');
+      expect(FoxyTexts.chinese.resolve(columns['ammo_type']!.label), '弹药类型');
       expect(columns['ammo_type']!.values, ItemEnums.itemAmmoTypeOptions);
-      expect(columns['PageMaterial']!.label, '页面材质');
+      expect(FoxyTexts.chinese.resolve(columns['PageMaterial']!.label), '页面材质');
       expect(
         columns['PageMaterial']!.values,
         ItemEnums.itemPageMaterialOptions,
       );
-      expect(columns['flagsCustom']!.label, '自定义标志');
+      expect(FoxyTexts.chinese.resolve(columns['flagsCustom']!.label), '自定义标志');
       expect(
         [
           for (final flag in columns['flagsCustom']!.flags)

@@ -58,33 +58,33 @@ void main() {
         const customResolver = FoxyFieldHelpResolver(
           semantics: {
             'sample': {
-              'bare': ColumnSemantics.number(label: '纯数字'),
+              'bare': ColumnSemantics.number(label: FoxyMessage.literal('纯数字')),
               'delay': ColumnSemantics.number(
-                label: '攻击速度',
-                specialValues: {0: '不可挥动'},
-                description: '单位毫秒，2000 表示 2.0 秒。',
+                label: FoxyMessage.literal('攻击速度'),
+                specialValues: {0: FoxyMessage.literal('不可挥动')},
+                description: FoxyMessage.literal('单位毫秒，2000 表示 2.0 秒。'),
               ),
               'script': ColumnSemantics.text(
-                label: '脚本名',
-                description: '绑定服务端 C++ 脚本名称。',
+                label: FoxyMessage.literal('脚本名'),
+                description: FoxyMessage.literal('绑定服务端 C++ 脚本名称。'),
               ),
               'quality': ColumnSemantics.enumValues(
-                label: '品质',
-                values: {0: '粗糙'},
-                description: '决定物品名称颜色与分解规则。',
+                label: FoxyMessage.literal('品质'),
+                values: {0: FoxyMessage.literal('粗糙')},
+                description: FoxyMessage.literal('决定物品名称颜色与分解规则。'),
               ),
               'flags': ColumnSemantics.flags(
-                label: '标志',
-                flags: [ColumnFlag(value: 1, label: '唯一')],
-                description: '按位叠加控制物品特殊行为。',
+                label: FoxyMessage.literal('标志'),
+                flags: [ColumnFlag(value: 1, label: FoxyMessage.literal('唯一'))],
+                description: FoxyMessage.literal('按位叠加控制物品特殊行为。'),
               ),
               'disenchant': ColumnSemantics.reference(
-                label: '分解掉落',
+                label: FoxyMessage.literal('分解掉落'),
                 reference: ColumnReference(
                   table: 'disenchant_loot_template',
                   column: 'Entry',
                 ),
-                description: '需同时设置分解所需附魔技能才会生效。',
+                description: FoxyMessage.literal('需同时设置分解所需附魔技能才会生效。'),
               ),
             },
           },

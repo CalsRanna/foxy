@@ -10,7 +10,7 @@ part 'instance_template_entity.g.dart';
 class InstanceTemplateEntity with _InstanceTemplateEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataDungeonAccessTemplateMapId,
+    FoxyMsg.metadataDungeonAccessTemplateMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -19,7 +19,7 @@ class InstanceTemplateEntity with _InstanceTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataInstanceTemplateParent,
+    FoxyMsg.metadataInstanceTemplateParent,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -32,7 +32,7 @@ class InstanceTemplateEntity with _InstanceTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataInstanceTemplateAllowMount,
+    FoxyMsg.metadataInstanceTemplateAllowMount,
     values: CreatureEnums.booleanOptions,
   )
   @FoxyFullField('allowMount')

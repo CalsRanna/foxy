@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 /// Mirrors `FoxyFormItem._labelWidth` so dynamic `IntegerFieldSpec.label`
@@ -62,12 +63,16 @@ void main() {
   });
 }
 
-void _expectValidLabelWidth(String label, String context) {
-  expect(
-    _labelWidth(label),
-    lessThanOrEqualTo(12),
-    reason: '$context label "$label" exceeds FoxyFormItem width limit (12)',
-  );
+void _expectValidLabelWidth(FoxyFieldLabel field, String context) {
+  for (final texts in [FoxyTexts.chinese, FoxyTexts.english]) {
+    final label = texts.resolveField(field);
+    expect(
+      _labelWidth(label),
+      lessThanOrEqualTo(12),
+      reason:
+          '$context [${texts.locale}] label "$label" exceeds FoxyFormItem width limit (12)',
+    );
+  }
 }
 
 bool _isWhitespace(int rune) {

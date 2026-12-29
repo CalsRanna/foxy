@@ -12,7 +12,7 @@ class CreatureTemplateResistanceEntity
     with _CreatureTemplateResistanceEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+    FoxyMsg.metadataCreatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -21,7 +21,7 @@ class CreatureTemplateResistanceEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreatureTemplateResistanceSchool,
+    FoxyMsg.metadataCreatureTemplateResistanceSchool,
     values: CreatureEnums.resistanceSchoolOptions,
   )
   @FoxyFullField('School', key: true)

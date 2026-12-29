@@ -124,7 +124,6 @@ conditionFieldSemantics:
   conditionSourceTypeSpellImplicitTarget: "Implicit spell target"
   conditionSourceTypeVehicleSpell: "Vehicle spell"
   droppedFromSource: "Source loot item"
-  idTemplateId: "ID Template ID"
   noObjectEntriesRestrictedNoList: "Any entry, no table join required"
   quoteConditionTemplate: "Quote Condition Template"
   salesFromSources: "Source vendor item"

@@ -147,9 +147,9 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
             label: context.t.modules.waypointData.columns.movement,
             width: 120,
             cell: (context, item) => Text(
-              context.t.definition(
-                WaypointConstants.moveTypes[item.moveType] ??
-                    '${item.moveType}',
+              context.t.resolveOr(
+                WaypointConstants.moveTypes[item.moveType],
+                '${item.moveType}',
               ),
             ),
           ),

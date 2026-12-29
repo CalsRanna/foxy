@@ -70,9 +70,9 @@ class DialogueEntityPickerDelegates {
             width: 140,
             cell: (BriefBroadcastTextEntity t) => Builder(
               builder: (context) => Text(
-                context.t.definition(
-                  GossipMenuOptionConstants.npcTextLanguages[t.languageId] ??
-                      t.languageId.toString(),
+                context.t.resolveOr(
+                  GossipMenuOptionConstants.npcTextLanguages[t.languageId],
+                  t.languageId.toString(),
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

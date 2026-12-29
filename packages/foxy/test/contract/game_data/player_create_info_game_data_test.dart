@@ -1,18 +1,28 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/player_create_info_skill_entity.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('Race and class IDs map to labels and unknown values fall back', () {
     expect(
-      const BriefPlayerCreateInfoEntity(race: 1, class_: 2).raceLabel,
+      FoxyTexts.chinese.resolve(
+        const BriefPlayerCreateInfoEntity(race: 1, class_: 2).raceLabel,
+      ),
       '人类',
     );
     expect(
-      const BriefPlayerCreateInfoEntity(race: 1, class_: 2).classLabel,
+      FoxyTexts.chinese.resolve(
+        const BriefPlayerCreateInfoEntity(race: 1, class_: 2).classLabel,
+      ),
       '圣骑士',
     );
-    expect(const BriefPlayerCreateInfoEntity(race: 99).raceLabel, '99');
+    expect(
+      FoxyTexts.chinese.resolve(
+        const BriefPlayerCreateInfoEntity(race: 99).raceLabel,
+      ),
+      '99',
+    );
   });
 
   test(

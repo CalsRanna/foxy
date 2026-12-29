@@ -110,7 +110,7 @@ class _SpellItemEnchantmentListPageState
           FoxyTableColumn.fixed(
             label: context.t.modules.spellItemEnchantment.columns.effects,
             width: 120,
-            cell: (_, item) => Text(context.t.definition(item.effect0Label)),
+            cell: (_, item) => Text(context.t.resolve(item.effect0Label)),
           ),
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.key),

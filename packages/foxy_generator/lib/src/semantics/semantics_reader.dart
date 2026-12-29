@@ -16,30 +16,47 @@ const _meaningChecker = TypeChecker.fromUrl(
   'package:foxy_annotation/src/semantic_annotations.dart#FoxyFieldMeaning',
 );
 
-List<({int value, String label})>? _flagMeanings(DartObject? object) {
+List<({int value, MessageRef label})>? _flagMeanings(DartObject? object) {
   final list = object?.toListValue();
   if (list == null || list.isEmpty) return null;
-  final result = <({int value, String label})>[];
+  final result = <({int value, MessageRef label})>[];
   for (final item in list) {
     final value = item.getField('value')?.toIntValue();
-    final label = item.getField('label')?.toStringValue();
+    final label = _readMessage(item.getField('label'));
     if (value == null || label == null) return null;
     result.add((value: value, label: label));
   }
   return result;
 }
 
-Map<int, String>? _intStringMap(DartObject? object) {
+Map<int, MessageRef>? _intMessageMap(DartObject? object) {
   final map = object?.toMapValue();
   if (map == null) return null;
-  final result = <int, String>{};
+  final result = <int, MessageRef>{};
   for (final entry in map.entries) {
     final key = entry.key?.toIntValue();
-    final value = entry.value?.toStringValue();
+    final value = _readMessage(entry.value);
     if (key == null || value == null) return null;
     result[key] = value;
   }
   return result;
+}
+
+MessageRef? _readMessage(DartObject? object) {
+  if (object == null || object.isNull) return null;
+  final idObj = object.getField('id');
+  if (idObj != null && !idObj.isNull) {
+    final name =
+        idObj.variable?.name ?? idObj.getField('_name')?.toStringValue();
+    if (name != null && name.isNotEmpty) return MessageRef.id(name);
+  }
+  final literal = object.getField('literal')?.toStringValue();
+  if (literal != null) {
+    final trimmed = literal.trim();
+    if (trimmed.isEmpty) return null;
+    return MessageRef.literal(literal);
+  }
+  return null;
 }
 
 /// Collects physical column meanings directly from annotated entities.
@@ -106,18 +123,19 @@ final class SemanticsReader {
   }
 
   ColumnMeaning _readMeaning(DartObject annotation, FieldElement field) {
-    final label = annotation.getField('label')?.toStringValue() ?? '';
-    if (label.isEmpty) {
+    final label = _readMessage(annotation.getField('label'));
+    if (label == null) {
       throw InvalidGenerationSourceError(
-        '@FoxyFieldMeaning on $field declares an empty label.',
-        todo: 'Fix: pass a human-readable label.',
+        '@FoxyFieldMeaning on $field declares an empty or invalid label.',
+        todo: 'Fix: pass a FoxyMessage label.',
         element: field,
       );
     }
-    final rawDescription = annotation.getField('description')?.toStringValue();
-    final description = rawDescription?.trim();
+    final rawDescription = annotation.getField('description');
+    final description = _readMessage(rawDescription);
     if (rawDescription != null &&
-        (description == null || description.isEmpty)) {
+        !rawDescription.isNull &&
+        description == null) {
       throw InvalidGenerationSourceError(
         '@FoxyFieldMeaning on $field has an empty description.',
         todo: 'Fix: provide a non-empty description or omit description.',
@@ -193,17 +211,17 @@ final class SemanticsReader {
     }
     final specialValues = annotation.getField('specialValues');
     if (specialValues?.toMapValue() != null) {
-      final options = _intStringMap(specialValues);
+      final options = _intMessageMap(specialValues);
       if (options == null) {
         throw InvalidGenerationSourceError(
-          '@FoxyFieldMeaning.number requires an int field and int→String special values.',
+          '@FoxyFieldMeaning.number requires an int field and int→FoxyMessage special values.',
           element: field,
         );
       }
       if (options.isNotEmpty) {
         if (!field.type.isDartCoreInt) {
           throw InvalidGenerationSourceError(
-            '@FoxyFieldMeaning.number requires an int field and int→String special values.',
+            '@FoxyFieldMeaning.number requires an int field and int→FoxyMessage special values.',
             element: field,
           );
         }
@@ -225,11 +243,11 @@ final class SemanticsReader {
     }
     final values = annotation.getField('values');
     if (values?.toMapValue()?.isNotEmpty ?? false) {
-      final options = _intStringMap(values);
+      final options = _intMessageMap(values);
       if (options == null) {
         throw InvalidGenerationSourceError(
-          '@FoxyFieldMeaning on $field has a non int→String values map.',
-          todo: 'Fix: use Map<int, String> for enum values.',
+          '@FoxyFieldMeaning on $field has a non int→FoxyMessage values map.',
+          todo: 'Fix: use Map<int, FoxyMessage> for enum values.',
           element: field,
         );
       }
@@ -269,11 +287,11 @@ final class SemanticsReader {
         referenceColumn != null &&
         referenceTable.isNotEmpty &&
         referenceColumn.isNotEmpty) {
-      final negativeMeaning = annotation
-          .getField('negativeMeaning')
-          ?.toStringValue()
-          ?.trim();
-      if (negativeMeaning != null && negativeMeaning.isEmpty) {
+      final rawNegative = annotation.getField('negativeMeaning');
+      final negativeMeaning = _readMessage(rawNegative);
+      if (rawNegative != null &&
+          !rawNegative.isNull &&
+          negativeMeaning == null) {
         throw InvalidGenerationSourceError(
           '@FoxyFieldMeaning on $field has empty negativeMeaning.',
           todo: 'Fix: describe negative IDs or omit negativeMeaning.',

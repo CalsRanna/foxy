@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   final spell = GameDataFieldSemantics.values['foxy.dbc_spell']!;
@@ -71,9 +72,9 @@ void main() {
       final left = 'Lt_operandType$i';
       final right = 'Rt_operandType$i';
       final value = fields['Rt_operand$i']!;
-      expect(fields[left]!.values[4], '蓝色');
+      expect(fields[left]!.valueLabel(4), '蓝色');
       expect(_resolve(fields['Operator$i']!, {left: 1}).values.keys, [2, 3, 5]);
-      expect(_resolve(fields[right]!, {left: 1}).values[0], '固定数量');
+      expect(_resolve(fields[right]!, {left: 1}).valueLabel(0), '固定数量');
       expect(
         _resolve(value, {left: 0, right: 0}).kind,
         ColumnSemanticKind.unused,
@@ -98,7 +99,7 @@ void main() {
       final field = fields[e.key]!;
       expect(
         field.valueLabel('1, 2,9999,bad'),
-        '${e.value[1]}、${e.value[2]}、9999、bad',
+        '${FoxyTexts.chinese.resolve(e.value[1]!)}、${FoxyTexts.chinese.resolve(e.value[2]!)}、9999、bad',
       );
       expect(field.valueLabel('9999,bad'), isNull);
     }
@@ -120,10 +121,12 @@ void main() {
     ]);
     final dispels = GameDataFieldSemantics
         .values['creature_immunities']!['DispelTypeMask']!;
-    expect(dispels.flags.where((f) => f.value & 6 != 0).map((f) => f.label), [
-      '魔法',
-      '诅咒',
-    ]);
+    expect(
+      dispels.flags
+          .where((f) => f.value & 6 != 0)
+          .map((f) => FoxyTexts.chinese.resolve(f.label)),
+      ['魔法', '诅咒'],
+    );
   });
 
   test('item spells depend on the first spell and exclude sentinel IDs', () {
@@ -175,7 +178,7 @@ void main() {
         _resolve(lock[index]!, {type: 1}).reference?.table,
         'item_template',
       );
-      expect(_resolve(lock[index]!, {type: 2}).values[3], '采矿');
+      expect(_resolve(lock[index]!, {type: 2}).valueLabel(3), '采矿');
       expect(
         _resolve(lock[index]!, {type: 3}).reference?.table,
         'foxy.dbc_spell',
@@ -266,7 +269,7 @@ void main() {
     'criteria use Type zero and leave unknown client types uninterpreted',
     () {
       final field = criteria['Asset_ID']!;
-      expect(criteria['Type']!.values[0], '击杀生物');
+      expect(criteria['Type']!.valueLabel(0), '击杀生物');
       expect(
         AchievementConstants.achievementCriteriaStoredTypes.difference(
           criteria['Type']!.values.keys.toSet(),

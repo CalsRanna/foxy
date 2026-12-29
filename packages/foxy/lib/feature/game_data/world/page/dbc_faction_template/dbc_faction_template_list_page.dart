@@ -160,7 +160,7 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
     return FlagItem.maskLabel(
       mask,
       FactionConstants.factionMasks,
-      translate: context.t.definition,
+      translate: context.t.resolve,
     );
   }
 

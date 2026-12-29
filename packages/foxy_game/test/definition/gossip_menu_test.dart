@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -32,7 +33,14 @@ void main() {
         37,
         38,
       });
-      expect(GossipMenuOptionConstants.gossipBooleanOptions, {0: '否', 1: '是'});
+      expect(
+        {
+          for (final e
+              in GossipMenuOptionConstants.gossipBooleanOptions.entries)
+            e.key: FoxyTexts.chinese.resolve(e.value),
+        },
+        {0: '否', 1: '是'},
+      );
     },
   );
 }

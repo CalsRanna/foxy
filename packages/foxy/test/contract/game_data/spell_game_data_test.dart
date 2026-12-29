@@ -9,6 +9,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_bonus_data_reposit
 import 'package:foxy/feature/game_data/spell/repository/spell_custom_attr_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_rank_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('Related table defaults match AzerothCore base SQL', () {
@@ -67,8 +68,13 @@ void main() {
     'spell_linked_spell types map to labels and unknown values fall back',
     () {
       const linked = BriefSpellLinkedSpellEntity(type: 1);
-      expect(linked.typeLabel, '命中');
-      expect(const BriefSpellLinkedSpellEntity(type: 9).typeLabel, '9');
+      expect(FoxyTexts.chinese.resolve(linked.typeLabel), '命中');
+      expect(
+        FoxyTexts.chinese.resolve(
+          const BriefSpellLinkedSpellEntity(type: 9).typeLabel,
+        ),
+        '9',
+      );
     },
   );
 

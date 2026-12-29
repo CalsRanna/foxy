@@ -16,21 +16,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText00,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText00,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text0_0')
   final String text00;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText01,
-    description: FoxyDefaults.metadataNpcTextText01Description,
+    FoxyMsg.metadataNpcTextText01,
+    description: FoxyMsg.metadataNpcTextText01Description,
   )
   @FoxyFullField('text0_1')
   final String text01;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId0,
+    FoxyMsg.metadataNpcTextBroadcastTextId0,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -38,28 +38,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang0,
+    FoxyMsg.metadataNpcTextLang0,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang0')
   final int lang0;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability0,
-    description: FoxyDefaults.metadataNpcTextProbability0Description,
+    FoxyMsg.metadataNpcTextProbability0,
+    description: FoxyMsg.metadataNpcTextProbability0Description,
   )
   @FoxyFullField('Probability0')
   final double probability0;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm00,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm00,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em0_0')
   final int em00;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm01,
+    FoxyMsg.metadataNpcTextEm01,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -67,14 +67,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em01;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm02,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm02,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em0_2')
   final int em02;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm03,
+    FoxyMsg.metadataNpcTextEm03,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -82,14 +82,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em03;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm04,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm04,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em0_4')
   final int em04;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm05,
+    FoxyMsg.metadataNpcTextEm05,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -97,21 +97,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em05;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText10,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText10,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text1_0')
   final String text10;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText11,
-    description: FoxyDefaults.metadataNpcTextText11Description,
+    FoxyMsg.metadataNpcTextText11,
+    description: FoxyMsg.metadataNpcTextText11Description,
   )
   @FoxyFullField('text1_1')
   final String text11;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId1,
+    FoxyMsg.metadataNpcTextBroadcastTextId1,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -119,28 +119,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang1,
+    FoxyMsg.metadataNpcTextLang1,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang1')
   final int lang1;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability1,
-    description: FoxyDefaults.metadataNpcTextProbability1Description,
+    FoxyMsg.metadataNpcTextProbability1,
+    description: FoxyMsg.metadataNpcTextProbability1Description,
   )
   @FoxyFullField('Probability1')
   final double probability1;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm10,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm10,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em1_0')
   final int em10;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm11,
+    FoxyMsg.metadataNpcTextEm11,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -148,14 +148,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em11;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm12,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm12,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em1_2')
   final int em12;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm13,
+    FoxyMsg.metadataNpcTextEm13,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -163,14 +163,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em13;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm14,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm14,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em1_4')
   final int em14;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm15,
+    FoxyMsg.metadataNpcTextEm15,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -178,21 +178,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em15;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText20,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText20,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text2_0')
   final String text20;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText21,
-    description: FoxyDefaults.metadataNpcTextText21Description,
+    FoxyMsg.metadataNpcTextText21,
+    description: FoxyMsg.metadataNpcTextText21Description,
   )
   @FoxyFullField('text2_1')
   final String text21;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId2,
+    FoxyMsg.metadataNpcTextBroadcastTextId2,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -200,28 +200,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang2,
+    FoxyMsg.metadataNpcTextLang2,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang2')
   final int lang2;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability2,
-    description: FoxyDefaults.metadataNpcTextProbability2Description,
+    FoxyMsg.metadataNpcTextProbability2,
+    description: FoxyMsg.metadataNpcTextProbability2Description,
   )
   @FoxyFullField('Probability2')
   final double probability2;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm20,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm20,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em2_0')
   final int em20;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm21,
+    FoxyMsg.metadataNpcTextEm21,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -229,14 +229,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em21;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm22,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm22,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em2_2')
   final int em22;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm23,
+    FoxyMsg.metadataNpcTextEm23,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -244,14 +244,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em23;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm24,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm24,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em2_4')
   final int em24;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm25,
+    FoxyMsg.metadataNpcTextEm25,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -259,21 +259,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em25;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText30,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText30,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text3_0')
   final String text30;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText31,
-    description: FoxyDefaults.metadataNpcTextText31Description,
+    FoxyMsg.metadataNpcTextText31,
+    description: FoxyMsg.metadataNpcTextText31Description,
   )
   @FoxyFullField('text3_1')
   final String text31;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId3,
+    FoxyMsg.metadataNpcTextBroadcastTextId3,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -281,28 +281,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang3,
+    FoxyMsg.metadataNpcTextLang3,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang3')
   final int lang3;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability3,
-    description: FoxyDefaults.metadataNpcTextProbability3Description,
+    FoxyMsg.metadataNpcTextProbability3,
+    description: FoxyMsg.metadataNpcTextProbability3Description,
   )
   @FoxyFullField('Probability3')
   final double probability3;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm30,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm30,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em3_0')
   final int em30;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm31,
+    FoxyMsg.metadataNpcTextEm31,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -310,14 +310,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em31;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm32,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm32,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em3_2')
   final int em32;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm33,
+    FoxyMsg.metadataNpcTextEm33,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -325,14 +325,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em33;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm34,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm34,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em3_4')
   final int em34;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm35,
+    FoxyMsg.metadataNpcTextEm35,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -340,21 +340,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em35;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText40,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText40,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text4_0')
   final String text40;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText41,
-    description: FoxyDefaults.metadataNpcTextText41Description,
+    FoxyMsg.metadataNpcTextText41,
+    description: FoxyMsg.metadataNpcTextText41Description,
   )
   @FoxyFullField('text4_1')
   final String text41;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId4,
+    FoxyMsg.metadataNpcTextBroadcastTextId4,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -362,28 +362,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId4;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang4,
+    FoxyMsg.metadataNpcTextLang4,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang4')
   final int lang4;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability4,
-    description: FoxyDefaults.metadataNpcTextProbability4Description,
+    FoxyMsg.metadataNpcTextProbability4,
+    description: FoxyMsg.metadataNpcTextProbability4Description,
   )
   @FoxyFullField('Probability4')
   final double probability4;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm40,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm40,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em4_0')
   final int em40;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm41,
+    FoxyMsg.metadataNpcTextEm41,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -391,14 +391,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em41;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm42,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm42,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em4_2')
   final int em42;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm43,
+    FoxyMsg.metadataNpcTextEm43,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -406,14 +406,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em43;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm44,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm44,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em4_4')
   final int em44;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm45,
+    FoxyMsg.metadataNpcTextEm45,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -421,21 +421,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em45;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText50,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText50,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text5_0')
   final String text50;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText51,
-    description: FoxyDefaults.metadataNpcTextText51Description,
+    FoxyMsg.metadataNpcTextText51,
+    description: FoxyMsg.metadataNpcTextText51Description,
   )
   @FoxyFullField('text5_1')
   final String text51;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId5,
+    FoxyMsg.metadataNpcTextBroadcastTextId5,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -443,28 +443,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId5;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang5,
+    FoxyMsg.metadataNpcTextLang5,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang5')
   final int lang5;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability5,
-    description: FoxyDefaults.metadataNpcTextProbability5Description,
+    FoxyMsg.metadataNpcTextProbability5,
+    description: FoxyMsg.metadataNpcTextProbability5Description,
   )
   @FoxyFullField('Probability5')
   final double probability5;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm50,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm50,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em5_0')
   final int em50;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm51,
+    FoxyMsg.metadataNpcTextEm51,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -472,14 +472,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em51;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm52,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm52,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em5_2')
   final int em52;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm53,
+    FoxyMsg.metadataNpcTextEm53,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -487,14 +487,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em53;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm54,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm54,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em5_4')
   final int em54;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm55,
+    FoxyMsg.metadataNpcTextEm55,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -502,21 +502,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em55;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText60,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText60,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text6_0')
   final String text60;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText61,
-    description: FoxyDefaults.metadataNpcTextText61Description,
+    FoxyMsg.metadataNpcTextText61,
+    description: FoxyMsg.metadataNpcTextText61Description,
   )
   @FoxyFullField('text6_1')
   final String text61;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId6,
+    FoxyMsg.metadataNpcTextBroadcastTextId6,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -524,28 +524,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId6;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang6,
+    FoxyMsg.metadataNpcTextLang6,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang6')
   final int lang6;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability6,
-    description: FoxyDefaults.metadataNpcTextProbability6Description,
+    FoxyMsg.metadataNpcTextProbability6,
+    description: FoxyMsg.metadataNpcTextProbability6Description,
   )
   @FoxyFullField('Probability6')
   final double probability6;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm60,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm60,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em6_0')
   final int em60;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm61,
+    FoxyMsg.metadataNpcTextEm61,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -553,14 +553,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em61;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm62,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm62,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em6_2')
   final int em62;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm63,
+    FoxyMsg.metadataNpcTextEm63,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -568,14 +568,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em63;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm64,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm64,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em6_4')
   final int em64;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm65,
+    FoxyMsg.metadataNpcTextEm65,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -583,21 +583,21 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em65;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText70,
-    description: FoxyDefaults.metadataNpcTextText00Description,
+    FoxyMsg.metadataNpcTextText70,
+    description: FoxyMsg.metadataNpcTextText00Description,
   )
   @FoxyFullField('text7_0')
   final String text70;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataNpcTextText71,
-    description: FoxyDefaults.metadataNpcTextText71Description,
+    FoxyMsg.metadataNpcTextText71,
+    description: FoxyMsg.metadataNpcTextText71Description,
   )
   @FoxyFullField('text7_1')
   final String text71;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextBroadcastTextId7,
+    FoxyMsg.metadataNpcTextBroadcastTextId7,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -605,28 +605,28 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int broadcastTextId7;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataNpcTextLang7,
+    FoxyMsg.metadataNpcTextLang7,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('lang7')
   final int lang7;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextProbability7,
-    description: FoxyDefaults.metadataNpcTextProbability7Description,
+    FoxyMsg.metadataNpcTextProbability7,
+    description: FoxyMsg.metadataNpcTextProbability7Description,
   )
   @FoxyFullField('Probability7')
   final double probability7;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm70,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm70,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em7_0')
   final int em70;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm71,
+    FoxyMsg.metadataNpcTextEm71,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -634,14 +634,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em71;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm72,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm72,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em7_2')
   final int em72;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm73,
+    FoxyMsg.metadataNpcTextEm73,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -649,14 +649,14 @@ class NpcTextEntity with _NpcTextEntityMixin {
   final int em73;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataNpcTextEm74,
-    description: FoxyDefaults.metadataNpcTextEm00Description,
+    FoxyMsg.metadataNpcTextEm74,
+    description: FoxyMsg.metadataNpcTextEm00Description,
   )
   @FoxyFullField('em7_4')
   final int em74;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataNpcTextEm75,
+    FoxyMsg.metadataNpcTextEm75,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )

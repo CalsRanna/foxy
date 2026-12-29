@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -14,16 +15,22 @@ void main() {
       0x0e,
     });
     expect(
-      GemPropertyConstants.gemPropertyColorOptions,
-      containsPair(0x01, '多彩'),
+      FoxyTexts.chinese.resolve(
+        GemPropertyConstants.gemPropertyColorOptions[0x01]!,
+      ),
+      '多彩',
     );
     expect(
-      GemPropertyConstants.gemPropertyColorOptions,
-      containsPair(0x06, '橙色（红色 + 黄色）'),
+      FoxyTexts.chinese.resolve(
+        GemPropertyConstants.gemPropertyColorOptions[0x06]!,
+      ),
+      '橙色（红色 + 黄色）',
     );
     expect(
-      GemPropertyConstants.gemPropertyColorOptions,
-      containsPair(0x0e, '棱彩（红色 + 黄色 + 蓝色）'),
+      FoxyTexts.chinese.resolve(
+        GemPropertyConstants.gemPropertyColorOptions[0x0e]!,
+      ),
+      '棱彩（红色 + 黄色 + 蓝色）',
     );
     expect(GemPropertyConstants.gemPropertyColorOptions, isNot(contains(0)));
     expect(GemPropertyConstants.gemPropertyColorOptions, isNot(contains(3)));

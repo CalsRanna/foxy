@@ -27,6 +27,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -82,36 +83,69 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  for (final (page, labels) in const <(Widget, List<String>)>[
-    (CreatureTextListPage(), ['说话（生物）']),
-    (WaypointDataListPage(), ['行走']),
-    (BroadcastTextListPage(), ['全语言']),
-    (GossipMenuOptionListPage(), ['无']),
-    (DisableListPage(), ['法术']),
-    (SmartScriptListPage(), ['战斗中定时触发（UPDATE_IC）', '播放台词（TALK）', '无目标（NONE）']),
-    (GameEventListPage(), ['普通事件']),
-    (CreatureTemplateTextView(creatureId: 1), ['说话（生物）']),
+  for (final (page, messages) in <(Widget, List<FoxyMessage>)>[
+    (const CreatureTextListPage(), [CreatureTextConstants.chatTypes[12]!]),
+    (const WaypointDataListPage(), [WaypointConstants.moveTypes[0]!]),
     (
-      EntitySmartScriptView(entryOrGuid: 1, sourceType: 0),
-      ['战斗中定时触发（UPDATE_IC）', '播放台词（TALK）', '无目标（NONE）'],
+      const BroadcastTextListPage(),
+      [GossipMenuOptionConstants.npcTextLanguages[0]!],
     ),
-    (GossipMenuOptionView(menuId: 1), ['白色气泡', '无']),
-    (DungeonAccessRequirementView(dungeonAccessId: 1), ['成就', '双方']),
+    (
+      const GossipMenuOptionListPage(),
+      [GossipMenuOptionConstants.gossipOptionTypes[0]!],
+    ),
+    (const DisableListPage(), [DisableConstants.sourceTypes[0]!]),
+    (
+      const SmartScriptListPage(),
+      [
+        SmartScriptConstants.eventTypes[0]!,
+        SmartScriptConstants.actionTypes[1]!,
+        SmartScriptConstants.targetTypes[0]!,
+      ],
+    ),
+    (const GameEventListPage(), [GameEventConstants.worldEventTypes[0]!]),
+    (
+      const CreatureTemplateTextView(creatureId: 1),
+      [CreatureTextConstants.chatTypes[12]!],
+    ),
+    (
+      const EntitySmartScriptView(entryOrGuid: 1, sourceType: 0),
+      [
+        SmartScriptConstants.eventTypes[0]!,
+        SmartScriptConstants.actionTypes[1]!,
+        SmartScriptConstants.targetTypes[0]!,
+      ],
+    ),
+    (
+      const GossipMenuOptionView(menuId: 1),
+      [
+        GossipMenuOptionConstants.gossipOptionIcons[0]!,
+        GossipMenuOptionConstants.gossipOptionTypes[0]!,
+      ],
+    ),
+    (
+      const DungeonAccessRequirementView(dungeonAccessId: 1),
+      [
+        DungeonAccessConstants.requirementTypes[0]!,
+        DungeonAccessConstants.factions[2]!,
+      ],
+    ),
   ]) {
     testWidgets('${page.runtimeType} updates enum cells on language changes', (
       tester,
     ) async {
       await show(tester, page);
-      for (final label in labels) {
-        expect(find.text(label), findsWidgets);
+      for (final message in messages) {
+        expect(find.text(FoxyTexts.chinese.resolve(message)), findsWidgets);
       }
       edition.value = FoxyTexts.english;
       await tester.pumpAndSettle();
-      for (final label in labels) {
-        final translated = FoxyTexts.english.definition(label);
-        expect(translated, isNot(label));
+      for (final message in messages) {
+        final chinese = FoxyTexts.chinese.resolve(message);
+        final translated = FoxyTexts.english.resolve(message);
+        expect(translated, isNot(chinese));
         expect(find.text(translated), findsWidgets);
-        expect(find.text(label), findsNothing);
+        expect(find.text(chinese), findsNothing);
       }
       if (page is SmartScriptListPage) {
         expect(find.text('Entry or GUID'), findsOneWidget);

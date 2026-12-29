@@ -11,7 +11,7 @@ part 'player_create_info_skill_entity.g.dart';
 class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityRaceMask,
+    FoxyMsg.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('raceMask', key: true)
@@ -19,7 +19,7 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataSkillLineAbilityClassMask,
+    FoxyMsg.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('classMask', key: true)
@@ -27,7 +27,7 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataPlayerCreateInfoSkillSkill,
+    FoxyMsg.metadataPlayerCreateInfoSkillSkill,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -65,12 +65,12 @@ extension BriefPlayerCreateInfoSkillEntityLabel
   String classMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     classMask,
     PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-    translate: texts.definition,
+    translate: texts.resolve,
   );
 
   String raceMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     raceMask,
     PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-    translate: texts.definition,
+    translate: texts.resolve,
   );
 }

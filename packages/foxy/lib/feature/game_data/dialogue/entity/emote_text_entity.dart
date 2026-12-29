@@ -16,7 +16,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureAddonEmote,
+    FoxyMsg.metadataCreatureAddonEmote,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -24,7 +24,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteId;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText0,
+    FoxyMsg.metadataEmoteTextEmoteText0,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -32,7 +32,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText0;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText1,
+    FoxyMsg.metadataEmoteTextEmoteText1,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -40,7 +40,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText1;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText2,
+    FoxyMsg.metadataEmoteTextEmoteText2,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -48,7 +48,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText2;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText3,
+    FoxyMsg.metadataEmoteTextEmoteText3,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -56,7 +56,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText3;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText4,
+    FoxyMsg.metadataEmoteTextEmoteText4,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -64,7 +64,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText4;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText5,
+    FoxyMsg.metadataEmoteTextEmoteText5,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -72,7 +72,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText5;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText6,
+    FoxyMsg.metadataEmoteTextEmoteText6,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -80,7 +80,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText6;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText7,
+    FoxyMsg.metadataEmoteTextEmoteText7,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -88,7 +88,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText7;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText8,
+    FoxyMsg.metadataEmoteTextEmoteText8,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -96,7 +96,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText8;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText9,
+    FoxyMsg.metadataEmoteTextEmoteText9,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -104,7 +104,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText9;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText10,
+    FoxyMsg.metadataEmoteTextEmoteText10,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -112,7 +112,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText10;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText11,
+    FoxyMsg.metadataEmoteTextEmoteText11,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -120,7 +120,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText11;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText12,
+    FoxyMsg.metadataEmoteTextEmoteText12,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -128,7 +128,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText12;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText13,
+    FoxyMsg.metadataEmoteTextEmoteText13,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -136,7 +136,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText13;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText14,
+    FoxyMsg.metadataEmoteTextEmoteText14,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )
@@ -144,7 +144,7 @@ class EmoteTextEntity with _EmoteTextEntityMixin {
   final int emoteText14;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataEmoteTextEmoteText15,
+    FoxyMsg.metadataEmoteTextEmoteText15,
     table: 'foxy.dbc_emotes_text_data',
     column: 'ID',
   )

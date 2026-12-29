@@ -1,4 +1,4 @@
-import 'package:foxy_game/game_defaults.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class TalentConstants {
   static const talentTierMinimum = 0;
@@ -10,8 +10,8 @@ abstract final class TalentConstants {
   static const talentColumnMaximum = 3;
 
   /// Talent.dbc `Flags` / AzerothCore `addToSpellBook` values for 3.3.5a.
-  static const talentAddToSpellBookOptions = <int, String>{
-    0: GameDefaults.definitionsTalentConstantsTalentAddToSpellBookOptionsValue0,
-    1: GameDefaults.definitionsTalentConstantsTalentAddToSpellBookOptionsValue1,
+  static const talentAddToSpellBookOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameTalentOptionsTalentAddToSpellBookOptionsValue0,
+    1: FoxyMsg.gameTalentOptionsTalentAddToSpellBookOptionsValue1,
   };
 }

@@ -13,7 +13,7 @@ part 'gossip_menu_option_entity.g.dart';
 class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGossipMenuOptionMenuId,
+    FoxyMsg.metadataGossipMenuOptionMenuId,
     dependsOn: ['menuId'],
     branches: GossipMenuOptionFieldSemantics.menuId,
   )
@@ -26,7 +26,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataGossipMenuOptionOptionIcon,
+    FoxyMsg.metadataGossipMenuOptionOptionIcon,
     values: GossipMenuOptionConstants.gossipOptionIcons,
   )
   @FoxyFullField('OptionIcon')
@@ -34,14 +34,14 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataGossipMenuOptionOptionText,
-    description: FoxyDefaults.metadataGossipMenuOptionOptionTextDescription,
+    FoxyMsg.metadataGossipMenuOptionOptionText,
+    description: FoxyMsg.metadataGossipMenuOptionOptionTextDescription,
   )
   @FoxyFullField('OptionText')
   final String optionText;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGossipMenuOptionOptionBroadcastTextId,
+    FoxyMsg.metadataGossipMenuOptionOptionBroadcastTextId,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -50,7 +50,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataCreaturePickerType,
+    FoxyMsg.metadataCreaturePickerType,
     values: GossipMenuOptionConstants.gossipOptionTypes,
   )
   @FoxyFullField('OptionType')
@@ -58,36 +58,36 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyDefaults.metadataGossipMenuOptionOptionNpcFlag,
+    FoxyMsg.metadataGossipMenuOptionOptionNpcFlag,
     flags: CreatureFlags.npcFlagOptions,
   )
   @FoxyFullField('OptionNpcFlag')
   final int optionNpcFlag;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataGossipMenuOptionBoxCoded,
+    FoxyMsg.metadataGossipMenuOptionBoxCoded,
     values: GossipMenuOptionConstants.gossipBooleanOptions,
-    description: FoxyDefaults.metadataGossipMenuOptionBoxCodedDescription,
+    description: FoxyMsg.metadataGossipMenuOptionBoxCodedDescription,
   )
   @FoxyFullField('BoxCoded')
   final int boxCoded;
 
   @FoxyFieldMeaning.number(
-    FoxyDefaults.metadataGossipMenuOptionBoxMoney,
-    description: FoxyDefaults.metadataGossipMenuOptionBoxMoneyDescription,
+    FoxyMsg.metadataGossipMenuOptionBoxMoney,
+    description: FoxyMsg.metadataGossipMenuOptionBoxMoneyDescription,
   )
   @FoxyFullField('BoxMoney')
   final int boxMoney;
 
   @FoxyFieldMeaning.text(
-    FoxyDefaults.metadataGossipMenuOptionBoxText,
-    description: FoxyDefaults.metadataGossipMenuOptionBoxTextDescription,
+    FoxyMsg.metadataGossipMenuOptionBoxText,
+    description: FoxyMsg.metadataGossipMenuOptionBoxTextDescription,
   )
   @FoxyFullField('BoxText')
   final String boxText;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGossipMenuOptionBoxBroadcastTextId,
+    FoxyMsg.metadataGossipMenuOptionBoxBroadcastTextId,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -96,7 +96,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyDefaults.metadataGossipMenuOptionActionMenuId,
+    FoxyMsg.metadataGossipMenuOptionActionMenuId,
     dependsOn: ['optionType', 'actionMenuId'],
     branches: GossipMenuOptionFieldSemantics.actionMenuId,
   )
@@ -104,7 +104,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int actionMenuId;
 
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataGossipMenuOptionActionPoiId,
+    FoxyMsg.metadataGossipMenuOptionActionPoiId,
     table: 'points_of_interest',
     column: 'ID',
   )
@@ -147,6 +147,6 @@ extension BriefGossipMenuOptionEntityLabel on BriefGossipMenuOptionEntity {
   String optionNpcFlagText(FoxyTexts texts) => FlagItem.maskLabel(
     optionNpcFlag,
     CreatureFlags.npcFlagOptions,
-    translate: texts.definition,
+    translate: texts.resolve,
   );
 }

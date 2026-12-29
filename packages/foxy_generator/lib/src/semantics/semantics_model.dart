@@ -2,8 +2,8 @@
 typedef TableMeanings = Map<String, Map<String, ColumnMeaning>>;
 
 sealed class ColumnMeaning {
-  final String label;
-  final String? description;
+  final MessageRef label;
+  final MessageRef? description;
 
   const ColumnMeaning(this.label, {this.description});
 }
@@ -21,7 +21,7 @@ final class ConditionalMeaning extends ColumnMeaning {
 }
 
 final class EnumMeaning extends ColumnMeaning {
-  final Map<int, String> values;
+  final Map<int, MessageRef> values;
 
   final bool isList;
 
@@ -34,13 +34,23 @@ final class EnumMeaning extends ColumnMeaning {
 }
 
 final class FlagsMeaning extends ColumnMeaning {
-  final List<({int value, String label})> flags;
+  final List<({int value, MessageRef label})> flags;
 
   const FlagsMeaning(super.label, this.flags, {super.description});
 }
 
+/// Compile-time reference to a [FoxyMessage] read from an annotation.
+final class MessageRef {
+  final String? idName;
+  final String? literal;
+
+  const MessageRef.id(String this.idName) : literal = null;
+
+  const MessageRef.literal(String this.literal) : idName = null;
+}
+
 final class NumberMeaning extends ColumnMeaning {
-  final Map<int, String> specialValues;
+  final Map<int, MessageRef> specialValues;
 
   const NumberMeaning(super.label, this.specialValues, {super.description});
 }
@@ -48,7 +58,7 @@ final class NumberMeaning extends ColumnMeaning {
 final class ReferenceMeaning extends ColumnMeaning {
   final String table;
   final String column;
-  final String? negativeMeaning;
+  final MessageRef? negativeMeaning;
 
   const ReferenceMeaning(
     super.label, {
@@ -60,5 +70,5 @@ final class ReferenceMeaning extends ColumnMeaning {
 }
 
 final class TextMeaning extends ColumnMeaning {
-  const TextMeaning(super.label, {required String super.description});
+  const TextMeaning(super.label, {required MessageRef super.description});
 }

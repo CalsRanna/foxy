@@ -105,9 +105,9 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
           FoxyTableColumn.flex(
             label: context.t.modules.smartScript.columns.eventType,
             cell: (context, script) => Text(
-              context.t.definition(
-                SmartScriptConstants.eventTypes[script.eventType] ??
-                    script.eventType.toString(),
+              context.t.resolveOr(
+                SmartScriptConstants.eventTypes[script.eventType],
+                script.eventType.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -116,9 +116,9 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
           FoxyTableColumn.flex(
             label: context.t.modules.smartScript.columns.actionType,
             cell: (context, script) => Text(
-              context.t.definition(
-                SmartScriptConstants.actionTypes[script.actionType] ??
-                    script.actionType.toString(),
+              context.t.resolveOr(
+                SmartScriptConstants.actionTypes[script.actionType],
+                script.actionType.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -127,9 +127,9 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
           FoxyTableColumn.flex(
             label: context.t.modules.smartScript.columns.targetType,
             cell: (context, script) => Text(
-              context.t.definition(
-                SmartScriptConstants.targetTypes[script.targetType] ??
-                    script.targetType.toString(),
+              context.t.resolveOr(
+                SmartScriptConstants.targetTypes[script.targetType],
+                script.targetType.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

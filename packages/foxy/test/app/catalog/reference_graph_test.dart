@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('ReferenceGraph table normalization', () {
@@ -30,11 +31,11 @@ void main() {
       final graph = ReferenceGraph.fromSemantics(const {
         'source': {
           'map': ColumnSemantics.reference(
-            label: '地图',
+            label: FoxyMessage.literal('地图'),
             reference: ColumnReference(table: 'dbc_map', column: 'ID'),
           ),
           'other': ColumnSemantics.reference(
-            label: '其他编号',
+            label: FoxyMessage.literal('其他编号'),
             reference: ColumnReference(table: 'dbc_map', column: 'OtherID'),
           ),
         },
@@ -62,14 +63,14 @@ void main() {
           {
             'quest_template': {
               'RewardItem1': const ColumnSemantics.reference(
-                label: '奖励物品 1',
+                label: FoxyMessage.literal('奖励物品 1'),
                 reference: ColumnReference(
                   table: 'item_template',
                   column: 'entry',
                 ),
               ),
               'RewardItem2': const ColumnSemantics.reference(
-                label: '奖励物品 2',
+                label: FoxyMessage.literal('奖励物品 2'),
                 reference: ColumnReference(
                   table: 'item_template',
                   column: 'entry',
@@ -78,7 +79,7 @@ void main() {
             },
             'foxy.dbc_currency_types': {
               'ItemID': const ColumnSemantics.reference(
-                label: '货币物品',
+                label: FoxyMessage.literal('货币物品'),
                 reference: ColumnReference(
                   table: 'item_template',
                   column: 'entry',
@@ -87,14 +88,14 @@ void main() {
             },
             'creature_loot_template': {
               'Item': ColumnSemantics.conditional(
-                label: '掉落物品',
+                label: FoxyMessage.literal('掉落物品'),
                 dependsOn: const ['Reference'],
                 branches: (_) => [
                   const ColumnSemanticBranch(
-                    label: '直接掉落',
+                    label: FoxyMessage.literal('直接掉落'),
                     when: [ColumnSemanticCondition.equals('Reference', 0)],
                     semantics: ColumnSemantics.reference(
-                      label: '物品',
+                      label: FoxyMessage.literal('物品'),
                       reference: ColumnReference(
                         table: 'item_template',
                         column: 'entry',
@@ -102,16 +103,18 @@ void main() {
                     ),
                   ),
                   const ColumnSemanticBranch(
-                    label: '引用槽位',
+                    label: FoxyMessage.literal('引用槽位'),
                     when: [ColumnSemanticCondition.greaterThan('Reference', 0)],
-                    semantics: ColumnSemantics.number(label: '槽位'),
+                    semantics: ColumnSemantics.number(
+                      label: FoxyMessage.literal('槽位'),
+                    ),
                   ),
                 ],
               ),
             },
             'game_event_creature': {
               'eventEntry': const ColumnSemantics.reference(
-                label: '世界事件',
+                label: FoxyMessage.literal('世界事件'),
                 reference: ColumnReference(
                   table: 'game_event',
                   column: 'eventEntry',
@@ -179,7 +182,7 @@ void main() {
         const {
           'spell_bonus_data': {
             'entry': ColumnSemantics.reference(
-              label: '法术',
+              label: FoxyMessage.literal('法术'),
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
           },
@@ -209,14 +212,14 @@ void main() {
         final graph = ReferenceGraph.fromSemantics({
           'spell_group': {
             'spell_id': ColumnSemantics.conditional(
-              label: '法术或子法术组',
+              label: FoxyMessage.literal('法术或子法术组'),
               dependsOn: const ['spell_id'],
               branches: (_) => const [
                 ColumnSemanticBranch(
-                  label: '正数：法术成员',
+                  label: FoxyMessage.literal('正数：法术成员'),
                   when: [ColumnSemanticCondition.greaterThan('spell_id', 0)],
                   semantics: ColumnSemantics.reference(
-                    label: '法术',
+                    label: FoxyMessage.literal('法术'),
                     reference: ColumnReference(
                       table: 'foxy.dbc_spell',
                       column: 'ID',
@@ -224,10 +227,10 @@ void main() {
                   ),
                 ),
                 ColumnSemanticBranch(
-                  label: '负数：嵌套子组',
+                  label: FoxyMessage.literal('负数：嵌套子组'),
                   when: [ColumnSemanticCondition.lessThan('spell_id', 0)],
                   semantics: ColumnSemantics.reference(
-                    label: '子法术组',
+                    label: FoxyMessage.literal('子法术组'),
                     reference: ColumnReference(
                       table: 'spell_group',
                       column: 'id',
@@ -472,7 +475,7 @@ void main() {
           final arg = 'EffectArg$slot';
           final effect = 'Effect$slot';
           final columns = GameDataFieldSemantics.values[table]!;
-          expect(columns[effect]!.values[4], '抗性');
+          expect(FoxyTexts.chinese.resolve(columns[effect]!.values[4]!), '抗性');
           final field = columns[arg]!;
           expect(field.dependsOn, [effect]);
           for (final type in [1, 3, 7]) {

@@ -259,8 +259,9 @@ class ReferenceEntityPickerDelegates {
         width: 120,
         cell: (BriefLockEntity t) => Builder(
           builder: (context) => Text(
-            context.t.definition(
-              LockConstants.keyTypes[t.type0] ?? t.type0.toString(),
+            context.t.resolveOr(
+              LockConstants.keyTypes[t.type0],
+              t.type0.toString(),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -272,11 +273,12 @@ class ReferenceEntityPickerDelegates {
         width: 120,
         cell: (BriefLockEntity t) => Builder(
           builder: (context) => Text(
-            context.t.definition(
-              t.type0 == 2
-                  ? LockConstants.lockTypes[t.index0] ?? t.index0.toString()
-                  : t.index0.toString(),
-            ),
+            t.type0 == 2
+                ? context.t.resolveOr(
+                    LockConstants.lockTypes[t.index0],
+                    t.index0.toString(),
+                  )
+                : t.index0.toString(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

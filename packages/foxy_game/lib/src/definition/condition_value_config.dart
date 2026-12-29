@@ -1,16 +1,16 @@
-import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/condition_types.dart';
 import 'package:foxy_game/src/definition/creature_enums.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
 import 'package:foxy_game/src/definition/integer_field_spec.dart';
 import 'package:foxy_game/src/definition/spell_enums.dart';
+import 'package:foxy_i18n/message.dart';
 
 class ConditionValueConfig {
-  static final conditionAuraTypeOptions = Map<int, String>.unmodifiable(
-    Map<int, String>.from(SpellEnums.spellAuraTypeOptions)..remove(0),
+  static final conditionAuraTypeOptions = Map<int, FoxyMessage>.unmodifiable(
+    Map<int, FoxyMessage>.from(SpellEnums.spellAuraTypeOptions)..remove(0),
   );
   static const _unused = IntegerNumberFieldSpec<ConditionValueReference>(
-    GameDefaults.definitionsConditionValueConfigUnused,
+    FoxyMsg.gameConditionFieldsUnused,
   );
   static const _value2Variants = {
     31: _objectEntryConfig,
@@ -19,375 +19,231 @@ class ConditionValueConfig {
   static const conditionUnitStateFlags = <FlagItem>[
     FlagItem(
       0x00000001,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue17,
+      FoxyMsg.gameConditionValuesAchievementCriteriaTypeOptionsValue17,
     ),
     FlagItem(
       0x00000002,
-      GameDefaults.definitionsConditionValueConfigConditionUnitStateFlagsValue2,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue2,
     ),
     FlagItem(
       0x00000004,
-      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue44,
+      FoxyMsg.gameConditionValuesConditionTypeOptionsValue44,
     ),
     FlagItem(
       0x00000008,
-      GameDefaults.definitionsConditionValueConfigConditionUnitStateFlagsValue8,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue8,
     ),
     FlagItem(
       0x00000010,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue16,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue16,
     ),
     FlagItem(
       0x00000020,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue32,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue32,
     ),
     FlagItem(
       0x00000080,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue128,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue128,
     ),
     FlagItem(
       0x00000100,
-      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue46,
+      FoxyMsg.gameConditionValuesConditionTypeOptionsValue46,
     ),
     FlagItem(
       0x00000200,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue512,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue512,
     ),
     FlagItem(
       0x00000400,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue1024,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue1024,
     ),
     FlagItem(
       0x00000800,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue2048,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue2048,
     ),
     FlagItem(
       0x00001000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue4096,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue4096,
     ),
     FlagItem(
       0x00002000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue8192,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue8192,
     ),
     FlagItem(
       0x00004000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue16384,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue16384,
     ),
     FlagItem(
       0x00008000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue32768,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue32768,
     ),
     FlagItem(
       0x00010000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue65536,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue65536,
     ),
     FlagItem(
       0x00020000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue131072,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue131072,
     ),
     FlagItem(
       0x00040000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue262144,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue262144,
     ),
     FlagItem(
       0x00100000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue1048576,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue1048576,
     ),
     FlagItem(
       0x00200000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue2097152,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue4194304,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue4194304,
     ),
     FlagItem(
       0x00800000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue8388608,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue8388608,
     ),
     FlagItem(
       0x01000000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue16777216,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue16777216,
     ),
     FlagItem(
       0x02000000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue33554432,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue33554432,
     ),
     FlagItem(
       0x04000000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue67108864,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue67108864,
     ),
     FlagItem(
       0x08000000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue134217728,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue134217728,
     ),
     FlagItem(
       0x10000000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue268435456,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue268435456,
     ),
     FlagItem(
       0x20000000,
-      GameDefaults
-          .definitionsConditionValueConfigConditionUnitStateFlagsValue536870912,
+      FoxyMsg.gameConditionValuesConditionUnitStateFlagsValue536870912,
     ),
   ];
-  static const conditionTargetOptions = <int, String>{
-    0: GameDefaults.definitionsConditionSourceTypesConditionTargetOptionsValue0,
-    1: GameDefaults.definitionsConditionSourceTypesConditionTargetOptionsValue1,
-    2: GameDefaults.definitionsConditionSourceTypesConditionTargetOptionsValue2,
+  static const conditionTargetOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameConditionValuesConditionTargetOptionsValue0,
+    1: FoxyMsg.gameConditionValuesConditionTargetOptionsValue1,
+    2: FoxyMsg.gameConditionValuesConditionTargetOptionsValue2,
   };
   static const conditionSpawnMaskFlags = <FlagItem>[
-    FlagItem(
-      0x01,
-      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue1,
-    ),
-    FlagItem(
-      0x02,
-      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue2,
-    ),
-    FlagItem(
-      0x04,
-      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue4,
-    ),
-    FlagItem(
-      0x08,
-      GameDefaults.definitionsConditionValueConfigConditionSpawnMaskFlagsValue8,
-    ),
+    FlagItem(0x01, FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue1),
+    FlagItem(0x02, FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue2),
+    FlagItem(0x04, FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue4),
+    FlagItem(0x08, FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue8),
   ];
   static const conditionReputationRankFlags = <FlagItem>[
     FlagItem(
       0x01,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue1,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue1,
     ),
     FlagItem(
       0x02,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue2,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue2,
     ),
     FlagItem(
       0x04,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue4,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue4,
     ),
     FlagItem(
       0x08,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue8,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue8,
     ),
     FlagItem(
       0x10,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue16,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue16,
     ),
     FlagItem(
       0x20,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue32,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue32,
     ),
     FlagItem(
       0x40,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue64,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue64,
     ),
     FlagItem(
       0x80,
-      GameDefaults
-          .definitionsConditionValueConfigConditionReputationRankFlagsValue128,
+      FoxyMsg.gameConditionValuesConditionReputationRankFlagsValue128,
     ),
   ];
   static const conditionRaceFlags = <FlagItem>[
-    FlagItem(
-      0x001,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue1,
-    ),
-    FlagItem(
-      0x002,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue2,
-    ),
-    FlagItem(
-      0x004,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue4,
-    ),
-    FlagItem(
-      0x008,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue8,
-    ),
-    FlagItem(
-      0x010,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue16,
-    ),
-    FlagItem(
-      0x020,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue32,
-    ),
-    FlagItem(
-      0x040,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue64,
-    ),
-    FlagItem(
-      0x080,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue128,
-    ),
-    FlagItem(
-      0x200,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue512,
-    ),
-    FlagItem(
-      0x400,
-      GameDefaults.definitionsConditionValueConfigConditionRaceFlagsValue1024,
-    ),
+    FlagItem(0x001, FoxyMsg.gameConditionValuesConditionRaceFlagsValue1),
+    FlagItem(0x002, FoxyMsg.gameConditionValuesConditionRaceFlagsValue2),
+    FlagItem(0x004, FoxyMsg.gameConditionValuesConditionRaceFlagsValue4),
+    FlagItem(0x008, FoxyMsg.gameConditionValuesConditionRaceFlagsValue8),
+    FlagItem(0x010, FoxyMsg.gameConditionValuesConditionRaceFlagsValue16),
+    FlagItem(0x020, FoxyMsg.gameConditionValuesConditionRaceFlagsValue32),
+    FlagItem(0x040, FoxyMsg.gameConditionValuesConditionRaceFlagsValue64),
+    FlagItem(0x080, FoxyMsg.gameConditionValuesConditionRaceFlagsValue128),
+    FlagItem(0x200, FoxyMsg.gameConditionValuesConditionRaceFlagsValue512),
+    FlagItem(0x400, FoxyMsg.gameConditionValuesConditionRaceFlagsValue1024),
   ];
   static const conditionQuestStatusFlags = <FlagItem>[
-    FlagItem(
-      0x01,
-      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue14,
-    ),
-    FlagItem(
-      0x02,
-      GameDefaults
-          .definitionsConditionValueConfigConditionQuestStatusFlagsValue2,
-    ),
-    FlagItem(
-      0x08,
-      GameDefaults
-          .definitionsConditionValueConfigConditionQuestStatusFlagsValue8,
-    ),
-    FlagItem(
-      0x20,
-      GameDefaults
-          .definitionsConditionValueConfigConditionQuestStatusFlagsValue32,
-    ),
-    FlagItem(
-      0x40,
-      GameDefaults
-          .definitionsConditionValueConfigConditionQuestStatusFlagsValue64,
-    ),
+    FlagItem(0x01, FoxyMsg.gameConditionValuesConditionTypeOptionsValue14),
+    FlagItem(0x02, FoxyMsg.gameConditionValuesConditionQuestStatusFlagsValue2),
+    FlagItem(0x08, FoxyMsg.gameConditionValuesConditionQuestStatusFlagsValue8),
+    FlagItem(0x20, FoxyMsg.gameConditionValuesConditionQuestStatusFlagsValue32),
+    FlagItem(0x40, FoxyMsg.gameConditionValuesConditionQuestStatusFlagsValue64),
   ];
   static const conditionPetTypeFlags = <FlagItem>[
-    FlagItem(
-      0x01,
-      GameDefaults.definitionsConditionValueConfigConditionPetTypeFlagsValue1,
-    ),
-    FlagItem(
-      0x02,
-      GameDefaults.definitionsConditionValueConfigConditionPetTypeFlagsValue2,
-    ),
+    FlagItem(0x01, FoxyMsg.gameConditionValuesConditionPetTypeFlagsValue1),
+    FlagItem(0x02, FoxyMsg.gameConditionValuesConditionPetTypeFlagsValue2),
   ];
   static const conditionObjectTypeMaskFlags = <FlagItem>[
     FlagItem(
       0x08,
-      GameDefaults
-          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue8,
+      FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue8,
     ),
     FlagItem(
       0x10,
-      GameDefaults
-          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue16,
+      FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue16,
     ),
     FlagItem(
       0x20,
-      GameDefaults
-          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue32,
+      FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue32,
     ),
     FlagItem(
       0x80,
-      GameDefaults
-          .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue128,
+      FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue128,
     ),
   ];
-  static const conditionDifficultyOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionValueConfigConditionSpawnMaskFlagsValue1,
-    1: GameDefaults
-        .definitionsConditionValueConfigConditionSpawnMaskFlagsValue2,
-    2: GameDefaults
-        .definitionsConditionValueConfigConditionDifficultyOptionsValue2,
-    3: GameDefaults
-        .definitionsConditionValueConfigConditionSpawnMaskFlagsValue8,
+  static const conditionDifficultyOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue1,
+    1: FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue2,
+    2: FoxyMsg.gameConditionValuesConditionDifficultyOptionsValue2,
+    3: FoxyMsg.gameConditionValuesConditionSpawnMaskFlagsValue8,
   };
-  static const conditionComparisonOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionValueConfigConditionComparisonOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionValueConfigConditionComparisonOptionsValue1,
-    2: GameDefaults
-        .definitionsConditionValueConfigConditionComparisonOptionsValue2,
-    3: GameDefaults
-        .definitionsConditionValueConfigConditionComparisonOptionsValue3,
-    4: GameDefaults
-        .definitionsConditionValueConfigConditionComparisonOptionsValue4,
+  static const conditionComparisonOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameConditionValuesConditionComparisonOptionsValue0,
+    1: FoxyMsg.gameConditionValuesConditionComparisonOptionsValue1,
+    2: FoxyMsg.gameConditionValuesConditionComparisonOptionsValue2,
+    3: FoxyMsg.gameConditionValuesConditionComparisonOptionsValue3,
+    4: FoxyMsg.gameConditionValuesConditionComparisonOptionsValue4,
   };
   static const conditionClassFlags = <FlagItem>[
-    FlagItem(
-      0x001,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue1,
-    ),
-    FlagItem(
-      0x002,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue2,
-    ),
-    FlagItem(
-      0x004,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue4,
-    ),
-    FlagItem(
-      0x008,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue8,
-    ),
-    FlagItem(
-      0x010,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue16,
-    ),
-    FlagItem(
-      0x020,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue32,
-    ),
-    FlagItem(
-      0x040,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue64,
-    ),
-    FlagItem(
-      0x080,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue128,
-    ),
-    FlagItem(
-      0x100,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue256,
-    ),
-    FlagItem(
-      0x400,
-      GameDefaults.definitionsConditionValueConfigConditionClassFlagsValue1024,
-    ),
+    FlagItem(0x001, FoxyMsg.gameConditionValuesConditionClassFlagsValue1),
+    FlagItem(0x002, FoxyMsg.gameConditionValuesConditionClassFlagsValue2),
+    FlagItem(0x004, FoxyMsg.gameConditionValuesConditionClassFlagsValue4),
+    FlagItem(0x008, FoxyMsg.gameConditionValuesConditionClassFlagsValue8),
+    FlagItem(0x010, FoxyMsg.gameConditionValuesConditionClassFlagsValue16),
+    FlagItem(0x020, FoxyMsg.gameConditionValuesConditionClassFlagsValue32),
+    FlagItem(0x040, FoxyMsg.gameConditionValuesConditionClassFlagsValue64),
+    FlagItem(0x080, FoxyMsg.gameConditionValuesConditionClassFlagsValue128),
+    FlagItem(0x100, FoxyMsg.gameConditionValuesConditionClassFlagsValue256),
+    FlagItem(0x400, FoxyMsg.gameConditionValuesConditionClassFlagsValue1024),
   ];
-  static const conditionBooleanOptions = <int, String>{
-    0: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue0,
-    1: GameDefaults
-        .definitionsConditionValueConfigConditionBooleanOptionsValue1,
+  static const conditionBooleanOptions = <int, FoxyMessage>{
+    0: FoxyMsg.gameConditionValuesConditionBooleanOptionsValue0,
+    1: FoxyMsg.gameConditionValuesConditionBooleanOptionsValue1,
   };
 
   final IntegerFieldSpec<ConditionValueReference> value1;
@@ -404,180 +260,178 @@ class ConditionValueConfig {
     return switch (type) {
       1 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSpellId,
+          FoxyMsg.gameConditionFieldsSpellId,
           reference: ConditionValueReference.spell,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigEffectIndex,
+          FoxyMsg.gameConditionFieldsEffectIndex,
           options: {
-            0: GameDefaults.definitionsConditionValueConfigEffects0,
-            1: GameDefaults.definitionsConditionValueConfigEffects1,
-            2: GameDefaults.definitionsConditionValueConfigEffects2,
+            0: FoxyMsg.gameConditionValuesEffects0,
+            1: FoxyMsg.gameConditionValuesEffects1,
+            2: FoxyMsg.gameConditionValuesEffects2,
           },
         ),
       ),
       2 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigItemId,
+          FoxyMsg.gameConditionFieldsItemId,
           reference: ConditionValueReference.item,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigCount,
+          FoxyMsg.gameConditionFieldsCount,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigIncludeBanks,
+          FoxyMsg.gameConditionFieldsIncludeBanks,
           options: ConditionValueConfig.conditionBooleanOptions,
         ),
       ),
       3 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigItemId,
+          FoxyMsg.gameConditionFieldsItemId,
           reference: ConditionValueReference.item,
         ),
       ),
       4 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigRegionalId,
+          FoxyMsg.gameConditionFieldsRegionalId,
           reference: ConditionValueReference.area,
         ),
       ),
       5 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigDD,
+          FoxyMsg.gameConditionFieldsDD,
           reference: ConditionValueReference.faction,
         ),
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigHonourMask,
+          FoxyMsg.gameConditionFieldsHonourMask,
           flags: ConditionValueConfig.conditionReputationRankFlags,
         ),
       ),
       6 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue6,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue6,
           options: {
-            469: GameDefaults
-                .definitionsAchievementConstantsAchievementFactionOptionsValue1,
-            67: GameDefaults
-                .definitionsAchievementConstantsAchievementFactionOptionsValue0,
+            469: FoxyMsg.gameConditionValuesAchievementFactionOptionsValue1,
+            67: FoxyMsg.gameConditionValuesAchievementFactionOptionsValue0,
           },
         ),
       ),
       7 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSkillsLineId,
+          FoxyMsg.gameConditionFieldsSkillsLineId,
           reference: ConditionValueReference.skill,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSkillValue,
+          FoxyMsg.gameConditionFieldsSkillValue,
         ),
       ),
       8 || 9 || 14 || 28 || 43 || 101 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigQuestId,
+          FoxyMsg.gameConditionFieldsQuestId,
           reference: ConditionValueReference.quest,
         ),
       ),
       10 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigMinimumDrunkenState,
+          FoxyMsg.gameConditionFieldsMinimumDrunkenState,
           options: {
-            0: GameDefaults.definitionsConditionValueConfigWakeUp,
-            1: GameDefaults.definitionsConditionValueConfigXiaojun,
-            2: GameDefaults.definitionsConditionValueConfigDrunk,
-            3: GameDefaults.definitionsConditionValueConfigBoom,
+            0: FoxyMsg.gameConditionValuesWakeUp,
+            1: FoxyMsg.gameConditionValuesXiaojun,
+            2: FoxyMsg.gameConditionValuesDrunk,
+            3: FoxyMsg.gameConditionValuesBoom,
           },
         ),
       ),
       11 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigStateOfTheWorldId,
+          FoxyMsg.gameConditionFieldsStateOfTheWorldId,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigValue,
+          FoxyMsg.gameConditionFieldsValue,
         ),
       ),
       12 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigGameEventId,
+          FoxyMsg.gameConditionFieldsGameEventId,
         ),
       ),
       13 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigDataEntry,
+          FoxyMsg.gameConditionFieldsDataEntry,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigExpectations,
+          FoxyMsg.gameConditionFieldsExpectations,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigTypeOfInstanceInformation,
+          FoxyMsg.gameConditionFieldsTypeOfInstanceInformation,
           options: {
-            0: GameDefaults.definitionsConditionValueConfigData,
-            1: GameDefaults.definitionsConditionValueConfigGuidData,
-            2: GameDefaults.definitionsConditionValueConfigChiefSStatus,
-            3: GameDefaults.definitionsConditionValueConfigLabel64BitData,
+            0: FoxyMsg.gameConditionValuesData,
+            1: FoxyMsg.gameConditionValuesGuidData,
+            2: FoxyMsg.gameConditionValuesChiefSStatus,
+            3: FoxyMsg.gameConditionValuesLabel64BitData,
           },
         ),
       ),
       15 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigClassMask,
+          FoxyMsg.gameConditionFieldsClassMask,
           flags: ConditionValueConfig.conditionClassFlags,
         ),
       ),
       16 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigRaceMask,
+          FoxyMsg.gameConditionFieldsRaceMask,
           flags: ConditionValueConfig.conditionRaceFlags,
         ),
       ),
       17 || 39 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigAchievementsId,
+          FoxyMsg.gameConditionFieldsAchievementsId,
           reference: ConditionValueReference.achievement,
         ),
       ),
       18 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigDesignationId,
+          FoxyMsg.gameConditionFieldsDesignationId,
           reference: ConditionValueReference.title,
         ),
       ),
       19 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigGenerateModeMask,
+          FoxyMsg.gameConditionFieldsGenerateModeMask,
           flags: ConditionValueConfig.conditionSpawnMaskFlags,
         ),
       ),
       20 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue20,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue20,
           options: {
-            0: GameDefaults.definitionsConditionValueConfigMen,
-            1: GameDefaults.definitionsConditionValueConfigFemale,
+            0: FoxyMsg.gameConditionValuesMen,
+            1: FoxyMsg.gameConditionValuesFemale,
           },
         ),
       ),
       21 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigUnitStateMask,
+          FoxyMsg.gameConditionFieldsUnitStateMask,
           flags: ConditionValueConfig.conditionUnitStateFlags,
         ),
       ),
       22 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigMapId,
+          FoxyMsg.gameConditionFieldsMapId,
           reference: ConditionValueReference.map,
         ),
       ),
       23 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSubsectionId,
+          FoxyMsg.gameConditionFieldsSubsectionId,
           reference: ConditionValueReference.area,
         ),
       ),
       24 => _config(
         IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue24,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue24,
           options: {
             for (final entry in CreatureEnums.creatureTypeOptions.entries)
               if (entry.key != 0) entry.key: entry.value,
@@ -586,98 +440,97 @@ class ConditionValueConfig {
       ),
       25 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSpellId,
+          FoxyMsg.gameConditionFieldsSpellId,
           reference: ConditionValueReference.spell,
         ),
       ),
       26 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue26,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue26,
         ),
       ),
       27 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue27,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue27,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigComparisonType,
+          FoxyMsg.gameConditionFieldsComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
       29 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigCreatureId,
+          FoxyMsg.gameConditionFieldsCreatureId,
           reference: ConditionValueReference.creature,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSearchDistance,
+          FoxyMsg.gameConditionFieldsSearchDistance,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSearchForDeadCreatures,
+          FoxyMsg.gameConditionFieldsSearchForDeadCreatures,
           options: ConditionValueConfig.conditionBooleanOptions,
         ),
       ),
       30 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigGameObjectId,
+          FoxyMsg.gameConditionFieldsGameObjectId,
           reference: ConditionValueReference.gameObject,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigSearchDistance,
+          FoxyMsg.gameConditionFieldsSearchDistance,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigObjectStatus,
+          FoxyMsg.gameConditionFieldsObjectStatus,
           options: {
-            0: GameDefaults.definitionsConditionValueConfigDoNotCheck,
-            1: GameDefaults.definitionsConditionValueConfigReady,
-            2: GameDefaults.definitionsConditionValueConfigReady2,
+            0: FoxyMsg.gameConditionValuesDoNotCheck,
+            1: FoxyMsg.gameConditionValuesReady,
+            2: FoxyMsg.gameConditionValuesReady2,
           },
         ),
       ),
       32 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigObjectTypeMask,
+          FoxyMsg.gameConditionFieldsObjectTypeMask,
           flags: ConditionValueConfig.conditionObjectTypeMaskFlags,
         ),
       ),
       33 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigAnotherConditionTarget,
+          FoxyMsg.gameConditionFieldsAnotherConditionTarget,
           options: ConditionValueConfig.conditionTargetOptions,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigRelationshipType,
+          FoxyMsg.gameConditionFieldsRelationshipType,
           options: {
-            0: GameDefaults.definitionsConditionValueConfigSelf,
-            1: GameDefaults.definitionsConditionValueConfigTogether,
-            2: GameDefaults.definitionsConditionValueConfigTeamOrTeam,
-            3: GameDefaults.definitionsConditionValueConfigItSOwned,
-            4: GameDefaults
-                .definitionsConditionValueConfigPassengersWithTheirGears,
-            5: GameDefaults.definitionsConditionValueConfigCreatedBy,
+            0: FoxyMsg.gameConditionValuesSelf,
+            1: FoxyMsg.gameConditionValuesTogether,
+            2: FoxyMsg.gameConditionValuesTeamOrTeam,
+            3: FoxyMsg.gameConditionValuesItSOwned,
+            4: FoxyMsg.gameConditionValuesPassengersWithTheirGears,
+            5: FoxyMsg.gameConditionValuesCreatedBy,
           },
         ),
       ),
       34 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigAnotherConditionTarget,
+          FoxyMsg.gameConditionFieldsAnotherConditionTarget,
           options: ConditionValueConfig.conditionTargetOptions,
         ),
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigResponseLevelMask,
+          FoxyMsg.gameConditionFieldsResponseLevelMask,
           flags: ConditionValueConfig.conditionReputationRankFlags,
         ),
       ),
       35 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigAnotherConditionTarget,
+          FoxyMsg.gameConditionFieldsAnotherConditionTarget,
           options: ConditionValueConfig.conditionTargetOptions,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue35,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue35,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigComparisonType,
+          FoxyMsg.gameConditionFieldsComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
@@ -688,106 +541,103 @@ class ConditionValueConfig {
       106 => const ConditionValueConfig(_unused, _unused, _unused),
       37 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue37,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue37,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigComparisonType,
+          FoxyMsg.gameConditionFieldsComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
       38 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionTypesConditionTypeOptionsValue38,
+          FoxyMsg.gameConditionFieldsConditionTypeOptionsValue38,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigComparisonType,
+          FoxyMsg.gameConditionFieldsComparisonType,
           options: ConditionValueConfig.conditionComparisonOptions,
         ),
       ),
       45 => _config(
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigPetTypeMask,
+          FoxyMsg.gameConditionFieldsPetTypeMask,
           flags: ConditionValueConfig.conditionPetTypeFlags,
         ),
       ),
       47 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigQuestId,
+          FoxyMsg.gameConditionFieldsQuestId,
           reference: ConditionValueReference.quest,
         ),
         const IntegerFlagsFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigTaskStateMask,
+          FoxyMsg.gameConditionFieldsTaskStateMask,
           flags: ConditionValueConfig.conditionQuestStatusFlags,
         ),
       ),
       48 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigQuestId,
+          FoxyMsg.gameConditionFieldsQuestId,
           reference: ConditionValueReference.quest,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigTargetIndex,
+          FoxyMsg.gameConditionFieldsTargetIndex,
           options: {
-            0: GameDefaults
-                .definitionsConditionSourceTypesConditionTargetOptionsValue0,
-            1: GameDefaults
-                .definitionsConditionSourceTypesConditionTargetOptionsValue1,
-            2: GameDefaults
-                .definitionsConditionSourceTypesConditionTargetOptionsValue2,
-            3: GameDefaults.definitionsConditionValueConfigObjective3,
+            0: FoxyMsg.gameConditionValuesConditionTargetOptionsValue0,
+            1: FoxyMsg.gameConditionValuesConditionTargetOptionsValue1,
+            2: FoxyMsg.gameConditionValuesConditionTargetOptionsValue2,
+            3: FoxyMsg.gameConditionValuesObjective3,
           },
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigTargetCount,
+          FoxyMsg.gameConditionFieldsTargetCount,
         ),
       ),
       49 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigMapDifficulty,
+          FoxyMsg.gameConditionFieldsMapDifficulty,
           options: ConditionValueConfig.conditionDifficultyOptions,
         ),
       ),
       102 => _config(
         IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigHaloType,
+          FoxyMsg.gameConditionFieldsHaloType,
           options: ConditionValueConfig.conditionAuraTypeOptions,
         ),
       ),
       103 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigWorldScriptId,
+          FoxyMsg.gameConditionFieldsWorldScriptId,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigStatus,
+          FoxyMsg.gameConditionFieldsStatus,
         ),
       ),
       104 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigAiDataId,
+          FoxyMsg.gameConditionFieldsAiDataId,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigExpectations,
+          FoxyMsg.gameConditionFieldsExpectations,
         ),
       ),
       105 => _config(
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigCheckCurrentDifficulty,
+          FoxyMsg.gameConditionFieldsCheckCurrentDifficulty,
           options: ConditionValueConfig.conditionBooleanOptions,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigMapDifficulty,
+          FoxyMsg.gameConditionFieldsMapDifficulty,
           options: ConditionValueConfig.conditionDifficultyOptions,
         ),
       ),
       _ => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigParameters1,
+          FoxyMsg.gameConditionFieldsParameters1,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigParameters2,
+          FoxyMsg.gameConditionFieldsParameters2,
         ),
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          GameDefaults.definitionsConditionValueConfigParameters3,
+          FoxyMsg.gameConditionFieldsParameters3,
         ),
       ),
     };
@@ -820,63 +670,59 @@ class ConditionValueConfig {
 
   static ConditionValueConfig _objectEntryConfig(int value1) => _config(
     const IntegerEnumFieldSpec<ConditionValueReference>(
-      GameDefaults.definitionsConditionValueConfigObjectType,
+      FoxyMsg.gameConditionFieldsObjectType,
       options: {
-        3: GameDefaults
-            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue8,
-        4: GameDefaults
-            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue16,
-        5: GameDefaults
-            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue32,
-        7: GameDefaults
-            .definitionsConditionValueConfigConditionObjectTypeMaskFlagsValue128,
+        3: FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue8,
+        4: FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue16,
+        5: FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue32,
+        7: FoxyMsg.gameConditionValuesConditionObjectTypeMaskFlagsValue128,
       },
     ),
     switch (value1) {
       3 => const IntegerReferenceFieldSpec<ConditionValueReference>(
-        GameDefaults.definitionsConditionValueConfigObjectEntry,
+        FoxyMsg.gameConditionFieldsObjectEntry,
         reference: ConditionValueReference.creature,
       ),
       5 => const IntegerReferenceFieldSpec<ConditionValueReference>(
-        GameDefaults.definitionsConditionValueConfigObjectEntry,
+        FoxyMsg.gameConditionFieldsObjectEntry,
         reference: ConditionValueReference.gameObject,
       ),
       _ => const IntegerNumberFieldSpec<ConditionValueReference>(
-        GameDefaults.definitionsConditionValueConfigObjectEntry,
+        FoxyMsg.gameConditionFieldsObjectEntry,
       ),
     },
     const IntegerNumberFieldSpec<ConditionValueReference>(
-      GameDefaults.definitionsConditionValueConfigGeneratingAggravable,
+      FoxyMsg.gameConditionFieldsGeneratingAggravable,
     ),
   );
 
   static ConditionValueConfig _standStateConfig(int value1) => _config(
     const IntegerEnumFieldSpec<ConditionValueReference>(
-      GameDefaults.definitionsConditionValueConfigStatusMode,
+      FoxyMsg.gameConditionFieldsStatusMode,
       options: {
-        0: GameDefaults.definitionsConditionValueConfigPrecisionStatus,
-        1: GameDefaults.definitionsConditionValueConfigStandUpSitDown,
+        0: FoxyMsg.gameConditionValuesPrecisionStatus,
+        1: FoxyMsg.gameConditionValuesStandUpSitDown,
       },
     ),
     IntegerEnumFieldSpec<ConditionValueReference>(
-      GameDefaults.definitionsConditionTypesConditionTypeOptionsValue42,
+      FoxyMsg.gameConditionFieldsConditionTypeOptionsValue42,
       options: value1 == 0
           ? const {
-              0: GameDefaults.definitionsConditionValueConfigStandUp,
-              1: GameDefaults.definitionsConditionValueConfigSitDown,
-              2: GameDefaults.definitionsConditionValueConfigTheChair,
-              3: GameDefaults.definitionsConditionValueConfigSleep,
-              4: GameDefaults.definitionsConditionValueConfigLowChair,
-              5: GameDefaults.definitionsConditionValueConfigTheChair2,
-              6: GameDefaults.definitionsConditionValueConfigHighChair,
-              7: GameDefaults
-                  .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue17,
-              8: GameDefaults.definitionsConditionValueConfigOnYourKnees,
-              9: GameDefaults.definitionsConditionValueConfigIlluminati,
+              0: FoxyMsg.gameConditionValuesStandUp,
+              1: FoxyMsg.gameConditionValuesSitDown,
+              2: FoxyMsg.gameConditionValuesTheChair,
+              3: FoxyMsg.gameConditionValuesSleep,
+              4: FoxyMsg.gameConditionValuesLowChair,
+              5: FoxyMsg.gameConditionValuesTheChair2,
+              6: FoxyMsg.gameConditionValuesHighChair,
+              7: FoxyMsg
+                  .gameConditionValuesAchievementCriteriaTypeOptionsValue17,
+              8: FoxyMsg.gameConditionValuesOnYourKnees,
+              9: FoxyMsg.gameConditionValuesIlluminati,
             }
           : const {
-              0: GameDefaults.definitionsConditionValueConfigAnyStandUp,
-              1: GameDefaults.definitionsConditionValueConfigSitDownSitDown,
+              0: FoxyMsg.gameConditionValuesAnyStandUp,
+              1: FoxyMsg.gameConditionValuesSitDownSitDown,
             },
     ),
   );

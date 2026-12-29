@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -43,8 +44,18 @@ void main() {
     expect(PlayerCreateInfoConstants.classBit(11), 1024);
     expect(PlayerCreateInfoConstants.playerCreatePlayableRaceMask, 1791);
     expect(PlayerCreateInfoConstants.playerCreatePlayableClassMask, 1535);
-    expect(PlayerCreateInfoConstants.playerCreateItemRaceOptions[0], '全部种族');
-    expect(PlayerCreateInfoConstants.playerCreateItemClassOptions[0], '全部职业');
+    expect(
+      FoxyTexts.chinese.resolve(
+        PlayerCreateInfoConstants.playerCreateItemRaceOptions[0]!,
+      ),
+      '全部种族',
+    );
+    expect(
+      FoxyTexts.chinese.resolve(
+        PlayerCreateInfoConstants.playerCreateItemClassOptions[0]!,
+      ),
+      '全部职业',
+    );
   });
 
   test('Action types contain only Player ActionButtonType values', () {

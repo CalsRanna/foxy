@@ -234,9 +234,9 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             label: context.t.modules.creatureTemplate.columns.chatType,
             width: 140,
             cell: (context, item) => Text(
-              context.t.definition(
-                CreatureTextConstants.chatTypes[item.type] ??
-                    item.type.toString(),
+              context.t.resolveOr(
+                CreatureTextConstants.chatTypes[item.type],
+                item.type.toString(),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

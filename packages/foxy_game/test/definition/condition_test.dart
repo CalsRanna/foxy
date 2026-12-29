@@ -1,4 +1,5 @@
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -62,7 +63,7 @@ void main() {
       (item.value1 as IntegerReferenceFieldSpec).reference,
       ConditionValueReference.item,
     );
-    expect(item.value2.label, '数量');
+    expect(FoxyTexts.chinese.resolve(item.value2.label), '数量');
     expect(
       (item.value3 as IntegerEnumFieldSpec).options,
       ConditionValueConfig.conditionBooleanOptions,
@@ -88,21 +89,28 @@ void main() {
       ConditionValueReference.gameObject,
     );
     expect(
-      (ConditionValueConfig.forType(31, value1: 4).value2
-              as IntegerNumberFieldSpec)
-          .label,
+      FoxyTexts.chinese.resolve(
+        (ConditionValueConfig.forType(31, value1: 4).value2
+                as IntegerNumberFieldSpec)
+            .label,
+      ),
       '对象条目',
     );
     expect(
       (ConditionValueConfig.forType(47).value2 as IntegerFlagsFieldSpec).flags,
       ConditionValueConfig.conditionQuestStatusFlags,
     );
-    expect(ConditionValueConfig.forType(103).value1.label, '世界脚本 ID');
     expect(
-      (ConditionValueConfig.forType(42, value1: 1).value2
-              as IntegerEnumFieldSpec)
-          .options,
-      equals({0: '任意站立状态', 1: '任意坐下状态'}),
+      FoxyTexts.chinese.resolve(ConditionValueConfig.forType(103).value1.label),
+      '世界脚本 ID',
     );
+    expect({
+      for (final e
+          in (ConditionValueConfig.forType(42, value1: 1).value2
+                  as IntegerEnumFieldSpec)
+              .options
+              .entries)
+        e.key: FoxyTexts.chinese.resolve(e.value),
+    }, equals({0: '任意站立状态', 1: '任意坐下状态'}));
   });
 }

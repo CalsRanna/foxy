@@ -115,14 +115,14 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
             label: context.t.modules.itemTemplate.columns.labelClass,
             width: 120,
             cell: (_, item) => Text(
-              context.t.definition(ItemHelpers.getItemClassName(item.classId)),
+              context.t.resolve(ItemHelpers.getItemClassName(item.classId)),
             ),
           ),
           FoxyTableColumn.fixed(
             label: context.t.modules.itemTemplate.columns.subclass,
             width: 120,
             cell: (_, item) => Text(
-              context.t.definition(
+              context.t.resolve(
                 ItemHelpers.getItemSubclassName(item.classId, item.subclass),
               ),
             ),
@@ -131,7 +131,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
             label: context.t.modules.itemTemplate.columns.slot,
             width: 120,
             cell: (_, item) => Text(
-              context.t.definition(
+              context.t.resolve(
                 ItemHelpers.getItemInventoryTypeName(item.inventoryType),
               ),
             ),

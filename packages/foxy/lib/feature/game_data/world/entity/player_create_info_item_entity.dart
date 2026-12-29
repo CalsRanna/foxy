@@ -13,7 +13,7 @@ part 'player_create_info_item_entity.g.dart';
 class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataPlayerCreateInfoActionRace,
+    FoxyMsg.metadataPlayerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerCreateItemRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -21,7 +21,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataPlayerCreateInfoActionLabelClass,
+    FoxyMsg.metadataPlayerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerCreateItemClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -29,7 +29,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataCreatureQuestItemItemId,
+    FoxyMsg.metadataCreatureQuestItemItemId,
     table: 'item_template',
     column: 'entry',
   )
@@ -65,12 +65,12 @@ extension BriefPlayerCreateInfoItemEntityDisplay
 extension BriefPlayerCreateInfoItemEntityLabel
     on BriefPlayerCreateInfoItemEntity {
   /// Class label, with the numeric value as a fallback.
-  String get classLabel =>
+  FoxyMessage get classLabel =>
       PlayerCreateInfoConstants.playerCreateItemClassOptions[class_] ??
-      class_.toString();
+      FoxyMessage.literal(class_.toString());
 
   /// Race label, with the numeric value as a fallback.
-  String get raceLabel =>
+  FoxyMessage get raceLabel =>
       PlayerCreateInfoConstants.playerCreateItemRaceOptions[race] ??
-      race.toString();
+      FoxyMessage.literal(race.toString());
 }

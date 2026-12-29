@@ -9,7 +9,7 @@ part 'area_trigger_tavern_entity.g.dart';
 class AreaTriggerTavernEntity with _AreaTriggerTavernEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyDefaults.metadataAreaTriggerQuestId,
+    FoxyMsg.metadataAreaTriggerQuestId,
     table: 'areatrigger',
     column: 'entry',
   )
@@ -20,7 +20,7 @@ class AreaTriggerTavernEntity with _AreaTriggerTavernEntityMixin {
   final String? name;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyDefaults.metadataAreaTriggerTavernFaction,
+    FoxyMsg.metadataAreaTriggerTavernFaction,
     values: AreaTableConstants.areaTeamOptions,
   )
   @FoxyFullField('faction')

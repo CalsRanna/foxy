@@ -17,8 +17,7 @@ void main() {
     expect(ref.conditionTypeText(en), 'Reference -8');
     expect(ref.sourceTypeText(en), 'Reference -3');
     final edition = FoxyTexts.community('en-US', {
-      'definitions.yaml':
-          'conditionValueConfig:\n  conditionRaceFlagsValue1: Custom',
+      'game/condition.yaml': 'values:\n  conditionRaceFlagsValue1: Custom',
     });
     expect(race.conditionValue1Text(edition), 'Custom, 兽人');
   });

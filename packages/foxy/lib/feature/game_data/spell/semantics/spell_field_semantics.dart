@@ -14,15 +14,15 @@ abstract final class SpellFieldSemantics {
         when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
         semantics: type.key == -1
             ? const ColumnSemantics.unused(
-                label: FoxyDefaults
-                    .metadataSpellFieldSemanticsUnlimitedTypeOfEquipment,
+                label:
+                    FoxyMsg.metadataSpellFieldSemanticsUnlimitedTypeOfEquipment,
               )
             : ColumnSemantics.flags(
-                label: FoxyTexts.chinese.shared.spellFieldSemantics
-                    .subclassMask(type.value),
+                label: FoxyTexts.msg.shared.spellFieldSemantics.subclassMask(
+                  type.value,
+                ),
                 specialValues: const {
-                  0: FoxyDefaults
-                      .metadataSpellFieldSemanticsUnlimitedSubcategory,
+                  0: FoxyMsg.metadataSpellFieldSemanticsUnlimitedSubcategory,
                 },
                 flags: [
                   for (final bit in SpellFlags.equippedItemSubclasses(type.key))
@@ -64,8 +64,10 @@ abstract final class SpellFieldSemantics {
           SpellEnums.isAuraEffect,
         ))
           ColumnSemanticBranch(
-            label:
-                '${SpellEnums.spellEffectOptions[type]} · ${SpellEnums.spellAuraTypeOptions[entry.key]}',
+            label: FoxyTexts.msg.shared.spellFieldSemantics.effectAura(
+              effect: SpellEnums.spellEffectOptions[type]!,
+              aura: SpellEnums.spellAuraTypeOptions[entry.key]!,
+            ),
             when: [
               ColumnSemanticCondition.equals(effect, type),
               ColumnSemanticCondition.equals(aura, entry.key),

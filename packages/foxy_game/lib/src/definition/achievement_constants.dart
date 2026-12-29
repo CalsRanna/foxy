@@ -1,5 +1,5 @@
-import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class AchievementConstants {
   static const achievementKnownFlagMask = 0x000003ff;
@@ -8,283 +8,168 @@ abstract final class AchievementConstants {
   static const achievementFlagOptions = [
     FlagItem(
       0x00000001,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue1,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue1,
     ),
     FlagItem(
       0x00000002,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue2,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue2,
     ),
     FlagItem(
       0x00000004,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue4,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue4,
     ),
     FlagItem(
       0x00000008,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue8,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue8,
     ),
     FlagItem(
       0x00000010,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue16,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue16,
     ),
     FlagItem(
       0x00000020,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue32,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue32,
     ),
     FlagItem(
       0x00000040,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue64,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue64,
     ),
     FlagItem(
       0x00000080,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementFlagOptionsValue128,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue128,
     ),
     FlagItem(
       0x00000100,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementFlagOptionsValue256,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue256,
     ),
     FlagItem(
       0x00000200,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementFlagOptionsValue512,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue512,
     ),
   ];
 
   /// AzerothCore DBCEnums.h::AchievementFaction.
   static const achievementFactionOptions = {
-    -1: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsMinus1,
-    0: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsValue0,
-    1: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsValue1,
+    -1: FoxyMsg.gameAchievementOptionsAchievementFactionOptionsMinus1,
+    0: FoxyMsg.gameAchievementOptionsAchievementFactionOptionsValue0,
+    1: FoxyMsg.gameAchievementOptionsAchievementFactionOptionsValue1,
   };
 
   /// AchievementCriteriaTimedTypes; zero means no timer.
   static const achievementCriteriaTimedTypeOptions = {
-    0: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue0,
-    1: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue1,
-    2: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue2,
-    5: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue5,
-    6: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue6,
-    7: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue7,
-    9: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue9,
+    0: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue0,
+    1: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue1,
+    2: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue2,
+    5: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue5,
+    6: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue6,
+    7: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue7,
+    9: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue9,
   };
 
   /// Named AchievementCriteriaTypes in AzerothCore DBCEnums.h (excluding TOTAL).
   static const achievementCriteriaTypeOptions = {
-    0: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue7,
-    1: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue1,
-    5: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue5,
-    7: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue7,
-    8: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue8,
-    9: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue9,
-    10: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue10,
-    11: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue11,
-    13: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue13,
-    14: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue14,
-    15: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue15,
-    16: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue16,
-    17: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue17,
-    18: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue18,
-    19: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue19,
-    20: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue20,
-    23: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue23,
-    24: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue24,
-    26: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue26,
-    27: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue27,
-    28: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue6,
-    29: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue5,
-    30: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue30,
-    31: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue31,
-    32: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue32,
-    33: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue33,
-    34: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue34,
-    35: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue35,
-    36: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue36,
-    37: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue37,
-    38: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue38,
-    39: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue39,
-    40: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue40,
-    41: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTimedTypeOptionsValue9,
-    42: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue42,
-    43: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue43,
-    44: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue44,
-    45: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue45,
-    46: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue46,
-    47: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue47,
-    48: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue48,
-    49: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue49,
-    50: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue50,
-    51: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue51,
-    52: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue52,
-    53: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue53,
-    54: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue54,
-    55: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue55,
-    56: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue56,
-    57: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue57,
-    59: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue59,
-    60: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue60,
-    61: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue61,
-    62: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue62,
-    63: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue63,
-    65: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue65,
-    66: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue66,
-    67: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue67,
-    68: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue68,
-    69: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue69,
-    70: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue70,
-    72: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue72,
-    74: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue74,
-    75: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue75,
-    76: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue76,
-    77: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue77,
-    78: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue78,
-    80: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue80,
-    82: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue82,
-    83: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue83,
-    84: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue84,
-    85: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue85,
-    86: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue86,
-    87: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue87,
-    88: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue88,
-    89: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue89,
-    90: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue90,
-    91: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue91,
-    93: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue93,
-    94: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue94,
-    95: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue95,
-    96: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue96,
-    97: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue97,
-    98: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue98,
-    99: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue99,
-    100: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue100,
-    101: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue101,
-    102: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue102,
-    103: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue103,
-    104: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue104,
-    105: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue105,
-    106: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue106,
-    107: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue107,
-    108: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue108,
-    109: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue109,
-    110: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue110,
-    112: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue112,
-    113: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue113,
-    114: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue114,
-    115: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue115,
-    117: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue117,
-    119: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaTypeOptionsValue119,
+    0: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue7,
+    1: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue1,
+    5: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue5,
+    7: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue7,
+    8: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue8,
+    9: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue9,
+    10: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue10,
+    11: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue11,
+    13: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue13,
+    14: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue14,
+    15: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue15,
+    16: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue16,
+    17: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue17,
+    18: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue18,
+    19: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue19,
+    20: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue20,
+    23: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue23,
+    24: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue24,
+    26: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue26,
+    27: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue27,
+    28: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue6,
+    29: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue5,
+    30: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue30,
+    31: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue31,
+    32: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue32,
+    33: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue33,
+    34: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue34,
+    35: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue35,
+    36: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue36,
+    37: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue37,
+    38: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue38,
+    39: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue39,
+    40: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue40,
+    41: FoxyMsg.gameAchievementOptionsAchievementCriteriaTimedTypeOptionsValue9,
+    42: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue42,
+    43: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue43,
+    44: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue44,
+    45: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue45,
+    46: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue46,
+    47: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue47,
+    48: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue48,
+    49: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue49,
+    50: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue50,
+    51: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue51,
+    52: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue52,
+    53: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue53,
+    54: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue54,
+    55: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue55,
+    56: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue56,
+    57: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue57,
+    59: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue59,
+    60: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue60,
+    61: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue61,
+    62: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue62,
+    63: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue63,
+    65: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue65,
+    66: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue66,
+    67: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue67,
+    68: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue68,
+    69: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue69,
+    70: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue70,
+    72: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue72,
+    74: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue74,
+    75: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue75,
+    76: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue76,
+    77: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue77,
+    78: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue78,
+    80: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue80,
+    82: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue82,
+    83: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue83,
+    84: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue84,
+    85: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue85,
+    86: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue86,
+    87: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue87,
+    88: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue88,
+    89: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue89,
+    90: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue90,
+    91: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue91,
+    93: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue93,
+    94: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue94,
+    95: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue95,
+    96: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue96,
+    97: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue97,
+    98: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue98,
+    99: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue99,
+    100: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue100,
+    101: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue101,
+    102: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue102,
+    103: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue103,
+    104: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue104,
+    105: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue105,
+    106: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue106,
+    107: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue107,
+    108: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue108,
+    109: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue109,
+    110: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue110,
+    112: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue112,
+    113: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue113,
+    114: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue114,
+    115: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue115,
+    117: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue117,
+    119: FoxyMsg.gameAchievementOptionsAchievementCriteriaTypeOptionsValue119,
   };
 
   /// Additional unnamed types in the 3.3.5.12340 client must round-trip.
@@ -304,52 +189,41 @@ abstract final class AchievementConstants {
   static const achievementCriteriaFlagOptions = [
     FlagItem(
       0x00000001,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementFlagOptionsValue128,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue128,
     ),
     FlagItem(
       0x00000002,
-      GameDefaults.definitionsAchievementConstantsAchievementFlagOptionsValue2,
+      FoxyMsg.gameAchievementOptionsAchievementFlagOptionsValue2,
     ),
     FlagItem(
       0x00000004,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementCriteriaFlagOptionsValue4,
+      FoxyMsg.gameAchievementOptionsAchievementCriteriaFlagOptionsValue4,
     ),
     FlagItem(
       0x00000008,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementCriteriaFlagOptionsValue8,
+      FoxyMsg.gameAchievementOptionsAchievementCriteriaFlagOptionsValue8,
     ),
     FlagItem(
       0x00000010,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementCriteriaFlagOptionsValue16,
+      FoxyMsg.gameAchievementOptionsAchievementCriteriaFlagOptionsValue16,
     ),
     FlagItem(
       0x00000020,
-      GameDefaults
-          .definitionsAchievementConstantsAchievementCriteriaFlagOptionsValue32,
+      FoxyMsg.gameAchievementOptionsAchievementCriteriaFlagOptionsValue32,
     ),
   ];
 
   /// AchievementCriteriaCondition values used by Start/Fail event fields.
   static const achievementCriteriaConditionOptions = {
-    0: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue0,
-    1: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue1,
-    2: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue2,
-    3: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue3,
-    4: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue4,
-    9: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue9,
-    10: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue10,
-    13: GameDefaults
-        .definitionsAchievementConstantsAchievementCriteriaConditionOptionsValue13,
+    0: FoxyMsg.gameAchievementOptionsAchievementCriteriaConditionOptionsValue0,
+    1: FoxyMsg.gameAchievementOptionsAchievementCriteriaConditionOptionsValue1,
+    2: FoxyMsg.gameAchievementOptionsAchievementCriteriaConditionOptionsValue2,
+    3: FoxyMsg.gameAchievementOptionsAchievementCriteriaConditionOptionsValue3,
+    4: FoxyMsg.gameAchievementOptionsAchievementCriteriaConditionOptionsValue4,
+    9: FoxyMsg.gameAchievementOptionsAchievementCriteriaConditionOptionsValue9,
+    10: FoxyMsg
+        .gameAchievementOptionsAchievementCriteriaConditionOptionsValue10,
+    13: FoxyMsg
+        .gameAchievementOptionsAchievementCriteriaConditionOptionsValue13,
   };
 }

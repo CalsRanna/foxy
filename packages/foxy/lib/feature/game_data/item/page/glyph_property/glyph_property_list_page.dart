@@ -116,10 +116,10 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
             label: context.t.modules.glyphProperty.columns.sculptureType,
             width: 120,
             cell: (_, item) => Text(
-              context.t.definition(
+              context.t.resolveOr(
                 GlyphPropertyConstants.glyphPropertySlotTypeOptions[item
-                        .glyphSlotFlags] ??
-                    item.glyphSlotFlags.toString(),
+                    .glyphSlotFlags],
+                item.glyphSlotFlags.toString(),
               ),
             ),
           ),

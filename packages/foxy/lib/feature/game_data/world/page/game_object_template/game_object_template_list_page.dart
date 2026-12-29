@@ -104,8 +104,7 @@ class _GameObjectTemplateListPageState extends State<GameObjectTemplateListPage>
           FoxyTableColumn.fixed(
             label: context.t.modules.gameObjectTemplate.columns.type,
             width: 120,
-            cell: (_, template) =>
-                Text(context.t.definition(template.typeLabel)),
+            cell: (_, template) => Text(context.t.resolve(template.typeLabel)),
           ),
           FoxyTableColumn.fixed(
             label: context.t.modules.gameObjectTemplate.columns.dimensions,

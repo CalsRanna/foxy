@@ -13,11 +13,11 @@ abstract final class PlayerCreateInfoActionFieldSemantics {
           when: [ColumnSemanticCondition.equals(type, entry.key)],
           semantics: switch (entry.key) {
             0 => const ColumnSemantics.reference(
-              label: FoxyDefaults.metadataMenuSpellTitle,
+              label: FoxyMsg.metadataMenuSpellTitle,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             128 => const ColumnSemantics.reference(
-              label: FoxyDefaults.metadataCreatureQuestItemItemId,
+              label: FoxyMsg.metadataCreatureQuestItemItemId,
               reference: ColumnReference(
                 table: 'item_template',
                 column: 'entry',

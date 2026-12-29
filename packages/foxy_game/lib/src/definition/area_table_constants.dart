@@ -1,16 +1,13 @@
-import 'package:foxy_game/game_defaults.dart';
 import 'package:foxy_game/src/definition/flag_item.dart';
+import 'package:foxy_i18n/message.dart';
 
 abstract final class AreaTableConstants {
   /// AzerothCore DBCEnums.h::AreaTeams used by AreaTableEntry::team.
   static const areaTeamOptions = {
-    0: GameDefaults.definitionsAreaTableConstantsAreaTeamOptionsValue0,
-    2: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsValue1,
-    4: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsValue0,
-    6: GameDefaults
-        .definitionsAchievementConstantsAchievementFactionOptionsMinus1,
+    0: FoxyMsg.gameAreaTableOptionsAreaTeamOptionsValue0,
+    2: FoxyMsg.gameAreaTableOptionsAchievementFactionOptionsValue1,
+    4: FoxyMsg.gameAreaTableOptionsAchievementFactionOptionsValue0,
+    6: FoxyMsg.gameAreaTableOptionsAchievementFactionOptionsMinus1,
   };
 
   static const areaTableMaxAreaBit = 4095;
@@ -19,125 +16,74 @@ abstract final class AreaTableConstants {
 
   /// AzerothCore DBCEnums.h::AreaFlags for the 3.3.5a AreaTable DBC.
   static const areaFlagOptions = [
-    FlagItem(
-      0x00000001,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue1,
-    ),
-    FlagItem(
-      0x00000002,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue2,
-    ),
-    FlagItem(
-      0x00000004,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue4,
-    ),
-    FlagItem(
-      0x00000008,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue8,
-    ),
-    FlagItem(
-      0x00000010,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue16,
-    ),
-    FlagItem(
-      0x00000020,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue32,
-    ),
-    FlagItem(
-      0x00000040,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue64,
-    ),
-    FlagItem(
-      0x00000080,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue128,
-    ),
-    FlagItem(
-      0x00000100,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue256,
-    ),
-    FlagItem(
-      0x00000200,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue512,
-    ),
-    FlagItem(
-      0x00000400,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue1024,
-    ),
-    FlagItem(
-      0x00000800,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue2048,
-    ),
-    FlagItem(
-      0x00001000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue4096,
-    ),
-    FlagItem(
-      0x00002000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue8192,
-    ),
-    FlagItem(
-      0x00004000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue16384,
-    ),
-    FlagItem(
-      0x00008000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue32768,
-    ),
-    FlagItem(
-      0x00010000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue65536,
-    ),
+    FlagItem(0x00000001, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue1),
+    FlagItem(0x00000002, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue2),
+    FlagItem(0x00000004, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue4),
+    FlagItem(0x00000008, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue8),
+    FlagItem(0x00000010, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue16),
+    FlagItem(0x00000020, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue32),
+    FlagItem(0x00000040, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue64),
+    FlagItem(0x00000080, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue128),
+    FlagItem(0x00000100, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue256),
+    FlagItem(0x00000200, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue512),
+    FlagItem(0x00000400, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue1024),
+    FlagItem(0x00000800, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue2048),
+    FlagItem(0x00001000, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue4096),
+    FlagItem(0x00002000, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue8192),
+    FlagItem(0x00004000, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue16384),
+    FlagItem(0x00008000, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue32768),
+    FlagItem(0x00010000, FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue65536),
     FlagItem(
       0x00020000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue131072,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue131072,
     ),
     FlagItem(
       0x00040000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue262144,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue262144,
     ),
     FlagItem(
       0x00080000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue524288,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue524288,
     ),
     FlagItem(
       0x00100000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue1048576,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue1048576,
     ),
     FlagItem(
       0x00200000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue2097152,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue4194304,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue4194304,
     ),
     FlagItem(
       0x00800000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue8388608,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue8388608,
     ),
     FlagItem(
       0x01000000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue16777216,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue16777216,
     ),
     FlagItem(
       0x02000000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue33554432,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue33554432,
     ),
     FlagItem(
       0x04000000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue67108864,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue67108864,
     ),
     FlagItem(
       0x08000000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue134217728,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue134217728,
     ),
     FlagItem(
       0x20000000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue536870912,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue536870912,
     ),
     FlagItem(
       0x40000000,
-      GameDefaults.definitionsAreaTableConstantsAreaFlagOptionsValue1073741824,
+      FoxyMsg.gameAreaTableOptionsAreaFlagOptionsValue1073741824,
     ),
   ];
 }

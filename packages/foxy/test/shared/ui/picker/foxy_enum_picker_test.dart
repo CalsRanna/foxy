@@ -30,7 +30,7 @@ void main() {
                 builder: (context) => FoxyEnumPicker<int>(
                   controller: controller,
                   title: context.t.modules.itemTemplate.fields.quality,
-                  options: context.t.game.item.quality,
+                  options: ItemEnums.itemQualityOptions,
                 ),
               ),
             ),
@@ -109,7 +109,7 @@ void main() {
       tester,
       controller,
       width: 100,
-      options: const {1: '这是一个很长的枚举选项名称'},
+      options: const {1: FoxyMessage.literal('这是一个很长的枚举选项名称')},
     );
     expect(_input(tester).controller!.text, '这是一个很长的枚举选项名称');
     expect(_input(tester).maxLines, 1);
@@ -246,7 +246,10 @@ void main() {
       await _pumpPicker(
         tester,
         controller,
-        options: const {0: '否', 1: '是'},
+        options: const {
+          0: FoxyMessage.literal('否'),
+          1: FoxyMessage.literal('是'),
+        },
         nullable: true,
       );
       expect(controller.controller.value, isNull);
@@ -406,9 +409,17 @@ void main() {
       first.init(21);
       await tester.pump();
       expect(_input(tester).controller!.text, '香蕉');
-      await _pumpPicker(tester, first, options: const {21: '新名称'});
+      await _pumpPicker(
+        tester,
+        first,
+        options: const {21: FoxyMessage.literal('新名称')},
+      );
       expect(_input(tester).controller!.text, '新名称');
-      await _pumpPicker(tester, first, options: const {1: '苹果'});
+      await _pumpPicker(
+        tester,
+        first,
+        options: const {1: FoxyMessage.literal('苹果')},
+      );
       expect(_input(tester).controller!.text, '21');
       await _pumpPicker(tester, second);
       first.init(1);
@@ -426,7 +437,10 @@ void main() {
     await _pumpPicker(
       tester,
       controller,
-      options: const {'a': 'Alpha', 'B': 'Beta'},
+      options: const {
+        'a': FoxyMessage.literal('Alpha'),
+        'B': FoxyMessage.literal('Beta'),
+      },
     );
     await _open(tester);
     await tester.enterText(_search, 'b');
@@ -435,7 +449,7 @@ void main() {
     expect(find.text('Beta'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byType(FoxyDataTable<MapEntry<String, String>>),
+        of: find.byType(FoxyDataTable<MapEntry<String, FoxyMessage>>),
         matching: find.text('Alpha'),
       ),
       findsNothing,
@@ -590,9 +604,12 @@ void main() {
     tester,
   ) async {
     final controller = EnumFieldController<int>(fallback: 0)..init(42);
-    await _pumpPicker(tester, controller, options: const <int, String>{});
+    await _pumpPicker(tester, controller, options: const <int, FoxyMessage>{});
     await _open(tester);
-    expect(find.byType(FoxyDataTable<MapEntry<int, String>>), findsOneWidget);
+    expect(
+      find.byType(FoxyDataTable<MapEntry<int, FoxyMessage>>),
+      findsOneWidget,
+    );
     expect(find.text('无匹配选项'), findsOneWidget);
     expect(_confirmButton(tester).enabled, isFalse);
     await tester.tap(find.text('确定'), warnIfMissed: false);
@@ -681,7 +698,11 @@ void main() {
   );
 }
 
-const _options = {1: '苹果', 21: '香蕉', 3: '菠萝'};
+const _options = {
+  1: FoxyMessage.literal('苹果'),
+  21: FoxyMessage.literal('香蕉'),
+  3: FoxyMessage.literal('菠萝'),
+};
 
 Finder get _search => find.descendant(
   of: find.byType(ShadDialog).last,
@@ -714,7 +735,7 @@ Future<void> _open(WidgetTester tester) async {
 Future<void> _pumpPicker<T>(
   WidgetTester tester,
   EnumFieldController<T> controller, {
-  Map<T, String>? options,
+  Map<T, FoxyMessage>? options,
   double width = 280,
   bool nullable = false,
 }) async {
@@ -726,7 +747,7 @@ Future<void> _pumpPicker<T>(
             width: width,
             child: FoxyEnumPicker<T>(
               controller: controller,
-              options: options ?? _options as Map<T, String>,
+              options: options ?? _options as Map<T, FoxyMessage>,
               title: '选择类型',
               placeholder: '请选择',
               nullable: nullable,
@@ -750,7 +771,7 @@ List<int> _selectedRadioValues(WidgetTester tester) => tester
     .map((element) => (element.widget as ShadRadio<int>).value)
     .toList();
 
-FoxyDataTable<MapEntry<int, String>> _table(WidgetTester tester) =>
-    tester.widget<FoxyDataTable<MapEntry<int, String>>>(
-      find.byType(FoxyDataTable<MapEntry<int, String>>),
+FoxyDataTable<MapEntry<int, FoxyMessage>> _table(WidgetTester tester) =>
+    tester.widget<FoxyDataTable<MapEntry<int, FoxyMessage>>>(
+      find.byType(FoxyDataTable<MapEntry<int, FoxyMessage>>),
     );

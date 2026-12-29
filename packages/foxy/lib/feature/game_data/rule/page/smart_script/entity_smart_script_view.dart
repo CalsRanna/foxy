@@ -64,9 +64,9 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
             FoxyTableColumn.flex(
               label: context.t.modules.smartScript.columns.events,
               cell: (context, item) => Text(
-                context.t.definition(
-                  SmartScriptConstants.eventTypes[item.eventType] ??
-                      item.eventType.toString(),
+                context.t.resolveOr(
+                  SmartScriptConstants.eventTypes[item.eventType],
+                  item.eventType.toString(),
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -75,9 +75,9 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
             FoxyTableColumn.flex(
               label: context.t.modules.smartScript.columns.actions,
               cell: (context, item) => Text(
-                context.t.definition(
-                  SmartScriptConstants.actionTypes[item.actionType] ??
-                      item.actionType.toString(),
+                context.t.resolveOr(
+                  SmartScriptConstants.actionTypes[item.actionType],
+                  item.actionType.toString(),
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -86,9 +86,9 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
             FoxyTableColumn.flex(
               label: context.t.modules.smartScript.columns.objective,
               cell: (context, item) => Text(
-                context.t.definition(
-                  SmartScriptConstants.targetTypes[item.targetType] ??
-                      item.targetType.toString(),
+                context.t.resolveOr(
+                  SmartScriptConstants.targetTypes[item.targetType],
+                  item.targetType.toString(),
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

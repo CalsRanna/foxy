@@ -7,20 +7,18 @@ abstract final class ItemFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyDefaults.metadataItemFieldSemanticsUnlimitedMap,
+        label: FoxyMsg.metadataItemFieldSemanticsUnlimitedMap,
         when: [ColumnSemanticCondition.equals(column, 0)],
         semantics: const ColumnSemantics.number(
-          label: FoxyDefaults.metadataItemTemplateMapId,
-          specialValues: {
-            0: FoxyDefaults.metadataItemFieldSemanticsUnlimitedMap,
-          },
+          label: FoxyMsg.metadataItemTemplateMapId,
+          specialValues: {0: FoxyMsg.metadataItemFieldSemanticsUnlimitedMap},
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyDefaults.metadataItemFieldSemanticsSpecifiedMap,
+        label: FoxyMsg.metadataItemFieldSemanticsSpecifiedMap,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyDefaults.metadataItemTemplateMapId,
+          label: FoxyMsg.metadataItemTemplateMapId,
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
       ),
@@ -41,28 +39,28 @@ abstract final class ItemFieldSemantics {
       if (first != null)
         for (final spell in ItemEnums.learningSpellIds)
           ColumnSemanticBranch(
-            label: FoxyDefaults.metadataItemFieldSemanticsLearningFormat,
+            label: FoxyMsg.metadataItemFieldSemanticsLearningFormat,
             when: [ColumnSemanticCondition.equals(first, spell)],
             semantics: const ColumnSemantics.unused(
-              label: FoxyDefaults.metadataItemSetItemId10SpecialValues,
+              label: FoxyMsg.metadataItemSetItemId10SpecialValues,
             ),
           ),
       ColumnSemanticBranch(
-        label: FoxyDefaults.metadataItemFieldSemanticsNoReference,
+        label: FoxyMsg.metadataItemFieldSemanticsNoReference,
         when: [...active, ColumnSemanticCondition.lessThan(id, 1)],
         semantics: const ColumnSemantics.number(
-          label: FoxyDefaults.metadataItemFieldSemanticsMagicNumber,
+          label: FoxyMsg.metadataItemFieldSemanticsMagicNumber,
           specialValues: {
-            0: FoxyDefaults.metadataTrainerFieldSemanticsNone,
-            -1: FoxyDefaults.metadataItemFieldSemanticsSkipMagicSearch,
+            0: FoxyMsg.metadataTrainerFieldSemanticsNone,
+            -1: FoxyMsg.metadataItemFieldSemanticsSkipMagicSearch,
           },
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyDefaults.metadataItemFieldSemanticsAccompaniment,
+        label: FoxyMsg.metadataItemFieldSemanticsAccompaniment,
         when: [...active, ColumnSemanticCondition.greaterThan(id, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyDefaults.metadataMenuSpellTitle,
+          label: FoxyMsg.metadataMenuSpellTitle,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
@@ -77,7 +75,7 @@ abstract final class ItemFieldSemantics {
           label: entry.value,
           when: [ColumnSemanticCondition.equals(classColumn, entry.key)],
           semantics: ColumnSemantics.enumValues(
-            label: FoxyTexts.chinese.shared.itemFieldSemantics.subclass(
+            label: FoxyTexts.msg.shared.itemFieldSemantics.subclass(
               entry.value,
             ),
             values: ItemConstants.itemSubclassOptions(entry.key),
@@ -99,7 +97,7 @@ abstract final class ItemFieldSemantics {
     required bool secondSlot,
   }) {
     ColumnSemantics options(bool learning) => ColumnSemantics.enumValues(
-      label: FoxyDefaults.metadataItemFieldSemanticsTriggerType,
+      label: FoxyMsg.metadataItemFieldSemanticsTriggerType,
       values: ItemEnums.spellTriggers(
         learning: learning,
         secondSlot: secondSlot,
@@ -107,13 +105,13 @@ abstract final class ItemFieldSemantics {
     );
     return [
       ColumnSemanticBranch(
-        label: FoxyDefaults.metadataItemFieldSemanticsNormalFormat,
+        label: FoxyMsg.metadataItemFieldSemanticsNormalFormat,
         when: _ordinary(first),
         semantics: options(false),
       ),
       for (final id in ItemEnums.learningSpellIds)
         ColumnSemanticBranch(
-          label: FoxyDefaults.metadataItemFieldSemanticsLearningFormat,
+          label: FoxyMsg.metadataItemFieldSemanticsLearningFormat,
           when: [ColumnSemanticCondition.equals(first, id)],
           semantics: options(true),
         ),

@@ -219,9 +219,9 @@ class _DungeonAccessRequirementViewState
             width: 120,
             label: context.t.modules.dungeonAccessTemplate.columns.condition,
             cell: (context, item) => Text(
-              context.t.definition(
-                DungeonAccessConstants.requirementTypes[item.requirementType] ??
-                    item.requirementType.toString(),
+              context.t.resolveOr(
+                DungeonAccessConstants.requirementTypes[item.requirementType],
+                item.requirementType.toString(),
               ),
             ),
           ),
@@ -234,9 +234,9 @@ class _DungeonAccessRequirementViewState
             width: 120,
             label: context.t.modules.dungeonAccessTemplate.columns.appliedCamps,
             cell: (context, item) => Text(
-              context.t.definition(
-                DungeonAccessConstants.factions[item.faction] ??
-                    item.faction.toString(),
+              context.t.resolveOr(
+                DungeonAccessConstants.factions[item.faction],
+                item.faction.toString(),
               ),
             ),
           ),
@@ -254,9 +254,9 @@ class _DungeonAccessRequirementViewState
                 .columns
                 .justCheckTheCaptain,
             cell: (_, item) => Text(
-              context.t.definition(
-                CreatureEnums.booleanOptions[item.leaderOnly] ??
-                    item.leaderOnly.toString(),
+              context.t.resolveOr(
+                CreatureEnums.booleanOptions[item.leaderOnly],
+                item.leaderOnly.toString(),
               ),
             ),
           ),

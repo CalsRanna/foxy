@@ -222,5 +222,5 @@ class _ScalingStatDistributionListPageState
   }
 
   String _statLabel(int statId, int bonus) =>
-      '${context.t.definition(ScalingStatDistributionConstants.scalingStatDistributionStatOptions[statId] ?? statId.toString())}($bonus)';
+      '${context.t.resolveOr(ScalingStatDistributionConstants.scalingStatDistributionStatOptions[statId], statId.toString())}($bonus)';
 }
