@@ -406,13 +406,25 @@ final class WhereUsedQueryUseCase {
     return dot == -1 ? normalizedTable : normalizedTable.substring(dot + 1);
   }
 
-  static String? _branchLabel(ReferenceEdge edge) {
+  static FoxyMessage? _branchLabel(ReferenceEdge edge) {
     final branch = edge.branchLabel;
     if (branch == null ||
-        branch.isEmpty ||
         branch == edge.fieldLabel ||
-        branch.startsWith(FoxyDefaults.metadataWhereUsedQueryUseCasePositive) ||
-        branch.startsWith(FoxyDefaults.metadataWhereUsedQueryUseCaseNegative)) {
+        FoxyTexts.chinese.resolve(branch).isEmpty ||
+        FoxyTexts.chinese
+            .resolve(branch)
+            .startsWith(
+              FoxyTexts.chinese.resolve(
+                FoxyMsg.metadataWhereUsedQueryUseCasePositive,
+              ),
+            ) ||
+        FoxyTexts.chinese
+            .resolve(branch)
+            .startsWith(
+              FoxyTexts.chinese.resolve(
+                FoxyMsg.metadataWhereUsedQueryUseCaseNegative,
+              ),
+            )) {
       return null;
     }
     return branch;
@@ -475,7 +487,7 @@ final class WhereUsedQueryUseCase {
 
     final matchedColumns = <String>[];
     final seenColumns = <String>{};
-    final matchedFields = <({String field, String? branch})>{};
+    final matchedFields = <({FoxyMessage field, FoxyMessage? branch})>{};
 
     for (final edge in edges) {
       if (!_edgeMatchesRow(edge, targetId, lowered)) continue;

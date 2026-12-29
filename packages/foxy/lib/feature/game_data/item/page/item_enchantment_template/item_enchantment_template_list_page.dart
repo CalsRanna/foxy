@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemEnchantmentTemplate,
   entity: ItemEnchantmentTemplateEntity,
   filters: (
-    entry: FoxyDefaults.filtersCreatureTemplateEntry,
-    ench: FoxyDefaults.filtersItemEnchantmentTemplateEnch,
+    entry: FoxyMsg.filtersCreatureTemplateEntry,
+    ench: FoxyMsg.filtersItemEnchantmentTemplateEnch,
   ),
 );
 
@@ -70,12 +70,12 @@ class _ItemEnchantmentTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.enchController,
-        placeholder: context.t.metadata(_module.filters.ench),
+        placeholder: context.t.resolve(_module.filters.ench),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -102,8 +102,7 @@ class _ItemEnchantmentTemplateListPageState
             label:
                 context.t.modules.itemEnchantmentTemplate.columns.referenceType,
             width: 120,
-            cell: (_, item) =>
-                Text(context.t.metadata(item.referenceKindLabel)),
+            cell: (_, item) => Text(context.t.resolve(item.referenceKindLabel)),
           ),
           FoxyTableColumn.fixed(
             label: context.t.modules.itemEnchantmentTemplate.columns.phraseId,

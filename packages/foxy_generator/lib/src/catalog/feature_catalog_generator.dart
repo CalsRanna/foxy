@@ -93,7 +93,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
         );
       }
       if (module.filters.isNotEmpty) {
-        final filters = module.filters.map(dartStringLiteral).join(', ');
+        final filters = module.filters.join(', ');
         buffer.writeln('      filters: [$filters],');
       }
       if (module.tabs.isNotEmpty) {
@@ -110,7 +110,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
               : 'localeTable: ${dartStringLiteral(tab.localeTable!)}, ';
           buffer.writeln(
             '        FoxyFeatureTab('
-            'label: ${dartStringLiteral(tab.label)}, '
+            'label: ${tab.label}, '
             '$tablePart'
             '$localePart'
             'kind: $kind),',

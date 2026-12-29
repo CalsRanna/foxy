@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.glyphProperty,
   entity: GlyphPropertyEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    spellName: FoxyDefaults.filtersGlyphPropertySpellid,
+    id: FoxyMsg.filtersBroadcastTextId,
+    spellName: FoxyMsg.filtersGlyphPropertySpellid,
   ),
 );
 
@@ -69,12 +69,12 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.spellNameController,
-        placeholder: context.t.metadata(_module.filters.spellName),
+        placeholder: context.t.resolve(_module.filters.spellName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

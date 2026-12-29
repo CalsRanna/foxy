@@ -5,8 +5,6 @@ import 'package:foxy_i18n/language_source.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
-import 'generate_defaults.dart';
-
 void main(List<String> args) {
   final zhFiles = _files('zh-CN');
   final enFiles = _files('en-US');
@@ -27,8 +25,11 @@ void main(List<String> args) {
   );
   writeGenerated('lib/src/l10n/foxy_catalog_zh.g.dart', generated.zh, check);
   writeGenerated('lib/src/l10n/foxy_catalog_en.g.dart', generated.en, check);
-  generateDefaults(zhFiles, check);
 }
+
+final _filterLabel = RegExp(
+  r'^[^\s()\uFF08\uFF09]+(?: [^\s()\uFF08\uFF09]+)*\uFF08[A-Za-z0-9_ /.]+\uFF09$',
+);
 
 /// Produces typed message IDs, const message constants, a fluent accessor tree,
 /// and two standalone precompiled data libraries from the same YAML schema.
@@ -47,6 +48,9 @@ GeneratedTexts generate(
     final raw = base[path];
     if (raw is! String || raw.isEmpty) {
       throw FormatException('Invalid base text: $path');
+    }
+    if (path.startsWith('filters.') && !_filterLabel.hasMatch(raw)) {
+      throw FormatException('Invalid filter label format: $path');
     }
     final ref = raw.startsWith('@') && !raw.startsWith('@@')
         ? raw.substring(1)
@@ -227,22 +231,6 @@ GeneratedTexts generate(
   }
 
   final lookupsOut = _partHeader('foxy_texts.dart');
-  for (final (group, roots) in [
-    ('_metadata', {'metadata', 'filters', 'uiDefaults'}),
-  ]) {
-    lookupsOut.writeln('const $group = <String, FoxyTextId>{');
-    final seen = <String>{};
-    for (final e in entryList) {
-      if (!roots.contains(e.path.split('.').first)) continue;
-      if (!seen.add(e.text!)) {
-        throw FormatException('Duplicate metadata in $group: ${e.path}');
-      }
-      lookupsOut.writeln('  ${_literal(e.text!)}: FoxyTextId.${e.id},');
-    }
-    lookupsOut
-      ..writeln('};')
-      ..writeln();
-  }
   lookupsOut.writeln('const _qualities = <int, FoxyTextId>{');
   for (final value in qualityKeys) {
     lookupsOut.writeln('  $value: FoxyTextId.gameItemQuality$value,');
@@ -301,6 +289,24 @@ GeneratedTexts generate(
     zh: zhOut,
     en: enOut,
   );
+}
+
+bool isDefault(String path) =>
+    const {'metadata', 'filters', 'uiDefaults'}.contains(path.split('.').first);
+
+void writeGenerated(String path, String code, bool check) {
+  final normalized = code.replaceAll('\r\n', '\n');
+  final file = File(path);
+  if (check) {
+    if (!file.existsSync() ||
+        file.readAsStringSync().replaceAll('\r\n', '\n') != normalized) {
+      throw StateError(
+        'Run dart run tool/generate_i18n.dart in packages/foxy_i18n',
+      );
+    }
+  } else {
+    file.writeAsStringSync(normalized);
+  }
 }
 
 Map<String, String> _files(String locale) {

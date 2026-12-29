@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.referenceLootTemplate,
   entity: ReferenceLootTemplateEntity,
   filters: (
-    entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
-    name: FoxyDefaults.filtersItemExtendedCostName,
+    entry: FoxyMsg.filtersCreatureLootTemplateEntry,
+    name: FoxyMsg.filtersItemExtendedCostName,
   ),
 );
 
@@ -70,12 +70,12 @@ class _ReferenceLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: context.t.metadata(_module.filters.name),
+        placeholder: context.t.resolve(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

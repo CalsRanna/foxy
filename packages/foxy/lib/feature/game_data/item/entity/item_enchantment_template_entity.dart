@@ -74,15 +74,15 @@ extension BriefItemEnchantmentTemplateEntityDisplay
     return ItemEnchantmentReferenceKind.unbound;
   }
 
-  String get referenceKindLabel => switch (referenceKind) {
+  FoxyMessage get referenceKindLabel => switch (referenceKind) {
     ItemEnchantmentReferenceKind.randomProperty =>
-      FoxyDefaults.metadataMenuItemRandomPropertiesTitle,
+      FoxyMsg.metadataMenuItemRandomPropertiesTitle,
     ItemEnchantmentReferenceKind.randomSuffix =>
-      FoxyDefaults.metadataMenuItemRandomSuffixTitle,
+      FoxyMsg.metadataMenuItemRandomSuffixTitle,
     ItemEnchantmentReferenceKind.conflict =>
-      FoxyDefaults.metadataItemEnchantmentTemplateConflict,
+      FoxyMsg.metadataItemEnchantmentTemplateConflict,
     ItemEnchantmentReferenceKind.unbound =>
-      FoxyDefaults.metadataItemEnchantmentTemplateUnbound,
+      FoxyMsg.metadataItemEnchantmentTemplateUnbound,
   };
 
   String get _ambiguousName {

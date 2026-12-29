@@ -21,8 +21,8 @@ class SignedEntityBrief {
 /// One side's data source for the signed-route picker: pure data + query
 /// closures, shareable by multiple pickers.
 class SignedEntitySource {
-  final String title;
-  final String errorLabel;
+  final FoxyMessage title;
+  final FoxyMessage errorLabel;
 
   /// [id] is parsed by the dialog (0 = unset); [name] is raw filter text.
   final Future<List<SignedEntityBrief>> Function(int page, int id, String name)

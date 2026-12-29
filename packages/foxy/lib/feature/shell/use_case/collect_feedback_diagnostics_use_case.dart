@@ -71,19 +71,22 @@ class CollectFeedbackDiagnosticsUseCase {
   Future<String> _safeLoadAppVersion() async {
     final loader = _loadAppVersion;
     if (loader == null) {
-      return FoxyDefaults
-          .metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion;
+      return FoxyTexts.chinese.resolve(
+        FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion,
+      );
     }
     try {
       final version = (await loader())?.trim();
       if (version == null || version.isEmpty) {
-        return FoxyDefaults
-            .metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion;
+        return FoxyTexts.chinese.resolve(
+          FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion,
+        );
       }
       return version;
     } catch (_) {
-      return FoxyDefaults
-          .metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion;
+      return FoxyTexts.chinese.resolve(
+        FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion,
+      );
     }
   }
 

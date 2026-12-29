@@ -186,10 +186,8 @@ class UpdateViewModel {
           ? stagedUpdater
           : installedUpdater;
       if (!await updaterExe.exists()) {
-        errorMessage.value = FoxyTexts.metadataMessage(
-          FoxyDefaults
-              .metadataUpdateViewModelUpdateProgramFileMissingPleaseDownload,
-        );
+        errorMessage.value = FoxyMsg
+            .metadataUpdateViewModelUpdateProgramFileMissingPleaseDownload;
         LoggerUtil.instance.e(
           'Update helper is missing: ${stagedUpdater.path} and '
           '${installedUpdater.path}',
@@ -209,9 +207,8 @@ class UpdateViewModel {
         ], mode: ProcessStartMode.detached);
         _exitProcess(0);
       } catch (error) {
-        errorMessage.value = FoxyTexts.metadataMessage(
-          FoxyDefaults.metadataUpdateViewModelFailedToStartUpdateProgramPlease,
-        );
+        errorMessage.value =
+            FoxyMsg.metadataUpdateViewModelFailedToStartUpdateProgramPlease;
         LoggerUtil.instance.e('Failed to launch update helper: $error');
       }
     } finally {

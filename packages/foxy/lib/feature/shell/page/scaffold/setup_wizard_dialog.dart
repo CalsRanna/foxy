@@ -169,7 +169,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           context,
           context.t.shell.setupWizardDialog.ruleStepSettings(
             stepIndex: '${stepIndex + 1}',
-            title: context.t.metadata(target.title),
+            title: context.t.resolve(target.title),
           ),
         ),
         DirectoryPathForm(

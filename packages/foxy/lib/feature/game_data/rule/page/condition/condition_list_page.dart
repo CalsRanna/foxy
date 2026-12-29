@@ -18,9 +18,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.condition,
   entity: ConditionEntity,
   filters: (
-    sourceTypeOrReferenceId:
-        FoxyDefaults.filtersConditionSourcetypeorreferenceid,
-    sourceEntry: FoxyDefaults.filtersConditionSourceentry,
+    sourceTypeOrReferenceId: FoxyMsg.filtersConditionSourcetypeorreferenceid,
+    sourceEntry: FoxyMsg.filtersConditionSourceentry,
   ),
 );
 
@@ -68,14 +67,12 @@ class _ConditionListPageState extends State<ConditionListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.sourceTypeOrReferenceIdController,
-        placeholder: context.t.metadata(
-          _module.filters.sourceTypeOrReferenceId,
-        ),
+        placeholder: context.t.resolve(_module.filters.sourceTypeOrReferenceId),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.sourceEntryController,
-        placeholder: context.t.metadata(_module.filters.sourceEntry),
+        placeholder: context.t.resolve(_module.filters.sourceEntry),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -109,8 +109,9 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.running;
     progress.value = null;
-    progressLabel.value =
-        FoxyDefaults.metadataBootstrapWorkflowViewModelConnectingToDatabase;
+    progressLabel.value = FoxyTexts.chinese.resolve(
+      FoxyMsg.metadataBootstrapWorkflowViewModelConnectingToDatabase,
+    );
     progressDetail.value = '';
     errorMessage.value = null;
     result.value = null;

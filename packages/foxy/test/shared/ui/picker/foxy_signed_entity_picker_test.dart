@@ -90,8 +90,8 @@ void main() {
       final listQueries = <(int, String)>[];
       final countQueries = <(int, String)>[];
       final source = SignedEntitySource(
-        title: '选择实体',
-        errorLabel: '查询失败',
+        title: FoxyMessage.literal('选择实体'),
+        errorLabel: FoxyMessage.literal('查询失败'),
         fetch: (page, id, name) {
           listQueries.add((id, name));
           final result = Completer<List<SignedEntityBrief>>();
@@ -235,8 +235,8 @@ void main() {
       final creatureQueries = <(int, String)>[];
       final goQueries = <(int, String)>[];
       final positiveSource = SignedEntitySource(
-        title: '生物模板',
-        errorLabel: '搜索生物模板失败',
+        title: FoxyMessage.literal('生物模板'),
+        errorLabel: FoxyMessage.literal('搜索生物模板失败'),
         fetch: (_, id, name) async {
           creatureQueries.add((id, name));
           if (name.contains('狼')) {
@@ -247,8 +247,8 @@ void main() {
         count: (_, _) async => 1,
       );
       final negativeSource = SignedEntitySource(
-        title: '游戏对象模板',
-        errorLabel: '搜索游戏对象模板失败',
+        title: FoxyMessage.literal('游戏对象模板'),
+        errorLabel: FoxyMessage.literal('搜索游戏对象模板失败'),
         fetch: (_, id, name) async {
           goQueries.add((id, name));
           if (name.contains('草')) {
@@ -365,8 +365,8 @@ void main() {
       final positivePending = <Completer<List<SignedEntityBrief>>>[];
       final negativePending = <Completer<List<SignedEntityBrief>>>[];
       final positiveSource = SignedEntitySource(
-        title: '生物模板',
-        errorLabel: '搜索生物模板失败',
+        title: FoxyMessage.literal('生物模板'),
+        errorLabel: FoxyMessage.literal('搜索生物模板失败'),
         fetch: (_, _, _) {
           final c = Completer<List<SignedEntityBrief>>();
           positivePending.add(c);
@@ -375,8 +375,8 @@ void main() {
         count: (_, _) async => 1,
       );
       final negativeSource = SignedEntitySource(
-        title: '游戏对象模板',
-        errorLabel: '搜索游戏对象模板失败',
+        title: FoxyMessage.literal('游戏对象模板'),
+        errorLabel: FoxyMessage.literal('搜索游戏对象模板失败'),
         fetch: (_, _, _) {
           final c = Completer<List<SignedEntityBrief>>();
           negativePending.add(c);
@@ -455,8 +455,8 @@ void main() {
   ) async {
     final controller = IntFieldController()..init(0);
     final source = SignedEntitySource(
-      title: '选择实体',
-      errorLabel: '查询失败',
+      title: FoxyMessage.literal('选择实体'),
+      errorLabel: FoxyMessage.literal('查询失败'),
       fetch: (_, _, _) async => const [],
       count: (_, _) async => 0,
     );

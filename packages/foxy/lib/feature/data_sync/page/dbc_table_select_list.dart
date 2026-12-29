@@ -18,14 +18,14 @@ class DbcTableSelectList extends StatelessWidget {
   final int? totalCount;
 
   /// Shown when [items] is empty (search with no hits vs. nothing at all).
-  final String emptyText;
+  final FoxyMessage emptyText;
 
   const DbcTableSelectList({
     super.key,
     required this.items,
     required this.onToggle,
     this.totalCount,
-    this.emptyText = FoxyDefaults.metadataDbcTableSelectListNoTablesToExport,
+    this.emptyText = FoxyMsg.metadataDbcTableSelectListNoTablesToExport,
   });
 
   @override
@@ -65,7 +65,7 @@ class DbcTableSelectList extends StatelessWidget {
             child: items.isEmpty
                 ? Center(
                     child: Text(
-                      emptyText,
+                      context.t.resolve(emptyText),
                       style: TextStyle(
                         fontSize: FoxyTheme.fontSizeBody,
                         color: theme.colors.mutedForeground,

@@ -154,9 +154,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   @override
   Widget build(BuildContext context) {
     final target = widget.target;
-    final tableLabel = context.t.metadata(
-      target.tableLabel ?? _routeResolver.tableDisplayName(target.table),
-    );
+    final tableLabel =
+        target.tableLabel ?? _routeResolver.tableDisplayName(target.table);
     final name = target.displayName?.trim();
     final description = name != null && name.isNotEmpty
         ? '$tableLabel ${target.recordKey} · $name'
@@ -208,7 +207,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
               totalTables: '${progress.totalTables}',
               currentTableLabel: progress.currentTableLabel == null
                   ? ''
-                  : ' · ${context.t.metadata(progress.currentTableLabel!)}',
+                  : ' · ${progress.currentTableLabel!}',
             );
       return FoxyDialog.loadingPanel(
         context,
@@ -335,7 +334,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         children: [
           _WhereUsedHoverRow(
             onTap: () => _toggleGroup(group.sourceTable),
-            semanticLabel: context.t.metadata(group.sourceTableLabel),
+            semanticLabel: group.sourceTableLabel,
             expanded: expanded,
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -358,7 +357,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                       children: [
                         Flexible(
                           child: Text(
-                            context.t.metadata(group.sourceTableLabel),
+                            group.sourceTableLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -576,7 +575,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   ) {
     final labels = skipped
         .take(5)
-        .map((table) => context.t.metadata(table.label))
+        .map((table) => table.label)
         .join(context.t.common.listSeparator);
     final suffix = skipped.length > 5
         ? context.t.integrity.whereUsedSheet.wait

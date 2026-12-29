@@ -12,8 +12,8 @@ final class ReferenceEdge {
   /// Physical source column name in [sourceTable].
   final String sourceColumn;
 
-  /// Human-readable Chinese label of the referencing field.
-  final String fieldLabel;
+  /// Display label of the referencing field.
+  final FoxyMessage fieldLabel;
 
   /// Normalized target table name (e.g. `item_template`, `foxy.dbc_spell`).
   final String targetTable;
@@ -24,8 +24,8 @@ final class ReferenceEdge {
   /// Row-level predicates that must hold for this edge to apply.
   final List<ColumnSemanticCondition> conditions;
 
-  /// Optional human-readable label describing the conditional branch.
-  final String? branchLabel;
+  /// Optional display label describing the conditional branch.
+  final FoxyMessage? branchLabel;
 
   /// Value matching rule between [sourceColumn] and the target key.
   final ReferenceMatchMode matchMode;
@@ -51,18 +51,28 @@ final class ReferenceEdge {
   String get sourceTableLabel =>
       TableDisplayNames.of(sourceTable) ?? sourceTable;
 
+  /// Message for [sourceTable], falling back to a literal raw table name.
+  FoxyMessage get sourceTableMessage =>
+      TableDisplayNames.messageOf(sourceTable) ??
+      FoxyMessage.literal(sourceTable);
+
   /// Display label for [targetTable], falling back to the raw table name.
   String get targetTableLabel =>
       TableDisplayNames.of(targetTable) ?? targetTable;
 
+  /// Message for [targetTable], falling back to a literal raw table name.
+  FoxyMessage get targetTableMessage =>
+      TableDisplayNames.messageOf(targetTable) ??
+      FoxyMessage.literal(targetTable);
+
   ReferenceEdge copyWith({
     String? sourceTable,
     String? sourceColumn,
-    String? fieldLabel,
+    FoxyMessage? fieldLabel,
     String? targetTable,
     String? targetColumn,
     List<ColumnSemanticCondition>? conditions,
-    String? branchLabel,
+    FoxyMessage? branchLabel,
     ReferenceMatchMode? matchMode,
   }) => ReferenceEdge(
     sourceTable: sourceTable ?? this.sourceTable,
@@ -126,7 +136,7 @@ final class ReferenceGraph {
             ReferenceEdge(
               sourceTable: sourceTable,
               sourceColumn: sourceColumn,
-              fieldLabel: FoxyTexts.chinese.resolve(columnSemantics.label),
+              fieldLabel: columnSemantics.label,
               targetTable: reference.table,
               targetColumn: reference.column,
               matchMode: overrideMode ?? reference.matchMode,
@@ -143,12 +153,10 @@ final class ReferenceGraph {
               continue;
             }
             final reference = branchSemantics.reference!;
-            final resolvedBranchLabel = FoxyTexts.chinese.resolve(
-              branchSemantics.label,
-            );
-            final label = resolvedBranchLabel.isNotEmpty
-                ? resolvedBranchLabel
-                : FoxyTexts.chinese.resolve(columnSemantics.label);
+            final label =
+                FoxyTexts.chinese.resolve(branchSemantics.label).isNotEmpty
+                ? branchSemantics.label
+                : columnSemantics.label;
             final matchMode =
                 overrideMode ??
                 reference.matchModeFor(sourceColumn, branch.when);
@@ -160,7 +168,7 @@ final class ReferenceGraph {
                 targetTable: reference.table,
                 targetColumn: reference.column,
                 conditions: branch.when,
-                branchLabel: FoxyTexts.chinese.resolve(branch.label),
+                branchLabel: branch.label,
                 matchMode: matchMode,
               ),
             );

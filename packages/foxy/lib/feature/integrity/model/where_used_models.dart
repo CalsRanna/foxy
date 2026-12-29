@@ -90,7 +90,7 @@ final class WhereUsedRecord {
   final List<String> matchedColumns;
 
   /// Keep the field and conditional branch separate until display.
-  final List<({String field, String? branch})> matchedFields;
+  final List<({FoxyMessage field, FoxyMessage? branch})> matchedFields;
 
   const WhereUsedRecord({
     required this.sourceTable,
@@ -107,11 +107,11 @@ final class WhereUsedRecord {
     for (final match in matchedFields)
       if (match.branch case final branch?)
         texts.integrity.whereUsedSheet.fieldWithBranch(
-          field: FoxyTexts.metadataMessage(match.field),
-          branch: FoxyTexts.metadataMessage(branch),
+          field: match.field,
+          branch: branch,
         )
       else
-        texts.metadata(match.field),
+        texts.resolve(match.field),
   ];
 }
 

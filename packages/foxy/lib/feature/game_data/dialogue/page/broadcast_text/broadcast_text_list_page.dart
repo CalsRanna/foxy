@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.broadcastText,
   entity: BroadcastTextEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    text: FoxyDefaults.filtersBroadcastTextMaletextFemaletext,
+    id: FoxyMsg.filtersBroadcastTextId,
+    text: FoxyMsg.filtersBroadcastTextMaletextFemaletext,
   ),
 );
 
@@ -69,12 +69,12 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: context.t.metadata(_module.filters.text),
+        placeholder: context.t.resolve(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

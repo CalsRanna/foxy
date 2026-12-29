@@ -50,7 +50,7 @@ final class QuickJumpEntityEntry {
   final int id;
   final RouterMenu menu;
   final PageRouteInfo route;
-  final String typeLabel;
+  final FoxyMessage typeLabel;
   final String title;
   final String subtitle;
 
@@ -227,7 +227,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   ) {
     final colors = FoxyTheme.colorsOf(context);
     final selected = index == _selectedIndex;
-    final typeLabel = context.t.metadata(entry.typeLabel);
+    final typeLabel = context.t.resolve(entry.typeLabel);
 
     return _buildSelectableRow(
       context: context,
@@ -822,10 +822,9 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       final featureName = feature?.displayName(texts);
       final title = (featureName != null && featureName.isNotEmpty)
           ? featureName
-          : texts.metadata(menu.title);
+          : texts.resolve(menu.title);
       final subtitle =
-          feature?.displayDescription(texts) ??
-          texts.metadata(menu.description);
+          feature?.displayDescription(texts) ?? texts.resolve(menu.description);
       return _QuickJumpModuleEntry(
         menu: menu,
         title: title,

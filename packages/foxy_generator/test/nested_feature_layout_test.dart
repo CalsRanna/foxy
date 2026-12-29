@@ -101,7 +101,7 @@ class CreatureTemplateListPage extends StatefulWidget {}
                 contains("'creatureTemplate': FoxyFeatureModule("),
                 contains("primaryTable: 'creature_template',"),
                 contains("localeTable: 'creature_template_locale',"),
-                contains("filters: ['编号（entry）']"),
+                contains("filters: [FoxyMessage.literal('编号（entry）')]"),
               ]),
             ),
       },

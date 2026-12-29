@@ -115,7 +115,9 @@ void main() {
         ),
       );
 
-      final expectedTooltip = FoxyShortcut.whereUsed.label;
+      final expectedTooltip = FoxyTexts.chinese.resolve(
+        FoxyShortcut.whereUsed.label,
+      );
       final button = find.byType(FoxyIconButton);
       expect(find.text(expectedTooltip), findsNothing);
 

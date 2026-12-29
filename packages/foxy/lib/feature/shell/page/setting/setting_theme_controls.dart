@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
+
+FoxyMessage _modeLabel(FoxyThemeMode mode) => switch (mode) {
+  FoxyThemeMode.system => FoxyMsg.uiDefaultsThemeModeSystem,
+  FoxyThemeMode.light => FoxyMsg.uiDefaultsThemeModeLight,
+  FoxyThemeMode.dark => FoxyMsg.uiDefaultsThemeModeDark,
+};
+
+FoxyMessage _presetLabel(FoxyThemePreset preset) => switch (preset) {
+  FoxyThemePreset.foxy => FoxyMsg.uiDefaultsThemePresetFoxy,
+  FoxyThemePreset.stormwind => FoxyMsg.uiDefaultsThemePresetStormwind,
+  FoxyThemePreset.orgrimmar => FoxyMsg.uiDefaultsThemePresetOrgrimmar,
+  FoxyThemePreset.emerald => FoxyMsg.uiDefaultsThemePresetEmerald,
+  FoxyThemePreset.dalaran => FoxyMsg.uiDefaultsThemePresetDalaran,
+};
 
 class SettingThemeModeSelector extends StatelessWidget {
   final FoxyThemeMode value;
@@ -24,7 +39,7 @@ class SettingThemeModeSelector extends StatelessWidget {
           .map(
             (mode) => FoxySegmentedOption(
               value: mode,
-              label: context.t.metadata(mode.label),
+              label: context.t.resolve(_modeLabel(mode)),
             ),
           )
           .toList(),
@@ -122,7 +137,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
             button: true,
             selected: widget.selected,
             enabled: widget.enabled,
-            label: context.t.metadata(widget.preset.label),
+            label: context.t.resolve(_presetLabel(widget.preset)),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: widget.enabled ? widget.onTap : null,
@@ -274,7 +289,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            context.t.metadata(widget.preset.label),
+                            context.t.resolve(_presetLabel(widget.preset)),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

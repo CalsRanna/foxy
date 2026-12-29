@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.talent,
   entity: TalentEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    spell: FoxyDefaults.filtersTalentSpellrank08,
+    id: FoxyMsg.filtersBroadcastTextId,
+    spell: FoxyMsg.filtersTalentSpellrank08,
   ),
 );
 
@@ -67,12 +67,12 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.spellController,
-        placeholder: context.t.metadata(_module.filters.spell),
+        placeholder: context.t.resolve(_module.filters.spell),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

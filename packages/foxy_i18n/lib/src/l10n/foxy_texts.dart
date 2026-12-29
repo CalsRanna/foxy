@@ -81,11 +81,6 @@ final class FoxyTexts extends FoxyTerms<String> {
   int get total => FoxyTextId.values.length;
   int get translated => _table.entries.where((e) => e != null).length;
 
-  String metadata(String label) {
-    final id = _metadata[label];
-    return id == null ? label : _emit(id);
-  }
-
   String resolve(FoxyMessage message) =>
       message.literal ?? _emit(message.id!, message.args);
 
@@ -148,12 +143,6 @@ final class FoxyTexts extends FoxyTerms<String> {
       node[segments.last] = _decompileEntry(entries[id.index], id.names);
     }
     return files;
-  }
-
-  /// Only for fixed labels from const declarations, never user or record data.
-  static FoxyMessage metadataMessage(String label) {
-    final id = _metadata[label];
-    return id == null ? msg.errors.detail(label) : FoxyMessage.of(id);
   }
 
   static Map<String, Object> _decompileCatalog(List<Object> entries) => {

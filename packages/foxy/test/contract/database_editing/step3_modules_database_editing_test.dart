@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/loot/repository/mail_loot_template_reposi
 import 'package:foxy/feature/game_data/rule/entity/disable_entity.dart';
 import 'package:foxy/feature/game_data/rule/repository/disable_repository.dart';
 import 'package:foxy/feature/game_data/world/entity/game_tele_entity.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('Disables, GameTele, FishingLoot, and MailLoot modules', () {
@@ -110,10 +111,16 @@ void main() {
           ActivityLogPresentation.tableDisplayName('mail_loot_template'),
           '邮件掉落',
         );
-        expect(RouterMenu.disable.title, '全局禁用');
-        expect(RouterMenu.gameTele.title, '传送点');
-        expect(RouterMenu.fishingLootTemplate.title, '钓鱼掉落');
-        expect(RouterMenu.mailLootTemplate.title, '邮件掉落');
+        expect(FoxyTexts.chinese.resolve(RouterMenu.disable.title), '全局禁用');
+        expect(FoxyTexts.chinese.resolve(RouterMenu.gameTele.title), '传送点');
+        expect(
+          FoxyTexts.chinese.resolve(RouterMenu.fishingLootTemplate.title),
+          '钓鱼掉落',
+        );
+        expect(
+          FoxyTexts.chinese.resolve(RouterMenu.mailLootTemplate.title),
+          '邮件掉落',
+        );
       },
     );
   });

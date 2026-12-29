@@ -77,7 +77,7 @@ class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
   Widget build(BuildContext context) {
     if (!_canTrigger) return const SizedBox.shrink();
 
-    final label = context.t.metadata(FoxyShortcut.whereUsed.label);
+    final label = context.t.resolve(FoxyShortcut.whereUsed.label);
     return FoxyIconButton.outline(
       icon: HugeIcons.strokeRoundedLink,
       size: FoxyIconButtonSize.sm,

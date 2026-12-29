@@ -60,7 +60,7 @@ void main() {
       final summary = await useCase.execute(
         const AgentRecordContext(
           table: 'foxy.dbc_spell',
-          tableLabel: '法术',
+          tableLabel: FoxyMessage.literal('法术'),
           recordKey: '#116',
           recordName: '寒冰箭',
           keyValues: {'ID': 116},
@@ -112,7 +112,7 @@ void main() {
         await useCase.execute(
           AgentRecordContext(
             table: 'gossip_menu',
-            tableLabel: '对话菜单',
+            tableLabel: FoxyMessage.literal('对话菜单'),
             recordKey: '#21:31',
             keyValues: keys,
           ),
@@ -141,7 +141,7 @@ void main() {
           await useCase.execute(
             const AgentRecordContext(
               table: 'missing_table',
-              tableLabel: '缺失表',
+              tableLabel: FoxyMessage.literal('缺失表'),
               recordKey: '#1',
               keyValues: {'id': 1},
             ),
@@ -152,7 +152,7 @@ void main() {
           await useCase.execute(
             const AgentRecordContext(
               table: 'item_template',
-              tableLabel: '物品模板',
+              tableLabel: FoxyMessage.literal('物品模板'),
               recordKey: '#1',
             ),
           ),

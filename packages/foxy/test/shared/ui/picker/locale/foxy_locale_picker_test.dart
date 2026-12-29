@@ -48,8 +48,8 @@ void main() {
             : DatabaseLocaleEditorDelegate(
                 fields: ['locale', 'name'],
                 fieldLabels: [
-                  FoxyDefaults.metadataCreatureTextLanguage,
-                  FoxyDefaults.metadataCreaturePickerName,
+                  FoxyMsg.metadataCreatureTextLanguage,
+                  FoxyMsg.metadataCreaturePickerName,
                 ],
                 onLoad: (_) async {
                   loads++;
@@ -117,7 +117,7 @@ void main() {
 
     final delegate = DatabaseLocaleEditorDelegate(
       fields: ['locale', 'name'],
-      fieldLabels: ['语言', '名称'],
+      fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
       onLoad: (entry) {
         loadCalls++;
         return completer.future;
@@ -164,7 +164,7 @@ void main() {
 
       final delegate = CompositeKeyLocaleEditorDelegate(
         fields: ['locale', 'optionText'],
-        fieldLabels: ['语言', '选项文本'],
+        fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('选项文本')],
         onLoad: (key) {
           loadCalls++;
           return completer.future;
@@ -251,7 +251,7 @@ void main() {
 
       final delegate = DatabaseLocaleEditorDelegate(
         fields: ['locale', 'name'],
-        fieldLabels: ['语言', '名称'],
+        fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
         onLoad: (entry) async {
           loadCalls++;
           if (shouldFail) {

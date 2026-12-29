@@ -1,11 +1,12 @@
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
   group('FoxyEntityPickerValues', () {
     const filters = [
-      FoxyEntityPickerFilter.integer('编号', fallback: -1),
-      FoxyEntityPickerFilter('名称'),
+      FoxyEntityPickerFilter.integer(FoxyMessage.literal('编号'), fallback: -1),
+      FoxyEntityPickerFilter(FoxyMessage.literal('名称')),
     ];
 
     test('integer parses valid text', () {
@@ -24,7 +25,9 @@ void main() {
     });
 
     test('integer uses the default zero fallback', () {
-      const zeroFilters = [FoxyEntityPickerFilter.integer('编号')];
+      const zeroFilters = [
+        FoxyEntityPickerFilter.integer(FoxyMessage.literal('编号')),
+      ];
       final values = FoxyEntityPickerValues(zeroFilters, const ['']);
 
       expect(values.integer(0), 0);
@@ -42,12 +45,12 @@ void main() {
       List<FoxyEntityPickerFilter> filters,
     ) {
       return FoxyEntityPickerDelegate<int>(
-        title: '测试',
-        errorLabel: '查询失败',
+        title: FoxyMessage.literal('测试'),
+        errorLabel: FoxyMessage.literal('查询失败'),
         filters: filters,
         columns: [
           FoxyEntityPickerColumn<int>(
-            header: '编号',
+            header: FoxyMessage.literal('编号'),
             width: 120,
             text: (value) => value.toString(),
           ),
@@ -60,13 +63,15 @@ void main() {
 
     test('accepts 1 or 2 filters', () {
       expect(
-        () => buildDelegate(const [FoxyEntityPickerFilter('编号')]),
+        () => buildDelegate(const [
+          FoxyEntityPickerFilter(FoxyMessage.literal('编号')),
+        ]),
         returnsNormally,
       );
       expect(
         () => buildDelegate(const [
-          FoxyEntityPickerFilter('编号'),
-          FoxyEntityPickerFilter('名称'),
+          FoxyEntityPickerFilter(FoxyMessage.literal('编号')),
+          FoxyEntityPickerFilter(FoxyMessage.literal('名称')),
         ]),
         returnsNormally,
       );
@@ -78,9 +83,9 @@ void main() {
         expect(() => buildDelegate(const []), throwsA(isA<AssertionError>()));
         expect(
           () => buildDelegate(const [
-            FoxyEntityPickerFilter('一'),
-            FoxyEntityPickerFilter('二'),
-            FoxyEntityPickerFilter('三'),
+            FoxyEntityPickerFilter(FoxyMessage.literal('一')),
+            FoxyEntityPickerFilter(FoxyMessage.literal('二')),
+            FoxyEntityPickerFilter(FoxyMessage.literal('三')),
           ]),
           throwsA(isA<AssertionError>()),
         );

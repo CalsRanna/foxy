@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -15,7 +16,7 @@ void main() {
             title: '名称',
             entry: 1,
             fields: const ['locale', 'name'],
-            fieldLabels: const ['语言', '名称'],
+            fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
             initialRows: const [],
             onSave: (_) async {},
           ),
@@ -57,7 +58,7 @@ void main() {
             title: '名称',
             entry: 1,
             fields: const ['locale', 'name'],
-            fieldLabels: const ['语言', '名称'],
+            fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
             initialRows: initialRows,
             onSave: (_) async {},
           ),
@@ -112,7 +113,7 @@ void main() {
             title: '名称',
             entry: 1,
             fields: const ['locale', 'name'],
-            fieldLabels: const ['语言', '名称'],
+            fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
             initialRows: initialRows,
             onSave: (_) async {},
           ),
@@ -160,7 +161,7 @@ void main() {
             title: '名称',
             entry: 1,
             fields: const ['locale', 'name'],
-            fieldLabels: const ['语言', '名称'],
+            fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
             initialRows: initialRows,
             onSave: (_) async {},
           ),
@@ -178,7 +179,7 @@ void main() {
             title: '名称',
             entry: 1,
             fields: const ['locale', 'name'],
-            fieldLabels: const ['语言', '名称'],
+            fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
             initialRows: initialRows,
             onSave: (_) async {},
           ),
@@ -206,7 +207,7 @@ void main() {
             title: '名称',
             entry: 1,
             fields: const ['locale', 'name'],
-            fieldLabels: const ['语言', '名称'],
+            fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
             initialRows: _buildRows(20),
             onSave: (_) async {},
           ),

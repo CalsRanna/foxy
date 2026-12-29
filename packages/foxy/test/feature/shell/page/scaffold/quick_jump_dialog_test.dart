@@ -61,7 +61,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(ShadInput), '19019');
       await tester.pumpAndSettle();
-      expect(find.text(RouterMenu.itemTemplate.title), findsOneWidget);
+      expect(
+        find.text(FoxyTexts.chinese.resolve(RouterMenu.itemTemplate.title)),
+        findsOneWidget,
+      );
       language.value = FoxyTexts.english;
       await tester.pumpAndSettle();
       expect(find.text('Item template'), findsOneWidget);
@@ -103,7 +106,7 @@ void main() {
         id: 19019,
         menu: RouterMenu.itemTemplate,
         route: ItemTemplateDetailRoute(itemTemplateKey: 19019),
-        typeLabel: '物品',
+        typeLabel: FoxyMessage.literal('物品'),
         title: '雷霆之怒，逐风者的祝福之剑',
         subtitle: '#19019 · Thunderfury',
       );
@@ -178,7 +181,7 @@ void main() {
               id: 19019,
               menu: RouterMenu.itemTemplate,
               route: ItemTemplateDetailRoute(itemTemplateKey: 19019),
-              typeLabel: '物品',
+              typeLabel: FoxyMessage.literal('物品'),
               title: '雷霆之怒',
               subtitle: '#19019',
             ),
@@ -196,7 +199,7 @@ void main() {
               id: 133,
               menu: RouterMenu.spell,
               route: SpellDetailRoute(spellKey: 133),
-              typeLabel: '法术',
+              typeLabel: FoxyMessage.literal('法术'),
               title: '火球术',
               subtitle: '#133',
             ),
@@ -266,7 +269,7 @@ void main() {
                             id: 133,
                             menu: RouterMenu.spell,
                             route: SpellDetailRoute(spellKey: 133),
-                            typeLabel: '法术',
+                            typeLabel: FoxyMessage.literal('法术'),
                             title: '火球术',
                             subtitle: '#133 · 等级 1',
                           ),
@@ -280,7 +283,7 @@ void main() {
                           id: 143,
                           menu: RouterMenu.spell,
                           route: SpellDetailRoute(spellKey: 143),
-                          typeLabel: '法术',
+                          typeLabel: FoxyMessage.literal('法术'),
                           title: '火球术',
                           subtitle: '#143 · 等级 2',
                         ),

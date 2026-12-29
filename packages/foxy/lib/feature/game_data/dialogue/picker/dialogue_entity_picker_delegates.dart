@@ -46,27 +46,26 @@ class DialogueEntityPickerDelegates {
 
   late final _broadcastText =
       FoxyEntityPickerDelegate<BriefBroadcastTextEntity>(
-        title: FoxyDefaults.metadataMenuBroadcastTextTitle,
-        errorLabel:
-            FoxyDefaults.metadataDialoguePickerCouldNotSearchBroadcastText,
+        title: FoxyMsg.metadataMenuBroadcastTextTitle,
+        errorLabel: FoxyMsg.metadataDialoguePickerCouldNotSearchBroadcastText,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyDefaults.metadataDialoguePickerBroadcastingTextId,
+            FoxyMsg.metadataDialoguePickerBroadcastingTextId,
           ),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
+          FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerText),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefBroadcastTextEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataDialoguePickerText2,
+            header: FoxyMsg.metadataDialoguePickerText2,
             text: (BriefBroadcastTextEntity t) => t.displayText,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreatureTextLanguage,
+            header: FoxyMsg.metadataCreatureTextLanguage,
             width: 140,
             cell: (BriefBroadcastTextEntity t) => Builder(
               builder: (context) => Text(
@@ -94,27 +93,25 @@ class DialogueEntityPickerDelegates {
       );
 
   late final _dbcEmote = FoxyEntityPickerDelegate<BriefDbcEmoteEntity>(
-    title: FoxyDefaults.metadataDialoguePickerBiologicalExpression,
+    title: FoxyMsg.metadataDialoguePickerBiologicalExpression,
     errorLabel:
-        FoxyDefaults.metadataDialoguePickerCouldNotSearchBiologicalExpression,
+        FoxyMsg.metadataDialoguePickerCouldNotSearchBiologicalExpression,
     filters: const [
-      FoxyEntityPickerFilter.integer(
-        FoxyDefaults.metadataDialoguePickerEmoticonsId,
-      ),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerSlashCommand),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataDialoguePickerEmoticonsId),
+      FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerSlashCommand),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerId,
+        header: FoxyMsg.metadataCreaturePickerId,
         width: 120,
         text: (BriefDbcEmoteEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerCommand,
+        header: FoxyMsg.metadataDialoguePickerCommand,
         text: (BriefDbcEmoteEntity t) => t.slashCommand,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerAnimationId,
+        header: FoxyMsg.metadataDialoguePickerAnimationId,
         width: 120,
         text: (BriefDbcEmoteEntity t) => t.animId.toString(),
       ),
@@ -131,26 +128,24 @@ class DialogueEntityPickerDelegates {
   );
 
   late final _emote = FoxyEntityPickerDelegate<BriefEmoteTextEntity>(
-    title: FoxyDefaults.metadataCreatureAddonEmote,
-    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchEmote,
+    title: FoxyMsg.metadataCreatureAddonEmote,
+    errorLabel: FoxyMsg.metadataDialoguePickerCouldNotSearchEmote,
     filters: const [
-      FoxyEntityPickerFilter.integer(
-        FoxyDefaults.metadataDialoguePickerEmoticonId,
-      ),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerEmoticonName),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataDialoguePickerEmoticonId),
+      FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerEmoticonName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerId,
+        header: FoxyMsg.metadataCreaturePickerId,
         width: 120,
         text: (BriefEmoteTextEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerName,
+        header: FoxyMsg.metadataCreaturePickerName,
         text: (BriefEmoteTextEntity t) => t.name,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerEmoticons,
+        header: FoxyMsg.metadataDialoguePickerEmoticons,
         width: 120,
         text: (BriefEmoteTextEntity t) => t.emoteId.toString(),
       ),
@@ -168,23 +163,21 @@ class DialogueEntityPickerDelegates {
 
   late final _emoteTextData =
       FoxyEntityPickerDelegate<BriefEmoteTextDataEntity>(
-        title: FoxyDefaults.metadataDialoguePickerEmoticonTextContents,
-        errorLabel: FoxyDefaults
-            .metadataDialoguePickerCouldNotSearchEmoticonTextContents,
+        title: FoxyMsg.metadataDialoguePickerEmoticonTextContents,
+        errorLabel:
+            FoxyMsg.metadataDialoguePickerCouldNotSearchEmoticonTextContents,
         filters: const [
-          FoxyEntityPickerFilter.integer(
-            FoxyDefaults.metadataDialoguePickerTextId,
-          ),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
+          FoxyEntityPickerFilter.integer(FoxyMsg.metadataDialoguePickerTextId),
+          FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerText),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefEmoteTextDataEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataDialoguePickerText2,
+            header: FoxyMsg.metadataDialoguePickerText2,
             text: (BriefEmoteTextDataEntity t) => t.textLangZhCN,
           ),
         ],
@@ -202,25 +195,25 @@ class DialogueEntityPickerDelegates {
       );
 
   late final _gossipMenu = FoxyEntityPickerDelegate<BriefGossipMenuEntity>(
-    title: FoxyDefaults.metadataMenuGossipMenuTitle,
-    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchGossipMenu,
+    title: FoxyMsg.metadataMenuGossipMenuTitle,
+    errorLabel: FoxyMsg.metadataDialoguePickerCouldNotSearchGossipMenu,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataDialoguePickerMenuId),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataDialoguePickerMenuId),
+      FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerText),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerMenuId,
+        header: FoxyMsg.metadataDialoguePickerMenuId,
         width: 120,
         text: (BriefGossipMenuEntity t) => t.menuId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerTextId2,
+        header: FoxyMsg.metadataDialoguePickerTextId2,
         width: 120,
         text: (BriefGossipMenuEntity t) => t.textId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerText,
+        header: FoxyMsg.metadataDialoguePickerText,
         text: (BriefGossipMenuEntity t) => t.text,
       ),
     ],
@@ -236,20 +229,20 @@ class DialogueEntityPickerDelegates {
   );
 
   late final _npcText = FoxyEntityPickerDelegate<BriefNpcTextEntity>(
-    title: FoxyDefaults.metadataMenuNpcTextTitle,
-    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchValue,
+    title: FoxyMsg.metadataMenuNpcTextTitle,
+    errorLabel: FoxyMsg.metadataDialoguePickerCouldNotSearchValue,
     filters: const [
-      FoxyEntityPickerFilter.integer('ID'),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText),
+      FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID')),
+      FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerText),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: 'ID',
+        header: FoxyMessage.literal('ID'),
         width: 120,
         text: (BriefNpcTextEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.filtersGossipMenuText00Text01,
+        header: FoxyMsg.filtersGossipMenuText00Text01,
         text: (BriefNpcTextEntity t) => t.displayText,
       ),
     ],
@@ -265,20 +258,20 @@ class DialogueEntityPickerDelegates {
   );
 
   late final _pageText = FoxyEntityPickerDelegate<BriefPageTextEntity>(
-    title: FoxyDefaults.metadataMenuPageTextTitle,
-    errorLabel: FoxyDefaults.metadataDialoguePickerCouldNotSearchPageText,
+    title: FoxyMsg.metadataMenuPageTextTitle,
+    errorLabel: FoxyMsg.metadataDialoguePickerCouldNotSearchPageText,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataDialoguePickerText2),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+      FoxyEntityPickerFilter(FoxyMsg.metadataDialoguePickerText2),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerId,
+        header: FoxyMsg.metadataCreaturePickerId,
         width: 120,
         text: (BriefPageTextEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataDialoguePickerText2,
+        header: FoxyMsg.metadataDialoguePickerText2,
         text: (BriefPageTextEntity t) => t.displayText,
       ),
     ],

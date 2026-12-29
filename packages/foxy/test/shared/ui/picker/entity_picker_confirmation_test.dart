@@ -6,6 +6,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -18,11 +19,14 @@ void main() {
     final picker = FoxyEntityPicker<int>(
       controller: controller,
       delegate: FoxyEntityPickerDelegate<int>(
-        title: '物品',
-        errorLabel: '查询失败',
-        filters: const [FoxyEntityPickerFilter('ID')],
+        title: FoxyMessage.literal('物品'),
+        errorLabel: FoxyMessage.literal('查询失败'),
+        filters: const [FoxyEntityPickerFilter(FoxyMessage.literal('ID'))],
         columns: [
-          FoxyEntityPickerColumn(header: '编号', text: (id) => id.toString()),
+          FoxyEntityPickerColumn(
+            header: FoxyMessage.literal('编号'),
+            text: (id) => id.toString(),
+          ),
         ],
         idOf: (id) => id,
         fetch: (_, _) async => const [],
@@ -70,8 +74,8 @@ void main() {
         }
 
         final source = SignedEntitySource(
-          title: '选择实体',
-          errorLabel: '查询失败',
+          title: FoxyMessage.literal('选择实体'),
+          errorLabel: FoxyMessage.literal('查询失败'),
           fetch: (_, _, _) async => (await fetch())
               .map((id) => SignedEntityBrief(id: id, name: '记录$id'))
               .toList(),
@@ -81,12 +85,14 @@ void main() {
             ? FoxyEntityPicker<int>(
                 controller: controller,
                 delegate: FoxyEntityPickerDelegate<int>(
-                  title: '选择实体',
-                  errorLabel: '查询失败',
-                  filters: const [FoxyEntityPickerFilter('ID')],
+                  title: FoxyMessage.literal('选择实体'),
+                  errorLabel: FoxyMessage.literal('查询失败'),
+                  filters: const [
+                    FoxyEntityPickerFilter(FoxyMessage.literal('ID')),
+                  ],
                   columns: [
                     FoxyEntityPickerColumn<int>(
-                      header: '名称',
+                      header: FoxyMessage.literal('名称'),
                       text: (id) => '记录$id',
                     ),
                   ],

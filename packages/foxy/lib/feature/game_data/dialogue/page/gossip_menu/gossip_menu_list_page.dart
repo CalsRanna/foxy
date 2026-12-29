@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.gossipMenu,
   entity: GossipMenuEntity,
   filters: (
-    menuId: FoxyDefaults.filtersGossipMenuMenuid,
-    text: FoxyDefaults.filtersGossipMenuText00Text01,
+    menuId: FoxyMsg.filtersGossipMenuMenuid,
+    text: FoxyMsg.filtersGossipMenuText00Text01,
   ),
 );
 
@@ -68,12 +68,12 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.menuIdController,
-        placeholder: context.t.metadata(_module.filters.menuId),
+        placeholder: context.t.resolve(_module.filters.menuId),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: context.t.metadata(_module.filters.text),
+        placeholder: context.t.resolve(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

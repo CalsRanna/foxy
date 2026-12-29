@@ -9,10 +9,10 @@ abstract final class DbcSyncSummary {
 
   static FoxyMessage dbcSyncFailureSummary(
     DbcSyncResult result,
-    String operation,
+    FoxyMessage operation,
   ) {
     return _terms.dbcSyncFailureSummary(
-      operation: FoxyTexts.metadataMessage(operation),
+      operation: operation,
       completed: '${result.completed}',
       skipped: '${result.skipped}',
       result: _errorDetails(result),
@@ -36,9 +36,7 @@ abstract final class DbcSyncSummary {
     required bool combined,
   }) {
     return _lines([
-      FoxyTexts.metadataMessage(
-        FoxyDefaults.metadataDbcSyncSummaryNoMpqPatchesWereGeneratedThis,
-      ),
+      FoxyMsg.metadataDbcSyncSummaryNoMpqPatchesWereGeneratedThis,
       if (combined && result.completed > 0)
         _terms.mpqExportFailureSummary('${result.completed}'),
       if (result.skipped > 0) _terms.skipAnEmptyTable('${result.skipped}'),

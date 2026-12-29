@@ -12,6 +12,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/tool/find_foxy_feature_tool.dart';
 import 'package:foxy/feature/agent/use_case/agent_chat_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
@@ -64,7 +65,11 @@ void main() {
             .where((menu) => !shellMenus.contains(menu))
             .toList();
         final catalog = FindFoxyFeatureTool(
-          dataMenus.map((menu) => _module(menu, menu.title)).toList(),
+          dataMenus
+              .map(
+                (menu) => _module(menu, FoxyTexts.chinese.resolve(menu.title)),
+              )
+              .toList(),
         );
 
         for (final menu in dataMenus) {
@@ -73,8 +78,9 @@ void main() {
             isTrue,
             reason: '${menu.name} should exist in generated FoxyFeatureCatalog',
           );
-          final result =
-              await catalog.call({'query': menu.title}) as Map<String, Object?>;
+          final result = await catalog.call({
+            'query': FoxyTexts.chinese.resolve(menu.title),
+          }) as Map<String, Object?>;
           final features = (result['features'] as List<Object?>)
               .cast<Map<String, Object?>>();
           final matched = features.where(
@@ -169,27 +175,40 @@ void main() {
     test('indexes settings sections and their visible controls', () async {
       await Future.wait(
         SettingSection.values.map((section) async {
-          expect(await tool.call({'query': section.label}), {
-            'features': [
-              containsPair('path', ['设置', section.label]),
-            ],
-          });
+          expect(
+            await tool.call({
+              'query': FoxyTexts.chinese.resolve(section.label),
+            }),
+            {
+              'features': [
+                containsPair('path', [
+                  '设置',
+                  FoxyTexts.chinese.resolve(section.label),
+                ]),
+              ],
+            },
+          );
         }),
       );
       await Future.wait(
         SettingEntry.values.map((entry) async {
-          expect(await tool.call({'query': entry.actionLabel}), {
-            'features': [
-              containsPair(
-                'path',
-                containsAllInOrder([
-                  '设置',
-                  entry.section.label,
-                  entry.actionLabel,
-                ]),
-              ),
-            ],
-          });
+          expect(
+            await tool.call({
+              'query': FoxyTexts.chinese.resolve(entry.actionLabel),
+            }),
+            {
+              'features': [
+                containsPair(
+                  'path',
+                  containsAllInOrder([
+                    '设置',
+                    FoxyTexts.chinese.resolve(entry.section.label),
+                    FoxyTexts.chinese.resolve(entry.actionLabel),
+                  ]),
+                ),
+              ],
+            },
+          );
         }),
       );
       expect(await tool.call({'query': '服务端目录'}), {
@@ -282,11 +301,22 @@ void main() {
     test('indexes dashboard capabilities and registered shortcuts', () async {
       await Future.wait(
         DashboardFeature.values.map((feature) async {
-          expect(await tool.call({'query': feature.label}), {
-            'features': [
-              containsPair('path', containsAllInOrder(['工作台', feature.label])),
-            ],
-          });
+          expect(
+            await tool.call({
+              'query': FoxyTexts.chinese.resolve(feature.label),
+            }),
+            {
+              'features': [
+                containsPair(
+                  'path',
+                  containsAllInOrder([
+                    '工作台',
+                    FoxyTexts.chinese.resolve(feature.label),
+                  ]),
+                ),
+              ],
+            },
+          );
         }),
       );
       await Future.wait(
@@ -294,7 +324,9 @@ void main() {
           expect(
             await tool.call({'query': shortcut.displayLabel(isMac: true)}),
             {
-              'features': [containsPair('name', shortcut.label)],
+              'features': [
+                containsPair('name', FoxyTexts.chinese.resolve(shortcut.label)),
+              ],
             },
           );
         }),
@@ -308,8 +340,12 @@ void main() {
       expect(await tool.call({'query': '引用查询'}), {
         'features': [
           {
-            'name': FoxyShortcut.whereUsed.label,
-            'path': ['工作台', '快捷操作', FoxyShortcut.whereUsed.label],
+            'name': FoxyTexts.chinese.resolve(FoxyShortcut.whereUsed.label),
+            'path': [
+              '工作台',
+              '快捷操作',
+              FoxyTexts.chinese.resolve(FoxyShortcut.whereUsed.label),
+            ],
             'steps': allOf(
               contains('顶栏右上角'),
               contains('⌘U'),
@@ -321,8 +357,12 @@ void main() {
       expect(await tool.call({'query': '问博学者'}), {
         'features': [
           {
-            'name': FoxyShortcut.askAgent.label,
-            'path': ['工作台', '快捷操作', FoxyShortcut.askAgent.label],
+            'name': FoxyTexts.chinese.resolve(FoxyShortcut.askAgent.label),
+            'path': [
+              '工作台',
+              '快捷操作',
+              FoxyTexts.chinese.resolve(FoxyShortcut.askAgent.label),
+            ],
             'steps': allOf(
               contains('顶栏右上角'),
               contains('⌘L'),

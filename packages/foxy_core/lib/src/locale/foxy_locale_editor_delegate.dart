@@ -1,6 +1,7 @@
 import 'package:foxy_core/src/dbc/dbc_locale.dart';
 import 'package:foxy_core/src/locale/apply_database_locale_changes_use_case.dart';
 import 'package:foxy_core/src/locale/database_locale_changes.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Locale editor for sub-tables keyed by a composite primary key (more than
@@ -16,7 +17,7 @@ final class CompositeKeyLocaleEditorDelegate extends FoxyLocaleEditorDelegate {
 
   /// Display labels for the dialog's column headers; length matches
   /// [fields].
-  final List<String> fieldLabels;
+  final List<FoxyMessage> fieldLabels;
 
   /// Loads the locale data of the given owning record.
   final Future<List<DatabaseLocaleRow>> Function(Object key) onLoad;
@@ -44,7 +45,7 @@ final class DatabaseLocaleEditorDelegate extends FoxyLocaleEditorDelegate {
 
   /// Display labels for the dialog's column headers; length matches
   /// [fields].
-  final List<String> fieldLabels;
+  final List<FoxyMessage> fieldLabels;
 
   /// Loads the locale data of the given entry.
   final Future<List<DatabaseLocaleRow>> Function(int entry) onLoad;
@@ -103,7 +104,7 @@ final class DbcLocaleFieldEditorDelegate extends FoxyLocaleEditorDelegate {
           GetIt.instance.get<ApplyDatabaseLocaleChangesUseCase>().saveDbcLocale(
             tableName: field.tableName,
             id: entry,
-            fieldLabel: field.label,
+            fieldLabel: FoxyTexts.chinese.resolve(field.label),
             save: () => onSave(repoOf(), entry, field, values),
           ),
     );

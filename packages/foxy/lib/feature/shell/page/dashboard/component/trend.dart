@@ -116,7 +116,7 @@ class _TrendItemState extends State<_TrendItem> {
 
     final changes = activity.details?.fieldCount ?? 0;
     final summary = [
-      '${context.t.metadata(activity.actionType.label)} ${activity.entityName}',
+      '${context.t.resolve(activity.actionType.label)} ${activity.entityName}',
       if (changes > 0) context.t.shell.trend.fields('$changes'),
     ].join(' · ');
 

@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.areaTrigger,
   entity: AreaTriggerEntity,
   filters: (
-    entry: FoxyDefaults.filtersCreatureTemplateEntry,
-    map: FoxyDefaults.filtersAreaTriggerMap,
+    entry: FoxyMsg.filtersCreatureTemplateEntry,
+    map: FoxyMsg.filtersAreaTriggerMap,
   ),
 );
 
@@ -68,12 +68,12 @@ class _AreaTriggerListPageState extends State<AreaTriggerListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: context.t.metadata(_module.filters.map),
+        placeholder: context.t.resolve(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.trainer,
   entity: TrainerEntity,
   filters: (
-    id: FoxyDefaults.filtersTrainerId,
-    greeting: FoxyDefaults.filtersTrainerGreeting,
+    id: FoxyMsg.filtersTrainerId,
+    greeting: FoxyMsg.filtersTrainerGreeting,
   ),
 );
 
@@ -68,12 +68,12 @@ class _TrainerListPageState extends State<TrainerListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.greetingController,
-        placeholder: context.t.metadata(_module.filters.greeting),
+        placeholder: context.t.resolve(_module.filters.greeting),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -604,7 +604,7 @@ void main() {
           ReferenceEdge(
             sourceTable: 'creature_template',
             sourceColumn: 'lootid',
-            fieldLabel: '生物掉落模板',
+            fieldLabel: FoxyMessage.literal('生物掉落模板'),
             targetTable: 'custom_loot',
             targetColumn: 'LootKey',
             conditions: [ColumnSemanticCondition.equals('kind', 3)],

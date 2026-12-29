@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.instanceTemplate,
   entity: InstanceTemplateEntity,
   filters: (
-    map: FoxyDefaults.filtersAreaTriggerMap,
-    script: FoxyDefaults.filtersInstanceTemplateScript,
+    map: FoxyMsg.filtersAreaTriggerMap,
+    script: FoxyMsg.filtersInstanceTemplateScript,
   ),
 );
 
@@ -69,12 +69,12 @@ class _InstanceTemplateListPageState extends State<InstanceTemplateListPage>
     return [
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: context.t.metadata(_module.filters.map),
+        placeholder: context.t.resolve(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.scriptController,
-        placeholder: context.t.metadata(_module.filters.script),
+        placeholder: context.t.resolve(_module.filters.script),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

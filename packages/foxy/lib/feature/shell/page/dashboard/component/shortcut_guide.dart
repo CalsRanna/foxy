@@ -25,7 +25,7 @@ class ShortcutGuide extends StatelessWidget {
               .where((shortcut) => shortcut.showInGuide)
               .map(
                 (shortcut) => _ShortcutRow(
-                  label: context.t.metadata(shortcut.label),
+                  label: context.t.resolve(shortcut.label),
                   shortcut: shortcut.displayLabel(isMac: isMac),
                 ),
               )

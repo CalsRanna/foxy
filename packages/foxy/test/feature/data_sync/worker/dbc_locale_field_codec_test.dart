@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('DbcLocale', () {
@@ -130,7 +131,7 @@ void main() {
         () => DbcLocaleFieldDefinition(
           tableName: 'dbc_spell',
           columnPrefix: 'NotExist_lang',
-          label: '不存在',
+          label: FoxyMessage.literal('不存在'),
         ),
         throwsA(isA<ArgumentError>()),
       );
@@ -141,7 +142,7 @@ void main() {
         () => DbcLocaleFieldDefinition(
           tableName: 'dbc_not_exist',
           columnPrefix: 'Name_lang',
-          label: '名称',
+          label: FoxyMessage.literal('名称'),
         ),
         throwsA(isA<ArgumentError>()),
       );

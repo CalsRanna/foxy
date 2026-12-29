@@ -20,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.disable,
   entity: DisableEntity,
   filters: (
-    sourceType: FoxyDefaults.filtersDisableSourcetype,
-    entry: FoxyDefaults.filtersCreatureTemplateEntry,
-    comment: FoxyDefaults.filtersDisableCommentParams0Params1,
+    sourceType: FoxyMsg.filtersDisableSourcetype,
+    entry: FoxyMsg.filtersCreatureTemplateEntry,
+    comment: FoxyMsg.filtersDisableCommentParams0Params1,
   ),
 );
 
@@ -70,17 +70,17 @@ class _DisableListPageState extends State<DisableListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.sourceTypeController,
-        placeholder: context.t.metadata(_module.filters.sourceType),
+        placeholder: context.t.resolve(_module.filters.sourceType),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: context.t.metadata(_module.filters.comment),
+        placeholder: context.t.resolve(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

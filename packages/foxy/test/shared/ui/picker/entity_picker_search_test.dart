@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -97,12 +98,12 @@ class _RecordingDelegate {
 
   late final FoxyEntityPickerDelegate<int> delegate =
       FoxyEntityPickerDelegate<int>(
-        title: '测试',
-        errorLabel: '搜索失败',
-        filters: const [FoxyEntityPickerFilter('ID')],
+        title: FoxyMessage.literal('测试'),
+        errorLabel: FoxyMessage.literal('搜索失败'),
+        filters: const [FoxyEntityPickerFilter(FoxyMessage.literal('ID'))],
         columns: [
           FoxyEntityPickerColumn<int>(
-            header: '编号',
+            header: FoxyMessage.literal('编号'),
             width: 120,
             text: (value) => value.toString(),
           ),

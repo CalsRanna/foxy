@@ -7,6 +7,7 @@ import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 final class FindFoxyFeatureTool extends AgentTool {
   static final _databasePrefix = RegExp(r'^[\w-]+\.(?=\w+$)');
@@ -120,7 +121,7 @@ final class FindFoxyFeatureTool extends AgentTool {
   /// Returns all physical tables managed by [tab] under [menu], combining the
   /// generated table with any multi-table override.
   static List<String> tabTables(RouterMenu menu, FoxyFeatureTab tab) {
-    final override = _tabOverrides[(menu, tab.label)];
+    final override = _tabOverrides[(menu, _zh(tab.label))];
     final result = <String>[
       if (tab.table != null) tab.table!,
       ...?override?.tables,
@@ -132,21 +133,23 @@ final class FindFoxyFeatureTool extends AgentTool {
     return [
       ...RouterMenu.sidebarMenus(const []).map(_sidebarEntry),
       for (final module in modules) ..._moduleEntries(module),
-      ...SettingSection.values.map(
-        (section) => _FeatureEntry(section.label, [
+      ...SettingSection.values.map((section) {
+        final label = _zh(section.label);
+        return _FeatureEntry(label, [
           RouterMenu.setting.label,
-          section.label,
-        ], '在侧栏打开「${RouterMenu.setting.label}」，选择「${section.label}」。'),
-      ),
+          label,
+        ], '在侧栏打开「${RouterMenu.setting.label}」，选择「$label」。');
+      }),
       ...SettingEntry.values.map(_settingEntry),
-      ...DirectoryConfigTarget.values.map(
-        (target) => _FeatureEntry(target.title, [
+      ...DirectoryConfigTarget.values.map((target) {
+        final title = _zh(target.title);
+        return _FeatureEntry(title, [
           RouterMenu.setting.label,
-          SettingSection.environment.label,
-          DirectoryConfigTarget.groupLabel,
-          target.title,
-        ], '点击「浏览目录」，选择目录后点击「保存」。'),
-      ),
+          _zh(SettingSection.environment.label),
+          _zh(DirectoryConfigTarget.groupLabel),
+          title,
+        ], '点击「浏览目录」，选择目录后点击「保存」。');
+      }),
       ...DashboardFeature.values.map(_dashboardEntry),
       ...FoxyShortcut.values.map(_shortcutEntry),
     ];
@@ -154,41 +157,43 @@ final class FindFoxyFeatureTool extends AgentTool {
 
   static _FeatureEntry _dashboardEntry(DashboardFeature feature) {
     final dashboard = RouterMenu.dashboard.label;
+    final label = _zh(feature.label);
+    final activity = _zh(DashboardFeature.activityLog.label);
     return switch (feature) {
       DashboardFeature.frequentModules => _FeatureEntry(
-        feature.label,
-        [dashboard, feature.label],
-        '在「$dashboard」的「${feature.label}」卡片快速进入已收藏模块；在「${RouterMenu.more.label}」中悬浮卡片点击图标或右键菜单可「钉到侧边栏」或「收藏到首页」。',
+        label,
+        [dashboard, label],
+        '在「$dashboard」的「$label」卡片快速进入已收藏模块；在「${RouterMenu.more.label}」中悬浮卡片点击图标或右键菜单可「钉到侧边栏」或「收藏到首页」。',
         keywords: const ['收藏', '常用模块', '钉到侧边栏', '置顶', '侧栏固定'],
       ),
       DashboardFeature.activityLog => _FeatureEntry(
-        feature.label,
-        [dashboard, feature.label],
-        '在「$dashboard」的「${feature.label}」卡片查看最近的操作记录，点击单条动态可展开字段级变更对比（Diff）、导出 SQL 或撤销变更。',
+        label,
+        [dashboard, label],
+        '在「$dashboard」的「$label」卡片查看最近的操作记录，点击单条动态可展开字段级变更对比（Diff）、导出 SQL 或撤销变更。',
         keywords: const ['activity_log', '操作日志', '最近修改', '变更对比', 'diff'],
       ),
       DashboardFeature.activityLogRollback => _FeatureEntry(
-        feature.label,
-        [dashboard, DashboardFeature.activityLog.label, feature.label],
-        '在「$dashboard」的「${DashboardFeature.activityLog.label}」卡片点击目标操作记录打开详情，再点击「${feature.label}」并确认，即可将该次修改回滚写回数据库。',
+        label,
+        [dashboard, activity, label],
+        '在「$dashboard」的「$activity」卡片点击目标操作记录打开详情，再点击「$label」并确认，即可将该次修改回滚写回数据库。',
         keywords: const ['回滚', '撤回', '恢复修改', 'rollback'],
       ),
       DashboardFeature.activityLogSqlExport => _FeatureEntry(
-        feature.label,
-        [dashboard, DashboardFeature.activityLog.label, feature.label],
-        '在「$dashboard」的「${DashboardFeature.activityLog.label}」卡片点击操作记录打开详情，点击「${feature.label}」可生成并复制/保存对应的 MySQL 补丁语句。',
+        label,
+        [dashboard, activity, label],
+        '在「$dashboard」的「$activity」卡片点击操作记录打开详情，点击「$label」可生成并复制/保存对应的 MySQL 补丁语句。',
         keywords: const ['导出SQL', 'SQL补丁', '变更SQL', 'patch'],
       ),
       DashboardFeature.versionInfo => _FeatureEntry(
-        feature.label,
-        [dashboard, feature.label],
+        label,
+        [dashboard, label],
         '在「$dashboard」查看核心、数据库和软件版本。',
         keywords: const ['核心版本', '数据库版本', '软件版本'],
       ),
       DashboardFeature.shortcutGuide => _FeatureEntry(
-        feature.label,
-        [dashboard, feature.label],
-        '在「$dashboard」的「${feature.label}」卡片查看全部常用键盘快捷键。',
+        label,
+        [dashboard, label],
+        '在「$dashboard」的「$label」卡片查看全部常用键盘快捷键。',
         keywords: const ['快捷键', '键盘快捷键', 'shortcuts'],
       ),
     };
@@ -212,7 +217,7 @@ final class FindFoxyFeatureTool extends AgentTool {
     final open = module.isPinned
         ? '在侧栏打开「${module.name}」。'
         : '在「${RouterMenu.more.label}」搜索并打开「${module.name}」。';
-    final lookup = _formatLookup(catalog.filters);
+    final lookup = _formatLookup(catalog.filters.map(_zh).toList());
     return [
       _FeatureEntry(
         module.name,
@@ -234,7 +239,7 @@ final class FindFoxyFeatureTool extends AgentTool {
           '$open$lookup 打开「${menu.detailLabel}」，点击文本字段旁的本地化按钮编辑并保存。',
           keywords: [
             _stripDatabasePrefix(localeTable),
-            '${menu.title}本地化',
+            '${_zh(menu.title)}本地化',
             '${module.name}翻译',
           ],
         ),
@@ -245,42 +250,47 @@ final class FindFoxyFeatureTool extends AgentTool {
   }
 
   static _FeatureEntry _settingEntry(SettingEntry entry) {
+    final title = _zh(entry.title);
+    final actionLabel = _zh(entry.actionLabel);
+    final sectionLabel = _zh(entry.section.label);
+    final envLabel = _zh(SettingSection.environment.label);
+    final groupLabel = _zh(DirectoryConfigTarget.groupLabel);
+    final serverDirTitle = _zh(DirectoryConfigTarget.serverDir.title);
     final steps = switch (entry) {
       SettingEntry.combinedExport =>
         '设置「DBC 输出目录」「MPQ 输出目录」和「MPQ 文件名」，选中要导出的表，再点击「导出」。',
       SettingEntry.dbcImport =>
         '导入会整表替换与本次导入文件对应的已有 `foxy.dbc_*` 表。'
-            '先在「${RouterMenu.setting.label} → ${SettingSection.environment.label} → '
-            '${DirectoryConfigTarget.groupLabel} → ${DirectoryConfigTarget.serverDir.title}」核对服务端目录。'
-            '已配置 DBC 目录时，点击「${entry.actionLabel}」会弹出确认弹窗，点击「开始导入」后开始导入。',
+            '先在「${RouterMenu.setting.label} → $envLabel → '
+            '$groupLabel → $serverDirTitle」核对服务端目录。'
+            '已配置 DBC 目录时，点击「$actionLabel」会弹出确认弹窗，点击「开始导入」后开始导入。',
       SettingEntry.dbcExport => '在弹窗设置「输出目录」，选中要导出的表，再点击「导出」。',
       SettingEntry.mpqExport => '在弹窗设置「输出目录」和「MPQ 文件名」，选中要打包的表，再点击「导出」。',
       SettingEntry.databaseConnection =>
-        '查看当前数据库连接摘要；点击「${entry.actionLabel}」可关闭当前连接并返回连接页面以切换其他数据库。',
+        '查看当前数据库连接摘要；点击「$actionLabel」可关闭当前连接并返回连接页面以切换其他数据库。',
       SettingEntry.iconExtract =>
-        '点击「${entry.actionLabel}」，在确认弹窗中点击「开始提取」，'
+        '点击「$actionLabel」，在确认弹窗中点击「开始提取」，'
             '从已配置的客户端 MPQ 归档提取游戏图标。',
-      SettingEntry.localeTables =>
-        '打开「${entry.title}」开关，优先显示本地化表中的文本。检测到本地化表时可以使用。',
+      SettingEntry.localeTables => '打开「$title」开关，优先显示本地化表中的文本。检测到本地化表时可以使用。',
       SettingEntry.autoUpdateCheck =>
-        '打开「${entry.title}」开关后，应用启动时会在后台静默检查新版本（每 24 小时最多一次）；关闭后仍可在「关于 Foxy」手动检查更新。',
+        '打开「$title」开关后，应用启动时会在后台静默检查新版本（每 24 小时最多一次）；关闭后仍可在「关于 Foxy」手动检查更新。',
       SettingEntry.feedback =>
-        '在「${entry.title}」点击「${entry.actionLabel}」，选择反馈类型并填写标题与描述；系统会自动采集环境诊断信息与脱敏后的错误日志，支持前往 GitHub 提交或一键复制内容。',
+        '在「$title」点击「$actionLabel」，选择反馈类型并填写标题与描述；系统会自动采集环境诊断信息与脱敏后的错误日志，支持前往 GitHub 提交或一键复制内容。',
       SettingEntry.dbcReminder =>
-        '打开「${entry.title}」开关后，启动时如检测到尚未导入的 DBC 表会弹出提醒；关闭后不再提醒。',
-      SettingEntry.themeMode => '在「${entry.title}」选择「跟随系统」「浅色」或「深色」切换界面外观。',
+        '打开「$title」开关后，启动时如检测到尚未导入的 DBC 表会弹出提醒；关闭后不再提醒。',
+      SettingEntry.themeMode => '在「$title」选择「跟随系统」「浅色」或「深色」切换界面外观。',
       SettingEntry.themePreset =>
-        '在「${entry.title}」选择内置艾泽拉斯配色主题（如狐橙暖石、暴风城、奥格瑞玛、翡翠梦境或达拉然），点击后立即生效。',
-      SettingEntry.fontFamily => '在「${entry.title}」搜索并选择本机已安装字体，或恢复系统默认字体。',
+        '在「$title」选择内置艾泽拉斯配色主题（如狐橙暖石、暴风城、奥格瑞玛、翡翠梦境或达拉然），点击后立即生效。',
+      SettingEntry.fontFamily => '在「$title」搜索并选择本机已安装字体，或恢复系统默认字体。',
       SettingEntry.aiModel =>
-        '在「${entry.title}」点击「${entry.actionLabel}」，填写服务商的 Base URL、模型名称和 API Key。',
-      SettingEntry.appUpdates => '点击「${entry.actionLabel}」查看 Foxy 是否有新版本。',
+        '在「$title」点击「$actionLabel」，填写服务商的 Base URL、模型名称和 API Key。',
+      SettingEntry.appUpdates => '点击「$actionLabel」查看 Foxy 是否有新版本。',
       SettingEntry.updateChannel =>
         '选择稳定版或 Nightly 并确认后，仅在本地保存渠道。下次检查更新时使用所选渠道，下载并重启后才会切换程序和 Foxy 数据库。',
       SettingEntry.changelog =>
-        '在「${entry.title}」点击「${entry.actionLabel}」，前往 GitHub Releases 查看各版本的发布说明与变更记录。',
+        '在「$title」点击「$actionLabel」，前往 GitHub Releases 查看各版本的发布说明与变更记录。',
       SettingEntry.projectPage =>
-        '在「${entry.title}」点击「${entry.actionLabel}」，前往 GitHub 查看项目文档、源码和问题反馈。',
+        '在「$title」点击「$actionLabel」，前往 GitHub 查看项目文档、源码和问题反馈。',
     };
     final keywords = switch (entry) {
       SettingEntry.combinedExport => const ['同时导出', '联合导出'],
@@ -341,15 +351,15 @@ final class FindFoxyFeatureTool extends AgentTool {
       SettingEntry.projectPage => const ['GitHub', '源码', '项目主页'],
     };
     return _FeatureEntry(
-      entry.title,
+      title,
       [
         RouterMenu.setting.label,
-        entry.section.label,
+        sectionLabel,
         if (entry.title != entry.actionLabel &&
             (entry.section != SettingSection.data ||
                 entry == SettingEntry.iconExtract))
-          entry.title,
-        entry.actionLabel,
+          title,
+        actionLabel,
       ],
       steps,
       keywords: keywords,
@@ -357,6 +367,8 @@ final class FindFoxyFeatureTool extends AgentTool {
   }
 
   static _FeatureEntry _shortcutEntry(FoxyShortcut shortcut) {
+    final label = _zh(shortcut.label);
+    final guide = _zh(DashboardFeature.shortcutGuide.label);
     final mac = shortcut.displayLabel(isMac: true);
     final other = shortcut.displayLabel(isMac: false);
     final combo = 'macOS 按 $mac，Windows/Linux 按 $other';
@@ -374,11 +386,11 @@ final class FindFoxyFeatureTool extends AgentTool {
         const ['保存表单', 'Ctrl+S', 'Cmd+S'],
       ),
       FoxyShortcut.whereUsed => (
-        '在已保存记录的详情页中，点击顶栏右上角「${shortcut.label}」图标按钮（存在入边引用时显示），或$combo，打开引用查询抽屉查看引用当前记录的其他数据表与记录位置。',
+        '在已保存记录的详情页中，点击顶栏右上角「$label」图标按钮（存在入边引用时显示），或$combo，打开引用查询抽屉查看引用当前记录的其他数据表与记录位置。',
         const ['引用查询', '反向引用', 'Where Used', 'Ctrl+U', 'Cmd+U'],
       ),
       FoxyShortcut.askAgent => (
-        '在已保存记录的详情页中，点击顶栏右上角「${shortcut.label}」图标按钮，或$combo，携带当前记录上下文新建「${RouterMenu.agent.label}」空白会话发起提问。',
+        '在已保存记录的详情页中，点击顶栏右上角「$label」图标按钮，或$combo，携带当前记录上下文新建「${RouterMenu.agent.label}」空白会话发起提问。',
         const ['问博学者', '询问博学者', '记录上下文', 'Ctrl+L', 'Cmd+L'],
       ),
       FoxyShortcut.combinedExport => (
@@ -399,12 +411,8 @@ final class FindFoxyFeatureTool extends AgentTool {
       ),
     };
     return _FeatureEntry(
-      shortcut.label,
-      [
-        RouterMenu.dashboard.label,
-        DashboardFeature.shortcutGuide.label,
-        shortcut.label,
-      ],
+      label,
+      [RouterMenu.dashboard.label, guide, label],
       steps,
       keywords: [mac, other, ...keywords],
     );
@@ -429,21 +437,21 @@ final class FindFoxyFeatureTool extends AgentTool {
     String lookup,
     FoxyFeatureTab tab,
   ) {
-    final override = _tabOverrides[(menu, tab.label)];
+    final label = _zh(tab.label);
+    final menuTitle = _zh(menu.title);
+    final override = _tabOverrides[(menu, label)];
     final name =
         override?.name ??
-        (tab.label.startsWith(menu.title)
-            ? tab.label
-            : '${menu.title}${tab.label}');
+        (label.startsWith(menuTitle) ? label : '$menuTitle$label');
     final baseSteps = switch (tab.kind) {
       FoxyFeatureTabKind.table =>
-        '$open$lookup 打开「${tab.label}」后，点击「新增」添加记录，或双击现有行编辑并点击「更新」。',
+        '$open$lookup 打开「$label」后，点击「新增」添加记录，或双击现有行编辑并点击「更新」。',
       FoxyFeatureTabKind.form =>
-        '$open$lookup 打开「${menu.detailLabel}」后切换至「${tab.label}」编辑并保存。',
+        '$open$lookup 打开「${menu.detailLabel}」后切换至「$label」编辑并保存。',
     };
     final precondition = override?.precondition;
     final steps = precondition == null ? baseSteps : '$baseSteps$precondition';
-    final tabPath = [...path, menu.detailLabel, tab.label];
+    final tabPath = [...path, menu.detailLabel, label];
     final tables = tabTables(menu, tab);
     return [
       _FeatureEntry(
@@ -452,7 +460,7 @@ final class FindFoxyFeatureTool extends AgentTool {
         steps,
         keywords: [
           ...tables.map(_stripDatabasePrefix),
-          tab.label,
+          label,
           ...?override?.keywords,
         ],
       ),
@@ -460,12 +468,14 @@ final class FindFoxyFeatureTool extends AgentTool {
         _FeatureEntry(
           '$name本地化',
           [...tabPath, '本地化'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「${tab.label}」，'
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「$label」，'
               '点击文本字段旁的本地化按钮编辑并保存。',
           keywords: [_stripDatabasePrefix(localeTable), '$name本地化'],
         ),
     ];
   }
+
+  static String _zh(FoxyMessage message) => FoxyTexts.chinese.resolve(message);
 }
 
 final class _FeatureEntry {

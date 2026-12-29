@@ -27,21 +27,22 @@ final class FeedbackDiagnostics {
     this.errorLogLineCount = 0,
   });
 
-  String get databaseLabel =>
-      databaseVersion ?? FoxyDefaults.metadataFeedbackReportDisconnected;
+  FoxyMessage get databaseLabel => databaseVersion == null
+      ? FoxyMsg.metadataFeedbackReportDisconnected
+      : FoxyMessage.literal(databaseVersion!);
 
   String get dbcStatusLabel => dbcStatus(FoxyTexts.chinese);
   bool get hasErrorLog => errorLog.trim().isNotEmpty;
 
-  String get localeLabel => localeEnabled
-      ? FoxyDefaults.metadataFeedbackReportEnabled
-      : FoxyDefaults.metadataFeedbackReportDisabled;
+  FoxyMessage get localeLabel => localeEnabled
+      ? FoxyMsg.metadataFeedbackReportEnabled
+      : FoxyMsg.metadataFeedbackReportDisabled;
 
   String dbcStatus(FoxyTexts texts) {
     final imported = dbcImportedCount;
     final total = dbcTotalCount;
     if (imported == null || total == null) {
-      return texts.metadata(FoxyDefaults.metadataFeedbackReportNotChecked);
+      return texts.resolve(FoxyMsg.metadataFeedbackReportNotChecked);
     }
     return texts.feedback.report.imported(
       imported: '$imported',
@@ -53,41 +54,39 @@ final class FeedbackDiagnostics {
 /// Category of user feedback, mapped to a GitHub Issue label and prefix.
 enum FeedbackKind {
   bug(
-    label: FoxyDefaults.metadataFeedbackReportBugLabel,
+    label: FoxyMsg.metadataFeedbackReportBugLabel,
     githubLabel: 'bug',
-    titlePrefix: '[Bug] ',
-    titlePlaceholder: FoxyDefaults.metadataFeedbackReportBugTitlePlaceholder,
+    titlePrefix: FoxyMessage.literal('[Bug] '),
+    titlePlaceholder: FoxyMsg.metadataFeedbackReportBugTitlePlaceholder,
     descriptionPlaceholder:
-        FoxyDefaults.metadataFeedbackReportBugDescriptionPlaceholder,
-    template: FoxyDefaults.metadataFeedbackReportBugTemplate,
+        FoxyMsg.metadataFeedbackReportBugDescriptionPlaceholder,
+    template: FoxyMsg.metadataFeedbackReportBugTemplate,
   ),
   feature(
-    label: FoxyDefaults.metadataFeedbackReportFeatureLabel,
+    label: FoxyMsg.metadataFeedbackReportFeatureLabel,
     githubLabel: 'enhancement',
-    titlePrefix: FoxyDefaults.metadataFeedbackReportFeatureTitlePrefix,
-    titlePlaceholder:
-        FoxyDefaults.metadataFeedbackReportFeatureTitlePlaceholder,
+    titlePrefix: FoxyMsg.metadataFeedbackReportFeatureTitlePrefix,
+    titlePlaceholder: FoxyMsg.metadataFeedbackReportFeatureTitlePlaceholder,
     descriptionPlaceholder:
-        FoxyDefaults.metadataFeedbackReportFeatureDescriptionPlaceholder,
-    template: FoxyDefaults.metadataFeedbackReportFeatureTemplate,
+        FoxyMsg.metadataFeedbackReportFeatureDescriptionPlaceholder,
+    template: FoxyMsg.metadataFeedbackReportFeatureTemplate,
   ),
   question(
-    label: FoxyDefaults.metadataFeedbackReportQuestionLabel,
+    label: FoxyMsg.metadataFeedbackReportQuestionLabel,
     githubLabel: 'question',
-    titlePrefix: FoxyDefaults.metadataFeedbackReportQuestionTitlePrefix,
-    titlePlaceholder:
-        FoxyDefaults.metadataFeedbackReportQuestionTitlePlaceholder,
+    titlePrefix: FoxyMsg.metadataFeedbackReportQuestionTitlePrefix,
+    titlePlaceholder: FoxyMsg.metadataFeedbackReportQuestionTitlePlaceholder,
     descriptionPlaceholder:
-        FoxyDefaults.metadataFeedbackReportQuestionDescriptionPlaceholder,
-    template: FoxyDefaults.metadataFeedbackReportQuestionTemplate,
+        FoxyMsg.metadataFeedbackReportQuestionDescriptionPlaceholder,
+    template: FoxyMsg.metadataFeedbackReportQuestionTemplate,
   );
 
-  final String label;
+  final FoxyMessage label;
   final String githubLabel;
-  final String titlePrefix;
-  final String titlePlaceholder;
-  final String descriptionPlaceholder;
-  final String template;
+  final FoxyMessage titlePrefix;
+  final FoxyMessage titlePlaceholder;
+  final FoxyMessage descriptionPlaceholder;
+  final FoxyMessage template;
 
   const FeedbackKind({
     required this.label,
@@ -140,7 +139,7 @@ final class FeedbackReport {
     final trimmed = title.trim();
     if (trimmed.isEmpty) return '';
     if (trimmed.startsWith('[')) return trimmed;
-    return '${_texts.metadata(kind.titlePrefix)}$trimmed';
+    return '${_texts.resolve(kind.titlePrefix)}$trimmed';
   }
 
   FoxyTexts get _texts => texts ?? FoxyTexts.chinese;
@@ -208,7 +207,7 @@ final class FeedbackReport {
     final desc = description.trim();
     final sections = <String>[
       if (includeHeading && formattedTitle.isNotEmpty) '# $formattedTitle',
-      _texts.feedback.report.typeOfFeedback(_texts.metadata(kind.label)),
+      _texts.feedback.report.typeOfFeedback(_texts.resolve(kind.label)),
       _texts.feedback.report.detailedDescription(
         desc.isEmpty ? _texts.feedback.report.empty : desc,
       ),
@@ -232,11 +231,9 @@ final class FeedbackReport {
       appVersion: diagnostics.appVersion,
       channel: diagnostics.channel,
       operatingSystem: diagnostics.operatingSystem,
-      reportText: _texts.metadata(serverOrigin.reportText),
-      databaseLabel:
-          diagnostics.databaseVersion ??
-          _texts.metadata(diagnostics.databaseLabel),
-      localeLabel: _texts.metadata(diagnostics.localeLabel),
+      reportText: _texts.resolve(serverOrigin.reportText),
+      databaseLabel: _texts.resolve(diagnostics.databaseLabel),
+      localeLabel: _texts.resolve(diagnostics.localeLabel),
       dbcStatusLabel: diagnostics.dbcStatus(_texts),
     );
   }
@@ -320,24 +317,24 @@ final class FeedbackReport {
 /// How the user's AzerothCore server was obtained or deployed.
 enum FeedbackServerOrigin {
   oneClick(
-    label: FoxyDefaults.metadataFeedbackReportOneClickLabel,
-    reportText: FoxyDefaults.metadataFeedbackReportOneClickReportText,
+    label: FoxyMsg.metadataFeedbackReportOneClickLabel,
+    reportText: FoxyMsg.metadataFeedbackReportOneClickReportText,
   ),
   sourceBuild(
-    label: FoxyDefaults.metadataFeedbackReportSourceBuildLabel,
-    reportText: FoxyDefaults.metadataFeedbackReportSourceBuildReportText,
+    label: FoxyMsg.metadataFeedbackReportSourceBuildLabel,
+    reportText: FoxyMsg.metadataFeedbackReportSourceBuildReportText,
   ),
   docker(
-    label: 'Docker',
-    reportText: FoxyDefaults.metadataFeedbackReportDockerReportText,
+    label: FoxyMessage.literal('Docker'),
+    reportText: FoxyMsg.metadataFeedbackReportDockerReportText,
   ),
   other(
-    label: FoxyDefaults.metadataFeedbackReportOtherLabel,
-    reportText: FoxyDefaults.metadataFeedbackReportOtherReportText,
+    label: FoxyMsg.metadataFeedbackReportOtherLabel,
+    reportText: FoxyMsg.metadataFeedbackReportOtherReportText,
   );
 
-  final String label;
-  final String reportText;
+  final FoxyMessage label;
+  final FoxyMessage reportText;
 
   const FeedbackServerOrigin({required this.label, required this.reportText});
 }

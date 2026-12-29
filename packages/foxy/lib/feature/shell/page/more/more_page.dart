@@ -106,7 +106,7 @@ class _MorePageState extends State<MorePage> {
                     spacing: FoxyTheme.spacingSm,
                     children: [
                       Text(
-                        context.t.metadata(groups[i].domain.label),
+                        context.t.resolve(groups[i].domain.label),
                         style: TextStyle(
                           color: colors.foreground,
                           fontSize: FoxyTheme.fontSizeBody,

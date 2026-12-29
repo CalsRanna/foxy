@@ -21,9 +21,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.npcVendor,
   entity: NpcVendorEntity,
   filters: (
-    entry: FoxyDefaults.filtersNpcVendorEntryName,
-    item: FoxyDefaults.filtersNpcVendorItemName,
-    extendedCost: FoxyDefaults.filtersNpcVendorExtendedcost,
+    entry: FoxyMsg.filtersNpcVendorEntryName,
+    item: FoxyMsg.filtersNpcVendorItemName,
+    extendedCost: FoxyMsg.filtersNpcVendorExtendedcost,
   ),
 );
 
@@ -73,17 +73,17 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
     return [
       FoxyStringInput(
         controller: viewModel.filterEntryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterItemController,
-        placeholder: context.t.metadata(_module.filters.item),
+        placeholder: context.t.resolve(_module.filters.item),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.filterExtendedCostController,
-        placeholder: context.t.metadata(_module.filters.extendedCost),
+        placeholder: context.t.resolve(_module.filters.extendedCost),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

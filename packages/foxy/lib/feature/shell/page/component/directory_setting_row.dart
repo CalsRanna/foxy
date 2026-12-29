@@ -37,7 +37,7 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingSm,
       children: [
-        FoxyDialog.hint(context, context.t.metadata(target.description)),
+        FoxyDialog.hint(context, context.t.resolve(target.description)),
         FoxyFormItem(
           label: context.t.shell.directorySettingRow.fields.directoryPath,
           child: Row(
@@ -47,7 +47,7 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
                 child: FoxyStringInput(
                   controller: controller,
                   placeholder: context.t.shell.directorySettingRow
-                      .selectOrEnterPath(context.t.metadata(target.title)),
+                      .selectOrEnterPath(context.t.resolve(target.title)),
                 ),
               ),
               FoxyButton.outline(
@@ -136,7 +136,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   Text(
-                    context.t.metadata(target.title),
+                    context.t.resolve(target.title),
                     style: const TextStyle(
                       fontWeight: FoxyTheme.fontWeightSemibold,
                     ),

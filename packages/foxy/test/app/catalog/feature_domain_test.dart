@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/quest/model/entity_quest_relation.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_detail_page.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_detail_page.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:signals/signals.dart';
 
@@ -31,14 +32,15 @@ void main() {
     );
     for (final menu in RouterMenu.modules) {
       expect(menu.domain, isNotNull, reason: menu.name);
-      expect(menu.description.trim(), isNotEmpty, reason: menu.name);
+      final title = FoxyTexts.chinese.resolve(menu.title);
       expect(
-        TableDisplayNames.of(menu.primaryTable),
-        menu.title,
+        FoxyTexts.chinese.resolve(menu.description).trim(),
+        isNotEmpty,
         reason: menu.name,
       );
-      expect(menu.label, '${menu.title}列表');
-      expect(menu.detailLabel, '${menu.title}详情');
+      expect(TableDisplayNames.of(menu.primaryTable), title, reason: menu.name);
+      expect(menu.label, '$title列表');
+      expect(menu.detailLabel, '$title详情');
     }
   });
 
@@ -111,33 +113,18 @@ void main() {
   );
 
   test('EntityQuestRelation formats starter, ender, and combined roles', () {
-    expect(
-      const EntityQuestRelation(
-        questId: 1,
-        questTitle: 'A',
-        isStarter: true,
-        isEnder: false,
-      ).roleLabel,
-      '接取任务',
-    );
-    expect(
-      const EntityQuestRelation(
-        questId: 2,
-        questTitle: 'B',
-        isStarter: false,
-        isEnder: true,
-      ).roleLabel,
-      '交付任务',
-    );
-    expect(
-      const EntityQuestRelation(
-        questId: 3,
-        questTitle: 'C',
-        isStarter: true,
-        isEnder: true,
-      ).roleLabel,
-      '接取与交付',
-    );
+    String label({required bool starter, required bool ender}) =>
+        FoxyTexts.chinese.resolve(
+          EntityQuestRelation(
+            questId: 1,
+            questTitle: 'A',
+            isStarter: starter,
+            isEnder: ender,
+          ).roleLabel,
+        );
+    expect(label(starter: true, ender: false), '接取任务');
+    expect(label(starter: false, ender: true), '交付任务');
+    expect(label(starter: true, ender: true), '接取与交付');
   });
 
   test('Every standalone list route has a matching detail route', () {

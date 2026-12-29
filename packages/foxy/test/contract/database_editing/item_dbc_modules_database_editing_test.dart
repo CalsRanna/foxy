@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/item/entity/item_display_info_entity.dart
 import 'package:foxy/feature/game_data/item/entity/item_random_properties_entity.dart';
 import 'package:foxy/feature/game_data/item/entity/item_random_suffix_entity.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('Item DBC standalone modules', () {
@@ -45,9 +46,18 @@ void main() {
     });
 
     test('RouterMenu exposes standalone list titles for all three item DBC modules', () {
-      expect(RouterMenu.itemRandomProperties.title, '随机属性');
-      expect(RouterMenu.itemRandomSuffix.title, '随机后缀');
-      expect(RouterMenu.itemDisplayInfo.title, '物品外观');
+      expect(
+        FoxyTexts.chinese.resolve(RouterMenu.itemRandomProperties.title),
+        '随机属性',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(RouterMenu.itemRandomSuffix.title),
+        '随机后缀',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(RouterMenu.itemDisplayInfo.title),
+        '物品外观',
+      );
     });
   });
 }

@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.creatureText,
   entity: CreatureTextEntity,
   filters: (
-    creature: FoxyDefaults.filtersCreatureTextCreatureidName,
-    text: FoxyDefaults.filtersCreatureTextText,
-    comment: FoxyDefaults.filtersCreatureTextComment,
+    creature: FoxyMsg.filtersCreatureTextCreatureidName,
+    text: FoxyMsg.filtersCreatureTextText,
+    comment: FoxyMsg.filtersCreatureTextComment,
   ),
 );
 
@@ -69,17 +69,17 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
     return [
       FoxyStringInput(
         controller: viewModel.creatureController,
-        placeholder: context.t.metadata(_module.filters.creature),
+        placeholder: context.t.resolve(_module.filters.creature),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: context.t.metadata(_module.filters.text),
+        placeholder: context.t.resolve(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: context.t.metadata(_module.filters.comment),
+        placeholder: context.t.resolve(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

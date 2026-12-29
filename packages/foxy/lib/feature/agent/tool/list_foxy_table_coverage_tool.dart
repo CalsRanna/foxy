@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/tool/find_foxy_feature_tool.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Reports which database tables in the active [TableCatalog] have Foxy GUI
 /// edit entries (primary module pages, detail sub-tabs, and inline locale
@@ -150,6 +151,9 @@ final class ListFoxyTableCoverageTool extends AgentTool {
       if (!module.isPinned) ...[RouterMenu.more.label, module.name],
       menu.label,
     ];
+    final tabLabels = {
+      for (final tab in catalog.tabs) tab: FoxyTexts.chinese.resolve(tab.label),
+    };
     return [
       (
         catalog.primaryTable,
@@ -173,8 +177,8 @@ final class ListFoxyTableCoverageTool extends AgentTool {
               kind: tab.kind == FoxyFeatureTabKind.table
                   ? 'tab_table'
                   : 'tab_form',
-              tab: tab.label,
-              path: [...path, menu.detailLabel, tab.label],
+              tab: tabLabels[tab]!,
+              path: [...path, menu.detailLabel, tabLabels[tab]!],
             ),
           ),
         if (includeLocale && tab.localeTable != null)
@@ -183,8 +187,8 @@ final class ListFoxyTableCoverageTool extends AgentTool {
             _TableCoverageEntry(
               menu: menu.name,
               kind: 'locale',
-              tab: tab.label,
-              path: [...path, menu.detailLabel, tab.label, '本地化'],
+              tab: tabLabels[tab]!,
+              path: [...path, menu.detailLabel, tabLabels[tab]!, '本地化'],
             ),
           ),
       ],

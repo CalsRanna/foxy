@@ -42,7 +42,7 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
     DbcExportWorker._sendStatus(
       sendPort,
       workerStage,
-      FoxyDefaults.metadataDbcExportWorkerPreparingForExport,
+      FoxyMsg.metadataDbcExportWorkerPreparingForExport,
     );
 
     final definitions = <DbcDefinition>[
@@ -312,7 +312,7 @@ final class DbcExportWorker {
   static void _sendStatus(
     SendPort sendPort,
     String stage,
-    String message, [
+    Object message, [
     String? fileName,
   ]) {
     sendPort.send(('status', stage, message, fileName));

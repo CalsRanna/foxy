@@ -19,7 +19,7 @@ void main() {
   group('FoxyFieldHelpResolver', () {
     const resolver = FoxyFieldHelpResolver(
       semantics: GameDataFieldSemantics.values,
-      tableLabelOf: TableDisplayNames.of,
+      tableLabelOf: TableDisplayNames.messageOf,
     );
 
     test('returns null for unannotated columns and unknown tables', () {
@@ -88,7 +88,7 @@ void main() {
               ),
             },
           },
-          tableLabelOf: TableDisplayNames.of,
+          tableLabelOf: TableDisplayNames.messageOf,
         );
 
         expect(customResolver.resolve('sample', 'bare'), isNull);

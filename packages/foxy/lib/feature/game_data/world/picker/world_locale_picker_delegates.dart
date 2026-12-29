@@ -53,12 +53,12 @@ class WorldLocalePickerDelegates {
 
   late final _achievementRewardBody = _achievementRewardField(
     'text',
-    FoxyDefaults.metadataWorldPickerMailBody,
+    FoxyMsg.metadataWorldPickerMailBody,
   );
 
   late final _achievementRewardSubject = _achievementRewardField(
     'subject',
-    FoxyDefaults.metadataReferencePickerMailTheme,
+    FoxyMsg.metadataReferencePickerMailTheme,
   );
 
   late final _dbcAchievementCategoryName =
@@ -135,8 +135,8 @@ class WorldLocalePickerDelegates {
   late final _gameObjectCaption = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'castBarCaption'],
     fieldLabels: [
-      FoxyDefaults.metadataCreatureTextLanguage,
-      FoxyDefaults.metadataWorldPickerReadBarShowText,
+      FoxyMsg.metadataCreatureTextLanguage,
+      FoxyMsg.metadataWorldPickerReadBarShowText,
     ],
     onLoad: (entry) => _loadGameObjectTemplateLocaleRows(
       entry,
@@ -195,8 +195,8 @@ class WorldLocalePickerDelegates {
   late final _gameObjectName = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'name'],
     fieldLabels: [
-      FoxyDefaults.metadataCreatureTextLanguage,
-      FoxyDefaults.metadataCreaturePickerName,
+      FoxyMsg.metadataCreatureTextLanguage,
+      FoxyMsg.metadataCreaturePickerName,
     ],
     onLoad: (entry) => _loadGameObjectTemplateLocaleRows(
       entry,
@@ -253,11 +253,11 @@ class WorldLocalePickerDelegates {
 
   static DatabaseLocaleEditorDelegate _achievementRewardField(
     String field,
-    String label,
+    FoxyMessage label,
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: [FoxyDefaults.metadataCreatureTextLanguage, label],
+      fieldLabels: [FoxyMsg.metadataCreatureTextLanguage, label],
       onLoad: _loadAchievementRewardLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<AchievementRewardLocaleRepository>();

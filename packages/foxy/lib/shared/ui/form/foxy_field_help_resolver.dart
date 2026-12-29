@@ -22,7 +22,7 @@ class FoxyFieldHelpResolver {
 
   final FoxyTexts? texts;
   final Map<String, Map<String, ColumnSemantics>> semantics;
-  final String? Function(String table) tableLabelOf;
+  final FoxyMessage? Function(String table) tableLabelOf;
   const FoxyFieldHelpResolver({
     this.texts,
     required this.semantics,
@@ -210,7 +210,7 @@ class FoxyFieldHelpResolver {
     final targetLabel = tableLabelOf(reference.table);
     final target = targetLabel == null
         ? '${reference.table}.${reference.column}'
-        : '${_texts.metadata(targetLabel)}（${reference.table}.${reference.column}）';
+        : '${_texts.resolve(targetLabel)}（${reference.table}.${reference.column}）';
     return FoxyFormFieldHelp(
       title: _texts.resolve(semantics.label),
       column: column,

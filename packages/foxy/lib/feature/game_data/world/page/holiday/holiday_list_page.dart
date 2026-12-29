@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.holiday,
   entity: HolidayEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    textureFileName: FoxyDefaults.filtersHolidayTexturefilename,
+    id: FoxyMsg.filtersBroadcastTextId,
+    textureFileName: FoxyMsg.filtersHolidayTexturefilename,
   ),
 );
 
@@ -68,12 +68,12 @@ class _HolidayListPageState extends State<HolidayListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textureFileNameController,
-        placeholder: context.t.metadata(_module.filters.textureFileName),
+        placeholder: context.t.resolve(_module.filters.textureFileName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -15,9 +15,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 class FontFamilyPickerDialog extends StatefulWidget {
   static const defaultOptionValue = '';
   static const defaultOptionLabel =
-      FoxyDefaults.metadataFontFamilyPickerDialogDefaultFont;
-  static const previewSample =
-      FoxyDefaults.metadataFontFamilyPickerDialogValue0123;
+      FoxyMsg.metadataFontFamilyPickerDialogDefaultFont;
+  static const previewSample = FoxyMsg.metadataFontFamilyPickerDialogValue0123;
 
   final String? initialValue;
   final List<SystemFont> fonts;
@@ -41,7 +40,7 @@ class FontFamilyPickerDialog extends StatefulWidget {
     FoxyTexts? texts,
   }) {
     if (family == null || family.isEmpty) {
-      return (texts ?? FoxyTexts.chinese).metadata(defaultOptionLabel);
+      return (texts ?? FoxyTexts.chinese).resolve(defaultOptionLabel);
     }
     final match = fonts.where((font) => font.family == family).firstOrNull;
     if (match != null) return match.displayName;
@@ -175,7 +174,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
                   FoxyTableColumn.flex(
                     label: context.t.shell.fontFamilyPickerDialog.preview,
                     cell: (_, row) => Text(
-                      context.t.metadata(FontFamilyPickerDialog.previewSample),
+                      context.t.resolve(FontFamilyPickerDialog.previewSample),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -231,7 +230,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
     return [
       _FontFamilyOption(
         value: FontFamilyPickerDialog.defaultOptionValue,
-        label: context.t.metadata(FontFamilyPickerDialog.defaultOptionLabel),
+        label: context.t.resolve(FontFamilyPickerDialog.defaultOptionLabel),
         previewFontFamily: FoxyTheme.defaultFontFamily,
         isDefault: true,
       ),

@@ -3,16 +3,16 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Business-domain grouping for data modules shown in the "More" catalog.
 enum FeatureDomain {
-  creature(FoxyDefaults.metadataFeatureDomainCreature),
-  item(FoxyDefaults.metadataFeatureDomainItem),
-  quest(FoxyDefaults.metadataFeatureDomainQuest),
-  spell(FoxyDefaults.metadataFeatureDomainSpell),
-  loot(FoxyDefaults.metadataFeatureDomainLoot),
-  world(FoxyDefaults.metadataFeatureDomainWorld),
-  dialogue(FoxyDefaults.metadataFeatureDomainDialogue),
-  rule(FoxyDefaults.metadataFeatureDomainRule);
+  creature(FoxyMsg.metadataFeatureDomainCreature),
+  item(FoxyMsg.metadataFeatureDomainItem),
+  quest(FoxyMsg.metadataFeatureDomainQuest),
+  spell(FoxyMsg.metadataFeatureDomainSpell),
+  loot(FoxyMsg.metadataFeatureDomainLoot),
+  world(FoxyMsg.metadataFeatureDomainWorld),
+  dialogue(FoxyMsg.metadataFeatureDomainDialogue),
+  rule(FoxyMsg.metadataFeatureDomainRule);
 
-  final String label;
+  final FoxyMessage label;
 
   const FeatureDomain(this.label);
 

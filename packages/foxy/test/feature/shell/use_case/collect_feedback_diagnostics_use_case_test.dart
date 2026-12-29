@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -73,9 +74,9 @@ void main() {
     final diagnostics = await useCase.execute(localeEnabled: false);
 
     expect(diagnostics.appVersion, '未知版本');
-    expect(diagnostics.databaseLabel, '未连接');
+    expect(FoxyTexts.chinese.resolve(diagnostics.databaseLabel), '未连接');
     expect(diagnostics.dbcStatusLabel, '未检测');
-    expect(diagnostics.localeLabel, '未启用');
+    expect(FoxyTexts.chinese.resolve(diagnostics.localeLabel), '未启用');
     expect(diagnostics.hasErrorLog, isFalse);
     expect(diagnostics.errorLogLineCount, 0);
   });

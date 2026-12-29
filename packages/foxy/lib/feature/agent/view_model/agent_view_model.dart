@@ -38,8 +38,9 @@ typedef AgentTitleGenerator = Future<String?> Function(
 /// Sessions persist as JSONL files (see [AgentSessionStore]); the list holds
 /// lightweight metadata and content loads lazily when a session is selected.
 class AgentViewModel with FieldControllerMixin {
-  static const _defaultTitle = FoxyDefaults.metadataAgentViewModelNewSession;
   static const _summaryWaitTimeout = Duration(milliseconds: 1500);
+  static String get _defaultTitle =>
+      FoxyTexts.chinese.resolve(FoxyMsg.metadataAgentViewModelNewSession);
 
   final AgentProviderStateViewModel _providerState;
 

@@ -4,93 +4,84 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 enum SettingEntry {
   combinedExport(
     SettingSection.data,
-    FoxyDefaults.metadataSettingEntryCombinedExport,
-    FoxyDefaults.metadataSettingEntryCombinedExport2,
+    FoxyMsg.metadataSettingEntryCombinedExport,
+    FoxyMsg.metadataSettingEntryCombinedExport2,
   ),
   dbcImport(
     SettingSection.data,
-    FoxyDefaults.metadataSettingEntryDbcImport,
-    FoxyDefaults.metadataSettingEntryDbcImport2,
+    FoxyMsg.metadataSettingEntryDbcImport,
+    FoxyMsg.metadataSettingEntryDbcImport2,
   ),
   dbcExport(
     SettingSection.data,
-    FoxyDefaults.metadataSettingEntryDbcExport,
-    FoxyDefaults.metadataSettingEntryDbcExport2,
+    FoxyMsg.metadataSettingEntryDbcExport,
+    FoxyMsg.metadataSettingEntryDbcExport2,
   ),
   mpqExport(
     SettingSection.data,
-    FoxyDefaults.metadataSettingEntryMpqExport,
-    FoxyDefaults.metadataSettingEntryMpqExport2,
+    FoxyMsg.metadataSettingEntryMpqExport,
+    FoxyMsg.metadataSettingEntryMpqExport2,
   ),
   iconExtract(
     SettingSection.data,
-    FoxyDefaults.metadataSettingEntryIconExtract,
-    FoxyDefaults.metadataSettingEntryIconExtract2,
+    FoxyMsg.metadataSettingEntryIconExtract,
+    FoxyMsg.metadataSettingEntryIconExtract2,
   ),
-  dbcReminder(
-    SettingSection.data,
-    FoxyDefaults.metadataSettingEntryDbcReminder,
-  ),
+  dbcReminder(SettingSection.data, FoxyMsg.metadataSettingEntryDbcReminder),
   databaseConnection(
     SettingSection.environment,
-    FoxyDefaults.metadataSettingEntryDatabaseConnection,
-    FoxyDefaults.metadataSettingEntryDatabaseConnection2,
+    FoxyMsg.metadataSettingEntryDatabaseConnection,
+    FoxyMsg.metadataSettingEntryDatabaseConnection2,
   ),
-  themeMode(
-    SettingSection.appearance,
-    FoxyDefaults.metadataSettingEntryThemeMode,
-  ),
+  themeMode(SettingSection.appearance, FoxyMsg.metadataSettingEntryThemeMode),
   themePreset(
     SettingSection.appearance,
-    FoxyDefaults.metadataSettingEntryThemePreset,
+    FoxyMsg.metadataSettingEntryThemePreset,
   ),
-  fontFamily(
-    SettingSection.appearance,
-    FoxyDefaults.metadataSettingEntryFontFamily,
-  ),
+  fontFamily(SettingSection.appearance, FoxyMsg.metadataSettingEntryFontFamily),
   localeTables(
     SettingSection.preferences,
-    FoxyDefaults.metadataSettingEntryLocaleTables,
+    FoxyMsg.metadataSettingEntryLocaleTables,
   ),
   aiModel(
     SettingSection.preferences,
-    FoxyDefaults.metadataSettingEntryAiModel,
-    FoxyDefaults.metadataSettingEntryAiModel2,
+    FoxyMsg.metadataSettingEntryAiModel,
+    FoxyMsg.metadataSettingEntryAiModel2,
   ),
   appUpdates(
     SettingSection.about,
-    'Foxy',
-    FoxyDefaults.metadataSettingEntryAppUpdates,
+    FoxyMessage.literal('Foxy'),
+    FoxyMsg.metadataSettingEntryAppUpdates,
   ),
   updateChannel(
     SettingSection.about,
-    FoxyDefaults.metadataSettingEntryUpdateChannel,
+    FoxyMsg.metadataSettingEntryUpdateChannel,
   ),
   autoUpdateCheck(
     SettingSection.about,
-    FoxyDefaults.metadataSettingEntryAutoUpdateCheck,
+    FoxyMsg.metadataSettingEntryAutoUpdateCheck,
   ),
   feedback(
     SettingSection.about,
-    FoxyDefaults.metadataSettingEntryFeedback,
-    FoxyDefaults.metadataSettingEntryFeedback2,
+    FoxyMsg.metadataSettingEntryFeedback,
+    FoxyMsg.metadataSettingEntryFeedback2,
   ),
   changelog(
     SettingSection.about,
-    FoxyDefaults.metadataSettingEntryChangelog,
-    FoxyDefaults.metadataSettingEntryChangelog2,
+    FoxyMsg.metadataSettingEntryChangelog,
+    FoxyMsg.metadataSettingEntryChangelog2,
   ),
   projectPage(
     SettingSection.about,
-    FoxyDefaults.metadataSettingEntryProjectPage,
-    FoxyDefaults.metadataSettingEntryProjectPage2,
+    FoxyMsg.metadataSettingEntryProjectPage,
+    FoxyMsg.metadataSettingEntryProjectPage2,
   );
 
   final SettingSection section;
-  final String title;
-  final String? _buttonLabel;
+  final FoxyMessage title;
+  final FoxyMessage? _buttonLabel;
 
   const SettingEntry(this.section, this.title, [this._buttonLabel]);
 
-  String get actionLabel => _buttonLabel ?? title;
+  FoxyMessage get actionLabel => _buttonLabel ?? title;
 }

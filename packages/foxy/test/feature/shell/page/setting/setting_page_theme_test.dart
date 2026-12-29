@@ -163,7 +163,7 @@ void main() {
     expect(find.text('Client directory'), findsOneWidget);
     expect(find.text('Server directory'), findsOneWidget);
     for (final section in SettingSection.values) {
-      final title = FoxyTexts.english.metadata(section.label);
+      final title = FoxyTexts.english.resolve(section.label);
       await tester.tap(find.text(title).first);
       await tester.pumpAndSettle();
       final untranslated = tester
@@ -273,7 +273,9 @@ void main() {
       expect(find.text('苹方-简'), findsOneWidget);
       expect(find.text('Inter'), findsNothing);
       final previewText = tester.widget<Text>(
-        find.text(FontFamilyPickerDialog.previewSample),
+        find.text(
+          FoxyTexts.chinese.resolve(FontFamilyPickerDialog.previewSample),
+        ),
       );
       expect(previewText.style?.fontFamily, 'PingFang SC');
       expect(previewText.style?.fontFamilyFallback, isNotEmpty);
@@ -300,7 +302,11 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '选择'));
       await tester.pumpAndSettle();
       final previews = tester
-          .widgetList<Text>(find.text(FontFamilyPickerDialog.previewSample))
+          .widgetList<Text>(
+            find.text(
+              FoxyTexts.chinese.resolve(FontFamilyPickerDialog.previewSample),
+            ),
+          )
           .toList();
       expect(previews.first.style?.fontFamily, FoxyTheme.defaultFontFamily);
       await tester.tap(find.text('默认字体'));
@@ -436,7 +442,9 @@ void main() {
 
       // Focus the first setting section tile and Tab to the second section.
       final firstSectionFinder = find.ancestor(
-        of: find.text(SettingSection.values.first.label),
+        of: find.text(
+          FoxyTexts.chinese.resolve(SettingSection.values.first.label),
+        ),
         matching: find.byType(FocusableActionDetector),
       );
       Focus.of(
@@ -453,7 +461,7 @@ void main() {
 
       final secondSection = SettingSection.values[1];
       final focusedTile = find.ancestor(
-        of: find.text(secondSection.label),
+        of: find.text(FoxyTexts.chinese.resolve(secondSection.label)),
         matching: find.byWidgetPredicate(
           (w) => w is Container && w.foregroundDecoration != null,
         ),
@@ -462,7 +470,10 @@ void main() {
 
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
-      expect(find.text(secondSection.label), findsWidgets);
+      expect(
+        find.text(FoxyTexts.chinese.resolve(secondSection.label)),
+        findsWidgets,
+      );
     },
   );
 

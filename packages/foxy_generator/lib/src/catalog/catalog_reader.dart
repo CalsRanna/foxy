@@ -4,6 +4,7 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:build/build.dart';
 import 'package:foxy_generator/src/catalog/catalog_model.dart';
 import 'package:foxy_generator/src/shared/convention.dart';
+import 'package:foxy_generator/src/shared/dart_literal.dart';
 import 'package:glob/glob.dart';
 import 'package:source_gen/source_gen.dart';
 
@@ -81,7 +82,6 @@ final class CatalogReader {
   }
 
   Future<CatalogSources> read({bool includeFilters = false}) async {
-    final defaults = await _readDefaults();
     final entities = await _collectEntities();
     final viewModels = await _collectViewModels(entities);
     final views = <String, CatalogView>{};
@@ -96,7 +96,7 @@ final class CatalogReader {
         final page = _pageClass(unit, 'DetailPage');
         if (page == null) continue;
         final name = page.namePart.typeName.lexeme;
-        final visitor = _DetailTabVisitor(asset.path, defaults);
+        final visitor = _DetailTabVisitor(asset.path);
         unit.accept(visitor);
         detailPages[name] = CatalogDetailPage(
           path: asset.path,
@@ -111,7 +111,6 @@ final class CatalogReader {
             asset.path,
             entities,
             includeFilters: includeFilters,
-            defaults: defaults,
           ),
         );
       }
@@ -282,27 +281,6 @@ final class CatalogReader {
     }
   }
 
-  // Keep the catalog syntax-only. Reading this asset through BuildStep also
-  // invalidates cached tab and filter labels when the base language changes.
-  Future<Map<String, String>> _readDefaults() async {
-    final asset = AssetId('foxy_i18n', 'lib/foxy_defaults.g.dart');
-    if (!await _buildStep.canRead(asset)) return {};
-    final unit = await parseAsset(asset);
-    final defaults = <String, String>{};
-    for (final type in unit.declarations.whereType<ClassDeclaration>()) {
-      if (type.namePart.typeName.lexeme != 'FoxyDefaults') continue;
-      for (final field in type.body.members.whereType<FieldDeclaration>()) {
-        for (final variable in field.fields.variables) {
-          final value = variable.initializer;
-          if (value is SimpleStringLiteral) {
-            defaults[variable.name.lexeme] = value.value;
-          }
-        }
-      }
-    }
-    return defaults;
-  }
-
   static String? _entityNameFromVm(String className) {
     // Handwritten global lists share the entity of the regular list.
     final base = stripSuffix(className, 'GlobalListViewModel');
@@ -383,7 +361,6 @@ final class CatalogReader {
     String path,
     Map<String, CatalogEntity> entities, {
     required bool includeFilters,
-    required Map<String, String> defaults,
   }) {
     Never invalid(String message) =>
         throw InvalidGenerationSourceError('$message in $path.');
@@ -427,18 +404,22 @@ final class CatalogReader {
       }
       for (final field in labels.fields) {
         final value = field.fieldExpression;
-        final label = value is StringLiteral
-            ? value.stringValue
-            : value is PrefixedIdentifier &&
-                  value.prefix.name == 'FoxyDefaults' &&
-                  value.identifier.name.startsWith('filters')
-            ? defaults[value.identifier.name]
-            : null;
-        if (field is! RecordLiteralNamedField ||
-            label == null ||
-            label.trim().isEmpty) {
+        final label = switch (value) {
+          StringLiteral(:final stringValue)
+              when stringValue != null && stringValue.trim().isNotEmpty =>
+            'FoxyMessage.literal(${dartStringLiteral(stringValue)})',
+          PrefixedIdentifier(
+            prefix: SimpleIdentifier(name: 'FoxyMsg'),
+            identifier: SimpleIdentifier(name: final name),
+          )
+              when name.startsWith('filters') =>
+            'FoxyMsg.$name',
+          _ => null,
+        };
+        if (field is! RecordLiteralNamedField || label == null) {
           invalid(
-            'Use named, non-empty string literals in FoxyListModule.filters',
+            'Use FoxyMsg.filters* constants or non-empty string literals '
+            'in FoxyListModule.filters',
           );
         }
         filters.add(label);
@@ -460,8 +441,7 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
 
   final Map<String, ListLiteral> _localLists = {};
 
-  final Map<String, String> defaults;
-  _DetailTabVisitor(this.path, this.defaults);
+  _DetailTabVisitor(this.path);
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
@@ -510,9 +490,11 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
     if (source != null && source.startsWith('context.t.tabs.')) {
       final key = source.substring('context.t.tabs.'.length);
       if (key.isEmpty) return null;
-      return defaults['tabs${key[0].toUpperCase()}${key.substring(1)}'];
+      return 'FoxyMsg.tabs${key[0].toUpperCase()}${key.substring(1)}';
     }
-    return first is SimpleStringLiteral ? first.value : null;
+    return first is SimpleStringLiteral
+        ? 'FoxyMessage.literal(${dartStringLiteral(first.value)})'
+        : null;
   }
 
   void _inspectInvocation(String name, ArgumentList argumentList) {

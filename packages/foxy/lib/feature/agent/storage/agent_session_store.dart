@@ -31,7 +31,8 @@ class AgentSessionStore {
   static const _fileExtension = '.jsonl';
   static const _titleExtension = '.title';
 
-  static const _defaultTitle = FoxyDefaults.metadataAgentViewModelNewSession;
+  static String get _defaultTitle =>
+      FoxyTexts.chinese.resolve(FoxyMsg.metadataAgentViewModelNewSession);
 
   /// Explicit session directory. When null the directory is derived from the
   /// app directory and the connected world database.

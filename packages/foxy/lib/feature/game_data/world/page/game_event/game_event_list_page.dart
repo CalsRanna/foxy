@@ -20,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameEvent,
   entity: GameEventEntity,
   filters: (
-    eventEntry: FoxyDefaults.filtersGameEventEvententry,
-    description: FoxyDefaults.filtersSpellGroupDescription,
-    holiday: FoxyDefaults.filtersGameEventHoliday,
+    eventEntry: FoxyMsg.filtersGameEventEvententry,
+    description: FoxyMsg.filtersSpellGroupDescription,
+    holiday: FoxyMsg.filtersGameEventHoliday,
   ),
 );
 
@@ -70,17 +70,17 @@ class _GameEventListPageState extends State<GameEventListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.eventEntryController,
-        placeholder: context.t.metadata(_module.filters.eventEntry),
+        placeholder: context.t.resolve(_module.filters.eventEntry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: context.t.metadata(_module.filters.description),
+        placeholder: context.t.resolve(_module.filters.description),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.holidayController,
-        placeholder: context.t.metadata(_module.filters.holiday),
+        placeholder: context.t.resolve(_module.filters.holiday),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

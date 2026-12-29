@@ -3,6 +3,7 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('RouterFacade stacked detail leave guard', () {
@@ -131,7 +132,7 @@ void main() {
       );
       const contextA = AgentRecordContext(
         table: 'item_template',
-        tableLabel: '物品模板',
+        tableLabel: FoxyMessage.literal('物品模板'),
         recordKey: '#19019',
         recordName: '雷霆之怒',
         keyValues: {'entry': 19019},

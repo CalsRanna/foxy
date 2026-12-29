@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemExtendedCost,
   entity: ItemExtendedCostEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    itemName: FoxyDefaults.filtersItemExtendedCostName,
+    id: FoxyMsg.filtersBroadcastTextId,
+    itemName: FoxyMsg.filtersItemExtendedCostName,
   ),
 );
 
@@ -69,12 +69,12 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.itemNameController,
-        placeholder: context.t.metadata(_module.filters.itemName),
+        placeholder: context.t.resolve(_module.filters.itemName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

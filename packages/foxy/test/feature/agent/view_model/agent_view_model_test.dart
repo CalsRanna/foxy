@@ -972,7 +972,7 @@ void main() {
 
     const recordContext = AgentRecordContext(
       table: 'item_template',
-      tableLabel: '物品模板',
+      tableLabel: FoxyMessage.literal('物品模板'),
       recordKey: '#19019',
       recordName: '雷霆之怒，逐风者的祝福之剑',
       keyValues: {'entry': 19019},

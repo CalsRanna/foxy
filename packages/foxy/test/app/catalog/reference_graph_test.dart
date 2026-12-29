@@ -149,7 +149,7 @@ void main() {
           (edge) => edge.sourceTable == 'creature_loot_template',
         );
         expect(lootEdge.isConditional, isTrue);
-        expect(lootEdge.branchLabel, '直接掉落');
+        expect(FoxyTexts.chinese.resolve(lootEdge.branchLabel!), '直接掉落');
         expect(lootEdge.conditions, hasLength(1));
         expect(lootEdge.conditions.single.column, 'Reference');
         expect(lootEdge.conditions.single.operator, FilterOperator.equals);
@@ -191,7 +191,7 @@ void main() {
           ReferenceEdge(
             sourceTable: 'spell_bonus_data',
             sourceColumn: 'entry',
-            fieldLabel: '法术（补充）',
+            fieldLabel: FoxyMessage.literal('法术（补充）'),
             targetTable: 'dbc_spell',
             targetColumn: 'id',
             matchMode: ReferenceMatchMode.signed,
@@ -202,7 +202,7 @@ void main() {
 
       final edges = graph.incomingEdges('dbc_spell');
       expect(edges, hasLength(1));
-      expect(edges.single.fieldLabel, '法术（补充）');
+      expect(FoxyTexts.chinese.resolve(edges.single.fieldLabel), '法术（补充）');
       expect(edges.single.matchMode, ReferenceMatchMode.signed);
     });
 

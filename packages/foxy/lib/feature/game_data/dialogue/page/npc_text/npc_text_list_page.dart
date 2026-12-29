@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.npcText,
   entity: NpcTextEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    text: FoxyDefaults.filtersGossipMenuText00Text01,
+    id: FoxyMsg.filtersBroadcastTextId,
+    text: FoxyMsg.filtersGossipMenuText00Text01,
   ),
 );
 
@@ -68,12 +68,12 @@ class _NpcTextListPageState extends State<NpcTextListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: context.t.metadata(_module.filters.text),
+        placeholder: context.t.resolve(_module.filters.text),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

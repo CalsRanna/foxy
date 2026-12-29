@@ -31,10 +31,10 @@ void main() {
       expect(custom.displayName(t), '设置');
       expect(custom.displayDescription(t), '物品模板');
       expect(
-        FoxyTexts.chinese.metadata(FoxyDefaults.filtersPageTextText),
+        FoxyTexts.chinese.resolve(FoxyMsg.filtersPageTextText),
         '文本（Text）',
       );
-      expect(t.metadata(FoxyDefaults.filtersPageTextText), 'Text');
+      expect(t.resolve(FoxyMsg.filtersPageTextText), 'Text');
     },
   );
   test('static option labels and refresh failures resolve at display time', () {

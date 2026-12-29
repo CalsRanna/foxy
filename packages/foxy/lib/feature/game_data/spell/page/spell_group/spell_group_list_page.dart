@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.spellGroup,
   entity: SpellGroupStackRuleEntity,
   filters: (
-    groupId: FoxyDefaults.filtersSpellGroupGroupId,
-    description: FoxyDefaults.filtersSpellGroupDescription,
+    groupId: FoxyMsg.filtersSpellGroupGroupId,
+    description: FoxyMsg.filtersSpellGroupDescription,
   ),
 );
 
@@ -68,12 +68,12 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.groupIdController,
-        placeholder: context.t.metadata(_module.filters.groupId),
+        placeholder: context.t.resolve(_module.filters.groupId),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: context.t.metadata(_module.filters.description),
+        placeholder: context.t.resolve(_module.filters.description),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -51,7 +51,7 @@ mixin DbcExportSelectionMixin {
     if (message != null && current == FoxyTexts.chinese.resolve(message)) {
       return texts.resolve(message);
     }
-    return texts.metadata(current);
+    return current;
   }
 
   /// The query belongs to the dialog. Selection persists across searches.
@@ -60,7 +60,7 @@ mixin DbcExportSelectionMixin {
     int selectedCount,
     bool canToggle,
     bool allVisibleSelected,
-    String toggleLabel,
+    FoxyMessage toggleLabel,
     String summary,
   })
   selectionFor(String query, {FoxyTexts? texts}) {
@@ -94,11 +94,11 @@ mixin DbcExportSelectionMixin {
       allVisibleSelected: allSelected,
       toggleLabel: query.isEmpty
           ? (allSelected
-                ? FoxyDefaults.metadataDbcExportSelectionMixinCancelAll
-                : FoxyDefaults.metadataDbcExportSelectionMixinSelectAll)
+                ? FoxyMsg.metadataDbcExportSelectionMixinCancelAll
+                : FoxyMsg.metadataDbcExportSelectionMixinSelectAll)
           : (allSelected
-                ? FoxyDefaults.metadataDbcExportSelectionMixinCancelMatch
-                : FoxyDefaults.metadataDbcExportSelectionMixinSelectMatches),
+                ? FoxyMsg.metadataDbcExportSelectionMixinCancelMatch
+                : FoxyMsg.metadataDbcExportSelectionMixinSelectMatches),
       summary: query.isEmpty
           ? summary
           : t.sync.dbcExportSelectionMixin.selectionFor(
@@ -127,6 +127,11 @@ mixin DbcExportSelectionMixin {
     if (index == -1 || !nextItems[index].canSelect) return;
     nextItems[index] = nextItems[index].copyWith(selected: selected);
     items.value = nextItems;
+  }
+
+  void setProgressMessage(FoxyMessage message) {
+    _statusText = message;
+    progressLabel.value = FoxyTexts.chinese.resolve(message);
   }
 
   void setTables(List<DbcExportTable> tables) {

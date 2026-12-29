@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/item/repository/item_enchantment_template
 import 'package:foxy/feature/game_data/item/view_model/item_enchantment_template_detail_view_model.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_enchantment_template_list_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
@@ -24,7 +25,10 @@ void main() {
           propertyRow.referenceKind,
           ItemEnchantmentReferenceKind.randomProperty,
         );
-        expect(propertyRow.referenceKindLabel, '随机属性');
+        expect(
+          FoxyTexts.chinese.resolve(propertyRow.referenceKindLabel),
+          '随机属性',
+        );
         expect(propertyRow.displayName, '灵猴之');
 
         const suffixRow = BriefItemEnchantmentTemplateEntity(
@@ -38,7 +42,7 @@ void main() {
           suffixRow.referenceKind,
           ItemEnchantmentReferenceKind.randomSuffix,
         );
-        expect(suffixRow.referenceKindLabel, '随机后缀');
+        expect(FoxyTexts.chinese.resolve(suffixRow.referenceKindLabel), '随机后缀');
         expect(suffixRow.displayName, '雄鹰之');
 
         const unboundAmbiguous = BriefItemEnchantmentTemplateEntity(
@@ -51,7 +55,10 @@ void main() {
           unboundAmbiguous.referenceKind,
           ItemEnchantmentReferenceKind.unbound,
         );
-        expect(unboundAmbiguous.referenceKindLabel, '未绑定');
+        expect(
+          FoxyTexts.chinese.resolve(unboundAmbiguous.referenceKindLabel),
+          '未绑定',
+        );
         expect(unboundAmbiguous.displayName, '灵猴之 / 雄鹰之');
 
         const unboundUnique = BriefItemEnchantmentTemplateEntity(
@@ -73,7 +80,7 @@ void main() {
           conflictRow.referenceKind,
           ItemEnchantmentReferenceKind.conflict,
         );
-        expect(conflictRow.referenceKindLabel, '冲突');
+        expect(FoxyTexts.chinese.resolve(conflictRow.referenceKindLabel), '冲突');
         expect(conflictRow.displayName, '灵猴之 / 雄鹰之');
       },
     );

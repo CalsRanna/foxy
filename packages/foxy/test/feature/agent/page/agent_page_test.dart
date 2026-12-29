@@ -1157,7 +1157,7 @@ void main() {
               body: AgentPage(
                 initialRecordContext: AgentRecordContext(
                   table: 'item_template',
-                  tableLabel: '物品模板',
+                  tableLabel: FoxyMsg.metadataMenuItemTemplateTitle,
                   recordKey: '#19019',
                   recordName: '力量',
                 ),
@@ -1184,7 +1184,7 @@ void main() {
 
       const firstContext = AgentRecordContext(
         table: 'item_template',
-        tableLabel: '物品模板',
+        tableLabel: FoxyMessage.literal('物品模板'),
         recordKey: '#19019',
         recordName: '雷霆之怒',
         keyValues: {'entry': 19019},
@@ -1192,7 +1192,7 @@ void main() {
       );
       const secondContext = AgentRecordContext(
         table: 'smart_scripts',
-        tableLabel: 'SmartAI 脚本',
+        tableLabel: FoxyMessage.literal('SmartAI 脚本'),
         recordKey: '#10184:0',
         keyValues: {'entryorguid': 10184, 'source_type': 0, 'id': 0, 'link': 0},
       );
@@ -1251,7 +1251,7 @@ void main() {
     final routerFacade = RouterFacade();
     const recordContext = AgentRecordContext(
       table: 'creature_template',
-      tableLabel: '生物模板',
+      tableLabel: FoxyMessage.literal('生物模板'),
       recordKey: '#10184',
       recordName: '奥妮克希亚',
       keyValues: {'entry': 10184},
@@ -1269,7 +1269,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final expectedTooltip = FoxyShortcut.askAgent.label;
+    final expectedTooltip = FoxyTexts.chinese.resolve(
+      FoxyShortcut.askAgent.label,
+    );
     final button = find.byType(AskAgentActionButton);
 
     final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);

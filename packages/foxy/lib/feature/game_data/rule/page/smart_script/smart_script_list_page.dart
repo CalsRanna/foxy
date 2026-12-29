@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.smartScript,
   entity: SmartScriptEntity,
   filters: (
-    entryOrGuid: FoxyDefaults.filtersSmartScriptEntryorguid,
-    comment: FoxyDefaults.filtersCreatureTextComment,
+    entryOrGuid: FoxyMsg.filtersSmartScriptEntryorguid,
+    comment: FoxyMsg.filtersCreatureTextComment,
   ),
 );
 
@@ -69,12 +69,12 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryOrGuidController,
-        placeholder: context.t.metadata(_module.filters.entryOrGuid),
+        placeholder: context.t.resolve(_module.filters.entryOrGuid),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: context.t.metadata(_module.filters.comment),
+        placeholder: context.t.resolve(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

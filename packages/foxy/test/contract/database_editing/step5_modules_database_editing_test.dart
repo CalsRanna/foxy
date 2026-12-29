@@ -16,6 +16,7 @@ import 'package:foxy/feature/game_data/world/repository/pool_game_object_reposit
 import 'package:foxy/feature/game_data/world/repository/pool_pool_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/pool_quest_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('Faction, FactionTemplate, WaypointData, and Pool modules', () {
@@ -208,10 +209,13 @@ void main() {
       expect(ActivityLogPresentation.tableDisplayName('pool_pool'), '刷新池子池成员');
       expect(ActivityLogPresentation.tableDisplayName('pool_quest'), '刷新池任务成员');
 
-      expect(RouterMenu.dbcFaction.title, '阵营');
-      expect(RouterMenu.dbcFactionTemplate.title, '阵营模板');
-      expect(RouterMenu.waypointData.title, '路径点');
-      expect(RouterMenu.poolTemplate.title, '刷新池');
+      expect(FoxyTexts.chinese.resolve(RouterMenu.dbcFaction.title), '阵营');
+      expect(
+        FoxyTexts.chinese.resolve(RouterMenu.dbcFactionTemplate.title),
+        '阵营模板',
+      );
+      expect(FoxyTexts.chinese.resolve(RouterMenu.waypointData.title), '路径点');
+      expect(FoxyTexts.chinese.resolve(RouterMenu.poolTemplate.title), '刷新池');
     });
   });
 }

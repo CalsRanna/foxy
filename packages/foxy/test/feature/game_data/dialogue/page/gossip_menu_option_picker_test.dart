@@ -18,6 +18,7 @@ import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_li
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -89,7 +90,9 @@ void main() {
           );
         } else if ([3, 15].contains(type)) {
           expect(
-            tester.widget<FoxyEntityPicker>(action).delegate.title,
+            FoxyTexts.chinese.resolve(
+              tester.widget<FoxyEntityPicker>(action).delegate.title,
+            ),
             '商品列表',
           );
         } else {
@@ -113,7 +116,12 @@ void main() {
       fields.optionTypeController.init(3);
       await tester.pumpAndSettle();
       expect(
-        tester.widget<FoxyEntityPicker>(_picker('ActionMenuID')).delegate.title,
+        FoxyTexts.chinese.resolve(
+          tester
+              .widget<FoxyEntityPicker>(_picker('ActionMenuID'))
+              .delegate
+              .title,
+        ),
         '商品列表',
       );
       expect(

@@ -23,9 +23,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.waypointData,
   entity: WaypointDataPointEntity,
   filters: (
-    id: FoxyDefaults.filtersWaypointDataId,
-    point: FoxyDefaults.filtersWaypointDataPoint,
-    moveType: FoxyDefaults.filtersWaypointDataMoveType,
+    id: FoxyMsg.filtersWaypointDataId,
+    point: FoxyMsg.filtersWaypointDataPoint,
+    moveType: FoxyMsg.filtersWaypointDataMoveType,
   ),
 );
 
@@ -92,17 +92,17 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.pointController,
-        placeholder: context.t.metadata(_module.filters.point),
+        placeholder: context.t.resolve(_module.filters.point),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.moveTypeController,
-        placeholder: context.t.metadata(_module.filters.moveType),
+        placeholder: context.t.resolve(_module.filters.moveType),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

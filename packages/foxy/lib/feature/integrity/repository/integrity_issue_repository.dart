@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 
 /// MySQL-backed [IntegrityIssueStore] reading and writing
@@ -47,7 +48,7 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
         params.addAll([
           scanId,
           issue.rule.name,
-          issue.rule.label,
+          FoxyTexts.chinese.resolve(issue.rule.label),
           issue.severity.name,
           issue.table,
           issue.tableLabel,

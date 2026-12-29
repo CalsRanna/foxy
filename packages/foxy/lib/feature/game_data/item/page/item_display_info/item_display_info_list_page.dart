@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemDisplayInfo,
   entity: ItemDisplayInfoEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersItemDisplayInfoModelname0Inventoryicon0,
+    id: FoxyMsg.filtersBroadcastTextId,
+    name: FoxyMsg.filtersItemDisplayInfoModelname0Inventoryicon0,
   ),
 );
 
@@ -69,12 +69,12 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: context.t.metadata(_module.filters.name),
+        placeholder: context.t.resolve(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

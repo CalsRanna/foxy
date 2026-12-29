@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.achievement,
   entity: AchievementEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    title: FoxyDefaults.filtersAchievementTitleLangZhCN,
+    id: FoxyMsg.filtersBroadcastTextId,
+    title: FoxyMsg.filtersAchievementTitleLangZhCN,
   ),
 );
 
@@ -68,12 +68,12 @@ class _AchievementListPageState extends State<AchievementListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.titleController,
-        placeholder: context.t.metadata(_module.filters.title),
+        placeholder: context.t.resolve(_module.filters.title),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

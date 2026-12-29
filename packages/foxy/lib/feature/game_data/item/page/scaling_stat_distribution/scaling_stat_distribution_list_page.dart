@@ -18,7 +18,7 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.scalingStatDistribution,
   entity: ScalingStatDistributionEntity,
-  filters: (id: FoxyDefaults.filtersBroadcastTextId),
+  filters: (id: FoxyMsg.filtersBroadcastTextId),
 );
 
 @RoutePage()
@@ -89,7 +89,7 @@ class _ScalingStatDistributionListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -3565,7 +3565,7 @@ extension type SharedSpellGroupEntityTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SharedTableDisplayNamesTerms<R>._(_Emit<R> _emit) {
-  R localize(String baseLabel) => _emit(FoxyTextId.sharedTableDisplayNamesLocalize, [baseLabel]);
+  R localize(FoxyMessage baseLabel) => _emit(FoxyTextId.sharedTableDisplayNamesLocalize, [baseLabel]);
 }
 
 extension type SharedWindowButtonTerms<R>._(_Emit<R> _emit) {

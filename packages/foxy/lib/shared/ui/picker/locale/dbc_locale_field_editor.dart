@@ -148,7 +148,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
           ),
           Expanded(
             child: Text(
-              context.t.metadata(widget.field.label),
+              context.t.resolve(widget.field.label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -196,7 +196,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      context.t.metadata(locale.label),
+                      context.t.resolve(locale.label),
                       style: labelStyle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -208,7 +208,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
                 child: ShadInput(
                   controller: _controllers[index],
                   enabled: !_saving,
-                  placeholder: Text(context.t.metadata(locale.label)),
+                  placeholder: Text(context.t.resolve(locale.label)),
                 ),
               ),
             ],

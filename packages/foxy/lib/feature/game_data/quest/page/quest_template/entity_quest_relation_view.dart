@@ -74,7 +74,7 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
               FoxyTableColumn.fixed(
                 label: context.t.modules.questTemplate.columns.linkage,
                 width: 140,
-                cell: (_, row) => Text(context.t.metadata(row.roleLabel)),
+                cell: (_, row) => Text(context.t.resolve(row.roleLabel)),
               ),
             ],
             onRowDoubleTap: (row) => _openQuest(row.questId),

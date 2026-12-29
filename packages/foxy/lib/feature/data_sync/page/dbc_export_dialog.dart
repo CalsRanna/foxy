@@ -191,7 +191,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 !selection.allVisibleSelected,
                 query: _query.value,
               ),
-              child: Text(context.t.metadata(selection.toggleLabel)),
+              child: Text(context.t.resolve(selection.toggleLabel)),
             ),
             Expanded(
               child: Text(
@@ -253,8 +253,16 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                         items: selection.visible,
                         totalCount: allItems.length,
                         emptyText: _query.value.isEmpty
-                            ? context.t.sync.dbcExportDialog.noTablesToExport
-                            : context.t.sync.dbcExportDialog.noMatchingTables,
+                            ? FoxyTexts
+                                  .msg
+                                  .sync
+                                  .dbcExportDialog
+                                  .noTablesToExport
+                            : FoxyTexts
+                                  .msg
+                                  .sync
+                                  .dbcExportDialog
+                                  .noMatchingTables,
                         onToggle: (item) =>
                             _vm.setItemSelected(item.tableName, !item.selected),
                       ),

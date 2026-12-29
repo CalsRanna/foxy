@@ -74,7 +74,7 @@ final class IntegrityIssuePage {
 final class IntegrityProgress {
   final int completedRules;
   final int totalRules;
-  final String currentRuleLabel;
+  final FoxyMessage currentRuleLabel;
 
   /// Whether the current rule is skipped because required DBC tables are not
   /// imported.
@@ -146,51 +146,51 @@ final class IntegrityReport {
 /// Built-in integrity rules, declared in scan order.
 enum IntegrityRuleId {
   lootItemMissing(
-    FoxyDefaults.metadataIntegrityModelsLootItemMissing,
+    FoxyMsg.metadataIntegrityModelsLootItemMissing,
     IntegritySeverity.error,
   ),
   vendorItemMissing(
-    FoxyDefaults.metadataIntegrityModelsVendorItemMissing,
+    FoxyMsg.metadataIntegrityModelsVendorItemMissing,
     IntegritySeverity.error,
   ),
   questRelationMissing(
-    FoxyDefaults.metadataIntegrityModelsQuestRelationMissing,
+    FoxyMsg.metadataIntegrityModelsQuestRelationMissing,
     IntegritySeverity.error,
   ),
   creatureConfigBroken(
-    FoxyDefaults.metadataIntegrityModelsCreatureConfigBroken,
+    FoxyMsg.metadataIntegrityModelsCreatureConfigBroken,
     IntegritySeverity.warning,
   ),
   spawnReferenceBroken(
-    FoxyDefaults.metadataIntegrityModelsSpawnReferenceBroken,
+    FoxyMsg.metadataIntegrityModelsSpawnReferenceBroken,
     IntegritySeverity.error,
   ),
   entranceReferenceBroken(
-    FoxyDefaults.metadataIntegrityModelsEntranceReferenceBroken,
+    FoxyMsg.metadataIntegrityModelsEntranceReferenceBroken,
     IntegritySeverity.error,
   ),
   lootGroupChanceExceeded(
-    FoxyDefaults.metadataIntegrityModelsLootGroupChanceExceeded,
+    FoxyMsg.metadataIntegrityModelsLootGroupChanceExceeded,
     IntegritySeverity.warning,
   ),
   poolEventBroken(
-    FoxyDefaults.metadataIntegrityModelsPoolEventBroken,
+    FoxyMsg.metadataIntegrityModelsPoolEventBroken,
     IntegritySeverity.error,
   ),
   referenceLootBroken(
-    FoxyDefaults.metadataIntegrityModelsReferenceLootBroken,
+    FoxyMsg.metadataIntegrityModelsReferenceLootBroken,
     IntegritySeverity.error,
   ),
   itemNotSyncedDbc(
-    FoxyDefaults.metadataIntegrityModelsItemNotSyncedDbc,
+    FoxyMsg.metadataIntegrityModelsItemNotSyncedDbc,
     IntegritySeverity.warning,
   ),
   worldDbcReferenceMissing(
-    FoxyDefaults.metadataIntegrityModelsWorldDbcReferenceMissing,
+    FoxyMsg.metadataIntegrityModelsWorldDbcReferenceMissing,
     IntegritySeverity.warning,
   );
 
-  final String label;
+  final FoxyMessage label;
   final IntegritySeverity severity;
 
   const IntegrityRuleId(this.label, this.severity);
@@ -214,10 +214,10 @@ enum IntegrityScanState { idle, scanning, done }
 
 /// Severity level of an integrity issue.
 enum IntegritySeverity {
-  error(FoxyDefaults.metadataIntegrityModelsError),
-  warning(FoxyDefaults.metadataIntegrityModelsWarning);
+  error(FoxyMsg.metadataIntegrityModelsError),
+  warning(FoxyMsg.metadataIntegrityModelsWarning);
 
-  final String label;
+  final FoxyMessage label;
 
   const IntegritySeverity(this.label);
 }

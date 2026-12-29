@@ -131,7 +131,7 @@ class DbcImportWorkflowViewModel {
     if (message != null && current == FoxyTexts.chinese.resolve(message)) {
       return texts.resolve(message);
     }
-    return texts.metadata(current);
+    return current;
   }
 
   void reset() {
@@ -172,8 +172,9 @@ class DbcImportWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value =
-        FoxyDefaults.metadataDbcImportWorkflowViewModelReadyForImport;
+    _setProgressMessage(
+      FoxyMsg.metadataDbcImportWorkflowViewModelReadyForImport,
+    );
     progressDetail.value = '';
     result.value = null;
     try {
@@ -196,7 +197,7 @@ class DbcImportWorkflowViewModel {
         _fail(
           DbcSyncSummary.dbcSyncFailureSummary(
             nextResult,
-            FoxyDefaults.metadataDbcImportWorkflowViewModelImport,
+            FoxyMsg.metadataDbcImportWorkflowViewModelImport,
           ),
         );
         status.value = WorkflowStatus.failed;
@@ -255,6 +256,11 @@ class DbcImportWorkflowViewModel {
     );
   }
 
+  void _setProgressMessage(FoxyMessage message) {
+    _statusText = message;
+    progressLabel.value = FoxyTexts.chinese.resolve(message);
+  }
+
   static FoxyMessage blockingFailure(List<DbcTableCheckResult> blocking) {
     const msg = FoxyTexts.msg;
     final summary = msg.sync.dbcSyncSummary;
@@ -262,9 +268,9 @@ class DbcImportWorkflowViewModel {
       (result) => result.state == DbcTableState.incompatible,
     );
     final title = hasIncompatible
-        ? FoxyDefaults
+        ? FoxyMsg
               .metadataDbcImportWorkflowViewModelDbcTableStructureIsIncompatible
-        : FoxyDefaults.metadataDbcImportWorkflowViewModelDbcTableCheckFailed;
+        : FoxyMsg.metadataDbcImportWorkflowViewModelDbcTableCheckFailed;
     final details = blocking.take(5).map((result) {
       final message = result.message;
       if (message == null || message.isEmpty) {
@@ -276,7 +282,7 @@ class DbcImportWorkflowViewModel {
       );
     });
     final text = details.fold(
-      FoxyTexts.metadataMessage(title),
+      title,
       (first, second) => summary.join(first: first, second: second),
     );
     if (blocking.length <= 5) return text;

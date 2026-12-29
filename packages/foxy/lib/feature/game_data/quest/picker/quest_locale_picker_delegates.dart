@@ -70,8 +70,8 @@ class QuestLocalePickerDelegates {
   late final _questOfferReward = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'rewardText'],
     fieldLabels: [
-      FoxyDefaults.metadataCreatureTextLanguage,
-      FoxyDefaults.metadataQuestPickerIncentiveText,
+      FoxyMsg.metadataCreatureTextLanguage,
+      FoxyMsg.metadataQuestPickerIncentiveText,
     ],
     onLoad: _loadQuestOfferRewardLocaleRows,
     onSave: (entry, changes) async {
@@ -123,8 +123,8 @@ class QuestLocalePickerDelegates {
   late final _questRequestItems = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'completionText'],
     fieldLabels: [
-      FoxyDefaults.metadataCreatureTextLanguage,
-      FoxyDefaults.metadataQuestPickerFinishText,
+      FoxyMsg.metadataCreatureTextLanguage,
+      FoxyMsg.metadataQuestPickerFinishText,
     ],
     onLoad: _loadQuestRequestItemsLocaleRows,
     onSave: (entry, changes) async {
@@ -175,47 +175,47 @@ class QuestLocalePickerDelegates {
 
   late final _questTemplateCompletedText = _questTemplateField(
     'completedText',
-    FoxyDefaults.metadataQuestPickerFinishText,
+    FoxyMsg.metadataQuestPickerFinishText,
   );
 
   late final _questTemplateDetails = _questTemplateField(
     'details',
-    FoxyDefaults.metadataQuestPickerDetails,
+    FoxyMsg.metadataQuestPickerDetails,
   );
 
   late final _questTemplateEndText = _questTemplateField(
     'endText',
-    FoxyDefaults.metadataQuestPickerEndText,
+    FoxyMsg.metadataQuestPickerEndText,
   );
 
   late final _questTemplateObjectives = _questTemplateField(
     'objectives',
-    FoxyDefaults.metadataQuestPickerObjective,
+    FoxyMsg.metadataQuestPickerObjective,
   );
 
   late final _questTemplateObjectiveText1 = _questTemplateField(
     'objectiveText1',
-    FoxyDefaults.metadataQuestPickerValue1,
+    FoxyMsg.metadataQuestPickerValue1,
   );
 
   late final _questTemplateObjectiveText2 = _questTemplateField(
     'objectiveText2',
-    FoxyDefaults.metadataQuestPickerValue2,
+    FoxyMsg.metadataQuestPickerValue2,
   );
 
   late final _questTemplateObjectiveText3 = _questTemplateField(
     'objectiveText3',
-    FoxyDefaults.metadataQuestPickerValue3,
+    FoxyMsg.metadataQuestPickerValue3,
   );
 
   late final _questTemplateObjectiveText4 = _questTemplateField(
     'objectiveText4',
-    FoxyDefaults.metadataQuestPickerValue4,
+    FoxyMsg.metadataQuestPickerValue4,
   );
 
   late final _questTemplateTitle = _questTemplateField(
     'title',
-    FoxyDefaults.metadataQuestPickerTitle,
+    FoxyMsg.metadataQuestPickerTitle,
   );
 
   QuestLocalePickerDelegates._();
@@ -318,11 +318,11 @@ class QuestLocalePickerDelegates {
   /// fields.
   static DatabaseLocaleEditorDelegate _questTemplateField(
     String field,
-    String label,
+    FoxyMessage label,
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: [FoxyDefaults.metadataCreatureTextLanguage, label],
+      fieldLabels: [FoxyMsg.metadataCreatureTextLanguage, label],
       onLoad: _loadQuestTemplateLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<QuestTemplateLocaleRepository>();

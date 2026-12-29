@@ -129,7 +129,7 @@ class _SettingPageState extends State<SettingPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: FoxyTheme.spacingLg,
                   children: [
-                    FoxyHeader(context.t.metadata(_section.label)),
+                    FoxyHeader(context.t.resolve(_section.label)),
                     switch (_section) {
                       SettingSection.environment => _buildEnvironmentSection(),
                       SettingSection.data => _buildDataSection(),
@@ -173,7 +173,7 @@ class _SettingPageState extends State<SettingPage> {
       children: [
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: context.t.metadata(SettingEntry.themeMode.title),
+            title: context.t.resolve(SettingEntry.themeMode.title),
             description:
                 context.t.shell.setting.buildAppearanceSectionDescription,
             trailing: SettingThemeModeSelector(
@@ -185,7 +185,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: context.t.metadata(SettingEntry.themePreset.title),
+            title: context.t.resolve(SettingEntry.themePreset.title),
             description:
                 context.t.shell.setting.buildAppearanceSectionDescription2,
             content: SettingThemePresetSelector(
@@ -205,7 +205,7 @@ class _SettingPageState extends State<SettingPage> {
               loading: _loadingFonts || _fontsLoadFailed,
             );
             return SettingItem(
-              title: context.t.metadata(SettingEntry.fontFamily.title),
+              title: context.t.resolve(SettingEntry.fontFamily.title),
               description:
                   context.t.shell.setting.buildAppearanceSectionDescription3,
               trailing: Row(
@@ -266,7 +266,7 @@ class _SettingPageState extends State<SettingPage> {
           title: context.t.shell.setting.database,
           children: [
             SettingItem(
-              title: context.t.metadata(SettingEntry.databaseConnection.title),
+              title: context.t.resolve(SettingEntry.databaseConnection.title),
               description: summary,
               trailing: FoxyButton.outline(
                 size: FoxyButtonSize.sm,
@@ -280,7 +280,7 @@ class _SettingPageState extends State<SettingPage> {
                     : null,
                 onPressed: _disconnectDatabase,
                 child: Text(
-                  context.t.metadata(
+                  context.t.resolve(
                     SettingEntry.databaseConnection.actionLabel,
                   ),
                 ),
@@ -304,7 +304,7 @@ class _SettingPageState extends State<SettingPage> {
               title: context.t.shell.setting.quickExport,
               children: [
                 SettingItem(
-                  title: context.t.metadata(SettingEntry.combinedExport.title),
+                  title: context.t.resolve(SettingEntry.combinedExport.title),
                   description:
                       context.t.shell.setting.buildDataSectionDescription,
                   trailing: FoxyButton(
@@ -315,7 +315,7 @@ class _SettingPageState extends State<SettingPage> {
                         : null,
                     onPressed: _showCombinedExportDialog,
                     child: Text(
-                      context.t.metadata(
+                      context.t.resolve(
                         SettingEntry.combinedExport.actionLabel,
                       ),
                     ),
@@ -327,7 +327,7 @@ class _SettingPageState extends State<SettingPage> {
               title: context.t.shell.setting.individualImportsAndExports,
               children: [
                 SettingItem(
-                  title: context.t.metadata(SettingEntry.dbcImport.title),
+                  title: context.t.resolve(SettingEntry.dbcImport.title),
                   description:
                       context.t.shell.setting.buildDataSectionDescription2,
                   trailing: FoxyButton.outline(
@@ -338,12 +338,12 @@ class _SettingPageState extends State<SettingPage> {
                         : null,
                     onPressed: _showImportDialog,
                     child: Text(
-                      context.t.metadata(SettingEntry.dbcImport.actionLabel),
+                      context.t.resolve(SettingEntry.dbcImport.actionLabel),
                     ),
                   ),
                 ),
                 SettingItem(
-                  title: context.t.metadata(SettingEntry.dbcExport.title),
+                  title: context.t.resolve(SettingEntry.dbcExport.title),
                   description:
                       context.t.shell.setting.buildDataSectionDescription3,
                   trailing: FoxyButton.outline(
@@ -354,12 +354,12 @@ class _SettingPageState extends State<SettingPage> {
                         : null,
                     onPressed: _showExportDialog,
                     child: Text(
-                      context.t.metadata(SettingEntry.dbcExport.actionLabel),
+                      context.t.resolve(SettingEntry.dbcExport.actionLabel),
                     ),
                   ),
                 ),
                 SettingItem(
-                  title: context.t.metadata(SettingEntry.mpqExport.title),
+                  title: context.t.resolve(SettingEntry.mpqExport.title),
                   description:
                       context.t.shell.setting.buildDataSectionDescription4,
                   trailing: FoxyButton.outline(
@@ -370,7 +370,7 @@ class _SettingPageState extends State<SettingPage> {
                         : null,
                     onPressed: _showMpqExportDialog,
                     child: Text(
-                      context.t.metadata(SettingEntry.mpqExport.actionLabel),
+                      context.t.resolve(SettingEntry.mpqExport.actionLabel),
                     ),
                   ),
                 ),
@@ -381,7 +381,7 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 SignalBuilder(
                   builder: (_) => SettingItem(
-                    title: context.t.metadata(SettingEntry.dbcReminder.title),
+                    title: context.t.resolve(SettingEntry.dbcReminder.title),
                     description:
                         context.t.shell.setting.buildDataSectionDescription5,
                     trailing: ShadSwitch(
@@ -407,7 +407,7 @@ class _SettingPageState extends State<SettingPage> {
       children: [
         _buildDatabaseSection(),
         SettingGroup(
-          title: context.t.metadata(DirectoryConfigTarget.groupLabel),
+          title: context.t.resolve(DirectoryConfigTarget.groupLabel),
           children: [
             DirectorySettingRow(
               vm: setupViewModel,
@@ -429,7 +429,7 @@ class _SettingPageState extends State<SettingPage> {
         title: context.t.shell.setting.gameIcons,
         children: [
           SettingItem(
-            title: context.t.metadata(SettingEntry.iconExtract.title),
+            title: context.t.resolve(SettingEntry.iconExtract.title),
             description: context.t.shell.setting.buildIconSectionDescription,
             trailing: FoxyButton.outline(
               size: FoxyButtonSize.sm,
@@ -439,7 +439,7 @@ class _SettingPageState extends State<SettingPage> {
                   : null,
               onPressed: _showIconExtractDialog,
               child: Text(
-                context.t.metadata(SettingEntry.iconExtract.actionLabel),
+                context.t.resolve(SettingEntry.iconExtract.actionLabel),
               ),
             ),
           ),
@@ -460,7 +460,7 @@ class _SettingPageState extends State<SettingPage> {
               builder: (_) {
                 final hasLocaleTables = stateViewModel.hasLocaleTables.value;
                 return SettingItem(
-                  title: context.t.metadata(SettingEntry.localeTables.title),
+                  title: context.t.resolve(SettingEntry.localeTables.title),
                   description: hasLocaleTables
                       ? context
                             .t
@@ -482,7 +482,7 @@ class _SettingPageState extends State<SettingPage> {
           title: context.t.shell.setting.lorekeeper,
           children: [
             SettingItem(
-              title: context.t.metadata(SettingEntry.aiModel.title),
+              title: context.t.resolve(SettingEntry.aiModel.title),
               description:
                   context.t.shell.setting.buildPreferencesSectionDescription2,
               trailing: FoxyButton.outline(
@@ -490,7 +490,7 @@ class _SettingPageState extends State<SettingPage> {
                 enabled: !_editingAgentProvider,
                 onPressed: _showAgentProviderDialog,
                 child: Text(
-                  context.t.metadata(SettingEntry.aiModel.actionLabel),
+                  context.t.resolve(SettingEntry.aiModel.actionLabel),
                 ),
               ),
             ),
@@ -502,7 +502,7 @@ class _SettingPageState extends State<SettingPage> {
 
   Widget _buildSectionButton(SettingSection section) {
     return _SettingSectionTile(
-      label: context.t.metadata(section.label),
+      label: context.t.resolve(section.label),
       selected: section == _section,
       onTap: () {
         setState(() => _section = section);
@@ -520,7 +520,7 @@ class _SettingPageState extends State<SettingPage> {
           builder: (_) {
             final version = updateViewModel.currentVersion.value;
             return SettingItem(
-              title: context.t.metadata(SettingEntry.appUpdates.title),
+              title: context.t.resolve(SettingEntry.appUpdates.title),
               description: version == null
                   ? context.t.shell.setting.updates
                   : context.t.shell.setting.currentVersion(version),
@@ -533,7 +533,7 @@ class _SettingPageState extends State<SettingPage> {
                   _showUpdateDialog();
                 },
                 child: Text(
-                  context.t.metadata(SettingEntry.appUpdates.actionLabel),
+                  context.t.resolve(SettingEntry.appUpdates.actionLabel),
                 ),
               ),
             );
@@ -541,7 +541,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: context.t.metadata(SettingEntry.updateChannel.title),
+            title: context.t.resolve(SettingEntry.updateChannel.title),
             description: context.t.shell.setting.buildUpdateSectionDescription,
             trailing: FoxySegmentedControl<ReleaseChannel>(
               value: stateViewModel.updateChannel.value,
@@ -566,7 +566,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
-            title: context.t.metadata(SettingEntry.autoUpdateCheck.title),
+            title: context.t.resolve(SettingEntry.autoUpdateCheck.title),
             description: context.t.shell.setting.buildUpdateSectionDescription2,
             trailing: ShadSwitch(
               value: stateViewModel.autoUpdateCheckEnabled.value,
@@ -576,16 +576,16 @@ class _SettingPageState extends State<SettingPage> {
           ),
         ),
         SettingItem(
-          title: context.t.metadata(SettingEntry.feedback.title),
+          title: context.t.resolve(SettingEntry.feedback.title),
           description: context.t.shell.setting.buildUpdateSectionDescription3,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _showFeedbackDialog,
-            child: Text(context.t.metadata(SettingEntry.feedback.actionLabel)),
+            child: Text(context.t.resolve(SettingEntry.feedback.actionLabel)),
           ),
         ),
         SettingItem(
-          title: context.t.metadata(SettingEntry.changelog.title),
+          title: context.t.resolve(SettingEntry.changelog.title),
           description: context.t.shell.setting.buildUpdateSectionDescription4,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
@@ -594,11 +594,11 @@ class _SettingPageState extends State<SettingPage> {
               HugeIcons.strokeRoundedExternalLink,
               size: FoxyTheme.iconSizeSm,
             ),
-            child: Text(context.t.metadata(SettingEntry.changelog.actionLabel)),
+            child: Text(context.t.resolve(SettingEntry.changelog.actionLabel)),
           ),
         ),
         SettingItem(
-          title: context.t.metadata(SettingEntry.projectPage.title),
+          title: context.t.resolve(SettingEntry.projectPage.title),
           description: context.t.shell.setting.buildUpdateSectionDescription5,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
@@ -608,7 +608,7 @@ class _SettingPageState extends State<SettingPage> {
               size: FoxyTheme.iconSizeSm,
             ),
             child: Text(
-              context.t.metadata(SettingEntry.projectPage.actionLabel),
+              context.t.resolve(SettingEntry.projectPage.actionLabel),
             ),
           ),
         ),

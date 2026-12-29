@@ -7,26 +7,23 @@ import 'generator_test_support.dart';
 
 void main() {
   test('reads translated filters and tabs without resolving Flutter', () async {
-    final assets = _assets(filters: '(entry: FoxyDefaults.filtersEntry,)');
+    final assets = _assets(filters: '(entry: FoxyMsg.filtersEntry,)');
     const detail =
         '$_creature/page/creature_template/creature_template_detail_page.dart';
     assets[detail] = assets[detail]!.replaceFirst(
       "Text('模板补充')",
       "Text(context.t.tabs.addon)",
     );
-    assets['foxy_i18n|lib/foxy_defaults.g.dart'] = '''
-abstract final class FoxyDefaults {
- static const filtersEntry = '编号（entry）';
- static const tabsAddon = '附加属性';
-}
-''';
     await testBuilder(
       foxyFeatureCatalogBuilder(BuilderOptions.empty),
       assets,
       isInput: (id) => id == _catalogInputAsset,
       outputs: {
         _catalogOutputAsset: decodedMatches(
-          allOf(contains("filters: ['编号（entry）']"), contains("label: '附加属性'")),
+          allOf(
+            contains('filters: [FoxyMsg.filtersEntry]'),
+            contains('label: FoxyMsg.tabsAddon'),
+          ),
         ),
       },
     );
@@ -46,22 +43,23 @@ abstract final class FoxyDefaults {
               contains('static const modules'),
               contains("'creatureTemplate': FoxyFeatureModule("),
               contains("primaryTable: 'creature_template'"),
-              contains("filters: ['编号（entry）', '名称（name）']"),
+              contains(
+                "filters: [\n        FoxyMessage.literal('编号（entry）'),\n"
+                "        FoxyMessage.literal('名称（name）'),\n      ]",
+              ),
               isNot(contains('unrelated')),
-              contains("label: '模板补充'"),
+              contains("label: FoxyMessage.literal('模板补充')"),
               contains("table: 'creature_template_addon'"),
               contains('kind: FoxyFeatureTabKind.form'),
-              contains("label: '商人'"),
+              contains("label: FoxyMessage.literal('商人')"),
               contains("table: 'npc_vendor'"),
               contains('kind: FoxyFeatureTabKind.table'),
-              contains("label: '文本内容'"),
+              contains("label: FoxyMessage.literal('文本内容')"),
               contains("table: 'foxy.dbc_emotes_text_data'"),
-              contains(
-                "FoxyFeatureTab(label: '关联任务', kind: FoxyFeatureTabKind.table)",
-              ),
+              contains("label: FoxyMessage.literal('关联任务')"),
               contains("'creatureLootTemplate': FoxyFeatureModule("),
               contains("primaryTable: 'creature_loot_template'"),
-              contains("filters: ['掉落组编号（Entry）']"),
+              contains("filters: [FoxyMessage.literal('掉落组编号（Entry）')]"),
             ]),
           ),
         },
@@ -121,8 +119,15 @@ class CreatureLocalePickerDelegates {
         outputs: {
           _catalogOutputAsset: decodedMatches(
             allOf(
-              contains("filters: ['名称（name）', '编号（entry）']"),
-              isNot(contains("filters: ['编号（entry）'")),
+              contains(
+                "filters: [\n        FoxyMessage.literal('名称（name）'),\n"
+                "        FoxyMessage.literal('编号（entry）'),\n      ]",
+              ),
+              isNot(
+                contains(
+                  "filters: [\n        FoxyMessage.literal('编号（entry）')",
+                ),
+              ),
               isNot(contains('unrelated')),
             ),
           ),

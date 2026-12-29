@@ -433,14 +433,20 @@ void main() {
       GetIt.instance.get<FeatureStateViewModel>().replaceFeatures([
         FeatureEntity(
           menu: RouterMenu.itemTemplate,
-          name: RouterMenu.itemTemplate.title,
-          description: RouterMenu.itemTemplate.description,
+          name: FoxyTexts.chinese.resolve(RouterMenu.itemTemplate.title),
+          description: FoxyTexts.chinese.resolve(
+            RouterMenu.itemTemplate.description,
+          ),
           isPinned: true,
         ),
         FeatureEntity(
           menu: RouterMenu.creatureLootTemplate,
-          name: RouterMenu.creatureLootTemplate.title,
-          description: RouterMenu.creatureLootTemplate.description,
+          name: FoxyTexts.chinese.resolve(
+            RouterMenu.creatureLootTemplate.title,
+          ),
+          description: FoxyTexts.chinese.resolve(
+            RouterMenu.creatureLootTemplate.description,
+          ),
           isPinned: false,
         ),
       ]);

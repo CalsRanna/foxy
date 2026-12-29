@@ -150,8 +150,9 @@ class MpqExportWorkflowViewModel with DbcExportSelectionMixin {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value =
-        FoxyDefaults.metadataCombinedExportWorkflowViewModelPrepareToExport;
+    setProgressMessage(
+      FoxyMsg.metadataCombinedExportWorkflowViewModelPrepareToExport,
+    );
     progressDetail.value = '';
     result.value = null;
     try {

@@ -117,7 +117,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                   for (final kind in FeedbackKind.values)
                     FoxySegmentedOption(
                       value: kind,
-                      label: context.t.metadata(kind.label),
+                      label: context.t.resolve(kind.label),
                     ),
                 ],
                 onChanged: (value) => setState(() => _kind = value),
@@ -134,7 +134,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                   for (final origin in FeedbackServerOrigin.values)
                     FoxySegmentedOption(
                       value: origin,
-                      label: context.t.metadata(origin.label),
+                      label: context.t.resolve(origin.label),
                     ),
                 ],
                 onChanged: (value) => setState(() => _serverOrigin = value),
@@ -145,7 +145,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             label: l10n.feedback.fields.titleLabel,
             child: FoxyStringInput(
               controller: _titleController,
-              placeholder: context.t.metadata(_kind.titlePlaceholder),
+              placeholder: context.t.resolve(_kind.titlePlaceholder),
               maxLength: _maxTitleLength,
               onChanged: (value) => setState(() => _title = value),
             ),
@@ -160,7 +160,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                 child: ShadInput(
                   controller: _descriptionController,
                   placeholder: Text(
-                    context.t.metadata(_kind.descriptionPlaceholder),
+                    context.t.resolve(_kind.descriptionPlaceholder),
                   ),
                   minLines: 4,
                   maxLines: 6,
@@ -233,11 +233,11 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                     label: l10n.feedback.databaseLabel,
                     value:
                         diagnostics.databaseVersion ??
-                        l10n.metadata(diagnostics.databaseLabel),
+                        l10n.resolve(diagnostics.databaseLabel),
                   ),
                   _DiagnosticItem(
                     label: l10n.feedback.localeTablesLabel,
-                    value: l10n.metadata(diagnostics.localeLabel),
+                    value: l10n.resolve(diagnostics.localeLabel),
                   ),
                   _DiagnosticItem(
                     label: l10n.feedback.dbcTablesLabel,
@@ -328,7 +328,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
       );
 
   void _fillTemplate() {
-    _descriptionController.text = context.t.metadata(_kind.template);
+    _descriptionController.text = context.t.resolve(_kind.template);
     _descriptionController.selection = TextSelection.collapsed(
       offset: _descriptionController.text.length,
     );

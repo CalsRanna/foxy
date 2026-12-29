@@ -200,7 +200,7 @@ void main() {
                 const AskAgentActionButton(
                   recordContext: AgentRecordContext(
                     table: 'item_template',
-                    tableLabel: '物品模板',
+                    tableLabel: FoxyMessage.literal('物品模板'),
                     recordKey: '#42',
                   ),
                 ),
@@ -224,7 +224,7 @@ void main() {
       language.value = t;
       await tester.pumpAndSettle();
       for (final shortcut in FoxyShortcut.values.where((s) => s.showInGuide)) {
-        expect(find.text(t.metadata(shortcut.label)), findsOneWidget);
+        expect(find.text(t.resolve(shortcut.label)), findsOneWidget);
       }
       final tooltips = tester
           .widgetList<FoxyIconButton>(find.byType(FoxyIconButton))
@@ -232,8 +232,8 @@ void main() {
       expect(
         tooltips,
         containsAll([
-          t.metadata(FoxyShortcut.askAgent.label),
-          t.metadata(FoxyShortcut.whereUsed.label),
+          t.resolve(FoxyShortcut.askAgent.label),
+          t.resolve(FoxyShortcut.whereUsed.label),
         ]),
       );
     }
@@ -635,7 +635,9 @@ void main() {
       // Park the mouse over an early item in the list and leave it stationary.
       final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(gesture.removePointer);
-      final thirdItem = find.text(RouterMenu.values[2].title);
+      final thirdItem = find.text(
+        FoxyTexts.chinese.resolve(RouterMenu.values[2].title),
+      );
       await gesture.addPointer(location: Offset.zero);
       await gesture.moveTo(tester.getCenter(thirdItem));
       await tester.pumpAndSettle();
@@ -654,7 +656,9 @@ void main() {
         ),
       );
       final expectedMenu = RouterMenu.values[12];
-      final expectedRect = tester.getRect(find.text(expectedMenu.title));
+      final expectedRect = tester.getRect(
+        find.text(FoxyTexts.chinese.resolve(expectedMenu.title)),
+      );
       expect(expectedRect.top, greaterThanOrEqualTo(listRect.top));
       expect(expectedRect.bottom, lessThanOrEqualTo(listRect.bottom));
 
@@ -923,9 +927,9 @@ void main() {
       GetIt.instance.registerSingleton<ReferenceGraph>(graph);
       GetIt.instance.registerSingleton<WhereUsedQueryUseCase>(queryUseCase);
 
-      const recordContext = AgentRecordContext(
+      final recordContext = AgentRecordContext(
         table: 'item_template',
-        tableLabel: '物品模板',
+        tableLabel: RouterMenu.itemTemplate.title,
         recordKey: '#19,019',
         recordName: '雷霆之怒',
         keyValues: {'entry': 19019},
@@ -1070,7 +1074,8 @@ void main() {
         (w) =>
             w is Semantics &&
             w.properties.button == true &&
-            w.properties.label == RouterMenu.setting.title,
+            w.properties.label ==
+                FoxyTexts.chinese.resolve(RouterMenu.setting.title),
       );
       Focus.of(tester.element(settingSemantics)).requestFocus();
       await tester.pump();

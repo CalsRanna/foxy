@@ -192,13 +192,13 @@ final class IntegrityScanRules {
   Future<bool> _ruleCreatureConfigBroken() async {
     for (final edge in _creatureConfig) {
       final label = edge.sourceColumn == 'lootid'
-          ? FoxyDefaults.metadataLootPickerLootId
+          ? FoxyMsg.metadataLootPickerLootId
           : edge.fieldLabel;
       await _references.check(
         edge,
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
             .ruleCreatureConfigBrokenReasonBuilder(
-              label: FoxyTexts.metadataMessage(label),
+              label: label,
               sourceColumn: edge.sourceColumn,
               value: '$value',
               targetTable: edge.targetTable,
@@ -219,7 +219,7 @@ final class IntegrityScanRules {
         canLocateSql: _entranceParentSql(edge),
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
             .ruleEntranceReferenceBrokenReasonBuilder(
-              fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+              fieldLabel: edge.fieldLabel,
               value: '$value',
               targetTable: edge.targetTable,
             ),
@@ -378,8 +378,8 @@ final class IntegrityScanRules {
       if (edge.sourceColumn == 'guid') {
         if (_reader.columnName(table, parentKey) == null) continue;
         final parent = poolMember
-            ? FoxyDefaults.metadataMenuPoolTemplateTitle
-            : FoxyDefaults.metadataIntegrityScanRulesEvents;
+            ? FoxyMsg.metadataMenuPoolTemplateTitle
+            : FoxyMsg.metadataIntegrityScanRulesEvents;
         await _references.check(
           edge,
           requiredKey: true,
@@ -390,9 +390,9 @@ final class IntegrityScanRules {
               .integrity
               .integrityScanRules
               .rulePoolEventBrokenReasonBuilder(
-                parent: FoxyTexts.metadataMessage(parent),
+                parent: parent,
                 toLowerCase: '${row[parentKey.toLowerCase()]}',
-                fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+                fieldLabel: edge.fieldLabel,
                 value: '$value',
               ),
         );
@@ -406,7 +406,7 @@ final class IntegrityScanRules {
               .integrity
               .integrityScanRules
               .rulePoolEventBrokenReasonBuilder2(
-                fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+                fieldLabel: edge.fieldLabel,
                 sourceColumn: edge.sourceColumn,
                 value: '$value',
                 targetTable: edge.targetTable,
@@ -435,16 +435,16 @@ final class IntegrityScanRules {
     for (final edge in _questRelationEdges) {
       final noun = switch ((edge.sourceTable, edge.sourceColumn)) {
         ('game_event_creature_quest', 'id') =>
-          FoxyDefaults.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMsg.metadataCreatureDefaultTrainerCreatureId,
         ('game_event_gameobject_quest', 'id') =>
-          FoxyDefaults.metadataGameObjectQuestEnderId,
+          FoxyMsg.metadataGameObjectQuestEnderId,
         _ => edge.fieldLabel,
       };
       await _references.check(
         edge,
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
             .ruleQuestRelationMissingReasonBuilder(
-              noun: FoxyTexts.metadataMessage(noun),
+              noun: noun,
               value: '$value',
               targetTable: edge.targetTable,
             ),
@@ -479,16 +479,12 @@ final class IntegrityScanRules {
         reasonBuilder: (value, _) => addon
             ? FoxyTexts.msg.integrity.integrityScanRules
                   .ruleSpawnReferenceBrokenReasonBuilder(
-                    targetTableLabel: FoxyTexts.metadataMessage(
-                      edge.targetTableLabel,
-                    ),
+                    targetTableLabel: edge.targetTableMessage,
                     value: '$value',
                   )
             : FoxyTexts.msg.integrity.integrityScanRules
                   .quotedTemplatesDoesNotExist(
-                    sourceTableLabel: FoxyTexts.metadataMessage(
-                      edge.sourceTableLabel,
-                    ),
+                    sourceTableLabel: edge.sourceTableMessage,
                     value: '$value',
                   ),
       );
@@ -551,9 +547,7 @@ final class IntegrityScanRules {
         displayColumns: const ['entryorguid', 'id', 'link'],
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
             .ruleSpawnReferenceBrokenReasonBuilder5(
-              targetTableLabel: FoxyTexts.metadataMessage(
-                edge.targetTableLabel,
-              ),
+              targetTableLabel: edge.targetTableMessage,
               abs: '${IntegrityScanReader.asInt(value)!.abs()}',
             ),
       );
@@ -600,7 +594,7 @@ final class IntegrityScanRules {
             : const [],
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
             .ruleWorldDbcReferenceMissingReasonBuilder(
-              fieldLabel: FoxyTexts.metadataMessage(edge.fieldLabel),
+              fieldLabel: edge.fieldLabel,
               value: '$value',
               targetFile: targetFile,
             ),

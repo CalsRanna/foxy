@@ -49,7 +49,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
     final eligibility = RollbackActivityLogUseCase.checkEligibility(activity);
 
     return FoxyDialog(
-      title: '${context.t.metadata(activity.actionType.label)} $entityName',
+      title: '${context.t.resolve(activity.actionType.label)} $entityName',
       description: _descriptionText(),
       dismissible: !_rollingBack,
       actions: [
@@ -70,7 +70,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
           enabled: eligibility.canRollback && !_rollingBack,
           disabledTooltip: eligibility.reason == null
               ? null
-              : context.t.metadata(eligibility.reason!),
+              : context.t.resolve(eligibility.reason!),
           onPressed: _rollback,
           child: Text(
             _rollingBack
@@ -100,7 +100,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
                   showRowAction:
                       rows.length > 1 ||
                       ActivityLogDetail._rowActionLabel(row, context.t) !=
-                          context.t.metadata(activity.actionType.label),
+                          context.t.resolve(activity.actionType.label),
                 ),
               ),
           ],
@@ -143,7 +143,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
     final confirmed = await DialogUtil.instance.confirm(
       title: context.t.activity.activityLogDetail.confirmUndo,
       description: context.t.activity.activityLogDetail.rollbackDescription(
-        context.t.metadata(activity.actionType.label),
+        context.t.resolve(activity.actionType.label),
       ),
       confirmText: context.t.activity.activityLogDetail.undo,
       destructive: true,
@@ -363,8 +363,10 @@ class _FieldChangeRow extends StatelessWidget {
       row,
       column,
     );
-    final label = context.t.metadata(
-      ActivityLogPresentation.fieldLabel(row.table, column),
+    final label = ActivityLogPresentation.fieldLabel(
+      row.table,
+      column,
+      texts: context.t,
     );
     final flagDiff = identical(before, after)
         ? ActivityLogPresentation.diffFlags(change, before)

@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -67,9 +68,11 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         : '#${issue.recordKey}';
     return AgentRecordContext(
       table: issue.table,
-      tableLabel: issue.tableLabel,
+      tableLabel:
+          TableDisplayNames.messageOf(issue.table) ??
+          FoxyMessage.literal(issue.tableLabel),
       recordKey: formattedKey,
-      recordName: context.t.metadata(issue.rule.label),
+      recordName: context.t.resolve(issue.rule.label),
       keyValues: issue.keyValues,
       summaryFields: {context.t.integrity.integrityCheck.issue: issue.reason},
     );
@@ -221,7 +224,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             label: context.t.integrity.integrityCheck.severity,
             width: 120,
             cell: (_, issue) => FoxyBadge.tinted(
-              context.t.metadata(issue.severity.label),
+              context.t.resolve(issue.severity.label),
               color: issue.severity == IntegritySeverity.error
                   ? colors.destructive
                   : colors.warningAccent,
@@ -232,7 +235,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
           FoxyTableColumn.fixed(
             label: context.t.integrity.integrityCheck.rule,
             width: 180,
-            cell: (_, issue) => Text(context.t.metadata(issue.rule.label)),
+            cell: (_, issue) => Text(context.t.resolve(issue.rule.label)),
           ),
           FoxyTableColumn.flex(
             label: context.t.integrity.integrityCheck.location,
@@ -403,7 +406,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                       },
                       child: Text(
                         context.t.integrity.integrityCheck.open(
-                          FoxyTexts.metadataMessage(listRoute.menu.title),
+                          listRoute.menu.title,
                         ),
                       ),
                     ),
@@ -438,7 +441,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     FoxyBadge.tinted(
-                      context.t.metadata(issue.severity.label),
+                      context.t.resolve(issue.severity.label),
                       color: issue.severity == IntegritySeverity.error
                           ? colors.destructive
                           : colors.warningAccent,
@@ -446,7 +449,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                       size: FoxyBadgeSize.compact,
                     ),
                     Text(
-                      context.t.metadata(issue.rule.label),
+                      context.t.resolve(issue.rule.label),
                       style: TextStyle(
                         color: colors.foreground,
                         fontSize: FoxyTheme.fontSizeBody,
@@ -468,7 +471,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                   context,
                   label: context.t.integrity.integrityCheck.table,
                   value: context.t.integrity.integrityCheck.tableWithName(
-                    label: FoxyTexts.metadataMessage(issue.tableLabel),
+                    label:
+                        TableDisplayNames.messageOf(issue.table) ??
+                        FoxyMessage.literal(issue.tableLabel),
                     table: issue.table,
                   ),
                 ),

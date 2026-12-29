@@ -4,8 +4,8 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 /// A registered module with this database's display and navigation preferences.
 class FeatureEntity {
   final RouterMenu menu;
-  final String name;
-  final String description;
+  final String? _overrideName;
+  final String? _overrideDescription;
   final bool isPinned;
   final bool isFavorite;
   final int? sortOrder;
@@ -17,8 +17,8 @@ class FeatureEntity {
     this.isPinned = false,
     this.isFavorite = false,
     this.sortOrder,
-  }) : name = name ?? menu.title,
-       description = description ?? menu.description;
+  }) : _overrideName = name,
+       _overrideDescription = description;
 
   factory FeatureEntity.fromPreferences(
     RouterMenu menu,
@@ -37,23 +37,27 @@ class FeatureEntity {
       sortOrder: row['sort_order'] == 0 ? null : row['sort_order'] as int?,
     );
   }
-
   String get category => menu.category;
+
+  String get description =>
+      _overrideDescription ?? FoxyTexts.chinese.resolve(menu.description);
+
+  String get name => _overrideName ?? FoxyTexts.chinese.resolve(menu.title);
 
   FeatureEntity copyWith({bool? isPinned, bool? isFavorite}) {
     return FeatureEntity(
       menu: menu,
-      name: name,
-      description: description,
+      name: _overrideName,
+      description: _overrideDescription,
       isPinned: isPinned ?? this.isPinned,
       isFavorite: isFavorite ?? this.isFavorite,
       sortOrder: sortOrder,
     );
   }
 
-  String displayDescription(FoxyTexts texts) => description == menu.description
-      ? texts.metadata(menu.description)
-      : description;
+  String displayDescription(FoxyTexts texts) =>
+      _overrideDescription ?? texts.resolve(menu.description);
+
   String displayName(FoxyTexts texts) =>
-      name == menu.title ? texts.metadata(menu.title) : name;
+      _overrideName ?? texts.resolve(menu.title);
 }

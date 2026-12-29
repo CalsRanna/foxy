@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.poolTemplate,
   entity: PoolTemplateEntity,
   filters: (
-    entry: FoxyDefaults.filtersCreatureTemplateEntry,
-    description: FoxyDefaults.filtersSpellGroupDescription,
+    entry: FoxyMsg.filtersCreatureTemplateEntry,
+    description: FoxyMsg.filtersSpellGroupDescription,
   ),
 );
 
@@ -68,12 +68,12 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: context.t.metadata(_module.filters.description),
+        placeholder: context.t.resolve(_module.filters.description),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

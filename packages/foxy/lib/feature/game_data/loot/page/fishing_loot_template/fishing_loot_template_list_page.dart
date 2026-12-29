@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.fishingLootTemplate,
   entity: FishingLootTemplateEntity,
   filters: (
-    entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
-    areaName: FoxyDefaults.filtersFishingLootTemplateAreanameLangZhCN,
-    name: FoxyDefaults.filtersItemExtendedCostName,
+    entry: FoxyMsg.filtersCreatureLootTemplateEntry,
+    areaName: FoxyMsg.filtersFishingLootTemplateAreanameLangZhCN,
+    name: FoxyMsg.filtersItemExtendedCostName,
   ),
 );
 
@@ -71,17 +71,17 @@ class _FishingLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.areaNameController,
-        placeholder: context.t.metadata(_module.filters.areaName),
+        placeholder: context.t.resolve(_module.filters.areaName),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: context.t.metadata(_module.filters.name),
+        placeholder: context.t.resolve(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

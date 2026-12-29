@@ -55,28 +55,28 @@ class CreatureEntityPickerDelegates {
 
   late final _creatureDisplayInfo =
       FoxyEntityPickerDelegate<BriefCreatureDisplayInfoEntity>(
-        title: FoxyDefaults.metadataCreaturePickerBiologicalDisplayInformation,
-        errorLabel: FoxyDefaults
+        title: FoxyMsg.metadataCreaturePickerBiologicalDisplayInformation,
+        errorLabel: FoxyMsg
             .metadataCreaturePickerCouldNotSearchBiologicalDisplayInformation,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyDefaults.metadataCreaturePickerShowInformationId,
+            FoxyMsg.metadataCreaturePickerShowInformationId,
           ),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerModelName),
+          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerModelName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefCreatureDisplayInfoEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerModelId,
+            header: FoxyMsg.metadataCreaturePickerModelId,
             width: 120,
             text: (BriefCreatureDisplayInfoEntity t) => t.modelId.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerModelName,
+            header: FoxyMsg.metadataCreaturePickerModelName,
             text: (BriefCreatureDisplayInfoEntity t) => t.modelName,
           ),
         ],
@@ -102,39 +102,39 @@ class CreatureEntityPickerDelegates {
 
   late final _creatureImmunity =
       FoxyEntityPickerDelegate<BriefCreatureImmunityEntity>(
-        title: FoxyDefaults.metadataCreatureTemplateCreatureImmunitiesId,
-        errorLabel: FoxyDefaults
+        title: FoxyMsg.metadataCreatureTemplateCreatureImmunitiesId,
+        errorLabel: FoxyMsg
             .metadataCreaturePickerCouldNotSearchBioimmunisationConfiguration,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyDefaults.metadataCreaturePickerConfigureId,
+            FoxyMsg.metadataCreaturePickerConfigureId,
           ),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerComment),
+          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerComment),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerConfigureId,
+            header: FoxyMsg.metadataCreaturePickerConfigureId,
             width: 120,
             text: (BriefCreatureImmunityEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerASchoolCover,
+            header: FoxyMsg.metadataCreaturePickerASchoolCover,
             width: 120,
             text: (BriefCreatureImmunityEntity t) => t.schoolMask.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerMechanismMask,
+            header: FoxyMsg.metadataCreaturePickerMechanismMask,
             width: 120,
             text: (BriefCreatureImmunityEntity t) => t.mechanicsMask.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerAoeChain,
+            header: FoxyMsg.metadataCreaturePickerAoeChain,
             width: 120,
             text: (BriefCreatureImmunityEntity t) =>
                 '${t.immuneAoE} / ${t.immuneChain}',
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerComment,
+            header: FoxyMsg.metadataCreaturePickerComment,
             text: (BriefCreatureImmunityEntity t) => t.comment,
           ),
         ],
@@ -160,20 +160,20 @@ class CreatureEntityPickerDelegates {
 
   late final _creatureMovementInfo =
       FoxyEntityPickerDelegate<BriefCreatureMovementInfoEntity>(
-        title: FoxyDefaults.metadataCreatureTemplateMovementId,
-        errorLabel: FoxyDefaults
-            .metadataCreaturePickerCouldNotSearchBiomobileInformation,
+        title: FoxyMsg.metadataCreatureTemplateMovementId,
+        errorLabel:
+            FoxyMsg.metadataCreaturePickerCouldNotSearchBiomobileInformation,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
+          FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefCreatureMovementInfoEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerSmoothToChaseSpeed,
+            header: FoxyMsg.metadataCreaturePickerSmoothToChaseSpeed,
             text: (BriefCreatureMovementInfoEntity t) =>
                 t.smoothFacingChaseRate.toString(),
           ),
@@ -194,20 +194,20 @@ class CreatureEntityPickerDelegates {
 
   late final _creatureSpellData =
       FoxyEntityPickerDelegate<BriefCreatureSpellDataEntity>(
-        title: FoxyDefaults.metadataCreaturePickerPetSkills,
-        errorLabel: FoxyDefaults.metadataCreaturePickerCouldNotSearchPetSkills,
+        title: FoxyMsg.metadataCreaturePickerPetSkills,
+        errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchPetSkills,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerSkillsName),
+          FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerSkillsName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefCreatureSpellDataEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerSkill0,
+            header: FoxyMsg.metadataCreaturePickerSkill0,
             cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
               spellId: t.spells0,
               spellName: t.spellName1,
@@ -215,7 +215,7 @@ class CreatureEntityPickerDelegates {
             ),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerSkill1,
+            header: FoxyMsg.metadataCreaturePickerSkill1,
             cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
               spellId: t.spells1,
               spellName: t.spellName2,
@@ -223,7 +223,7 @@ class CreatureEntityPickerDelegates {
             ),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerSkill2,
+            header: FoxyMsg.metadataCreaturePickerSkill2,
             cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
               spellId: t.spells2,
               spellName: t.spellName3,
@@ -231,7 +231,7 @@ class CreatureEntityPickerDelegates {
             ),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerSkill3,
+            header: FoxyMsg.metadataCreaturePickerSkill3,
             cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
               spellId: t.spells3,
               spellName: t.spellName4,
@@ -261,25 +261,25 @@ class CreatureEntityPickerDelegates {
 
   late final _creatureTemplate =
       FoxyEntityPickerDelegate<BriefCreatureTemplateEntity>(
-        title: FoxyDefaults.metadataMenuCreatureTemplateTitle,
+        title: FoxyMsg.metadataMenuCreatureTemplateTitle,
         errorLabel:
-            FoxyDefaults.metadataCreaturePickerCouldNotSearchCreatureTemplate,
+            FoxyMsg.metadataCreaturePickerCouldNotSearchCreatureTemplate,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
+          FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefCreatureTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerName,
+            header: FoxyMsg.metadataCreaturePickerName,
             text: (BriefCreatureTemplateEntity t) => t.displayName,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerLevel,
+            header: FoxyMsg.metadataCreaturePickerLevel,
             width: 120,
             text: (BriefCreatureTemplateEntity t) =>
                 '${t.minLevel} / ${t.maxLevel}',
@@ -306,26 +306,26 @@ class CreatureEntityPickerDelegates {
       );
 
   late final _trainer = FoxyEntityPickerDelegate<BriefTrainerEntity>(
-    title: FoxyDefaults.metadataMenuTrainerTitle,
-    errorLabel: FoxyDefaults.metadataCreaturePickerCouldNotSearchTrainer,
+    title: FoxyMsg.metadataMenuTrainerTitle,
+    errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchTrainer,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerTribute),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+      FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerTribute),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerId,
+        header: FoxyMsg.metadataCreaturePickerId,
         width: 120,
         text: (BriefTrainerEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerType,
+        header: FoxyMsg.metadataCreaturePickerType,
         width: 140,
         cell: (BriefTrainerEntity t) =>
             Builder(builder: (context) => Text(context.t.resolve(t.typeLabel))),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerTribute,
+        header: FoxyMsg.metadataCreaturePickerTribute,
         text: (BriefTrainerEntity t) => t.displayGreeting,
       ),
     ],
@@ -341,20 +341,19 @@ class CreatureEntityPickerDelegates {
   );
 
   late final _vendorList = FoxyEntityPickerDelegate<VendorListSummary>(
-    title: FoxyDefaults.metadataCreaturePickerListOfCommodities,
-    errorLabel:
-        FoxyDefaults.metadataCreaturePickerCouldNotSearchListOfCommodities,
+    title: FoxyMsg.metadataCreaturePickerListOfCommodities,
+    errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchListOfCommodities,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerListId),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerListId),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerListId,
+        header: FoxyMsg.metadataCreaturePickerListId,
         width: 160,
         text: (VendorListSummary t) => t.entry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerRecords,
+        header: FoxyMsg.metadataCreaturePickerRecords,
         text: (VendorListSummary t) => t.rows.toString(),
       ),
     ],
@@ -368,19 +367,19 @@ class CreatureEntityPickerDelegates {
   );
 
   late final _waypointData = FoxyEntityPickerDelegate<BriefWaypointDataEntity>(
-    title: FoxyDefaults.metadataCreatureAddonPathId,
-    errorLabel: FoxyDefaults.metadataCreaturePickerCouldNotSearchPath,
+    title: FoxyMsg.metadataCreatureAddonPathId,
+    errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchPath,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerPathId),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerPathId),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerPathId,
+        header: FoxyMsg.metadataCreaturePickerPathId,
         width: 160,
         text: (BriefWaypointDataEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerPathPoints,
+        header: FoxyMsg.metadataCreaturePickerPathPoints,
         text: (BriefWaypointDataEntity t) => t.points.toString(),
       ),
     ],
@@ -424,32 +423,31 @@ class CreatureEntityPickerDelegates {
 
     return FoxyEntityPickerDelegate<BriefCreatureEntity>(
       title: leadersOnly
-          ? FoxyDefaults.metadataCreaturePickerCaptainOfFormation
-          : FoxyDefaults.metadataMenuCreatureTitle,
-      errorLabel:
-          FoxyDefaults.metadataCreaturePickerCouldNotSearchCreatureSpawn,
+          ? FoxyMsg.metadataCreaturePickerCaptainOfFormation
+          : FoxyMsg.metadataMenuCreatureTitle,
+      errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchCreatureSpawn,
       filters: const [
-        FoxyEntityPickerFilter.integer('GUID'),
-        FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerTemplateName),
+        FoxyEntityPickerFilter.integer(FoxyMessage.literal('GUID')),
+        FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerTemplateName),
       ],
       columns: [
         FoxyEntityPickerColumn(
-          header: 'GUID',
+          header: FoxyMessage.literal('GUID'),
           width: 120,
           text: (spawn) => spawn.guid.toString(),
         ),
         FoxyEntityPickerColumn(
-          header: FoxyDefaults.metadataCreaturePickerTemplateName,
+          header: FoxyMsg.metadataCreaturePickerTemplateName,
           text: (spawn) =>
               spawn.templateName.isEmpty ? '-' : spawn.templateName,
         ),
         FoxyEntityPickerColumn(
-          header: FoxyDefaults.metadataCreatureMapId,
+          header: FoxyMsg.metadataCreatureMapId,
           width: 120,
           text: (spawn) => spawn.mapId.toString(),
         ),
         FoxyEntityPickerColumn(
-          header: FoxyDefaults.metadataCreaturePickerCoordinatesXYZ,
+          header: FoxyMsg.metadataCreaturePickerCoordinatesXYZ,
           text: (spawn) =>
               '${spawn.positionX.toStringAsFixed(2)}, '
               '${spawn.positionY.toStringAsFixed(2)}, '

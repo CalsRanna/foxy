@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.currencyType,
   entity: CurrencyTypeEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersCurrencyTypeItemid,
+    id: FoxyMsg.filtersBroadcastTextId,
+    name: FoxyMsg.filtersCurrencyTypeItemid,
   ),
 );
 
@@ -68,12 +68,12 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: context.t.metadata(_module.filters.name),
+        placeholder: context.t.resolve(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

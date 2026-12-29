@@ -39,7 +39,7 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
     MpqExportWorker._sendStatus(
       sendPort,
       workerStage,
-      FoxyDefaults.metadataMpqExportWorkerPreparingToExportMpq,
+      FoxyMsg.metadataMpqExportWorkerPreparingToExportMpq,
     );
 
     final definitions = <DbcDefinition>[
@@ -283,7 +283,7 @@ abstract final class MpqExportWorker {
   static void _sendStatus(
     SendPort sendPort,
     String stage,
-    String message, [
+    Object message, [
     String? fileName,
   ]) {
     sendPort.send(('status', stage, message, fileName));

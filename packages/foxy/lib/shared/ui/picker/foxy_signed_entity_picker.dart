@@ -145,7 +145,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   @override
   Widget build(BuildContext context) {
     return FoxyDialog(
-      title: widget.formTitle ?? context.t.metadata(_source.title),
+      title: widget.formTitle ?? context.t.resolve(_source.title),
       titleTrailing: _buildSourceSwitcher(context),
       scrollable: false,
       actions: [
@@ -238,11 +238,11 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
           options: [
             FoxySegmentedOption(
               value: true,
-              label: context.t.metadata(widget.positiveSource.title),
+              label: context.t.resolve(widget.positiveSource.title),
             ),
             FoxySegmentedOption(
               value: false,
-              label: context.t.metadata(widget.negativeSource.title),
+              label: context.t.resolve(widget.negativeSource.title),
             ),
           ],
         ),
@@ -371,7 +371,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       });
       DialogUtil.instance.errorMessage(
         FoxyTexts.msg.shared.entityPicker.searchError(
-          label: FoxyTexts.metadataMessage(source.errorLabel),
+          label: source.errorLabel,
           reason: FoxyExceptions.describe(e),
         ),
       );

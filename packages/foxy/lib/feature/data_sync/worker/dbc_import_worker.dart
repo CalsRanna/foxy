@@ -42,7 +42,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
     DbcImportWorker._sendStatus(
       sendPort,
       'scanning',
-      FoxyDefaults.metadataDbcImportWorkerScanningDbcDirectory,
+      FoxyMsg.metadataDbcImportWorkerScanningDbcDirectory,
     );
     final files = await DbcImportWorker._scanDirectory(directory);
     if (files.isEmpty) {
@@ -60,7 +60,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
 
     DbcImportWorker._sendCount(
       sendPort,
-      FoxyDefaults.metadataDbcImportWorkerScanComplete,
+      FoxyTexts.chinese.resolve(FoxyMsg.metadataDbcImportWorkerScanComplete),
       0,
       files.length,
       0,

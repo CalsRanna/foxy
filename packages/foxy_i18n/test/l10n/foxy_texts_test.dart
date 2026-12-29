@@ -58,29 +58,26 @@ void main() {
     () {
       final texts = FoxyTexts.english;
       expect(
-        texts.metadata(FoxyDefaults.filtersGemPropertyEnchantId),
+        texts.resolve(FoxyMsg.filtersGemPropertyEnchantId),
         'Enchantment name (Enchant_ID)',
       );
       expect(
-        texts.metadata(FoxyDefaults.filtersGlyphPropertySpellid),
+        texts.resolve(FoxyMsg.filtersGlyphPropertySpellid),
         'Spell name (SpellID)',
       );
       expect(
-        texts.metadata(FoxyDefaults.filtersTalentSpellrank08),
+        texts.resolve(FoxyMsg.filtersTalentSpellrank08),
         'Spell ID or name (SpellRank0..8)',
       );
       expect(
-        texts.metadata(FoxyDefaults.filtersDbcFactionTemplateNameLangZhCN),
+        texts.resolve(FoxyMsg.filtersDbcFactionTemplateNameLangZhCN),
         'Faction name (Name_lang_zhCN)',
       );
       expect(
-        texts.metadata(FoxyDefaults.filtersSmartScriptEntryorguid),
+        texts.resolve(FoxyMsg.filtersSmartScriptEntryorguid),
         'Entry or GUID (entryorguid)',
       );
-      expect(
-        texts.metadata(FoxyDefaults.metadataCreatureQuestEnderQuest),
-        'Quest',
-      );
+      expect(texts.resolve(FoxyMsg.metadataCreatureQuestEnderQuest), 'Quest');
       expect(texts.modules.condition.objective0, 'Target 0');
       expect(texts.tabs.fetchingNpc, 'Quest givers');
       expect(texts.tabs.deliveryNpc, 'Quest turn-ins');
@@ -286,6 +283,13 @@ void main() {
         zh,
         en,
         aliases: const {'common.old': 'common.missing'},
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => generator.generate(
+        {'filters.yaml': 'bad: "缺少列名后缀"'},
+        {'filters.yaml': 'bad: "Missing column suffix"'},
       ),
       throwsFormatException,
     );

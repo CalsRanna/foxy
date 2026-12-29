@@ -22,6 +22,7 @@ import 'package:foxy/feature/game_data/world/repository/game_event_prerequisite_
 import 'package:foxy/feature/game_data/world/repository/game_event_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_seasonal_quest_relation_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('Holiday and GameEvent modules', () {
@@ -264,8 +265,8 @@ void main() {
           '事件前置依赖',
         );
 
-        expect(RouterMenu.holiday.title, '节日');
-        expect(RouterMenu.gameEvent.title, '世界事件');
+        expect(FoxyTexts.chinese.resolve(RouterMenu.holiday.title), '节日');
+        expect(FoxyTexts.chinese.resolve(RouterMenu.gameEvent.title), '世界事件');
       },
     );
   });

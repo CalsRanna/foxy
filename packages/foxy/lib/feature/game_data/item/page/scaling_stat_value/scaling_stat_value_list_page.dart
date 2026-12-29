@@ -18,8 +18,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.scalingStatValue,
   entity: ScalingStatValueEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    charlevel: FoxyDefaults.filtersScalingStatValueCharlevel,
+    id: FoxyMsg.filtersBroadcastTextId,
+    charlevel: FoxyMsg.filtersScalingStatValueCharlevel,
   ),
 );
 
@@ -68,12 +68,12 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.charlevelController,
-        placeholder: context.t.metadata(_module.filters.charlevel),
+        placeholder: context.t.resolve(_module.filters.charlevel),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

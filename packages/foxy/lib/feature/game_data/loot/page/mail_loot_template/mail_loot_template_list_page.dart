@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.mailLootTemplate,
   entity: MailLootTemplateEntity,
   filters: (
-    entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
-    subject: FoxyDefaults.filtersMailLootTemplateSubjectLangZhCN,
-    name: FoxyDefaults.filtersItemExtendedCostName,
+    entry: FoxyMsg.filtersCreatureLootTemplateEntry,
+    subject: FoxyMsg.filtersMailLootTemplateSubjectLangZhCN,
+    name: FoxyMsg.filtersItemExtendedCostName,
   ),
 );
 
@@ -70,17 +70,17 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: context.t.metadata(_module.filters.entry),
+        placeholder: context.t.resolve(_module.filters.entry),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.subjectController,
-        placeholder: context.t.metadata(_module.filters.subject),
+        placeholder: context.t.resolve(_module.filters.subject),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: context.t.metadata(_module.filters.name),
+        placeholder: context.t.resolve(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

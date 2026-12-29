@@ -6,42 +6,42 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 /// the dashboard shortcut guide, and the agent feature-discovery tool.
 enum FoxyShortcut {
   quickJump(
-    label: FoxyDefaults.metadataShortcutQuickJumpLabel,
+    label: FoxyMsg.metadataShortcutQuickJumpLabel,
     key: LogicalKeyboardKey.keyK,
     keyLabel: 'K',
     includeRepeats: false,
     showInGuide: true,
   ),
   toggleSidebar(
-    label: FoxyDefaults.metadataShortcutToggleSidebarLabel,
+    label: FoxyMsg.metadataShortcutToggleSidebarLabel,
     key: LogicalKeyboardKey.keyB,
     keyLabel: 'B',
     includeRepeats: false,
     showInGuide: true,
   ),
   saveForm(
-    label: FoxyDefaults.metadataShortcutSaveFormLabel,
+    label: FoxyMsg.metadataShortcutSaveFormLabel,
     key: LogicalKeyboardKey.keyS,
     keyLabel: 'S',
     includeRepeats: false,
     showInGuide: true,
   ),
   whereUsed(
-    label: FoxyDefaults.metadataShortcutWhereUsedLabel,
+    label: FoxyMsg.metadataShortcutWhereUsedLabel,
     key: LogicalKeyboardKey.keyU,
     keyLabel: 'U',
     includeRepeats: false,
     showInGuide: true,
   ),
   askAgent(
-    label: FoxyDefaults.metadataShortcutAskAgentLabel,
+    label: FoxyMsg.metadataShortcutAskAgentLabel,
     key: LogicalKeyboardKey.keyL,
     keyLabel: 'L',
     includeRepeats: false,
     showInGuide: true,
   ),
   combinedExport(
-    label: FoxyDefaults.metadataShortcutCombinedExportLabel,
+    label: FoxyMsg.metadataShortcutCombinedExportLabel,
     key: LogicalKeyboardKey.keyE,
     keyLabel: 'E',
     shift: true,
@@ -49,26 +49,26 @@ enum FoxyShortcut {
     showInGuide: true,
   ),
   openSettings(
-    label: FoxyDefaults.metadataShortcutOpenSettingsLabel,
+    label: FoxyMsg.metadataShortcutOpenSettingsLabel,
     key: LogicalKeyboardKey.comma,
     keyLabel: ',',
     includeRepeats: false,
     showInGuide: true,
   ),
   newAgentSession(
-    label: FoxyDefaults.metadataShortcutNewAgentSessionLabel,
+    label: FoxyMsg.metadataShortcutNewAgentSessionLabel,
     key: LogicalKeyboardKey.keyN,
     keyLabel: 'N',
     includeRepeats: false,
   ),
   exitApp(
-    label: FoxyDefaults.metadataShortcutExitAppLabel,
+    label: FoxyMsg.metadataShortcutExitAppLabel,
     key: LogicalKeyboardKey.keyQ,
     keyLabel: 'Q',
     includeRepeats: false,
   );
 
-  final String label;
+  final FoxyMessage label;
   final LogicalKeyboardKey key;
   final String keyLabel;
   final bool shift;

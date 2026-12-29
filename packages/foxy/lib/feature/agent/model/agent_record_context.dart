@@ -11,7 +11,7 @@ final class AgentRecordContext {
   final String table;
 
   /// Human-readable localized label for [table].
-  final String tableLabel;
+  final FoxyMessage tableLabel;
 
   /// Formatted key shown on the detail page (e.g. `#19019`, `#10184:0`).
   final String recordKey;
@@ -84,7 +84,7 @@ final class AgentRecordContext {
   String buildPrompt(String question) {
     final lines = <String>[
       '[当前 Foxy 详情页记录上下文]',
-      '- 表名：$table（$tableLabel）',
+      '- 表名：$table（${FoxyTexts.chinese.resolve(tableLabel)}）',
       if (keyValues.isNotEmpty)
         '- 主键：${keyValues.entries.map((entry) => '${entry.key}=${entry.value}').join(', ')}（显示标识 $recordKey）'
       else
@@ -121,7 +121,7 @@ final class AgentRecordContext {
   );
 
   String displayLabelFor(FoxyTexts texts) {
-    final label = texts.metadata(tableLabel);
+    final label = texts.resolve(tableLabel);
     final trimmedName = recordName?.trim();
     if (trimmedName != null && trimmedName.isNotEmpty) {
       return '$label $recordKey · $trimmedName';

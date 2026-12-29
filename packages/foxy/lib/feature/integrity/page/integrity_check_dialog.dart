@@ -100,10 +100,10 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
             ? context.t.integrity.integrityCheckDialog.preparingScan
             : progress.skipped
             ? context.t.integrity.integrityCheckDialog.skipDbcNotImported(
-                context.t.metadata(progress.currentRuleLabel),
+                context.t.resolve(progress.currentRuleLabel),
               )
             : context.t.integrity.integrityCheckDialog.scanning(
-                context.t.metadata(progress.currentRuleLabel),
+                context.t.resolve(progress.currentRuleLabel),
               );
         final detail = progress == null
             ? context.t.integrity.integrityCheckDialog

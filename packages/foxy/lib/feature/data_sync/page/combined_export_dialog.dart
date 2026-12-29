@@ -209,7 +209,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 !selection.allVisibleSelected,
                 query: _query.value,
               ),
-              child: Text(context.t.metadata(selection.toggleLabel)),
+              child: Text(context.t.resolve(selection.toggleLabel)),
             ),
             Expanded(
               child: Text(
@@ -305,13 +305,13 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                         items: selection.visible,
                         totalCount: allItems.length,
                         emptyText: _query.value.isEmpty
-                            ? context
-                                  .t
+                            ? FoxyTexts
+                                  .msg
                                   .sync
                                   .combinedExportDialog
                                   .noTablesToExport
-                            : context
-                                  .t
+                            : FoxyTexts
+                                  .msg
                                   .sync
                                   .combinedExportDialog
                                   .noMatchingTables,

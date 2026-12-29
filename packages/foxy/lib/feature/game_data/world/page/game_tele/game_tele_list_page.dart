@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameTele,
   entity: GameTeleEntity,
   filters: (
-    id: FoxyDefaults.filtersDungeonAccessTemplateId,
-    name: FoxyDefaults.filtersCreatureTemplateName,
-    map: FoxyDefaults.filtersGameTeleMapMapnameLangZhCN,
+    id: FoxyMsg.filtersDungeonAccessTemplateId,
+    name: FoxyMsg.filtersCreatureTemplateName,
+    map: FoxyMsg.filtersGameTeleMapMapnameLangZhCN,
   ),
 );
 
@@ -69,17 +69,17 @@ class _GameTeleListPageState extends State<GameTeleListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: context.t.metadata(_module.filters.name),
+        placeholder: context.t.resolve(_module.filters.name),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: context.t.metadata(_module.filters.map),
+        placeholder: context.t.resolve(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

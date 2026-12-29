@@ -44,21 +44,24 @@ class AgentPage extends StatefulWidget {
 }
 
 class _AgentPageState extends State<AgentPage> {
-  static const _toolCallPrefix = FoxyDefaults.metadataAgentPageCall;
-  static const _toolFailurePrefix = FoxyDefaults.metadataAgentPageToolsFailed;
+  static final _toolCallPrefix = FoxyTexts.chinese.resolve(
+    FoxyMsg.metadataAgentPageCall,
+  );
+  static final _toolFailurePrefix = FoxyTexts.chinese.resolve(
+    FoxyMsg.metadataAgentPageToolsFailed,
+  );
   static const _starterPrompts = [
     (
       icon: HugeIcons.strokeRoundedPackage,
-      label: FoxyDefaults.metadataAgentPageNumberOfGoodsOfVariousQuality,
+      label: FoxyMsg.metadataAgentPageNumberOfGoodsOfVariousQuality,
     ),
     (
       icon: HugeIcons.strokeRoundedSwords,
-      label: FoxyDefaults.metadataAgentPageQueryElitesAbove80,
+      label: FoxyMsg.metadataAgentPageQueryElitesAbove80,
     ),
     (
       icon: HugeIcons.strokeRoundedSparkles,
-      label:
-          FoxyDefaults.metadataAgentPageSearchForMagicWithTransmissionEffects,
+      label: FoxyMsg.metadataAgentPageSearchForMagicWithTransmissionEffects,
     ),
   ];
   static const _sessionListWidth = 240.0;
@@ -274,7 +277,7 @@ class _AgentPageState extends State<AgentPage> {
                           configured
                               ? context.t.assistant.agent.buildEmptyStateChild
                               : context.t.assistant.agent.buildEmptyStateChild2(
-                                  context.t.metadata(
+                                  context.t.resolve(
                                     SettingSection.preferences.label,
                                   ),
                                 ),
@@ -306,10 +309,10 @@ class _AgentPageState extends State<AgentPage> {
                                   color: colors.mutedForeground,
                                 ),
                                 onPressed: () => _sendStarterPrompt(
-                                  context.t.metadata(prompt.label),
+                                  context.t.resolve(prompt.label),
                                 ),
                                 child: Text(
-                                  context.t.metadata(prompt.label),
+                                  context.t.resolve(prompt.label),
                                   style: TextStyle(
                                     fontSize: FoxyTheme.fontSizeSmall,
                                     fontWeight: FoxyTheme.fontWeightRegular,

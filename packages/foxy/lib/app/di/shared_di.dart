@@ -20,7 +20,7 @@ abstract final class SharedDi {
     getIt.registerLazySingleton(
       () => const FoxyFieldHelpResolver(
         semantics: GameDataFieldSemantics.values,
-        tableLabelOf: TableDisplayNames.of,
+        tableLabelOf: TableDisplayNames.messageOf,
       ),
     );
     getIt.registerSingleton(EventBus());

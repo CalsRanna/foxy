@@ -5,6 +5,7 @@ import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/route_resolver.routes.g.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Result of resolving a physical table (and optional key values) to a Foxy
 /// route and menu.
@@ -280,7 +281,7 @@ final class RouteResolver {
         route: SettingRoute(initialSection: section),
         menu: RouterMenu.setting,
         table: 'setting',
-        tableLabel: section.label,
+        tableLabel: FoxyTexts.chinese.resolve(section.label),
         isDetailRoute: false,
       );
     }
@@ -406,15 +407,21 @@ final class RouteResolver {
   /// via its owning parent entity).
   bool supportsDetailRoute(String table) => routeKeyColumns(table).isNotEmpty;
 
-  /// Returns the Chinese display label for [table], falling back to
-  /// [fallbackMenu]'s title or the normalized table name.
-  String tableDisplayName(String table, {RouterMenu? fallbackMenu}) {
+  /// Returns the message for [table], falling back to [fallbackMenu]'s title
+  /// or a literal normalized table name.
+  FoxyMessage tableDisplayMessage(String table, {RouterMenu? fallbackMenu}) {
     final normalized = ReferenceGraph.normalizeTableName(table);
-    return TableDisplayNames.of(normalized) ??
+    return TableDisplayNames.messageOf(normalized) ??
         fallbackMenu?.title ??
         resolveMenu(normalized)?.title ??
-        normalized;
+        FoxyMessage.literal(normalized);
   }
+
+  /// Returns the Chinese display label for [table], falling back to
+  /// [fallbackMenu]'s title or the normalized table name.
+  String tableDisplayName(String table, {RouterMenu? fallbackMenu}) => FoxyTexts
+      .chinese
+      .resolve(tableDisplayMessage(table, fallbackMenu: fallbackMenu));
 
   /// Resolves a detail route's AutoRoute [routeName] to its owning physical
   /// table and primary key columns from generated [RouteRegistry].

@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -19,7 +20,10 @@ void main() {
   tearDown(() async => GetIt.instance.reset());
 
   test('The duration picker has its own title', () {
-    expect(SpellEntityPickerDelegates.spellDuration.title, '持续时间');
+    expect(
+      FoxyTexts.chinese.resolve(SpellEntityPickerDelegates.spellDuration.title),
+      '持续时间',
+    );
   });
 
   testWidgets('Picking a cast time saves its ID independently of duration', (

@@ -14,13 +14,13 @@ final class EntityQuestRelation {
     required this.isEnder,
   });
 
-  String get roleLabel {
+  FoxyMessage get roleLabel {
     if (isStarter && isEnder) {
-      return FoxyDefaults.metadataEntityQuestRelationReceivingAndDelivery;
+      return FoxyMsg.metadataEntityQuestRelationReceivingAndDelivery;
     }
     if (isStarter) {
-      return FoxyDefaults.metadataEntityQuestRelationOtherOrganiser;
+      return FoxyMsg.metadataEntityQuestRelationOtherOrganiser;
     }
-    return FoxyDefaults.metadataEntityQuestRelationDeliveryOfTasks;
+    return FoxyMsg.metadataEntityQuestRelationDeliveryOfTasks;
   }
 }

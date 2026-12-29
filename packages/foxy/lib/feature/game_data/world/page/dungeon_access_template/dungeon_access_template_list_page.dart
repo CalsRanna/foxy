@@ -20,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.dungeonAccessTemplate,
   entity: DungeonAccessTemplateEntity,
   filters: (
-    id: FoxyDefaults.filtersDungeonAccessTemplateId,
-    map: FoxyDefaults.filtersDungeonAccessTemplateMapId,
-    comment: FoxyDefaults.filtersCreatureTextComment,
+    id: FoxyMsg.filtersDungeonAccessTemplateId,
+    map: FoxyMsg.filtersDungeonAccessTemplateMapId,
+    comment: FoxyMsg.filtersCreatureTextComment,
   ),
 );
 
@@ -72,17 +72,17 @@ class _DungeonAccessTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: context.t.metadata(_module.filters.map),
+        placeholder: context.t.resolve(_module.filters.map),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: context.t.metadata(_module.filters.comment),
+        placeholder: context.t.resolve(_module.filters.comment),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -115,16 +115,15 @@ class SetupStatusViewModel {
   Future<bool> saveClientDir(String path) async {
     if (!await _validatePath(
       clientDirError,
-      FoxyDefaults.metadataSetupStatusViewModelClientDirectory,
+      FoxyMsg.metadataSetupStatusViewModelClientDirectory,
       path,
     )) {
       return false;
     }
     final mpq = _findMpqDir(path.trim());
     if (mpq == null) {
-      clientDirError.value = FoxyTexts.metadataMessage(
-        FoxyDefaults.metadataSetupStatusViewModelNoMpqArchiveFoundInClient,
-      );
+      clientDirError.value =
+          FoxyMsg.metadataSetupStatusViewModelNoMpqArchiveFoundInClient;
       return false;
     }
     await _configUtil.update({
@@ -145,16 +144,15 @@ class SetupStatusViewModel {
   Future<bool> saveServerDir(String path) async {
     if (!await _validatePath(
       serverDirError,
-      FoxyDefaults.metadataSetupStatusViewModelServerDirectory,
+      FoxyMsg.metadataSetupStatusViewModelServerDirectory,
       path,
     )) {
       return false;
     }
     final dbc = await _findDbcDir(path.trim());
     if (dbc == null) {
-      serverDirError.value = FoxyTexts.metadataMessage(
-        FoxyDefaults.metadataSetupStatusViewModelNoDbcFilesEGData,
-      );
+      serverDirError.value =
+          FoxyMsg.metadataSetupStatusViewModelNoDbcFilesEGData;
       return false;
     }
     await _configUtil.update({
@@ -184,14 +182,12 @@ class SetupStatusViewModel {
   /// error through [errorSignal] on failure.
   Future<bool> _validatePath(
     Signal<FoxyMessage?> errorSignal,
-    String label,
+    FoxyMessage label,
     String path,
   ) async {
     final trimmed = path.trim();
     if (trimmed.isEmpty) {
-      errorSignal.value = FoxyTexts.msg.shell.setupStatus.pleaseChoose(
-        FoxyTexts.metadataMessage(label),
-      );
+      errorSignal.value = FoxyTexts.msg.shell.setupStatus.pleaseChoose(label);
       return false;
     }
     if (!await Directory(trimmed).exists()) {

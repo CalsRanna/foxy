@@ -3,7 +3,6 @@ import 'package:analyzer/analysis_rule/rule_context.dart';
 import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
-import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:foxy_lint/src/table_layout.dart';
@@ -19,9 +18,9 @@ class StandardInputPlaceholder extends AnalysisRule {
     'standard_input_placeholder',
     'Input placeholder does not follow the project format convention.',
     correctionMessage:
-        'Declare "ChineseLabel\uFF08column\uFF09" strings in FoxyListModule.filters '
-        'and use them in order as list placeholders. Use '
-        'English column names in detail/sub-table forms.',
+        'Reference FoxyMsg.filters* constants in FoxyListModule.filters '
+        'and resolve them in order as context.t.resolve(...) list placeholders. '
+        'Use English column names in detail/sub-table forms.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -29,7 +28,7 @@ class StandardInputPlaceholder extends AnalysisRule {
     : super(
         name: 'standard_input_placeholder',
         description:
-            'Enforces Chinese(column) placeholders in list-page filters and '
+            'Enforces FoxyMsg.filters* list-page filter placeholders and '
             'English column-name placeholders in detail/sub-table forms.',
       );
 
@@ -47,9 +46,6 @@ class StandardInputPlaceholder extends AnalysisRule {
 
 class _UnitVisitor extends SimpleAstVisitor<void> {
   static final _chinesePattern = RegExp(r'[\u4e00-\u9fff]');
-  static final _listFilterPattern = RegExp(
-    r'^[^\s()\uFF08\uFF09]+(?: [^\s()\uFF08\uFF09]+)*\uFF08[A-Za-z0-9_ /.]+\uFF09$',
-  );
 
   final StandardInputPlaceholder rule;
 
@@ -76,20 +72,11 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     final labels = collector.filterLabels;
     for (final (index, field) in labels.indexed) {
       final label = field.label;
-      final element =
+      final validMessage =
           label is PrefixedIdentifier &&
-              label.prefix.name == 'FoxyDefaults' &&
-              label.identifier.name.startsWith('filters')
-          ? label.identifier.element
-          : null;
-      final value = label is StringLiteral
-          ? label.stringValue
-          : element is GetterElement
-          ? element.variable.computeConstantValue()?.toStringValue()
-          : null;
-      if (index >= collector.filters.length ||
-          value == null ||
-          !_listFilterPattern.hasMatch(value)) {
+          label.prefix.name == 'FoxyMsg' &&
+          label.identifier.name.startsWith('filters');
+      if (index >= collector.filters.length || !validMessage) {
         rule.reportAtNode(label);
       }
     }
@@ -105,9 +92,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       }
       if (index >= labels.length ||
           placeholderArg.argumentExpression.toSource() !=
-              (labels[index].label is PrefixedIdentifier
-                  ? 'context.t.metadata(${labels[index].reference})'
-                  : labels[index].reference)) {
+              'context.t.resolve(${labels[index].reference})') {
         rule.reportAtNode(placeholderArg);
       }
     }

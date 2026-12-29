@@ -427,7 +427,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final id = keyValues[target.keyColumns.first];
     final recordContext = AgentRecordContext(
       table: target.table,
-      tableLabel: resolver.tableDisplayName(target.table),
+      tableLabel: resolver.tableDisplayMessage(target.table),
       recordKey: recordKey,
       recordName: recordName,
       keyValues: keyValues,
@@ -656,7 +656,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final featureName = featureLabels[menu];
     final label = (featureName != null && featureName.isNotEmpty)
         ? featureName
-        : context.t.metadata(menu.title);
+        : context.t.resolve(menu.title);
     return _SidebarTile(
       key: _sidebarTileKeys.putIfAbsent(menu, () => GlobalKey()),
       menu: menu,

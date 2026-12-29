@@ -25,6 +25,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_object_template_add
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -60,31 +61,54 @@ void main() {
       ];
 
       for (final delegate in delegates) {
-        expect(delegate.errorLabel, isNot(contains('.dbc')));
-        expect(delegate.title, isNot(contains('ArtKit')));
-        expect(delegate.errorLabel, isNot(contains('ArtKit')));
+        expect(
+          FoxyTexts.chinese.resolve(delegate.errorLabel),
+          isNot(contains('.dbc')),
+        );
+        expect(
+          FoxyTexts.chinese.resolve(delegate.title),
+          isNot(contains('ArtKit')),
+        );
+        expect(
+          FoxyTexts.chinese.resolve(delegate.errorLabel),
+          isNot(contains('ArtKit')),
+        );
         for (final filter in delegate.filters) {
-          expect(filter.placeholder, isNot(contains('ArtKit')));
+          expect(
+            FoxyTexts.chinese.resolve(filter.placeholder),
+            isNot(contains('ArtKit')),
+          );
         }
       }
 
-      expect(WorldEntityPickerDelegates.gameObjectArtKit.title, '游戏对象外观套件');
       expect(
-        SpellEntityPickerDelegates.spellCastTime.columns.map((c) => c.header),
+        FoxyTexts.chinese.resolve(
+          WorldEntityPickerDelegates.gameObjectArtKit.title,
+        ),
+        '游戏对象外观套件',
+      );
+      expect(
+        SpellEntityPickerDelegates.spellCastTime.columns.map(
+          (c) => FoxyTexts.chinese.resolve(c.header),
+        ),
         ['编号', '基础时间(ms)', '每级变化(ms)', '最短时间(ms)'],
       );
       expect(
-        SpellEntityPickerDelegates.spellDuration.columns.map((c) => c.header),
+        SpellEntityPickerDelegates.spellDuration.columns.map(
+          (c) => FoxyTexts.chinese.resolve(c.header),
+        ),
         ['编号', '持续时间(ms)', '每级增加(ms)', '最大持续时间(ms)'],
       );
     },
   );
 
   test('GameObject castBarCaption locale delegate matches field title', () {
-    expect(WorldLocalePickerDelegates.gameObjectCaption.fieldLabels, [
-      '语言',
-      '读条显示文本',
-    ]);
+    expect(
+      WorldLocalePickerDelegates.gameObjectCaption.fieldLabels.map(
+        FoxyTexts.chinese.resolve,
+      ),
+      ['语言', '读条显示文本'],
+    );
   });
 
   testWidgets(

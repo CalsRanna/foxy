@@ -21,7 +21,7 @@ class DatabaseLocaleEditor extends StatefulWidget {
   final String title;
   final int entry;
   final List<String> fields;
-  final List<String> fieldLabels;
+  final List<FoxyMessage> fieldLabels;
   final List<DatabaseLocaleRow> initialRows;
   final Future<void> Function(DatabaseLocaleChanges changes) onSave;
 
@@ -55,7 +55,7 @@ class DatabaseLocaleEditor extends StatefulWidget {
     required String Function() title,
     required int entry,
     required List<String> fields,
-    required List<String> fieldLabels,
+    required List<FoxyMessage> fieldLabels,
     required Future<List<DatabaseLocaleRow>> Function() onLoad,
     required Future<void> Function(DatabaseLocaleChanges changes) onSave,
   }) async {
@@ -212,11 +212,11 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         children: [
           SizedBox(
             width: _localeColumnWidth,
-            child: Text(context.t.metadata(widget.fieldLabels[0])),
+            child: Text(context.t.resolve(widget.fieldLabels[0])),
           ),
           Expanded(
             child: Text(
-              context.t.metadata(widget.fieldLabels[1]),
+              context.t.resolve(widget.fieldLabels[1]),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

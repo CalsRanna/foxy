@@ -89,7 +89,7 @@ class IconExtractWorkflowViewModel {
     if (message != null && current == FoxyTexts.chinese.resolve(message)) {
       return texts.resolve(message);
     }
-    return texts.metadata(current);
+    return current;
   }
 
   void reset() {
@@ -130,8 +130,9 @@ class IconExtractWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value =
-        FoxyDefaults.metadataIconExtractWorkflowViewModelReadyForExtraction;
+    _setProgressMessage(
+      FoxyMsg.metadataIconExtractWorkflowViewModelReadyForExtraction,
+    );
     progressDetail.value = '';
     result.value = null;
     try {
@@ -207,5 +208,10 @@ class IconExtractWorkflowViewModel {
       completed: '${event.completed}',
       total: '${event.total}',
     );
+  }
+
+  void _setProgressMessage(FoxyMessage message) {
+    _statusText = message;
+    progressLabel.value = FoxyTexts.chinese.resolve(message);
   }
 }

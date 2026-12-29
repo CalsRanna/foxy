@@ -17,22 +17,20 @@ class QuestEntityPickerDelegates {
       instance._questTemplate;
 
   late final _questInfo = FoxyEntityPickerDelegate<BriefQuestInfoEntity>(
-    title: FoxyDefaults.metadataMenuQuestInfoTitle,
-    errorLabel: FoxyDefaults.metadataQuestPickerCouldNotSearchQuestType,
+    title: FoxyMsg.metadataMenuQuestInfoTitle,
+    errorLabel: FoxyMsg.metadataQuestPickerCouldNotSearchQuestType,
     filters: const [
-      FoxyEntityPickerFilter.integer(
-        FoxyDefaults.metadataQuestPickerTaskTypeId,
-      ),
-      FoxyEntityPickerFilter(FoxyDefaults.metadataQuestPickerCanNotOpenMessage),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataQuestPickerTaskTypeId),
+      FoxyEntityPickerFilter(FoxyMsg.metadataQuestPickerCanNotOpenMessage),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerId,
+        header: FoxyMsg.metadataCreaturePickerId,
         width: 120,
         text: (BriefQuestInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyDefaults.metadataCreaturePickerName,
+        header: FoxyMsg.metadataCreaturePickerName,
         text: (BriefQuestInfoEntity t) => t.infoNameLangZhCN,
       ),
     ],
@@ -49,20 +47,20 @@ class QuestEntityPickerDelegates {
 
   late final _questTemplate =
       FoxyEntityPickerDelegate<BriefQuestTemplateEntity>(
-        title: FoxyDefaults.metadataCreatureQuestEnderQuest,
-        errorLabel: FoxyDefaults.metadataQuestPickerCouldNotSearchQuest,
+        title: FoxyMsg.metadataCreatureQuestEnderQuest,
+        errorLabel: FoxyMsg.metadataQuestPickerCouldNotSearchQuest,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyDefaults.metadataCreaturePickerId),
-          FoxyEntityPickerFilter(FoxyDefaults.metadataCreaturePickerName),
+          FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerId,
+            header: FoxyMsg.metadataCreaturePickerId,
             width: 120,
             text: (BriefQuestTemplateEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyDefaults.metadataCreaturePickerName,
+            header: FoxyMsg.metadataCreaturePickerName,
             text: (BriefQuestTemplateEntity t) => t.displayTitle,
           ),
         ],

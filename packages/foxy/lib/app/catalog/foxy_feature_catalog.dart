@@ -1,3 +1,5 @@
+import 'package:foxy_i18n/foxy_i18n.dart';
+
 // Generated from FoxyListModule, detail pages, views and entity declarations.
 // Consumed by FindFoxyFeatureTool to map RouterMenu entries to their physical
 // primary tables, list filter placeholders, and detail sub-tabs.
@@ -7,7 +9,7 @@ part 'foxy_feature_catalog.g.dart';
 final class FoxyFeatureModule {
   final String primaryTable;
   final String? localeTable;
-  final List<String> filters;
+  final List<FoxyMessage> filters;
   final List<FoxyFeatureTab> tabs;
 
   const FoxyFeatureModule({
@@ -20,7 +22,7 @@ final class FoxyFeatureModule {
 
 /// Generated static metadata for one secondary tab inside a module detail page.
 final class FoxyFeatureTab {
-  final String label;
+  final FoxyMessage label;
   final String? table;
   final String? localeTable;
   final FoxyFeatureTabKind kind;

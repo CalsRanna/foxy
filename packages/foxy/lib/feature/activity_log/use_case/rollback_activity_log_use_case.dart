@@ -231,13 +231,13 @@ class RollbackActivityLogUseCase {
     final rows = activity.details?.rows ?? const <ActivityRowChange>[];
     if (rows.isEmpty) {
       return const RollbackEligibility.ineligible(
-        FoxyDefaults
+        FoxyMsg
             .metadataRollbackActivityLogUseCaseThisDevelopmentIsNotRecordedIn,
       );
     }
     if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
       return const RollbackEligibility.ineligible(
-        FoxyDefaults
+        FoxyMsg
             .metadataRollbackActivityLogUseCaseHistoricalDynamicUnrecordedSourceWorldBank,
       );
     }
@@ -248,21 +248,21 @@ class RollbackActivityLogUseCase {
           beforeKey?.isEmpty == true ||
           afterKey?.isEmpty == true) {
         return const RollbackEligibility.ineligible(
-          FoxyDefaults
+          FoxyMsg
               .metadataRollbackActivityLogUseCaseThisDynamicLacksPrimaryKeyInformation,
         );
       }
       if (beforeKey == null &&
           (row.afterRow == null || row.afterRow!.isEmpty)) {
         return const RollbackEligibility.ineligible(
-          FoxyDefaults
+          FoxyMsg
               .metadataRollbackActivityLogUseCaseTheDynamicsOfTheArticleLacked,
         );
       }
       if (beforeKey != null && afterKey == null) {
         if (row.beforeRow == null || row.beforeRow!.isEmpty) {
           return const RollbackEligibility.ineligible(
-            FoxyDefaults
+            FoxyMsg
                 .metadataRollbackActivityLogUseCaseTheHistoryDeletesTheRecordWithout,
           );
         }
@@ -272,7 +272,7 @@ class RollbackActivityLogUseCase {
           row.changes.isEmpty &&
           _equality.equals(beforeKey, afterKey)) {
         return const RollbackEligibility.ineligible(
-          FoxyDefaults
+          FoxyMsg
               .metadataRollbackActivityLogUseCaseNoRevocableFieldChangesToThis,
         );
       }
@@ -283,7 +283,7 @@ class RollbackActivityLogUseCase {
 
 final class RollbackEligibility {
   final bool canRollback;
-  final String? reason;
+  final FoxyMessage? reason;
 
   const RollbackEligibility.eligible() : canRollback = true, reason = null;
 

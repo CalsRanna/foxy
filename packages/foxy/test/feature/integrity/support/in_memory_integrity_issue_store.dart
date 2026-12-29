@@ -1,5 +1,6 @@
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/repository/integrity_issue_repository.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// In-memory [IntegrityIssueStore] for unit and widget tests.
 final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
@@ -121,7 +122,10 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
   }
 
   static bool _matches(IntegrityIssue issue, String text) {
-    return issue.rule.label.toLowerCase().contains(text) ||
+    return FoxyTexts.chinese
+            .resolve(issue.rule.label)
+            .toLowerCase()
+            .contains(text) ||
         issue.tableLabel.toLowerCase().contains(text) ||
         issue.table.toLowerCase().contains(text) ||
         issue.recordKey.toLowerCase().contains(text) ||

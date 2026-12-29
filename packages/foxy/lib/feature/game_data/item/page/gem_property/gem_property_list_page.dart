@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.gemProperty,
   entity: GemPropertyEntity,
   filters: (
-    id: FoxyDefaults.filtersBroadcastTextId,
-    enchantName: FoxyDefaults.filtersGemPropertyEnchantId,
+    id: FoxyMsg.filtersBroadcastTextId,
+    enchantName: FoxyMsg.filtersGemPropertyEnchantId,
   ),
 );
 
@@ -69,12 +69,12 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: context.t.metadata(_module.filters.id),
+        placeholder: context.t.resolve(_module.filters.id),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.enchantNameController,
-        placeholder: context.t.metadata(_module.filters.enchantName),
+        placeholder: context.t.resolve(_module.filters.enchantName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

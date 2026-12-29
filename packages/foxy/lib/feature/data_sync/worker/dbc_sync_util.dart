@@ -282,9 +282,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyTexts.metadataMessage(
-                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
-                ),
+                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
               ),
             ],
           ),
@@ -354,9 +352,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyTexts.metadataMessage(
-                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
-                ),
+                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
               ),
             ],
           ),
@@ -426,9 +422,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyTexts.metadataMessage(
-                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
-                ),
+                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
               ),
             ],
           ),
@@ -472,9 +466,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyTexts.metadataMessage(
-                  FoxyDefaults.metadataDbcSyncUtilADbcTaskIsRunning,
-                ),
+                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
               ),
             ],
           ),
@@ -573,6 +565,18 @@ class DbcSyncUtil {
           case ('control', SendPort controlPort):
             job.controlPort = controlPort;
             if (job.cancelRequested) controlPort.send('cancel');
+          case ('status', String stage, FoxyMessage text, String? fileName):
+            if (!controller.isClosed) {
+              controller.add(
+                DbcSyncStatus(
+                  operation: DbcSyncOperation.export,
+                  stage: _parseStage(stage),
+                  statusText: text,
+                  message: FoxyTexts.chinese.resolve(text),
+                  fileName: fileName,
+                ),
+              );
+            }
           case ('status', String stage, String text, String? fileName):
             if (!controller.isClosed) {
               controller.add(
@@ -703,10 +707,8 @@ class DbcSyncUtil {
               errors: [
                 DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  failure: FoxyTexts.metadataMessage(
-                    FoxyDefaults
-                        .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
-                  ),
+                  failure: FoxyMsg
+                      .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
                 ),
               ],
             ),
@@ -912,10 +914,8 @@ class DbcSyncUtil {
               errors: [
                 DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  failure: FoxyTexts.metadataMessage(
-                    FoxyDefaults
-                        .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
-                  ),
+                  failure: FoxyMsg
+                      .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
                 ),
               ],
             ),
@@ -982,9 +982,7 @@ class DbcSyncUtil {
           : _parseStage(record['stage']?.toString() ?? ''),
       failure: switch (message) {
         FoxyMessage failure => failure,
-        null => FoxyTexts.metadataMessage(
-          FoxyDefaults.metadataDbcSyncUtilUnknownWriterError,
-        ),
+        null => FoxyMsg.metadataDbcSyncUtilUnknownWriterError,
         _ => FoxyTexts.msg.errors.detail(message.toString()),
       },
     );

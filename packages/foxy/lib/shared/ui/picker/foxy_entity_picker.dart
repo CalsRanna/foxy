@@ -34,7 +34,7 @@ class FoxyEntityPicker<T> extends StatefulWidget {
 /// for plain columns or [cell] for custom-styled ones (e.g. colored);
 /// provide exactly one of the two.
 class FoxyEntityPickerColumn<T> {
-  final String header;
+  final FoxyMessage header;
   final String Function(T)? text;
   final Widget Function(T)? cell;
   final double? width;
@@ -53,8 +53,8 @@ class FoxyEntityPickerColumn<T> {
 /// no mutable state, so one instance can be shared by multiple
 /// [FoxyEntityPicker]s.
 class FoxyEntityPickerDelegate<T> {
-  final String title;
-  final String errorLabel;
+  final FoxyMessage title;
+  final FoxyMessage errorLabel;
 
   /// Disable when the first filter searches a different key than [idOf].
   final bool prefillId;
@@ -63,7 +63,7 @@ class FoxyEntityPickerDelegate<T> {
   final int Function(T) idOf;
   final Future<List<T>> Function(int page, FoxyEntityPickerValues values) fetch;
   final Future<int> Function(FoxyEntityPickerValues values) count;
-  final String? emptyText;
+  final FoxyMessage? emptyText;
 
   const FoxyEntityPickerDelegate({
     required this.title,
@@ -87,7 +87,7 @@ class FoxyEntityPickerDelegate<T> {
 /// declares an integer filter: [FoxyEntityPickerValues.integer] parses its
 /// text and falls back to [fallback] for empty or unparsable input.
 class FoxyEntityPickerFilter {
-  final String placeholder;
+  final FoxyMessage placeholder;
   final bool _isInteger;
   final int fallback;
 
@@ -173,7 +173,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   @override
   Widget build(BuildContext context) {
     return FoxyDialog(
-      title: widget.formTitle ?? context.t.metadata(widget.delegate.title),
+      title: widget.formTitle ?? context.t.resolve(widget.delegate.title),
       scrollable: false,
       actions: [
         if (_total > 0) ...[
@@ -240,7 +240,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
             (entry) => FoxyDialog.filterInput(
               controller: entry.$2,
               autofocus: entry.$1 == 0,
-              placeholder: context.t.metadata(
+              placeholder: context.t.resolve(
                 widget.delegate.filters[entry.$1].placeholder,
               ),
               onSubmitted: _doSearch,
@@ -260,7 +260,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       rows: _items,
       emptyText: widget.delegate.emptyText == null
           ? context.t.common.noData
-          : context.t.metadata(widget.delegate.emptyText!),
+          : context.t.resolve(widget.delegate.emptyText!),
       keyOf: widget.delegate.idOf,
       selectedKey: _userSelected ? _selectedId : null,
       onRowTap: (item) {
@@ -277,13 +277,13 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         for (int i = 0; i < columns.length; i++)
           if (columns[i].width != null)
             FoxyTableColumn<T>.fixed(
-              label: context.t.metadata(columns[i].header),
+              label: context.t.resolve(columns[i].header),
               width: columns[i].width!,
               cell: (context, item) => _columnCell(columns[i], item),
             )
           else
             FoxyTableColumn<T>.flex(
-              label: context.t.metadata(columns[i].header),
+              label: context.t.resolve(columns[i].header),
               cell: (context, item) => _columnCell(columns[i], item),
             ),
       ],
@@ -357,7 +357,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       });
       DialogUtil.instance.errorMessage(
         FoxyTexts.msg.shared.entityPicker.searchError(
-          label: FoxyTexts.metadataMessage(widget.delegate.errorLabel),
+          label: widget.delegate.errorLabel,
           reason: FoxyExceptions.describe(e),
         ),
       );

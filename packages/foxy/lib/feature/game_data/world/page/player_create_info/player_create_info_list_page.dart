@@ -18,8 +18,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.playerCreateInfo,
   entity: PlayerCreateInfoEntity,
   filters: (
-    race: FoxyDefaults.filtersPlayerCreateInfoRace,
-    class_: FoxyDefaults.filtersPlayerCreateInfoLabelClass,
+    race: FoxyMsg.filtersPlayerCreateInfoRace,
+    class_: FoxyMsg.filtersPlayerCreateInfoLabelClass,
   ),
 );
 
@@ -68,12 +68,12 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.raceController,
-        placeholder: context.t.metadata(_module.filters.race),
+        placeholder: context.t.resolve(_module.filters.race),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.classController,
-        placeholder: context.t.metadata(_module.filters.class_),
+        placeholder: context.t.resolve(_module.filters.class_),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

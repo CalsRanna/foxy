@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -34,7 +35,10 @@ void main() {
         final FoxyLocaleEditorDelegate delegate = composite
             ? CompositeKeyLocaleEditorDelegate(
                 fields: ['locale', 'name'],
-                fieldLabels: ['语言', '名称'],
+                fieldLabels: [
+                  FoxyMessage.literal('语言'),
+                  FoxyMessage.literal('名称'),
+                ],
                 onLoad: (key) async {
                   loads++;
                   return [];
@@ -43,7 +47,10 @@ void main() {
               )
             : DatabaseLocaleEditorDelegate(
                 fields: ['locale', 'name'],
-                fieldLabels: ['语言', '名称'],
+                fieldLabels: [
+                  FoxyMessage.literal('语言'),
+                  FoxyMessage.literal('名称'),
+                ],
                 onLoad: (entry) async {
                   loads++;
                   return [];
@@ -87,7 +94,7 @@ void main() {
   ) async {
     final delegate = DatabaseLocaleEditorDelegate(
       fields: ['locale', 'name'],
-      fieldLabels: ['语言', '名称'],
+      fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
       onLoad: (entry) async => [
         DatabaseLocaleRow.persisted({'locale': 'zhCN', 'name': '测试'}),
       ],
@@ -132,7 +139,7 @@ void main() {
       DatabaseLocaleChanges? saved;
       final delegate = DatabaseLocaleEditorDelegate(
         fields: ['locale', 'name'],
-        fieldLabels: ['语言', '名称'],
+        fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
         onLoad: (entry) async => [
           DatabaseLocaleRow.persisted({'locale': 'zhCN', 'name': '测试'}),
         ],
@@ -168,7 +175,7 @@ void main() {
       DatabaseLocaleChanges? saved;
       final delegate = DatabaseLocaleEditorDelegate(
         fields: ['locale', 'name'],
-        fieldLabels: ['语言', '名称'],
+        fieldLabels: [FoxyMessage.literal('语言'), FoxyMessage.literal('名称')],
         onLoad: (entry) async => [
           DatabaseLocaleRow.persisted({'locale': 'zhCN', 'name': '测试'}),
         ],

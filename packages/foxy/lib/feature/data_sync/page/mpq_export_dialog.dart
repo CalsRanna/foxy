@@ -192,7 +192,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                 !selection.allVisibleSelected,
                 query: _query.value,
               ),
-              child: Text(context.t.metadata(selection.toggleLabel)),
+              child: Text(context.t.resolve(selection.toggleLabel)),
             ),
             Expanded(
               child: Text(
@@ -286,8 +286,16 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                         items: selection.visible,
                         totalCount: allItems.length,
                         emptyText: _query.value.isEmpty
-                            ? context.t.sync.mpqExportDialog.noTablesToExport
-                            : context.t.sync.mpqExportDialog.noMatchingTables,
+                            ? FoxyTexts
+                                  .msg
+                                  .sync
+                                  .mpqExportDialog
+                                  .noTablesToExport
+                            : FoxyTexts
+                                  .msg
+                                  .sync
+                                  .mpqExportDialog
+                                  .noMatchingTables,
                         onToggle: (item) =>
                             _vm.setItemSelected(item.tableName, !item.selected),
                       ),

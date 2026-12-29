@@ -153,14 +153,14 @@ void main() {
           ReferenceEdge(
             sourceTable: 'quest_template',
             sourceColumn: 'RewardItem1',
-            fieldLabel: '奖励物品 1',
+            fieldLabel: FoxyMessage.literal('奖励物品 1'),
             targetTable: 'item_template',
             targetColumn: 'entry',
           ),
           ReferenceEdge(
             sourceTable: 'quest_template',
             sourceColumn: 'RewardItem2',
-            fieldLabel: '奖励物品 2',
+            fieldLabel: FoxyMessage.literal('奖励物品 2'),
             targetTable: 'item_template',
             targetColumn: 'entry',
             matchMode: ReferenceMatchMode.signed,
@@ -168,7 +168,7 @@ void main() {
           ReferenceEdge(
             sourceTable: 'quest_template',
             sourceColumn: 'RequiredNpcOrGo1',
-            fieldLabel: '需求游戏对象',
+            fieldLabel: FoxyMessage.literal('需求游戏对象'),
             targetTable: 'gameobject_template',
             targetColumn: 'entry',
             conditions: [
@@ -217,7 +217,7 @@ void main() {
                 label: FoxyMsg.metadataLootFieldSemanticsDirectDropReference0,
                 when: [ColumnSemanticCondition.equals('Reference', 0)],
                 semantics: ColumnSemantics.reference(
-                  label: FoxyMessage.literal('物品'),
+                  label: FoxyMsg.metadataCreatureQuestItemItemId,
                   reference: ColumnReference(
                     table: 'item_template',
                     column: 'entry',

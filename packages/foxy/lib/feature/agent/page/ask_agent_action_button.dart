@@ -54,7 +54,7 @@ class _AskAgentActionButtonState extends State<AskAgentActionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final label = context.t.metadata(FoxyShortcut.askAgent.label);
+    final label = context.t.resolve(FoxyShortcut.askAgent.label);
     return FoxyIconButton.outline(
       icon: HugeIcons.strokeRoundedAiSparkles,
       size: FoxyIconButtonSize.sm,

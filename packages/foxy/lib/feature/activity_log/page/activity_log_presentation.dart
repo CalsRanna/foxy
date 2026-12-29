@@ -51,10 +51,10 @@ final class ActivityFlagDiffItem {
 /// Shared visual tokens, semantic formatters, and diff helpers for dashboard
 /// activity logs.
 abstract final class ActivityLogPresentation {
-  static const _fallbackFieldLabels = <String, Map<String, String>>{
+  static const _fallbackFieldLabels = <String, Map<String, FoxyMessage>>{
     'creature_template': {
-      'minlevel': FoxyDefaults.metadataActivityLogPresentationMinLevel,
-      'maxlevel': FoxyDefaults.metadataActivityLogPresentationMaxLevel,
+      'minlevel': FoxyMsg.metadataActivityLogPresentationMinLevel,
+      'maxlevel': FoxyMsg.metadataActivityLogPresentationMaxLevel,
     },
   };
 
@@ -262,7 +262,7 @@ abstract final class ActivityLogPresentation {
   static String fieldLabel(String table, String column, {FoxyTexts? texts}) {
     final bareTable = _stripSchema(table);
     final fallback = _fallbackFieldLabels[bareTable]?[column];
-    if (fallback != null) return fallback;
+    if (fallback != null) return (texts ?? FoxyTexts.chinese).resolve(fallback);
     final label = columnSemantics(table, column)?.label;
     if (label == null) return column;
     return (texts ?? FoxyTexts.chinese).resolve(label);

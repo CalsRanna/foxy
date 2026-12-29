@@ -7,84 +7,84 @@ class DbcLocale {
   static const enUS = DbcLocale(
     index: 0,
     code: 'enUS',
-    label: FoxyDefaults.metadataDbcLocaleEnUS,
+    label: FoxyMsg.metadataDbcLocaleEnUS,
   );
   static const koKR = DbcLocale(
     index: 1,
     code: 'koKR',
-    label: FoxyDefaults.metadataDbcLocaleKoKR,
+    label: FoxyMsg.metadataDbcLocaleKoKR,
   );
   static const frFR = DbcLocale(
     index: 2,
     code: 'frFR',
-    label: FoxyDefaults.metadataDbcLocaleFrFR,
+    label: FoxyMsg.metadataDbcLocaleFrFR,
   );
 
   static const deDE = DbcLocale(
     index: 3,
     code: 'deDE',
-    label: FoxyDefaults.metadataDbcLocaleDeDE,
+    label: FoxyMsg.metadataDbcLocaleDeDE,
   );
 
   static const zhCN = DbcLocale(
     index: 4,
     code: 'zhCN',
-    label: FoxyDefaults.metadataDbcLocaleZhCN,
+    label: FoxyMsg.metadataDbcLocaleZhCN,
   );
   static const zhTW = DbcLocale(
     index: 5,
     code: 'zhTW',
-    label: FoxyDefaults.metadataDbcLocaleZhTW,
+    label: FoxyMsg.metadataDbcLocaleZhTW,
   );
   static const esES = DbcLocale(
     index: 6,
     code: 'esES',
-    label: FoxyDefaults.metadataDbcLocaleEsES,
+    label: FoxyMsg.metadataDbcLocaleEsES,
   );
   static const esMX = DbcLocale(
     index: 7,
     code: 'esMX',
-    label: FoxyDefaults.metadataDbcLocaleEsMX,
+    label: FoxyMsg.metadataDbcLocaleEsMX,
   );
   static const ruRU = DbcLocale(
     index: 8,
     code: 'ruRU',
-    label: FoxyDefaults.metadataDbcLocaleRuRU,
+    label: FoxyMsg.metadataDbcLocaleRuRU,
   );
   static const jaJP = DbcLocale(
     index: 9,
     code: 'jaJP',
-    label: FoxyDefaults.metadataDbcLocaleJaJP,
+    label: FoxyMsg.metadataDbcLocaleJaJP,
   );
   static const ptPT = DbcLocale(
     index: 10,
     code: 'ptPT',
-    label: FoxyDefaults.metadataDbcLocalePtPT,
+    label: FoxyMsg.metadataDbcLocalePtPT,
   );
   static const ptBR = DbcLocale(
     index: 11,
     code: 'ptBR',
-    label: FoxyDefaults.metadataDbcLocalePtBR,
+    label: FoxyMsg.metadataDbcLocalePtBR,
   );
   static const itIT = DbcLocale(
     index: 12,
     code: 'itIT',
-    label: FoxyDefaults.metadataDbcLocaleItIT,
+    label: FoxyMsg.metadataDbcLocaleItIT,
   );
   static const unk1 = DbcLocale(
     index: 13,
     code: 'unk1',
-    label: FoxyDefaults.metadataDbcLocaleUnk1,
+    label: FoxyMsg.metadataDbcLocaleUnk1,
   );
   static const unk2 = DbcLocale(
     index: 14,
     code: 'unk2',
-    label: FoxyDefaults.metadataDbcLocaleUnk2,
+    label: FoxyMsg.metadataDbcLocaleUnk2,
   );
   static const unk3 = DbcLocale(
     index: 15,
     code: 'unk3',
-    label: FoxyDefaults.metadataDbcLocaleUnk3,
+    label: FoxyMsg.metadataDbcLocaleUnk3,
   );
 
   /// Fixed 16 language slots; the order is immutable.
@@ -108,7 +108,7 @@ class DbcLocale {
   ];
   final int index;
   final String code;
-  final String label;
+  final FoxyMessage label;
 
   const DbcLocale({
     required this.index,
@@ -132,14 +132,14 @@ class DbcLocaleFieldDefinition {
   final String columnPrefix;
 
   /// Business display name, used as the dialog's second-column header.
-  final String label;
+  final FoxyMessage label;
 
   /// Creates and validates the field definition: ensures all 16 string
   /// language columns exist in the Schema.
   factory DbcLocaleFieldDefinition({
     required String tableName,
     required String columnPrefix,
-    required String label,
+    required FoxyMessage label,
     bool multiline = false,
   }) {
     final definition = DbcDefinitions.byTable[tableName];

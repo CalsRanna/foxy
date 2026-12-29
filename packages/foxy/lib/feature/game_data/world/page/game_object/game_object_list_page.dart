@@ -23,8 +23,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameObject,
   entity: GameObjectEntity,
   filters: (
-    guid: FoxyDefaults.filtersSharedGuid,
-    templateName: FoxyDefaults.filtersCreatureName,
+    guid: FoxyMsg.filtersSharedGuid,
+    templateName: FoxyMsg.filtersCreatureName,
   ),
 );
 
@@ -91,12 +91,12 @@ class _GameObjectListViewState extends State<GameObjectListView>
     return [
       FoxyIntFilterInput(
         controller: viewModel.guidController,
-        placeholder: context.t.metadata(_module.filters.guid),
+        placeholder: context.t.resolve(_module.filters.guid),
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.templateNameController,
-        placeholder: context.t.metadata(_module.filters.templateName),
+        placeholder: context.t.resolve(_module.filters.templateName),
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
