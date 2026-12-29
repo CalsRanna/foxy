@@ -6,6 +6,7 @@ import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 import 'integration_mysql.dart';
 
@@ -175,10 +176,14 @@ void main() {
         unorderedEquals(FoxyFeatureCatalog.modules.keys),
       );
       for (final feature in features) {
-        expect(feature.name, feature.menu.title, reason: feature.menu.name);
+        expect(
+          feature.name,
+          FoxyTexts.chinese.resolve(feature.menu.title),
+          reason: feature.menu.name,
+        );
         expect(
           feature.description,
-          feature.menu.description,
+          FoxyTexts.chinese.resolve(feature.menu.description),
           reason: feature.menu.name,
         );
       }
@@ -235,7 +240,10 @@ void main() {
     final quest = features.first;
     expect(quest.menu, RouterMenu.questTemplate);
     expect(quest.name, '我的任务');
-    expect(quest.description, RouterMenu.questTemplate.description);
+    expect(
+      quest.description,
+      FoxyTexts.chinese.resolve(RouterMenu.questTemplate.description),
+    );
     expect(quest.isPinned, isFalse);
     expect(quest.isFavorite, isTrue);
     final item = features.singleWhere((f) => f.menu == RouterMenu.itemTemplate);
@@ -260,8 +268,11 @@ void main() {
     final savedFeature = saved.singleWhere((f) => f.menu == menu);
     expect(savedFeature.isPinned, isTrue);
     expect(savedFeature.isFavorite, isTrue);
-    expect(savedFeature.name, menu.title);
-    expect(savedFeature.description, menu.description);
+    expect(savedFeature.name, FoxyTexts.chinese.resolve(menu.title));
+    expect(
+      savedFeature.description,
+      FoxyTexts.chinese.resolve(menu.description),
+    );
     final row = (await _featureRows()).singleWhere(
       (row) => row['router_menu'] == menu.name,
     );

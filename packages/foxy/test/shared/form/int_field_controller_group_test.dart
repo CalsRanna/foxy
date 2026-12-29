@@ -193,7 +193,7 @@ void main() {
           group.enumController,
           group.flagController,
         ]) {
-          expect(() => child.addListener(() {}), throwsStateError);
+          expect(() => child.addListener(() {}), throwsFlutterError);
         }
       },
     );
