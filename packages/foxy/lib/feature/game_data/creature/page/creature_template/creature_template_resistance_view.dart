@@ -31,7 +31,7 @@ class _CreatureTemplateResistanceViewState
       .get<CreatureTemplateResistanceLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
@@ -75,7 +75,7 @@ class _CreatureTemplateResistanceViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.creatureID3,
+              label: context.t.modules.creatureTemplate.fields.creatureId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIDController,
                 placeholder: 'CreatureID',

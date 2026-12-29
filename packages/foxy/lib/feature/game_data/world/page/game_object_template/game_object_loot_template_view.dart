@@ -34,7 +34,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
       .get<GameObjectLootTemplateLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

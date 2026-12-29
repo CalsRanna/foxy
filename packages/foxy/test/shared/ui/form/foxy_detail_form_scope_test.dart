@@ -453,7 +453,7 @@ void main() {
         onSave: () async {
           const error = DuplicateKeyException('duplicate key');
           vm.submitting.value = true;
-          vm.errorMessage.value = FoxyExceptions.message(error);
+          vm.errorMessage.value = FoxyExceptions.describe(error);
           vm.submitting.value = false;
           throw error;
         },
@@ -636,7 +636,7 @@ void main() {
       final vm = _FakeDetailViewModel();
       addTearDown(vm.dispose);
       vm.loaded.value = false;
-      vm.errorMessage.value = '记录不存在';
+      vm.errorMessage.value = FoxyTexts.msg.errors.detail('记录不存在');
       var saves = 0;
       await pumpScaffold(
         tester,
@@ -888,7 +888,7 @@ class _FakeDetailViewModel with FieldControllerMixin {
   final loaded = signal(true);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   late final nameController = registerController(StringFieldController());
   late final countController = registerController(IntFieldController());

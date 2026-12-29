@@ -13,7 +13,7 @@ mixin _DbcFactionTemplateDetailViewModelMixin on FieldControllerMixin {
 
   final submitting = signal(false);
 
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   late final idController = registerController(IntFieldController());
   late final factionController = registerController(IntFieldController());
@@ -62,7 +62,7 @@ mixin _DbcFactionTemplateDetailViewModelMixin on FieldControllerMixin {
       persistedKey.value = key;
     } catch (error, stackTrace) {
       entity.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       LoggerUtil.instance.e(
         'Failed to load details',
         error: error,
@@ -103,7 +103,7 @@ mixin _DbcFactionTemplateDetailViewModelMixin on FieldControllerMixin {
       entity.value = candidate;
       _logActivity(action, candidate);
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

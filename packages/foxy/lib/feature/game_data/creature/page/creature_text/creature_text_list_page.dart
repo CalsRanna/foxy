@@ -38,7 +38,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
   final viewModel = GetIt.instance.get<CreatureTextListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: DbcFactionEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersItemSetNameLangZhcn,
+    name: FoxyDefaults.filtersItemSetNameLangZhCN,
   ),
 );
 
@@ -37,7 +37,7 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
   final viewModel = GetIt.instance.get<DbcFactionListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

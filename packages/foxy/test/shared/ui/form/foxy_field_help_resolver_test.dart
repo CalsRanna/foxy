@@ -9,6 +9,7 @@ import 'package:foxy/shared/ui/form/foxy_field_help_resolver.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -197,7 +198,7 @@ void main() {
         final vm = _FakeDetailViewModel();
         final loading = signal(false);
         final submitting = signal(false);
-        final errorMessage = signal<String?>(null);
+        final errorMessage = signal<FoxyMessage?>(null);
         addTearDown(() {
           vm.disposeControllers();
           loading.dispose();

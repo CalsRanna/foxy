@@ -34,7 +34,7 @@ class _GameEventSeasonalQuestRelationViewState
       .get<GameEventSeasonalQuestRelationLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

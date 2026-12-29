@@ -62,12 +62,12 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
         }
 
         if (workflowStatus == WorkflowStatus.failed) {
+          final message = _vm.failure ?? _vm.errorMessage.value;
           return DialogUtil.errorDialog(
             context,
-            _vm.failure == null
-                ? _vm.errorMessage.value ??
-                      context.t.sync.dbcImportDialog.importFailed
-                : context.t.resolve(_vm.failure!),
+            message == null
+                ? context.t.sync.dbcImportDialog.importFailed
+                : context.t.resolve(message),
           );
         }
 

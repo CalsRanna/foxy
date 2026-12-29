@@ -369,7 +369,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           }
         }
         if (_importVm.errorMessage.value case final message?) {
-          errors.add(_importVm.failure ?? FoxyTexts.msg.errors.detail(message));
+          errors.add(_importVm.failure ?? message);
         }
       }
       if (mounted && clientDir != null) {
@@ -381,7 +381,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           // The workflow exposes the failure through errorMessage.
         }
         if (_iconVm.errorMessage.value case final message?) {
-          errors.add(_iconVm.failure ?? FoxyTexts.msg.errors.detail(message));
+          errors.add(_iconVm.failure ?? message);
         }
       }
     } finally {

@@ -34,7 +34,7 @@ class SpellView extends StatelessWidget {
 
     // === Basic text (main form shows zhCN; globe button edits 16 languages) ===
     final nameInput = FoxyFormItem(
-      label: context.t.modules.spell.fields.namelangzhCN,
+      label: context.t.modules.spell.fields.nameLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
@@ -50,7 +50,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final subtextInput = FoxyFormItem(
-      label: context.t.modules.spell.fields.nameSubtextlangzhCN,
+      label: context.t.modules.spell.fields.nameSubtextLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
@@ -67,7 +67,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final descriptionInput = FoxyFormItem(
-      label: context.t.modules.spell.fields.descriptionlangzhCN,
+      label: context.t.modules.spell.fields.descriptionLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
@@ -83,7 +83,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final auraDescriptionInput = FoxyFormItem(
-      label: context.t.modules.spell.fields.auraDescriptionlangzhCN,
+      label: context.t.modules.spell.fields.auraDescriptionLangZhCN,
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;

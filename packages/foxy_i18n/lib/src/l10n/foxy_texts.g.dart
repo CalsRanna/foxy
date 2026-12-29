@@ -10041,8 +10041,8 @@ enum _Id {
   feedbackTitleRequired("feedback.titleRequired"),
   feedbackUnknownSystem("feedback.unknownSystem"),
   feedbackUnknownVersion("feedback.unknownVersion"),
-  filtersAchievementTitleLangZhcn("filters.achievement.titleLangZhcn"),
-  filtersAreaTableAreanameLangZhcn("filters.areaTable.areanameLangZhcn"),
+  filtersAchievementTitleLangZhCN("filters.achievement.titleLangZhCN"),
+  filtersAreaTableAreanameLangZhCN("filters.areaTable.areanameLangZhCN"),
   filtersAreaTriggerMap("filters.areaTrigger.map"),
   filtersBroadcastTextId("filters.broadcastText.id"),
   filtersBroadcastTextMaletextFemaletext(
@@ -10060,20 +10060,20 @@ enum _Id {
   filtersCreatureTextCreatureidName("filters.creatureText.creatureidName"),
   filtersCreatureTextText("filters.creatureText.text"),
   filtersCurrencyTypeItemid("filters.currencyType.itemid"),
-  filtersDbcFactionTemplateNameLangZhcn(
-    "filters.dbcFactionTemplate.nameLangZhcn",
+  filtersDbcFactionTemplateNameLangZhCN(
+    "filters.dbcFactionTemplate.nameLangZhCN",
   ),
   filtersDisableCommentParams0Params1("filters.disable.commentParams0Params1"),
   filtersDisableSourcetype("filters.disable.sourcetype"),
   filtersDungeonAccessTemplateId("filters.dungeonAccessTemplate.id"),
   filtersDungeonAccessTemplateMapId("filters.dungeonAccessTemplate.mapId"),
   filtersEmoteTextName("filters.emoteText.name"),
-  filtersFishingLootTemplateAreanameLangZhcn(
-    "filters.fishingLootTemplate.areanameLangZhcn",
+  filtersFishingLootTemplateAreanameLangZhCN(
+    "filters.fishingLootTemplate.areanameLangZhCN",
   ),
   filtersGameEventEvententry("filters.gameEvent.evententry"),
   filtersGameEventHoliday("filters.gameEvent.holiday"),
-  filtersGameTeleMapMapnameLangZhcn("filters.gameTele.mapMapnameLangZhcn"),
+  filtersGameTeleMapMapnameLangZhCN("filters.gameTele.mapMapnameLangZhCN"),
   filtersGemPropertyEnchantId("filters.gemProperty.enchantId"),
   filtersGlyphPropertySpellid("filters.glyphProperty.spellid"),
   filtersGossipMenuMenuid("filters.gossipMenu.menuid"),
@@ -10088,15 +10088,15 @@ enum _Id {
   ),
   filtersItemEnchantmentTemplateEnch("filters.itemEnchantmentTemplate.ench"),
   filtersItemExtendedCostName("filters.itemExtendedCost.name"),
-  filtersItemRandomPropertiesNameLangZhcnName(
-    "filters.itemRandomProperties.nameLangZhcnName",
+  filtersItemRandomPropertiesNameLangZhCNName(
+    "filters.itemRandomProperties.nameLangZhCNName",
   ),
-  filtersItemRandomSuffixNameLangZhcnInternalname(
-    "filters.itemRandomSuffix.nameLangZhcnInternalname",
+  filtersItemRandomSuffixNameLangZhCNInternalname(
+    "filters.itemRandomSuffix.nameLangZhCNInternalname",
   ),
-  filtersItemSetNameLangZhcn("filters.itemSet.nameLangZhcn"),
-  filtersMailLootTemplateSubjectLangZhcn(
-    "filters.mailLootTemplate.subjectLangZhcn",
+  filtersItemSetNameLangZhCN("filters.itemSet.nameLangZhCN"),
+  filtersMailLootTemplateSubjectLangZhCN(
+    "filters.mailLootTemplate.subjectLangZhCN",
   ),
   filtersNpcVendorEntryName("filters.npcVendor.entryName"),
   filtersNpcVendorExtendedcost("filters.npcVendor.extendedcost"),
@@ -10104,12 +10104,12 @@ enum _Id {
   filtersPageTextText("filters.pageText.text"),
   filtersPlayerCreateInfoLabelClass("filters.playerCreateInfo.labelClass"),
   filtersPlayerCreateInfoRace("filters.playerCreateInfo.race"),
-  filtersQuestInfoInfonameLangZhcn("filters.questInfo.infonameLangZhcn"),
-  filtersQuestSortSortnameLangZhcn("filters.questSort.sortnameLangZhcn"),
+  filtersQuestInfoInfonameLangZhCN("filters.questInfo.infonameLangZhCN"),
+  filtersQuestSortSortnameLangZhCN("filters.questSort.sortnameLangZhCN"),
   filtersQuestTemplateLogtitle("filters.questTemplate.logtitle"),
   filtersScalingStatValueCharlevel("filters.scalingStatValue.charlevel"),
   filtersSharedGuid("filters.shared.guid"),
-  filtersSkillLineDisplaynameLangZhcn("filters.skillLine.displaynameLangZhcn"),
+  filtersSkillLineDisplaynameLangZhCN("filters.skillLine.displaynameLangZhCN"),
   filtersSmartScriptEntryorguid("filters.smartScript.entryorguid"),
   filtersSpellGroupDescription("filters.spellGroup.description"),
   filtersSpellGroupGroupId("filters.spellGroup.groupId"),
@@ -10427,6 +10427,9 @@ enum _Id {
   ),
   integrityWhereUsedSheetWait("integrity.whereUsedSheet.wait"),
   languageCheck("language.check"),
+  languageDelete("language.delete"),
+  languageDeleteDescription("language.deleteDescription"),
+  languageDeleted("language.deleted"),
   languageDescription("language.description"),
   languageExportPack("language.exportPack"),
   languageExportTemplate("language.exportTemplate"),
@@ -10439,6 +10442,8 @@ enum _Id {
   languageMissing("language.missing"),
   languageOfficialEn("language.officialEn"),
   languageOfficialZh("language.officialZh"),
+  languagePluralForms("language.pluralForms", names: ["forms"]),
+  languagePluralFormsTitle("language.pluralFormsTitle"),
   languageReplace("language.replace"),
   languageReport("language.report", names: ["current", "invalid", "total"]),
   languageSystem("language.system"),
@@ -14180,7 +14185,6 @@ enum _Id {
   ),
   modulesAchievementFieldsType("modules.achievement.fields.type"),
   modulesAchievementFieldsUiOrder("modules.achievement.fields.uiOrder"),
-  modulesAchievementFieldsUiorder("modules.achievement.fields.uiorder"),
   modulesAchievementTitlesAddReachingConditions(
     "modules.achievement.titles.addReachingConditions",
   ),
@@ -14638,21 +14642,8 @@ enum _Id {
   modulesCreatureTemplateFieldsCreatureEntry(
     "modules.creatureTemplate.fields.creatureEntry",
   ),
-  modulesCreatureTemplateFieldsCreatureID(
-    "modules.creatureTemplate.fields.creatureID",
-  ),
-  modulesCreatureTemplateFieldsCreatureID2(
-    "modules.creatureTemplate.fields.creatureID2",
-    ref: commonFieldsEntry,
-  ),
-  modulesCreatureTemplateFieldsCreatureID3(
-    "modules.creatureTemplate.fields.creatureID3",
-  ),
   modulesCreatureTemplateFieldsCreatureId(
     "modules.creatureTemplate.fields.creatureId",
-  ),
-  modulesCreatureTemplateFieldsCreatureId2(
-    "modules.creatureTemplate.fields.creatureId2",
   ),
   modulesCreatureTemplateFieldsCreatureImmunitiesId(
     "modules.creatureTemplate.fields.creatureImmunitiesId",
@@ -14787,8 +14778,8 @@ enum _Id {
   modulesCreatureTemplateFieldsMaxStanding2(
     "modules.creatureTemplate.fields.maxStanding2",
   ),
-  modulesCreatureTemplateFieldsMaxcount(
-    "modules.creatureTemplate.fields.maxcount",
+  modulesCreatureTemplateFieldsMaxStock(
+    "modules.creatureTemplate.fields.maxStock",
   ),
   modulesCreatureTemplateFieldsMinCount(
     "modules.creatureTemplate.fields.minCount",
@@ -16464,7 +16455,7 @@ enum _Id {
   modulesItemTemplateFieldsMaxMoneyLoot(
     "modules.itemTemplate.fields.maxMoneyLoot",
   ),
-  modulesItemTemplateFieldsMaxcount("modules.itemTemplate.fields.maxcount"),
+  modulesItemTemplateFieldsMaxOwned("modules.itemTemplate.fields.maxOwned"),
   modulesItemTemplateFieldsMinCount("modules.itemTemplate.fields.minCount"),
   modulesItemTemplateFieldsMinMoneyLoot(
     "modules.itemTemplate.fields.minMoneyLoot",
@@ -17898,11 +17889,11 @@ enum _Id {
   modulesSpellFieldsAttributesExG("modules.spell.fields.attributesExG"),
   modulesSpellFieldsAttributesMask("modules.spell.fields.attributesMask"),
   modulesSpellFieldsAura("modules.spell.fields.aura"),
+  modulesSpellFieldsAuraDescriptionLangZhCN(
+    "modules.spell.fields.auraDescriptionLangZhCN",
+  ),
   modulesSpellFieldsAuraDescriptionlangFlags(
     "modules.spell.fields.auraDescriptionlangFlags",
-  ),
-  modulesSpellFieldsAuraDescriptionlangzhCN(
-    "modules.spell.fields.auraDescriptionlangzhCN",
   ),
   modulesSpellFieldsAuraInterruptFlags(
     "modules.spell.fields.auraInterruptFlags",
@@ -17929,15 +17920,15 @@ enum _Id {
   modulesSpellFieldsCooldown("modules.spell.fields.cooldown"),
   modulesSpellFieldsCumulativeAura("modules.spell.fields.cumulativeAura"),
   modulesSpellFieldsDefenseType("modules.spell.fields.defenseType"),
+  modulesSpellFieldsDescriptionLangZhCN(
+    "modules.spell.fields.descriptionLangZhCN",
+    ref: commonFieldsDescription,
+  ),
   modulesSpellFieldsDescriptionVariablesID(
     "modules.spell.fields.descriptionVariablesID",
   ),
   modulesSpellFieldsDescriptionlangFlags(
     "modules.spell.fields.descriptionlangFlags",
-  ),
-  modulesSpellFieldsDescriptionlangzhCN(
-    "modules.spell.fields.descriptionlangzhCN",
-    ref: commonFieldsDescription,
   ),
   modulesSpellFieldsDifficulty("modules.spell.fields.difficulty"),
   modulesSpellFieldsDirectBonus("modules.spell.fields.directBonus"),
@@ -17997,17 +17988,17 @@ enum _Id {
   modulesSpellFieldsMinReputation("modules.spell.fields.minReputation"),
   modulesSpellFieldsModalNextSpell("modules.spell.fields.modalNextSpell"),
   modulesSpellFieldsMultEffect("modules.spell.fields.multEffect"),
+  modulesSpellFieldsNameLangZhCN(
+    "modules.spell.fields.nameLangZhCN",
+    ref: commonFieldsName,
+  ),
+  modulesSpellFieldsNameSubtextLangZhCN(
+    "modules.spell.fields.nameSubtextLangZhCN",
+  ),
   modulesSpellFieldsNameSubtextlangFlags(
     "modules.spell.fields.nameSubtextlangFlags",
   ),
-  modulesSpellFieldsNameSubtextlangzhCN(
-    "modules.spell.fields.nameSubtextlangzhCN",
-  ),
   modulesSpellFieldsNamelangFlags("modules.spell.fields.namelangFlags"),
-  modulesSpellFieldsNamelangzhCN(
-    "modules.spell.fields.namelangzhCN",
-    ref: commonFieldsName,
-  ),
   modulesSpellFieldsPowerDisplayID("modules.spell.fields.powerDisplayID"),
   modulesSpellFieldsPowerType("modules.spell.fields.powerType"),
   modulesSpellFieldsPreventionType("modules.spell.fields.preventionType"),
@@ -20240,6 +20231,9 @@ extension type IntegrityWhereUsedSheetTerms<R>._(_Emit<R> _emit) {
 
 extension type LanguageTerms<R>._(_Emit<R> _emit) {
   R get check => _emit(_Id.languageCheck);
+  R get delete => _emit(_Id.languageDelete);
+  R get deleteDescription => _emit(_Id.languageDeleteDescription);
+  R get deleted => _emit(_Id.languageDeleted);
   R get description => _emit(_Id.languageDescription);
   R get exportPack => _emit(_Id.languageExportPack);
   R get exportTemplate => _emit(_Id.languageExportTemplate);
@@ -20252,6 +20246,8 @@ extension type LanguageTerms<R>._(_Emit<R> _emit) {
   R get missing => _emit(_Id.languageMissing);
   R get officialEn => _emit(_Id.languageOfficialEn);
   R get officialZh => _emit(_Id.languageOfficialZh);
+  R pluralForms(String forms) => _emit(_Id.languagePluralForms, [forms]);
+  R get pluralFormsTitle => _emit(_Id.languagePluralFormsTitle);
   R get replace => _emit(_Id.languageReplace);
   R report({required int current, required int invalid, required int total}) =>
       _emit(_Id.languageReport, [current, invalid, total]);
@@ -20408,7 +20404,6 @@ extension type ModulesAchievementFieldsTerms<R>._(_Emit<R> _emit) {
   R get titleLangZhCN => _emit(_Id.modulesAchievementFieldsTitleLangZhCN);
   R get type => _emit(_Id.modulesAchievementFieldsType);
   R get uiOrder => _emit(_Id.modulesAchievementFieldsUiOrder);
-  R get uiorder => _emit(_Id.modulesAchievementFieldsUiorder);
 }
 
 extension type ModulesAchievementTitlesTerms<R>._(_Emit<R> _emit) {
@@ -20822,11 +20817,7 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get creatureDisplayID =>
       _emit(_Id.modulesCreatureTemplateFieldsCreatureDisplayID);
   R get creatureEntry => _emit(_Id.modulesCreatureTemplateFieldsCreatureEntry);
-  R get creatureID => _emit(_Id.modulesCreatureTemplateFieldsCreatureID);
-  R get creatureID2 => _emit(_Id.modulesCreatureTemplateFieldsCreatureID2);
-  R get creatureID3 => _emit(_Id.modulesCreatureTemplateFieldsCreatureID3);
   R get creatureId => _emit(_Id.modulesCreatureTemplateFieldsCreatureId);
-  R get creatureId2 => _emit(_Id.modulesCreatureTemplateFieldsCreatureId2);
   R get creatureImmunitiesId =>
       _emit(_Id.modulesCreatureTemplateFieldsCreatureImmunitiesId);
   R get damageModifier =>
@@ -20890,7 +20881,7 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get maxLevel => _emit(_Id.modulesCreatureTemplateFieldsMaxLevel);
   R get maxStanding1 => _emit(_Id.modulesCreatureTemplateFieldsMaxStanding1);
   R get maxStanding2 => _emit(_Id.modulesCreatureTemplateFieldsMaxStanding2);
-  R get maxcount => _emit(_Id.modulesCreatureTemplateFieldsMaxcount);
+  R get maxStock => _emit(_Id.modulesCreatureTemplateFieldsMaxStock);
   R get minCount => _emit(_Id.modulesCreatureTemplateFieldsMinCount);
   R get minGold => _emit(_Id.modulesCreatureTemplateFieldsMinGold);
   R get minLevel => _emit(_Id.modulesCreatureTemplateFieldsMinLevel);
@@ -22255,7 +22246,7 @@ extension type ModulesItemTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get maxCount => _emit(_Id.modulesItemTemplateFieldsMaxCount);
   R get maxDurability => _emit(_Id.modulesItemTemplateFieldsMaxDurability);
   R get maxMoneyLoot => _emit(_Id.modulesItemTemplateFieldsMaxMoneyLoot);
-  R get maxcount => _emit(_Id.modulesItemTemplateFieldsMaxcount);
+  R get maxOwned => _emit(_Id.modulesItemTemplateFieldsMaxOwned);
   R get minCount => _emit(_Id.modulesItemTemplateFieldsMinCount);
   R get minMoneyLoot => _emit(_Id.modulesItemTemplateFieldsMinMoneyLoot);
   R get name => _emit(_Id.modulesItemTemplateFieldsName);
@@ -23309,10 +23300,10 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get attributesExG => _emit(_Id.modulesSpellFieldsAttributesExG);
   R get attributesMask => _emit(_Id.modulesSpellFieldsAttributesMask);
   R get aura => _emit(_Id.modulesSpellFieldsAura);
+  R get auraDescriptionLangZhCN =>
+      _emit(_Id.modulesSpellFieldsAuraDescriptionLangZhCN);
   R get auraDescriptionlangFlags =>
       _emit(_Id.modulesSpellFieldsAuraDescriptionlangFlags);
-  R get auraDescriptionlangzhCN =>
-      _emit(_Id.modulesSpellFieldsAuraDescriptionlangzhCN);
   R get auraInterruptFlags => _emit(_Id.modulesSpellFieldsAuraInterruptFlags);
   R get auraSpell => _emit(_Id.modulesSpellFieldsAuraSpell);
   R get autocast => _emit(_Id.modulesSpellFieldsAutocast);
@@ -23334,11 +23325,11 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get cooldown => _emit(_Id.modulesSpellFieldsCooldown);
   R get cumulativeAura => _emit(_Id.modulesSpellFieldsCumulativeAura);
   R get defenseType => _emit(_Id.modulesSpellFieldsDefenseType);
+  R get descriptionLangZhCN => _emit(_Id.modulesSpellFieldsDescriptionLangZhCN);
   R get descriptionVariablesID =>
       _emit(_Id.modulesSpellFieldsDescriptionVariablesID);
   R get descriptionlangFlags =>
       _emit(_Id.modulesSpellFieldsDescriptionlangFlags);
-  R get descriptionlangzhCN => _emit(_Id.modulesSpellFieldsDescriptionlangzhCN);
   R get difficulty => _emit(_Id.modulesSpellFieldsDifficulty);
   R get directBonus => _emit(_Id.modulesSpellFieldsDirectBonus);
   R get disableEffectsMask => _emit(_Id.modulesSpellFieldsDisableEffectsMask);
@@ -23389,11 +23380,11 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get minReputation => _emit(_Id.modulesSpellFieldsMinReputation);
   R get modalNextSpell => _emit(_Id.modulesSpellFieldsModalNextSpell);
   R get multEffect => _emit(_Id.modulesSpellFieldsMultEffect);
+  R get nameLangZhCN => _emit(_Id.modulesSpellFieldsNameLangZhCN);
+  R get nameSubtextLangZhCN => _emit(_Id.modulesSpellFieldsNameSubtextLangZhCN);
   R get nameSubtextlangFlags =>
       _emit(_Id.modulesSpellFieldsNameSubtextlangFlags);
-  R get nameSubtextlangzhCN => _emit(_Id.modulesSpellFieldsNameSubtextlangzhCN);
   R get namelangFlags => _emit(_Id.modulesSpellFieldsNamelangFlags);
-  R get namelangzhCN => _emit(_Id.modulesSpellFieldsNamelangzhCN);
   R get powerDisplayID => _emit(_Id.modulesSpellFieldsPowerDisplayID);
   R get powerType => _emit(_Id.modulesSpellFieldsPowerType);
   R get preventionType => _emit(_Id.modulesSpellFieldsPreventionType);
@@ -24821,8 +24812,8 @@ extension type TabsTerms<R>._(_Emit<R> _emit) {
 }
 
 const _metadata = <String, _Id>{
-  "标题（Title_lang_zhCN）": _Id.filtersAchievementTitleLangZhcn,
-  "名称（AreaName_lang_zhCN）": _Id.filtersAreaTableAreanameLangZhcn,
+  "标题（Title_lang_zhCN）": _Id.filtersAchievementTitleLangZhCN,
+  "名称（AreaName_lang_zhCN）": _Id.filtersAreaTableAreanameLangZhCN,
   "地图名称或编号（map）": _Id.filtersAreaTriggerMap,
   "编号（ID）": _Id.filtersBroadcastTextId,
   "文本（MaleText / FemaleText）": _Id.filtersBroadcastTextMaletextFemaletext,
@@ -24836,17 +24827,17 @@ const _metadata = <String, _Id>{
   "生物编号或名称（CreatureID / name）": _Id.filtersCreatureTextCreatureidName,
   "台词（Text）": _Id.filtersCreatureTextText,
   "物品名称（ItemID）": _Id.filtersCurrencyTypeItemid,
-  "阵营名称（Name_lang_zhCN）": _Id.filtersDbcFactionTemplateNameLangZhcn,
+  "阵营名称（Name_lang_zhCN）": _Id.filtersDbcFactionTemplateNameLangZhCN,
   "备注或参数（comment / params_0 / params_1）":
       _Id.filtersDisableCommentParams0Params1,
   "来源类型（sourceType）": _Id.filtersDisableSourcetype,
   "编号（id）": _Id.filtersDungeonAccessTemplateId,
   "地图名称或编号（map_id）": _Id.filtersDungeonAccessTemplateMapId,
   "名称（Name）": _Id.filtersEmoteTextName,
-  "区域名称（AreaName_lang_zhCN）": _Id.filtersFishingLootTemplateAreanameLangZhcn,
+  "区域名称（AreaName_lang_zhCN）": _Id.filtersFishingLootTemplateAreanameLangZhCN,
   "事件编号（eventEntry）": _Id.filtersGameEventEvententry,
   "节日编号（holiday）": _Id.filtersGameEventHoliday,
-  "地图名称或编号（map / MapName_lang_zhCN）": _Id.filtersGameTeleMapMapnameLangZhcn,
+  "地图名称或编号（map / MapName_lang_zhCN）": _Id.filtersGameTeleMapMapnameLangZhCN,
   "附魔名称（Enchant_ID）": _Id.filtersGemPropertyEnchantId,
   "法术名称（SpellID）": _Id.filtersGlyphPropertySpellid,
   "编号（MenuID）": _Id.filtersGossipMenuMenuid,
@@ -24860,23 +24851,23 @@ const _metadata = <String, _Id>{
       _Id.filtersItemDisplayInfoModelname0Inventoryicon0,
   "附魔编号或名称（ench）": _Id.filtersItemEnchantmentTemplateEnch,
   "物品名称（name）": _Id.filtersItemExtendedCostName,
-  "名称（Name_lang_zhCN / Name）": _Id.filtersItemRandomPropertiesNameLangZhcnName,
+  "名称（Name_lang_zhCN / Name）": _Id.filtersItemRandomPropertiesNameLangZhCNName,
   "名称（Name_lang_zhCN / InternalName）":
-      _Id.filtersItemRandomSuffixNameLangZhcnInternalname,
-  "名称（Name_lang_zhCN）": _Id.filtersItemSetNameLangZhcn,
-  "邮件主题（Subject_lang_zhCN）": _Id.filtersMailLootTemplateSubjectLangZhcn,
+      _Id.filtersItemRandomSuffixNameLangZhCNInternalname,
+  "名称（Name_lang_zhCN）": _Id.filtersItemSetNameLangZhCN,
+  "邮件主题（Subject_lang_zhCN）": _Id.filtersMailLootTemplateSubjectLangZhCN,
   "生物编号或名称（entry / name）": _Id.filtersNpcVendorEntryName,
   "购买条件 ID（ExtendedCost）": _Id.filtersNpcVendorExtendedcost,
   "物品编号或名称（item / name）": _Id.filtersNpcVendorItemName,
   "文本（Text）": _Id.filtersPageTextText,
   "职业（class）": _Id.filtersPlayerCreateInfoLabelClass,
   "种族（race）": _Id.filtersPlayerCreateInfoRace,
-  "名称（InfoName_lang_zhCN）": _Id.filtersQuestInfoInfonameLangZhcn,
-  "名称（SortName_lang_zhCN）": _Id.filtersQuestSortSortnameLangZhcn,
+  "名称（InfoName_lang_zhCN）": _Id.filtersQuestInfoInfonameLangZhCN,
+  "名称（SortName_lang_zhCN）": _Id.filtersQuestSortSortnameLangZhCN,
   "标题（LogTitle）": _Id.filtersQuestTemplateLogtitle,
   "角色等级（Charlevel）": _Id.filtersScalingStatValueCharlevel,
   "GUID（guid）": _Id.filtersSharedGuid,
-  "名称（DisplayName_lang_zhCN）": _Id.filtersSkillLineDisplaynameLangZhcn,
+  "名称（DisplayName_lang_zhCN）": _Id.filtersSkillLineDisplaynameLangZhCN,
   "实体编号（entryorguid）": _Id.filtersSmartScriptEntryorguid,
   "描述（description）": _Id.filtersSpellGroupDescription,
   "分组编号（group_id）": _Id.filtersSpellGroupGroupId,
@@ -35157,8 +35148,8 @@ const _zhData = <String, Object>{
   "feedback.titleRequired": "请先填写问题标题",
   "feedback.unknownSystem": "未知系统",
   "feedback.unknownVersion": "未知版本",
-  "filters.achievement.titleLangZhcn": "标题（Title_lang_zhCN）",
-  "filters.areaTable.areanameLangZhcn": "名称（AreaName_lang_zhCN）",
+  "filters.achievement.titleLangZhCN": "标题（Title_lang_zhCN）",
+  "filters.areaTable.areanameLangZhCN": "名称（AreaName_lang_zhCN）",
   "filters.areaTrigger.map": "地图名称或编号（map）",
   "filters.broadcastText.id": "编号（ID）",
   "filters.broadcastText.maletextFemaletext": "文本（MaleText / FemaleText）",
@@ -35172,17 +35163,17 @@ const _zhData = <String, Object>{
   "filters.creatureText.creatureidName": "生物编号或名称（CreatureID / name）",
   "filters.creatureText.text": "台词（Text）",
   "filters.currencyType.itemid": "物品名称（ItemID）",
-  "filters.dbcFactionTemplate.nameLangZhcn": "阵营名称（Name_lang_zhCN）",
+  "filters.dbcFactionTemplate.nameLangZhCN": "阵营名称（Name_lang_zhCN）",
   "filters.disable.commentParams0Params1":
       "备注或参数（comment / params_0 / params_1）",
   "filters.disable.sourcetype": "来源类型（sourceType）",
   "filters.dungeonAccessTemplate.id": "编号（id）",
   "filters.dungeonAccessTemplate.mapId": "地图名称或编号（map_id）",
   "filters.emoteText.name": "名称（Name）",
-  "filters.fishingLootTemplate.areanameLangZhcn": "区域名称（AreaName_lang_zhCN）",
+  "filters.fishingLootTemplate.areanameLangZhCN": "区域名称（AreaName_lang_zhCN）",
   "filters.gameEvent.evententry": "事件编号（eventEntry）",
   "filters.gameEvent.holiday": "节日编号（holiday）",
-  "filters.gameTele.mapMapnameLangZhcn": "地图名称或编号（map / MapName_lang_zhCN）",
+  "filters.gameTele.mapMapnameLangZhCN": "地图名称或编号（map / MapName_lang_zhCN）",
   "filters.gemProperty.enchantId": "附魔名称（Enchant_ID）",
   "filters.glyphProperty.spellid": "法术名称（SpellID）",
   "filters.gossipMenu.menuid": "编号（MenuID）",
@@ -35196,23 +35187,23 @@ const _zhData = <String, Object>{
       "模型或图标（ModelName0 / InventoryIcon0）",
   "filters.itemEnchantmentTemplate.ench": "附魔编号或名称（ench）",
   "filters.itemExtendedCost.name": "物品名称（name）",
-  "filters.itemRandomProperties.nameLangZhcnName": "名称（Name_lang_zhCN / Name）",
-  "filters.itemRandomSuffix.nameLangZhcnInternalname":
+  "filters.itemRandomProperties.nameLangZhCNName": "名称（Name_lang_zhCN / Name）",
+  "filters.itemRandomSuffix.nameLangZhCNInternalname":
       "名称（Name_lang_zhCN / InternalName）",
-  "filters.itemSet.nameLangZhcn": "名称（Name_lang_zhCN）",
-  "filters.mailLootTemplate.subjectLangZhcn": "邮件主题（Subject_lang_zhCN）",
+  "filters.itemSet.nameLangZhCN": "名称（Name_lang_zhCN）",
+  "filters.mailLootTemplate.subjectLangZhCN": "邮件主题（Subject_lang_zhCN）",
   "filters.npcVendor.entryName": "生物编号或名称（entry / name）",
   "filters.npcVendor.extendedcost": "购买条件 ID（ExtendedCost）",
   "filters.npcVendor.itemName": "物品编号或名称（item / name）",
   "filters.pageText.text": "文本（Text）",
   "filters.playerCreateInfo.labelClass": "职业（class）",
   "filters.playerCreateInfo.race": "种族（race）",
-  "filters.questInfo.infonameLangZhcn": "名称（InfoName_lang_zhCN）",
-  "filters.questSort.sortnameLangZhcn": "名称（SortName_lang_zhCN）",
+  "filters.questInfo.infonameLangZhCN": "名称（InfoName_lang_zhCN）",
+  "filters.questSort.sortnameLangZhCN": "名称（SortName_lang_zhCN）",
   "filters.questTemplate.logtitle": "标题（LogTitle）",
   "filters.scalingStatValue.charlevel": "角色等级（Charlevel）",
   "filters.shared.guid": "GUID（guid）",
-  "filters.skillLine.displaynameLangZhcn": "名称（DisplayName_lang_zhCN）",
+  "filters.skillLine.displaynameLangZhCN": "名称（DisplayName_lang_zhCN）",
   "filters.smartScript.entryorguid": "实体编号（entryorguid）",
   "filters.spellGroup.description": "描述（description）",
   "filters.spellGroup.groupId": "分组编号（group_id）",
@@ -35361,6 +35352,9 @@ const _zhData = <String, Object>{
       "已扫描 {completedTables}/{totalTables} 张表{currentTableLabel}",
   "integrity.whereUsedSheet.wait": " 等",
   "language.check": "选择并校验",
+  "language.delete": "删除译本",
+  "language.deleteDescription": "删除后需要重新导入才能继续使用此译本。",
+  "language.deleted": "语言包已删除",
   "language.description": "选择译本或管理社区语言包，切换后立即生效。",
   "language.exportPack": "导出当前译本",
   "language.exportTemplate": "导出翻译模板",
@@ -35373,6 +35367,8 @@ const _zhData = <String, Object>{
   "language.missing": "缺少翻译",
   "language.officialEn": "English",
   "language.officialZh": "简体中文",
+  "language.pluralForms": "此语言的复数规则不会使用 {forms} 分支，请删除它们或改用其他语言。",
+  "language.pluralFormsTitle": "复数规则",
   "language.replace": "同名译本已安装，继续将更新此译本。",
   "language.report": "已翻译 {current}/{total} 条，{invalid} 项无效",
   "language.system": "跟随系统",
@@ -37633,7 +37629,6 @@ const _zhData = <String, Object>{
   "modules.achievement.fields.titleLangZhCN": "标题",
   "modules.achievement.fields.type": "条件类型",
   "modules.achievement.fields.uiOrder": "排序",
-  "modules.achievement.fields.uiorder": "排序",
   "modules.achievement.titles.addReachingConditions": "新增达成条件",
   "modules.achievement.titles.editCondition": "编辑达成条件",
   "modules.achievement.titles.incentiveLocalizationOfText": "奖励文本本地化",
@@ -37884,10 +37879,7 @@ const _zhData = <String, Object>{
   "modules.creatureTemplate.fields.comment": "备注",
   "modules.creatureTemplate.fields.creatureDisplayID": "显示模型",
   "modules.creatureTemplate.fields.creatureEntry": "生物ID",
-  "modules.creatureTemplate.fields.creatureID": "生物 ID",
-  "modules.creatureTemplate.fields.creatureID3": "生物ID",
-  "modules.creatureTemplate.fields.creatureId": "生物编号",
-  "modules.creatureTemplate.fields.creatureId2": "生物 ID",
+  "modules.creatureTemplate.fields.creatureId": "生物 ID",
   "modules.creatureTemplate.fields.creatureImmunitiesId": "生物免疫配置",
   "modules.creatureTemplate.fields.damageModifier": "伤害倍率",
   "modules.creatureTemplate.fields.damageSchool": "近战伤害学派",
@@ -37941,7 +37933,7 @@ const _zhData = <String, Object>{
   "modules.creatureTemplate.fields.maxLevel": "最高等级",
   "modules.creatureTemplate.fields.maxStanding1": "最高声望 1",
   "modules.creatureTemplate.fields.maxStanding2": "最高声望 2",
-  "modules.creatureTemplate.fields.maxcount": "库存上限",
+  "modules.creatureTemplate.fields.maxStock": "库存上限",
   "modules.creatureTemplate.fields.minCount": "最小数量",
   "modules.creatureTemplate.fields.minGold": "最小金钱掉落",
   "modules.creatureTemplate.fields.minLevel": "最低等级",
@@ -38726,7 +38718,7 @@ const _zhData = <String, Object>{
   "modules.itemTemplate.fields.maxCount": "最大数量",
   "modules.itemTemplate.fields.maxDurability": "最大耐久",
   "modules.itemTemplate.fields.maxMoneyLoot": "最大金钱",
-  "modules.itemTemplate.fields.maxcount": "持有上限",
+  "modules.itemTemplate.fields.maxOwned": "持有上限",
   "modules.itemTemplate.fields.minCount": "最小数量",
   "modules.itemTemplate.fields.minMoneyLoot": "最小金钱",
   "modules.itemTemplate.fields.natureres": "自然抗性",
@@ -39321,8 +39313,8 @@ const _zhData = <String, Object>{
   "modules.spell.fields.attributesExG": "属性ExG",
   "modules.spell.fields.attributesMask": "触发属性掩码",
   "modules.spell.fields.aura": "光环",
+  "modules.spell.fields.auraDescriptionLangZhCN": "光环描述",
   "modules.spell.fields.auraDescriptionlangFlags": "光环描述语言",
-  "modules.spell.fields.auraDescriptionlangzhCN": "光环描述",
   "modules.spell.fields.auraInterruptFlags": "光环打断标志",
   "modules.spell.fields.auraSpell": "光环",
   "modules.spell.fields.autocast": "自动施放",
@@ -39386,8 +39378,8 @@ const _zhData = <String, Object>{
   "modules.spell.fields.minReputation": "最低声望等级",
   "modules.spell.fields.modalNextSpell": "后续关联法术",
   "modules.spell.fields.multEffect": "效果加成倍率",
+  "modules.spell.fields.nameSubtextLangZhCN": "子名称",
   "modules.spell.fields.nameSubtextlangFlags": "子名称语言",
-  "modules.spell.fields.nameSubtextlangzhCN": "子名称",
   "modules.spell.fields.namelangFlags": "名称语言标志",
   "modules.spell.fields.powerDisplayID": "资源显示",
   "modules.spell.fields.powerType": "资源类型",
@@ -40152,6 +40144,9 @@ const _zhData = <String, Object>{
 };
 const _enData = <String, Object>{
   "language.check": "Open and validate",
+  "language.delete": "Delete pack",
+  "language.deleteDescription": "You have to import the pack again to use it.",
+  "language.deleted": "Language pack deleted",
   "language.description": "Select a translation or manage community packs. Changes apply immediately.",
   "language.exportPack": "Export current pack",
   "language.exportTemplate": "Export template",
@@ -40165,6 +40160,8 @@ const _enData = <String, Object>{
   "language.missing": "Missing translations",
   "language.officialEn": "English",
   "language.officialZh": "简体中文",
+  "language.pluralForms": "This language never selects the {forms} plural forms. Remove them or use another language.",
+  "language.pluralFormsTitle": "Plural rules",
   "language.replace":
       "A pack with this ID is already installed. Continuing will update it.",
   "language.report": "{current} of {total} translated, {invalid} invalid",
@@ -42758,9 +42755,18 @@ const _enData = <String, Object>{
   "sync.mpqExportWorkflow.exportError": "Export failed. {reason}",
   "sync.mpqExportWorkflow.prepare":
       "Could not read DBC table statistics. {reason}",
-  "sync.skipped.emptyTables": ", skipped {count} empty tables",
-  "sync.skipped.files": ", skipped {count}",
-  "sync.skipped.existing": ", skipped {count} existing files",
+  "sync.skipped.emptyTables": {
+    "one": ", skipped {count} empty table",
+    "other": ", skipped {count} empty tables",
+  },
+  "sync.skipped.files": {
+    "one": ", skipped {count} file",
+    "other": ", skipped {count} files",
+  },
+  "sync.skipped.existing": {
+    "one": ", skipped {count} existing icon",
+    "other": ", skipped {count} existing icons",
+  },
   "common.add": "Add",
   "common.basicInfo": "Basic info",
   "common.cancel": "Cancel",
@@ -42791,7 +42797,7 @@ const _enData = <String, Object>{
   "common.pagination.forward": "Jump ahead",
   "common.pagination.jump": "Go to page",
   "common.pagination.next": "Next page",
-  "common.pagination.page": "",
+  "common.pagination.page": "Page",
   "common.pagination.previous": "Previous page",
   "common.preparing": "Preparing",
   "common.reset": "Reset",
@@ -47839,8 +47845,8 @@ const _enData = <String, Object>{
   "tabs.trainer": "Trainer",
   "tabs.vendor": "Vendor",
   "tabs.waypoints": "Waypoints",
-  "filters.achievement.titleLangZhcn": "Title (Title_lang_zhCN)",
-  "filters.areaTable.areanameLangZhcn": "Name (AreaName_lang_zhCN)",
+  "filters.achievement.titleLangZhCN": "Title (Title_lang_zhCN)",
+  "filters.areaTable.areanameLangZhCN": "Name (AreaName_lang_zhCN)",
   "filters.areaTrigger.map": "Map name or ID (map)",
   "filters.broadcastText.id": "ID",
   "filters.broadcastText.maletextFemaletext": "Text (MaleText / FemaleText)",
@@ -47856,18 +47862,18 @@ const _enData = <String, Object>{
       "Creature ID or name (CreatureID / name)",
   "filters.creatureText.text": "Dialogue (Text)",
   "filters.currencyType.itemid": "Item name (ItemID)",
-  "filters.dbcFactionTemplate.nameLangZhcn": "Faction name (Name_lang_zhCN)",
+  "filters.dbcFactionTemplate.nameLangZhCN": "Faction name (Name_lang_zhCN)",
   "filters.disable.commentParams0Params1":
       "Comment or parameter (comment / params_0 / params_1)",
   "filters.disable.sourcetype": "Source type (sourceType)",
   "filters.dungeonAccessTemplate.id": "ID (id)",
   "filters.dungeonAccessTemplate.mapId": "Map name or ID (map_id)",
   "filters.emoteText.name": "Name",
-  "filters.fishingLootTemplate.areanameLangZhcn":
+  "filters.fishingLootTemplate.areanameLangZhCN":
       "Area name (AreaName_lang_zhCN)",
   "filters.gameEvent.evententry": "Event ID (eventEntry)",
   "filters.gameEvent.holiday": "Holiday ID (holiday)",
-  "filters.gameTele.mapMapnameLangZhcn":
+  "filters.gameTele.mapMapnameLangZhCN":
       "Map name or ID (map / MapName_lang_zhCN)",
   "filters.gemProperty.enchantId": "Enchantment name (Enchant_ID)",
   "filters.glyphProperty.spellid": "Spell name (SpellID)",
@@ -47882,12 +47888,12 @@ const _enData = <String, Object>{
       "Model or icon (ModelName0 / InventoryIcon0)",
   "filters.itemEnchantmentTemplate.ench": "Enchantment ID or name (ench)",
   "filters.itemExtendedCost.name": "Item name (name)",
-  "filters.itemRandomProperties.nameLangZhcnName":
+  "filters.itemRandomProperties.nameLangZhCNName":
       "Name (Name_lang_zhCN / Name)",
-  "filters.itemRandomSuffix.nameLangZhcnInternalname":
+  "filters.itemRandomSuffix.nameLangZhCNInternalname":
       "Name (Name_lang_zhCN / InternalName)",
-  "filters.itemSet.nameLangZhcn": "Name (Name_lang_zhCN)",
-  "filters.mailLootTemplate.subjectLangZhcn":
+  "filters.itemSet.nameLangZhCN": "Name (Name_lang_zhCN)",
+  "filters.mailLootTemplate.subjectLangZhCN":
       "Mail subject (Subject_lang_zhCN)",
   "filters.npcVendor.entryName": "Creature ID or name (entry / name)",
   "filters.npcVendor.extendedcost": "Extended cost ID (ExtendedCost)",
@@ -47895,11 +47901,11 @@ const _enData = <String, Object>{
   "filters.pageText.text": "Text",
   "filters.playerCreateInfo.labelClass": "Class (class)",
   "filters.playerCreateInfo.race": "Race (race)",
-  "filters.questInfo.infonameLangZhcn": "Name (InfoName_lang_zhCN)",
-  "filters.questSort.sortnameLangZhcn": "Name (SortName_lang_zhCN)",
+  "filters.questInfo.infonameLangZhCN": "Name (InfoName_lang_zhCN)",
+  "filters.questSort.sortnameLangZhCN": "Name (SortName_lang_zhCN)",
   "filters.questTemplate.logtitle": "Title (LogTitle)",
   "filters.scalingStatValue.charlevel": "Character level (Charlevel)",
-  "filters.skillLine.displaynameLangZhcn": "Name (DisplayName_lang_zhCN)",
+  "filters.skillLine.displaynameLangZhCN": "Name (DisplayName_lang_zhCN)",
   "filters.smartScript.entryorguid": "Entry or GUID (entryorguid)",
   "filters.spellGroup.description": "Description (description)",
   "filters.spellGroup.groupId": "Group ID (group_id)",
@@ -48415,7 +48421,6 @@ const _enData = <String, Object>{
   "modules.achievement.fields.titleLangZhCN": "Title",
   "modules.achievement.fields.type": "Criteria type",
   "modules.achievement.fields.uiOrder": "Order",
-  "modules.achievement.fields.uiorder": "Order",
   "modules.achievement.titles.addReachingConditions": "Add criterion",
   "modules.achievement.titles.editCondition": "Edit criterion",
   "modules.achievement.titles.incentiveLocalizationOfText":
@@ -48659,10 +48664,7 @@ const _enData = <String, Object>{
   "modules.creatureTemplate.fields.comment": "Comment",
   "modules.creatureTemplate.fields.creatureDisplayID": "Display ID",
   "modules.creatureTemplate.fields.creatureEntry": "Creature ID",
-  "modules.creatureTemplate.fields.creatureID": "Creature ID",
-  "modules.creatureTemplate.fields.creatureID3": "Creature ID",
   "modules.creatureTemplate.fields.creatureId": "Creature ID",
-  "modules.creatureTemplate.fields.creatureId2": "Creature ID",
   "modules.creatureTemplate.fields.creatureImmunitiesId": "Immunity ID",
   "modules.creatureTemplate.fields.damageModifier": "Damage mod",
   "modules.creatureTemplate.fields.damageSchool": "Melee school",
@@ -48716,7 +48718,7 @@ const _enData = <String, Object>{
   "modules.creatureTemplate.fields.maxLevel": "Max level",
   "modules.creatureTemplate.fields.maxStanding1": "Max rep. 1",
   "modules.creatureTemplate.fields.maxStanding2": "Max rep. 2",
-  "modules.creatureTemplate.fields.maxcount": "Max stock",
+  "modules.creatureTemplate.fields.maxStock": "Max stock",
   "modules.creatureTemplate.fields.minCount": "Min count",
   "modules.creatureTemplate.fields.minGold": "Min money",
   "modules.creatureTemplate.fields.minLevel": "Min level",
@@ -48906,7 +48908,7 @@ const _enData = <String, Object>{
   "modules.spell.fields.attributesMask": "Proc attrs",
   "modules.spell.fields.aura": "Aura",
   "modules.spell.fields.auraDescriptionlangFlags": "Aura locale",
-  "modules.spell.fields.auraDescriptionlangzhCN": "Aura text",
+  "modules.spell.fields.auraDescriptionLangZhCN": "Aura text",
   "modules.spell.fields.auraInterruptFlags": "Aura breaks",
   "modules.spell.fields.auraSpell": "Aura",
   "modules.spell.fields.autocast": "Auto-cast",
@@ -48969,7 +48971,7 @@ const _enData = <String, Object>{
   "modules.spell.fields.modalNextSpell": "Next spell",
   "modules.spell.fields.multEffect": "Bonus scale",
   "modules.spell.fields.nameSubtextlangFlags": "Name locale",
-  "modules.spell.fields.nameSubtextlangzhCN": "Subtitle",
+  "modules.spell.fields.nameSubtextLangZhCN": "Subtitle",
   "modules.spell.fields.namelangFlags": "Name flags",
   "modules.spell.fields.powerDisplayID": "Power label",
   "modules.spell.fields.powerType": "Power type",
@@ -50163,7 +50165,7 @@ const _enData = <String, Object>{
   "modules.itemTemplate.fields.maxCount": "Max count",
   "modules.itemTemplate.fields.maxDurability": "Durability",
   "modules.itemTemplate.fields.maxMoneyLoot": "Max money",
-  "modules.itemTemplate.fields.maxcount": "Max owned",
+  "modules.itemTemplate.fields.maxOwned": "Max owned",
   "modules.itemTemplate.fields.minCount": "Min count",
   "modules.itemTemplate.fields.minMoneyLoot": "Min money",
   "modules.itemTemplate.fields.natureres": "Nature resist",
@@ -50253,7 +50255,10 @@ const _enData = <String, Object>{
       "Checking the error log of this run (data/error.log)…",
   "feedback.errorLogEmpty":
       "No warnings or errors in this run (data/error.log is empty)",
-  "feedback.errorLogIncluded": "Include the error log of this run (data/error.log, {count} lines, paths redacted)",
+  "feedback.errorLogIncluded": {
+    "one": "Include the error log of this run (data/error.log, {count} line, paths redacted)",
+    "other": "Include the error log of this run (data/error.log, {count} lines, paths redacted)",
+  },
   "feedback.errorLogSection": "Error log",
   "feedback.fillTemplateButton": "Fill suggested format",
   "feedback.kindLabel": "Report type",

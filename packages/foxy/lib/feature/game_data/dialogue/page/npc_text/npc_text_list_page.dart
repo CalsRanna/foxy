@@ -37,7 +37,7 @@ class _NpcTextListPageState extends State<NpcTextListPage>
   final viewModel = GetIt.instance.get<NpcTextListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

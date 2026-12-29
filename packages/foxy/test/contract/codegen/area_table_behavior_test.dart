@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/world/entity/area_table_entity.dart';
 import 'package:foxy/feature/game_data/world/repository/area_table_repository.dart';
 import 'package:foxy/feature/game_data/world/view_model/area_table_detail_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
@@ -84,7 +85,7 @@ void main() {
         expect(driver.updatedKeys, isEmpty);
         expect(vm.persistedKey.value, key);
         expect(vm.submitting.value, isFalse);
-        expect(vm.errorMessage.value, isNotEmpty);
+        expect(FoxyTexts.chinese.resolve(vm.errorMessage.value!), isNotEmpty);
         expect(events, isEmpty);
 
         vm.areaBitController.init(101);

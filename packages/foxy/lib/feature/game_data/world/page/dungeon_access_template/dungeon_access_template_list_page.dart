@@ -41,7 +41,7 @@ class _DungeonAccessTemplateListPageState
   final viewModel = GetIt.instance.get<DungeonAccessTemplateListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

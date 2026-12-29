@@ -2,6 +2,7 @@ import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/repository/npc_vendor_repository.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -13,7 +14,7 @@ class NpcVendorDetailViewModel with FieldControllerMixin {
   final persistedKey = signal<NpcVendorKey?>(null);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   late final entryController = registerController(IntFieldController());
   late final slotController = registerController(IntFieldController());
@@ -50,7 +51,7 @@ class NpcVendorDetailViewModel with FieldControllerMixin {
       persistedKey.value = key;
     } catch (error, stackTrace) {
       entity.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       LoggerUtil.instance.e(
         'Failed to load npc_vendor detail',
         error: error,
@@ -85,7 +86,7 @@ class NpcVendorDetailViewModel with FieldControllerMixin {
       persistedKey.value = nextKey;
       _logActivity(action, nextKey);
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       if (!isDisposed) submitting.value = false;

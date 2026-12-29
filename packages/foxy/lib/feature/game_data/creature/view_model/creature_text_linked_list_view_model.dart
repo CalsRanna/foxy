@@ -25,9 +25,9 @@ class CreatureTextLinkedListViewModel
   final queryVersion = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   int _refreshToken = 0;
   int _interactionToken = 0;
@@ -65,7 +65,7 @@ class CreatureTextLinkedListViewModel
           if (token != _interactionToken || linkKey.value != link) {
             return;
           }
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -90,7 +90,7 @@ class CreatureTextLinkedListViewModel
       if (token != _interactionToken || linkKey.value != link) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     }
   }
@@ -128,7 +128,7 @@ class CreatureTextLinkedListViewModel
           if (token != _interactionToken || linkKey.value != link) {
             return;
           }
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -160,7 +160,7 @@ class CreatureTextLinkedListViewModel
         return;
       }
       editingKey.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       if (token == _interactionToken) loading.value = false;
@@ -210,7 +210,7 @@ class CreatureTextLinkedListViewModel
       if (token != _interactionToken || linkKey.value != link) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -261,7 +261,7 @@ class CreatureTextLinkedListViewModel
       if (token == _refreshToken) {
         final failure = FoxyExceptions.describe(error);
         lastRefreshFailure = failure;
-        errorMessage.value = FoxyTexts.chinese.resolve(failure);
+        errorMessage.value = failure;
         refreshError.value = errorMessage.value;
         LoggerUtil.instance.e('Failed to refresh child table list: $error');
       }

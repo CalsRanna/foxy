@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: AchievementEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    title: FoxyDefaults.filtersAchievementTitleLangZhcn,
+    title: FoxyDefaults.filtersAchievementTitleLangZhCN,
   ),
 );
 
@@ -37,7 +37,7 @@ class _AchievementListPageState extends State<AchievementListPage>
   final viewModel = GetIt.instance.get<AchievementListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

@@ -129,6 +129,12 @@ mpqExportWorkflow:
   exportError: "Export failed. {reason}"
   prepare: "Could not read DBC table statistics. {reason}"
 skipped:
-  emptyTables: ", skipped {count} empty tables"
-  files: ", skipped {count}"
-  existing: ", skipped {count} existing files"
+  emptyTables:
+    one: ", skipped {count} empty table"
+    other: ", skipped {count} empty tables"
+  files:
+    one: ", skipped {count} file"
+    other: ", skipped {count} files"
+  existing:
+    one: ", skipped {count} existing icon"
+    other: ", skipped {count} existing icons"

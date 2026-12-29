@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: QuestSortEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersQuestSortSortnameLangZhcn,
+    name: FoxyDefaults.filtersQuestSortSortnameLangZhCN,
   ),
 );
 
@@ -37,7 +37,7 @@ class _QuestSortListPageState extends State<QuestSortListPage>
   final viewModel = GetIt.instance.get<QuestSortListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

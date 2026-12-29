@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
@@ -115,7 +116,10 @@ void main() {
       await vm.prepare();
       await expectLater(vm.start(), throwsA(isA<ValidationException>()));
       expect(vm.status.value, WorkflowStatus.failed);
-      expect(vm.errorMessage.value, contains('输入不合法'));
+      expect(
+        FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+        contains('输入不合法'),
+      );
     },
   );
 
@@ -127,7 +131,10 @@ void main() {
       vm.setPath(p.join(tempDir.path, '不存在'));
       await expectLater(vm.start(), throwsA(isA<ValidationException>()));
       expect(vm.status.value, WorkflowStatus.failed);
-      expect(vm.errorMessage.value, contains('输入不合法'));
+      expect(
+        FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+        contains('输入不合法'),
+      );
     },
   );
 
@@ -139,8 +146,14 @@ void main() {
       vm.setPath(tempDir.path); // exists but has no Data directory
       await vm.start();
       expect(vm.status.value, WorkflowStatus.failed);
-      expect(vm.errorMessage.value, contains('客户端目录'));
-      expect(vm.errorMessage.value, contains('Data'));
+      expect(
+        FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+        contains('客户端目录'),
+      );
+      expect(
+        FoxyTexts.chinese.resolve(vm.errorMessage.value!),
+        contains('Data'),
+      );
     },
   );
 

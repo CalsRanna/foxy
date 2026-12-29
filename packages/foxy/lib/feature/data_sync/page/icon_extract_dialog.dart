@@ -62,12 +62,12 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
         }
 
         if (workflowStatus == WorkflowStatus.failed) {
+          final message = _vm.failure ?? _vm.errorMessage.value;
           return DialogUtil.errorDialog(
             context,
-            _vm.failure == null
-                ? _vm.errorMessage.value ??
-                      context.t.sync.iconExtractDialog.iconHasFailed
-                : context.t.resolve(_vm.failure!),
+            message == null
+                ? context.t.sync.iconExtractDialog.iconHasFailed
+                : context.t.resolve(message),
           );
         }
 

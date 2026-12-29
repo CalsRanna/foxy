@@ -39,7 +39,7 @@ class _ItemEnchantmentTemplateListPageState
   final viewModel = GetIt.instance.get<ItemEnchantmentTemplateListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

@@ -14,7 +14,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
   final ConfigUtil _configUtil;
 
   final loadingTables = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? _failure;
 
   final dbcOutputDirectory = signal<String?>(null);
@@ -221,7 +221,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
 
   void _fail(FoxyMessage failure) {
     _failure = failure;
-    errorMessage.value = FoxyTexts.chinese.resolve(failure);
+    errorMessage.value = failure;
   }
 
   /// Remembers the file name for the next export; failures are ignored since

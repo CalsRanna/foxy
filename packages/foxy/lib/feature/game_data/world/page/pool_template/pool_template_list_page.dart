@@ -37,7 +37,7 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   final viewModel = GetIt.instance.get<PoolTemplateListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

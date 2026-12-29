@@ -22,7 +22,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   final progress = signal<IntegrityProgress?>(null);
   final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? refreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
   final query = signal('');
   final page = signal(1);
   final queryVersion = signal(0);
@@ -208,7 +208,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
           FoxyExceptions.describe(error),
         );
         refreshFailure = failure;
-        refreshError.value = FoxyTexts.chinese.resolve(failure);
+        refreshError.value = failure;
       }
       LoggerUtil.instance.w('Failed to load integrity issue page: $error');
     } finally {

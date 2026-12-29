@@ -1,5 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
+import 'package:foxy/app/foxy_app.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -46,5 +49,50 @@ void main() {
       FoxyTexts.english.resolve(failure),
       startsWith('Could not refresh the list.'),
     );
+  });
+  test('a failure is not pinned to one language', () {
+    final failure = FoxyExceptions.describe(const FormatException('bad input'));
+    expect(failure, isA<FoxyMessage>());
+    expect(FoxyTexts.chinese.resolve(failure), isNotEmpty);
+    expect(FoxyTexts.english.resolve(failure), isNotEmpty);
+    expect(
+      FoxyTexts.english.resolve(failure),
+      isNot(FoxyTexts.chinese.resolve(failure)),
+    );
+  });
+  testWidgets('a community edition drives the framework locale', (
+    tester,
+  ) async {
+    final packLocale = FoxyApp.localeOf('de-DE');
+    expect(
+      packLocale,
+      const Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
+    );
+    expect(
+      FoxyApp.supportedLocales(packLocale).first,
+      const Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
+    );
+    late Locale resolved;
+    late String drawerTooltip;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: packLocale,
+        supportedLocales: FoxyApp.supportedLocales(packLocale),
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: Builder(
+          builder: (context) {
+            resolved = Localizations.localeOf(context);
+            drawerTooltip = MaterialLocalizations.of(context)
+                .openAppDrawerTooltip;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    expect(
+      resolved,
+      const Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
+    );
+    expect(drawerTooltip, 'Navigationsmenü öffnen');
   });
 }

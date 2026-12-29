@@ -54,7 +54,7 @@ class PlayerCreateInfoActionLinkedListViewModel
       if (!isCurrentInteraction(token, link)) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     }
   }
@@ -88,7 +88,7 @@ class PlayerCreateInfoActionLinkedListViewModel
           if (!isCurrentInteraction(token, link)) {
             return;
           }
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -123,7 +123,7 @@ class PlayerCreateInfoActionLinkedListViewModel
         return;
       }
       editingKey.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       if (isCurrentInteraction(token, link)) loading.value = false;
@@ -169,7 +169,7 @@ class PlayerCreateInfoActionLinkedListViewModel
       if (!isCurrentInteraction(token, link)) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

@@ -30,7 +30,7 @@ class EntityQuestRelationViewModel
   final loading = signal(false);
   final submitting = signal(false);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   @override
   final page = signal(1);
@@ -105,7 +105,7 @@ class EntityQuestRelationViewModel
       if (token != _refreshToken || isDisposed) return;
       final failure = FoxyExceptions.describe(error);
       lastRefreshFailure = failure;
-      refreshError.value = FoxyTexts.chinese.resolve(failure);
+      refreshError.value = failure;
     } finally {
       if (token == _refreshToken && !isDisposed) loading.value = false;
     }

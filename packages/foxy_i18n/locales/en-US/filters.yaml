@@ -1,7 +1,7 @@
 achievement:
-  titleLangZhcn: "Title (Title_lang_zhCN)"
+  titleLangZhCN: "Title (Title_lang_zhCN)"
 areaTable:
-  areanameLangZhcn: "Name (AreaName_lang_zhCN)"
+  areanameLangZhCN: "Name (AreaName_lang_zhCN)"
 areaTrigger:
   map: "Map name or ID (map)"
 broadcastText:
@@ -24,7 +24,7 @@ creatureText:
 currencyType:
   itemid: "Item name (ItemID)"
 dbcFactionTemplate:
-  nameLangZhcn: "Faction name (Name_lang_zhCN)"
+  nameLangZhCN: "Faction name (Name_lang_zhCN)"
 disable:
   "commentParams0Params1": "Comment or parameter (comment / params_0 / params_1)"
   sourcetype: "Source type (sourceType)"
@@ -34,12 +34,12 @@ dungeonAccessTemplate:
 emoteText:
   name: "Name"
 fishingLootTemplate:
-  areanameLangZhcn: "Area name (AreaName_lang_zhCN)"
+  areanameLangZhCN: "Area name (AreaName_lang_zhCN)"
 gameEvent:
   evententry: "Event ID (eventEntry)"
   holiday: "Holiday ID (holiday)"
 gameTele:
-  mapMapnameLangZhcn: "Map name or ID (map / MapName_lang_zhCN)"
+  mapMapnameLangZhCN: "Map name or ID (map / MapName_lang_zhCN)"
 gemProperty:
   enchantId: "Enchantment name (Enchant_ID)"
 glyphProperty:
@@ -62,13 +62,13 @@ itemEnchantmentTemplate:
 itemExtendedCost:
   name: "Item name (name)"
 itemRandomProperties:
-  nameLangZhcnName: "Name (Name_lang_zhCN / Name)"
+  nameLangZhCNName: "Name (Name_lang_zhCN / Name)"
 itemRandomSuffix:
-  nameLangZhcnInternalname: "Name (Name_lang_zhCN / InternalName)"
+  nameLangZhCNInternalname: "Name (Name_lang_zhCN / InternalName)"
 itemSet:
-  nameLangZhcn: "Name (Name_lang_zhCN)"
+  nameLangZhCN: "Name (Name_lang_zhCN)"
 mailLootTemplate:
-  subjectLangZhcn: "Mail subject (Subject_lang_zhCN)"
+  subjectLangZhCN: "Mail subject (Subject_lang_zhCN)"
 npcVendor:
   entryName: "Creature ID or name (entry / name)"
   extendedcost: "Extended cost ID (ExtendedCost)"
@@ -79,15 +79,15 @@ playerCreateInfo:
   labelClass: "Class (class)"
   race: "Race (race)"
 questInfo:
-  infonameLangZhcn: "Name (InfoName_lang_zhCN)"
+  infonameLangZhCN: "Name (InfoName_lang_zhCN)"
 questSort:
-  sortnameLangZhcn: "Name (SortName_lang_zhCN)"
+  sortnameLangZhCN: "Name (SortName_lang_zhCN)"
 questTemplate:
   logtitle: "Title (LogTitle)"
 scalingStatValue:
   charlevel: "Character level (Charlevel)"
 skillLine:
-  displaynameLangZhcn: "Name (DisplayName_lang_zhCN)"
+  displaynameLangZhCN: "Name (DisplayName_lang_zhCN)"
 smartScript:
   entryorguid: "Entry or GUID (entryorguid)"
 spellGroup:

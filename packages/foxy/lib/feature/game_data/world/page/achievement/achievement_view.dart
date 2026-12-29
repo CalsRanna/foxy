@@ -176,7 +176,7 @@ class AchievementView extends StatelessWidget {
       ),
     );
     final uiOrderInput = FoxyFormItem(
-      label: context.t.modules.achievement.fields.uiorder,
+      label: context.t.modules.achievement.fields.uiOrder,
       child: FoxyNumberInput<int>(
         placeholder: 'Ui_order',
         controller: viewModel.uiOrderController,

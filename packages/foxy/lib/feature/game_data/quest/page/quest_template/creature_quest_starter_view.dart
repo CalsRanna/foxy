@@ -28,7 +28,7 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
       .get<CreatureQuestStarterLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

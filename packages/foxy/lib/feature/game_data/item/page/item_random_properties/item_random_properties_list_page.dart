@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: ItemRandomPropertiesEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersItemRandomPropertiesNameLangZhcnName,
+    name: FoxyDefaults.filtersItemRandomPropertiesNameLangZhCNName,
   ),
 );
 
@@ -39,7 +39,7 @@ class _ItemRandomPropertiesListPageState
   final viewModel = GetIt.instance.get<ItemRandomPropertiesListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

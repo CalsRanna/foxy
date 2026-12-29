@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/item/use_case/save_item_template_use_case
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -96,7 +97,7 @@ class ItemTemplateDetailViewModel
       }
       entity.value = candidate;
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

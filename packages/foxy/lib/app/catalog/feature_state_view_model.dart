@@ -2,6 +2,7 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -10,7 +11,7 @@ class FeatureStateViewModel {
 
   final initialized = signal(false);
   final loading = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   final allFeatures = signal<List<FeatureEntity>>([]);
 
   late final pinnedFeatures = computed(
@@ -37,7 +38,7 @@ class FeatureStateViewModel {
     try {
       allFeatures.value = await _repository.getFeatures();
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       loading.value = false;
@@ -80,7 +81,7 @@ class FeatureStateViewModel {
       );
       allFeatures.value = nextFeatures;
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     }
   }
@@ -107,7 +108,7 @@ class FeatureStateViewModel {
       );
       allFeatures.value = nextFeatures;
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     }
   }

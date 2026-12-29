@@ -35,7 +35,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
   final _query = signal('');
 
   @override
-  ReadonlySignal<String?> get dialogError => _vm.errorMessage;
+  ReadonlySignal<FoxyMessage?> get dialogError => _vm.errorMessage;
   @override
   FoxyMessage? get dialogFailure => _vm.failure;
 

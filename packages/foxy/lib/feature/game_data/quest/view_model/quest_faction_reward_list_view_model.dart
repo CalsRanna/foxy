@@ -55,7 +55,7 @@ class QuestFactionRewardListViewModel
         FoxyExceptions.describe(error),
       );
       lastRefreshFailure = failure;
-      errorMessage.value = FoxyTexts.chinese.resolve(failure);
+      errorMessage.value = failure;
       refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken && !isDisposed) loading.value = false;

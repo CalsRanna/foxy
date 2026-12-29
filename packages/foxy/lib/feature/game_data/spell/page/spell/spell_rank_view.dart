@@ -26,7 +26,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
   final viewModel = GetIt.instance.get<SpellRankLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

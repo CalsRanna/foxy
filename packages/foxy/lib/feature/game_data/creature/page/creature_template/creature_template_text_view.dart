@@ -35,7 +35,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
   final viewModel = GetIt.instance.get<CreatureTextLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
@@ -74,7 +74,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.creatureId2,
+              label: context.t.modules.creatureTemplate.fields.creatureId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.creatureIdController,
                 placeholder: 'CreatureID',

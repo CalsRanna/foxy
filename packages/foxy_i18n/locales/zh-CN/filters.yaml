@@ -1,7 +1,7 @@
 achievement:
-  titleLangZhcn: "标题（Title_lang_zhCN）"
+  titleLangZhCN: "标题（Title_lang_zhCN）"
 areaTable:
-  areanameLangZhcn: "名称（AreaName_lang_zhCN）"
+  areanameLangZhCN: "名称（AreaName_lang_zhCN）"
 areaTrigger:
   map: "地图名称或编号（map）"
 broadcastText:
@@ -24,7 +24,7 @@ creatureText:
 currencyType:
   itemid: "物品名称（ItemID）"
 dbcFactionTemplate:
-  nameLangZhcn: "阵营名称（Name_lang_zhCN）"
+  nameLangZhCN: "阵营名称（Name_lang_zhCN）"
 disable:
   "commentParams0Params1": "备注或参数（comment / params_0 / params_1）"
   sourcetype: "来源类型（sourceType）"
@@ -34,12 +34,12 @@ dungeonAccessTemplate:
 emoteText:
   name: "名称（Name）"
 fishingLootTemplate:
-  areanameLangZhcn: "区域名称（AreaName_lang_zhCN）"
+  areanameLangZhCN: "区域名称（AreaName_lang_zhCN）"
 gameEvent:
   evententry: "事件编号（eventEntry）"
   holiday: "节日编号（holiday）"
 gameTele:
-  mapMapnameLangZhcn: "地图名称或编号（map / MapName_lang_zhCN）"
+  mapMapnameLangZhCN: "地图名称或编号（map / MapName_lang_zhCN）"
 gemProperty:
   enchantId: "附魔名称（Enchant_ID）"
 glyphProperty:
@@ -62,13 +62,13 @@ itemEnchantmentTemplate:
 itemExtendedCost:
   name: "物品名称（name）"
 itemRandomProperties:
-  nameLangZhcnName: "名称（Name_lang_zhCN / Name）"
+  nameLangZhCNName: "名称（Name_lang_zhCN / Name）"
 itemRandomSuffix:
-  nameLangZhcnInternalname: "名称（Name_lang_zhCN / InternalName）"
+  nameLangZhCNInternalname: "名称（Name_lang_zhCN / InternalName）"
 itemSet:
-  nameLangZhcn: "名称（Name_lang_zhCN）"
+  nameLangZhCN: "名称（Name_lang_zhCN）"
 mailLootTemplate:
-  subjectLangZhcn: "邮件主题（Subject_lang_zhCN）"
+  subjectLangZhCN: "邮件主题（Subject_lang_zhCN）"
 npcVendor:
   entryName: "生物编号或名称（entry / name）"
   extendedcost: "购买条件 ID（ExtendedCost）"
@@ -79,15 +79,15 @@ playerCreateInfo:
   labelClass: "职业（class）"
   race: "种族（race）"
 questInfo:
-  infonameLangZhcn: "名称（InfoName_lang_zhCN）"
+  infonameLangZhCN: "名称（InfoName_lang_zhCN）"
 questSort:
-  sortnameLangZhcn: "名称（SortName_lang_zhCN）"
+  sortnameLangZhCN: "名称（SortName_lang_zhCN）"
 questTemplate:
   logtitle: "标题（LogTitle）"
 scalingStatValue:
   charlevel: "角色等级（Charlevel）"
 skillLine:
-  displaynameLangZhcn: "名称（DisplayName_lang_zhCN）"
+  displaynameLangZhCN: "名称（DisplayName_lang_zhCN）"
 smartScript:
   entryorguid: "实体编号（entryorguid）"
 spellGroup:

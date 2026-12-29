@@ -37,7 +37,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   final routeResolver = GetIt.instance.get<RouteResolver>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.refreshFailure;

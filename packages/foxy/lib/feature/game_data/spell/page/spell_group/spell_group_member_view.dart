@@ -28,7 +28,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
   final viewModel = GetIt.instance.get<SpellGroupLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

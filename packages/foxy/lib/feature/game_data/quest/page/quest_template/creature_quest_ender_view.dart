@@ -26,7 +26,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
   final viewModel = GetIt.instance.get<CreatureQuestEnderLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

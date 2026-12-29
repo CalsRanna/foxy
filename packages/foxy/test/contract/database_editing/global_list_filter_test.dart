@@ -15,6 +15,7 @@ import 'package:foxy/feature/game_data/loot/view_model/pickpocketing_loot_templa
 import 'package:foxy/feature/game_data/loot/view_model/skinning_loot_template_global_list_view_model.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 
@@ -68,10 +69,10 @@ void main() {
       final rows = vm.items.value;
       entry.text = '42x';
       await vm.search();
-      expect(vm.refreshError.value, isNotEmpty);
+      expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
       await vm.paginate(1);
       expect(queries, isEmpty);
-      expect(vm.refreshError.value, isNotEmpty);
+      expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
       expect(vm.loading.value, isFalse);
       expect(vm.items.value, same(rows));
       expect(vm.total.value, 51);
@@ -95,7 +96,7 @@ void main() {
       await vm.search();
       await pending;
       expect(queries, hasLength(1));
-      expect(vm.refreshError.value, isNotEmpty);
+      expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
       expect(vm.loading.value, isFalse);
     });
 
@@ -181,7 +182,7 @@ void main() {
       expect(queries, hasLength(1));
       expect(vm.total.value, 0);
       expect(vm.items.value, isEmpty);
-      expect(vm.refreshError.value, isNotEmpty);
+      expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
       expect(vm.loading.value, isFalse);
     });
 
@@ -214,12 +215,12 @@ void main() {
         vm.filterMenuIdController.controller.text = 'abc';
         await vm.search();
         expect(queries, isEmpty);
-        expect(vm.refreshError.value, isNotEmpty);
+        expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
         vm.filterMenuIdController.controller.text = '0';
         vm.filterActionMenuIdController.controller.text = '1.5';
         await vm.paginate(1);
         expect(queries, isEmpty);
-        expect(vm.refreshError.value, isNotEmpty);
+        expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
         expect(vm.loading.value, isFalse);
         expect(vm.total.value, 51);
         expect(vm.page.value, 2);

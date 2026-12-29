@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: SpellEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersItemSetNameLangZhcn,
+    name: FoxyDefaults.filtersItemSetNameLangZhCN,
   ),
 );
 
@@ -36,7 +36,7 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
   final viewModel = GetIt.instance.get<SpellListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

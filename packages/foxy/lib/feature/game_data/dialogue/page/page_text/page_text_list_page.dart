@@ -37,7 +37,7 @@ class _PageTextListPageState extends State<PageTextListPage>
   final viewModel = GetIt.instance.get<PageTextListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

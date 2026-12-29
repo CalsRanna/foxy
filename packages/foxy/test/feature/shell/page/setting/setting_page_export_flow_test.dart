@@ -34,6 +34,7 @@ import 'package:foxy/shared/platform/update_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -721,7 +722,7 @@ releases:
       expect(find.text('正在取消'), findsOneWidget);
 
       const error = '导入已取消';
-      importVm.errorMessage.value = error;
+      importVm.errorMessage.value = FoxyTexts.msg.errors.detail(error);
       importVm.status.value = WorkflowStatus.failed;
       await tester.pumpAndSettle();
       expect(find.text(error), findsOneWidget);

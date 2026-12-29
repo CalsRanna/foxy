@@ -8,6 +8,7 @@ import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -104,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
 
     const message = '未在客户端目录中找到 MPQ 归档';
-    vm.errorMessage.value = message;
+    vm.errorMessage.value = FoxyTexts.msg.errors.detail(message);
     vm.status.value = WorkflowStatus.failed;
     await tester.pumpAndSettle();
     expect(find.text(message), findsOneWidget);

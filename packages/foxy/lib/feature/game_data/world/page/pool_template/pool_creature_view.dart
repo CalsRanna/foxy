@@ -29,7 +29,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
   final viewModel = GetIt.instance.get<PoolCreatureLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

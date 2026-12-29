@@ -5,6 +5,7 @@ import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 import '../support/in_memory_integrity_issue_store.dart';
 
@@ -212,7 +213,7 @@ void main() {
     vm.searchController.init('no match');
     vm.search();
     await pumpEventQueue();
-    expect(vm.refreshError.value, isNotEmpty);
+    expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
     expect(vm.loadingPage.value, isFalse);
     store.queryError = null;
     store.pageGate = null;
@@ -231,7 +232,7 @@ void main() {
     store.queryError = StateError('query failed');
     await vm.loadCurrentPage();
     expect(vm.loadingPage.value, isFalse);
-    expect(vm.refreshError.value, isNotEmpty);
+    expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
     expect(vm.pagedIssues.value, [issue]);
     store.queryError = null;
     final gate = Completer<void>();

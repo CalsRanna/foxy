@@ -29,7 +29,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
   final viewModel = GetIt.instance.get<PoolGameObjectLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

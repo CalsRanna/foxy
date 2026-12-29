@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: ItemRandomSuffixEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersItemRandomSuffixNameLangZhcnInternalname,
+    name: FoxyDefaults.filtersItemRandomSuffixNameLangZhCNInternalname,
   ),
 );
 
@@ -38,7 +38,7 @@ class _ItemRandomSuffixListPageState extends State<ItemRandomSuffixListPage>
   final viewModel = GetIt.instance.get<ItemRandomSuffixListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

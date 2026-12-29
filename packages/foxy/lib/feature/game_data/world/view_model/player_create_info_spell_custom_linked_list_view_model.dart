@@ -50,7 +50,7 @@ class PlayerCreateInfoSpellCustomLinkedListViewModel
       if (!isCurrentInteraction(token, link)) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     }
   }
@@ -84,7 +84,7 @@ class PlayerCreateInfoSpellCustomLinkedListViewModel
           if (!isCurrentInteraction(token, link)) {
             return;
           }
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -116,7 +116,7 @@ class PlayerCreateInfoSpellCustomLinkedListViewModel
         return;
       }
       editingKey.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       if (isCurrentInteraction(token, link)) loading.value = false;
@@ -165,7 +165,7 @@ class PlayerCreateInfoSpellCustomLinkedListViewModel
       if (!isCurrentInteraction(token, link)) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

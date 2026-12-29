@@ -16,9 +16,9 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   final submitting = signal(false);
 
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   late final idController = registerController(
     IntFilterFieldController(fallback: 0),
@@ -39,7 +39,7 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
       _logActivity(ActivityActionType.copy, key);
       await _refresh();
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -58,7 +58,7 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
       normalizePageAfterDelete(total.value - 1);
       await _refresh();
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -137,7 +137,7 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
         FoxyExceptions.describe(error),
       );
       lastRefreshFailure = failure;
-      errorMessage.value = FoxyTexts.chinese.resolve(failure);
+      errorMessage.value = failure;
       refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken) loading.value = false;

@@ -23,9 +23,9 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
 
   final submitting = signal(false);
 
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   late final entryController = registerController(IntFieldController());
   late final itemController = registerController(IntFieldController());
@@ -103,7 +103,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
           if (token != _interactionToken || linkKey.value != link) {
             return;
           }
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -128,7 +128,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
       if (token != _interactionToken || linkKey.value != link) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     }
   }
@@ -160,7 +160,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
           if (token != _interactionToken || linkKey.value != link) {
             return;
           }
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -192,7 +192,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
         return;
       }
       editingKey.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       if (token == _interactionToken) loading.value = false;
@@ -242,7 +242,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
       if (token != _interactionToken || linkKey.value != link) {
         return;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -321,7 +321,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
       if (token == _refreshToken) {
         final failure = FoxyExceptions.describe(error);
         lastRefreshFailure = failure;
-        errorMessage.value = FoxyTexts.chinese.resolve(failure);
+        errorMessage.value = failure;
         refreshError.value = errorMessage.value;
         LoggerUtil.instance.e('Failed to refresh child table list: $error');
       }

@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -14,7 +15,7 @@ class SpellDetailViewModel with FieldControllerMixin {
   final persistedKey = signal<int?>(null);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   // === Linkage signals: track the currently selected enum values for the
   // misc-value editor mode and labels ===
   final effect0Signal = signal<int>(0);
@@ -650,7 +651,7 @@ class SpellDetailViewModel with FieldControllerMixin {
       persistedKey.value = key;
     } catch (error, stackTrace) {
       entity.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       LoggerUtil.instance.e(
         'Failed to load details',
         error: error,
@@ -689,7 +690,7 @@ class SpellDetailViewModel with FieldControllerMixin {
       entity.value = candidate;
       _logActivity(action, candidate);
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

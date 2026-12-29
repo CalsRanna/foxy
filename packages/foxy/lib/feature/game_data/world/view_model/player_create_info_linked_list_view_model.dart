@@ -17,9 +17,9 @@ abstract class PlayerCreateInfoLinkedListViewModel<K extends Object, R> {
   final queryVersion = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   int _refreshToken = 0;
   int _interactionToken = 0;
@@ -76,7 +76,7 @@ abstract class PlayerCreateInfoLinkedListViewModel<K extends Object, R> {
       );
       final failure = FoxyExceptions.describe(error);
       lastRefreshFailure = failure;
-      errorMessage.value = FoxyTexts.chinese.resolve(failure);
+      errorMessage.value = failure;
       refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken) loading.value = false;

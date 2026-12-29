@@ -76,7 +76,7 @@ fields:
   maxCount: "最大数量"
   maxDurability: "最大耐久"
   maxMoneyLoot: "最大金钱"
-  maxcount: "持有上限"
+  maxOwned: "持有上限"
   minCount: "最小数量"
   minMoneyLoot: "最小金钱"
   name: "@common.fields.name"

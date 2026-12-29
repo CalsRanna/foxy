@@ -46,9 +46,9 @@ final class LinkedListEmitter {
       ..writeln()
       ..writeln('  final submitting = signal(false);')
       ..writeln()
-      ..writeln('  final errorMessage = signal<String?>(null);')
+      ..writeln('  final errorMessage = signal<FoxyMessage?>(null);')
       ..writeln('  FoxyMessage? lastRefreshFailure;')
-      ..writeln('  final refreshError = signal<String?>(null);')
+      ..writeln('  final refreshError = signal<FoxyMessage?>(null);')
       ..writeln();
 
     // Controller boilerplate reuses FormEmitter (with the behavior skeleton
@@ -115,7 +115,7 @@ final class LinkedListEmitter {
       )
       ..writeln('        return;')
       ..writeln('      }')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -148,7 +148,7 @@ final class LinkedListEmitter {
       )
       ..writeln('        return;')
       ..writeln('      }')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    }')
       ..writeln('  }')
@@ -198,7 +198,7 @@ final class LinkedListEmitter {
       )
       ..writeln('        return;')
       ..writeln('      }')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -238,7 +238,7 @@ final class LinkedListEmitter {
       ..writeln('        return;')
       ..writeln('      }')
       ..writeln('      editingKey.value = null;')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      if (token == _interactionToken) loading.value = false;')
@@ -305,7 +305,7 @@ final class LinkedListEmitter {
       )
       ..writeln('        return;')
       ..writeln('      }')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -374,9 +374,7 @@ final class LinkedListEmitter {
       ..writeln('      if (token == _refreshToken) {')
       ..writeln('        final failure = FoxyExceptions.describe(error);')
       ..writeln('        lastRefreshFailure = failure;')
-      ..writeln(
-        '        errorMessage.value = FoxyTexts.chinese.resolve(failure);',
-      )
+      ..writeln('        errorMessage.value = failure;')
       ..writeln('        refreshError.value = errorMessage.value;')
       ..writeln(
         "        LoggerUtil.instance.e('Failed to refresh child table list: \$error');",

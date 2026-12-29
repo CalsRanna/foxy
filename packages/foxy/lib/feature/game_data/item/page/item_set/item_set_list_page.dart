@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: ItemSetEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersItemSetNameLangZhcn,
+    name: FoxyDefaults.filtersItemSetNameLangZhCN,
   ),
 );
 
@@ -37,7 +37,7 @@ class _ItemSetListPageState extends State<ItemSetListPage>
   final viewModel = GetIt.instance.get<ItemSetListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

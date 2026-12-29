@@ -30,7 +30,7 @@ pagination:
   forward: "Jump ahead"
   jump: "Go to page"
   next: "Next page"
-  page: ""
+  page: "Page"
   previous: "Previous page"
 preparing: "Preparing"
 reset: "Reset"

@@ -21,9 +21,12 @@ final class FoxyTexts extends FoxyTerms<String> {
   static final chinese = FoxyTexts._(_Table('zh-CN', _zhData, official: true));
   static final english = FoxyTexts._(_Table('en-US', _enData, official: true));
 
-  static Map<String, Object> get source => _zhData;
+  /// The full catalog for translator templates. Entries that reference a
+  /// public word are included with the referenced text so a translator can
+  /// see every key a pack is allowed to override on its own.
+  static Map<String, Object> get source => _resolved(_zhData);
 
-  static Map<String, Object> get template => _enData;
+  static Map<String, Object> get template => _resolved(_enData);
 
   final _Table _table;
 
@@ -39,6 +42,7 @@ final class FoxyTexts extends FoxyTerms<String> {
     final data = LanguageSource.read(files, leaves: _Table.paths.keys.toSet());
     return FoxyTexts._(_Table(locale, data));
   }
+
   FoxyTexts._(this._table) : super._(_table.render);
   List<String> get invalid => _table.invalid;
   String get locale => _table.locale;
@@ -48,6 +52,19 @@ final class FoxyTexts extends FoxyTerms<String> {
   ];
   int get total => _Id.values.length;
   int get translated => _table.entries.whereType<_Template>().length;
+
+  /// Plural branches this pack declares that the active locale can never
+  /// select, so a translator would never see them.
+  List<String> get unreachablePluralForms {
+    final reachable = _reachablePluralForms(locale);
+    final out = <String>{};
+    for (final forms in _table.pluralForms.values) {
+      for (final form in forms) {
+        if (form != 'other' && !reachable.contains(form)) out.add(form);
+      }
+    }
+    return out.toList()..sort();
+  }
 
   String definition(String label) {
     final id = _definitions[label] ?? _metadata[label];
@@ -75,13 +92,52 @@ final class FoxyTexts extends FoxyTerms<String> {
     final id = _metadata[label] ?? _definitions[label];
     return id == null ? msg.errors.detail(label) : FoxyMessage._(id);
   }
+
+  /// The plural categories a locale can actually produce, probed over the
+  /// counts that distinguish them.
+  static Set<String> _reachablePluralForms(String locale) {
+    final out = <String>{};
+    final pluralLocale = _Table.pluralLocaleOf(locale);
+    for (var count = 0; count <= 200; count++) {
+      out.add(
+        Intl.pluralLogic<String>(
+          count,
+          locale: pluralLocale,
+          useExplicitNumberCases: false,
+          zero: 'zero',
+          one: 'one',
+          two: 'two',
+          few: 'few',
+          many: 'many',
+          other: 'other',
+        ),
+      );
+    }
+    return out;
+  }
+
+  static Map<String, Object> _resolved(Map<String, Object> data) {
+    final out = <String, Object>{};
+    for (final id in _Id.values) {
+      final ref = id.ref;
+      final value = data[ref == null ? id.path : ref.path];
+      if (value != null) out[id.path] = value;
+    }
+    return out;
+  }
 }
 
 final class _Table {
   static final paths = {for (final id in _Id.values) id.path: id};
 
+  /// intl ships plural rules for a fixed set of locales and answers every
+  /// count with 'other' for the rest, which would leave a pack's 'one' branch
+  /// unreachable. Those locales fall back to the English rule, where exactly
+  /// one item is singular.
+  static final _pluralLocales = <String, String>{};
   final String locale;
   final List<_Template?> entries;
+
   final List<String> invalid;
 
   factory _Table(
@@ -126,6 +182,14 @@ final class _Table {
 
   _Table._(this.locale, this.entries, this.invalid);
 
+  /// The plural branches each message declares, keyed by its catalog path.
+  Map<String, Set<String>> get pluralForms => {
+    for (final id in _Id.values)
+      if (id.countSlot != null)
+        if (entries[id.index] case final template?)
+          id.path: template.forms.keys.toSet(),
+  };
+
   String render(_Id id, [List<Object> args = const []]) =>
       _tryRender(id, args) ?? FoxyTexts.chinese._table._tryRender(id, args)!;
 
@@ -161,6 +225,27 @@ final class _Table {
     }
     return text;
   }
+
+  static String pluralLocaleOf(String locale) =>
+      _pluralLocales.putIfAbsent(locale, () {
+        final categories = {
+          for (var count = 0; count <= 200; count++)
+            Intl.pluralLogic<String>(
+              count,
+              locale: locale,
+              useExplicitNumberCases: false,
+              zero: 'zero',
+              one: 'one',
+              two: 'two',
+              few: 'few',
+              many: 'many',
+              other: 'other',
+            ),
+        };
+        return categories.length == 1 && categories.contains('other')
+            ? 'en'
+            : locale;
+      });
 }
 
 final class _Template {
@@ -172,7 +257,7 @@ final class _Template {
     if (forms.length == 1) return forms['other']!;
     final category = Intl.pluralLogic<String>(
       args[id.countSlot!] as int,
-      locale: locale,
+      locale: _Table.pluralLocaleOf(locale),
       useExplicitNumberCases: false,
       zero: 'zero',
       one: 'one',

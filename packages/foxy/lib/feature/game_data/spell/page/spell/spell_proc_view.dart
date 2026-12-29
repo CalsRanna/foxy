@@ -27,7 +27,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
   final viewModel = GetIt.instance.get<SpellProcLinkedDetailViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

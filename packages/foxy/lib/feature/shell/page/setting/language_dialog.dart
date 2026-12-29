@@ -40,8 +40,8 @@ class _LanguageDialogState extends State<LanguageDialog> {
         final selected = model.selected.value;
         final installed = model.installed.value;
         final enabled = !_busy && !model.saving.value;
-        Widget option(String? id, String name) {
-          return FoxyButton.outline(
+        Widget option(String? id, String name, {Widget? trailing}) {
+          final button = FoxyButton.outline(
             enabled: enabled,
             onPressed: () => _run(() async {
               await model.select(widget.config, id);
@@ -61,6 +61,14 @@ class _LanguageDialogState extends State<LanguageDialog> {
               ),
               child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
+          );
+          if (trailing == null) return button;
+          return Row(
+            children: [
+              Expanded(child: button),
+              const SizedBox(width: FoxyTheme.spacingSm),
+              trailing,
+            ],
           );
         }
 
@@ -107,6 +115,13 @@ class _LanguageDialogState extends State<LanguageDialog> {
                   option(
                     pack.id,
                     '${pack.name} · ${pack.texts.locale} · ${pack.id}',
+                    trailing: FoxyIconButton.destructive(
+                      icon: HugeIcons.strokeRoundedDelete02,
+                      enabled: enabled,
+                      size: FoxyIconButtonSize.xs,
+                      semanticLabel: labels.delete,
+                      onPressed: () => _run(() => _remove(pack.id)),
+                    ),
                   ),
                 const Divider(),
                 Wrap(
@@ -158,6 +173,16 @@ class _LanguageDialogState extends State<LanguageDialog> {
                     child: FoxyDialog.body(preview.texts.missing.join('\n')),
                   ),
                 ],
+                if (preview.texts.unreachablePluralForms.isNotEmpty) ...[
+                  FoxyDialog.sectionTitle(context, labels.pluralFormsTitle),
+                  SelectionArea(
+                    child: FoxyDialog.body(
+                      labels.pluralForms(
+                        preview.texts.unreachablePluralForms.join(', '),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ],
           ),
@@ -190,6 +215,20 @@ class _LanguageDialogState extends State<LanguageDialog> {
     if (file == null || !mounted) return;
     final pack = await LanguagePack.read(File(file.path));
     if (mounted) setState(() => _preview = pack);
+  }
+
+  Future<void> _remove(String id) async {
+    final confirmed = await DialogUtil.instance.confirm(
+      title: context.t.language.delete,
+      description: context.t.language.deleteDescription,
+      confirmText: context.t.common.delete,
+      destructive: true,
+    );
+    if (!confirmed || !mounted) return;
+    await widget.model.remove(widget.config, id);
+    if (mounted) {
+      DialogUtil.instance.successMessage(FoxyTexts.msg.language.deleted);
+    }
   }
 
   Future<void> _run(Future<void> Function() action) async {

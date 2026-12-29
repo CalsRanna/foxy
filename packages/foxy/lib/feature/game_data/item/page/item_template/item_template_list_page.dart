@@ -38,7 +38,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
   final viewModel = GetIt.instance.get<ItemTemplateListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

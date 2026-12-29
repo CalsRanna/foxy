@@ -30,7 +30,7 @@ class _CreatureTemplateMovementViewState
       .get<CreatureTemplateMovementLinkedDetailViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
@@ -63,7 +63,7 @@ class _CreatureTemplateMovementViewState
                               .modules
                               .creatureTemplate
                               .fields
-                              .creatureId2,
+                              .creatureId,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.creatureIdController,
                             placeholder: 'CreatureId',

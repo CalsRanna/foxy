@@ -45,7 +45,7 @@ final class ListEmitter {
       ..writeln('      normalizePageAfterDelete(total.value - 1);')
       ..writeln('      await _refresh();')
       ..writeln('    } catch (error) {')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -131,9 +131,7 @@ final class ListEmitter {
         '      final failure = FoxyTexts.msg.errors.refreshFailed(FoxyExceptions.describe(error));',
       )
       ..writeln('      lastRefreshFailure = failure;')
-      ..writeln(
-        '      errorMessage.value = FoxyTexts.chinese.resolve(failure);',
-      )
+      ..writeln('      errorMessage.value = failure;')
       ..writeln('      refreshError.value = errorMessage.value;')
       ..writeln('    } finally {')
       ..writeln('      if (token == _refreshToken) loading.value = false;')
@@ -176,7 +174,7 @@ final class ListEmitter {
       )
       ..writeln('      await _refresh();')
       ..writeln('    } catch (error) {')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -202,9 +200,9 @@ final class ListEmitter {
       ..writeln()
       ..writeln('  final submitting = signal(false);')
       ..writeln()
-      ..writeln('  final errorMessage = signal<String?>(null);')
+      ..writeln('  final errorMessage = signal<FoxyMessage?>(null);')
       ..writeln('  FoxyMessage? lastRefreshFailure;')
-      ..writeln('  final refreshError = signal<String?>(null);')
+      ..writeln('  final refreshError = signal<FoxyMessage?>(null);')
       ..writeln();
     for (final field in model.fields) {
       final controller = field.isInteger

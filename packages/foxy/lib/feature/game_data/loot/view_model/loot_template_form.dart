@@ -1,4 +1,5 @@
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:signals/signals.dart';
 
 /// Form fields shared by standalone loot editors. Each generated ViewModel
@@ -9,7 +10,7 @@ mixin LootTemplateForm on FieldControllerMixin {
   DoubleFieldController get chanceController;
   StringFieldController get commentController;
   IntFieldController get entryController;
-  ReadonlySignal<String?> get errorMessage;
+  ReadonlySignal<FoxyMessage?> get errorMessage;
   IntFieldController get groupIdController;
   IntFieldController get itemController;
   ReadonlySignal<bool> get loading;

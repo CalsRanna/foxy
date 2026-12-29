@@ -76,7 +76,7 @@ class NpcVendorFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.maxcount,
+              label: context.t.modules.creatureTemplate.fields.maxStock,
               child: FoxyNumberInput<int>(
                 controller: maxcountController,
                 placeholder: 'maxcount',

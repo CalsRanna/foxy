@@ -37,9 +37,9 @@ final class LinkedDetailEmitter {
       ..writeln()
       ..writeln('  final submitting = signal(false);')
       ..writeln()
-      ..writeln('  final errorMessage = signal<String?>(null);')
+      ..writeln('  final errorMessage = signal<FoxyMessage?>(null);')
       ..writeln('  FoxyMessage? lastRefreshFailure;')
-      ..writeln('  final refreshError = signal<String?>(null);')
+      ..writeln('  final refreshError = signal<FoxyMessage?>(null);')
       ..writeln();
 
     // Controller boilerplate reuses FormEmitter (with the behavior skeleton
@@ -142,7 +142,7 @@ final class LinkedDetailEmitter {
       ..writeln('        await _refresh();')
       ..writeln('        if (linkToken != _linkToken || isDisposed) rethrow;')
       ..writeln('      }')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -201,9 +201,7 @@ final class LinkedDetailEmitter {
       ..writeln('      entity.value = null;')
       ..writeln('      final failure = FoxyExceptions.describe(error);')
       ..writeln('      lastRefreshFailure = failure;')
-      ..writeln(
-        '      errorMessage.value = FoxyTexts.chinese.resolve(failure);',
-      )
+      ..writeln('      errorMessage.value = failure;')
       ..writeln('      refreshError.value = errorMessage.value;')
       ..writeln(
         '      LoggerUtil.instance.e('

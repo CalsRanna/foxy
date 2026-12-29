@@ -17,9 +17,9 @@ mixin _FishingLootTemplateListViewModelMixin
 
   final submitting = signal(false);
 
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   late final entryController = registerController(
     IntFilterFieldController(fallback: 0),
@@ -43,7 +43,7 @@ mixin _FishingLootTemplateListViewModelMixin
           await _logActivity(ActivityActionType.copy, key);
           await _refresh();
         } catch (error) {
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -64,7 +64,7 @@ mixin _FishingLootTemplateListViewModelMixin
           normalizePageAfterDelete(total.value - 1);
           await _refresh();
         } catch (error) {
-          errorMessage.value = FoxyExceptions.message(error);
+          errorMessage.value = FoxyExceptions.describe(error);
           rethrow;
         } finally {
           submitting.value = false;
@@ -161,7 +161,7 @@ mixin _FishingLootTemplateListViewModelMixin
         FoxyExceptions.describe(error),
       );
       lastRefreshFailure = failure;
-      errorMessage.value = FoxyTexts.chinese.resolve(failure);
+      errorMessage.value = failure;
       refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken) loading.value = false;

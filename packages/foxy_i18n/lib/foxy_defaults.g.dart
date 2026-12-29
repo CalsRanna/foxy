@@ -2,8 +2,8 @@
 part of 'foxy_defaults.dart';
 
 abstract final class FoxyDefaults {
-  static const filtersAchievementTitleLangZhcn = "标题（Title_lang_zhCN）";
-  static const filtersAreaTableAreanameLangZhcn = "名称（AreaName_lang_zhCN）";
+  static const filtersAchievementTitleLangZhCN = "标题（Title_lang_zhCN）";
+  static const filtersAreaTableAreanameLangZhCN = "名称（AreaName_lang_zhCN）";
   static const filtersAreaTriggerMap = "地图名称或编号（map）";
   static const filtersBroadcastTextId = "编号（ID）";
   static const filtersBroadcastTextMaletextFemaletext =
@@ -19,18 +19,18 @@ abstract final class FoxyDefaults {
   static const filtersCreatureTextCreatureidName = "生物编号或名称（CreatureID / name）";
   static const filtersCreatureTextText = "台词（Text）";
   static const filtersCurrencyTypeItemid = "物品名称（ItemID）";
-  static const filtersDbcFactionTemplateNameLangZhcn = "阵营名称（Name_lang_zhCN）";
+  static const filtersDbcFactionTemplateNameLangZhCN = "阵营名称（Name_lang_zhCN）";
   static const filtersDisableCommentParams0Params1 =
       "备注或参数（comment / params_0 / params_1）";
   static const filtersDisableSourcetype = "来源类型（sourceType）";
   static const filtersDungeonAccessTemplateId = "编号（id）";
   static const filtersDungeonAccessTemplateMapId = "地图名称或编号（map_id）";
   static const filtersEmoteTextName = "名称（Name）";
-  static const filtersFishingLootTemplateAreanameLangZhcn =
+  static const filtersFishingLootTemplateAreanameLangZhCN =
       "区域名称（AreaName_lang_zhCN）";
   static const filtersGameEventEvententry = "事件编号（eventEntry）";
   static const filtersGameEventHoliday = "节日编号（holiday）";
-  static const filtersGameTeleMapMapnameLangZhcn =
+  static const filtersGameTeleMapMapnameLangZhCN =
       "地图名称或编号（map / MapName_lang_zhCN）";
   static const filtersGemPropertyEnchantId = "附魔名称（Enchant_ID）";
   static const filtersGlyphPropertySpellid = "法术名称（SpellID）";
@@ -45,12 +45,12 @@ abstract final class FoxyDefaults {
       "模型或图标（ModelName0 / InventoryIcon0）";
   static const filtersItemEnchantmentTemplateEnch = "附魔编号或名称（ench）";
   static const filtersItemExtendedCostName = "物品名称（name）";
-  static const filtersItemRandomPropertiesNameLangZhcnName =
+  static const filtersItemRandomPropertiesNameLangZhCNName =
       "名称（Name_lang_zhCN / Name）";
-  static const filtersItemRandomSuffixNameLangZhcnInternalname =
+  static const filtersItemRandomSuffixNameLangZhCNInternalname =
       "名称（Name_lang_zhCN / InternalName）";
-  static const filtersItemSetNameLangZhcn = "名称（Name_lang_zhCN）";
-  static const filtersMailLootTemplateSubjectLangZhcn =
+  static const filtersItemSetNameLangZhCN = "名称（Name_lang_zhCN）";
+  static const filtersMailLootTemplateSubjectLangZhCN =
       "邮件主题（Subject_lang_zhCN）";
   static const filtersNpcVendorEntryName = "生物编号或名称（entry / name）";
   static const filtersNpcVendorExtendedcost = "购买条件 ID（ExtendedCost）";
@@ -58,12 +58,12 @@ abstract final class FoxyDefaults {
   static const filtersPageTextText = "文本（Text）";
   static const filtersPlayerCreateInfoLabelClass = "职业（class）";
   static const filtersPlayerCreateInfoRace = "种族（race）";
-  static const filtersQuestInfoInfonameLangZhcn = "名称（InfoName_lang_zhCN）";
-  static const filtersQuestSortSortnameLangZhcn = "名称（SortName_lang_zhCN）";
+  static const filtersQuestInfoInfonameLangZhCN = "名称（InfoName_lang_zhCN）";
+  static const filtersQuestSortSortnameLangZhCN = "名称（SortName_lang_zhCN）";
   static const filtersQuestTemplateLogtitle = "标题（LogTitle）";
   static const filtersScalingStatValueCharlevel = "角色等级（Charlevel）";
   static const filtersSharedGuid = "GUID（guid）";
-  static const filtersSkillLineDisplaynameLangZhcn =
+  static const filtersSkillLineDisplaynameLangZhCN =
       "名称（DisplayName_lang_zhCN）";
   static const filtersSmartScriptEntryorguid = "实体编号（entryorguid）";
   static const filtersSpellGroupDescription = "描述（description）";

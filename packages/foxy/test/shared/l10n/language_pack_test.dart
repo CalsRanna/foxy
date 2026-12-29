@@ -82,6 +82,35 @@ void main() {
       expect(restored.language.selected.value, isNull);
     },
   );
+
+  test('an installed edition can be removed again', () async {
+    final dir = await Directory.systemTemp.createTemp('foxy_languages_');
+    addTearDown(() => dir.delete(recursive: true));
+    final config = _Config(dir);
+    final model = FoxyStateViewModel();
+    await model.loadPreferences(config);
+    final pack = LanguagePack.decode(_archive('one', 'save: One'));
+    await model.language.select(config, pack.id, install: pack);
+    expect(model.language.current('en').common.save, 'One');
+    expect(
+      File(p.join(dir.path, 'languages', 'pack-one.foxylang')).existsSync(),
+      isTrue,
+    );
+
+    await model.language.remove(config, pack.id);
+
+    expect(model.language.installed.value, isEmpty);
+    expect(model.language.selected.value, isNull);
+    expect(model.language.current('en').common.save, 'Save');
+    expect(
+      File(p.join(dir.path, 'languages', 'pack-one.foxylang')).existsSync(),
+      isFalse,
+    );
+    await expectLater(
+      model.language.remove(config, pack.id),
+      throwsArgumentError,
+    );
+  });
 }
 
 Uint8List _archive(

@@ -38,7 +38,7 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
   final viewModel = GetIt.instance.get<ItemDisplayInfoListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

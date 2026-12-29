@@ -30,7 +30,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
   final viewModel = GetIt.instance.get<SpellAreaLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

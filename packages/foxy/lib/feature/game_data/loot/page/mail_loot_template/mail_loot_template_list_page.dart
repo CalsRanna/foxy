@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: MailLootTemplateEntity,
   filters: (
     entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
-    subject: FoxyDefaults.filtersMailLootTemplateSubjectLangZhcn,
+    subject: FoxyDefaults.filtersMailLootTemplateSubjectLangZhCN,
     name: FoxyDefaults.filtersItemExtendedCostName,
   ),
 );
@@ -39,7 +39,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
   final viewModel = GetIt.instance.get<MailLootTemplateListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

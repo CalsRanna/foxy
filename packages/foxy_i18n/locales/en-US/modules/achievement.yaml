@@ -40,7 +40,6 @@ fields:
   titleLangZhCN: "Title"
   type: "Criteria type"
   uiOrder: "Order"
-  uiorder: "Order"
 titles:
   addReachingConditions: "Add criterion"
   editCondition: "Edit criterion"

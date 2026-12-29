@@ -217,7 +217,7 @@ final class FormEmitter {
       ..writeln('      persistedKey.value = key;')
       ..writeln('    } catch (error, stackTrace) {')
       ..writeln('      entity.value = null;')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln(
         "      LoggerUtil.instance.e('Failed to load details', error: error, stackTrace: stackTrace);",
       )
@@ -328,7 +328,7 @@ final class FormEmitter {
       ..writeln('      entity.value = candidate;')
       ..writeln('      _logActivity(action, candidate);')
       ..writeln('    } catch (error) {')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
+      ..writeln('      errorMessage.value = FoxyExceptions.describe(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
       ..writeln('      submitting.value = false;')
@@ -350,7 +350,7 @@ final class FormEmitter {
       ..writeln()
       ..writeln('  final submitting = signal(false);')
       ..writeln()
-      ..writeln('  final errorMessage = signal<String?>(null);')
+      ..writeln('  final errorMessage = signal<FoxyMessage?>(null);')
       ..writeln();
   }
 

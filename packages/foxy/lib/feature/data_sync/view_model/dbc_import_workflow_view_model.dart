@@ -17,7 +17,7 @@ class DbcImportWorkflowViewModel {
   final progressDetail = signal('');
   DbcSyncCount? _lastCount;
   FoxyMessage? _statusText;
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   FoxyMessage? _failure;
 
@@ -238,7 +238,7 @@ class DbcImportWorkflowViewModel {
 
   void _fail(FoxyMessage failure) {
     _failure = failure;
-    errorMessage.value = FoxyTexts.chinese.resolve(failure);
+    errorMessage.value = failure;
   }
 
   String _formatCount(DbcSyncCount event, FoxyTexts texts) {

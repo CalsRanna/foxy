@@ -285,7 +285,7 @@ final class CatalogReader {
   // Keep the catalog syntax-only. Reading this asset through BuildStep also
   // invalidates cached tab and filter labels when the base language changes.
   Future<Map<String, String>> _readDefaults() async {
-    final asset = AssetId('foxy_core', 'lib/foxy_defaults.g.dart');
+    final asset = AssetId('foxy_i18n', 'lib/foxy_defaults.g.dart');
     if (!await _buildStep.canRead(asset)) return {};
     final unit = await parseAsset(asset);
     final defaults = <String, String>{};

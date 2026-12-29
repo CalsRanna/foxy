@@ -71,7 +71,7 @@ void main() {
         'Spell ID or name (SpellRank0..8)',
       );
       expect(
-        texts.metadata(FoxyDefaults.filtersDbcFactionTemplateNameLangZhcn),
+        texts.metadata(FoxyDefaults.filtersDbcFactionTemplateNameLangZhCN),
         'Faction name (Name_lang_zhCN)',
       );
       expect(

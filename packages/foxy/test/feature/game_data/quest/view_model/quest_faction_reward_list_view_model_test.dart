@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/quest/entity/quest_faction_reward_entity.
 import 'package:foxy/feature/game_data/quest/repository/quest_faction_reward_repository.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_faction_reward_list_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
@@ -106,7 +107,7 @@ void main() {
       expectCapacity(false);
       repo.pending!.completeError(const ValidationException('query failed'));
       await failed;
-      expect(vm.refreshError.value, isNotEmpty);
+      expect(FoxyTexts.chinese.resolve(vm.refreshError.value!), isNotEmpty);
       expect(vm.loading.value, isFalse);
       expectCapacity(false);
       repo.pending = null;

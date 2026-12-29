@@ -15,9 +15,9 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
 
   final submitting = signal(false);
 
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   late final spellIdController = registerController(IntFieldController());
   late final schoolMaskController = registerController(FlagFieldController());
@@ -156,7 +156,7 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
         await _refresh();
         if (linkToken != _linkToken || isDisposed) rethrow;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -211,7 +211,7 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
       entity.value = null;
       final failure = FoxyExceptions.describe(error);
       lastRefreshFailure = failure;
-      errorMessage.value = FoxyTexts.chinese.resolve(failure);
+      errorMessage.value = failure;
       refreshError.value = errorMessage.value;
       LoggerUtil.instance.e(
         'Failed to load single-row editor',

@@ -217,7 +217,7 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final maxcountInput = FoxyFormItem(
-      label: context.t.modules.itemTemplate.fields.maxcount,
+      label: context.t.modules.itemTemplate.fields.maxOwned,
       child: FoxyNumberInput<int>(
         placeholder: 'maxcount',
         controller: viewModel.maxcountController,

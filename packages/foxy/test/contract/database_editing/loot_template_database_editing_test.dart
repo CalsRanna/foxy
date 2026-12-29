@@ -23,6 +23,7 @@ import 'package:foxy/feature/game_data/loot/view_model/loot_template_form.dart';
 import 'package:foxy/feature/game_data/loot/view_model/pickpocketing_loot_template_detail_view_model.dart';
 import 'package:foxy/feature/game_data/loot/view_model/skinning_loot_template_detail_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 
@@ -373,7 +374,7 @@ void main() {
       await expectLater(vm.persist(), throwsA(isA<RecordNotFoundException>()));
       expect(vm.persistedKey.value, key);
       expect(vm.submitting.value, isFalse);
-      expect(vm.errorMessage.value, isNotEmpty);
+      expect(FoxyTexts.chinese.resolve(vm.errorMessage.value!), isNotEmpty);
       expect(events, hasLength(1));
     });
   });

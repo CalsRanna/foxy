@@ -18,7 +18,7 @@ export 'package:foxy/shared/ui/dialog/dialog_content_height.dart';
 mixin DialogErrorState<T extends StatefulWidget> on State<T> {
   late final void Function() _unsubscribeError;
 
-  ReadonlySignal<String?> get dialogError;
+  ReadonlySignal<FoxyMessage?> get dialogError;
 
   FoxyMessage? get dialogFailure => null;
   bool get showInitialDialogError => false;
@@ -42,7 +42,7 @@ mixin DialogErrorState<T extends StatefulWidget> on State<T> {
       binding.addPostFrameCallback((_) {
         if (!mounted) return;
         if (failure == null) {
-          DialogUtil.instance.error(message);
+          DialogUtil.instance.errorMessage(message);
         } else {
           DialogUtil.instance.errorMessage(failure);
         }

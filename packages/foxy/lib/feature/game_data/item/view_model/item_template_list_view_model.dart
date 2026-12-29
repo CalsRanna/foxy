@@ -32,7 +32,7 @@ class ItemTemplateListViewModel
       await _copyUseCase.execute(key);
       await _refresh();
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -51,7 +51,7 @@ class ItemTemplateListViewModel
       normalizePageAfterDelete(total.value - 1);
       await _refresh();
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

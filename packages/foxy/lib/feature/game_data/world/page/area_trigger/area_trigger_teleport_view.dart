@@ -28,7 +28,7 @@ class _AreaTriggerTeleportViewState extends State<AreaTriggerTeleportView>
       .get<AreaTriggerTeleportLinkedDetailViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

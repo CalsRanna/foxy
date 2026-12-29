@@ -28,7 +28,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
   final viewModel = GetIt.instance.get<PoolQuestLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

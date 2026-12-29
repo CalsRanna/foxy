@@ -37,7 +37,7 @@ class _TrainerListPageState extends State<TrainerListPage>
   final viewModel = GetIt.instance.get<TrainerListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

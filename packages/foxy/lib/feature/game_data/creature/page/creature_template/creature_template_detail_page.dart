@@ -98,7 +98,7 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
   late final VoidCallback _unsubscribeKey;
 
   @override
-  ReadonlySignal<String?> get dialogError => addon.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => addon.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => addon.lastRefreshFailure;

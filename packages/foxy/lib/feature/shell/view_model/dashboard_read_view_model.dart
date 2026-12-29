@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:signals/signals.dart';
@@ -19,7 +20,7 @@ class DashboardReadViewModel {
   final recentActivities = signal(<ActivityLogEntity>[]);
   final activityCount = signal(0);
   final loading = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   StreamSubscription<EntityWrittenEvent>? _activitySub;
   int _refreshToken = 0;
@@ -70,7 +71,7 @@ class DashboardReadViewModel {
       activityCount.value = activityTotal;
     } catch (error) {
       if (token == _refreshToken) {
-        errorMessage.value = FoxyExceptions.message(error);
+        errorMessage.value = FoxyExceptions.describe(error);
       }
       rethrow;
     } finally {

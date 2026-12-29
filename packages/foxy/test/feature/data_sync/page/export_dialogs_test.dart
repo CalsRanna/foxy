@@ -18,6 +18,7 @@ import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
@@ -427,7 +428,9 @@ void main() {
         ],
         outputDir: '/tmp/dbc',
         onStart: () async {
-          vm.errorMessage.value = '导出失败：Spell.dbc: disk full';
+          vm.errorMessage.value = FoxyTexts.msg.errors.detail(
+            '导出失败：Spell.dbc: disk full',
+          );
           vm.status.value = WorkflowStatus.failed;
         },
       );

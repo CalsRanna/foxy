@@ -50,6 +50,28 @@ class LanguageViewModel {
     installed.value = Map.unmodifiable(packs);
   }
 
+  /// Removes an installed community edition from disk. The active selection
+  /// falls back to the system choice when the removed pack was in use.
+  Future<void> remove(ConfigUtil config, String id) async {
+    if (saving.peek()) return;
+    if (!installed.peek().containsKey(id)) throw ArgumentError.value(id);
+    saving.value = true;
+    try {
+      final directory = _directory(config);
+      final file = File(p.join(directory.path, 'pack-$id.foxylang'));
+      if (await file.exists()) await file.delete();
+      final remaining = Map<String, LanguagePack>.of(installed.peek())
+        ..remove(id);
+      installed.value = Map.unmodifiable(remaining);
+      if (selected.peek() == id) {
+        await config.update({_key: null});
+        selected.value = null;
+      }
+    } finally {
+      saving.value = false;
+    }
+  }
+
   void restore(Map<String, dynamic> values) {
     final preference = values[_key];
     selected.value =
@@ -99,7 +121,6 @@ class LanguageViewModel {
 
   static FoxyTexts systemTexts(String language) =>
       language == 'zh' ? FoxyTexts.chinese : FoxyTexts.english;
-
   static Directory _directory(ConfigUtil config) =>
       Directory(p.join(p.dirname(config.configPath), 'languages'));
 }

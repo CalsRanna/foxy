@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: FishingLootTemplateEntity,
   filters: (
     entry: FoxyDefaults.filtersCreatureLootTemplateEntry,
-    areaName: FoxyDefaults.filtersFishingLootTemplateAreanameLangZhcn,
+    areaName: FoxyDefaults.filtersFishingLootTemplateAreanameLangZhCN,
     name: FoxyDefaults.filtersItemExtendedCostName,
   ),
 );
@@ -40,7 +40,7 @@ class _FishingLootTemplateListPageState
   final viewModel = GetIt.instance.get<FishingLootTemplateListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

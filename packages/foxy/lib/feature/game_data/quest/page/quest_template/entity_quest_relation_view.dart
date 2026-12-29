@@ -37,7 +37,7 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
   final viewModel = GetIt.instance.get<EntityQuestRelationViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

@@ -24,7 +24,7 @@ class CreatureFormationLinkedListViewModel
   final loading = signal(false);
   final submitting = signal(false);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
   final page = signal(1);
   late final int guid;
 
@@ -86,7 +86,7 @@ class CreatureFormationLinkedListViewModel
         final failure = FoxyTexts.msg.shared.creatureFormationLinkedList
             .failedToLoadFormation(FoxyExceptions.describe(error));
         lastRefreshFailure = failure;
-        refreshError.value = FoxyTexts.chinese.resolve(failure);
+        refreshError.value = failure;
       }
     } finally {
       if (!isDisposed) loading.value = false;

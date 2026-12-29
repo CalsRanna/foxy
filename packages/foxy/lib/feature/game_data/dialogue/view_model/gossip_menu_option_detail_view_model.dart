@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/dialogue/repository/gossip_menu_option_re
 import 'package:foxy/feature/game_data/dialogue/use_case/save_gossip_menu_option_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -15,7 +16,7 @@ class GossipMenuOptionDetailViewModel with FieldControllerMixin {
   final persistedKey = signal<GossipMenuOptionKey?>(null);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   late final menuIdController = registerController(IntFieldController());
   late final optionIdController = registerController(IntFieldController());
@@ -71,7 +72,7 @@ class GossipMenuOptionDetailViewModel with FieldControllerMixin {
       persistedKey.value = key;
     } catch (error, stackTrace) {
       entity.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       LoggerUtil.instance.e(
         'Failed to load gossip_menu_option detail',
         error: error,
@@ -102,7 +103,7 @@ class GossipMenuOptionDetailViewModel with FieldControllerMixin {
       }
       entity.value = candidate.copyWith(optionId: storedKey.optionId);
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       if (!isDisposed) submitting.value = false;

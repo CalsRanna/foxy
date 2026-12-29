@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_quest_item_l
 import 'package:foxy/feature/game_data/dialogue/entity/emote_text_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/emote_text_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_list_view_model.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
@@ -63,11 +64,22 @@ void main() {
         repository.latest.count.complete(0);
         repository.latest.items.completeError(StateError('query failed'));
         await request;
-        expect(vm.refreshError.value, startsWith('刷新列表失败'));
+        expect(
+          FoxyTexts.chinese.resolve(vm.refreshError.value!),
+          startsWith('刷新列表失败'),
+        );
+        expect(vm.refreshError.value, isA<FoxyMessage>());
+        expect(
+          FoxyTexts.english.resolve(vm.refreshError.value!),
+          startsWith('Could not refresh the list.'),
+        );
 
         await expectLater(vm.copy(1), throwsStateError);
         expect(vm.errorMessage.value, isNotNull);
-        expect(vm.refreshError.value, startsWith('刷新列表失败'));
+        expect(
+          FoxyTexts.chinese.resolve(vm.refreshError.value!),
+          startsWith('刷新列表失败'),
+        );
       },
     );
 

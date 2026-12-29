@@ -14,7 +14,7 @@ void main() {
       "Text('模板补充')",
       "Text(context.t.tabs.addon)",
     );
-    assets['foxy_core|lib/foxy_defaults.g.dart'] = '''
+    assets['foxy_i18n|lib/foxy_defaults.g.dart'] = '''
 abstract final class FoxyDefaults {
  static const filtersEntry = '编号（entry）';
  static const tabsAddon = '附加属性';

@@ -16,9 +16,9 @@ mixin _CreatureOnKillReputationLinkedDetailViewModelMixin
 
   final submitting = signal(false);
 
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   FoxyMessage? lastRefreshFailure;
-  final refreshError = signal<String?>(null);
+  final refreshError = signal<FoxyMessage?>(null);
 
   late final creatureIDController = registerController(IntFieldController());
   late final rewOnKillRepFaction1Controller = registerController(
@@ -154,7 +154,7 @@ mixin _CreatureOnKillReputationLinkedDetailViewModelMixin
         await _refresh();
         if (linkToken != _linkToken || isDisposed) rethrow;
       }
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;
@@ -212,7 +212,7 @@ mixin _CreatureOnKillReputationLinkedDetailViewModelMixin
       entity.value = null;
       final failure = FoxyExceptions.describe(error);
       lastRefreshFailure = failure;
-      errorMessage.value = FoxyTexts.chinese.resolve(failure);
+      errorMessage.value = failure;
       refreshError.value = errorMessage.value;
       LoggerUtil.instance.e(
         'Failed to load single-row editor',

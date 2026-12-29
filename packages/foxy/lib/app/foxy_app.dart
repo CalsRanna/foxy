@@ -59,15 +59,16 @@ class FoxyApp extends StatelessWidget {
       themePreset,
       initialDark ? Brightness.dark : Brightness.light,
     );
+    // A community edition carries its own locale, so the framework widgets
+    // have to follow it instead of staying on the built-in Chinese or English.
+    final packLocale = selected == null ? null : localeOf(selected.locale);
 
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: _routerConfig,
-      locale: selected == null
-          ? null
-          : Locale(selected.locale.split('-').first),
+      locale: packLocale,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: const [Locale('en'), Locale('zh')],
+      supportedLocales: supportedLocales(packLocale),
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,
@@ -116,6 +117,31 @@ class FoxyApp extends StatelessWidget {
       },
     );
   }
+
+  /// Parses a pack locale such as `de-DE` or `zh-Hans-CN` into a Flutter locale.
+  @visibleForTesting
+  static Locale localeOf(String locale) {
+    final parts = locale.split('-');
+    final language = parts.first;
+    if (parts.length == 1) return Locale(language);
+    final script = parts[1].length == 4 ? parts[1] : null;
+    final country = script == null
+        ? parts[1]
+        : (parts.length > 2 ? parts[2] : null);
+    return Locale.fromSubtags(
+      languageCode: language,
+      scriptCode: script,
+      countryCode: country,
+    );
+  }
+
+  /// The active pack locale comes first so the framework resolves to it.
+  @visibleForTesting
+  static List<Locale> supportedLocales(Locale? packLocale) => [
+    ?packLocale,
+    const Locale('en'),
+    const Locale('zh'),
+  ];
 
   static Widget _buildRouterPlaceholder(BuildContext context) {
     return ColoredBox(color: FoxyTheme.colorsOf(context).background);

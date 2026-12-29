@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: AreaTableEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersAreaTableAreanameLangZhcn,
+    name: FoxyDefaults.filtersAreaTableAreanameLangZhCN,
   ),
 );
 
@@ -37,7 +37,7 @@ class _AreaTableListPageState extends State<AreaTableListPage>
   final viewModel = GetIt.instance.get<AreaTableListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

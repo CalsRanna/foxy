@@ -32,7 +32,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
   final viewModel = GetIt.instance.get<SpellLootTemplateLinkedListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
 
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;

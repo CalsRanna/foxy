@@ -38,7 +38,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
   final viewModel = GetIt.instance.get<SmartScriptListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

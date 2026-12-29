@@ -66,10 +66,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
   // Only a failed download needs an overlay so the user can retry underneath.
   @override
-  late final dialogError = computed(() {
-    final message = dialogFailure;
-    return message == null ? null : FoxyTexts.chinese.resolve(message);
-  });
+  late final dialogError = computed<FoxyMessage?>(() => dialogFailure);
 
   @override
   FoxyMessage? get dialogFailure =>

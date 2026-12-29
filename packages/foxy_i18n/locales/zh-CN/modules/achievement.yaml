@@ -42,7 +42,6 @@ fields:
   titleLangZhCN: "标题"
   type: "条件类型"
   uiOrder: "排序"
-  uiorder: "排序"
 titles:
   addReachingConditions: "新增达成条件"
   editCondition: "编辑达成条件"

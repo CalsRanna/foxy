@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: SkillLineEntity,
   filters: (
     id: FoxyDefaults.filtersBroadcastTextId,
-    name: FoxyDefaults.filtersSkillLineDisplaynameLangZhcn,
+    name: FoxyDefaults.filtersSkillLineDisplaynameLangZhCN,
   ),
 );
 
@@ -37,7 +37,7 @@ class _SkillLineListPageState extends State<SkillLineListPage>
   final viewModel = GetIt.instance.get<SkillLineListViewModel>();
 
   @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  ReadonlySignal<FoxyMessage?> get dialogError => viewModel.refreshError;
   @override
   FoxyMessage? get dialogFailure => viewModel.lastRefreshFailure;
 

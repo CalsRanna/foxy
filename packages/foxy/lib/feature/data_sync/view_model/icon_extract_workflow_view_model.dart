@@ -17,7 +17,7 @@ class IconExtractWorkflowViewModel {
   final progressDetail = signal('');
   GameIconExtractCount? _lastCount;
   FoxyMessage? _statusText;
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   FoxyMessage? _failure;
 
@@ -199,7 +199,7 @@ class IconExtractWorkflowViewModel {
 
   void _fail(FoxyMessage failure) {
     _failure = failure;
-    errorMessage.value = FoxyTexts.chinese.resolve(failure);
+    errorMessage.value = failure;
   }
 
   String _formatCount(GameIconExtractCount event, FoxyTexts texts) {

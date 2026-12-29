@@ -62,6 +62,39 @@ void main() {
     );
   });
 
+  test(
+    'Failures stay unresolved until the active locale renders them',
+    () async {
+      await testBuilder(
+        foxyViewModelBuilder(BuilderOptions.empty),
+        {
+          listAnnotationAsset: listAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAsset: sampleEntitySource,
+          repositoryAsset: sampleRepositorySource,
+          viewModelAsset: sampleViewModelSource,
+        },
+        outputs: {
+          'foxy|lib/view_model/sample_list_view_model.foxy_view_model.g.part':
+              decodedMatches(
+                allOf(<Matcher>[
+                  contains('final errorMessage = signal<FoxyMessage?>(null);'),
+                  contains('final refreshError = signal<FoxyMessage?>(null);'),
+                  contains(
+                    'errorMessage.value = FoxyExceptions.describe(error);',
+                  ),
+                  contains(
+                    'final failure = FoxyTexts.msg.errors.refreshFailed(',
+                  ),
+                  contains('FoxyExceptions.describe(error),'),
+                ]),
+              ),
+        },
+      );
+    },
+  );
+
   test('Nullable activity names fall back to the record key', () async {
     final entity = sampleEntitySource.replaceFirst(
       '  const SampleEntity({this.id = 0});',

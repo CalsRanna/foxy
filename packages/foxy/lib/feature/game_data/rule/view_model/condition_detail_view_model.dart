@@ -23,7 +23,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
   final persistedKey = signal<ConditionKey?>(null);
   final loading = signal(false);
   final submitting = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
 
   /// Currently selected condition type; drives the label/cascade rebuild of
   /// the param1/2/3 controls
@@ -138,7 +138,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
       persistedKey.value = key;
     } catch (error, stackTrace) {
       entity.value = null;
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       LoggerUtil.instance.e(
         'Failed to load details',
         error: error,
@@ -177,7 +177,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
         data,
       );
     } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
+      errorMessage.value = FoxyExceptions.describe(error);
       rethrow;
     } finally {
       submitting.value = false;

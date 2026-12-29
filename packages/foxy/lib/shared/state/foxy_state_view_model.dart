@@ -1,5 +1,6 @@
 import 'package:foxy/shared/state/language_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_theme_model.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
@@ -16,7 +17,7 @@ class FoxyStateViewModel {
   final language = LanguageViewModel();
   final initialized = signal(false);
   final loading = signal(false);
-  final errorMessage = signal<String?>(null);
+  final errorMessage = signal<FoxyMessage?>(null);
   final hasLocaleTables = signal(false);
   final localeEnabled = signal(false);
   final themeMode = signal(FoxyThemeMode.system);

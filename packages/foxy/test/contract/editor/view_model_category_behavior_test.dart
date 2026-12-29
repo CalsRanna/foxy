@@ -13,6 +13,7 @@ import 'package:foxy/feature/game_data/rule/repository/condition_repository.dart
 import 'package:foxy/feature/game_data/rule/view_model/condition_list_view_model.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
@@ -112,7 +113,10 @@ void main() {
       throwsStateError,
     );
     expect(viewModel.allFeatures.value.single.isFavorite, isTrue);
-    expect(viewModel.errorMessage.value, '内部状态异常，请重试');
+    expect(
+      FoxyTexts.chinese.resolve(viewModel.errorMessage.value!),
+      '内部状态异常，请重试',
+    );
   });
 
   test(
@@ -129,7 +133,10 @@ void main() {
 
       await expectLater(viewModel.start(), throwsA(isA<ValidationException>()));
       expect(viewModel.status.value, WorkflowStatus.failed);
-      expect(viewModel.errorMessage.value, contains('输入不合法'));
+      expect(
+        FoxyTexts.chinese.resolve(viewModel.errorMessage.value!),
+        contains('输入不合法'),
+      );
 
       await expectLater(viewModel.retry(), throwsA(isA<ValidationException>()));
       expect(viewModel.status.value, WorkflowStatus.failed);
