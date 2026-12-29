@@ -47,10 +47,11 @@ agentMessageWidgets:
 agentProviderDialog:
   "forExampleGpt4O": "For example, gpt-4o"
   localServiceCanBeLeftEmpty: "Optional for local providers"
-  modelName: "Model name"
   modelProvider: "Model provider"
-  reasoningSummary: "Reasoning"
   submit: "Enter the base URL and model name"
   "submit2": "Enter a valid base URL starting with http:// or https://"
   summaryOfRequestsForReasoningModels: "Request a reasoning summary if the model supports it"
   useAnyResponsesCompatibleProviderRequests: "Use a provider that supports the Responses API. Foxy sends requests to {baseUrl}/responses."
+  fields:
+    modelName: "Model name"
+    reasoningSummary: "Reasoning"

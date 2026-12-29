@@ -202,28 +202,28 @@ class DbcFactionView extends StatelessWidget {
     required TextBackedFieldController<int> flagsController,
   }) {
     final raceLabel = switch (slot) {
-      0 => context.t.modules.dbcFaction.raceMask0,
-      1 => context.t.modules.dbcFaction.raceMask1,
-      2 => context.t.modules.dbcFaction.raceMask2,
-      _ => context.t.modules.dbcFaction.raceMask3,
+      0 => context.t.modules.dbcFaction.fields.raceMask0,
+      1 => context.t.modules.dbcFaction.fields.raceMask1,
+      2 => context.t.modules.dbcFaction.fields.raceMask2,
+      _ => context.t.modules.dbcFaction.fields.raceMask3,
     };
     final classLabel = switch (slot) {
-      0 => context.t.modules.dbcFaction.classMask0,
-      1 => context.t.modules.dbcFaction.classMask1,
-      2 => context.t.modules.dbcFaction.classMask2,
-      _ => context.t.modules.dbcFaction.classMask3,
+      0 => context.t.modules.dbcFaction.fields.classMask0,
+      1 => context.t.modules.dbcFaction.fields.classMask1,
+      2 => context.t.modules.dbcFaction.fields.classMask2,
+      _ => context.t.modules.dbcFaction.fields.classMask3,
     };
     final baseLabel = switch (slot) {
-      0 => context.t.modules.dbcFaction.value0,
-      1 => context.t.modules.dbcFaction.value1,
-      2 => context.t.modules.dbcFaction.value2,
-      _ => context.t.modules.dbcFaction.value3,
+      0 => context.t.modules.dbcFaction.fields.value0,
+      1 => context.t.modules.dbcFaction.fields.value1,
+      2 => context.t.modules.dbcFaction.fields.value2,
+      _ => context.t.modules.dbcFaction.fields.value3,
     };
     final flagsLabel = switch (slot) {
-      0 => context.t.modules.dbcFaction.value02,
-      1 => context.t.modules.dbcFaction.value12,
-      2 => context.t.modules.dbcFaction.value22,
-      _ => context.t.modules.dbcFaction.value32,
+      0 => context.t.modules.dbcFaction.fields.value02,
+      1 => context.t.modules.dbcFaction.fields.value12,
+      2 => context.t.modules.dbcFaction.fields.value22,
+      _ => context.t.modules.dbcFaction.fields.value32,
     };
     return FoxyFormRow.detail(
       children: [

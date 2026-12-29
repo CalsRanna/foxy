@@ -54,6 +54,23 @@ void main() {
     );
   });
 
+  test('catalogFiles groups entries by their exact source yaml paths', () {
+    final files = FoxyTexts.catalogFiles();
+    expect(
+      files.keys,
+      containsAll([
+        'common.yaml',
+        'game/item.yaml',
+        'modules/item_template.yaml',
+      ]),
+    );
+    expect(
+      ((files['modules/item_template.yaml']!['fields']
+          as Map<String, Object>)['name']),
+      'Name',
+    );
+  });
+
   test('catalog keys differ by more than case', () {
     final seen = <String, String>{};
     for (final key in FoxyTexts.source.keys) {

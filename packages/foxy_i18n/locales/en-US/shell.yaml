@@ -33,11 +33,12 @@ directorySettingRow:
   browse: "Browse"
   directoryMissing: "Directory not found. Choose another directory."
   saveDirectoryFailed: "Could not save the directory. {reason}"
-  directoryPath: "Path"
   notConfiguredForImportingAndExporting: "Not configured for importing and exporting DBC files"
   notConfiguredToExtractIconsAnd: "Not configured to extract icons and export MPQ patches"
   chooseDirectoryFailed: "Could not select the directory. {reason}"
   selectOrEnterPath: "{title} — enter a path or browse"
+  fields:
+    directoryPath: "Path"
 featureCard:
   addToFavorites: "Add to favorites"
   pinToSidebar: "Pin to sidebar"

@@ -93,7 +93,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: context.t.modules.smartScript.entityNumber,
+            label: context.t.modules.smartScript.fields.entityNumber,
             width: 120,
             cell: (_, script) => Text(script.entryOrGuid.toString()),
           ),

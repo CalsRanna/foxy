@@ -104,17 +104,17 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _intField(
-              context.t.modules.itemDisplayInfo.value0,
+              context.t.modules.itemDisplayInfo.fields.value0,
               'GeosetGroup0',
               viewModel.geosetGroup0Controller,
             ),
             _intField(
-              context.t.modules.itemDisplayInfo.value1,
+              context.t.modules.itemDisplayInfo.fields.value1,
               'GeosetGroup1',
               viewModel.geosetGroup1Controller,
             ),
             _intField(
-              context.t.modules.itemDisplayInfo.value2,
+              context.t.modules.itemDisplayInfo.fields.value2,
               'GeosetGroup2',
               viewModel.geosetGroup2Controller,
             ),
@@ -123,12 +123,12 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _intField(
-              context.t.modules.itemDisplayInfo.helmetSVisible,
+              context.t.modules.itemDisplayInfo.fields.helmetSVisible,
               'HelmetGeosetVisID0',
               viewModel.helmetGeosetVisId0Controller,
             ),
             _intField(
-              context.t.modules.itemDisplayInfo.theHelmetIsVisible,
+              context.t.modules.itemDisplayInfo.fields.theHelmetIsVisible,
               'HelmetGeosetVisID1',
               viewModel.helmetGeosetVisId1Controller,
             ),
@@ -145,22 +145,22 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _stringField(
-              context.t.modules.itemDisplayInfo.mainIcon,
+              context.t.modules.itemDisplayInfo.fields.mainIcon,
               'InventoryIcon0',
               viewModel.inventoryIcon0Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.subIcon,
+              context.t.modules.itemDisplayInfo.fields.subIcon,
               'InventoryIcon1',
               viewModel.inventoryIcon1Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.leftModel,
+              context.t.modules.itemDisplayInfo.fields.leftModel,
               'ModelName0',
               viewModel.modelName0Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.rightModel,
+              context.t.modules.itemDisplayInfo.fields.rightModel,
               'ModelName1',
               viewModel.modelName1Controller,
             ),
@@ -169,12 +169,12 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _stringField(
-              context.t.modules.itemDisplayInfo.leftModelSticker,
+              context.t.modules.itemDisplayInfo.fields.leftModelSticker,
               'ModelTexture0',
               viewModel.modelTexture0Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.rightModelTab,
+              context.t.modules.itemDisplayInfo.fields.rightModelTab,
               'ModelTexture1',
               viewModel.modelTexture1Controller,
             ),
@@ -191,22 +191,22 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _stringField(
-              context.t.modules.itemDisplayInfo.topArmMap,
+              context.t.modules.itemDisplayInfo.fields.topArmMap,
               'Texture0',
               viewModel.texture0Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.lowerArmPap,
+              context.t.modules.itemDisplayInfo.fields.lowerArmPap,
               'Texture1',
               viewModel.texture1Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.handpad,
+              context.t.modules.itemDisplayInfo.fields.handpad,
               'Texture2',
               viewModel.texture2Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.aTorsoSticker,
+              context.t.modules.itemDisplayInfo.fields.aTorsoSticker,
               'Texture3',
               viewModel.texture3Controller,
             ),
@@ -215,22 +215,22 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _stringField(
-              context.t.modules.itemDisplayInfo.aTorsoSticker2,
+              context.t.modules.itemDisplayInfo.fields.aTorsoSticker2,
               'Texture4',
               viewModel.texture4Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.topLegSticker,
+              context.t.modules.itemDisplayInfo.fields.topLegSticker,
               'Texture5',
               viewModel.texture5Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.lowerLegPixmap,
+              context.t.modules.itemDisplayInfo.fields.lowerLegPixmap,
               'Texture6',
               viewModel.texture6Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.footpad,
+              context.t.modules.itemDisplayInfo.fields.footpad,
               'Texture7',
               viewModel.texture7Controller,
             ),

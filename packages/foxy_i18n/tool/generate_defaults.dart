@@ -17,10 +17,32 @@ const _targets = [
   ),
 ];
 
+/// Single source of truth for localized labels shared with `foxy_ui`.
+/// Drives both `FoxyUiDefaults` (standalone Chinese fallbacks) and
+/// `FoxyUiLabels` (the InheritedWidget provided by `FoxyTextScope`).
+const _uiLabelFields = [
+  (name: 'back', key: 'common.pagination.back', plural: false),
+  (name: 'copy', key: 'common.copy', plural: false),
+  (name: 'create', key: 'common.create', plural: false),
+  (name: 'delete', key: 'common.delete', plural: false),
+  (name: 'edit', key: 'common.edit', plural: false),
+  (name: 'forward', key: 'common.pagination.forward', plural: false),
+  (name: 'jump', key: 'common.pagination.jump', plural: false),
+  (name: 'newRecord', key: 'common.newRecord', plural: false),
+  (name: 'next', key: 'common.pagination.next', plural: false),
+  (name: 'noData', key: 'common.noData', plural: false),
+  (name: 'page', key: 'common.pagination.page', plural: false),
+  (name: 'previous', key: 'common.pagination.previous', plural: false),
+  (name: 'reset', key: 'common.reset', plural: false),
+  (name: 'results', key: 'common.results', plural: true),
+  (name: 'search', key: 'common.search', plural: false),
+];
+
 /// Annotations, domain options and UI defaults must stay const. They cannot
 /// depend on the host application, its locale, or the Flutter runtime.
 void generateDefaults(Map<String, String> files, bool check) {
   final data = LanguageSource.read(files);
+  final uiKeys = {for (final field in _uiLabelFields) field.key};
   for (final (name, path, groups) in _targets) {
     final owner = path.split('/').last.replaceFirst('.g.dart', '.dart');
     final out = StringBuffer()
@@ -32,19 +54,7 @@ void generateDefaults(Map<String, String> files, bool check) {
     for (final key in data.keys.toList()..sort()) {
       final parts = key.split('.');
       if (!groups.contains(parts.first) &&
-          !(name == 'FoxyUiDefaults' &&
-              (key.startsWith('common.pagination.') ||
-                  const {
-                    'common.results',
-                    'common.newRecord',
-                    'common.search',
-                    'common.reset',
-                    'common.create',
-                    'common.edit',
-                    'common.copy',
-                    'common.delete',
-                    'common.noData',
-                  }.contains(key)))) {
+          !(name == 'FoxyUiDefaults' && uiKeys.contains(key))) {
         continue;
       }
       final field =
@@ -56,6 +66,7 @@ void generateDefaults(Map<String, String> files, bool check) {
     out.writeln('}');
     writeGenerated(path, out.toString(), check);
   }
+  _generateUiLabels(check);
 }
 
 bool isDefault(String path) =>
@@ -74,4 +85,50 @@ void writeGenerated(String path, String code, bool check) {
   } else {
     file.writeAsStringSync(normalized);
   }
+}
+
+void _generateUiLabels(bool check) {
+  final out = StringBuffer()
+    ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
+    ..writeln('// dart format off')
+    ..writeln("part of 'foxy_ui_labels.dart';")
+    ..writeln()
+    ..writeln(
+      '/// Supplied by the host so shared widgets do not depend on an app catalog.',
+    )
+    ..writeln('class FoxyUiLabels extends InheritedWidget {');
+  for (final field in _uiLabelFields) {
+    final type = field.plural ? 'String Function(int)' : 'String';
+    out.writeln('  final $type ${field.name};');
+  }
+  out
+    ..writeln()
+    ..writeln('  const FoxyUiLabels({')
+    ..writeln('    super.key,')
+    ..writeln('    required super.child,');
+  for (final field in _uiLabelFields) {
+    out.writeln('    required this.${field.name},');
+  }
+  out
+    ..writeln('  });')
+    ..writeln()
+    ..writeln('  @override')
+    ..writeln('  bool updateShouldNotify(FoxyUiLabels oldWidget) =>');
+  for (var i = 0; i < _uiLabelFields.length; i++) {
+    final name = _uiLabelFields[i].name;
+    final suffix = i == _uiLabelFields.length - 1 ? ';' : ' ||';
+    out.writeln('      $name != oldWidget.$name$suffix');
+  }
+  out
+    ..writeln()
+    ..writeln('  static FoxyUiLabels? maybeOf(BuildContext context) =>')
+    ..writeln(
+      '      context.dependOnInheritedWidgetOfExactType<FoxyUiLabels>();',
+    )
+    ..writeln('}');
+  writeGenerated(
+    '../foxy_ui/lib/src/foxy_ui_labels.g.dart',
+    out.toString(),
+    check,
+  );
 }

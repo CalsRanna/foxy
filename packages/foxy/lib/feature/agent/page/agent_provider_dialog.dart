@@ -57,7 +57,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             ),
           ),
           FoxyFormItem(
-            label: context.t.assistant.agentProviderDialog.modelName,
+            label: context.t.assistant.agentProviderDialog.fields.modelName,
             child: FoxyStringInput(
               controller: _modelController,
               placeholder:
@@ -79,7 +79,8 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             ),
           ),
           FoxyFormItem(
-            label: context.t.assistant.agentProviderDialog.reasoningSummary,
+            label:
+                context.t.assistant.agentProviderDialog.fields.reasoningSummary,
             child: Align(
               alignment: Alignment.centerLeft,
               child: ShadSwitch(

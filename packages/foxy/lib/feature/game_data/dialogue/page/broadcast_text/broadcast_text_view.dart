@@ -108,22 +108,22 @@ class BroadcastTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _emoteField(
-              context.t.modules.broadcastText.emote1,
+              context.t.modules.broadcastText.fields.emote1,
               'EmoteID1',
               viewModel.emoteId1Controller,
             ),
             _delayField(
-              context.t.modules.broadcastText.delay1,
+              context.t.modules.broadcastText.fields.delay1,
               'EmoteDelay1',
               viewModel.emoteDelay1Controller,
             ),
             _emoteField(
-              context.t.modules.broadcastText.emote2,
+              context.t.modules.broadcastText.fields.emote2,
               'EmoteID2',
               viewModel.emoteId2Controller,
             ),
             _delayField(
-              context.t.modules.broadcastText.delay2,
+              context.t.modules.broadcastText.fields.delay2,
               'EmoteDelay2',
               viewModel.emoteDelay2Controller,
             ),
@@ -132,12 +132,12 @@ class BroadcastTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _emoteField(
-              context.t.modules.broadcastText.emote3,
+              context.t.modules.broadcastText.fields.emote3,
               'EmoteID3',
               viewModel.emoteId3Controller,
             ),
             _delayField(
-              context.t.modules.broadcastText.delay3,
+              context.t.modules.broadcastText.fields.delay3,
               'EmoteDelay3',
               viewModel.emoteDelay3Controller,
             ),

@@ -8,7 +8,6 @@ combinedExportDialog:
   filesAndPatchCreated: "已导出 {completed} 个 DBC 文件{skipped}，并生成 MPQ 补丁 {name}。"
   exportingDbcAndMpq: "正在一键导出 DBC + MPQ"
   defaultFilename: "留空将使用默认文件名 {defaultPatchFileName}"
-  mpqFilename: "MPQ 文件名"
   noMatchingTables: "没有匹配的表"
   noTablesToExport: "没有可导出的表"
   oneKeyExportCancelled: "一键导出已取消。"
@@ -18,6 +17,8 @@ combinedExportDialog:
   reselect: "重新选择"
   table: "表名"
   emptySelection: "所选表均为空，未生成 MPQ 补丁。"
+  fields:
+    mpqFilename: "MPQ 文件名"
 combinedExportWorkflow:
   exportError: "导出出错：{reason:message}"
   prepare: "读取 DBC 表统计失败：{reason:message}"
@@ -112,7 +113,6 @@ mpqExportDialog:
   exportMpqPatch: "导出 MPQ 补丁"
   exportingMpqPatches: "正在导出 MPQ 补丁"
   defaultFilename: "留空将使用默认文件名 {defaultPatchFileName}"
-  mpqFilename: "MPQ 文件名"
   patchCreated: "已生成 MPQ 补丁 {name}，打包 {completed} 张 DBC 表{skipped}。"
   noMatchingTables: "没有匹配的表"
   noTablesToExport: "没有可导出的表"
@@ -123,6 +123,8 @@ mpqExportDialog:
   table: "表名"
   patchCancelled: "MPQ 补丁导出已取消。"
   emptySelection: "所选表均为空，未生成 MPQ 补丁。"
+  fields:
+    mpqFilename: "MPQ 文件名"
 mpqExportWorker:
   error: "Worker 错误: {error}"
 mpqExportWorkflow:

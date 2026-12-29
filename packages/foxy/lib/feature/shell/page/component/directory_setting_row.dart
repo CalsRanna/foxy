@@ -39,7 +39,7 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
       children: [
         FoxyDialog.hint(context, context.t.metadata(target.description)),
         FoxyFormItem(
-          label: context.t.shell.directorySettingRow.directoryPath,
+          label: context.t.shell.directorySettingRow.fields.directoryPath,
           child: Row(
             spacing: FoxyTheme.spacingSm,
             children: [

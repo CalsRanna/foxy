@@ -49,8 +49,8 @@ void main() {
         t.definition(SmartScriptConstants.actionTypes[28]!),
         'Remove auras from spell (REMOVEAURASFROMSPELL)',
       );
-      expect(t.modules.dbcFaction.value0, 'Base rep. 0');
-      expect(t.modules.dbcFaction.value02, 'Rep. flags 0');
+      expect(t.modules.dbcFaction.fields.value0, 'Base rep. 0');
+      expect(t.modules.dbcFaction.fields.value02, 'Rep. flags 0');
     },
   );
 
@@ -154,30 +154,31 @@ void main() {
     );
   });
 
-  test('standalone form labels validate width without rejecting long descriptions', () {
+  test('form field labels validate width without rejecting long descriptions', () {
     const long = '1234567890123';
     final pack = FoxyTexts.community('en', {
       'shell.yaml':
-          'directorySettingRow:\n  directoryPath: "$long"\n  selectOrEnterPath: "$long {title}"',
+          'directorySettingRow:\n  fields:\n    directoryPath: "$long"\n  selectOrEnterPath: "$long {title}"',
       'modules/item_display_info.yaml':
-          'subIcon: "$long"\ntitles:\n  iconsAndModels: "$long"',
-      'modules/condition.yaml': 'articlesReferences: "$long"',
-      'modules/disable.yaml': 'fieldId: "$long"',
-      'modules/smart_script.yaml': 'triggerProbability: "$long"',
-      'assistant.yaml': 'agentProviderDialog:\n  reasoningSummary: "$long"',
+          'fields:\n  subIcon: "$long"\ntitles:\n  iconsAndModels: "$long"',
+      'modules/condition.yaml': 'fields:\n  articlesReferences: "$long"',
+      'modules/disable.yaml': 'fields:\n  fieldId: "$long"',
+      'modules/smart_script.yaml': 'fields:\n  triggerProbability: "$long"',
+      'assistant.yaml':
+          'agentProviderDialog:\n  fields:\n    reasoningSummary: "$long"',
     });
     expect(
       pack.invalid,
       unorderedEquals([
-        'shell.directorySettingRow.directoryPath',
-        'modules.itemDisplayInfo.subIcon',
-        'modules.condition.articlesReferences',
-        'modules.disable.fieldId',
-        'modules.smartScript.triggerProbability',
-        'assistant.agentProviderDialog.reasoningSummary',
+        'shell.directorySettingRow.fields.directoryPath',
+        'modules.itemDisplayInfo.fields.subIcon',
+        'modules.condition.fields.articlesReferences',
+        'modules.disable.fields.fieldId',
+        'modules.smartScript.fields.triggerProbability',
+        'assistant.agentProviderDialog.fields.reasoningSummary',
       ]),
     );
-    expect(pack.shell.directorySettingRow.directoryPath, '目录路径');
+    expect(pack.shell.directorySettingRow.fields.directoryPath, '目录路径');
     expect(pack.modules.itemDisplayInfo.titles.iconsAndModels, long);
     expect(
       pack.shell.directorySettingRow.selectOrEnterPath('Path'),

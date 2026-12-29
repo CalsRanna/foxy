@@ -199,6 +199,29 @@ GeneratedTexts generate(
   for (final value in quality) {
     lookupsOut.writeln('  $value: _Id.gameItemQuality$value,');
   }
+  lookupsOut
+    ..writeln('};')
+    ..writeln()
+    ..writeln('const _filePaths = <String, String>{');
+  final filePrefixes = <String, String>{
+    for (final name in chinese.keys)
+      name
+              .substring(0, name.length - 5)
+              .split('/')
+              .map(
+                (part) => part.replaceAllMapped(
+                  RegExp('_([a-z0-9])'),
+                  (m) => m[1]!.toUpperCase(),
+                ),
+              )
+              .join('.'):
+          name,
+  };
+  for (final prefix in filePrefixes.keys.toList()..sort()) {
+    lookupsOut.writeln(
+      '  ${_literal(prefix)}: ${_literal(filePrefixes[prefix]!)},',
+    );
+  }
   lookupsOut.writeln('};');
 
   final zhOut = _writeEntries('_zhEntries', entryList, compiledZh);

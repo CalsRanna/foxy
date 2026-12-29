@@ -33,11 +33,12 @@ directorySettingRow:
   browse: "浏览目录"
   directoryMissing: "目录不存在，请重新设置。"
   saveDirectoryFailed: "保存目录失败：{reason:message}"
-  directoryPath: "目录路径"
   notConfiguredForImportingAndExporting: "尚未配置 · 用于导入和导出 DBC 文件"
   notConfiguredToExtractIconsAnd: "尚未配置 · 用于提取图标和导出 MPQ 补丁"
   chooseDirectoryFailed: "选择目录失败：{reason:message}"
   selectOrEnterPath: "选择或输入{title}路径"
+  fields:
+    directoryPath: "目录路径"
 featureCard:
   addToFavorites: "收藏到首页"
   pinToSidebar: "钉到侧边栏"

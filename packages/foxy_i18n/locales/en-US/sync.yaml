@@ -8,7 +8,6 @@ combinedExportDialog:
   filesAndPatchCreated: "Exported {completed} DBC files{skipped} and created MPQ patch {name}."
   exportingDbcAndMpq: "Exporting DBC and MPQ"
   defaultFilename: "Leave blank to use {defaultPatchFileName}."
-  mpqFilename: "MPQ filename"
   noMatchingTables: "No matching tables"
   noTablesToExport: "No tables to export"
   oneKeyExportCancelled: "Combined export cancelled."
@@ -18,6 +17,8 @@ combinedExportDialog:
   reselect: "Reselect"
   table: "Table"
   emptySelection: "All selected tables are empty. No MPQ patch was created."
+  fields:
+    mpqFilename: "MPQ filename"
 combinedExportWorkflow:
   exportError: "Export failed. {reason}"
   prepare: "Could not read DBC table statistics. {reason}"
@@ -112,7 +113,6 @@ mpqExportDialog:
   exportMpqPatch: "Export MPQ patch"
   exportingMpqPatches: "Exporting MPQ patches"
   defaultFilename: "Leave blank to use {defaultPatchFileName}."
-  mpqFilename: "MPQ filename"
   patchCreated: "Created MPQ patch {name} with {completed} DBC tables{skipped}."
   noMatchingTables: "No matching tables"
   noTablesToExport: "No tables to export"
@@ -123,6 +123,8 @@ mpqExportDialog:
   table: "Table"
   patchCancelled: "The MPQ patch export has been cancelled"
   emptySelection: "All selected tables are empty. No MPQ patch was created."
+  fields:
+    mpqFilename: "MPQ filename"
 mpqExportWorker:
   error: "Worker error: {error}"
 mpqExportWorkflow:

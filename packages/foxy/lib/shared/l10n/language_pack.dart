@@ -113,28 +113,7 @@ final class LanguagePack {
         'format: 1\nid: my-translation\nlocale: $locale\nname: "My translation"\n',
       ),
     );
-    final data = chinese ? FoxyTexts.source : FoxyTexts.template;
-    final files = <String, Map<String, Object>>{};
-    for (final e in data.entries) {
-      final path = e.key.split('.');
-      final group = path.removeAt(0);
-      var file = group.replaceAllMapped(
-        RegExp('[A-Z]'),
-        (m) => '_${m[0]!.toLowerCase()}',
-      );
-      if (group == 'modules' || group == 'game') {
-        file +=
-            '/${path.removeAt(0).replaceAllMapped(RegExp('[A-Z]'), (m) => '_${m[0]!.toLowerCase()}')}';
-      }
-      var node = files.putIfAbsent('$file.yaml', () => {});
-      while (path.length > 1) {
-        node = node.putIfAbsent(
-          path.removeAt(0),
-          () => <String, Object>{},
-        ) as Map<String, Object>;
-      }
-      node[path.single] = e.value;
-    }
+    final files = FoxyTexts.catalogFiles(chinese: chinese);
     void emit(Map<Object?, Object?> map, String indent, StringBuffer out) {
       for (final e in map.entries) {
         final value = e.value;

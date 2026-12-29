@@ -15,29 +15,6 @@ abstract final class LanguageSource {
     unicode: true,
   );
 
-  // These existing pack keys also supply FoxyFormItem labels. Only direct
-  // leaves in these module namespaces are fields, never columns or titles.
-  static final _moduleFormLabel = RegExp(
-    r'^modules\.(broadcastText|dbcFaction|disable|holiday|itemDisplayInfo|'
-    r'itemRandomProperties|itemRandomSuffix|itemSet|npcText|smartScript)\.\w+$',
-  );
-  static final _conditionFormLabel = RegExp(
-    r'^modules\.condition\.(?!creature$|objective[0-9]+$)\w+$',
-  );
-  static const _standaloneFormLabels = {
-    'assistant.agentProviderDialog.modelName',
-    'assistant.agentProviderDialog.reasoningSummary',
-    'feedback.descriptionLabel',
-    'feedback.environmentSection',
-    'feedback.errorLogSection',
-    'feedback.kindLabel',
-    'feedback.serverOriginLabel',
-    'feedback.titleLabel',
-    'shell.directorySettingRow.directoryPath',
-    'sync.combinedExportDialog.mpqFilename',
-    'sync.mpqExportDialog.mpqFilename',
-  };
-
   /// Strings are literal text, integers are argument slots.
   static List<Object> compile(String path, String text, List<String> names) {
     if (text.startsWith('@') && !text.startsWith('@@')) {
@@ -46,11 +23,7 @@ abstract final class LanguageSource {
       );
     }
     final source = text.startsWith('@@') ? text.substring(1) : text;
-    if ((path.contains('.fields.') ||
-            _standaloneFormLabels.contains(path) ||
-            _moduleFormLabel.hasMatch(path) ||
-            _conditionFormLabel.hasMatch(path)) &&
-        !fitsField(source.replaceAll(_parameter, '0'))) {
+    if (isFieldLabel(path) && !fitsField(source.replaceAll(_parameter, '0'))) {
       throw FormatException('Invalid field label width: $path');
     }
     final parts = <Object>[];
@@ -81,6 +54,8 @@ abstract final class LanguageSource {
     final width = label.runes.length + _wide.allMatches(label).length;
     return width > 0 && width <= 12 && !source.contains('\n');
   }
+
+  static bool isFieldLabel(String path) => path.contains('.fields.');
 
   static String normalize(String source, Map<String, String> parameters) {
     final text = source.replaceAllMapped(_parameter, (match) {

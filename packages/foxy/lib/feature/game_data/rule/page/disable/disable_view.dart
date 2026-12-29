@@ -161,15 +161,15 @@ class DisableView extends StatelessWidget {
 
   String _entryLabel(BuildContext context, int sourceType) =>
       switch (sourceType) {
-        0 => context.t.modules.disable.spellId,
-        1 => context.t.modules.disable.questId,
-        2 || 6 || 8 => context.t.modules.disable.mapId,
-        3 => context.t.modules.disable.fieldId,
-        4 => context.t.modules.disable.conditionsOfAchievementId,
-        5 => context.t.modules.disable.outdoorPvpId,
-        7 => context.t.modules.disable.gameObjectId,
-        9 => context.t.modules.disable.gameEventId,
-        10 => context.t.modules.disable.entry,
-        _ => context.t.modules.disable.objectiveId,
+        0 => context.t.modules.disable.fields.spellId,
+        1 => context.t.modules.disable.fields.questId,
+        2 || 6 || 8 => context.t.modules.disable.fields.mapId,
+        3 => context.t.modules.disable.fields.fieldId,
+        4 => context.t.modules.disable.fields.conditionsOfAchievementId,
+        5 => context.t.modules.disable.fields.outdoorPvpId,
+        7 => context.t.modules.disable.fields.gameObjectId,
+        9 => context.t.modules.disable.fields.gameEventId,
+        10 => context.t.modules.disable.fields.entry,
+        _ => context.t.modules.disable.fields.objectiveId,
       };
 }

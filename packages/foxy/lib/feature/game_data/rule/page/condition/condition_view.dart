@@ -71,7 +71,7 @@ class ConditionView extends StatelessWidget {
                   ),
           );
           final elseGroupItem = _numberItem(
-            context.t.modules.condition.logicalGrouping,
+            context.t.modules.condition.fields.logicalGrouping,
             'ElseGroup',
             viewModel.elseGroupController,
           );
@@ -315,19 +315,20 @@ class ConditionView extends StatelessWidget {
     }
 
     final label = switch (sourceType) {
-      >= 1 && <= 12 || 28 => context.t.modules.condition.articlesReferences,
-      13 || 17 || 18 || 21 || 24 => context.t.modules.condition.spellId,
-      14 => context.t.modules.condition.npcTextId,
-      15 => context.t.modules.condition.optionId,
-      16 || 20 || 29 => context.t.modules.condition.creatureId,
-      19 => context.t.modules.condition.questId,
+      >= 1 && <= 12 ||
+      28 => context.t.modules.condition.fields.articlesReferences,
+      13 || 17 || 18 || 21 || 24 => context.t.modules.condition.fields.spellId,
+      14 => context.t.modules.condition.fields.npcTextId,
+      15 => context.t.modules.condition.fields.optionId,
+      16 || 20 || 29 => context.t.modules.condition.fields.creatureId,
+      19 => context.t.modules.condition.fields.questId,
       22 => 'SmartAI/GUID',
-      23 => context.t.modules.condition.itemId,
+      23 => context.t.modules.condition.fields.itemId,
       30 =>
         sourceGroup == 0
-            ? context.t.modules.condition.creatureId
-            : context.t.modules.condition.gameObject,
-      _ => context.t.modules.condition.sourceEntry,
+            ? context.t.modules.condition.fields.creatureId
+            : context.t.modules.condition.fields.gameObject,
+      _ => context.t.modules.condition.fields.sourceEntry,
     };
     // Dispatch by source type to the concrete-row-type picker; no erasure.
     final editor = switch (sourceType) {
@@ -364,22 +365,22 @@ class ConditionView extends StatelessWidget {
           controller: viewModel.sourceGroupController.enumController,
           options: {
             0: context.t.modules.condition.creature,
-            1: context.t.modules.condition.gameObject,
+            1: context.t.modules.condition.fields.gameObject,
           },
           placeholder: 'SourceGroup',
         ),
       );
     }
     final label = switch (sourceType) {
-      >= 1 && <= 12 || 28 => context.t.modules.condition.lootTemplates,
-      13 => context.t.modules.condition.effectMask,
-      14 => context.t.modules.condition.dialogueMenuId,
-      15 => context.t.modules.condition.dialogueMenuId,
-      18 || 21 => context.t.modules.condition.creatureId,
-      20 => context.t.modules.condition.value,
-      22 => context.t.modules.condition.conditionSourceTypeSmartEvent,
-      23 => context.t.modules.condition.businessmanBiologicals,
-      _ => context.t.modules.condition.sourceGroup,
+      >= 1 && <= 12 || 28 => context.t.modules.condition.fields.lootTemplates,
+      13 => context.t.modules.condition.fields.effectMask,
+      14 => context.t.modules.condition.fields.dialogueMenuId,
+      15 => context.t.modules.condition.fields.dialogueMenuId,
+      18 || 21 => context.t.modules.condition.fields.creatureId,
+      20 => context.t.modules.condition.fields.value,
+      22 => context.t.modules.condition.fields.conditionSourceTypeSmartEvent,
+      23 => context.t.modules.condition.fields.businessmanBiologicals,
+      _ => context.t.modules.condition.fields.defaultSourceGroup,
     };
     return _numberItem(
       label,
@@ -402,8 +403,8 @@ class ConditionView extends StatelessWidget {
     }
     return _numberItem(
       sourceType == 30
-          ? context.t.modules.condition.generateGuid
-          : context.t.modules.condition.sourceId,
+          ? context.t.modules.condition.fields.generateGuid
+          : context.t.modules.condition.fields.defaultSourceId,
       'SourceId',
       viewModel.sourceIdController.numberController,
     );

@@ -107,22 +107,22 @@ class ItemRandomSuffixView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              context.t.modules.itemRandomSuffix.enchanting0,
+              context.t.modules.itemRandomSuffix.fields.enchanting0,
               'Enchantment0',
               viewModel.enchantment0Controller,
             ),
             _allocationField(
-              context.t.modules.itemRandomSuffix.value0,
+              context.t.modules.itemRandomSuffix.fields.value0,
               'AllocationPct0',
               viewModel.allocationPct0Controller,
             ),
             _enchantmentField(
-              context.t.modules.itemRandomSuffix.enchanting1,
+              context.t.modules.itemRandomSuffix.fields.enchanting1,
               'Enchantment1',
               viewModel.enchantment1Controller,
             ),
             _allocationField(
-              context.t.modules.itemRandomSuffix.value1,
+              context.t.modules.itemRandomSuffix.fields.value1,
               'AllocationPct1',
               viewModel.allocationPct1Controller,
             ),
@@ -131,22 +131,22 @@ class ItemRandomSuffixView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              context.t.modules.itemRandomSuffix.enchanting2,
+              context.t.modules.itemRandomSuffix.fields.enchanting2,
               'Enchantment2',
               viewModel.enchantment2Controller,
             ),
             _allocationField(
-              context.t.modules.itemRandomSuffix.value2,
+              context.t.modules.itemRandomSuffix.fields.value2,
               'AllocationPct2',
               viewModel.allocationPct2Controller,
             ),
             _enchantmentField(
-              context.t.modules.itemRandomSuffix.enchanting3,
+              context.t.modules.itemRandomSuffix.fields.enchanting3,
               'Enchantment3',
               viewModel.enchantment3Controller,
             ),
             _allocationField(
-              context.t.modules.itemRandomSuffix.value3,
+              context.t.modules.itemRandomSuffix.fields.value3,
               'AllocationPct3',
               viewModel.allocationPct3Controller,
             ),
@@ -155,12 +155,12 @@ class ItemRandomSuffixView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              context.t.modules.itemRandomSuffix.enchanting4,
+              context.t.modules.itemRandomSuffix.fields.enchanting4,
               'Enchantment4',
               viewModel.enchantment4Controller,
             ),
             _allocationField(
-              context.t.modules.itemRandomSuffix.value4,
+              context.t.modules.itemRandomSuffix.fields.value4,
               'AllocationPct4',
               viewModel.allocationPct4Controller,
             ),

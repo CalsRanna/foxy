@@ -261,7 +261,8 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   FoxyFormItem(
-                    label: context.t.sync.combinedExportDialog.mpqFilename,
+                    label:
+                        context.t.sync.combinedExportDialog.fields.mpqFilename,
                     child: FoxyStringInput(
                       controller: _fileNameController,
                       placeholder:

@@ -57,7 +57,7 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _numberItem(
-                          context.t.modules.smartScript.entityNumber,
+                          context.t.modules.smartScript.fields.entityNumber,
                           'entryorguid',
                           viewModel.entryOrGuidController,
                         ),
@@ -74,7 +74,7 @@ class SmartScriptView extends StatelessWidget {
                         ),
                         _numberItem('ID', 'id', viewModel.idController),
                         _numberItem(
-                          context.t.modules.smartScript.linkEventId,
+                          context.t.modules.smartScript.fields.linkEventId,
                           'link',
                           viewModel.linkController,
                         ),
@@ -130,7 +130,12 @@ class SmartScriptView extends StatelessWidget {
                           ),
                         ),
                         _numberItem(
-                          context.t.modules.smartScript.triggerProbability,
+                          context
+                              .t
+                              .modules
+                              .smartScript
+                              .fields
+                              .triggerProbability,
                           'event_chance',
                           viewModel.eventChanceController,
                         ),
@@ -298,17 +303,17 @@ class SmartScriptView extends StatelessWidget {
                           viewModel.targetParam4Controller,
                         ),
                         _doubleItem(
-                          context.t.modules.smartScript.xCoordinates,
+                          context.t.modules.smartScript.fields.xCoordinates,
                           'target_x',
                           viewModel.targetXController,
                         ),
                         _doubleItem(
-                          context.t.modules.smartScript.yCoordinates,
+                          context.t.modules.smartScript.fields.yCoordinates,
                           'target_y',
                           viewModel.targetYController,
                         ),
                         _doubleItem(
-                          context.t.modules.smartScript.zCoordinates,
+                          context.t.modules.smartScript.fields.zCoordinates,
                           'target_z',
                           viewModel.targetZController,
                         ),
@@ -317,7 +322,7 @@ class SmartScriptView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         _doubleItem(
-                          context.t.modules.smartScript.orientation,
+                          context.t.modules.smartScript.fields.orientation,
                           'target_o',
                           viewModel.targetOController,
                         ),

@@ -47,10 +47,11 @@ agentMessageWidgets:
 agentProviderDialog:
   "forExampleGpt4O": "例如 gpt-4o"
   localServiceCanBeLeftEmpty: "本地服务可留空"
-  modelName: "模型名称"
   modelProvider: "模型服务商"
-  reasoningSummary: "推理摘要"
   submit: "请填写 Base URL 和模型名称"
   "submit2": "Base URL 必须以 http:// 或 https:// 开头并包含有效地址"
   summaryOfRequestsForReasoningModels: "请求推理摘要（仅支持的模型）"
   useAnyResponsesCompatibleProviderRequests: "支持任意兼容 Responses 协议的服务商，请求发往 {baseUrl}/responses。"
+  fields:
+    modelName: "模型名称"
+    reasoningSummary: "推理摘要"

@@ -108,7 +108,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
         spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormItem(
-            label: l10n.feedback.kindLabel,
+            label: l10n.feedback.fields.kindLabel,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FoxySegmentedControl<FeedbackKind>(
@@ -125,7 +125,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             ),
           ),
           FoxyFormItem(
-            label: l10n.feedback.serverOriginLabel,
+            label: l10n.feedback.fields.serverOriginLabel,
             child: Align(
               alignment: Alignment.centerLeft,
               child: FoxySegmentedControl<FeedbackServerOrigin>(
@@ -142,7 +142,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             ),
           ),
           FoxyFormItem(
-            label: l10n.feedback.titleLabel,
+            label: l10n.feedback.fields.titleLabel,
             child: FoxyStringInput(
               controller: _titleController,
               placeholder: context.t.metadata(_kind.titlePlaceholder),
@@ -156,7 +156,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             spacing: FoxyTheme.spacingXs,
             children: [
               FoxyFormItem(
-                label: l10n.feedback.descriptionLabel,
+                label: l10n.feedback.fields.descriptionLabel,
                 child: ShadInput(
                   controller: _descriptionController,
                   placeholder: Text(
@@ -201,7 +201,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
     final l10n = context.t;
     final diagnostics = _diagnostics;
     return FoxyFormItem(
-      label: l10n.feedback.environmentSection,
+      label: l10n.feedback.fields.environmentSection,
       child: FoxyDialog.panel(
         context,
         readOnly: true,
@@ -263,7 +263,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
         ? l10n.feedback.errorLogIncluded(diagnostics!.errorLogLineCount)
         : l10n.feedback.errorLogEmpty;
     return FoxyFormItem(
-      label: l10n.feedback.errorLogSection,
+      label: l10n.feedback.fields.errorLogSection,
       child: Align(
         alignment: Alignment.centerLeft,
         child: ShadCheckbox(

@@ -259,22 +259,22 @@ class NpcTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _delayField(
-              context.t.modules.npcText.delay1,
+              context.t.modules.npcText.fields.delay1,
               'em${index}_0',
               delay0Controller,
             ),
             _emoteField(
-              context.t.modules.npcText.emote1,
+              context.t.modules.npcText.fields.emote1,
               'em${index}_1',
               emote0Controller,
             ),
             _delayField(
-              context.t.modules.npcText.delay2,
+              context.t.modules.npcText.fields.delay2,
               'em${index}_2',
               delay1Controller,
             ),
             _emoteField(
-              context.t.modules.npcText.emote2,
+              context.t.modules.npcText.fields.emote2,
               'em${index}_3',
               emote1Controller,
             ),
@@ -283,12 +283,12 @@ class NpcTextView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _delayField(
-              context.t.modules.npcText.delay3,
+              context.t.modules.npcText.fields.delay3,
               'em${index}_4',
               delay2Controller,
             ),
             _emoteField(
-              context.t.modules.npcText.emote3,
+              context.t.modules.npcText.fields.emote3,
               'em${index}_5',
               emote2Controller,
             ),

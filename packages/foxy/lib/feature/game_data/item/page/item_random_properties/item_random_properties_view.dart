@@ -94,22 +94,22 @@ class ItemRandomPropertiesView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              context.t.modules.itemRandomProperties.enchanting0,
+              context.t.modules.itemRandomProperties.fields.enchanting0,
               'Enchantment0',
               viewModel.enchantment0Controller,
             ),
             _enchantmentField(
-              context.t.modules.itemRandomProperties.enchanting1,
+              context.t.modules.itemRandomProperties.fields.enchanting1,
               'Enchantment1',
               viewModel.enchantment1Controller,
             ),
             _enchantmentField(
-              context.t.modules.itemRandomProperties.enchanting2,
+              context.t.modules.itemRandomProperties.fields.enchanting2,
               'Enchantment2',
               viewModel.enchantment2Controller,
             ),
             _enchantmentField(
-              context.t.modules.itemRandomProperties.enchanting3,
+              context.t.modules.itemRandomProperties.fields.enchanting3,
               'Enchantment3',
               viewModel.enchantment3Controller,
             ),
@@ -118,7 +118,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _enchantmentField(
-              context.t.modules.itemRandomProperties.enchanting4,
+              context.t.modules.itemRandomProperties.fields.enchanting4,
               'Enchantment4',
               viewModel.enchantment4Controller,
             ),

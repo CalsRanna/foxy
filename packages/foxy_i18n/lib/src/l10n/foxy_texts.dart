@@ -91,6 +91,39 @@ final class FoxyTexts extends FoxyTerms<String> {
   static FoxyMessage assetMessage(AssetMessage message) =>
       FoxyMessage._(_Table.paths[message.path]!, message.arguments);
 
+  /// Translator catalog grouped by relative YAML file path and nested keys,
+  /// preserving the exact directory layout of the source locale files.
+  static Map<String, Map<String, Object>> catalogFiles({bool chinese = false}) {
+    final entries = chinese ? _zhEntries : _enEntries;
+    final files = <String, Map<String, Object>>{};
+    for (final id in _Id.values) {
+      final segments = id.path.split('.');
+      String? filePath;
+      var prefixLength = segments.length - 1;
+      while (prefixLength > 0) {
+        final candidate = segments.sublist(0, prefixLength).join('.');
+        final match = _filePaths[candidate];
+        if (match != null) {
+          filePath = match;
+          break;
+        }
+        prefixLength--;
+      }
+      if (filePath == null) {
+        throw StateError('No catalog file mapping for ${id.path}');
+      }
+      var node = files.putIfAbsent(filePath, () => <String, Object>{});
+      for (var i = prefixLength; i < segments.length - 1; i++) {
+        node = node.putIfAbsent(
+          segments[i],
+          () => <String, Object>{},
+        ) as Map<String, Object>;
+      }
+      node[segments.last] = _decompileEntry(entries[id.index], id.names);
+    }
+    return files;
+  }
+
   /// Only for fixed labels from const declarations, never user or record data.
   static FoxyMessage metadataMessage(String label) {
     final id = _metadata[label] ?? _definitions[label];
@@ -256,7 +289,7 @@ final class _Table {
       }
     }
     final text = result.toString();
-    if (id.path.contains('.fields.') &&
+    if (LanguageSource.isFieldLabel(id.path) &&
         !identical(this, FoxyTexts.chinese._table) &&
         !LanguageSource.fitsField(text)) {
       return null;

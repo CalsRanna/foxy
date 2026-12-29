@@ -169,15 +169,19 @@ extension type AssistantAgentMessageWidgetsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type AssistantAgentProviderDialogTerms<R>._(_Emit<R> _emit) {
+  AssistantAgentProviderDialogFieldsTerms<R> get fields => AssistantAgentProviderDialogFieldsTerms._(_emit);
   R get forExampleGpt4O => _emit(_Id.assistantAgentProviderDialogForExampleGpt4O);
   R get localServiceCanBeLeftEmpty => _emit(_Id.assistantAgentProviderDialogLocalServiceCanBeLeftEmpty);
-  R get modelName => _emit(_Id.assistantAgentProviderDialogModelName);
   R get modelProvider => _emit(_Id.assistantAgentProviderDialogModelProvider);
-  R get reasoningSummary => _emit(_Id.assistantAgentProviderDialogReasoningSummary);
   R get submit => _emit(_Id.assistantAgentProviderDialogSubmit);
   R get submit2 => _emit(_Id.assistantAgentProviderDialogSubmit2);
   R get summaryOfRequestsForReasoningModels => _emit(_Id.assistantAgentProviderDialogSummaryOfRequestsForReasoningModels);
   R useAnyResponsesCompatibleProviderRequests(String baseUrl) => _emit(_Id.assistantAgentProviderDialogUseAnyResponsesCompatibleProviderRequests, [baseUrl]);
+}
+
+extension type AssistantAgentProviderDialogFieldsTerms<R>._(_Emit<R> _emit) {
+  R get modelName => _emit(_Id.assistantAgentProviderDialogFieldsModelName);
+  R get reasoningSummary => _emit(_Id.assistantAgentProviderDialogFieldsReasoningSummary);
 }
 
 extension type CommonTerms<R>._(_Emit<R> _emit) {
@@ -293,28 +297,32 @@ extension type FeedbackTerms<R>._(_Emit<R> _emit) {
   R copyFailed(String error) => _emit(_Id.feedbackCopyFailed, [error]);
   R get databaseLabel => _emit(_Id.feedbackDatabaseLabel);
   R get dbcTablesLabel => _emit(_Id.feedbackDbcTablesLabel);
-  R get descriptionLabel => _emit(_Id.feedbackDescriptionLabel);
   R get dialogTitle => _emit(_Id.feedbackDialogTitle);
   R get environmentHint => _emit(_Id.feedbackEnvironmentHint);
   R get environmentLoading => _emit(_Id.feedbackEnvironmentLoading);
-  R get environmentSection => _emit(_Id.feedbackEnvironmentSection);
   R get errorLogChecking => _emit(_Id.feedbackErrorLogChecking);
   R get errorLogEmpty => _emit(_Id.feedbackErrorLogEmpty);
   R errorLogIncluded(int count) => _emit(_Id.feedbackErrorLogIncluded, [count]);
-  R get errorLogSection => _emit(_Id.feedbackErrorLogSection);
+  FeedbackFieldsTerms<R> get fields => FeedbackFieldsTerms._(_emit);
   R get fillTemplateButton => _emit(_Id.feedbackFillTemplateButton);
-  R get kindLabel => _emit(_Id.feedbackKindLabel);
   R get localeTablesLabel => _emit(_Id.feedbackLocaleTablesLabel);
   R openFailed(String button) => _emit(_Id.feedbackOpenFailed, [button]);
   R openPageFailed(String error) => _emit(_Id.feedbackOpenPageFailed, [error]);
   FeedbackReportTerms<R> get report => FeedbackReportTerms._(_emit);
-  R get serverOriginLabel => _emit(_Id.feedbackServerOriginLabel);
   R get submitButton => _emit(_Id.feedbackSubmitButton);
   R get systemLabel => _emit(_Id.feedbackSystemLabel);
-  R get titleLabel => _emit(_Id.feedbackTitleLabel);
   R get titleRequired => _emit(_Id.feedbackTitleRequired);
   R get unknownSystem => _emit(_Id.feedbackUnknownSystem);
   R get unknownVersion => _emit(_Id.feedbackUnknownVersion);
+}
+
+extension type FeedbackFieldsTerms<R>._(_Emit<R> _emit) {
+  R get descriptionLabel => _emit(_Id.feedbackFieldsDescriptionLabel);
+  R get environmentSection => _emit(_Id.feedbackFieldsEnvironmentSection);
+  R get errorLogSection => _emit(_Id.feedbackFieldsErrorLogSection);
+  R get kindLabel => _emit(_Id.feedbackFieldsKindLabel);
+  R get serverOriginLabel => _emit(_Id.feedbackFieldsServerOriginLabel);
+  R get titleLabel => _emit(_Id.feedbackFieldsTitleLabel);
 }
 
 extension type FeedbackReportTerms<R>._(_Emit<R> _emit) {
@@ -696,12 +704,6 @@ extension type ModulesAreaTriggerTitlesTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesBroadcastTextTerms<R>._(_Emit<R> _emit) {
   ModulesBroadcastTextColumnsTerms<R> get columns => ModulesBroadcastTextColumnsTerms._(_emit);
-  R get delay1 => _emit(_Id.modulesBroadcastTextDelay1);
-  R get delay2 => _emit(_Id.modulesBroadcastTextDelay2);
-  R get delay3 => _emit(_Id.modulesBroadcastTextDelay3);
-  R get emote1 => _emit(_Id.modulesBroadcastTextEmote1);
-  R get emote2 => _emit(_Id.modulesBroadcastTextEmote2);
-  R get emote3 => _emit(_Id.modulesBroadcastTextEmote3);
   ModulesBroadcastTextFieldsTerms<R> get fields => ModulesBroadcastTextFieldsTerms._(_emit);
   ModulesBroadcastTextTitlesTerms<R> get titles => ModulesBroadcastTextTitlesTerms._(_emit);
 }
@@ -713,6 +715,12 @@ extension type ModulesBroadcastTextColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesBroadcastTextFieldsTerms<R>._(_Emit<R> _emit) {
+  R get delay1 => _emit(_Id.modulesBroadcastTextFieldsDelay1);
+  R get delay2 => _emit(_Id.modulesBroadcastTextFieldsDelay2);
+  R get delay3 => _emit(_Id.modulesBroadcastTextFieldsDelay3);
+  R get emote1 => _emit(_Id.modulesBroadcastTextFieldsEmote1);
+  R get emote2 => _emit(_Id.modulesBroadcastTextFieldsEmote2);
+  R get emote3 => _emit(_Id.modulesBroadcastTextFieldsEmote3);
   R get emotesId => _emit(_Id.modulesBroadcastTextFieldsEmotesId);
   R get femaleText => _emit(_Id.modulesBroadcastTextFieldsFemaleText);
   R get flags => _emit(_Id.modulesBroadcastTextFieldsFlags);
@@ -729,32 +737,13 @@ extension type ModulesBroadcastTextTitlesTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesConditionTerms<R>._(_Emit<R> _emit) {
-  R get articlesReferences => _emit(_Id.modulesConditionArticlesReferences);
-  R get businessmanBiologicals => _emit(_Id.modulesConditionBusinessmanBiologicals);
   ModulesConditionColumnsTerms<R> get columns => ModulesConditionColumnsTerms._(_emit);
-  R get conditionSourceTypeSmartEvent => _emit(_Id.modulesConditionConditionSourceTypeSmartEvent);
   R get creature => _emit(_Id.modulesConditionCreature);
-  R get creatureId => _emit(_Id.modulesConditionCreatureId);
-  R get dialogueMenuId => _emit(_Id.modulesConditionDialogueMenuId);
-  R get effectMask => _emit(_Id.modulesConditionEffectMask);
   ModulesConditionFieldsTerms<R> get fields => ModulesConditionFieldsTerms._(_emit);
-  R get gameObject => _emit(_Id.modulesConditionGameObject);
-  R get generateGuid => _emit(_Id.modulesConditionGenerateGuid);
-  R get itemId => _emit(_Id.modulesConditionItemId);
-  R get logicalGrouping => _emit(_Id.modulesConditionLogicalGrouping);
-  R get lootTemplates => _emit(_Id.modulesConditionLootTemplates);
-  R get npcTextId => _emit(_Id.modulesConditionNpcTextId);
   R get objective0 => _emit(_Id.modulesConditionObjective0);
   R get objective1 => _emit(_Id.modulesConditionObjective1);
   R get objective2 => _emit(_Id.modulesConditionObjective2);
-  R get optionId => _emit(_Id.modulesConditionOptionId);
-  R get questId => _emit(_Id.modulesConditionQuestId);
-  R get sourceEntry => _emit(_Id.modulesConditionSourceEntry);
-  R get sourceGroup => _emit(_Id.modulesConditionSourceGroup);
-  R get sourceId => _emit(_Id.modulesConditionSourceId);
-  R get spellId => _emit(_Id.modulesConditionSpellId);
   ModulesConditionTitlesTerms<R> get titles => ModulesConditionTitlesTerms._(_emit);
-  R get value => _emit(_Id.modulesConditionValue);
 }
 
 extension type ModulesConditionColumnsTerms<R>._(_Emit<R> _emit) {
@@ -766,20 +755,39 @@ extension type ModulesConditionColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesConditionFieldsTerms<R>._(_Emit<R> _emit) {
+  R get articlesReferences => _emit(_Id.modulesConditionFieldsArticlesReferences);
+  R get businessmanBiologicals => _emit(_Id.modulesConditionFieldsBusinessmanBiologicals);
   R get comment => _emit(_Id.modulesConditionFieldsComment);
   R get conditionMode => _emit(_Id.modulesConditionFieldsConditionMode);
   R get conditionReferenceId => _emit(_Id.modulesConditionFieldsConditionReferenceId);
   R get conditionReferenceId2 => _emit(_Id.modulesConditionFieldsConditionReferenceId2);
+  R get conditionSourceTypeSmartEvent => _emit(_Id.modulesConditionFieldsConditionSourceTypeSmartEvent);
   R get conditionTarget => _emit(_Id.modulesConditionFieldsConditionTarget);
+  R get creatureId => _emit(_Id.modulesConditionFieldsCreatureId);
+  R get defaultSourceGroup => _emit(_Id.modulesConditionFieldsDefaultSourceGroup);
+  R get defaultSourceId => _emit(_Id.modulesConditionFieldsDefaultSourceId);
+  R get dialogueMenuId => _emit(_Id.modulesConditionFieldsDialogueMenuId);
+  R get effectMask => _emit(_Id.modulesConditionFieldsEffectMask);
   R get errorTextId => _emit(_Id.modulesConditionFieldsErrorTextId);
   R get errorType => _emit(_Id.modulesConditionFieldsErrorType);
+  R get gameObject => _emit(_Id.modulesConditionFieldsGameObject);
+  R get generateGuid => _emit(_Id.modulesConditionFieldsGenerateGuid);
+  R get itemId => _emit(_Id.modulesConditionFieldsItemId);
+  R get logicalGrouping => _emit(_Id.modulesConditionFieldsLogicalGrouping);
+  R get lootTemplates => _emit(_Id.modulesConditionFieldsLootTemplates);
   R get negativeCondition => _emit(_Id.modulesConditionFieldsNegativeCondition);
+  R get npcTextId => _emit(_Id.modulesConditionFieldsNpcTextId);
+  R get optionId => _emit(_Id.modulesConditionFieldsOptionId);
+  R get questId => _emit(_Id.modulesConditionFieldsQuestId);
   R get scriptName => _emit(_Id.modulesConditionFieldsScriptName);
+  R get sourceEntry => _emit(_Id.modulesConditionFieldsSourceEntry);
   R get sourceGroup => _emit(_Id.modulesConditionFieldsSourceGroup);
   R get sourceId => _emit(_Id.modulesConditionFieldsSourceId);
   R get sourceMode => _emit(_Id.modulesConditionFieldsSourceMode);
   R get sourceReferenceId => _emit(_Id.modulesConditionFieldsSourceReferenceId);
   R get sourceReferenceId2 => _emit(_Id.modulesConditionFieldsSourceReferenceId2);
+  R get spellId => _emit(_Id.modulesConditionFieldsSpellId);
+  R get value => _emit(_Id.modulesConditionFieldsValue);
 }
 
 extension type ModulesConditionTitlesTerms<R>._(_Emit<R> _emit) {
@@ -1131,25 +1139,9 @@ extension type ModulesCurrencyTypeFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesDbcFactionTerms<R>._(_Emit<R> _emit) {
-  R get classMask0 => _emit(_Id.modulesDbcFactionClassMask0);
-  R get classMask1 => _emit(_Id.modulesDbcFactionClassMask1);
-  R get classMask2 => _emit(_Id.modulesDbcFactionClassMask2);
-  R get classMask3 => _emit(_Id.modulesDbcFactionClassMask3);
   ModulesDbcFactionColumnsTerms<R> get columns => ModulesDbcFactionColumnsTerms._(_emit);
   ModulesDbcFactionFieldsTerms<R> get fields => ModulesDbcFactionFieldsTerms._(_emit);
-  R get raceMask0 => _emit(_Id.modulesDbcFactionRaceMask0);
-  R get raceMask1 => _emit(_Id.modulesDbcFactionRaceMask1);
-  R get raceMask2 => _emit(_Id.modulesDbcFactionRaceMask2);
-  R get raceMask3 => _emit(_Id.modulesDbcFactionRaceMask3);
   ModulesDbcFactionTitlesTerms<R> get titles => ModulesDbcFactionTitlesTerms._(_emit);
-  R get value0 => _emit(_Id.modulesDbcFactionValue0);
-  R get value02 => _emit(_Id.modulesDbcFactionValue02);
-  R get value1 => _emit(_Id.modulesDbcFactionValue1);
-  R get value12 => _emit(_Id.modulesDbcFactionValue12);
-  R get value2 => _emit(_Id.modulesDbcFactionValue2);
-  R get value22 => _emit(_Id.modulesDbcFactionValue22);
-  R get value3 => _emit(_Id.modulesDbcFactionValue3);
-  R get value32 => _emit(_Id.modulesDbcFactionValue32);
 }
 
 extension type ModulesDbcFactionColumnsTerms<R>._(_Emit<R> _emit) {
@@ -1162,6 +1154,10 @@ extension type ModulesDbcFactionColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesDbcFactionFieldsTerms<R>._(_Emit<R> _emit) {
+  R get classMask0 => _emit(_Id.modulesDbcFactionFieldsClassMask0);
+  R get classMask1 => _emit(_Id.modulesDbcFactionFieldsClassMask1);
+  R get classMask2 => _emit(_Id.modulesDbcFactionFieldsClassMask2);
+  R get classMask3 => _emit(_Id.modulesDbcFactionFieldsClassMask3);
   R get descriptionLangZhCN => _emit(_Id.modulesDbcFactionFieldsDescriptionLangZhCN);
   R get id => _emit(_Id.modulesDbcFactionFieldsId);
   R get nameLangZhCN => _emit(_Id.modulesDbcFactionFieldsNameLangZhCN);
@@ -1170,7 +1166,19 @@ extension type ModulesDbcFactionFieldsTerms<R>._(_Emit<R> _emit) {
   R get parentFactionId => _emit(_Id.modulesDbcFactionFieldsParentFactionId);
   R get parentFactionMod0 => _emit(_Id.modulesDbcFactionFieldsParentFactionMod0);
   R get parentFactionMod1 => _emit(_Id.modulesDbcFactionFieldsParentFactionMod1);
+  R get raceMask0 => _emit(_Id.modulesDbcFactionFieldsRaceMask0);
+  R get raceMask1 => _emit(_Id.modulesDbcFactionFieldsRaceMask1);
+  R get raceMask2 => _emit(_Id.modulesDbcFactionFieldsRaceMask2);
+  R get raceMask3 => _emit(_Id.modulesDbcFactionFieldsRaceMask3);
   R get reputationIndex => _emit(_Id.modulesDbcFactionFieldsReputationIndex);
+  R get value0 => _emit(_Id.modulesDbcFactionFieldsValue0);
+  R get value02 => _emit(_Id.modulesDbcFactionFieldsValue02);
+  R get value1 => _emit(_Id.modulesDbcFactionFieldsValue1);
+  R get value12 => _emit(_Id.modulesDbcFactionFieldsValue12);
+  R get value2 => _emit(_Id.modulesDbcFactionFieldsValue2);
+  R get value22 => _emit(_Id.modulesDbcFactionFieldsValue22);
+  R get value3 => _emit(_Id.modulesDbcFactionFieldsValue3);
+  R get value32 => _emit(_Id.modulesDbcFactionFieldsValue32);
 }
 
 extension type ModulesDbcFactionTitlesTerms<R>._(_Emit<R> _emit) {
@@ -1220,17 +1228,7 @@ extension type ModulesDbcFactionTemplateTitlesTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesDisableTerms<R>._(_Emit<R> _emit) {
   ModulesDisableColumnsTerms<R> get columns => ModulesDisableColumnsTerms._(_emit);
-  R get conditionsOfAchievementId => _emit(_Id.modulesDisableConditionsOfAchievementId);
-  R get entry => _emit(_Id.modulesDisableEntry);
-  R get fieldId => _emit(_Id.modulesDisableFieldId);
   ModulesDisableFieldsTerms<R> get fields => ModulesDisableFieldsTerms._(_emit);
-  R get gameEventId => _emit(_Id.modulesDisableGameEventId);
-  R get gameObjectId => _emit(_Id.modulesDisableGameObjectId);
-  R get mapId => _emit(_Id.modulesDisableMapId);
-  R get objectiveId => _emit(_Id.modulesDisableObjectiveId);
-  R get outdoorPvpId => _emit(_Id.modulesDisableOutdoorPvpId);
-  R get questId => _emit(_Id.modulesDisableQuestId);
-  R get spellId => _emit(_Id.modulesDisableSpellId);
   ModulesDisableTitlesTerms<R> get titles => ModulesDisableTitlesTerms._(_emit);
 }
 
@@ -1245,12 +1243,22 @@ extension type ModulesDisableColumnsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesDisableFieldsTerms<R>._(_Emit<R> _emit) {
   R get comment => _emit(_Id.modulesDisableFieldsComment);
+  R get conditionsOfAchievementId => _emit(_Id.modulesDisableFieldsConditionsOfAchievementId);
+  R get entry => _emit(_Id.modulesDisableFieldsEntry);
+  R get fieldId => _emit(_Id.modulesDisableFieldsFieldId);
   R get flags => _emit(_Id.modulesDisableFieldsFlags);
+  R get gameEventId => _emit(_Id.modulesDisableFieldsGameEventId);
+  R get gameObjectId => _emit(_Id.modulesDisableFieldsGameObjectId);
+  R get mapId => _emit(_Id.modulesDisableFieldsMapId);
+  R get objectiveId => _emit(_Id.modulesDisableFieldsObjectiveId);
+  R get outdoorPvpId => _emit(_Id.modulesDisableFieldsOutdoorPvpId);
   R get params0 => _emit(_Id.modulesDisableFieldsParams0);
   R get params02 => _emit(_Id.modulesDisableFieldsParams02);
   R get params1 => _emit(_Id.modulesDisableFieldsParams1);
   R get params12 => _emit(_Id.modulesDisableFieldsParams12);
+  R get questId => _emit(_Id.modulesDisableFieldsQuestId);
   R get sourceType => _emit(_Id.modulesDisableFieldsSourceType);
+  R get spellId => _emit(_Id.modulesDisableFieldsSpellId);
 }
 
 extension type ModulesDisableTitlesTerms<R>._(_Emit<R> _emit) {
@@ -1759,53 +1767,7 @@ extension type ModulesGossipMenuOptionTitlesTerms<R>._(_Emit<R> _emit) {
 extension type ModulesHolidayTerms<R>._(_Emit<R> _emit) {
   ModulesHolidayColumnsTerms<R> get columns => ModulesHolidayColumnsTerms._(_emit);
   ModulesHolidayFieldsTerms<R> get fields => ModulesHolidayFieldsTerms._(_emit);
-  R get flags0 => _emit(_Id.modulesHolidayFlags0);
-  R get flags1 => _emit(_Id.modulesHolidayFlags1);
-  R get flags2 => _emit(_Id.modulesHolidayFlags2);
-  R get flags3 => _emit(_Id.modulesHolidayFlags3);
-  R get flags4 => _emit(_Id.modulesHolidayFlags4);
-  R get flags5 => _emit(_Id.modulesHolidayFlags5);
-  R get flags6 => _emit(_Id.modulesHolidayFlags6);
-  R get flags7 => _emit(_Id.modulesHolidayFlags7);
-  R get flags8 => _emit(_Id.modulesHolidayFlags8);
-  R get flags9 => _emit(_Id.modulesHolidayFlags9);
   ModulesHolidayTitlesTerms<R> get titles => ModulesHolidayTitlesTerms._(_emit);
-  R get value0 => _emit(_Id.modulesHolidayValue0);
-  R get value02 => _emit(_Id.modulesHolidayValue02);
-  R get value1 => _emit(_Id.modulesHolidayValue1);
-  R get value10 => _emit(_Id.modulesHolidayValue10);
-  R get value11 => _emit(_Id.modulesHolidayValue11);
-  R get value110 => _emit(_Id.modulesHolidayValue110);
-  R get value12 => _emit(_Id.modulesHolidayValue12);
-  R get value13 => _emit(_Id.modulesHolidayValue13);
-  R get value14 => _emit(_Id.modulesHolidayValue14);
-  R get value15 => _emit(_Id.modulesHolidayValue15);
-  R get value16 => _emit(_Id.modulesHolidayValue16);
-  R get value17 => _emit(_Id.modulesHolidayValue17);
-  R get value18 => _emit(_Id.modulesHolidayValue18);
-  R get value19 => _emit(_Id.modulesHolidayValue19);
-  R get value2 => _emit(_Id.modulesHolidayValue2);
-  R get value20 => _emit(_Id.modulesHolidayValue20);
-  R get value21 => _emit(_Id.modulesHolidayValue21);
-  R get value22 => _emit(_Id.modulesHolidayValue22);
-  R get value23 => _emit(_Id.modulesHolidayValue23);
-  R get value24 => _emit(_Id.modulesHolidayValue24);
-  R get value25 => _emit(_Id.modulesHolidayValue25);
-  R get value26 => _emit(_Id.modulesHolidayValue26);
-  R get value3 => _emit(_Id.modulesHolidayValue3);
-  R get value32 => _emit(_Id.modulesHolidayValue32);
-  R get value4 => _emit(_Id.modulesHolidayValue4);
-  R get value42 => _emit(_Id.modulesHolidayValue42);
-  R get value5 => _emit(_Id.modulesHolidayValue5);
-  R get value52 => _emit(_Id.modulesHolidayValue52);
-  R get value6 => _emit(_Id.modulesHolidayValue6);
-  R get value62 => _emit(_Id.modulesHolidayValue62);
-  R get value7 => _emit(_Id.modulesHolidayValue7);
-  R get value72 => _emit(_Id.modulesHolidayValue72);
-  R get value8 => _emit(_Id.modulesHolidayValue8);
-  R get value82 => _emit(_Id.modulesHolidayValue82);
-  R get value9 => _emit(_Id.modulesHolidayValue9);
-  R get value92 => _emit(_Id.modulesHolidayValue92);
 }
 
 extension type ModulesHolidayColumnsTerms<R>._(_Emit<R> _emit) {
@@ -1816,6 +1778,16 @@ extension type ModulesHolidayColumnsTerms<R>._(_Emit<R> _emit) {
 extension type ModulesHolidayFieldsTerms<R>._(_Emit<R> _emit) {
   R get calendarFilterType => _emit(_Id.modulesHolidayFieldsCalendarFilterType);
   R get flags => _emit(_Id.modulesHolidayFieldsFlags);
+  R get flags0 => _emit(_Id.modulesHolidayFieldsFlags0);
+  R get flags1 => _emit(_Id.modulesHolidayFieldsFlags1);
+  R get flags2 => _emit(_Id.modulesHolidayFieldsFlags2);
+  R get flags3 => _emit(_Id.modulesHolidayFieldsFlags3);
+  R get flags4 => _emit(_Id.modulesHolidayFieldsFlags4);
+  R get flags5 => _emit(_Id.modulesHolidayFieldsFlags5);
+  R get flags6 => _emit(_Id.modulesHolidayFieldsFlags6);
+  R get flags7 => _emit(_Id.modulesHolidayFieldsFlags7);
+  R get flags8 => _emit(_Id.modulesHolidayFieldsFlags8);
+  R get flags9 => _emit(_Id.modulesHolidayFieldsFlags9);
   R get holidayDescriptionId => _emit(_Id.modulesHolidayFieldsHolidayDescriptionId);
   R get holidayNameId => _emit(_Id.modulesHolidayFieldsHolidayNameId);
   R get id => _emit(_Id.modulesHolidayFieldsId);
@@ -1823,6 +1795,42 @@ extension type ModulesHolidayFieldsTerms<R>._(_Emit<R> _emit) {
   R get priority => _emit(_Id.modulesHolidayFieldsPriority);
   R get region => _emit(_Id.modulesHolidayFieldsRegion);
   R get textureFileName => _emit(_Id.modulesHolidayFieldsTextureFileName);
+  R get value0 => _emit(_Id.modulesHolidayFieldsValue0);
+  R get value02 => _emit(_Id.modulesHolidayFieldsValue02);
+  R get value1 => _emit(_Id.modulesHolidayFieldsValue1);
+  R get value10 => _emit(_Id.modulesHolidayFieldsValue10);
+  R get value11 => _emit(_Id.modulesHolidayFieldsValue11);
+  R get value110 => _emit(_Id.modulesHolidayFieldsValue110);
+  R get value12 => _emit(_Id.modulesHolidayFieldsValue12);
+  R get value13 => _emit(_Id.modulesHolidayFieldsValue13);
+  R get value14 => _emit(_Id.modulesHolidayFieldsValue14);
+  R get value15 => _emit(_Id.modulesHolidayFieldsValue15);
+  R get value16 => _emit(_Id.modulesHolidayFieldsValue16);
+  R get value17 => _emit(_Id.modulesHolidayFieldsValue17);
+  R get value18 => _emit(_Id.modulesHolidayFieldsValue18);
+  R get value19 => _emit(_Id.modulesHolidayFieldsValue19);
+  R get value2 => _emit(_Id.modulesHolidayFieldsValue2);
+  R get value20 => _emit(_Id.modulesHolidayFieldsValue20);
+  R get value21 => _emit(_Id.modulesHolidayFieldsValue21);
+  R get value22 => _emit(_Id.modulesHolidayFieldsValue22);
+  R get value23 => _emit(_Id.modulesHolidayFieldsValue23);
+  R get value24 => _emit(_Id.modulesHolidayFieldsValue24);
+  R get value25 => _emit(_Id.modulesHolidayFieldsValue25);
+  R get value26 => _emit(_Id.modulesHolidayFieldsValue26);
+  R get value3 => _emit(_Id.modulesHolidayFieldsValue3);
+  R get value32 => _emit(_Id.modulesHolidayFieldsValue32);
+  R get value4 => _emit(_Id.modulesHolidayFieldsValue4);
+  R get value42 => _emit(_Id.modulesHolidayFieldsValue42);
+  R get value5 => _emit(_Id.modulesHolidayFieldsValue5);
+  R get value52 => _emit(_Id.modulesHolidayFieldsValue52);
+  R get value6 => _emit(_Id.modulesHolidayFieldsValue6);
+  R get value62 => _emit(_Id.modulesHolidayFieldsValue62);
+  R get value7 => _emit(_Id.modulesHolidayFieldsValue7);
+  R get value72 => _emit(_Id.modulesHolidayFieldsValue72);
+  R get value8 => _emit(_Id.modulesHolidayFieldsValue8);
+  R get value82 => _emit(_Id.modulesHolidayFieldsValue82);
+  R get value9 => _emit(_Id.modulesHolidayFieldsValue9);
+  R get value92 => _emit(_Id.modulesHolidayFieldsValue92);
 }
 
 extension type ModulesHolidayTitlesTerms<R>._(_Emit<R> _emit) {
@@ -1852,28 +1860,9 @@ extension type ModulesInstanceTemplateFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemDisplayInfoTerms<R>._(_Emit<R> _emit) {
-  R get aTorsoSticker => _emit(_Id.modulesItemDisplayInfoATorsoSticker);
-  R get aTorsoSticker2 => _emit(_Id.modulesItemDisplayInfoATorsoSticker2);
   ModulesItemDisplayInfoColumnsTerms<R> get columns => ModulesItemDisplayInfoColumnsTerms._(_emit);
   ModulesItemDisplayInfoFieldsTerms<R> get fields => ModulesItemDisplayInfoFieldsTerms._(_emit);
-  R get footpad => _emit(_Id.modulesItemDisplayInfoFootpad);
-  R get handpad => _emit(_Id.modulesItemDisplayInfoHandpad);
-  R get helmetSVisible => _emit(_Id.modulesItemDisplayInfoHelmetSVisible);
-  R get leftModel => _emit(_Id.modulesItemDisplayInfoLeftModel);
-  R get leftModelSticker => _emit(_Id.modulesItemDisplayInfoLeftModelSticker);
-  R get lowerArmPap => _emit(_Id.modulesItemDisplayInfoLowerArmPap);
-  R get lowerLegPixmap => _emit(_Id.modulesItemDisplayInfoLowerLegPixmap);
-  R get mainIcon => _emit(_Id.modulesItemDisplayInfoMainIcon);
-  R get rightModel => _emit(_Id.modulesItemDisplayInfoRightModel);
-  R get rightModelTab => _emit(_Id.modulesItemDisplayInfoRightModelTab);
-  R get subIcon => _emit(_Id.modulesItemDisplayInfoSubIcon);
-  R get theHelmetIsVisible => _emit(_Id.modulesItemDisplayInfoTheHelmetIsVisible);
   ModulesItemDisplayInfoTitlesTerms<R> get titles => ModulesItemDisplayInfoTitlesTerms._(_emit);
-  R get topArmMap => _emit(_Id.modulesItemDisplayInfoTopArmMap);
-  R get topLegSticker => _emit(_Id.modulesItemDisplayInfoTopLegSticker);
-  R get value0 => _emit(_Id.modulesItemDisplayInfoValue0);
-  R get value1 => _emit(_Id.modulesItemDisplayInfoValue1);
-  R get value2 => _emit(_Id.modulesItemDisplayInfoValue2);
 }
 
 extension type ModulesItemDisplayInfoColumnsTerms<R>._(_Emit<R> _emit) {
@@ -1882,12 +1871,31 @@ extension type ModulesItemDisplayInfoColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemDisplayInfoFieldsTerms<R>._(_Emit<R> _emit) {
+  R get aTorsoSticker => _emit(_Id.modulesItemDisplayInfoFieldsATorsoSticker);
+  R get aTorsoSticker2 => _emit(_Id.modulesItemDisplayInfoFieldsATorsoSticker2);
   R get flags => _emit(_Id.modulesItemDisplayInfoFieldsFlags);
+  R get footpad => _emit(_Id.modulesItemDisplayInfoFieldsFootpad);
   R get groupSoundIndex => _emit(_Id.modulesItemDisplayInfoFieldsGroupSoundIndex);
+  R get handpad => _emit(_Id.modulesItemDisplayInfoFieldsHandpad);
+  R get helmetSVisible => _emit(_Id.modulesItemDisplayInfoFieldsHelmetSVisible);
   R get id => _emit(_Id.modulesItemDisplayInfoFieldsId);
   R get itemVisual => _emit(_Id.modulesItemDisplayInfoFieldsItemVisual);
+  R get leftModel => _emit(_Id.modulesItemDisplayInfoFieldsLeftModel);
+  R get leftModelSticker => _emit(_Id.modulesItemDisplayInfoFieldsLeftModelSticker);
+  R get lowerArmPap => _emit(_Id.modulesItemDisplayInfoFieldsLowerArmPap);
+  R get lowerLegPixmap => _emit(_Id.modulesItemDisplayInfoFieldsLowerLegPixmap);
+  R get mainIcon => _emit(_Id.modulesItemDisplayInfoFieldsMainIcon);
   R get particleColorId => _emit(_Id.modulesItemDisplayInfoFieldsParticleColorId);
+  R get rightModel => _emit(_Id.modulesItemDisplayInfoFieldsRightModel);
+  R get rightModelTab => _emit(_Id.modulesItemDisplayInfoFieldsRightModelTab);
   R get spellVisualId => _emit(_Id.modulesItemDisplayInfoFieldsSpellVisualId);
+  R get subIcon => _emit(_Id.modulesItemDisplayInfoFieldsSubIcon);
+  R get theHelmetIsVisible => _emit(_Id.modulesItemDisplayInfoFieldsTheHelmetIsVisible);
+  R get topArmMap => _emit(_Id.modulesItemDisplayInfoFieldsTopArmMap);
+  R get topLegSticker => _emit(_Id.modulesItemDisplayInfoFieldsTopLegSticker);
+  R get value0 => _emit(_Id.modulesItemDisplayInfoFieldsValue0);
+  R get value1 => _emit(_Id.modulesItemDisplayInfoFieldsValue1);
+  R get value2 => _emit(_Id.modulesItemDisplayInfoFieldsValue2);
 }
 
 extension type ModulesItemDisplayInfoTitlesTerms<R>._(_Emit<R> _emit) {
@@ -1958,11 +1966,6 @@ extension type ModulesItemExtendedCostTitlesTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesItemRandomPropertiesTerms<R>._(_Emit<R> _emit) {
   ModulesItemRandomPropertiesColumnsTerms<R> get columns => ModulesItemRandomPropertiesColumnsTerms._(_emit);
-  R get enchanting0 => _emit(_Id.modulesItemRandomPropertiesEnchanting0);
-  R get enchanting1 => _emit(_Id.modulesItemRandomPropertiesEnchanting1);
-  R get enchanting2 => _emit(_Id.modulesItemRandomPropertiesEnchanting2);
-  R get enchanting3 => _emit(_Id.modulesItemRandomPropertiesEnchanting3);
-  R get enchanting4 => _emit(_Id.modulesItemRandomPropertiesEnchanting4);
   ModulesItemRandomPropertiesFieldsTerms<R> get fields => ModulesItemRandomPropertiesFieldsTerms._(_emit);
   ModulesItemRandomPropertiesTitlesTerms<R> get titles => ModulesItemRandomPropertiesTitlesTerms._(_emit);
 }
@@ -1972,6 +1975,11 @@ extension type ModulesItemRandomPropertiesColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemRandomPropertiesFieldsTerms<R>._(_Emit<R> _emit) {
+  R get enchanting0 => _emit(_Id.modulesItemRandomPropertiesFieldsEnchanting0);
+  R get enchanting1 => _emit(_Id.modulesItemRandomPropertiesFieldsEnchanting1);
+  R get enchanting2 => _emit(_Id.modulesItemRandomPropertiesFieldsEnchanting2);
+  R get enchanting3 => _emit(_Id.modulesItemRandomPropertiesFieldsEnchanting3);
+  R get enchanting4 => _emit(_Id.modulesItemRandomPropertiesFieldsEnchanting4);
   R get id => _emit(_Id.modulesItemRandomPropertiesFieldsId);
   R get name => _emit(_Id.modulesItemRandomPropertiesFieldsName);
   R get nameLangZhCN => _emit(_Id.modulesItemRandomPropertiesFieldsNameLangZhCN);
@@ -1984,18 +1992,8 @@ extension type ModulesItemRandomPropertiesTitlesTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesItemRandomSuffixTerms<R>._(_Emit<R> _emit) {
   ModulesItemRandomSuffixColumnsTerms<R> get columns => ModulesItemRandomSuffixColumnsTerms._(_emit);
-  R get enchanting0 => _emit(_Id.modulesItemRandomSuffixEnchanting0);
-  R get enchanting1 => _emit(_Id.modulesItemRandomSuffixEnchanting1);
-  R get enchanting2 => _emit(_Id.modulesItemRandomSuffixEnchanting2);
-  R get enchanting3 => _emit(_Id.modulesItemRandomSuffixEnchanting3);
-  R get enchanting4 => _emit(_Id.modulesItemRandomSuffixEnchanting4);
   ModulesItemRandomSuffixFieldsTerms<R> get fields => ModulesItemRandomSuffixFieldsTerms._(_emit);
   ModulesItemRandomSuffixTitlesTerms<R> get titles => ModulesItemRandomSuffixTitlesTerms._(_emit);
-  R get value0 => _emit(_Id.modulesItemRandomSuffixValue0);
-  R get value1 => _emit(_Id.modulesItemRandomSuffixValue1);
-  R get value2 => _emit(_Id.modulesItemRandomSuffixValue2);
-  R get value3 => _emit(_Id.modulesItemRandomSuffixValue3);
-  R get value4 => _emit(_Id.modulesItemRandomSuffixValue4);
 }
 
 extension type ModulesItemRandomSuffixColumnsTerms<R>._(_Emit<R> _emit) {
@@ -2003,9 +2001,19 @@ extension type ModulesItemRandomSuffixColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemRandomSuffixFieldsTerms<R>._(_Emit<R> _emit) {
+  R get enchanting0 => _emit(_Id.modulesItemRandomSuffixFieldsEnchanting0);
+  R get enchanting1 => _emit(_Id.modulesItemRandomSuffixFieldsEnchanting1);
+  R get enchanting2 => _emit(_Id.modulesItemRandomSuffixFieldsEnchanting2);
+  R get enchanting3 => _emit(_Id.modulesItemRandomSuffixFieldsEnchanting3);
+  R get enchanting4 => _emit(_Id.modulesItemRandomSuffixFieldsEnchanting4);
   R get id => _emit(_Id.modulesItemRandomSuffixFieldsId);
   R get internalName => _emit(_Id.modulesItemRandomSuffixFieldsInternalName);
   R get nameLangZhCN => _emit(_Id.modulesItemRandomSuffixFieldsNameLangZhCN);
+  R get value0 => _emit(_Id.modulesItemRandomSuffixFieldsValue0);
+  R get value1 => _emit(_Id.modulesItemRandomSuffixFieldsValue1);
+  R get value2 => _emit(_Id.modulesItemRandomSuffixFieldsValue2);
+  R get value3 => _emit(_Id.modulesItemRandomSuffixFieldsValue3);
+  R get value4 => _emit(_Id.modulesItemRandomSuffixFieldsValue4);
 }
 
 extension type ModulesItemRandomSuffixTitlesTerms<R>._(_Emit<R> _emit) {
@@ -2016,40 +2024,7 @@ extension type ModulesItemRandomSuffixTitlesTerms<R>._(_Emit<R> _emit) {
 extension type ModulesItemSetTerms<R>._(_Emit<R> _emit) {
   ModulesItemSetColumnsTerms<R> get columns => ModulesItemSetColumnsTerms._(_emit);
   ModulesItemSetFieldsTerms<R> get fields => ModulesItemSetFieldsTerms._(_emit);
-  R get item0 => _emit(_Id.modulesItemSetItem0);
-  R get item1 => _emit(_Id.modulesItemSetItem1);
-  R get item10 => _emit(_Id.modulesItemSetItem10);
-  R get item11 => _emit(_Id.modulesItemSetItem11);
-  R get item12 => _emit(_Id.modulesItemSetItem12);
-  R get item13 => _emit(_Id.modulesItemSetItem13);
-  R get item14 => _emit(_Id.modulesItemSetItem14);
-  R get item15 => _emit(_Id.modulesItemSetItem15);
-  R get item16 => _emit(_Id.modulesItemSetItem16);
-  R get item2 => _emit(_Id.modulesItemSetItem2);
-  R get item3 => _emit(_Id.modulesItemSetItem3);
-  R get item4 => _emit(_Id.modulesItemSetItem4);
-  R get item5 => _emit(_Id.modulesItemSetItem5);
-  R get item6 => _emit(_Id.modulesItemSetItem6);
-  R get item7 => _emit(_Id.modulesItemSetItem7);
-  R get item8 => _emit(_Id.modulesItemSetItem8);
-  R get item9 => _emit(_Id.modulesItemSetItem9);
-  R get spell0 => _emit(_Id.modulesItemSetSpell0);
-  R get spell1 => _emit(_Id.modulesItemSetSpell1);
-  R get spell2 => _emit(_Id.modulesItemSetSpell2);
-  R get spell3 => _emit(_Id.modulesItemSetSpell3);
-  R get spell4 => _emit(_Id.modulesItemSetSpell4);
-  R get spell5 => _emit(_Id.modulesItemSetSpell5);
-  R get spell6 => _emit(_Id.modulesItemSetSpell6);
-  R get spell7 => _emit(_Id.modulesItemSetSpell7);
   ModulesItemSetTitlesTerms<R> get titles => ModulesItemSetTitlesTerms._(_emit);
-  R get value0 => _emit(_Id.modulesItemSetValue0);
-  R get value1 => _emit(_Id.modulesItemSetValue1);
-  R get value2 => _emit(_Id.modulesItemSetValue2);
-  R get value3 => _emit(_Id.modulesItemSetValue3);
-  R get value4 => _emit(_Id.modulesItemSetValue4);
-  R get value5 => _emit(_Id.modulesItemSetValue5);
-  R get value6 => _emit(_Id.modulesItemSetValue6);
-  R get value7 => _emit(_Id.modulesItemSetValue7);
 }
 
 extension type ModulesItemSetColumnsTerms<R>._(_Emit<R> _emit) {
@@ -2059,9 +2034,42 @@ extension type ModulesItemSetColumnsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesItemSetFieldsTerms<R>._(_Emit<R> _emit) {
   R get id => _emit(_Id.modulesItemSetFieldsId);
+  R get item0 => _emit(_Id.modulesItemSetFieldsItem0);
+  R get item1 => _emit(_Id.modulesItemSetFieldsItem1);
+  R get item10 => _emit(_Id.modulesItemSetFieldsItem10);
+  R get item11 => _emit(_Id.modulesItemSetFieldsItem11);
+  R get item12 => _emit(_Id.modulesItemSetFieldsItem12);
+  R get item13 => _emit(_Id.modulesItemSetFieldsItem13);
+  R get item14 => _emit(_Id.modulesItemSetFieldsItem14);
+  R get item15 => _emit(_Id.modulesItemSetFieldsItem15);
+  R get item16 => _emit(_Id.modulesItemSetFieldsItem16);
+  R get item2 => _emit(_Id.modulesItemSetFieldsItem2);
+  R get item3 => _emit(_Id.modulesItemSetFieldsItem3);
+  R get item4 => _emit(_Id.modulesItemSetFieldsItem4);
+  R get item5 => _emit(_Id.modulesItemSetFieldsItem5);
+  R get item6 => _emit(_Id.modulesItemSetFieldsItem6);
+  R get item7 => _emit(_Id.modulesItemSetFieldsItem7);
+  R get item8 => _emit(_Id.modulesItemSetFieldsItem8);
+  R get item9 => _emit(_Id.modulesItemSetFieldsItem9);
   R get nameLangZhCN => _emit(_Id.modulesItemSetFieldsNameLangZhCN);
   R get requiredSkill => _emit(_Id.modulesItemSetFieldsRequiredSkill);
   R get requiredSkillRank => _emit(_Id.modulesItemSetFieldsRequiredSkillRank);
+  R get spell0 => _emit(_Id.modulesItemSetFieldsSpell0);
+  R get spell1 => _emit(_Id.modulesItemSetFieldsSpell1);
+  R get spell2 => _emit(_Id.modulesItemSetFieldsSpell2);
+  R get spell3 => _emit(_Id.modulesItemSetFieldsSpell3);
+  R get spell4 => _emit(_Id.modulesItemSetFieldsSpell4);
+  R get spell5 => _emit(_Id.modulesItemSetFieldsSpell5);
+  R get spell6 => _emit(_Id.modulesItemSetFieldsSpell6);
+  R get spell7 => _emit(_Id.modulesItemSetFieldsSpell7);
+  R get value0 => _emit(_Id.modulesItemSetFieldsValue0);
+  R get value1 => _emit(_Id.modulesItemSetFieldsValue1);
+  R get value2 => _emit(_Id.modulesItemSetFieldsValue2);
+  R get value3 => _emit(_Id.modulesItemSetFieldsValue3);
+  R get value4 => _emit(_Id.modulesItemSetFieldsValue4);
+  R get value5 => _emit(_Id.modulesItemSetFieldsValue5);
+  R get value6 => _emit(_Id.modulesItemSetFieldsValue6);
+  R get value7 => _emit(_Id.modulesItemSetFieldsValue7);
 }
 
 extension type ModulesItemSetTitlesTerms<R>._(_Emit<R> _emit) {
@@ -2281,12 +2289,6 @@ extension type ModulesMailLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesNpcTextTerms<R>._(_Emit<R> _emit) {
   ModulesNpcTextColumnsTerms<R> get columns => ModulesNpcTextColumnsTerms._(_emit);
-  R get delay1 => _emit(_Id.modulesNpcTextDelay1);
-  R get delay2 => _emit(_Id.modulesNpcTextDelay2);
-  R get delay3 => _emit(_Id.modulesNpcTextDelay3);
-  R get emote1 => _emit(_Id.modulesNpcTextEmote1);
-  R get emote2 => _emit(_Id.modulesNpcTextEmote2);
-  R get emote3 => _emit(_Id.modulesNpcTextEmote3);
   ModulesNpcTextFieldsTerms<R> get fields => ModulesNpcTextFieldsTerms._(_emit);
   ModulesNpcTextTitlesTerms<R> get titles => ModulesNpcTextTitlesTerms._(_emit);
 }
@@ -2298,6 +2300,12 @@ extension type ModulesNpcTextColumnsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesNpcTextFieldsTerms<R>._(_Emit<R> _emit) {
   R get broadcast => _emit(_Id.modulesNpcTextFieldsBroadcast);
+  R get delay1 => _emit(_Id.modulesNpcTextFieldsDelay1);
+  R get delay2 => _emit(_Id.modulesNpcTextFieldsDelay2);
+  R get delay3 => _emit(_Id.modulesNpcTextFieldsDelay3);
+  R get emote1 => _emit(_Id.modulesNpcTextFieldsEmote1);
+  R get emote2 => _emit(_Id.modulesNpcTextFieldsEmote2);
+  R get emote3 => _emit(_Id.modulesNpcTextFieldsEmote3);
   R get id => _emit(_Id.modulesNpcTextFieldsId);
   R get language => _emit(_Id.modulesNpcTextFieldsLanguage);
   R get probability => _emit(_Id.modulesNpcTextFieldsProbability);
@@ -2900,15 +2908,8 @@ extension type ModulesSkillLineTitlesTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesSmartScriptTerms<R>._(_Emit<R> _emit) {
   ModulesSmartScriptColumnsTerms<R> get columns => ModulesSmartScriptColumnsTerms._(_emit);
-  R get entityNumber => _emit(_Id.modulesSmartScriptEntityNumber);
   ModulesSmartScriptFieldsTerms<R> get fields => ModulesSmartScriptFieldsTerms._(_emit);
-  R get linkEventId => _emit(_Id.modulesSmartScriptLinkEventId);
-  R get orientation => _emit(_Id.modulesSmartScriptOrientation);
   ModulesSmartScriptTitlesTerms<R> get titles => ModulesSmartScriptTitlesTerms._(_emit);
-  R get triggerProbability => _emit(_Id.modulesSmartScriptTriggerProbability);
-  R get xCoordinates => _emit(_Id.modulesSmartScriptXCoordinates);
-  R get yCoordinates => _emit(_Id.modulesSmartScriptYCoordinates);
-  R get zCoordinates => _emit(_Id.modulesSmartScriptZCoordinates);
 }
 
 extension type ModulesSmartScriptColumnsTerms<R>._(_Emit<R> _emit) {
@@ -2925,11 +2926,18 @@ extension type ModulesSmartScriptColumnsTerms<R>._(_Emit<R> _emit) {
 extension type ModulesSmartScriptFieldsTerms<R>._(_Emit<R> _emit) {
   R get actionType => _emit(_Id.modulesSmartScriptFieldsActionType);
   R get comment => _emit(_Id.modulesSmartScriptFieldsComment);
+  R get entityNumber => _emit(_Id.modulesSmartScriptFieldsEntityNumber);
   R get eventFlags => _emit(_Id.modulesSmartScriptFieldsEventFlags);
   R get eventPhaseMask => _emit(_Id.modulesSmartScriptFieldsEventPhaseMask);
   R get eventType => _emit(_Id.modulesSmartScriptFieldsEventType);
+  R get linkEventId => _emit(_Id.modulesSmartScriptFieldsLinkEventId);
+  R get orientation => _emit(_Id.modulesSmartScriptFieldsOrientation);
   R get sourceType => _emit(_Id.modulesSmartScriptFieldsSourceType);
   R get targetType => _emit(_Id.modulesSmartScriptFieldsTargetType);
+  R get triggerProbability => _emit(_Id.modulesSmartScriptFieldsTriggerProbability);
+  R get xCoordinates => _emit(_Id.modulesSmartScriptFieldsXCoordinates);
+  R get yCoordinates => _emit(_Id.modulesSmartScriptFieldsYCoordinates);
+  R get zCoordinates => _emit(_Id.modulesSmartScriptFieldsZCoordinates);
 }
 
 extension type ModulesSmartScriptTitlesTerms<R>._(_Emit<R> _emit) {
@@ -3635,11 +3643,15 @@ extension type ShellDirectorySettingRowTerms<R>._(_Emit<R> _emit) {
   R get browse => _emit(_Id.shellDirectorySettingRowBrowse);
   R chooseDirectoryFailed(FoxyMessage reason) => _emit(_Id.shellDirectorySettingRowChooseDirectoryFailed, [reason]);
   R get directoryMissing => _emit(_Id.shellDirectorySettingRowDirectoryMissing);
-  R get directoryPath => _emit(_Id.shellDirectorySettingRowDirectoryPath);
+  ShellDirectorySettingRowFieldsTerms<R> get fields => ShellDirectorySettingRowFieldsTerms._(_emit);
   R get notConfiguredForImportingAndExporting => _emit(_Id.shellDirectorySettingRowNotConfiguredForImportingAndExporting);
   R get notConfiguredToExtractIconsAnd => _emit(_Id.shellDirectorySettingRowNotConfiguredToExtractIconsAnd);
   R saveDirectoryFailed(FoxyMessage reason) => _emit(_Id.shellDirectorySettingRowSaveDirectoryFailed, [reason]);
   R selectOrEnterPath(String title) => _emit(_Id.shellDirectorySettingRowSelectOrEnterPath, [title]);
+}
+
+extension type ShellDirectorySettingRowFieldsTerms<R>._(_Emit<R> _emit) {
+  R get directoryPath => _emit(_Id.shellDirectorySettingRowFieldsDirectoryPath);
 }
 
 extension type ShellFeatureCardTerms<R>._(_Emit<R> _emit) {
@@ -3891,9 +3903,9 @@ extension type SyncCombinedExportDialogTerms<R>._(_Emit<R> _emit) {
   R get exportComplete => _emit(_Id.syncCombinedExportDialogExportComplete);
   R get exportDbcAndMpq => _emit(_Id.syncCombinedExportDialogExportDbcAndMpq);
   R get exportingDbcAndMpq => _emit(_Id.syncCombinedExportDialogExportingDbcAndMpq);
+  SyncCombinedExportDialogFieldsTerms<R> get fields => SyncCombinedExportDialogFieldsTerms._(_emit);
   R filesAndPatchCreated({required String completed, required String name, required String skipped}) => _emit(_Id.syncCombinedExportDialogFilesAndPatchCreated, [completed, name, skipped]);
   R get invalidFilename => _emit(_Id.syncCombinedExportDialogInvalidFilename);
-  R get mpqFilename => _emit(_Id.syncCombinedExportDialogMpqFilename);
   R get noMatchingTables => _emit(_Id.syncCombinedExportDialogNoMatchingTables);
   R get noTablesToExport => _emit(_Id.syncCombinedExportDialogNoTablesToExport);
   R get oneKeyExportCancelled => _emit(_Id.syncCombinedExportDialogOneKeyExportCancelled);
@@ -3901,6 +3913,10 @@ extension type SyncCombinedExportDialogTerms<R>._(_Emit<R> _emit) {
   R get reselect => _emit(_Id.syncCombinedExportDialogReselect);
   R get selectTables => _emit(_Id.syncCombinedExportDialogSelectTables);
   R get table => _emit(_Id.syncCombinedExportDialogTable);
+}
+
+extension type SyncCombinedExportDialogFieldsTerms<R>._(_Emit<R> _emit) {
+  R get mpqFilename => _emit(_Id.syncCombinedExportDialogFieldsMpqFilename);
 }
 
 extension type SyncCombinedExportWorkflowTerms<R>._(_Emit<R> _emit) {
@@ -4026,8 +4042,8 @@ extension type SyncMpqExportDialogTerms<R>._(_Emit<R> _emit) {
   R get exportComplete => _emit(_Id.syncMpqExportDialogExportComplete);
   R get exportMpqPatch => _emit(_Id.syncMpqExportDialogExportMpqPatch);
   R get exportingMpqPatches => _emit(_Id.syncMpqExportDialogExportingMpqPatches);
+  SyncMpqExportDialogFieldsTerms<R> get fields => SyncMpqExportDialogFieldsTerms._(_emit);
   R get invalidFilename => _emit(_Id.syncMpqExportDialogInvalidFilename);
-  R get mpqFilename => _emit(_Id.syncMpqExportDialogMpqFilename);
   R get noMatchingTables => _emit(_Id.syncMpqExportDialogNoMatchingTables);
   R get noTablesToExport => _emit(_Id.syncMpqExportDialogNoTablesToExport);
   R get patchCancelled => _emit(_Id.syncMpqExportDialogPatchCancelled);
@@ -4036,6 +4052,10 @@ extension type SyncMpqExportDialogTerms<R>._(_Emit<R> _emit) {
   R get reselect => _emit(_Id.syncMpqExportDialogReselect);
   R get selectTables => _emit(_Id.syncMpqExportDialogSelectTables);
   R get table => _emit(_Id.syncMpqExportDialogTable);
+}
+
+extension type SyncMpqExportDialogFieldsTerms<R>._(_Emit<R> _emit) {
+  R get mpqFilename => _emit(_Id.syncMpqExportDialogFieldsMpqFilename);
 }
 
 extension type SyncMpqExportWorkerTerms<R>._(_Emit<R> _emit) {

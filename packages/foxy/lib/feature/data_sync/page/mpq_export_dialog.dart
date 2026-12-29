@@ -244,7 +244,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   FoxyFormItem(
-                    label: context.t.sync.mpqExportDialog.mpqFilename,
+                    label: context.t.sync.mpqExportDialog.fields.mpqFilename,
                     child: FoxyStringInput(
                       controller: _fileNameController,
                       placeholder:
