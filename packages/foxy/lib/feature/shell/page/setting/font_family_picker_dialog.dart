@@ -3,7 +3,7 @@ import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 

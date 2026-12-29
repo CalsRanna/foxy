@@ -1,5 +1,5 @@
 import 'package:foxy/app/catalog/feature_entity.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Business-domain grouping for data modules shown in the "More" catalog.
 enum FeatureDomain {

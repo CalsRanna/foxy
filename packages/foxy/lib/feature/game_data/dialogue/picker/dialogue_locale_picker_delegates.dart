@@ -9,6 +9,7 @@ import 'package:foxy/feature/game_data/dialogue/repository/gossip_menu_option_lo
 import 'package:foxy/feature/game_data/dialogue/repository/npc_text_locale_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/page_text_locale_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Locale picker delegates for the `dialogue` game-data domain.

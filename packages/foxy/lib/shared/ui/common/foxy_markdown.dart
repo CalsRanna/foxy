@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';

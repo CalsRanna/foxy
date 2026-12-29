@@ -4,6 +4,7 @@ import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

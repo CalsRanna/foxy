@@ -1,5 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Conditional semantics for signed polymorphic columns on `quest_template`.
 abstract final class QuestFieldSemantics {

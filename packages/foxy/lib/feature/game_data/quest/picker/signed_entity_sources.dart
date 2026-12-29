@@ -5,7 +5,7 @@ import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.
 import 'package:foxy/feature/game_data/world/repository/area_table_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Built-in data sources: creatures / game objects / quest sorts / quest

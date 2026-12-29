@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('feedback uses the active edition including placeholders', () {

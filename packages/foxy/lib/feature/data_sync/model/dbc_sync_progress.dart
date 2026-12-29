@@ -1,4 +1,4 @@
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 class DbcSyncCount extends DbcSyncProgress {
   final DbcSyncOperation operation;

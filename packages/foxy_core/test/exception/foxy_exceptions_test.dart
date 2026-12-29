@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 import 'package:test/test.dart';
 
@@ -48,6 +49,24 @@ void main() {
         },
       );
     }
+  });
+
+  group('FoxyExceptions.describe', () {
+    test('nested reasons resolve against the active catalog', () {
+      final error = FoxyTexts.msg.errors.saveFailed(
+        FoxyExceptions.describe(const DuplicateKeyException('test')),
+      );
+      expect(
+        FoxyTexts.english.resolve(error),
+        'Could not save. A record with this primary key already exists.',
+      );
+      expect(
+        FoxyTexts.chinese.resolve(
+          FoxyExceptions.describe(const DungeonAccessConflictException(42)),
+        ),
+        contains('#42'),
+      );
+    });
   });
 
   group('FoxyExceptions.message', () {

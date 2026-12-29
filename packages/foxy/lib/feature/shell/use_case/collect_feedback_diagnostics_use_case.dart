@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:foxy/feature/shell/model/feedback_report.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Collects non-sensitive runtime diagnostics and the sanitized tail of
 /// `data/error.log` for the in-app feedback dialog.

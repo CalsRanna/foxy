@@ -10,6 +10,7 @@ import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';

@@ -1,4 +1,4 @@
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Cooperative cancellation token for in-flight Where Used queries.
 final class WhereUsedCancelToken {

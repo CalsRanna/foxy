@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   final definition = DbcDefinitions.byTable['dbc_spell_duration']!;

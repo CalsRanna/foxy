@@ -1,6 +1,6 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 part 'game_object_template_addon_entity.g.dart';
 

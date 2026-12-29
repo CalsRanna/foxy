@@ -1,5 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// One message rendered in the agent workspace.
 class AgentChatMessage {

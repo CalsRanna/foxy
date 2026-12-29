@@ -1,4 +1,4 @@
-import 'package:foxy_core/foxy_defaults.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Numeric parsing shared by form field controllers.
 abstract final class FieldParser {

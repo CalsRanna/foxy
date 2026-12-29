@@ -17,6 +17,7 @@ import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/update_service.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {

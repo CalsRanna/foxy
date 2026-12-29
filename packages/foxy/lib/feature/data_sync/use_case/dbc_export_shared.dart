@@ -3,6 +3,7 @@ import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Shared helpers for the standalone and combined DBC export use cases.
 abstract final class DbcExportShared {

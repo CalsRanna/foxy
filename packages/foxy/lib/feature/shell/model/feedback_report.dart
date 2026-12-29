@@ -1,7 +1,7 @@
 /// Models and formatters for in-app feedback submission.
 library;
 
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Environment snapshot and sanitized error-log excerpt attached to feedback.
 final class FeedbackDiagnostics {

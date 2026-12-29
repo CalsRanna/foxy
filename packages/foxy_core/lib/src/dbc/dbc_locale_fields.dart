@@ -1,5 +1,5 @@
-import 'package:foxy_core/foxy_defaults.dart';
 import 'package:foxy_core/src/dbc/dbc_locale.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// All registered DBC locale-field editor definitions.
 ///

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:foxy_core/language_source.dart';
+import 'package:foxy_i18n/language_source.dart';
 
 const _targets = [
   ('FoxyDefaults', 'lib/foxy_defaults.g.dart', {'metadata', 'filters', 'tabs'}),
@@ -78,7 +78,7 @@ Future<void> writeGenerated(String path, String code, bool check) async {
         file.readAsStringSync().replaceAll('\r\n', '\n') !=
             formatted.replaceAll('\r\n', '\n')) {
       throw StateError(
-        'Run dart run tool/generate_i18n.dart in packages/foxy_core',
+        'Run dart run tool/generate_i18n.dart in packages/foxy_i18n',
       );
     }
   } else {

@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/creature/repository/creature_template_loc
 import 'package:foxy/feature/game_data/creature/repository/creature_text_locale_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/trainer_locale_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Locale picker delegates for the `creature` game-data domain.

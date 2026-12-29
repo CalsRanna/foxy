@@ -1,5 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 part 'quest_details_entity.g.dart';
 

@@ -1,6 +1,7 @@
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Adapts `SmartScriptConstants` dynamic event/action/target parameter specs
 /// to conditional column semantics.

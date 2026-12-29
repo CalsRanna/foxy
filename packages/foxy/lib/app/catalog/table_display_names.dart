@@ -1,5 +1,5 @@
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Shared Chinese display names for world and `foxy` tables, consumed by both
 /// dashboard activity logs and the agent's `TableCatalog` (`TableInfo.label`).

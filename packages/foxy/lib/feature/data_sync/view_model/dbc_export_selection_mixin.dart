@@ -2,6 +2,7 @@ import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_table.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:signals/signals.dart';
 
 mixin DbcExportSelectionMixin {

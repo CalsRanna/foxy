@@ -20,7 +20,7 @@ const _featureRoles = {
 };
 
 final _packagePattern = RegExp(
-  r'/(?:packages/)?(foxy(?:_[a-z_]+)?)/(?:lib|test)/',
+  r'/(?:packages/)?(foxy(?:_[a-z0-9_]+)?)/(?:lib|test)/',
 );
 
 /// Returns the path of the compilation unit currently being analyzed,

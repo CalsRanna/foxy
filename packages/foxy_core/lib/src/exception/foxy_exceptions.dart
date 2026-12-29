@@ -12,8 +12,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_core/src/l10n/foxy_texts.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 
 final class ActivityConflictException extends FoxyException {

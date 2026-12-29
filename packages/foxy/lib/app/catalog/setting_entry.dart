@@ -1,5 +1,5 @@
 import 'package:foxy/app/catalog/setting_section.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 enum SettingEntry {
   combinedExport(

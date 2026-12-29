@@ -1,5 +1,5 @@
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Item class / inventory type / subclass display-name helpers.
 abstract final class ItemHelpers {

@@ -1,0 +1,18 @@
+name: foxy_i18n
+description: "Foxy 国际化运行时：文案目录、类型化访问器、生成器与语言包词条校验，纯 Dart 实现。"
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  foxy_game:
+    path: ../foxy_game
+  intl: ^0.20.3
+  yaml: ^3.1.3
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.30.0

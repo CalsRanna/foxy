@@ -1,6 +1,6 @@
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 abstract final class AchievementFieldSemantics {
   static const _creature = ColumnSemantics.reference(

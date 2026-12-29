@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Central registry of keyboard shortcuts shared across shortcut bindings,
 /// the dashboard shortcut guide, and the agent feature-discovery tool.

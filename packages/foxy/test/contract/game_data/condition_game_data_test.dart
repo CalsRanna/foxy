@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('condition labels resolve each option at the display boundary', () {

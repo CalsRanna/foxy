@@ -4,6 +4,7 @@ import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/update_service.dart';
 import 'package:foxy/shared/platform/update_swapper.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';

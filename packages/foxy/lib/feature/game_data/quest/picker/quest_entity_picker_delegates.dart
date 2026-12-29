@@ -3,7 +3,7 @@ import 'package:foxy/feature/game_data/quest/entity/quest_template_entity.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_info_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_template_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Entity picker delegates for the `quest` game-data domain.

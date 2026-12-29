@@ -3,6 +3,7 @@ import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 

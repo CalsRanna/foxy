@@ -1,5 +1,5 @@
-import 'package:foxy_core/language_source.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/language_source.dart';
 import 'package:intl/intl.dart';
 
 part 'foxy_texts.g.dart';

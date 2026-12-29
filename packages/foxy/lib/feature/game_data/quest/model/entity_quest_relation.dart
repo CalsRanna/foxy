@@ -1,4 +1,4 @@
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// A quest associated with a creature or gameobject as starter and/or ender.
 final class EntityQuestRelation {

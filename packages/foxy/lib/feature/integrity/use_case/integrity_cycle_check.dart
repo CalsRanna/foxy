@@ -2,7 +2,7 @@ import 'dart:isolate';
 
 import 'package:foxy/feature/integrity/use_case/integrity_scan_reader.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_results.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:graphs/graphs.dart';
 
 /// Streams edges in stable order and reports one cyclic edge per source.

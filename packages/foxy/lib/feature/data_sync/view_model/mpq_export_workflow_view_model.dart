@@ -3,6 +3,7 @@ import 'package:foxy/feature/data_sync/model/dbc_sync_summary.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_selection_mixin.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path/path.dart' as p;
 import 'package:signals/signals.dart';

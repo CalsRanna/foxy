@@ -29,8 +29,8 @@ import 'package:foxy/feature/game_data/reference/repository/zone_intro_music_rep
 import 'package:foxy/feature/game_data/reference/repository/zone_music_repository.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Entity picker delegates for the `reference` game-data domain.

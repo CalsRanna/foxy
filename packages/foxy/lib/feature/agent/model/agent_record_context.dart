@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Current detail-page record context attached to a Lorekeeper conversation.
 ///

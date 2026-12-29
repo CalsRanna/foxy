@@ -4,7 +4,7 @@ import 'package:foxy/app/catalog/feature_domain.dart';
 import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_node.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 /// Top-level menu enum

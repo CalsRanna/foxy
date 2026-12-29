@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/world/repository/area_table_repository.da
 import 'package:foxy/feature/game_data/world/repository/dbc_faction_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_locale_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Locale picker delegates for the `world` game-data domain.

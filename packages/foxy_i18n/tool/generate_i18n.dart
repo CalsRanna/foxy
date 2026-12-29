@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:foxy_core/language_source.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/language_source.dart';
 import 'package:path/path.dart' as p;
 
 import 'generate_defaults.dart';

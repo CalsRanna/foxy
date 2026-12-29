@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:signals/signals.dart';
 
 /// Child tabs share a race/class parent, but each table decides how that

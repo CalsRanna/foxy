@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/quest/repository/quest_request_items_loca
 import 'package:foxy/feature/game_data/quest/repository/quest_sort_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_template_locale_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Locale picker delegates for the `quest` game-data domain.

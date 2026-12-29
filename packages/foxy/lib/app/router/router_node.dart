@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Navigation node, representing one level in the breadcrumb
 class RouterNode {

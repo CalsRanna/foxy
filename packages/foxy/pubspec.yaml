@@ -28,6 +28,8 @@ dependencies:
     path: ../foxy_core
   foxy_game:
     path: ../foxy_game
+  foxy_i18n:
+    path: ../foxy_i18n
   foxy_ui:
     path: ../foxy_ui
   get_it: ^9.0.5

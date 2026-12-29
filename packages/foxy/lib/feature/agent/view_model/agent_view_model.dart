@@ -14,6 +14,7 @@ import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.da
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 import 'package:uuid/uuid.dart';

@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Converts [ActivityLogEntity] entries into MySQL patch statements ordered
 /// chronologically so repeated edits to the same row replay deterministically.

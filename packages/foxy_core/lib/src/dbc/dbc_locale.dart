@@ -1,5 +1,5 @@
-import 'package:foxy_core/foxy_defaults.dart';
 import 'package:foxy_core/src/dbc/dbc_definitions.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:warcrafty/warcrafty.dart';
 
 /// DBC fixed language slots (matching warcrafty's `localeNames` order).

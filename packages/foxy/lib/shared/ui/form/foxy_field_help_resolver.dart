@@ -7,7 +7,7 @@ import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 /// Resolves [FoxyFormFieldHelp] for form fields solely from the unified

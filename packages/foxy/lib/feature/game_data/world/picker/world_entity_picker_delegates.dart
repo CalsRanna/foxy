@@ -27,7 +27,7 @@ import 'package:foxy/feature/game_data/world/repository/holiday_repository.dart'
 import 'package:foxy/feature/game_data/world/repository/instance_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/pool_template_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 

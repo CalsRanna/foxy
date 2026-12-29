@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:foxy/shared/l10n/language_pack.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 import 'package:signals/signals.dart';
 

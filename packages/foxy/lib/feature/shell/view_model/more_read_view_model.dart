@@ -1,6 +1,6 @@
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/shared/form/field_controller.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:signals/signals.dart';
 
 class MoreReadViewModel {

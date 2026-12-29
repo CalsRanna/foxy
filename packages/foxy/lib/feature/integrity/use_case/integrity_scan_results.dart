@@ -3,6 +3,7 @@ import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/repository/integrity_issue_repository.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_reader.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Tracks one scan's in-flight rule, buffered writes and report totals.
 final class IntegrityScanResults {

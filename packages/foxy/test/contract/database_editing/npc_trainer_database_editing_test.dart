@@ -10,7 +10,7 @@ import 'package:foxy/feature/game_data/creature/repository/trainer_locale_reposi
 import 'package:foxy/feature/game_data/creature/repository/trainer_repository.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_default_trainer_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_trainer_linked_list_view_model.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 

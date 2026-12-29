@@ -46,8 +46,9 @@ foxy/
 │   │   └── windows|linux|macos/  # 平台工程
 │   ├── foxy_agent/           # 纯 Dart 的 Responses 客户端、会话与只读工具
 │   ├── foxy_annotation/      # 代码生成注解定义(Entity/Repository/ViewModel)
-│   ├── foxy_core/            # 纯 Dart 运行时底座（数据库、事务、迁移、事件总线、配置、异常、日志与本地化）
+│   ├── foxy_core/            # 纯 Dart 运行时底座（数据库、事务、迁移、事件总线、配置、异常、日志与多语言字段表）
 │   ├── foxy_game/            # 纯 Dart 游戏定义（definition.dart）与客户端资产读写（asset.dart）
+│   ├── foxy_i18n/            # 纯 Dart 国际化（文案目录、类型化词条访问器、生成器与词条校验）
 │   ├── foxy_generator/       # source_gen 代码生成器(读注解,产出 .g.dart)
 │   ├── foxy_lint/            # 项目专属 analyzer 插件
 │   └── foxy_ui/          # Flutter 共用组件、游戏图标显示及其测试
@@ -97,11 +98,13 @@ packages/foxy/lib/
 └── main.dart                # 应用入口
 ```
 
-纯 Dart 运行时底座（MySQL 连接、事务、迁移、仓储混入、事件总线、业务异常、配置、日志、表单解析、DBC 表映射与本地化定义）位于 `packages/foxy_core/`。各分区边界由 `foxy_lint` 的 `layer_dependency_boundary` 强制守护，新增文件的具体规则见 `CONVENTIONS.md`。
+纯 Dart 运行时底座（MySQL 连接、事务、迁移、仓储混入、事件总线、业务异常、配置、日志、表单解析、DBC 表映射与多语言字段表）位于 `packages/foxy_core/`。各分区边界由 `foxy_lint` 的 `layer_dependency_boundary` 强制守护，新增文件的具体规则见 `CONVENTIONS.md`。
+
+界面文案与国际化运行时（`locales/` 中英文目录、`FoxyTexts` / `FoxyMessage` 类型化词条访问器、`FoxyDefaults` 编译期常量、`LanguageSource` 词条编译与校验、生成器 `tool/generate_i18n.dart`）位于纯 Dart 包 `packages/foxy_i18n/`，统一入口 `package:foxy_i18n/foxy_i18n.dart`。`foxy_core` 与应用层直接从本包取文案，不经 `foxy_core` 转出；社区语言包的 ZIP 封装与界面接入（`FoxyTextScope`、语言选择状态）留在应用层。详见 [国际化说明](doc/i18n.md)。
 
 布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_ui/lib/src/`,应用统一通过 `package:foxy_ui/foxy_ui.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`hugeicons_stroke_font`、`path` 和 `foxy_game`（仅导入 `asset.dart`）,不引用 `foxy` 的实体、仓储、路由或应用状态。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
 
-游戏枚举、标志位、数值范围、Condition/SmartScript/GameObject/Disable 参数定义以及 `FlagItem`、`IntegerFieldSpec` 位于纯 Dart 包 `packages/foxy_game/` 的 `package:foxy_game/definition.dart` 入口（零第三方运行时依赖）;DBC 文件读写与头校验、MPQ 读取与打包、图标提取和路径规则位于同包的 `package:foxy_game/asset.dart` 入口。依赖方向为 `foxy → foxy_core / foxy_ui / foxy_game / foxy_agent / foxy_annotation`、`foxy_core → foxy_game / foxy_agent`、`foxy_ui → foxy_game` 与 `foxy_annotation → foxy_game`。组件渲染、引用对象查询、SQL 拼接、暂存表切换与任务编排留在应用与 `foxy_core` 中;提取的 BLP 原始文件由 `foxy_ui` 解码显示。
+游戏枚举、标志位、数值范围、Condition/SmartScript/GameObject/Disable 参数定义以及 `FlagItem`、`IntegerFieldSpec` 位于纯 Dart 包 `packages/foxy_game/` 的 `package:foxy_game/definition.dart` 入口（零第三方运行时依赖）;DBC 文件读写与头校验、MPQ 读取与打包、图标提取和路径规则位于同包的 `package:foxy_game/asset.dart` 入口。依赖方向为 `foxy → foxy_core / foxy_i18n / foxy_ui / foxy_game / foxy_agent / foxy_annotation`、`foxy_core → foxy_i18n / foxy_game / foxy_agent`、`foxy_i18n → foxy_game`、`foxy_ui → foxy_game` 与 `foxy_annotation → foxy_game`。组件渲染、引用对象查询、SQL 拼接、暂存表切换与任务编排留在应用与 `foxy_core` 中;提取的 BLP 原始文件由 `foxy_ui` 解码显示。
 
 `foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `feature/agent/use_case/` 实现 MySQL 查询与表目录，从 [`GameDataFieldSemantics`](packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 读取游戏数据字段语义（含动态条件分支），在 `feature/agent/semantics/` 补充角色库语义，在 `feature/agent/tool/` 提供 `find_foxy_feature`、`list_foxy_table_coverage`、`search_game_entities`、`list_activity_changes` 等工具，并在 `feature/agent/storage/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
 
@@ -238,6 +241,7 @@ Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择稳定版或
 - **分区测试**（`test/app/`、`test/shared/`、`test/feature/`、`test/tool/`）：与 `lib/` 分区目录及更新器工具一一对应，覆盖主题与目录、表单与选择器、博学者、DBC/MPQ 同步、活动日志及各业务域页面与流程。
 - **集成测试**（`test/integration/`，标签 `integration`）。使用真实 MySQL 验证建库与迁移、仓储读写、DBC 导入导出往返，以及博学者的统计与引用展开。默认跳过。本地可先运行 `docker run -d --rm -p 127.0.0.1:3307:3306 -e MYSQL_ROOT_PASSWORD=foxy mysql:8.0` 创建一次性实例，待 MySQL 就绪后执行 `flutter test test/integration --tags integration --run-skipped -j 1`。追加 `--dart-define=FOXY_CHANNEL=nightly` 可验证 Nightly。重建当前渠道元数据库和替换其中 `dbc_*` 表的用例分别通过 `FOXY_TEST_MYSQL_ALLOW_DROP=1`、`FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1` 在一次性实例上启用。
 - **运行时底座测试**（`packages/foxy_core/test/`）：在该包目录运行 `dart test`，覆盖配置解析、数据库连接与事务、迁移运行器、异常映射、表单解析与日志工具。
+- **国际化测试**（`packages/foxy_i18n/test/`）：在该包目录运行 `dart test`，覆盖中英文词条完整性、参数与复数规则、引用词条、社区包词条校验与生成器输入校验。
 - **助手核心测试**（`packages/foxy_agent/test/`）。在包目录运行 `dart analyze` 和 `dart test`，覆盖 Responses 流式协议、工具调用、统计和引用展开。应用侧的会话存储、只读查询适配和交互测试位于 `packages/foxy/test/feature/agent/`。
 - **生成器测试**(`packages/foxy_generator/test/`):`dart test` 纯 Dart 运行。
 - **lint 测试**(`packages/foxy_lint/test/`):analyzer 官方测试框架。

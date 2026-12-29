@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/item/repository/item_random_suffix_reposi
 import 'package:foxy/feature/game_data/item/repository/item_set_repository.dart';
 import 'package:foxy/feature/game_data/item/repository/item_template_locale_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 /// Locale picker delegates for the `item` game-data domain.

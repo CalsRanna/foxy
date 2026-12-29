@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:foxy/feature/data_sync/worker/dbc_export_worker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 

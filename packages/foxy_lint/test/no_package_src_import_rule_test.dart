@@ -10,6 +10,7 @@ void main() {
   defineReflectiveSuite(() {
     defineReflectiveTests(NoPackageSrcImportExternalTest);
     defineReflectiveTests(NoPackageSrcImportSamePackageTest);
+    defineReflectiveTests(NoPackageSrcImportI18nTest);
   });
 }
 
@@ -26,6 +27,15 @@ class NoPackageSrcImportExternalTest extends AnalysisRuleTest {
   void setUp() {
     rule = NoPackageSrcImport();
     super.setUp();
+  }
+
+  void test_i18nSrcImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy_i18n/src/l10n/foxy_texts.dart';
+''',
+      [lint(0, 52), error(_uriDoesNotExist(), 7, 44)],
+    );
   }
 
   void test_publicEntrypoint_doesNotReport() async {
@@ -58,6 +68,27 @@ export 'package:foxy_game/src/asset/dbc.dart';
 import 'package:foxy_ui/src/layout/foxy_tab.dart';
 ''',
       [lint(0, 50), error(_uriDoesNotExist(), 7, 42)],
+    );
+  }
+}
+
+@reflectiveTest
+class NoPackageSrcImportI18nTest extends AnalysisRuleTest {
+  @override
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_i18n';
+
+  @override
+  void setUp() {
+    rule = NoPackageSrcImport();
+    super.setUp();
+  }
+
+  void test_ownSrcImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy_i18n/src/l10n/foxy_texts.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 44)],
     );
   }
 }

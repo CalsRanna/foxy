@@ -7,7 +7,7 @@ import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart'
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   const resolver = RouteResolver();

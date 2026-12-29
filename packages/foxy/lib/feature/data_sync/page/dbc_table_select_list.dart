@@ -4,7 +4,7 @@ import 'package:foxy/feature/data_sync/page/dbc_export_table_row.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 /// Table-picker list shared by the DBC-export and MPQ-export dialogs:

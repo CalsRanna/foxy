@@ -6,7 +6,7 @@ import 'package:foxy/feature/game_data/quest/repository/game_object_quest_starte
 import 'package:foxy/feature/game_data/quest/use_case/write_entity_quest_relation_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/form/query_version_mixin.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

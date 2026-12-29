@@ -8,15 +8,16 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 界面文案以中文为基准并同步维护英文。文档（README / AGENTS / CONVENTIONS / doc）用中文。
 - 技术日志和内部诊断消息一律英文，包括代码生成的日志、测试断言诊断消息与命令行工具的诊断输出。
 - 异常消息一律英文 —— 由 lint `no_chinese_throw` 强制。
-- `lib/` 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在工作区根 `analysis_options.yaml` 开启并由全部 8 个成员包继承；`test/` 目录下引入同目录私有测试辅助文件不受此限）。
+- `lib/` 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在工作区根 `analysis_options.yaml` 开启并由全部 9 个成员包继承；`test/` 目录下引入同目录私有测试辅助文件不受此限）。
 - 提交信息 `type(scope): description`，描述用英文，如 `feat(codegen): add parent-key query layer`；主干分支 `main`。
 
 ### 界面文案国际化
 
-- 新增产品文案写入 `packages/foxy_core/locales/zh-CN/` 和 `en-US/` 的 YAML。中文定义参数类型，英文只写占位符名称。路径、引用、校验和社区包格式见[国际化说明](doc/i18n.md)。
-- 在 `packages/foxy_core` 运行 `dart run tool/generate_i18n.dart`，提交同步生成的词条访问器、常量和资源消息。禁止手改生成文件。根目录的 `./check.sh` 校验产物是否同步。
+- 新增产品文案写入 `packages/foxy_i18n/locales/zh-CN/` 和 `en-US/` 的 YAML。中文定义参数类型，英文只写占位符名称。路径、引用、校验和社区包格式见[国际化说明](doc/i18n.md)。
+- 在 `packages/foxy_i18n` 运行 `dart run tool/generate_i18n.dart`，提交同步生成的词条访问器、常量和资源消息。禁止手改生成文件。根目录的 `./check.sh` 校验产物是否同步。
 - 页面在构建时从 `context.t` 读词。跨层或排队的提示使用 `FoxyTexts.msg` 创建 `FoxyMessage`，展示时由 `context.t.resolve` 解析。保留用户输入、游戏数据和历史记录原值。
 - 产品文案统一由 YAML 管理。编译期注解、枚举和组件默认值引用生成的 `FoxyDefaults`、`GameDefaults`、`FoxyUiDefaults`。在显示时解析静态标签，禁止按译文判断业务逻辑。
+- 生成代码引用 `FoxyTexts` / `FoxyMessage` 时，由其 `part` 宿主文件导入 `package:foxy_i18n/foxy_i18n.dart`。生成器只产出 `.g.dart` 片段，不写入 import，宿主文件须自行保证导入。
 - `shared/l10n` 是 `foxy_lint` 的独立角色。依赖 UI 组件的 `FoxyTextScope` 放在 `shared/ui`。
 
 ## 2. 命名与结构
@@ -29,10 +30,11 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 注解统一通过 `package:foxy_annotation/foxy_annotation.dart` 导入。生成器声明见 [foxy_generator/build.yaml](packages/foxy_generator/build.yaml)，扫描范围以 [foxy/build.yaml](packages/foxy/build.yaml) 的 `generate_for` 为准。范围外的文件会被**静默跳过**。
 - 物理列名只在 `@FoxyFullField('column')` 出现一次，其余从 Entity 派生。
 
-8 个 workspace 包与主应用三元分区职责：
+9 个 workspace 包与主应用三元分区职责：
 
 - `foxy_game` 是纯 Dart 游戏领域包，按双公开入口划分为 `package:foxy_game/definition.dart`（枚举、标志位、数值范围、动态参数元数据、`FlagItem`、`IntegerFieldSpec`，零第三方运行时依赖）与 `package:foxy_game/asset.dart`（DBC 文件读写与头校验、MPQ 读取与打包、图标提取及路径规则）；不设合并总入口，禁止跨包导入 `src/`。
 - `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。
+- `foxy_i18n` 是纯 Dart 国际化包（零 Flutter 依赖），统一入口为 `package:foxy_i18n/foxy_i18n.dart`，禁止跨包导入 `src/`。集中放置文案目录（`locales/`）、类型化词条访问器（`FoxyTexts` / `FoxyMessage`）、编译期常量（`FoxyDefaults`）、词条编译与校验（`LanguageSource`）以及生成器（`tool/`）。`foxy_core` 与应用层从本包取文案，不经 `foxy_core` 转出。
 - `foxy_core` 是纯 Dart 运行时底座包（零 Flutter/桌面插件依赖），统一入口为 `package:foxy_core/foxy_core.dart`，禁止跨包导入 `src/`。集中放置数据库连接、事务、Schema 迁移（`src/database/migration/`）、`RepositoryMixin` / `DbcLocaleRepositoryMixin`、活动日志核心记录与事件（`ActivityLogEntity` / `ActivityActionType` / `ActivityLogDetails` / `ActivityLogRepository` / `ActivityLogService` / `ActivityLogListener` / `EventBus` / `EntityWrittenEvent`）、业务异常（`FoxyException`）、配置与目录解析（`ConfigUtil` / `ServerDirResolver` / `CoverSelector`）、技术日志（`LoggerUtil`）、纯 Dart 表单解析/格式化、DBC schema 与多语言字段注册表（`DbcDefinitions` / `DbcLocaleFields` / `DbcLocale`）、数据库多语言事务用例（`ApplyDatabaseLocaleChangesUseCase`）及字段语义转换器（`IntegerFieldSemantics`）。
 - `foxy_ui` 放项目共用的无业务依赖视觉主题与 UI 组件（统一入口 `FoxyTheme`、`FoxyThemeData`、`FoxyColorScheme`、`FoxyThemeTransition`、布局含 `FoxyDetailPageLayout` 与 `FoxyListPageLayout`、表格含 `FoxyTableLayoutUtil`、分页、表单布局、上下文菜单与游戏图标显示），UI 层通过 `package:foxy_ui/foxy_ui.dart` 使用，非 UI 配置/状态层通过纯 Dart 入口 `package:foxy_ui/foxy_theme_model.dart` 导入 `FoxyThemeMode` / `FoxyThemePreset`，禁止跨包导入其 `src/`。文件名以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头。
 - `foxy_annotation` / `foxy_generator` / `foxy_lint` 为纯 Dart 注解、代码生成与静态分析插件包（`foxy_generator/lib/src/` 按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组）。

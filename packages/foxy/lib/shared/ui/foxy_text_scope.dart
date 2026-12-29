@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class FoxyTextScope extends InheritedWidget {

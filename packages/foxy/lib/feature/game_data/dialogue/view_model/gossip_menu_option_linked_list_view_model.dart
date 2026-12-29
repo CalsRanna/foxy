@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/dialogue/use_case/destroy_gossip_menu_opt
 import 'package:foxy/feature/game_data/dialogue/use_case/save_gossip_menu_option_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

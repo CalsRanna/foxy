@@ -1,7 +1,7 @@
 import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 part 'fishing_loot_template_entity.g.dart';
 

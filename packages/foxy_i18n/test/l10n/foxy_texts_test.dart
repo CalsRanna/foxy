@@ -1,6 +1,6 @@
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:foxy_game/definition.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 import '../../tool/generate_i18n.dart' as generator;
@@ -214,26 +214,15 @@ void main() {
   });
 
   test('only the root message falls back and user text is never reparsed', () {
-    final error = msg.errors.saveFailed(
-      FoxyExceptions.describe(const DuplicateKeyException('test')),
-    );
+    final error = msg.errors.saveFailed(msg.errors.detail('boom'));
     final partial = FoxyTexts.community('en', {
       'errors.yaml': 'saveFailed: "Failed: {reason}"',
     });
-    expect(partial.resolve(error), '保存失败：相同主键的记录已存在');
-    expect(
-      FoxyTexts.english.resolve(error),
-      'Could not save. A record with this primary key already exists.',
-    );
+    expect(partial.resolve(error), '保存失败：boom');
+    expect(FoxyTexts.english.resolve(error), 'Could not save. boom');
     expect(
       FoxyTexts.english.resolve(msg.errors.detail('{count} @x')),
       '{count} @x',
-    );
-    expect(
-      FoxyTexts.chinese.resolve(
-        FoxyExceptions.describe(const DungeonAccessConflictException(42)),
-      ),
-      contains('#42'),
     );
   });
 

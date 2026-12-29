@@ -1,5 +1,6 @@
 import 'package:foxy/feature/activity_log/use_case/rollback_activity_log_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:test/test.dart';

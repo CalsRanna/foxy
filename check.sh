@@ -3,7 +3,7 @@ set -e
 
 cd "$(dirname "$0")"
 
-(cd packages/foxy_core && dart run tool/generate_i18n.dart --check)
+(cd packages/foxy_i18n && dart run tool/generate_i18n.dart --check)
 dart run sort_members --check
 dart format --output=none --set-exit-if-changed packages
 analyze_status=0
@@ -34,7 +34,7 @@ for package in foxy foxy_ui; do
   test_package "$package" flutter test "${flutter_args[@]}"
 done
 
-for package in foxy_agent foxy_core foxy_game; do
+for package in foxy_agent foxy_core foxy_game foxy_i18n; do
   test_package "$package" dart test
 done
 

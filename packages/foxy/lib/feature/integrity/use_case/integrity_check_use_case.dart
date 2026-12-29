@@ -5,6 +5,7 @@ import 'package:foxy/feature/integrity/use_case/integrity_scan_reader.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_results.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_scan_rules.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:uuid/uuid.dart';
 
 export 'package:foxy/feature/integrity/use_case/integrity_scan_reader.dart'

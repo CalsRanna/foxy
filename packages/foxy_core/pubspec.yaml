@@ -13,8 +13,9 @@ dependencies:
     path: ../foxy_agent
   foxy_game:
     path: ../foxy_game
+  foxy_i18n:
+    path: ../foxy_i18n
   get_it: ^9.0.5
-  intl: ^0.20.3
   laconic: ^5.0.1
   laconic_mysql: ^4.0.1
   logger: ^2.4.0

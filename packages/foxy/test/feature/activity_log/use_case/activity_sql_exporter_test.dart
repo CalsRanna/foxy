@@ -1,5 +1,6 @@
 import 'package:foxy/feature/activity_log/use_case/activity_sql_exporter.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {

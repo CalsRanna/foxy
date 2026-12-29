@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/ui/dialog/dialog_content_height.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';

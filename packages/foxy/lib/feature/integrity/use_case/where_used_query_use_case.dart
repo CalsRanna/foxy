@@ -5,6 +5,7 @@ import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Executes a parameterized read-only SQL query and returns rows as maps.
 typedef WhereUsedQueryRunner = Future<List<Map<String, Object?>>> Function(
