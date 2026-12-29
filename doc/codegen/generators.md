@@ -309,7 +309,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 ### `FoxyFeatureCatalogGenerator`（[feature_catalog_generator.dart]）
 
 - 入口文件：`lib/app/catalog/foxy_feature_catalog.dart` → `foxy_feature_catalog.g.dart`。
-- 从 `FoxyListModule.filters` 按声明顺序读取具名记录中的非空字符串字面量。页面与功能目录共用这些文案。`standard_input_placeholder` 检查文案格式和页面引用顺序。
+- 从 `FoxyListModule.filters` 按声明顺序读取具名记录中的 `FoxyMsg.filters…` 常量（兼容非空字符串字面量并转为 `FoxyMessage.literal`）。页面与功能目录共用这些消息引用。`standard_input_placeholder` 检查声明为 `FoxyMsg.filters…` 以及页面按顺序解析。
 - 跨 `lib/feature/game_data/` 与各业务域的 `lib/feature/game_data/<domain>/picker/<domain>_locale_picker_delegates.dart`（`lib/**/*_locale_picker_delegates.dart`）聚合每个 `RouterMenu` 数据模块的主物理表、列表筛选框 placeholder、详情子 Tab（表/表单形态）及可编辑 locale 表，供博学者 `find_foxy_feature` 与 `list_foxy_table_coverage` 工具消费。[菜单契约测试](../../packages/foxy/test/app/catalog/feature_domain_test.dart)核对模块菜单与生成目录，`locale_picker_use_central_delegates` 检查本地化委托。
 
 ### `FoxyRouteRegistryGenerator`（[route_registry_generator.dart]）

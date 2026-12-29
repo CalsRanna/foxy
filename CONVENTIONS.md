@@ -14,9 +14,9 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 ### 界面文案国际化
 
 - 新增产品文案写入 `packages/foxy_i18n/locales/zh-CN/` 和 `en-US/` 的 YAML。中文定义参数类型，英文只写占位符名称。路径、引用、校验和社区包格式见[国际化说明](doc/i18n.md)。
-- 在 `packages/foxy_i18n` 运行 `dart run tool/generate_i18n.dart`，提交同步生成的词条访问器、常量和资源消息。禁止手改生成文件。根目录的 `./check.sh` 校验产物是否同步。
-- 页面在构建时从 `context.t` 读词。跨层或排队的提示使用 `FoxyTexts.msg` 创建 `FoxyMessage`，展示时由 `context.t.resolve` 解析。保留用户输入、游戏数据和历史记录原值。
-- 产品文案统一由 YAML 管理。编译期注解、枚举和组件默认值引用生成的 `FoxyDefaults`、`GameDefaults`、`FoxyUiDefaults`。在显示时解析静态标签，禁止按译文判断业务逻辑。
+- 在 `packages/foxy_i18n` 运行 `dart run tool/generate_i18n.dart`，提交同步生成的词条 ID、消息常量、访问器和预编译目录。禁止手改生成文件。根目录的 `./check.sh` 校验产物是否同步。
+- 页面在构建时从 `context.t` 读词。跨层或排队的提示使用 `FoxyTexts.msg` 创建 `FoxyMessage`（无参数消息可直接引用 `FoxyMsg` 编译期常量），展示时由 `context.t.resolve` / `context.t.resolveField` 解析。保留用户输入、游戏数据和历史记录原值。
+- 产品文案统一由 YAML 管理。编译期注解、枚举、菜单、设置项、表显示名和静态游戏定义引用生成的 `FoxyMsg` 常量（类型为 `FoxyMessage` / `FoxyFieldLabel`）；`foxy_ui` 独立使用时使用手写的 `FoxyUiDefaults` 中文兜底，由 `FoxyTextScope` 注入 `FoxyUiLabels` 提供当前译文。静态标签在显示时用 `context.t.resolve` / `context.t.resolveField` 解析，禁止按译文判断业务逻辑。
 - 生成代码引用 `FoxyTexts` / `FoxyMessage` 时，由其 `part` 宿主文件导入 `package:foxy_i18n/foxy_i18n.dart`。生成器只产出 `.g.dart` 片段，不写入 import，宿主文件须自行保证导入。
 - `shared/l10n` 是 `foxy_lint` 的独立角色。依赖 UI 组件的 `FoxyTextScope` 放在 `shared/ui`。
 
@@ -34,7 +34,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - `foxy_game` 是纯 Dart 游戏领域包，按双公开入口划分为 `package:foxy_game/definition.dart`（枚举、标志位、数值范围、动态参数元数据、`FlagItem`、`IntegerFieldSpec`，零第三方运行时依赖）与 `package:foxy_game/asset.dart`（DBC 文件读写与头校验、MPQ 读取与打包、图标提取及路径规则）；不设合并总入口，禁止跨包导入 `src/`。
 - `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。
-- `foxy_i18n` 是纯 Dart 国际化包（零 Flutter 依赖），统一入口为 `package:foxy_i18n/foxy_i18n.dart`，禁止跨包导入 `src/`。集中放置文案目录（`locales/`）、类型化词条访问器（`FoxyTexts` / `FoxyMessage`）、编译期常量（`FoxyDefaults`）、词条编译与校验（`LanguageSource`）以及生成器（`tool/`）。`foxy_core` 与应用层从本包取文案，不经 `foxy_core` 转出。
+- `foxy_i18n` 是纯 Dart 国际化包（零 Flutter 依赖），完整运行时入口为 `package:foxy_i18n/foxy_i18n.dart`，底层包可只导入零第三方依赖的 `package:foxy_i18n/message.dart` 获取 `FoxyTextId`、`FoxyMessage`、`FoxyFieldLabel` 和 `FoxyMsg`，禁止跨包导入 `src/`。集中放置文案目录（`locales/`，业务模块在 `modules/*.yaml`，游戏静态定义按领域在 `game/*.yaml`）、类型化词条访问器（`FoxyTexts` / `FoxyTexts.msg`）、编译期消息常量（`FoxyMsg`）、词条编译与校验（`LanguageSource`）以及生成器（`tool/`）。`foxy_core` 与应用层从本包取文案，不经 `foxy_core` 转出。
 - `foxy_core` 是纯 Dart 运行时底座包（零 Flutter/桌面插件依赖），统一入口为 `package:foxy_core/foxy_core.dart`，禁止跨包导入 `src/`。集中放置数据库连接、事务、Schema 迁移（`src/database/migration/`）、`RepositoryMixin` / `DbcLocaleRepositoryMixin`、活动日志核心记录与事件（`ActivityLogEntity` / `ActivityActionType` / `ActivityLogDetails` / `ActivityLogRepository` / `ActivityLogService` / `ActivityLogListener` / `EventBus` / `EntityWrittenEvent`）、业务异常（`FoxyException`）、配置与目录解析（`ConfigUtil` / `ServerDirResolver` / `CoverSelector`）、技术日志（`LoggerUtil`）、纯 Dart 表单解析/格式化、DBC schema 与多语言字段注册表（`DbcDefinitions` / `DbcLocaleFields` / `DbcLocale`）、数据库多语言事务用例（`ApplyDatabaseLocaleChangesUseCase`）及字段语义转换器（`IntegerFieldSemantics`）。
 - `foxy_ui` 放项目共用的无业务依赖视觉主题与 UI 组件（统一入口 `FoxyTheme`、`FoxyThemeData`、`FoxyColorScheme`、`FoxyThemeTransition`、布局含 `FoxyDetailPageLayout` 与 `FoxyListPageLayout`、表格含 `FoxyTableLayoutUtil`、分页、表单布局、上下文菜单与游戏图标显示），UI 层通过 `package:foxy_ui/foxy_ui.dart` 使用，非 UI 配置/状态层通过纯 Dart 入口 `package:foxy_ui/foxy_theme_model.dart` 导入 `FoxyThemeMode` / `FoxyThemePreset`，禁止跨包导入其 `src/`。文件名以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头。
 - `foxy_annotation` / `foxy_generator` / `foxy_lint` 为纯 Dart 注解、代码生成与静态分析插件包（`foxy_generator/lib/src/` 按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组）。
@@ -79,7 +79,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
 | `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
 | `entity_scalar_only` | Entity 的实例字段按列声明，显式或推断类型均不得为 `List`、`Map` 或 `Set`。静态查找表和局部计算可用集合 |
-| `form_item_label_use_fields` | `FoxyFormItem(label: ...)` 必须使用 `.fields.` 命名空间的词条、`context.t.fieldDefinition(...)` 或宽度不超过 12 单位的短英文技术字面量，禁止把普通词条或中文硬编码直接传作表单标签 |
+| `form_item_label_use_fields` | `FoxyFormItem(label: ...)` 必须使用 `.fields.` 命名空间的词条、`context.t.resolveField(...)` 或宽度不超过 12 单位的短英文技术字面量，禁止把普通词条或中文硬编码直接传作表单标签 |
 | `foxy_filter_type_match` | `@FoxyFilter` 的构造器必须与目标列的 Dart 类型一致（`text`→`String`、`integer`→`int`、`decimal`→`double`、`boolean`→`bool`） |
 | `foxy_form_dialog_layout` | `FoxyFormDialog` 表单用 `FoxyFormRow.dialog`，每行传入 1 至 3 个带标签的 `FoxyFormItem`，组件固定三列等宽并补齐空列。动态字段在原列中切换 |
 | `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |
@@ -113,7 +113,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `shad_button_no_style_override` | UI 源码 `FoxyButton`/`ShadButton` 禁止传入 `hoverBackgroundColor:`、`padding:`、`height:` 或非 `double.infinity` 的 `width:`（统一走 `FoxyTheme` 与 `FoxyButtonSize`，纯图标按钮用 `FoxyIconButton`） |
 | `shad_button_use_enabled` | `FoxyButton`/`ShadButton` 禁用必须使用 `enabled:`，禁止 `onPressed: cond ? null : ...` |
 | `shortcut_use_registry` | UI 源码中的键盘快捷键必须统一登记在 `FoxyShortcut`，禁止直接实例化 `SingleActivator` |
-| `standard_input_placeholder` | 列表页在 `FoxyListModule.filters` 中按显示顺序引用 `FoxyDefaults.filters…` 常量，基准格式为 `中文（column）`，筛选框的 `placeholder` 按顺序使用 `context.t.metadata(_module.filters.字段名)`。详情/子表表单 `placeholder` 必须为非空英文列名 |
+| `standard_input_placeholder` | 列表页在 `FoxyListModule.filters` 中按显示顺序引用 `FoxyMsg.filters…` 常量，基准格式为 `中文（column）`（定义在 `filters.yaml`），筛选框的 `placeholder` 按顺序使用 `context.t.resolve(_module.filters.字段名)`。详情/子表表单 `placeholder` 必须为非空英文列名 |
 | `subtable_use_standard_section` | 含 `FoxyDataTable` 的子表视图必须使用 `FoxyTableSection(card: false)` + `loading`/`queryVersion` |
 | `table_standard_confirm_copy` | 含 `FoxyDataTable` 的列表页和子表视图禁止直接调用或引用通用 `confirm`。对当前文件中类型名以 `ViewModel` 结尾的对象，`copy` 放在 `DialogUtil.instance.copyRecord` 回调中，`destroy` 和 `removeRelation` 放在 `deleteRecord` 回调中 |
 | `table_use_record_actions_menu` | 列表/子表右键菜单必须调用 `FoxyContextMenu.showRecordActions` 并传入 `busy` |
@@ -146,7 +146,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **本地派生状态**直接从已有数据和输入条件计算。集合筛选、排序或需要缓存的统计用 `computed`，轻量判断用普通 getter。共享数据通过 `ReadonlySignal` 传入，避免复制列表、手动订阅和异步刷新。参考 [MoreReadViewModel](packages/foxy/lib/feature/shell/view_model/more_read_view_model.dart)。
   - **异步查询**访问数据库或外部服务时，维护加载和错误状态。请求可能重叠时，用请求版本号防止旧结果覆盖新结果。参考 [DashboardReadViewModel](packages/foxy/lib/feature/shell/view_model/dashboard_read_view_model.dart)。
   - **长任务**按执行阶段维护状态和进度，按需提供取消、重试和重置。参考 [DbcImportWorkflowViewModel](packages/foxy/lib/feature/data_sync/view_model/dbc_import_workflow_view_model.dart)。
-- 组件使用 shadcn_ui，界面图标使用 hugeicons_stroke_font 的 `HugeIcons.strokeRounded…`，界面文案使用中文。
+- 组件使用 shadcn_ui，界面图标使用 hugeicons_stroke_font 的 `HugeIcons.strokeRounded…`，界面文案来自 `foxy_i18n` 中文基准目录并同步英文。
 - UI 一致性约定（audit 2026-08 后确立）：
   - **错误提示一律阻塞模态，且严禁行内警告/提示横幅**：错误提示使用 `DialogUtil.instance.errorMessage(...)`，旧页面沿用 `DialogUtil.instance.error(...)`（标题"错误"，需手动确认）；**禁止**非阻塞错误 toast、对话框内联错误，以及页面/子表/表单中的任何行内警告、提示或告警横幅（`ShadAlert`、`MaterialBanner` 或自建 `*Banner` 条，如共享模板提醒条等；由 lint `no_inline_banner` 强制守护）。成功提示才用 `DialogUtil.instance.success(...)`（延迟消息使用 `DialogUtil.instance.successMessage(...)`，全库禁止裸 `ShadSonner.of`）。
   - 统一外壳与尺寸：`FoxyDialog`（全项目唯一业务对话框底壳，除 `DialogUtil.loading` 轻提示胶囊与 `QuickJumpDialog` 命令面板外禁止业务代码直接写裸 `ShadDialog`）、`FoxyFormDialog`（基于 `FoxyDialog` 的子表增删改薄封装）、`FoxyLoadingIndicator`（加载态）。`FoxyDialog` 锁死 Header 固定（`titlePinned` / `descriptionPinned`）、`description` 槽位（用于补充说明或上下文摘要的一句话一律放这里，不塞进 `child` 首行；列表搜索类弹窗不放 `description`）。仅当 `FoxyDialog.dismissible` 和当前路由的 `barrierDismissible` 同时为 `true` 时，右上角才显示 `×`。`PopScope` 只跟随 `dismissible`，因此单独禁用遮罩关闭时，底部操作仍可关闭对话框。对话框尺寸由 `DialogUtil` 统一管理：宽度分 3 档 `DialogSize`（`small` 240 最大宽用于轻提示 loading，`medium` 480 固定宽用于确认/错误/提示/提醒/单步进度流/单列设置，`large` 720 固定宽用于表单/选择器/向导/详情/命令面板，极窄窗口自动收缩留 32px 边距）；外壳最大高度统一为屏高 80%（`DialogUtil.maxHeightRatio`）；内容区基准高度分 3 档 `DialogContentHeight`（`small` 120 加载/空态占位、`medium` 240 紧凑弹窗辅助滚动区、`large` 360 标准弹窗主列表与预览区）。静态搜索列表按未过滤总条目数通过 `DialogUtil.listHeight(...)` 在 `[120, 360]` 内定高并搜索锁高；异步分页列表固定 `360`（含内部滚动列表的弹窗统一 `scrollable: false` + `Flexible`，矮屏受 80% 上限保护且无双层滚动）。`FoxyTheme` 显式锁定 `padding: 24` 与 `gap: 8`，禁止在 `child` 顶层手写 `EdgeInsets.only(top: ...)` 补丁。

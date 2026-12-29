@@ -12,7 +12,7 @@
 | `@FoxyBriefField` | Entity class / 字段 | class 上:声明 Brief 投影字段(带类型与默认值);字段上:无参形式标记该物理字段进 Brief |
 | `@FoxyFullEntity(~~table~~)` | Entity class | 声明全量实体;`table:` 省略时推导为 `snake_case(类名去 Entity)`(`CreatureLootTemplateEntity` → `creature_loot_template`)。DBC 表(`foxy.dbc_*`)、复数表名(`conditions`)、拼写差异表(`trainer_spell`)显式声明 |
 | `@FoxyFullField(name, key)` | Entity 字段 | 声明物理列名;`key: true` 标记主键(列名推导为阶段 2) |
-| `@FoxyFieldMeaning` | Entity 字段 | 声明枚举 `.enumValues`、逗号分隔的枚举编号列表 `.enumList`、位标志 `.flags`、整数特殊值 `.number`、引用 `.reference` 或条件分支 `.conditional`。`FoxySemanticsGenerator` 将语义汇总给引用图、活动日志和博学者。表单枚举、位标志、实体引用与动态条件列均须声明 |
+| `@FoxyFieldMeaning` | Entity 字段 | 声明枚举 `.enumValues`、逗号分隔的枚举编号列表 `.enumList`、位标志 `.flags`、整数特殊值 `.number`、引用 `.reference` 或条件分支 `.conditional`。标签、描述和选项值均为 `FoxyMessage`（如 `FoxyMsg.metadata…` 常量，文件从 `package:foxy_i18n/message.dart` 导入）。`FoxySemanticsGenerator` 将语义汇总给引用图、活动日志和博学者。表单枚举、位标志、实体引用与动态条件列均须声明 |
 | `@FoxyRepository(~~entity~~, listQuery, linkKey)` | Repository class | `entity:` 省略时由类名推导。`listQuery: true` 开启主表列表查询，与子表的 `linkKey` 互斥 |
 | `@FoxyRepository.picker()` | 只读选择器仓库 | 无参，按仓库名推导实体。只生成表名和筛选器，手写分页和计数 |
 | `@FoxyFilter` | Repository class | 声明列表筛选字段(单事实来源) |
@@ -114,11 +114,14 @@ class CreatureTemplateDetailViewModel
 const _module = FoxyListModule(
   menu: RouterMenu.creatureTemplate,
   entity: CreatureTemplateEntity,
-  filters: (entry: '编号（entry）', name: '名称（name）'),
+  filters: (
+    entry: FoxyMsg.filtersCreatureTemplateEntry,
+    name: FoxyMsg.filtersCreatureTemplateName,
+  ),
 );
 ```
 
-列表标题用 `_module.menu.label`，跳转时传 `parentMenu: _module.menu`。筛选框按顺序引用 `_module.filters.entry` 和 `_module.filters.name`。功能目录按具名记录的声明顺序读取文案。详情页按同名前缀配对，`CreatureTemplateListPage` 对应 `CreatureTemplateDetailPage`。
+列表标题用 `_module.menu.listTitle(context.t)`，跳转时传 `parentMenu: _module.menu`。筛选框的 `placeholder` 按顺序使用 `context.t.resolve(_module.filters.entry)` 和 `context.t.resolve(_module.filters.name)`。功能目录按具名记录的声明顺序读取文案，各值应为 `FoxyMsg.filters…` 常量（定义在 `filters.yaml`）；`standard_input_placeholder` 检查声明与页面引用顺序。详情页按同名前缀配对，`CreatureTemplateListPage` 对应 `CreatureTemplateDetailPage`。
 
 ### 形态 2:子表 Repository(linkKey)
 
