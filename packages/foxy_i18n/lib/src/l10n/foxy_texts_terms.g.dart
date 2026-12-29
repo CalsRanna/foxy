@@ -3445,7 +3445,6 @@ extension type SharedTerms<R>._(_Emit<R> _emit) {
   SharedMarkdownTerms<R> get markdown => SharedMarkdownTerms._(_emit);
   SharedNpcVendorEntityTerms<R> get npcVendorEntity => SharedNpcVendorEntityTerms._(_emit);
   SharedNpcVendorPickerSourcesTerms<R> get npcVendorPickerSources => SharedNpcVendorPickerSourcesTerms._(_emit);
-  SharedQuestFactionRewardListTerms<R> get questFactionRewardList => SharedQuestFactionRewardListTerms._(_emit);
   SharedSignedEntityPickerTerms<R> get signedEntityPicker => SharedSignedEntityPickerTerms._(_emit);
   SharedSpellFieldSemanticsTerms<R> get spellFieldSemantics => SharedSpellFieldSemanticsTerms._(_emit);
   SharedSpellGroupEntityTerms<R> get spellGroupEntity => SharedSpellGroupEntityTerms._(_emit);
@@ -3542,10 +3541,6 @@ extension type SharedNpcVendorEntityTerms<R>._(_Emit<R> _emit) {
 
 extension type SharedNpcVendorPickerSourcesTerms<R>._(_Emit<R> _emit) {
   R commodityListRecord({required String entry, required String rows}) => _emit(_Id.sharedNpcVendorPickerSourcesCommodityListRecord, [entry, rows]);
-}
-
-extension type SharedQuestFactionRewardListTerms<R>._(_Emit<R> _emit) {
-  R failedToRefreshList(FoxyMessage reason) => _emit(_Id.sharedQuestFactionRewardListFailedToRefreshList, [reason]);
 }
 
 extension type SharedSignedEntityPickerTerms<R>._(_Emit<R> _emit) {

@@ -18,6 +18,7 @@ import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -832,9 +833,11 @@ void main() {
         expect(find.text('仅预览前 50 条，共 51 条引用（剩余 1 条未展开）'), findsOneWidget);
         expect(
           find.text(
-            FoxyExceptions.message(
-              const DatabaseNotConnectedException(
-                'skinning_loot_template read timeout',
+            FoxyTexts.chinese.resolve(
+              FoxyExceptions.describe(
+                const DatabaseNotConnectedException(
+                  'skinning_loot_template read timeout',
+                ),
               ),
             ),
           ),
@@ -905,7 +908,10 @@ void main() {
 
       expect(find.text('共 0 条引用 · 0 张命中表 · 1 张查询失败'), findsOneWidget);
       expect(find.text('查询异常'), findsOneWidget);
-      expect(find.text(FoxyExceptions.message(failure)), findsOneWidget);
+      expect(
+        find.text(FoxyTexts.chinese.resolve(FoxyExceptions.describe(failure))),
+        findsOneWidget,
+      );
     });
 
     testWidgets(

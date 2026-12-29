@@ -288,7 +288,12 @@ void main() {
     await tester.tap(find.text('开始体检'));
     await tester.pumpAndSettle();
 
-    expect(find.text(FoxyExceptions.message(query.error!)), findsOneWidget);
+    expect(
+      find.text(
+        FoxyTexts.chinese.resolve(FoxyExceptions.describe(query.error!)),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
@@ -306,7 +311,10 @@ void main() {
 
     await tester.tap(find.text('开始体检'));
     await tester.pumpAndSettle();
-    expect(find.text(FoxyExceptions.message(error)), findsOneWidget);
+    expect(
+      find.text(FoxyTexts.chinese.resolve(FoxyExceptions.describe(error))),
+      findsOneWidget,
+    );
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 

@@ -413,37 +413,27 @@ void main() {
   });
 
   group('Exception mapping', () {
-    test('FoxyExceptions.message covers every UpdateErrorKind', () {
+    test('FoxyExceptions.describe covers every UpdateErrorKind', () {
+      String zh(Object error) =>
+          FoxyTexts.chinese.resolve(FoxyExceptions.describe(error));
+
       expect(
-        FoxyExceptions.message(
-          const UpdateException(UpdateErrorKind.network, 'x'),
-        ),
+        zh(const UpdateException(UpdateErrorKind.network, 'x')),
         '无法连接更新服务器，请检查网络后重试',
       );
       expect(
-        FoxyExceptions.message(
-          const UpdateException(UpdateErrorKind.invalidManifest, 'x'),
-        ),
+        zh(const UpdateException(UpdateErrorKind.invalidManifest, 'x')),
         '更新信息无效，请稍后重试',
       );
       expect(
-        FoxyExceptions.message(
-          const UpdateException(UpdateErrorKind.verification, 'x'),
-        ),
+        zh(const UpdateException(UpdateErrorKind.verification, 'x')),
         '更新文件校验失败，请重试',
       );
       expect(
-        FoxyExceptions.message(
-          const UpdateException(UpdateErrorKind.fileSystem, 'x'),
-        ),
+        zh(const UpdateException(UpdateErrorKind.fileSystem, 'x')),
         '更新文件写入失败，请检查磁盘空间后重试',
       );
-      expect(
-        FoxyExceptions.message(
-          const UpdateException(UpdateErrorKind.canceled, 'x'),
-        ),
-        '更新已取消',
-      );
+      expect(zh(const UpdateException(UpdateErrorKind.canceled, 'x')), '更新已取消');
     });
   });
 }

@@ -53,8 +53,6 @@ npcVendorEntity:
   listOfCommodities: "商品列表 #{item}"
 npcVendorPickerSources:
   commodityListRecord: "商品列表 #{entry}（{rows} 条记录）"
-questFactionRewardList:
-  failedToRefreshList: "刷新列表失败：{reason:message}"
 signedEntityPicker:
   invalidInput: "输入错误：{reason:message}"
   searchAndSelect: "搜索选择"

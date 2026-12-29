@@ -383,8 +383,10 @@ void main() {
         () async {
           await checkFailure(
             MockClient((_) async => http.Response('private response', code)),
-            FoxyExceptions.message(
-              AgentHttpException(statusCode: code, body: ''),
+            FoxyTexts.chinese.resolve(
+              FoxyExceptions.describe(
+                AgentHttpException(statusCode: code, body: ''),
+              ),
             ),
           );
         },

@@ -48,7 +48,6 @@ agentPage:
   toolsFailed: "Tools failed:"
 agentViewModel:
   newSession: "New Session"
-  noReply: "(no reply)"
 areaTable:
   continentId: "Continent ID"
   factionGroupMask: "Area faction"

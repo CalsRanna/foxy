@@ -32,12 +32,21 @@ void main() {
       _archive('bad', 'save: OK', path: '../common.yaml'),
       _archive('../bad', 'save: OK'),
       _archive('official:en-US', 'save: OK'),
+      _archive('bad', 'save: OK', fallback: 'fr-FR'),
       _archive('bad', 'fields:\n  name: Foo', more: 'name: Bar'),
       _archive('bad', 'save: "{evil}"'),
       _archive('bad', 'save: Bad\nsave: Bad'),
     ]) {
       expect(() => LanguagePack.decode(bytes), throwsFormatException);
     }
+    final defaultFallback = LanguagePack.decode(_archive('de-zh', 'save: OK'));
+    expect(defaultFallback.texts.fallbackLocale, 'zh-CN');
+    expect(defaultFallback.texts.common.cancel, '取消');
+    final englishFallback = LanguagePack.decode(
+      _archive('de-en', 'save: OK', fallback: 'en-US'),
+    );
+    expect(englishFallback.texts.fallbackLocale, 'en-US');
+    expect(englishFallback.texts.common.cancel, 'Cancel');
   });
 
   test(
@@ -180,14 +189,16 @@ Uint8List _archive(
   String text, {
   String path = 'common.yaml',
   String? more,
+  String? fallback,
 }) {
+  final manifest = StringBuffer()
+    ..writeln('format: 1')
+    ..writeln('id: "$id"')
+    ..writeln('locale: en-US')
+    ..writeln('name: "$id"');
+  if (fallback != null) manifest.writeln('fallback: "$fallback"');
   final archive = Archive()
-    ..add(
-      ArchiveFile.string(
-        'manifest.yaml',
-        'format: 1\nid: "$id"\nlocale: en-US\nname: "$id"',
-      ),
-    )
+    ..add(ArchiveFile.string('manifest.yaml', manifest.toString()))
     ..add(ArchiveFile.string(path, text));
   if (more != null) archive.add(ArchiveFile.string('common/fields.yaml', more));
   return ZipEncoder().encodeBytes(archive);

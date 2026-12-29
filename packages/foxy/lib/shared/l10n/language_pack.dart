@@ -64,6 +64,7 @@ final class LanguagePack {
       final id = metadata['id'];
       final label = metadata['name'];
       final locale = metadata['locale'];
+      final fallbackName = metadata['fallback'];
       if (id is! String ||
           !_id.hasMatch(id) ||
           label is! String ||
@@ -74,7 +75,12 @@ final class LanguagePack {
           !_locale.hasMatch(locale)) {
         throw const FormatException('Invalid pack identity');
       }
-      final texts = FoxyTexts.community(locale, files);
+      final fallback = switch (fallbackName) {
+        null || 'zh-CN' => FoxyTexts.chinese,
+        'en-US' => FoxyTexts.english,
+        _ => throw const FormatException('Invalid pack fallback'),
+      };
+      final texts = FoxyTexts.community(locale, files, fallback: fallback);
       if (texts.translated == 0) {
         throw const FormatException('No usable translations');
       }
@@ -110,7 +116,7 @@ final class LanguagePack {
     archive.add(
       ArchiveFile.string(
         _manifest,
-        'format: 1\nid: my-translation\nlocale: $locale\nname: "My translation"\n',
+        'format: 1\nid: my-translation\nlocale: $locale\nname: "My translation"\nfallback: zh-CN\n',
       ),
     );
     final files = FoxyTexts.catalogFiles(chinese: chinese);

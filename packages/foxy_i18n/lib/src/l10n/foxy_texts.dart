@@ -42,12 +42,28 @@ final class FoxyTexts extends FoxyTerms<String> {
     ),
   );
 
-  factory FoxyTexts.community(String locale, Map<String, String> files) {
+  factory FoxyTexts.community(
+    String locale,
+    Map<String, String> files, {
+    FoxyTexts? fallback,
+  }) {
     final data = LanguageSource.read(files, leaves: _Table.paths.keys.toSet());
-    return FoxyTexts._(_Table.community(locale, data));
+    final resolvedFallback = fallback ?? FoxyTexts.chinese;
+    if (!identical(resolvedFallback, FoxyTexts.chinese) &&
+        !identical(resolvedFallback, FoxyTexts.english)) {
+      throw ArgumentError.value(
+        fallback,
+        'fallback',
+        'Fallback must be FoxyTexts.chinese or FoxyTexts.english',
+      );
+    }
+    return FoxyTexts._(
+      _Table.community(locale, data, fallback: resolvedFallback._table),
+    );
   }
 
   FoxyTexts._(this._table) : super._(_table.render);
+  String get fallbackLocale => _table.fallback?.locale ?? 'zh-CN';
   List<String> get invalid => _table.invalid;
   String get locale => _table.locale;
   List<String> get missing => [
@@ -189,6 +205,7 @@ final class _Table {
   /// one item is singular.
   static final _pluralLocales = <String, String>{};
   final String locale;
+  final _Table? fallback;
 
   /// Each non-null slot holds either a literal `String`, a compiled parts
   /// `List<Object>` (literals and argument slot ints), or a plural-branch
@@ -196,7 +213,11 @@ final class _Table {
   final List<Object?> entries;
   final List<String> invalid;
 
-  factory _Table.community(String locale, Map<String, Object?> data) {
+  factory _Table.community(
+    String locale,
+    Map<String, Object?> data, {
+    _Table? fallback,
+  }) {
     final items = List<Object?>.filled(_Id.values.length, null);
     final issues = <String>[];
     for (final entry in data.entries) {
@@ -227,13 +248,15 @@ final class _Table {
       locale,
       List.unmodifiable(items),
       List.unmodifiable(issues),
+      fallback: fallback,
     );
   }
 
   _Table.precompiled(this.locale, List<Object> this.entries)
-    : invalid = const [];
+    : fallback = null,
+      invalid = const [];
 
-  _Table._(this.locale, this.entries, this.invalid);
+  _Table._(this.locale, this.entries, this.invalid, {this.fallback});
 
   /// The plural branches each message declares, keyed by its catalog path.
   Map<String, Set<String>> get pluralForms => {
@@ -246,7 +269,9 @@ final class _Table {
   };
 
   String render(_Id id, [List<Object> args = const []]) =>
-      _tryRender(id, args) ?? FoxyTexts.chinese._table._tryRender(id, args)!;
+      _tryRender(id, args) ??
+      fallback?._tryRender(id, args) ??
+      FoxyTexts.chinese._table._tryRender(id, args)!;
 
   Object _selectPlural(Map<String, Object> forms, _Id id, List<Object> args) {
     final category = Intl.pluralLogic<String>(

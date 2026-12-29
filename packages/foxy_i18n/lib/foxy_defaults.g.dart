@@ -106,7 +106,6 @@ abstract final class FoxyDefaults {
   static const metadataAgentPageSearchForMagicWithTransmissionEffects = "查找包含传送效果的法术";
   static const metadataAgentPageToolsFailed = "工具失败：";
   static const metadataAgentViewModelNewSession = "新会话";
-  static const metadataAgentViewModelNoReply = "（无回复）";
   static const metadataAreaTableContinentId = "所属地图";
   static const metadataAreaTableFactionGroupMask = "区域阵营";
   static const metadataAreaTableFlags = "区域标志";

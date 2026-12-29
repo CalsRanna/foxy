@@ -48,7 +48,6 @@ agentPage:
   toolsFailed: "工具失败："
 agentViewModel:
   newSession: "新会话"
-  noReply: "（无回复）"
 areaTable:
   continentId: "所属地图"
   factionGroupMask: "区域阵营"

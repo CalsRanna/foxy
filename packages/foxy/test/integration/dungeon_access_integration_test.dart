@@ -18,6 +18,7 @@ import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 import '../feature/integrity/support/in_memory_integrity_issue_store.dart';
@@ -99,7 +100,7 @@ void main() {
       );
       final mapConflict = throwsA(
         isA<DungeonAccessConflictException>().having(
-          FoxyExceptions.message,
+          (e) => FoxyTexts.chinese.resolve(FoxyExceptions.describe(e)),
           'message',
           '该地图在此难度下已有准入模板 #$id',
         ),

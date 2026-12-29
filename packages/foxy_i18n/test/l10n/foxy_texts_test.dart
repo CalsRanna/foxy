@@ -220,6 +220,19 @@ void main() {
       'errors.yaml': 'saveFailed: "Failed: {reason}"',
     });
     expect(partial.resolve(error), '保存失败：boom');
+    final englishFallback = FoxyTexts.community('de-DE', {
+      'common.yaml': 'save: Speichern',
+    }, fallback: FoxyTexts.english);
+    expect(englishFallback.fallbackLocale, 'en-US');
+    expect(englishFallback.common.save, 'Speichern');
+    expect(englishFallback.common.cancel, 'Cancel');
+    expect(englishFallback.resolve(error), 'Could not save. boom');
+    expect(
+      () => FoxyTexts.community('de-DE', {
+        'common.yaml': 'save: Speichern',
+      }, fallback: englishFallback),
+      throwsArgumentError,
+    );
     expect(FoxyTexts.english.resolve(error), 'Could not save. boom');
     expect(
       FoxyTexts.english.resolve(msg.errors.detail('{count} @x')),

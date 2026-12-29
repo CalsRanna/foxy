@@ -64,8 +64,8 @@ final class FormationMemberConflictException extends FoxyException {
 /// Base class of Foxy business exceptions.
 ///
 /// [message] is an English diagnostic for log tracing only; user-facing
-/// Chinese copy always goes through [FoxyExceptions.message]. implements (not
-/// extends) Exception so the `Exception: ` prefix never pollutes the UI.
+/// localized copy always goes through [FoxyExceptions.describe]. implements
+/// (not extends) Exception so the `Exception: ` prefix never pollutes the UI.
 sealed class FoxyException implements Exception {
   final String message;
 
@@ -148,10 +148,6 @@ abstract final class FoxyExceptions {
     FileSystemException() => _errors.file,
     _ => _errors.detail('$error'),
   };
-
-  /// Compatibility for callers that still consume Chinese strings.
-  static String message(Object error) =>
-      FoxyTexts.chinese.resolve(describe(error));
 }
 
 /// DBC/auto-increment IDs exhausted or beyond the referenceable range.

@@ -53,8 +53,6 @@ npcVendorEntity:
   listOfCommodities: "Vendor list #{item}"
 npcVendorPickerSources:
   commodityListRecord: "Vendor list #{entry} ({rows} records)"
-questFactionRewardList:
-  failedToRefreshList: "Failed to refresh list: {reason}"
 signedEntityPicker:
   invalidInput: "Invalid input. {reason}"
   searchAndSelect: "Search and select"
