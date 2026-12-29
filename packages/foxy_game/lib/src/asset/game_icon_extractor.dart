@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:foxy_game/asset_messages.dart';
 import 'package:foxy_game/src/asset/game_icon_extract_progress.dart';
 import 'package:foxy_game/src/asset/game_icon_paths.dart';
 import 'package:foxy_game/src/asset/game_mpq_source.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 /// Extracts game icons from the WoW client's locale MPQs into a local
@@ -87,13 +87,15 @@ class GameIconExtractor {
         extracted: 0,
         skipped: 0,
         failed: 1,
-        errors: [AssetMessages.noArchives(localeDataDir)],
+        errors: [FoxyTexts.msg.assets.noArchives(localeDataDir)],
         cancelled: false,
       );
     }
 
-    onProgress?.call(GameIconExtractStatus(AssetMessages.scanning(locale)));
-    final errors = <AssetMessage>[];
+    onProgress?.call(
+      GameIconExtractStatus(FoxyTexts.msg.assets.scanning(locale)),
+    );
+    final errors = <FoxyMessage>[];
     var failed = 0;
 
     // Bare file name → (archive path, in-archive path). Later-opened
@@ -117,14 +119,14 @@ class GameIconExtractor {
         failed++;
         _recordError(
           errors,
-          AssetMessages.diagnostic('${p.basename(archivePath)}: $error'),
+          FoxyTexts.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
         );
       } finally {
         source?.close();
       }
     }
 
-    onProgress?.call(GameIconExtractStatus(AssetMessages.extracting()));
+    onProgress?.call(const GameIconExtractStatus(FoxyMsg.assetsExtracting));
     Directory(outputDir).createSync(recursive: true);
     final byArchive = <String, List<MapEntry<String, String>>>{};
     for (final entry in index.entries) {
@@ -158,7 +160,10 @@ class GameIconExtractor {
               final bytes = source.extract(entry.value);
               if (bytes.isEmpty) {
                 failed++;
-                _recordError(errors, AssetMessages.emptyFile(entry.value));
+                _recordError(
+                  errors,
+                  FoxyTexts.msg.assets.emptyFile(entry.value),
+                );
               } else {
                 // Atomic-ish write: write to a `.part` file first, then
                 // rename into place, so an interruption never leaves a
@@ -172,7 +177,7 @@ class GameIconExtractor {
               failed++;
               _recordError(
                 errors,
-                AssetMessages.diagnostic('${entry.value}: $error'),
+                FoxyTexts.msg.assets.diagnostic('${entry.value}: $error'),
               );
             }
           }
@@ -188,7 +193,7 @@ class GameIconExtractor {
         failed += entries.length;
         _recordError(
           errors,
-          AssetMessages.diagnostic('${p.basename(archivePath)}: $error'),
+          FoxyTexts.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
         );
       } finally {
         source?.close();
@@ -325,7 +330,7 @@ class GameIconExtractor {
     int extracted,
     int skipped,
     int failed,
-    List<AssetMessage> errors,
+    List<FoxyMessage> errors,
   ) {
     return GameIconExtractResult(
       extracted: extracted,
@@ -342,11 +347,11 @@ class GameIconExtractor {
   /// Distinguishes a wrong client root (`Data` missing entirely) from a
   /// client whose `Data` has no archive-bearing locale directory (an
   /// unusual repack layout) — the two need different fixes.
-  static AssetMessage _describeMissingLocaleDataDir(String clientDir) {
+  static FoxyMessage _describeMissingLocaleDataDir(String clientDir) {
     final dataDir = p.join(clientDir, 'Data');
     try {
       if (!Directory(dataDir).existsSync()) {
-        return AssetMessages.missingData(clientDir);
+        return FoxyTexts.msg.assets.missingData(clientDir);
       }
       final subDirs =
           Directory(dataDir)
@@ -356,13 +361,13 @@ class GameIconExtractor {
               .toList()
             ..sort();
       return subDirs.isEmpty
-          ? AssetMessages.emptyData(clientDir)
-          : AssetMessages.noLocaleArchives(
+          ? FoxyTexts.msg.assets.emptyData(clientDir)
+          : FoxyTexts.msg.assets.noLocaleArchives(
               clientDir: clientDir,
               folders: subDirs.join('、'),
             );
     } on FileSystemException catch (error) {
-      return AssetMessages.unreadableData(
+      return FoxyTexts.msg.assets.unreadableData(
         clientDir: clientDir,
         error: '$error',
       );
@@ -385,11 +390,11 @@ class GameIconExtractor {
   static bool _isIconPath(String lower) =>
       _iconPrefixes.any(lower.startsWith) && lower.endsWith('.blp');
 
-  static void _recordError(List<AssetMessage> errors, AssetMessage message) {
+  static void _recordError(List<FoxyMessage> errors, FoxyMessage message) {
     if (errors.length < _maxRecordedErrors) {
       errors.add(message);
     } else if (errors.length == _maxRecordedErrors) {
-      errors.add(AssetMessages.omitted());
+      errors.add(FoxyMsg.assetsOmitted);
     }
   }
 }

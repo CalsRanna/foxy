@@ -182,7 +182,7 @@ class IconExtractWorkflowViewModel {
     status.value = WorkflowStatus.running;
     switch (event) {
       case GameIconExtractStatus(:final message, :final status):
-        _statusText = FoxyTexts.assetMessage(status);
+        _statusText = status;
         progressLabel.value = message;
       case final GameIconExtractCount count:
         _statusText = null;

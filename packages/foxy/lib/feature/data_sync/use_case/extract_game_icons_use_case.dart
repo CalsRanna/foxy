@@ -4,6 +4,7 @@ import 'dart:isolate';
 
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Isolate entry point for [ExtractGameIconsUseCase]; defaults to the real
 /// [runGameIconExtractWorker]. Injectable for deterministic tests.
@@ -175,7 +176,7 @@ final class ExtractGameIconsUseCase {
           extracted: 0,
           skipped: 0,
           failed: 0,
-          errors: [AssetMessages.workerFailed('$error')],
+          errors: [FoxyTexts.msg.assets.workerFailed('$error')],
           cancelled: false,
         ),
       );

@@ -5,7 +5,7 @@ abstract final class LanguageSource {
   static final _field = RegExp(r'^[a-z][a-zA-Z0-9]*$|^-?[0-9]+$');
   static final _file = RegExp(r'^[a-z][a-z0-9]*(_[a-z0-9]+)*$');
   static final _parameter = RegExp(
-    r'\{([a-z][a-zA-Z0-9]*)(?::(int|double|num|message))?\}',
+    r'\{([a-z][a-zA-Z0-9]*)(?::(int|double|num|message)(,plural)?)?\}',
   );
   static const _categories = {'zero', 'one', 'two', 'few', 'many', 'other'};
 
@@ -18,13 +18,17 @@ abstract final class LanguageSource {
   /// Strings are literal text, integers are argument slots.
   static List<Object> compile(String path, String text, List<String> names) {
     if (text.startsWith('@') && !text.startsWith('@@')) {
-      throw const FormatException(
+      throw const PackFormatException(
+        PackIssueKind.disallowedReference,
         'Only the base catalog may declare references',
       );
     }
     final source = text.startsWith('@@') ? text.substring(1) : text;
     if (isFieldLabel(path) && !fitsField(source.replaceAll(_parameter, '0'))) {
-      throw FormatException('Invalid field label width: $path');
+      throw PackFormatException(
+        PackIssueKind.fieldTooWide,
+        'Invalid field label width: $path',
+      );
     }
     final parts = <Object>[];
     final used = <int>{};
@@ -32,7 +36,10 @@ abstract final class LanguageSource {
     for (final m in _parameter.allMatches(source)) {
       final slot = names.indexOf(m[1]!);
       if (slot < 0 || m[2] != null) {
-        throw FormatException('Invalid placeholder ${m[0]}');
+        throw PackFormatException(
+          PackIssueKind.invalidPlaceholder,
+          'Invalid placeholder ${m[0]}',
+        );
       }
       if (start < m.start) parts.add(source.substring(start, m.start));
       parts.add(slot);
@@ -44,7 +51,10 @@ abstract final class LanguageSource {
         parts.whereType<String>().any(
           (s) => s.contains('{') || s.contains('}'),
         )) {
-      throw const FormatException('Malformed or missing placeholders');
+      throw const PackFormatException(
+        PackIssueKind.invalidPlaceholder,
+        'Malformed or missing placeholders',
+      );
     }
     return parts;
   }
@@ -57,13 +67,22 @@ abstract final class LanguageSource {
 
   static bool isFieldLabel(String path) => path.contains('.fields.');
 
-  static String normalize(String source, Map<String, String> parameters) {
+  static String normalize(
+    String source,
+    Map<String, String> parameters, {
+    Set<String>? pluralParameters,
+  }) {
     final text = source.replaceAllMapped(_parameter, (match) {
       final name = match[1]!;
       final kind = match[2] ?? 'String';
+      final isPlural = match[3] != null;
+      if (isPlural && kind != 'int') {
+        throw FormatException('Plural parameter must be int: $name');
+      }
       if (parameters.putIfAbsent(name, () => kind) != kind) {
         throw FormatException('Conflicting types for $name');
       }
+      if (isPlural) pluralParameters?.add(name);
       return '{$name}';
     });
     return text;
@@ -115,6 +134,26 @@ abstract final class LanguageSource {
     return entries;
   }
 
+  /// Resolves the plural parameter name for a normalized entry, supporting
+  /// explicit `{n:int,plural}`, legacy `{count:int}`, or a unique `:int` param.
+  static String? resolvePluralParameter(
+    Map<String, String> parameters,
+    Set<String> explicitPlural,
+  ) {
+    if (explicitPlural.length > 1) {
+      throw FormatException(
+        'At most one plural parameter is supported: ${explicitPlural.join(', ')}',
+      );
+    }
+    if (explicitPlural.length == 1) return explicitPlural.single;
+    if (parameters['count'] == 'int') return 'count';
+    final intParams = [
+      for (final entry in parameters.entries)
+        if (entry.value == 'int') entry.key,
+    ];
+    return intParams.length == 1 ? intParams.single : null;
+  }
+
   static Map<String, String> variants(Object? value, {required bool plural}) {
     if (value is String) return {'other': value};
     if (!plural ||
@@ -122,8 +161,51 @@ abstract final class LanguageSource {
         !value.containsKey('other') ||
         value.keys.any((key) => !_categories.contains(key)) ||
         value.values.any((v) => v is! String)) {
-      throw const FormatException('Invalid message or plural forms');
+      throw const PackFormatException(
+        PackIssueKind.invalidPlural,
+        'Invalid message or plural forms',
+      );
     }
     return Map<String, String>.from(value);
   }
+}
+
+/// Structured validation failure reported when loading a community pack entry.
+final class PackFormatException extends FormatException {
+  final PackIssueKind kind;
+
+  const PackFormatException(this.kind, super.message);
+}
+
+/// One rejected entry in a community language pack with a machine-readable kind.
+final class PackIssue {
+  final String path;
+  final PackIssueKind kind;
+  final String detail;
+
+  const PackIssue(this.path, this.kind, this.detail);
+
+  @override
+  int get hashCode => Object.hash(path, kind, detail);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PackIssue &&
+          path == other.path &&
+          kind == other.kind &&
+          detail == other.detail;
+
+  @override
+  String toString() => 'PackIssue($path, ${kind.name}: $detail)';
+}
+
+/// Classification of per-entry validation issues in a community pack.
+enum PackIssueKind {
+  unknownKey,
+  invalidPlural,
+  disallowedReference,
+  fieldTooWide,
+  invalidPlaceholder,
+  invalidFormat,
 }

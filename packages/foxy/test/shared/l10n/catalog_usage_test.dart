@@ -17,7 +17,7 @@ void main() {
         'lib',
         'src',
         'l10n',
-        'foxy_texts_id.g.dart',
+        'foxy_text_id.g.dart',
       ),
     );
     expect(idFile.existsSync(), isTrue);
@@ -42,13 +42,13 @@ void main() {
       if (entity is! File || !entity.path.endsWith('.dart')) continue;
       final normalized = entity.path.replaceAll('\\', '/');
       if (!normalized.contains('/lib/')) continue;
-      if (normalized.contains('packages/foxy_i18n/lib/src/l10n/foxy_texts_')) {
+      if (normalized.contains('packages/foxy_i18n/lib/src/l10n/') &&
+          normalized.endsWith('.g.dart')) {
         continue;
       }
       if (normalized.endsWith('foxy_defaults.g.dart') ||
           normalized.endsWith('game_defaults.g.dart') ||
-          normalized.endsWith('foxy_ui_defaults.g.dart') ||
-          normalized.endsWith('asset_message.g.dart')) {
+          normalized.endsWith('foxy_ui_defaults.g.dart')) {
         continue;
       }
       final content = entity.readAsStringSync();
@@ -75,7 +75,9 @@ void main() {
             unusedDefaults.add(entry.path);
           }
         case 'assets':
-          if (!tokens.contains(leaf)) unusedDefaults.add(entry.path);
+          if (!tokens.contains(entry.symbol) && !tokens.contains(leaf)) {
+            unusedDefaults.add(entry.path);
+          }
         case 'game':
           break;
         default:

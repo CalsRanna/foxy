@@ -8,8 +8,6 @@ environment:
 resolution: workspace
 
 dependencies:
-  foxy_game:
-    path: ../foxy_game
   intl: ^0.20.3
   yaml: ^3.1.3
 

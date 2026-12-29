@@ -1,5 +1,3 @@
-import 'package:foxy_game/asset.dart';
-import 'package:foxy_game/definition.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
@@ -7,6 +5,7 @@ import '../../tool/generate_i18n.dart' as generator;
 
 void main() {
   const msg = FoxyTexts.msg;
+
   test('official packs have complete coverage and a shared typed API', () {
     final en = FoxyTexts.english;
     final zh = FoxyTexts.chinese;
@@ -14,6 +13,8 @@ void main() {
     expect(en.missing, isEmpty);
     expect(zh.invalid, isEmpty);
     expect(en.invalid, isEmpty);
+    expect(zh.issues, isEmpty);
+    expect(en.issues, isEmpty);
     final String label = en.modules.itemTemplate.fields.name;
     final FoxyMessage pending = msg.modules.itemTemplate.fields.name;
     expect(label, 'Name');
@@ -21,36 +22,34 @@ void main() {
     expect(zh.resolve(pending), '名称');
     expect(en.common.results(1), '1 result');
     expect(en.resolve(msg.common.results(2)), '2 results');
-    expect(
-      en.game.item.quality.keys,
-      orderedEquals(ItemEnums.itemQualityOptions.keys),
-    );
-    expect(zh.game.item.quality, ItemEnums.itemQualityOptions);
-    expect(en.game.item.quality[4], 'Epic');
   });
 
   test(
-    'English terminology follows game IDs and distinguishes numbered fields',
+    'FoxyMessage supports const constants, value equality, and field labels',
     () {
-      final t = FoxyTexts.english;
-      expect(t.definition(ItemEnums.itemInventoryTypeOptions[5]!), 'Chest');
-      expect(t.definition(ItemEnums.itemInventoryTypeOptions[12]!), 'Trinket');
-      expect(
-        t.definition(GlyphPropertyConstants.glyphPropertySlotTypeOptions[0]!),
-        'Major glyph',
-      );
-      expect(t.definition(SpellEnums.spellEffectOptions[6]!), 'Apply aura');
-      expect(t.definition(SpellEnums.spellPowerTypeOptions[5]!), 'Runes');
-      expect(
-        t.definition(SpellEnums.spellAuraTypeOptions[77]!),
-        'Mechanic immunity',
-      );
-      expect(
-        t.definition(SmartScriptConstants.actionTypes[28]!),
-        'Remove auras from spell (REMOVEAURASFROMSPELL)',
-      );
-      expect(t.modules.dbcFaction.fields.value0, 'Base rep. 0');
-      expect(t.modules.dbcFaction.fields.value02, 'Rep. flags 0');
+      const constantSave = FoxyMsg.commonSave;
+      const constantField = FoxyMsg.modulesItemTemplateFieldsName;
+      final runtimeSave = msg.common.save;
+      final runtimeField = msg.modules.itemTemplate.fields.name;
+
+      expect(constantSave, runtimeSave);
+      expect(constantSave.hashCode, runtimeSave.hashCode);
+      expect(constantSave.key, 'common.save');
+      expect(constantSave.toString(), 'FoxyMessage(common.save)');
+
+      expect(constantField, isA<FoxyFieldLabel>());
+      expect(runtimeField, isA<FoxyFieldLabel>());
+      expect(constantField, runtimeField);
+      expect(FoxyTexts.english.resolveField(constantField), 'Name');
+      expect(FoxyTexts.chinese.resolveField(constantField), '名称');
+
+      expect(msg.common.results(2), msg.common.results(2));
+      expect(msg.common.results(2).hashCode, msg.common.results(2).hashCode);
+      expect(msg.common.results(1), isNot(msg.common.results(2)));
+
+      final resolved = FoxyTexts.byPath('common.save');
+      expect(resolved, constantSave);
+      expect(FoxyTexts.byPath('unknown.does.not.exist'), isNull);
     },
   );
 
@@ -88,69 +87,20 @@ void main() {
     },
   );
 
-  test('English dynamic field labels fit without falling back to Chinese', () {
-    final t = FoxyTexts.english;
-    final labels = <String>{
-      for (final type in [...TrainerConstants.trainerTypeOptions.keys, -1])
-        TrainerConstants.requirementLabel(type),
-      for (final schema in GameObjectConstants.gameObjectDataSchemas.values)
-        for (final field in schema.fields.values) field.label,
-      for (final map in [
-        SpellEnums.effectMiscFields,
-        SpellEnums.effectMiscBFields,
-        SpellEnums.auraMiscFields,
-        SpellEnums.auraMiscBFields,
-      ])
-        for (final field in map.values) field.label,
-    };
-    for (final context in ConditionValueConfig.parameterContexts(
-      forValue2: true,
-    )) {
-      final config = ConditionValueConfig.forType(
-        context.type,
-        value1: context.value1 ?? 0,
-      );
-      labels.addAll([
-        config.value1.label,
-        config.value2.label,
-        config.value3.label,
-      ]);
-    }
-    for (final group in [
-      for (final type in SmartScriptConstants.actionTypes.keys)
-        for (final param2 in [0, 1])
-          SmartScriptConstants.actionParameterConfig(type, param2: param2),
-      for (final type in SmartScriptConstants.eventTypes.keys)
-        SmartScriptConstants.eventParameterConfig(type),
-      for (final type in SmartScriptConstants.targetTypes.keys)
-        SmartScriptConstants.targetParameterConfig(type),
-    ]) {
-      for (var i = 1; i <= 6; i++) {
-        labels.add(group.field(i).label);
-      }
-    }
-    final han = RegExp(r'[一-鿿]');
-    expect(
-      labels.where((label) => han.hasMatch(t.fieldDefinition(label))),
-      isEmpty,
-    );
-  });
-
   test('worker messages keep arguments opaque across locale changes', () {
-    final event = AssetMessages.noLocaleArchives(
+    final message = msg.assets.noLocaleArchives(
       clientDir: '/games/{folders}',
       folders: 'zhCN',
     );
-    final message = FoxyTexts.assetMessage(event);
-    expect(FoxyTexts.chinese.resolve(message), event.fallback);
+    expect(FoxyTexts.chinese.resolve(message), contains('/games/{folders}'));
     expect(FoxyTexts.english.resolve(message), contains('/games/{folders}'));
     final pack = FoxyTexts.community('de', {
       'assets.yaml': 'noLocaleArchives: "{folders} in {clientDir}"',
     });
     expect(pack.resolve(message), 'zhCN in /games/{folders}');
     expect(
-      pack.resolve(FoxyTexts.assetMessage(AssetMessages.extracting())),
-      AssetMessages.extracting().fallback,
+      pack.resolve(FoxyMsg.assetsExtracting),
+      FoxyTexts.chinese.assets.extracting,
     );
   });
 
@@ -177,6 +127,10 @@ void main() {
         'modules.smartScript.fields.triggerProbability',
         'assistant.agentProviderDialog.fields.reasoningSummary',
       ]),
+    );
+    expect(
+      pack.issues.every((issue) => issue.kind == PackIssueKind.fieldTooWide),
+      isTrue,
     );
     expect(pack.shell.directorySettingRow.fields.directoryPath, '目录路径');
     expect(pack.modules.itemDisplayInfo.titles.iconsAndModels, long);
@@ -211,6 +165,7 @@ void main() {
     expect(first.common.cancel, '取消');
     final invalid = pack('{wrong}');
     expect(invalid.invalid, ['modules.itemTemplate.fields.name']);
+    expect(invalid.issues.single.kind, PackIssueKind.invalidPlaceholder);
     expect(invalid.resolve(name), 'Name');
   });
 
@@ -259,9 +214,82 @@ void main() {
           'game.item.quality.99',
         ]),
       );
+      expect(
+        {for (final issue in t.issues) issue.path: issue.kind},
+        equals({
+          'common.save': PackIssueKind.disallowedReference,
+          'common.results': PackIssueKind.invalidPlural,
+          'game.item.quality.99': PackIssueKind.unknownKey,
+        }),
+      );
       expect(t.common.results(2), '共 2 条');
     },
   );
+
+  test('generator supports generic int plurals, explicit plural markers, and aliases', () {
+    final zh = {
+      'common.yaml':
+          'items: "{total:int} 项"\n'
+          'summary: "{done:int,plural}/{all:int}"\n'
+          'save: "保存"',
+    };
+    final en = {
+      'common.yaml':
+          'items:\n  one: "{total} item"\n  other: "{total} items"\n'
+          'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
+          'save: "Save"',
+    };
+    final output = generator.generate(
+      zh,
+      en,
+      aliases: const {'common.legacySave': 'common.save'},
+    );
+    expect(
+      output.id,
+      contains('commonItems("common.items", names: ["total"], pluralSlot: 0)'),
+    );
+    expect(
+      output.id,
+      contains(
+        'commonSummary("common.summary", names: ["all","done"], pluralSlot: 1)',
+      ),
+    );
+    expect(
+      output.lookups,
+      contains('"common.legacySave": FoxyTextId.commonSave'),
+    );
+    expect(
+      output.msg,
+      contains(
+        'static const commonSave = FoxyMessage.of(FoxyTextId.commonSave);',
+      ),
+    );
+
+    // Multiple explicit plural markers or colliding aliases are rejected.
+    expect(
+      () => generator.generate(
+        {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
+        {'common.yaml': 'bad: "{a} {b}"'},
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => generator.generate(
+        zh,
+        en,
+        aliases: const {'common.save': 'common.items'},
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => generator.generate(
+        zh,
+        en,
+        aliases: const {'common.old': 'common.missing'},
+      ),
+      throwsFormatException,
+    );
+  });
 
   test('ambiguous sources, invalid paths and invalid generation inputs are rejected', () {
     expect(
@@ -275,10 +303,8 @@ void main() {
       () => FoxyTexts.community('en', {'../outside.yaml': 'text: bad'}),
       throwsFormatException,
     );
-    final options =
-        'quality:\n${ItemEnums.itemQualityOptions.keys.map((i) => '  "$i": test').join('\n')}';
     final files = {
-      'game/item.yaml': options,
+      'game/item.yaml': 'quality:\n  "0": Poor\n  "4": Epic',
       'common.yaml': 'results: "Total {count:int}"',
     };
     final en = {...files, 'common.yaml': 'results: "{count}"'};

@@ -25,7 +25,7 @@ abstract final class DbcSyncSummary {
     return _terms.iconExtractionFailureSummary(
       extracted: '${result.extracted}',
       skipped: '${result.skipped}',
-      top: _lines(result.issues.take(5).map(FoxyTexts.assetMessage)),
+      top: _lines(result.issues.take(5)),
       suffix: _suffix(result.issues.length),
     );
   }

@@ -1,4 +1,3 @@
-export 'package:foxy_game/asset_messages.dart';
 export 'package:foxy_game/src/asset/dbc_file_exception.dart';
 export 'package:foxy_game/src/asset/dbc_file_reader.dart';
 export 'package:foxy_game/src/asset/dbc_file_writer.dart';

@@ -2,14 +2,16 @@
 
 Foxy 的纯 Dart 国际化包，不依赖 Flutter、桌面插件或业务表实体。
 
-统一入口：`package:foxy_i18n/foxy_i18n.dart`（禁止跨包导入 `src/`）。
+公开入口（禁止跨包导入 `src/`）：
+- `package:foxy_i18n/message.dart`：零第三方依赖的消息标识层，导出 `FoxyTextId`、`FoxyMessage`、`FoxyFieldLabel` 与编译期常量 `FoxyMsg`，供 `foxy_game`、`foxy_annotation` 等底层包直接引用。
+- `package:foxy_i18n/foxy_i18n.dart`：完整运行时，导出 `message.dart`、`FoxyTexts`、词条编译与校验 `LanguageSource`（含结构化 `PackIssue`）以及过渡期的 `FoxyDefaults`。
 
 包含能力：
-- 中英文文案目录 `locales/{zh-CN,en-US}/`，中文为基准并声明参数类型，英文只写占位符名称
-- 类型化词条访问器（`FoxyTexts` / `FoxyMessage`），消息在展示时解析，业务层不持有词典或 Flutter 上下文
-- 编译期常量 `FoxyDefaults`，供注解、菜单与筛选项引用
-- 词条编译与校验（`LanguageSource`），供生成器与社区语言包导入共用
-- 生成器 `tool/generate_i18n.dart`，同时产出 `foxy_game` 与 `foxy_ui` 的常量文件
+- 中英文文案目录 `locales/{zh-CN,en-US}/`，中文为基准并声明参数类型与复数，英文只写占位符名称
+- 强类型常量（`FoxyMsg`）与词条访问器（`FoxyTexts` / `FoxyTexts.msg`），消息在展示时解析，业务层不持有词典或 Flutter 上下文
+- 独立预编译中英数据 library（`FoxyCatalogZh` / `FoxyCatalogEn`），避免下游分析消息标识时加载全量文案表
+- 词条编译与校验（`LanguageSource`），供生成器与社区语言包导入共用，并支持可选 `locales/aliases.yaml` 兼容历史键名
+- 生成器 `tool/generate_i18n.dart`，生成本包类型与过渡期默认常量
 
 在本包目录运行 `dart run tool/generate_i18n.dart` 重新生成产物，`--check` 只校验是否同步；根目录的 `./check.sh` 会执行该校验。
 

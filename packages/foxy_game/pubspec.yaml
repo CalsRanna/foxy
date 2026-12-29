@@ -8,6 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  foxy_i18n:
+    path: ../foxy_i18n
   meta: ^1.17.0
   path: ^1.9.1
   warcrafty: ^2.1.2

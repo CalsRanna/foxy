@@ -1,36 +1,34 @@
-import 'package:foxy_game/asset.dart';
 import 'package:foxy_i18n/language_source.dart';
+import 'package:foxy_i18n/src/l10n/foxy_catalog_en.dart';
+import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
+import 'package:foxy_i18n/src/l10n/foxy_message.dart';
+import 'package:foxy_i18n/src/l10n/foxy_text_id.dart';
 import 'package:intl/intl.dart';
 
-part 'foxy_texts_en.g.dart';
-part 'foxy_texts_id.g.dart';
 part 'foxy_texts_lookups.g.dart';
 part 'foxy_texts_terms.g.dart';
-part 'foxy_texts_zh.g.dart';
 
-typedef _Emit<R> = R Function(_Id id, [List<Object> args]);
-
-final class FoxyMessage {
-  final _Id _id;
-  final List<Object> _args;
-
-  FoxyMessage._(this._id, [List<Object> args = const []])
-    : _args = args.isEmpty ? const [] : List.unmodifiable(args);
-}
+typedef _Emit<R> = R Function(FoxyTextId id, [List<Object> args]);
 
 /// One immutable selection. The widget tree replaces this object on every
 /// switch, including switches between two packs with the same locale.
 final class FoxyTexts extends FoxyTerms<String> {
-  static const msg = FoxyTerms<FoxyMessage>._(FoxyMessage._);
-  static final chinese = FoxyTexts._(_Table.precompiled('zh-CN', _zhEntries));
-  static final english = FoxyTexts._(_Table.precompiled('en-US', _enEntries));
+  static const msg = FoxyTerms<FoxyMessage>._(FoxyMessage.create);
+  static final chinese = FoxyTexts._(
+    _Table.precompiled('zh-CN', FoxyCatalogZh.entries),
+  );
+  static final english = FoxyTexts._(
+    _Table.precompiled('en-US', FoxyCatalogEn.entries),
+  );
 
   /// The full catalog for translator templates. Entries that reference a
   /// public word are included with the referenced text so a translator can
   /// see every key a pack is allowed to override on its own.
-  static Map<String, Object> get source => _decompileCatalog(_zhEntries);
+  static Map<String, Object> get source =>
+      _decompileCatalog(FoxyCatalogZh.entries);
 
-  static Map<String, Object> get template => _decompileCatalog(_enEntries);
+  static Map<String, Object> get template =>
+      _decompileCatalog(FoxyCatalogEn.entries);
 
   final _Table _table;
 
@@ -42,12 +40,25 @@ final class FoxyTexts extends FoxyTerms<String> {
     ),
   );
 
+  /// Catalog paths missing from this pack, cached once per immutable selection.
+  late final List<String> missing = List<String>.unmodifiable([
+    for (final id in FoxyTextId.values)
+      if (_table.entries[id.index] == null) id.path,
+  ]);
+
+  /// Plural branches this pack declares that the active locale can never
+  /// select, so a translator would never see them.
+  late final List<String> unreachablePluralForms = List<String>.unmodifiable(
+    _computeUnreachablePluralForms(),
+  );
+
   factory FoxyTexts.community(
     String locale,
     Map<String, String> files, {
     FoxyTexts? fallback,
   }) {
-    final data = LanguageSource.read(files, leaves: _Table.paths.keys.toSet());
+    final leaves = {..._Table.paths.keys, ..._aliases.keys};
+    final data = LanguageSource.read(files, leaves: leaves);
     final resolvedFallback = fallback ?? FoxyTexts.chinese;
     if (!identical(resolvedFallback, FoxyTexts.chinese) &&
         !identical(resolvedFallback, FoxyTexts.english)) {
@@ -65,26 +76,10 @@ final class FoxyTexts extends FoxyTerms<String> {
   FoxyTexts._(this._table) : super._(_table.render);
   String get fallbackLocale => _table.fallback?.locale ?? 'zh-CN';
   List<String> get invalid => _table.invalid;
+  List<PackIssue> get issues => _table.issues;
   String get locale => _table.locale;
-  List<String> get missing => [
-    for (final id in _Id.values)
-      if (_table.entries[id.index] == null) id.path,
-  ];
-  int get total => _Id.values.length;
+  int get total => FoxyTextId.values.length;
   int get translated => _table.entries.where((e) => e != null).length;
-
-  /// Plural branches this pack declares that the active locale can never
-  /// select, so a translator would never see them.
-  List<String> get unreachablePluralForms {
-    final reachable = _reachablePluralForms(locale);
-    final out = <String>{};
-    for (final forms in _table.pluralForms.values) {
-      for (final form in forms) {
-        if (form != 'other' && !reachable.contains(form)) out.add(form);
-      }
-    }
-    return out.toList()..sort();
-  }
 
   String definition(String label) {
     final id = _definitions[label] ?? _metadata[label];
@@ -102,17 +97,35 @@ final class FoxyTexts extends FoxyTerms<String> {
     return id == null ? label : _emit(id);
   }
 
-  String resolve(FoxyMessage message) => _emit(message._id, message._args);
+  String resolve(FoxyMessage message) => _emit(message.id, message.args);
 
-  static FoxyMessage assetMessage(AssetMessage message) =>
-      FoxyMessage._(_Table.paths[message.path]!, message.arguments);
+  String resolveField(FoxyFieldLabel label) => _emit(label.id, label.args);
+
+  List<String> _computeUnreachablePluralForms() {
+    final reachable = _reachablePluralForms(locale);
+    final out = <String>{};
+    for (final forms in _table.pluralForms.values) {
+      for (final form in forms) {
+        if (form != 'other' && !reachable.contains(form)) out.add(form);
+      }
+    }
+    return out.toList()..sort();
+  }
+
+  /// Resolves a catalog path (or legacy alias) into a [FoxyMessage], returning
+  /// `null` when unknown instead of throwing.
+  static FoxyMessage? byPath(String path, [List<Object> arguments = const []]) {
+    final id = _Table.resolvePath(path);
+    if (id == null) return null;
+    return FoxyMessage.create(id, arguments);
+  }
 
   /// Translator catalog grouped by relative YAML file path and nested keys,
   /// preserving the exact directory layout of the source locale files.
   static Map<String, Map<String, Object>> catalogFiles({bool chinese = false}) {
-    final entries = chinese ? _zhEntries : _enEntries;
+    final entries = chinese ? FoxyCatalogZh.entries : FoxyCatalogEn.entries;
     final files = <String, Map<String, Object>>{};
-    for (final id in _Id.values) {
+    for (final id in FoxyTextId.values) {
       final segments = id.path.split('.');
       String? filePath;
       var prefixLength = segments.length - 1;
@@ -143,11 +156,11 @@ final class FoxyTexts extends FoxyTerms<String> {
   /// Only for fixed labels from const declarations, never user or record data.
   static FoxyMessage metadataMessage(String label) {
     final id = _metadata[label] ?? _definitions[label];
-    return id == null ? msg.errors.detail(label) : FoxyMessage._(id);
+    return id == null ? msg.errors.detail(label) : FoxyMessage.of(id);
   }
 
   static Map<String, Object> _decompileCatalog(List<Object> entries) => {
-    for (final id in _Id.values)
+    for (final id in FoxyTextId.values)
       id.path: _decompileEntry(entries[id.index], id.names),
   };
 
@@ -197,7 +210,7 @@ final class FoxyTexts extends FoxyTerms<String> {
 }
 
 final class _Table {
-  static final paths = {for (final id in _Id.values) id.path: id};
+  static final paths = {for (final id in FoxyTextId.values) id.path: id};
 
   /// intl ships plural rules for a fixed set of locales and answers every
   /// count with 'other' for the rest, which would leave a pack's 'one' branch
@@ -211,36 +224,51 @@ final class _Table {
   /// `List<Object>` (literals and argument slot ints), or a plural-branch
   /// `Map<String, Object>` whose values are literal strings or parts lists.
   final List<Object?> entries;
-  final List<String> invalid;
+  final List<PackIssue> issues;
+  late final List<String> invalid = List<String>.unmodifiable([
+    for (final issue in issues) issue.path,
+  ]);
 
   factory _Table.community(
     String locale,
     Map<String, Object?> data, {
     _Table? fallback,
   }) {
-    final items = List<Object?>.filled(_Id.values.length, null);
-    final issues = <String>[];
+    final items = List<Object?>.filled(FoxyTextId.values.length, null);
+    final issues = <PackIssue>[];
     for (final entry in data.entries) {
-      final id = paths[entry.key];
+      final id = resolvePath(entry.key);
       if (id == null) {
-        issues.add(entry.key);
+        issues.add(
+          PackIssue(
+            entry.key,
+            PackIssueKind.unknownKey,
+            'Unknown catalog key: ${entry.key}',
+          ),
+        );
         continue;
       }
+      // Prefer canonical key over alias when a pack supplies both.
+      if (entry.key != id.path && data.containsKey(id.path)) continue;
       try {
         final forms = LanguageSource.variants(
           entry.value,
-          plural: id.countSlot != null,
+          plural: id.pluralSlot != null,
         );
         final compiled = <String, List<Object>>{
           for (final pair in forms.entries)
             pair.key: LanguageSource.compile(id.path, pair.value, id.names),
         };
         items[id.index] = _packForms(compiled);
-      } on FormatException {
-        issues.add(id.path);
+      } on PackFormatException catch (error) {
+        issues.add(PackIssue(id.path, error.kind, error.message));
+      } on FormatException catch (error) {
+        issues.add(
+          PackIssue(id.path, PackIssueKind.invalidFormat, error.message),
+        );
       }
     }
-    for (final id in _Id.values) {
+    for (final id in FoxyTextId.values) {
       final ref = id.ref;
       if (ref != null) items[id.index] ??= items[ref.index];
     }
@@ -254,28 +282,32 @@ final class _Table {
 
   _Table.precompiled(this.locale, List<Object> this.entries)
     : fallback = null,
-      invalid = const [];
+      issues = const [];
 
-  _Table._(this.locale, this.entries, this.invalid, {this.fallback});
+  _Table._(this.locale, this.entries, this.issues, {this.fallback});
 
   /// The plural branches each message declares, keyed by its catalog path.
   Map<String, Set<String>> get pluralForms => {
-    for (final id in _Id.values)
-      if (id.countSlot != null)
+    for (final id in FoxyTextId.values)
+      if (id.pluralSlot != null)
         if (entries[id.index] case final entry?)
           id.path: entry is Map<String, Object>
               ? entry.keys.toSet()
               : const {'other'},
   };
 
-  String render(_Id id, [List<Object> args = const []]) =>
+  String render(FoxyTextId id, [List<Object> args = const []]) =>
       _tryRender(id, args) ??
       fallback?._tryRender(id, args) ??
       FoxyTexts.chinese._table._tryRender(id, args)!;
 
-  Object _selectPlural(Map<String, Object> forms, _Id id, List<Object> args) {
+  Object _selectPlural(
+    Map<String, Object> forms,
+    FoxyTextId id,
+    List<Object> args,
+  ) {
     final category = Intl.pluralLogic<String>(
-      args[id.countSlot!] as int,
+      args[id.pluralSlot!] as int,
       locale: _Table.pluralLocaleOf(locale),
       useExplicitNumberCases: false,
       zero: 'zero',
@@ -288,7 +320,7 @@ final class _Table {
     return forms[category] ?? forms['other']!;
   }
 
-  String? _tryRender(_Id id, List<Object> args) {
+  String? _tryRender(FoxyTextId id, List<Object> args) {
     final entry = entries[id.index];
     if (entry == null) return null;
     final selected = switch (entry) {
@@ -303,7 +335,7 @@ final class _Table {
         final value = args[part];
         if (value is FoxyMessage) {
           // Only the outer call may fall back to another language.
-          final text = _tryRender(value._id, value._args);
+          final text = _tryRender(value.id, value.args);
           if (text == null) return null;
           result.write(text);
         } else {
@@ -314,7 +346,7 @@ final class _Table {
       }
     }
     final text = result.toString();
-    if (LanguageSource.isFieldLabel(id.path) &&
+    if (id.isField &&
         !identical(this, FoxyTexts.chinese._table) &&
         !LanguageSource.fitsField(text)) {
       return null;
@@ -343,6 +375,8 @@ final class _Table {
             : locale;
       });
 
+  static FoxyTextId? resolvePath(String path) => paths[path] ?? _aliases[path];
+
   static Object _packForms(Map<String, List<Object>> forms) {
     if (forms.length == 1) return _packParts(forms['other']!);
     return <String, Object>{
@@ -353,6 +387,6 @@ final class _Table {
   static Object _packParts(List<Object> parts) {
     if (parts.isEmpty) return '';
     if (parts.length == 1 && parts.first is String) return parts.first;
-    return parts;
+    return List<Object>.unmodifiable(parts);
   }
 }
