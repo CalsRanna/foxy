@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/layout/foxy_loading_indicator.dart';
 import 'package:foxy_ui/src/theme/foxy_color_scheme.dart';

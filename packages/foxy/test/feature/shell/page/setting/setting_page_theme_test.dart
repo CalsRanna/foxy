@@ -393,7 +393,11 @@ void main() {
       final secondCardContainer = tester.widget<Container>(
         find
             .ancestor(
-              of: find.text(FoxyThemePreset.values[1].label),
+              of: find.text(
+                FoxyTexts.chinese.resolve(
+                  FoxyMsg.uiDefaultsThemePresetStormwind,
+                ),
+              ),
               matching: find.byWidgetPredicate(
                 (w) => w is Container && w.foregroundDecoration != null,
               ),
@@ -500,7 +504,9 @@ void main() {
     await gesture.addPointer(location: Offset.zero);
     await tester.pump();
     await gesture.moveTo(
-      tester.getCenter(find.text(FoxyThemePreset.foxy.label)),
+      tester.getCenter(
+        find.text(FoxyTexts.chinese.resolve(FoxyMsg.uiDefaultsThemePresetFoxy)),
+      ),
     );
     await tester.pump();
 

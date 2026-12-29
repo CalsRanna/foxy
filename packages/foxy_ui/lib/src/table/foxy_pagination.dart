@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';

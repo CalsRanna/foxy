@@ -47,8 +47,7 @@ void main() {
         continue;
       }
       if (normalized.endsWith('foxy_defaults.g.dart') ||
-          normalized.endsWith('game_defaults.g.dart') ||
-          normalized.endsWith('foxy_ui_defaults.g.dart')) {
+          normalized.endsWith('game_defaults.g.dart')) {
         continue;
       }
       final content = entity.readAsStringSync();

@@ -426,7 +426,7 @@ void main() {
                       child: GestureDetector(
                         onTap: () => tapCount++,
                         child: Text(
-                          '${preset.label}-${isDark ? 'dark' : 'light'}',
+                          '${preset.configValue}-${isDark ? 'dark' : 'light'}',
                         ),
                       ),
                     ),
@@ -458,7 +458,7 @@ void main() {
         expect(midOpacity, greaterThan(0.0));
         expect(midOpacity, lessThan(1.0));
 
-        await tester.tap(find.text('狐橙暖石-dark'));
+        await tester.tap(find.text('foxy-dark'));
         expect(tapCount, 1);
 
         // Rapid second switch mid-animation restarts fade without error.

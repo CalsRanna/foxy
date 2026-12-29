@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/button/foxy_button.dart';
-import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/table/foxy_pagination.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
