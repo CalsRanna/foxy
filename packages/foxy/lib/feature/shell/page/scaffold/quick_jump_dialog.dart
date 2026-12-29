@@ -331,8 +331,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   Widget _buildLoadMoreItem(BuildContext context, int index) {
     final colors = FoxyTheme.colorsOf(context);
     final selected = index == _selectedIndex;
-    final subtitle =
-        context.t.shell.quickJumpDialog.continueToFindMoreMatchingEntities;
+    final subtitle = context.t.shell.quickJumpDialog.findMoreMatchingRecords;
 
     return _buildSelectableRow(
       context: context,
@@ -362,7 +361,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
               children: [
                 Text(
                   _loadingMore
-                      ? context.t.shell.quickJumpDialog.loadingMore2
+                      ? context.t.shell.quickJumpDialog.loadingMoreWithEllipsis
                       : context.t.shell.quickJumpDialog.moreQuery,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -469,8 +468,8 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   Widget _buildSearchHeader(FoxyColorScheme colors) {
     final placeholder = _entitySearchEnabled
-        ? context.t.shell.quickJumpDialog.buildSearchHeader
-        : context.t.shell.quickJumpDialog.searchByModuleNameOrIdentifier;
+        ? context.t.shell.quickJumpDialog.searchPlaceholder
+        : context.t.shell.quickJumpDialog.searchByNameOrIdentifier;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: FoxyTheme.spacingMd,
@@ -582,11 +581,11 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     }
     if (trimmed.isNotEmpty &&
         !GlobalEntitySearchUseCase.shouldSearch(trimmed)) {
-      return context.t.shell.quickJumpDialog.emptyMessage2(
+      return context.t.shell.quickJumpDialog.noModulesEntitySearchHint(
         '${GlobalEntitySearchUseCase.minAsciiQueryLength}',
       );
     }
-    return context.t.shell.quickJumpDialog.noModulesOrEntitiesMatched;
+    return context.t.shell.quickJumpDialog.noMatchingModulesOrEntities;
   }
 
   String _footerSummary() {
@@ -601,7 +600,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     final visibleResultCount = _filteredModules.length + _entityEntries.length;
     final suffix = _canLoadMore ? '+' : '';
     if (_filteredModules.isNotEmpty && _entityEntries.isNotEmpty) {
-      return context.t.shell.quickJumpDialog.footerSummary2(
+      return context.t.shell.quickJumpDialog.footerSummaryWithRecords(
         visibleResultCount: '$visibleResultCount',
         suffix: suffix,
         value: '${_entityEntries.length}',

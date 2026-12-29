@@ -128,7 +128,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               child: FoxyFlagPicker(
                 controller: viewModel.questStartStatusController,
                 flags: SpellFlags.spellAreaQuestStatusOptions,
-                title: context.t.modules.spell.titles.otherOrganiser,
+                title: context.t.modules.spell.titles.startQuestStatus,
                 placeholder: 'quest_start_status',
               ),
             ),
@@ -149,7 +149,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               child: FoxyFlagPicker(
                 controller: viewModel.questEndStatusController,
                 flags: SpellFlags.spellAreaQuestStatusOptions,
-                title: context.t.modules.spell.titles.otherOrganiser2,
+                title: context.t.modules.spell.titles.endQuestStatus,
                 placeholder: 'quest_end_status',
               ),
             ),
@@ -207,12 +207,12 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
             cell: (_, item) => Text(item.areaLabel),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.spell.columns.startTheMission,
+            label: context.t.modules.spell.columns.startQuest,
             width: 200,
             cell: (_, item) => Text(item.questStartLabel),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.spell.columns.endOfAssignment,
+            label: context.t.modules.spell.columns.endQuest,
             width: 200,
             cell: (_, item) => Text(item.questEndLabel),
           ),
@@ -232,7 +232,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
             cell: (_, item) => Text(item.questStartStatusText(context.t)),
           ),
           FoxyTableColumn.flex(
-            label: context.t.modules.spell.columns.endOfTaskMask,
+            label: context.t.modules.spell.columns.endQuestMask,
             cell: (_, item) => Text(item.questEndStatusText(context.t)),
           ),
         ],
@@ -308,7 +308,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.spell.titles.editRegionalApplicationConditions,
+        title: context.t.modules.spell.titles.editSpellAreaRequirements,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

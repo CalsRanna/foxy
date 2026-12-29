@@ -26,7 +26,7 @@ class CreatureTemplateView extends StatelessWidget {
   Widget build(BuildContext context) {
     /// Basic
     final entryInput = FoxyFormItem(
-      label: context.t.modules.creatureTemplate.fields.entry3,
+      label: context.t.modules.creatureTemplate.fields.templateEntry,
       child: FoxyNumberInput<int>(
         controller: viewModel.entryController,
         placeholder: 'entry',
@@ -118,9 +118,9 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final typeInput = FoxyFormItem(
-      label: context.t.modules.creatureTemplate.fields.type2,
+      label: context.t.modules.creatureTemplate.fields.creatureType,
       child: FoxyEnumPicker<int>(
-        title: context.t.modules.creatureTemplate.fields.type2,
+        title: context.t.modules.creatureTemplate.fields.creatureType,
         controller: viewModel.typeController,
         options: CreatureEnums.creatureTypeOptions,
         placeholder: 'type',
@@ -546,7 +546,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final verifiedBuildInput = FoxyFormItem(
-      label: context.t.modules.creatureTemplate.fields.verifiedBuild2,
+      label: context.t.modules.creatureTemplate.fields.clientBuild,
       child: FoxyNumberInput<int>(
         controller: viewModel.verifiedBuildController,
         placeholder: 'VerifiedBuild',
@@ -593,7 +593,7 @@ class CreatureTemplateView extends StatelessWidget {
               children: basicRows,
             ),
             FoxyFormSection(
-              title: context.t.modules.creatureTemplate.titles.typeAndCamp,
+              title: context.t.modules.creatureTemplate.titles.typeAndFaction,
               children: typeRows,
             ),
             FoxyFormSection(
@@ -605,12 +605,8 @@ class CreatureTemplateView extends StatelessWidget {
               children: movementRows,
             ),
             FoxyFormSection(
-              title: context
-                  .t
-                  .modules
-                  .creatureTemplate
-                  .titles
-                  .markingAndImmunization,
+              title:
+                  context.t.modules.creatureTemplate.titles.flagsAndImmunities,
               children: flagImmuneRows,
             ),
             FoxyFormSection(

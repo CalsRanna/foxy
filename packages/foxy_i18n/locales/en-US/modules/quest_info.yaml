@@ -1,4 +1,4 @@
 fields:
   infoNamelangFlags: "Name flags"
 titles:
-  localizationOfJobTypeNames: "Quest type name translations"
+  questTypeNameTranslations: "Quest type name translations"

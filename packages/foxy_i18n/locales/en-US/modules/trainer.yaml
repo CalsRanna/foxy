@@ -1,5 +1,5 @@
 columns:
-  costOfCopper: "Cost (copper)"
+  copperCost: "Cost (copper)"
   learningRequirements: "Requirements"
   levelRequirements: "Level"
   skillId: "Skill ID"
@@ -25,4 +25,4 @@ requirements: "Requirements"
 titles:
   editorialTrainerSkills: "Edit trainer spell"
   newTrainerSkills: "Add trainer spell"
-  typeOfTrainee: "Trainer type"
+  trainerType: "Trainer type"

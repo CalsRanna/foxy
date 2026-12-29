@@ -30,8 +30,7 @@ class QuestInfoView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: id,
             controller: viewModel.nameController,
-            title:
-                context.t.modules.questInfo.titles.localizationOfJobTypeNames,
+            title: context.t.modules.questInfo.titles.questTypeNameTranslations,
             placeholder: 'InfoName_lang_zhCN',
             delegate: QuestLocalePickerDelegates.dbcQuestInfoInfoName,
             onSaved: viewModel.applyInfoNameLocales,

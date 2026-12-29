@@ -101,7 +101,7 @@ mixin DbcExportSelectionMixin {
                 : FoxyMsg.metadataDbcExportSelectionMixinSelectMatches),
       summary: query.isEmpty
           ? summary
-          : t.sync.dbcExportSelectionMixin.selectionFor(
+          : t.sync.dbcExportSelectionMixin.selectionSummaryWithMatches(
               summary: summary,
               value: '${visible.length}',
               visibleSelected: '$visibleSelected',

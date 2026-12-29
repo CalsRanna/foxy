@@ -19,8 +19,8 @@ openFailed: "Could not open the GitHub issue page. Use \"{button}\" to submit it
 openPageFailed: "Failed to open the issue page: {error}"
 report:
   empty: "(Not provided)"
-  buildEnvironmentSection: "### Environment\n- Foxy version: {appVersion} ({channel})\n- OS: {operatingSystem}\n- Server source: {reportText}\n- Database: {databaseLabel}\n- Locale tables: {localeLabel}\n- DBC status: {dbcStatusLabel}"
-  buildMarkdown: "### Error log (data/error.log)\n```text\n{log}\n```"
+  environmentSection: "### Environment\n- Foxy version: {appVersion} ({channel})\n- OS: {operatingSystem}\n- Server source: {reportText}\n- Database: {databaseLabel}\n- Locale tables: {localeLabel}\n- DBC status: {dbcStatusLabel}"
+  errorLogMarkdown: "### Error log (data/error.log)\n```text\n{log}\n```"
   detailedDescription: "### Description\n{desc}"
   imported: "Imported {imported} / {total}"
   typeOfFeedback: "### Report type\n{label}"

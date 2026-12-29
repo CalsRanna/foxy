@@ -237,7 +237,9 @@ class NpcTextView extends StatelessWidget {
                   controller: text0Controller,
                   delegate: text0Delegate,
                   placeholder: 'text${index}_0',
-                  title: context.t.modules.npcText.titles.text0('$index'),
+                  title: context.t.modules.npcText.titles.firstVariantText(
+                    '$index',
+                  ),
                 ),
               ),
             ),
@@ -250,7 +252,9 @@ class NpcTextView extends StatelessWidget {
                   controller: text1Controller,
                   delegate: text1Delegate,
                   placeholder: 'text${index}_1',
-                  title: context.t.modules.npcText.titles.text1('$index'),
+                  title: context.t.modules.npcText.titles.secondVariantText(
+                    '$index',
+                  ),
                 ),
               ),
             ),

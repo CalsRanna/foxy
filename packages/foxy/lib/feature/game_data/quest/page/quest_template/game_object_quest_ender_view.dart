@@ -70,7 +70,7 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.questTemplate.fields.id2,
+              label: context.t.modules.questTemplate.fields.gameObjectId,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.gameObjectTemplate,
                 controller: viewModel.idController,

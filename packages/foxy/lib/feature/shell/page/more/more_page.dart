@@ -158,7 +158,7 @@ class _MorePageState extends State<MorePage> {
   Widget _buildSearch() {
     var searchInput = FoxyStringInput(
       controller: viewModel.searchController,
-      placeholder: context.t.shell.more.searchByModuleNameOrDescription,
+      placeholder: context.t.shell.more.searchByNameOrDescription,
       onChanged: (_) => viewModel.search(),
       onSubmitted: (_) => viewModel.search(),
     );

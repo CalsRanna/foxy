@@ -3,8 +3,8 @@ columns:
   disableType: "禁用类型"
   flags: "标志"
   objectiveId: "目标 ID"
-  "parameters0": "参数 0"
-  "parameters1": "参数 1"
+  firstParam: "参数 0"
+  secondParam: "参数 1"
 fields:
   comment: "备注"
   conditionsOfAchievementId: "成就条件 ID"

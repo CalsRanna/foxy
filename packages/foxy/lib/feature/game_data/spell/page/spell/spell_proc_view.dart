@@ -55,7 +55,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: context.t.modules.spell.fields.spellId2,
+                          label: context.t.modules.spell.fields.procBaseSpellId,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.spellIdController,
                             placeholder: 'SpellId',
@@ -197,7 +197,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                   ],
                 ),
                 FoxyFormSection(
-                  title: context.t.modules.spell.titles.chancesAndCooling,
+                  title: context.t.modules.spell.titles.chancesAndCooldowns,
                   children: [
                     FoxyFormRow.detail(
                       children: [
@@ -209,7 +209,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                           ),
                         ),
                         FoxyFormItem(
-                          label: context.t.modules.spell.fields.chance2,
+                          label: context.t.modules.spell.fields.fixedChance,
                           child: FoxyNumberInput<double>(
                             controller: viewModel.chanceController,
                             placeholder: 'Chance',

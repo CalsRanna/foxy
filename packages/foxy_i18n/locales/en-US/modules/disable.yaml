@@ -3,8 +3,8 @@ columns:
   disableType: "Disable type"
   flags: "Flags"
   objectiveId: "Target ID"
-  "parameters0": "Parameter 0"
-  "parameters1": "Parameter 1"
+  firstParam: "Parameter 0"
+  secondParam: "Parameter 1"
 fields:
   comment: "Comment"
   conditionsOfAchievementId: "Criterion ID"

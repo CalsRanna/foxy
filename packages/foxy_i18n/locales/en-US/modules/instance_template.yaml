@@ -2,7 +2,7 @@ columns:
   fatherMap: "Parent map"
   mapName: "Map name"
   mapNumber: "Map ID"
-  permissionToRide: "Allow mounts"
+  allowMounts: "Allow mounts"
   script: "Script"
 fields:
   allowMount: "Allow mounts"

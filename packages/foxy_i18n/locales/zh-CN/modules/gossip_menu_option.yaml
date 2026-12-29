@@ -6,8 +6,8 @@ columns:
   type: "类型"
 fields:
   actionMenuId: "目标菜单 ID"
-  "actionMenuId2": "商品列表 ID"
-  "actionMenuId3": "动作参数"
+  vendorListId: "商品列表 ID"
+  actionParameter: "动作参数"
   actionPoiId: "兴趣点"
   boxBroadcastTextId: "确认广播文本"
   boxCoded: "需要输入文本"

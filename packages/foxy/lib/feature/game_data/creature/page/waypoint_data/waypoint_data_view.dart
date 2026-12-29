@@ -68,7 +68,7 @@ class WaypointDataView extends StatelessWidget {
   Widget _buildActionSection(BuildContext context) {
     final fields = _WaypointFields(viewModel, context.t);
     return FoxyFormSection(
-      title: context.t.modules.waypointData.titles.moveAndTrigger,
+      title: context.t.modules.waypointData.titles.movementAndTriggers,
       children: [
         FoxyFormRow.detail(
           children: [

@@ -5,33 +5,33 @@ enum SettingEntry {
   combinedExport(
     SettingSection.data,
     FoxyMsg.metadataSettingEntryCombinedExport,
-    FoxyMsg.metadataSettingEntryCombinedExport2,
+    FoxyMsg.metadataSettingEntryCombinedExportAction,
   ),
   dbcImport(
     SettingSection.data,
     FoxyMsg.metadataSettingEntryDbcImport,
-    FoxyMsg.metadataSettingEntryDbcImport2,
+    FoxyMsg.metadataSettingEntryDbcImportAction,
   ),
   dbcExport(
     SettingSection.data,
     FoxyMsg.metadataSettingEntryDbcExport,
-    FoxyMsg.metadataSettingEntryDbcExport2,
+    FoxyMsg.metadataSettingEntryDbcExportAction,
   ),
   mpqExport(
     SettingSection.data,
     FoxyMsg.metadataSettingEntryMpqExport,
-    FoxyMsg.metadataSettingEntryMpqExport2,
+    FoxyMsg.metadataSettingEntryMpqExportAction,
   ),
   iconExtract(
     SettingSection.data,
     FoxyMsg.metadataSettingEntryIconExtract,
-    FoxyMsg.metadataSettingEntryIconExtract2,
+    FoxyMsg.metadataSettingEntryIconExtractAction,
   ),
   dbcReminder(SettingSection.data, FoxyMsg.metadataSettingEntryDbcReminder),
   databaseConnection(
     SettingSection.environment,
     FoxyMsg.metadataSettingEntryDatabaseConnection,
-    FoxyMsg.metadataSettingEntryDatabaseConnection2,
+    FoxyMsg.metadataSettingEntryDatabaseConnectionAction,
   ),
   themeMode(SettingSection.appearance, FoxyMsg.metadataSettingEntryThemeMode),
   themePreset(
@@ -46,7 +46,7 @@ enum SettingEntry {
   aiModel(
     SettingSection.preferences,
     FoxyMsg.metadataSettingEntryAiModel,
-    FoxyMsg.metadataSettingEntryAiModel2,
+    FoxyMsg.metadataSettingEntryAiModelAction,
   ),
   appUpdates(
     SettingSection.about,
@@ -64,17 +64,17 @@ enum SettingEntry {
   feedback(
     SettingSection.about,
     FoxyMsg.metadataSettingEntryFeedback,
-    FoxyMsg.metadataSettingEntryFeedback2,
+    FoxyMsg.metadataSettingEntryFeedbackAction,
   ),
   changelog(
     SettingSection.about,
     FoxyMsg.metadataSettingEntryChangelog,
-    FoxyMsg.metadataSettingEntryChangelog2,
+    FoxyMsg.metadataSettingEntryChangelogAction,
   ),
   projectPage(
     SettingSection.about,
     FoxyMsg.metadataSettingEntryProjectPage,
-    FoxyMsg.metadataSettingEntryProjectPage2,
+    FoxyMsg.metadataSettingEntryProjectPageAction,
   );
 
   final SettingSection section;

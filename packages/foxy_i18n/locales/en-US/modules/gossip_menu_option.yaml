@@ -6,8 +6,8 @@ columns:
   type: "Type"
 fields:
   actionMenuId: "Menu target"
-  "actionMenuId2": "Vendor list"
-  "actionMenuId3": "Action param"
+  vendorListId: "Vendor list"
+  actionParameter: "Action param"
   actionPoiId: "POI"
   boxBroadcastTextId: "Box text ID"
   boxCoded: "Input needed"

@@ -93,13 +93,16 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                     )
                   else
                     FoxyDialog.body(
-                      context.t.sync.combinedExportDialog.filesAndPatchCreated(
-                        completed: '${result!.completed}',
-                        skipped: result.skipped > 0
-                            ? context.t.sync.skipped.emptyTables(result.skipped)
-                            : '',
-                        name: name,
-                      ),
+                      context.t.sync.combinedExportDialog
+                          .combinedExportCompleted(
+                            completed: '${result!.completed}',
+                            skipped: result.skipped > 0
+                                ? context.t.sync.skipped.emptyTables(
+                                    result.skipped,
+                                  )
+                                : '',
+                            name: name,
+                          ),
                     ),
                   if (warnings.isNotEmpty)
                     Row(

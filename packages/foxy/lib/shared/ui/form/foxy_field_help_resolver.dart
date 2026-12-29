@@ -145,9 +145,7 @@ class FoxyFieldHelpResolver {
       ColumnSemanticKind.unused => FoxyFormFieldHelp(
         title: _texts.resolve(semantics.label),
         column: column,
-        summary: hasDescription
-            ? description
-            : _texts.help.thisFieldIsUnusedInThis,
+        summary: hasDescription ? description : _texts.help.fieldUnused,
       ),
     };
   }
@@ -163,7 +161,7 @@ class FoxyFieldHelpResolver {
         _dependencyDisplayName(dep, tableSemantics),
     ];
     final fallbackSummary = dependencyLabels.isEmpty
-        ? _texts.help.theMeaningDependsOnOtherFields
+        ? _texts.help.meaningDependsOnOtherFields
         : _texts.help.dependsOn(dependencyLabels.join('、'));
     final branches = semantics.branches;
     final distinctLabels = <String>{};

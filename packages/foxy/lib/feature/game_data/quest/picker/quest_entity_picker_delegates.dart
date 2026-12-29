@@ -18,10 +18,10 @@ class QuestEntityPickerDelegates {
 
   late final _questInfo = FoxyEntityPickerDelegate<BriefQuestInfoEntity>(
     title: FoxyMsg.metadataMenuQuestInfoTitle,
-    errorLabel: FoxyMsg.metadataQuestPickerCouldNotSearchQuestType,
+    errorLabel: FoxyMsg.metadataQuestPickerQuestTypeSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(FoxyMsg.metadataQuestPickerTaskTypeId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataQuestPickerCanNotOpenMessage),
+      FoxyEntityPickerFilter(FoxyMsg.metadataQuestPickerQuestTypeName),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -48,7 +48,7 @@ class QuestEntityPickerDelegates {
   late final _questTemplate =
       FoxyEntityPickerDelegate<BriefQuestTemplateEntity>(
         title: FoxyMsg.metadataCreatureQuestEnderQuest,
-        errorLabel: FoxyMsg.metadataQuestPickerCouldNotSearchQuest,
+        errorLabel: FoxyMsg.metadataQuestPickerQuestSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
           FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),

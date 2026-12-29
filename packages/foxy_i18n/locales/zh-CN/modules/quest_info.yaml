@@ -3,4 +3,4 @@ fields:
   infoNamelangFlags: "名称语言标志"
   name: "@common.fields.name"
 titles:
-  localizationOfJobTypeNames: "任务类型名称本地化"
+  questTypeNameTranslations: "任务类型名称本地化"

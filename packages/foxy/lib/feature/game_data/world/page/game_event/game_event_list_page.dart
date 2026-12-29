@@ -123,7 +123,7 @@ class _GameEventListPageState extends State<GameEventListPage>
             cell: (_, item) => Text(item.occurence.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.gameEvent.columns.value2,
+            label: context.t.modules.gameEvent.columns.durationMinutes,
             width: 120,
             cell: (_, item) => Text(item.length.toString()),
           ),

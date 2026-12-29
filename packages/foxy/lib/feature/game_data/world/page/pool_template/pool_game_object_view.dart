@@ -70,7 +70,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.poolTemplate.fields.guid2,
+              label: context.t.modules.poolTemplate.fields.gameObjectGuid,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.gameObject,
                 controller: viewModel.guidController,
@@ -207,7 +207,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.poolTemplate.titles.membershipOfNewObjects,
+        title: context.t.modules.poolTemplate.titles.addGameObjectMember,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

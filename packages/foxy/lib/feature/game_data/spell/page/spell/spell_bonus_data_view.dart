@@ -42,7 +42,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: context.t.modules.spell.titles.addMagic,
+                  title: context.t.modules.spell.titles.spellBonuses,
                   children: [
                     FoxyFormRow.detail(
                       children: [

@@ -57,7 +57,7 @@ class GameObjectTemplateDetailPage extends StatefulWidget {
           : (texts ?? FoxyTexts.chinese)
                 .modules
                 .gameObjectTemplate
-                .onlyTreasureBoxAndFishPoint,
+                .onlyChestsAndFishingHoles,
     };
   }
 

@@ -185,7 +185,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.gameEvent.titles.newBiologicalTask,
+        title: context.t.modules.gameEvent.titles.addCreatureQuest,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -201,7 +201,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.gameEvent.titles.editBiologicalTasks,
+        title: context.t.modules.gameEvent.titles.editCreatureQuest,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

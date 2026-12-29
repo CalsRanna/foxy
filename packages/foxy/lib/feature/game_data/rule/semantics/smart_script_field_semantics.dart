@@ -79,7 +79,7 @@ abstract final class SmartScriptFieldSemantics {
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataSmartScriptFieldSemanticsOrganismTemplate,
+          label: FoxyMsg.metadataSmartScriptFieldSemanticsCreatureTemplate,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -94,8 +94,7 @@ abstract final class SmartScriptFieldSemantics {
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg
-              .metadataSmartScriptFieldSemanticsGameObjectTemplateBelongingTo,
+          label: FoxyMsg.metadataSmartScriptFieldSemanticsGameObjectTemplate,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',
@@ -109,8 +108,7 @@ abstract final class SmartScriptFieldSemantics {
           ColumnSemanticCondition.lessThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg
-              .metadataSmartScriptFieldSemanticsExamplesOfTheOrganismsToWhich,
+          label: FoxyMsg.metadataSmartScriptFieldSemanticsCreatureSpawn,
           reference: ColumnReference(table: 'creature', column: 'guid'),
         ),
       ),
@@ -122,8 +120,7 @@ abstract final class SmartScriptFieldSemantics {
           ColumnSemanticCondition.lessThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg
-              .metadataSmartScriptFieldSemanticsExampleOfTheObjectToWhich,
+          label: FoxyMsg.metadataSmartScriptFieldSemanticsGameObjectSpawn,
           reference: ColumnReference(table: 'gameobject', column: 'guid'),
         ),
       ),

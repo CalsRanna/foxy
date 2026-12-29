@@ -12,7 +12,7 @@ fields:
   entry: "Loot ID"
   groupId: "Group ID"
   item: "Ref. row ID"
-  "item2": "Item ID"
+  lootItemId: "Item ID"
   lootMode: "Loot mode"
   maxCount: "Max count"
   minCount: "Min count"

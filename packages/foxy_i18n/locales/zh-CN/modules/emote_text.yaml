@@ -33,4 +33,4 @@ titles:
   emoteText: "表情文本"
   localizeEmoticonText: "表情文本本地化"
   openSlotDialogTitle: "新建 EmoteText{slotIndex} 文本"
-  "openSlotDialogTitle2": "编辑 EmoteText{slotIndex} 文本"
+  editSlotTextTitle: "编辑 EmoteText{slotIndex} 文本"

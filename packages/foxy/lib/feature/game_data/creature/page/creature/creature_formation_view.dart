@@ -186,12 +186,12 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
             cell: (_, row) => Text(row.member.groupAI.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.creature.columns.value1,
+            label: context.t.modules.creature.columns.firstTurnPoint,
             width: 120,
             cell: (_, row) => Text(row.member.point1.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.creature.columns.value2,
+            label: context.t.modules.creature.columns.secondTurnPoint,
             width: 120,
             cell: (_, row) => Text(row.member.point2.toString()),
           ),
@@ -216,7 +216,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
                 child: Text(
                   row.member.isLeader
                       ? context.t.modules.creature.dismissingFormations
-                      : context.t.modules.creature.outOfMembership,
+                      : context.t.modules.creature.removeMember,
                   style: TextStyle(color: color),
                 ),
               ),
@@ -235,8 +235,8 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
         title: editing
-            ? context.t.modules.creature.titles.editBiologicalFormations
-            : context.t.modules.creature.titles.addANewBiologicalFormation,
+            ? context.t.modules.creature.titles.editCreatureFormation
+            : context.t.modules.creature.titles.addCreatureFormation,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -251,7 +251,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
   Future<void> _remove(CreatureFormationEntity row) async {
     final action = row.isLeader
         ? context.t.modules.creature.dismissingFormations
-        : context.t.modules.creature.outOfMembership;
+        : context.t.modules.creature.removeMember;
     // Explain whether the whole formation or only one membership is removed.
     // ignore: foxy_lint/table_standard_confirm_copy
     final confirmed = await DialogUtil.instance.confirm(
@@ -259,7 +259,9 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       title: action,
       description: row.isLeader
           ? context.t.modules.creature.removeDescription('${row.leaderGuid}')
-          : context.t.modules.creature.removeDescription2('${row.memberGuid}'),
+          : context.t.modules.creature.removeFromFormationDescription(
+              '${row.memberGuid}',
+            ),
       confirmText: action,
       destructive: true,
     );

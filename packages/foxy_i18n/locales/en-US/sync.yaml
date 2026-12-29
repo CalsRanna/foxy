@@ -5,7 +5,7 @@ combinedExportDialog:
   exportCancelled: "Export cancelled"
   exportComplete: "Export complete"
   exportDbcAndMpq: "Export DBC and MPQ"
-  filesAndPatchCreated: "Exported {completed} DBC files{skipped} and created MPQ patch {name}."
+  combinedExportCompleted: "Exported {completed} DBC files{skipped} and created MPQ patch {name}."
   exportingDbcAndMpq: "Exporting DBC and MPQ"
   defaultFilename: "Leave blank to use {defaultPatchFileName}."
   noMatchingTables: "No matching tables"
@@ -44,7 +44,7 @@ dbcExportSelectionMixin:
   applyProgress: "{completedFiles} / {totalFiles} files{rowText}"
   okay: ", {processedRows} rows"
   selectedList: "{selectedCount} / {selectableCount} tables selected"
-  selectionFor: "{summary} · {value} matches ({visibleSelected} selected)"
+  selectionSummaryWithMatches: "{summary} · {value} matches ({visibleSelected} selected)"
 dbcExportWorker:
   error: "Worker error: {error}"
 dbcExportWorkflow:
@@ -69,7 +69,7 @@ dbcImportWorker:
 dbcImportWorkflow:
   applyProgress: "{completedFiles} / {totalFiles} files, {rowText}"
   checkTables: "Could not check DBC import status. {reason}"
-  failedToLoadDbcConfiguration: "Could not load DBC settings. {reason}"
+  dbcSettingsLoadFailed: "Could not load DBC settings. {reason}"
   importError: "Import failed. {reason}"
   line: "{processedRows} / {totalRows} rows"
   okay: "{processedRows} rows"
@@ -81,12 +81,12 @@ dbcSyncSummary:
   iconExtractionFailureSummary: "Some files could not be extracted. Extracted {extracted}, skipped {skipped}.\n{top}{suffix}"
   label: "{top}{value}"
   mpqExportFailureSummary: "Copied {completed} DBC files."
-  skipAnEmptyTable: "Skipped {skipped} empty tables."
+  emptyTablesSkipped: "Skipped {skipped} empty tables."
   errorCount: "\n{value} errors in total"
 dbcSyncUtil:
   missingFields: "Missing columns: {value}"
   startExportMessage: "The following DBC tables lack row order data. Reimport them to preserve the correct order.\n{n}"
-  "startExportMessage2": "Worker stopped unexpectedly. {text}"
+  workerExitedUnexpectedly: "Worker stopped unexpectedly. {text}"
   startImportMessage: "Worker stopped unexpectedly. {text}"
 dbcTableSelectList:
   file: "File"
@@ -97,14 +97,14 @@ iconExtractDialog:
   extractingIcons: "Extracting icons"
   extractionComplete: "Extraction complete"
   gameIconExtractionCancelled: "Game icon extraction cancelled"
-  iconHasFailed: "Icon extraction failed."
+  iconExtractFailed: "Icon extraction failed."
   noClientDirectoryConfigured: "No client directory configured"
   configureClient: "Set the client directory in Settings → Game environment."
   iconsExtracted: "Extracted {extracted} icons{skipped}. Icons are cached in the app data folder and shown in lists."
 iconExtractWorkflow:
   applyProgress: "{completed} / {total} icons"
   errorExtracting: "Extraction failed. {reason}"
-  failedToLoadClientConfiguration: "Could not load client settings. {reason}"
+  clientSettingsLoadFailed: "Could not load client settings. {reason}"
 mpqExportDialog:
   configureClient: "Set the client directory in Settings → Game environment."
   export: "Export"

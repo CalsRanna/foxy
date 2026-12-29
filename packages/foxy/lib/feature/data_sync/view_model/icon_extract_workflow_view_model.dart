@@ -67,7 +67,7 @@ class IconExtractWorkflowViewModel {
     } catch (error) {
       if (token != _attemptToken) return;
       _fail(
-        FoxyTexts.msg.sync.iconExtractWorkflow.failedToLoadClientConfiguration(
+        FoxyTexts.msg.sync.iconExtractWorkflow.clientSettingsLoadFailed(
           FoxyExceptions.describe(error),
         ),
       );

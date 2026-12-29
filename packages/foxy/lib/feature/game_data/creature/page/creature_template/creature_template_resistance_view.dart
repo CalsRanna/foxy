@@ -128,7 +128,7 @@ class _CreatureTemplateResistanceViewState
         rows: items,
         columns: [
           FoxyTableColumn.flex(
-            label: context.t.modules.creatureTemplate.columns.typeOfResistance,
+            label: context.t.modules.creatureTemplate.columns.school,
             cell: (_, resistance) => Text(
               context.t.resolveOr(
                 CreatureEnums.resistanceSchoolOptions[resistance.school],

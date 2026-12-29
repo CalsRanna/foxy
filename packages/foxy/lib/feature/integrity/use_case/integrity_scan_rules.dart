@@ -197,7 +197,7 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleCreatureConfigBrokenReasonBuilder(
+            .missingCreatureConfigTarget(
               label: label,
               sourceColumn: edge.sourceColumn,
               value: '$value',
@@ -217,8 +217,8 @@ final class IntegrityScanRules {
             ? _requirementKeys
             : const [],
         canLocateSql: _entranceParentSql(edge),
-        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleEntranceReferenceBrokenReasonBuilder(
+        reasonBuilder: (value, _) =>
+            FoxyTexts.msg.integrity.integrityScanRules.missingEntranceReference(
               fieldLabel: edge.fieldLabel,
               value: '$value',
               targetTable: edge.targetTable,
@@ -252,8 +252,9 @@ final class IntegrityScanRules {
         final entry = row[entryCol.toLowerCase()];
         await _results.addIssue(
           table: 'item_template',
-          reason: FoxyTexts.msg.integrity.integrityScanRules
-              .ruleItemNotSyncedDbcReason(dbcFile),
+          reason: FoxyTexts.msg.integrity.integrityScanRules.itemNotSyncedDbc(
+            dbcFile,
+          ),
           keyValues: {entryCol: entry},
           recordKey: '$entry',
         );
@@ -322,10 +323,7 @@ final class IntegrityScanRules {
           await _results.addIssue(
             table: table,
             reason: FoxyTexts.msg.integrity.integrityScanRules
-                .ruleLootGroupChanceExceededReason(
-                  group: '$group',
-                  formatted: formatted,
-                ),
+                .lootGroupChanceExceeded(group: '$group', formatted: formatted),
             keyValues: _results.keyValues(effectiveKeyCols, row),
             recordKey: _results.formatRecordKey([entryCol, groupCol], row),
           );
@@ -356,10 +354,7 @@ final class IntegrityScanRules {
         edge,
         displayColumns: const ['Entry', 'Item'],
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleLootItemMissingReasonBuilder(
-              value: '$value',
-              targetTable: edge.targetTable,
-            ),
+            .missingLootItem(value: '$value', targetTable: edge.targetTable),
       );
     }
     return false;
@@ -385,11 +380,8 @@ final class IntegrityScanRules {
           requiredKey: true,
           displayColumns: columns,
           canLocateSql: _reachableParentSql(table, parentKey),
-          reasonBuilder: (value, row) => FoxyTexts
-              .msg
-              .integrity
-              .integrityScanRules
-              .rulePoolEventBrokenReasonBuilder(
+          reasonBuilder: (value, row) =>
+              FoxyTexts.msg.integrity.integrityScanRules.missingPoolReference(
                 parent: parent,
                 toLowerCase: '${row[parentKey.toLowerCase()]}',
                 fieldLabel: edge.fieldLabel,
@@ -401,11 +393,8 @@ final class IntegrityScanRules {
           edge,
           displayColumns: poolMember ? columns : const [],
           canLocateSql: poolMember ? 'FALSE' : null,
-          reasonBuilder: (value, _) => FoxyTexts
-              .msg
-              .integrity
-              .integrityScanRules
-              .rulePoolEventBrokenReasonBuilder2(
+          reasonBuilder: (value, _) =>
+              FoxyTexts.msg.integrity.integrityScanRules.missingPoolTarget(
                 fieldLabel: edge.fieldLabel,
                 sourceColumn: edge.sourceColumn,
                 value: '$value',
@@ -418,15 +407,15 @@ final class IntegrityScanRules {
       table: 'pool_pool',
       sourceColumn: 'mother_pool',
       targetColumn: 'pool_id',
-      reason: (node) => FoxyTexts.msg.integrity.integrityScanRules
-          .rulePoolEventBrokenReason('$node'),
+      reason: (node) =>
+          FoxyTexts.msg.integrity.integrityScanRules.poolCycle('$node'),
     );
     await _cycles.checkRelation(
       table: 'game_event_prerequisite',
       sourceColumn: 'eventEntry',
       targetColumn: 'prerequisite_event',
-      reason: (node) => FoxyTexts.msg.integrity.integrityScanRules
-          .rulePoolEventBrokenReason2('$node'),
+      reason: (node) =>
+          FoxyTexts.msg.integrity.integrityScanRules.eventCycle('$node'),
     );
     return false;
   }
@@ -443,7 +432,7 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleQuestRelationMissingReasonBuilder(
+            .missingQuestRelationTarget(
               noun: noun,
               value: '$value',
               targetTable: edge.targetTable,
@@ -459,7 +448,7 @@ final class IntegrityScanRules {
         edge,
         displayColumns: const ['Entry', 'Item', 'Reference'],
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleReferenceLootBrokenReasonBuilder(
+            .missingReferenceLootGroup(
               value: '$value',
               targetTable: edge.targetTable,
             ),
@@ -478,15 +467,14 @@ final class IntegrityScanRules {
         canLocateSql: addon ? 'FALSE' : null,
         reasonBuilder: (value, _) => addon
             ? FoxyTexts.msg.integrity.integrityScanRules
-                  .ruleSpawnReferenceBrokenReasonBuilder(
+                  .missingSpawnAddonTarget(
                     targetTableLabel: edge.targetTableMessage,
                     value: '$value',
                   )
-            : FoxyTexts.msg.integrity.integrityScanRules
-                  .quotedTemplatesDoesNotExist(
-                    sourceTableLabel: edge.sourceTableMessage,
-                    value: '$value',
-                  ),
+            : FoxyTexts.msg.integrity.integrityScanRules.missingTemplate(
+                sourceTableLabel: edge.sourceTableMessage,
+                value: '$value',
+              ),
       );
     }
 
@@ -495,8 +483,8 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         extraWhereSql: _reachableParentSql(edge.sourceTable, 'guid'),
-        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleSpawnReferenceBrokenReasonBuilder2(
+        reasonBuilder: (value, _) =>
+            FoxyTexts.msg.integrity.integrityScanRules.missingWaypointNode(
               value: '$value',
               targetTable: edge.targetTable,
             ),
@@ -509,7 +497,7 @@ final class IntegrityScanRules {
         requiredKey: true,
         canLocateSql: 'FALSE',
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleSpawnReferenceBrokenReasonBuilder3('$value'),
+            .missingMovementOverrideSpawn('$value'),
       );
     }
 
@@ -531,7 +519,7 @@ final class IntegrityScanRules {
             ? _reachableParentSql(table, 'memberGUID')
             : 'FALSE',
         reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleSpawnReferenceBrokenReasonBuilder4(
+            .missingFormationLeaderSpawn(
               leader: leader
                   ? FoxyTexts.msg.integrity.scan.leader
                   : FoxyTexts.msg.integrity.scan.member,
@@ -545,8 +533,8 @@ final class IntegrityScanRules {
         edge,
         // The reason identifies the source type; keep both id and link visible.
         displayColumns: const ['entryorguid', 'id', 'link'],
-        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleSpawnReferenceBrokenReasonBuilder5(
+        reasonBuilder: (value, _) =>
+            FoxyTexts.msg.integrity.integrityScanRules.missingSmartScriptSpawn(
               targetTableLabel: edge.targetTableMessage,
               abs: '${IntegrityScanReader.asInt(value)!.abs()}',
             ),
@@ -561,15 +549,13 @@ final class IntegrityScanRules {
         edge,
         displayColumns: const ['entry', 'item'],
         reasonBuilder: (value, _) => edge.targetTable == 'npc_vendor'
-            ? FoxyTexts.msg.integrity.integrityScanRules
-                  .ruleVendorItemMissingReasonBuilder(
-                    '${IntegrityScanReader.asInt(value)!.abs()}',
-                  )
-            : FoxyTexts.msg.integrity.integrityScanRules
-                  .ruleVendorItemMissingReasonBuilder2(
-                    value: '$value',
-                    targetTable: edge.targetTable,
-                  ),
+            ? FoxyTexts.msg.integrity.integrityScanRules.missingVendorItemList(
+                '${IntegrityScanReader.asInt(value)!.abs()}',
+              )
+            : FoxyTexts.msg.integrity.integrityScanRules.missingVendorItem(
+                value: '$value',
+                targetTable: edge.targetTable,
+              ),
       );
     }
     return false;
@@ -592,8 +578,8 @@ final class IntegrityScanRules {
         displayColumns: edge.sourceTable == 'dungeon_access_requirements'
             ? _requirementKeys
             : const [],
-        reasonBuilder: (value, _) => FoxyTexts.msg.integrity.integrityScanRules
-            .ruleWorldDbcReferenceMissingReasonBuilder(
+        reasonBuilder: (value, _) =>
+            FoxyTexts.msg.integrity.integrityScanRules.missingWorldDbcReference(
               fieldLabel: edge.fieldLabel,
               value: '$value',
               targetFile: targetFile,

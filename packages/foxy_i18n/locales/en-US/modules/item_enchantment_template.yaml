@@ -7,6 +7,6 @@ columns:
 fields:
   chance: "Chance (%)"
   ench: "Random prop."
-  "ench2": "Random suffix"
-  "ench3": "Affix ID"
+  randomSuffix: "Random suffix"
+  affixId: "Affix ID"
   entry: "Enchant group"

@@ -195,22 +195,22 @@ class QuestLocalePickerDelegates {
 
   late final _questTemplateObjectiveText1 = _questTemplateField(
     'objectiveText1',
-    FoxyMsg.metadataQuestPickerValue1,
+    FoxyMsg.metadataQuestPickerObjectiveText1,
   );
 
   late final _questTemplateObjectiveText2 = _questTemplateField(
     'objectiveText2',
-    FoxyMsg.metadataQuestPickerValue2,
+    FoxyMsg.metadataQuestPickerObjectiveText2,
   );
 
   late final _questTemplateObjectiveText3 = _questTemplateField(
     'objectiveText3',
-    FoxyMsg.metadataQuestPickerValue3,
+    FoxyMsg.metadataQuestPickerObjectiveText3,
   );
 
   late final _questTemplateObjectiveText4 = _questTemplateField(
     'objectiveText4',
-    FoxyMsg.metadataQuestPickerValue4,
+    FoxyMsg.metadataQuestPickerObjectiveText4,
   );
 
   late final _questTemplateTitle = _questTemplateField(

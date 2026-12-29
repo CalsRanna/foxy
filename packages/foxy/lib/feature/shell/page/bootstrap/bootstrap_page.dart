@@ -219,7 +219,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
       if (!mounted) return;
       DialogUtil.instance.errorMessage(
         viewModel.errorMessage.value ??
-            FoxyTexts.msg.shell.bootstrap.loadingConnectionConfigurationFailed,
+            FoxyTexts.msg.shell.bootstrap.loadConnectionSettingsFailed,
       );
     }
   }

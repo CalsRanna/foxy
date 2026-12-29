@@ -34,4 +34,4 @@ rQuoteFallingTemplate: "(R) 引用掉落模板 #{reference}"
 titles:
   environmentAndSound: "环境与音效"
   liquidType: "液体类型"
-  localizationOfAreaNames: "区域名称本地化"
+  areaNameTranslations: "区域名称本地化"

@@ -34,5 +34,5 @@ fields:
 titles:
   fatherCamping: "父阵营联动"
   initialRevealConfiguration: "初始声望配置"
-  localizationOfCamps: "阵营描述本地化"
+  factionDescriptionTranslations: "阵营描述本地化"
   localizeCampNames: "阵营名称本地化"

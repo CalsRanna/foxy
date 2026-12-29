@@ -1,5 +1,5 @@
 columns:
-  costOfCopper: "铜币花费"
+  copperCost: "铜币花费"
   learningRequirements: "学习要求"
   levelRequirements: "等级要求"
   skillId: "技能ID"
@@ -26,4 +26,4 @@ requirements: "需求条件"
 titles:
   editorialTrainerSkills: "编辑训练师技能"
   newTrainerSkills: "新增训练师技能"
-  typeOfTrainee: "训练师类型"
+  trainerType: "训练师类型"

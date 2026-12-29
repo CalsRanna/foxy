@@ -135,7 +135,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.errorMessage(
-        FoxyTexts.msg.shell.dashboard.failedToLoadDashboardData(
+        FoxyTexts.msg.shell.dashboard.dashboardDataLoadFailed(
           FoxyExceptions.describe(error),
         ),
       );

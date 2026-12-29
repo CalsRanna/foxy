@@ -11,8 +11,8 @@ columns:
   type: "类型"
 disabledTabTooltips: "请先在「基本信息」中配置掉落模板（Data1）"
 fields:
-  "entry2": "@common.fields.entry"
-  "item2": "物品 ID"
+  templateEntry: "@common.fields.entry"
+  lootItemId: "物品 ID"
   "unk1": "未知字段"
   castBarCaption: "读条显示文本"
   chance: "掉落几率(%)"
@@ -41,7 +41,7 @@ fields:
   type: "类型"
   verifiedBuild: "验证版本"
 "no": "否"
-onlyTreasureBoxAndFishPoint: "仅宝箱和鱼点类型支持对象掉落"
+onlyChestsAndFishingHoles: "仅宝箱和鱼点类型支持对象掉落"
 quoteDropTemplate: "引用掉落模板 #{reference}"
 titles:
   addDrop: "新增掉落"

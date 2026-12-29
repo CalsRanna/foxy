@@ -187,7 +187,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.questTemplate.titles.editDeliveryToNpc,
+        title: context.t.modules.questTemplate.titles.editQuestEnderNpc,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

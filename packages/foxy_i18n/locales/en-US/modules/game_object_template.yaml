@@ -11,7 +11,7 @@ columns:
   type: "Type"
 disabledTabTooltips: "Set the loot template (Data1) under Basic info first."
 fields:
-  "item2": "Item ID"
+  lootItemId: "Item ID"
   "unk1": "Unknown"
   castBarCaption: "Cast bar text"
   chance: "Chance (%)"
@@ -39,7 +39,7 @@ fields:
   type: "Type"
   verifiedBuild: "Build"
 "no": "No"
-onlyTreasureBoxAndFishPoint: "Only chests and fishing holes support game object loot."
+onlyChestsAndFishingHoles: "Only chests and fishing holes support game object loot."
 quoteDropTemplate: "Reference loot template #{reference}"
 titles:
   addDrop: "Add loot"

@@ -90,7 +90,7 @@ class _SkinningLootTemplateViewState extends State<SkinningLootTemplateView>
                 return FoxyFormItem(
                   label: hasReference
                       ? context.t.modules.creatureTemplate.fields.item
-                      : context.t.modules.creatureTemplate.fields.item2,
+                      : context.t.modules.creatureTemplate.fields.lootItemId,
                   child: hasReference
                       ? FoxyNumberInput<int>(
                           controller: viewModel.itemController,

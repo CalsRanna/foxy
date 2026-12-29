@@ -31,7 +31,8 @@ class PoolTemplateView extends StatelessWidget {
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: context.t.modules.poolTemplate.fields.entry2,
+                      label:
+                          context.t.modules.poolTemplate.fields.templateEntry,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.entryController,
                         placeholder: 'entry',

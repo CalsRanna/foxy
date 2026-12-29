@@ -1,9 +1,9 @@
 columns:
-  appliedCamps: "适用阵营"
+  faction: "适用阵营"
   comment: "备注"
   condition: "条件类型"
   conditionDifficultyId: "难度"
-  justCheckTheCaptain: "仅检查队长"
+  leaderOnly: "仅检查队长"
   map: "地图"
   maxLevel: "最高等级"
   minLevel: "最低等级"

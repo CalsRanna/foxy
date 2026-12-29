@@ -258,7 +258,7 @@ class SpellReagentSectionView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.shapeshiftMask1Controller,
         flags: SpellFlags.spellClassMaskBits,
-        title: context.t.modules.spell.titles.deformationMask32BitHigh,
+        title: context.t.modules.spell.titles.formMaskUpperBits,
         placeholder: 'ShapeshiftMask1',
       ),
     );
@@ -276,7 +276,7 @@ class SpellReagentSectionView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.shapeshiftExclude1Controller,
         flags: SpellFlags.spellClassMaskBits,
-        title: context.t.modules.spell.titles.deformationExcludes32Bits,
+        title: context.t.modules.spell.titles.excludedFormsUpperBits,
         placeholder: 'ShapeshiftExclude1',
       ),
     );
@@ -401,7 +401,7 @@ class SpellReagentSectionView extends StatelessWidget {
       spacing: FoxyTheme.spacingLg,
       children: [
         FoxyFormSection(
-          title: context.t.modules.spell.titles.totemsAndMaterials,
+          title: context.t.modules.spell.titles.totemsAndReagents,
           children: [...totemRows, ...reagentRows],
         ),
         FoxyFormSection(

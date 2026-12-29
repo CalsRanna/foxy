@@ -30,7 +30,7 @@ abstract final class GossipMenuOptionFieldSemantics {
               ),
             ),
             GossipActionTarget.vendorList => const ColumnSemantics.reference(
-              label: FoxyMsg.metadataCreaturePickerListOfCommodities,
+              label: FoxyMsg.metadataCreaturePickerVendorList,
               reference: ColumnReference(table: 'npc_vendor', column: 'entry'),
             ),
             GossipActionTarget.parameter => const ColumnSemantics.number(

@@ -9,4 +9,4 @@ fields:
   name: "Internal name"
 titles:
   auxiliaryEffect: "Enchantment effects"
-  localizationOfRandomAttributeNames: "Random property name translations"
+  randomPropertyNameTranslations: "Random property name translations"

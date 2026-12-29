@@ -96,8 +96,7 @@ class ItemEntityPickerDelegates {
   late final _currencyCategory =
       FoxyEntityPickerDelegate<BriefCurrencyCategoryEntity>(
         title: FoxyMsg.metadataCurrencyTypeCategoryId,
-        errorLabel:
-            FoxyMsg.metadataItemPickerCouldNotSearchCurrencyClassification,
+        errorLabel: FoxyMsg.metadataItemPickerCurrencyCategoriesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerCategoryId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerCategoryName),
@@ -140,10 +139,10 @@ class ItemEntityPickerDelegates {
 
   late final _gemProperty = FoxyEntityPickerDelegate<BriefGemPropertyEntity>(
     title: FoxyMsg.metadataMenuGemPropertyTitle,
-    errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchGemProperties,
+    errorLabel: FoxyMsg.metadataItemPickerGemPropertiesSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID')),
-      FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerAuxiliaryName),
+      FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerEnchantmentName),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -179,9 +178,9 @@ class ItemEntityPickerDelegates {
   late final _glyphProperty =
       FoxyEntityPickerDelegate<BriefGlyphPropertyEntity>(
         title: FoxyMsg.metadataMenuGlyphPropertyTitle,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchGlyphProperties,
+        errorLabel: FoxyMsg.metadataItemPickerGlyphPropertiesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerSculptureId),
+          FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerGlyphId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerMagicName),
         ],
         columns: [
@@ -236,8 +235,8 @@ class ItemEntityPickerDelegates {
 
   late final _handEquippableDbcItem =
       FoxyEntityPickerDelegate<BriefDbcItemEntity>(
-        title: FoxyMsg.metadataItemPickerPossession,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchPossession,
+        title: FoxyMsg.metadataItemPickerEquippableItem,
+        errorLabel: FoxyMsg.metadataItemPickerEquippableItemsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerItemId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),
@@ -290,8 +289,8 @@ class ItemEntityPickerDelegates {
 
   late final _itemDisplayInfo =
       FoxyEntityPickerDelegate<BriefItemDisplayInfoEntity>(
-        title: FoxyMsg.metadataItemPickerShowInformationForItems,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchValue,
+        title: FoxyMsg.metadataItemPickerItemDisplayInfo,
+        errorLabel: FoxyMsg.metadataItemPickerDisplayInfoSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerShowInfoid),
           FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerModelName),
@@ -332,7 +331,7 @@ class ItemEntityPickerDelegates {
   late final _itemExtendedCost =
       FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>(
         title: FoxyMsg.metadataMenuItemExtendedCostTitle,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchExtendedCost,
+        errorLabel: FoxyMsg.metadataItemPickerExtendedCostsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
         ],
@@ -348,7 +347,7 @@ class ItemEntityPickerDelegates {
             text: (BriefItemExtendedCostEntity t) => t.honorPoints.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataItemPickerNumberOfArenas,
+            header: FoxyMsg.metadataItemPickerArenaPoints,
             width: 120,
             text: (BriefItemExtendedCostEntity t) => t.arenaPoints.toString(),
           ),
@@ -381,8 +380,7 @@ class ItemEntityPickerDelegates {
   late final _itemLimitCategory =
       FoxyEntityPickerDelegate<BriefItemLimitCategoryEntity>(
         title: FoxyMsg.metadataItemTemplateItemLimitCategory,
-        errorLabel:
-            FoxyMsg.metadataItemPickerCouldNotSearchItemsRestrictedCategory,
+        errorLabel: FoxyMsg.metadataItemPickerItemLimitCategoriesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID')),
           FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
@@ -426,7 +424,7 @@ class ItemEntityPickerDelegates {
   late final _itemPurchaseGroup =
       FoxyEntityPickerDelegate<BriefItemPurchaseGroupEntity>(
         title: FoxyMsg.metadataItemExtendedCostItemPurchaseGroup,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchItemsPurchaseGroup,
+        errorLabel: FoxyMsg.metadataItemPickerItemPurchaseGroupsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
           FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
@@ -465,7 +463,7 @@ class ItemEntityPickerDelegates {
   late final _itemRandomProperties =
       FoxyEntityPickerDelegate<BriefItemRandomPropertiesEntity>(
         title: FoxyMsg.metadataMenuItemRandomPropertiesTitle,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchRandomProperty,
+        errorLabel: FoxyMsg.metadataItemPickerRandomPropertiesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
             FoxyMsg.metadataItemPickerPropertiesId,
@@ -507,7 +505,7 @@ class ItemEntityPickerDelegates {
   late final _itemRandomSuffix =
       FoxyEntityPickerDelegate<BriefItemRandomSuffixEntity>(
         title: FoxyMsg.metadataMenuItemRandomSuffixTitle,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchRandomSuffix,
+        errorLabel: FoxyMsg.metadataItemPickerRandomSuffixesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerSuffixId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerSuffixName),
@@ -543,10 +541,10 @@ class ItemEntityPickerDelegates {
       );
 
   late final _itemSet = FoxyEntityPickerDelegate<BriefItemSetEntity>(
-    title: FoxyMsg.metadataItemPickerPackageOfArticles,
-    errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchPackageOfArticles,
+    title: FoxyMsg.metadataItemPickerItemSet,
+    errorLabel: FoxyMsg.metadataItemPickerItemSetsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerPackageId),
+      FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerItemSetId),
       FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
     ],
     columns: [
@@ -619,7 +617,7 @@ class ItemEntityPickerDelegates {
 
   late final _itemVisuals = FoxyEntityPickerDelegate<BriefItemVisualsEntity>(
     title: FoxyMsg.metadataItemPickerObjectVisualization,
-    errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchObjectVisualization,
+    errorLabel: FoxyMsg.metadataItemPickerItemVisualsSearchFailed,
     filters: const [FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID'))],
     columns: [
       FoxyEntityPickerColumn(
@@ -628,23 +626,23 @@ class ItemEntityPickerDelegates {
         text: (BriefItemVisualsEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerSlots0,
+        header: FoxyMsg.metadataItemPickerSlot0,
         text: (BriefItemVisualsEntity row) => row.slot0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerSlots1,
+        header: FoxyMsg.metadataItemPickerSlot1,
         text: (BriefItemVisualsEntity row) => row.slot1.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerSlots2,
+        header: FoxyMsg.metadataItemPickerSlot2,
         text: (BriefItemVisualsEntity row) => row.slot2.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerSlots3,
+        header: FoxyMsg.metadataItemPickerSlot3,
         text: (BriefItemVisualsEntity row) => row.slot3.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerSlots4,
+        header: FoxyMsg.metadataItemPickerSlot4,
         text: (BriefItemVisualsEntity row) => row.slot4.toString(),
       ),
     ],
@@ -672,7 +670,7 @@ class ItemEntityPickerDelegates {
   late final _scalingStatDistribution =
       FoxyEntityPickerDelegate<BriefScalingStatDistributionEntity>(
         title: FoxyMsg.metadataMenuScalingStatDistributionTitle,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchValue2,
+        errorLabel: FoxyMsg.metadataItemPickerStatScalingSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
         ],
@@ -704,7 +702,7 @@ class ItemEntityPickerDelegates {
   late final _totemCategory =
       FoxyEntityPickerDelegate<BriefTotemCategoryEntity>(
         title: FoxyMsg.metadataItemTemplateTotemCategory,
-        errorLabel: FoxyMsg.metadataItemPickerCouldNotSearchTotemCategory,
+        errorLabel: FoxyMsg.metadataItemPickerTotemCategoriesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID')),
           FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
@@ -763,7 +761,7 @@ class ItemEntityPickerDelegates {
         text: (BriefItemEnchantmentTemplateEntity row) => row.entry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerItSEffective,
+        header: FoxyMsg.metadataItemPickerActiveEnchantments,
         text: (BriefItemEnchantmentTemplateEntity row) =>
             row.itemCount.toString(),
       ),

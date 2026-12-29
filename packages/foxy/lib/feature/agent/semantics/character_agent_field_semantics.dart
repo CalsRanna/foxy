@@ -15,15 +15,15 @@ abstract final class CharacterAgentFieldSemantics {
         ),
       ),
       'bag': ColumnSemantics.reference(
-        label: FoxyMsg
-            .metadataCharacterAgentFieldSemanticsExamplesOfContainerArticles0Means,
+        label:
+            FoxyMsg.metadataCharacterAgentFieldSemanticsContainerItemInstance,
         reference: ColumnReference(
           table: '$database.item_instance',
           column: 'guid',
         ),
       ),
       'item': ColumnSemantics.reference(
-        label: FoxyMsg.metadataCharacterAgentFieldSemanticsExamplesOfArticles,
+        label: FoxyMsg.metadataCharacterAgentFieldSemanticsItemInstance,
         reference: ColumnReference(
           table: '$database.item_instance',
           column: 'guid',
@@ -36,7 +36,7 @@ abstract final class CharacterAgentFieldSemantics {
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'owner_guid': ColumnSemantics.reference(
-        label: FoxyMsg.metadataCharacterAgentFieldSemanticsOwnerOfGoods,
+        label: FoxyMsg.metadataCharacterAgentFieldSemanticsItemOwner,
         reference: ColumnReference(
           table: '$database.characters',
           column: 'guid',

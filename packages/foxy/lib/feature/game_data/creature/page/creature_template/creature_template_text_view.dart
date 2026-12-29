@@ -81,7 +81,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
               ),
             ),
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.groupId2,
+              label: context.t.modules.creatureTemplate.fields.textGroupId,
               child: FoxyNumberInput<int>(
                 controller: viewModel.groupIdController,
                 placeholder: 'GroupID',
@@ -117,7 +117,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
               ),
             ),
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.probability2,
+              label: context.t.modules.creatureTemplate.fields.textProbability,
               child: FoxyNumberInput<double>(
                 controller: viewModel.probabilityController,
                 placeholder: 'Probability',
@@ -127,7 +127,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         ),
         FoxyDialog.sectionTitle(
           context,
-          context.t.modules.creatureTemplate.textAndPerformance,
+          context.t.modules.creatureTemplate.textAndPresentation,
         ),
         FoxyFormRow.dialog(
           children: [
@@ -331,7 +331,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.creatureTemplate.titles.addBiologicalLines,
+        title: context.t.modules.creatureTemplate.titles.addCreatureText,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -347,7 +347,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.creatureTemplate.titles.editBiologicalLines,
+        title: context.t.modules.creatureTemplate.titles.editCreatureText,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -57,7 +57,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPrefUnderwater;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataReferencePickerEnvironmentalSound,
+    FoxyMsg.metadataReferencePickerAmbientSound,
     table: 'foxy.dbc_sound_ambience',
     column: 'ID',
   )

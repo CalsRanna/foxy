@@ -45,8 +45,8 @@ fields:
 newSkills: "新增技能"
 titles:
   addAction: "新增动作"
-  addCustomMagic: "新增自定义法术"
+  addCustomSpell: "新增自定义法术"
   addStartItem: "新增起始物品"
   editActions: "编辑动作"
-  editCustomMagic: "编辑自定义法术"
+  editCustomSpell: "编辑自定义法术"
   editStartItem: "编辑起始物品"

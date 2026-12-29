@@ -37,7 +37,7 @@ class AreaTableView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: id,
             controller: viewModel.nameController,
-            title: context.t.modules.areaTable.titles.localizationOfAreaNames,
+            title: context.t.modules.areaTable.titles.areaNameTranslations,
             placeholder: 'AreaName_lang_zhCN',
             delegate: WorldLocalePickerDelegates.dbcAreaTableAreaName,
             onSaved: viewModel.applyAreaNameLocales,

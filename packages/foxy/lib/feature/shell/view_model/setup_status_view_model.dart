@@ -123,7 +123,7 @@ class SetupStatusViewModel {
     final mpq = _findMpqDir(path.trim());
     if (mpq == null) {
       clientDirError.value =
-          FoxyMsg.metadataSetupStatusViewModelNoMpqArchiveFoundInClient;
+          FoxyMsg.metadataSetupStatusViewModelMpqArchiveNotFound;
       return false;
     }
     await _configUtil.update({
@@ -152,7 +152,7 @@ class SetupStatusViewModel {
     final dbc = await _findDbcDir(path.trim());
     if (dbc == null) {
       serverDirError.value =
-          FoxyMsg.metadataSetupStatusViewModelNoDbcFilesEGData;
+          FoxyMsg.metadataSetupStatusViewModelDbcFilesNotFound;
       return false;
     }
     await _configUtil.update({
@@ -187,11 +187,11 @@ class SetupStatusViewModel {
   ) async {
     final trimmed = path.trim();
     if (trimmed.isEmpty) {
-      errorSignal.value = FoxyTexts.msg.shell.setupStatus.pleaseChoose(label);
+      errorSignal.value = FoxyTexts.msg.shell.setupStatus.fieldRequired(label);
       return false;
     }
     if (!await Directory(trimmed).exists()) {
-      errorSignal.value = FoxyTexts.msg.shell.setupStatus.directoryDoesNotExist(
+      errorSignal.value = FoxyTexts.msg.shell.setupStatus.directoryNotFound(
         trimmed,
       );
       return false;

@@ -633,7 +633,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           children: rewardItemRows,
         ),
         FoxyFormSection(
-          title: context.t.modules.questTemplate.titles.incentivesForPrestige,
+          title: context.t.modules.questTemplate.titles.reputationRewards,
           children: rewardFactionRows,
         ),
         FoxyFormSection(
@@ -641,7 +641,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           children: textRows,
         ),
         FoxyFormSection(
-          title: context.t.modules.questTemplate.titles.positionsAndOther,
+          title: context.t.modules.questTemplate.titles.locationAndOther,
           children: miscRows,
         ),
       ],

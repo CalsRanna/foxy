@@ -40,7 +40,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: context.t.modules.questTemplate.fields.id3,
+            label: context.t.modules.questTemplate.fields.itemEntry,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',
@@ -162,12 +162,8 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
                 children: basicRows,
               ),
               FoxyFormSection(
-                title: context
-                    .t
-                    .modules
-                    .questTemplate
-                    .titles
-                    .emoticonsAndRewardText,
+                title:
+                    context.t.modules.questTemplate.titles.emotesAndRewardText,
                 children: emoteRows,
               ),
             ],

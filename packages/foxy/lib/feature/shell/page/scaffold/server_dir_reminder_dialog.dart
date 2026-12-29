@@ -22,11 +22,8 @@ class ServerDirReminderDialog extends StatelessWidget {
     return FoxyDialog(
       size: DialogSize.medium,
       title: context.t.shell.serverDirReminderDialog.serverDirectoryMissing,
-      description: context
-          .t
-          .shell
-          .serverDirReminderDialog
-          .goToTheSettingsGameEnvironment,
+      description:
+          context.t.shell.serverDirReminderDialog.configureServerDirectoryHint,
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
@@ -44,11 +41,7 @@ class ServerDirReminderDialog extends StatelessWidget {
       ],
       child: SelectionArea(
         child: FoxyDialog.body(
-          context
-              .t
-              .shell
-              .serverDirReminderDialog
-              .theServerDbcDirectoryConfigurationHas,
+          context.t.shell.serverDirReminderDialog.serverDbcDirectoryMissing,
         ),
       ),
     );

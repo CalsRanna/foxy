@@ -10,8 +10,7 @@ abstract final class SpellGroupFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataSpellGroupFieldSemanticsPositiveMembersOfTheMagicArts,
+        label: FoxyMsg.metadataSpellGroupFieldSemanticsPositiveSpellId,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataMenuSpellTitle,
@@ -19,11 +18,10 @@ abstract final class SpellGroupFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label:
-            FoxyMsg.metadataSpellGroupFieldSemanticsNegativeEmbeddedSubgroups,
+        label: FoxyMsg.metadataSpellGroupFieldSemanticsNegativeNestedGroupId,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataSpellGroupFieldSemanticsSubTechnologyGroup,
+          label: FoxyMsg.metadataSpellGroupFieldSemanticsNestedSpellGroup,
           reference: ColumnReference(table: 'spell_group', column: 'id'),
         ),
       ),

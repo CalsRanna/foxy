@@ -11,7 +11,7 @@ fields:
   entry: "Mail ID"
   groupId: "Group ID"
   item: "Ref. row ID"
-  "item2": "Loot item"
+  lootItemId: "Loot item"
   lootMode: "Loot mode"
   maxCount: "Max count"
   minCount: "Min count"

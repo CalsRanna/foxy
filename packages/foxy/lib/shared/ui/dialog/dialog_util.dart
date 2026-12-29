@@ -178,7 +178,7 @@ class DialogUtil {
         action: context.t.common.copy,
         confirmation: confirm(
           title: context.t.common.confirmCopy,
-          description: context.t.shared.dialogUtil.copyThisRecord,
+          description: context.t.shared.dialogUtil.confirmCopyRecord,
           confirmText: context.t.common.copy,
         ),
       );
@@ -370,9 +370,9 @@ class DialogUtil {
       if (label == null || label.isEmpty) return builder(null);
       final terms = texts.shared.dialogUtil;
       return builder(
-        label.toLowerCase().endsWith(terms.picker.toLowerCase())
+        label.toLowerCase().endsWith(terms.pickerTitle.toLowerCase())
             ? label
-            : terms.picker2(label),
+            : terms.pickerTitleWithLabel(label),
       );
     }
 

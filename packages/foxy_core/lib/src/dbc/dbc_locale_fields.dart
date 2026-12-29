@@ -54,7 +54,7 @@ class DbcLocaleFields {
   static final charTitlesName1 = DbcLocaleFieldDefinition(
     tableName: 'dbc_char_titles',
     columnPrefix: 'Name1_lang',
-    label: FoxyMsg.metadataDbcLocaleFieldsCharTitlesName1,
+    label: FoxyMsg.metadataDbcLocaleFieldsFemaleTitle,
   );
   // --- currency_category ---
   static final currencyCategoryName = DbcLocaleFieldDefinition(
@@ -67,7 +67,7 @@ class DbcLocaleFields {
   static final factionName = DbcLocaleFieldDefinition(
     tableName: 'dbc_faction',
     columnPrefix: 'Name_lang',
-    label: FoxyMsg.metadataWorldPickerGroupName,
+    label: FoxyMsg.metadataWorldPickerFactionName,
   );
 
   static final factionDescription = DbcLocaleFieldDefinition(
@@ -207,7 +207,7 @@ class DbcLocaleFields {
   static final spellItemEnchantmentName = DbcLocaleFieldDefinition(
     tableName: 'dbc_spell_item_enchantment',
     columnPrefix: 'Name_lang',
-    label: FoxyMsg.metadataItemPickerAuxiliaryName,
+    label: FoxyMsg.metadataItemPickerEnchantmentName,
   );
 
   // --- spell_range ---

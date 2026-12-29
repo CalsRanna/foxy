@@ -26,7 +26,7 @@ currencyType:
 dbcFactionTemplate:
   nameLangZhCN: "Faction name (Name_lang_zhCN)"
 disable:
-  "commentParams0Params1": "Comment or parameter (comment / params_0 / params_1)"
+  commentOrParams: "Comment or parameter (comment / params_0 / params_1)"
   sourcetype: "Source type (sourceType)"
 dungeonAccessTemplate:
   id: "ID (id)"
@@ -46,7 +46,7 @@ glyphProperty:
   spellid: "Spell name (SpellID)"
 gossipMenu:
   menuid: "ID (MenuID)"
-  "text00Text01": "Text (text0_0 / text0_1)"
+  text: "Text (text0_0 / text0_1)"
 gossipMenuOption:
   actionmenuid: "Target menu ID (ActionMenuID)"
   menuid: "Menu ID (MenuID)"
@@ -56,7 +56,7 @@ holiday:
 instanceTemplate:
   script: "Script (script)"
 itemDisplayInfo:
-  "modelname0Inventoryicon0": "Model or icon (ModelName0 / InventoryIcon0)"
+  modelOrIcon: "Model or icon (ModelName0 / InventoryIcon0)"
 itemEnchantmentTemplate:
   ench: "Enchantment ID or name (ench)"
 itemExtendedCost:
@@ -94,7 +94,7 @@ spellGroup:
   description: "Description (description)"
   groupId: "Group ID (group_id)"
 talent:
-  "spellrank08": "Spell ID or name (SpellRank0..8)"
+  spellRank: "Spell ID or name (SpellRank0..8)"
 trainer:
   greeting: "Greeting"
   id: "ID (Id)"

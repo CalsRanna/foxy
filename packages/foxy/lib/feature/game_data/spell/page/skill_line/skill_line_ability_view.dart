@@ -324,7 +324,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.skillLine.titles.addAssociationTrick,
+        title: context.t.modules.skillLine.titles.addLinkedSpell,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

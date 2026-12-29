@@ -121,7 +121,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: context.t.modules.poolTemplate.columns.iLlCleanUpThePool,
+            label: context.t.modules.poolTemplate.columns.subpool,
             width: 120,
             cell: (_, item) => Text(item.poolId.toString()),
           ),
@@ -208,7 +208,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.poolTemplate.titles.addASubPoolMember,
+        title: context.t.modules.poolTemplate.titles.addSubpoolMember,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -224,7 +224,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.poolTemplate.titles.memberOfTheEditorSKoizumi,
+        title: context.t.modules.poolTemplate.titles.editSubpoolMember,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

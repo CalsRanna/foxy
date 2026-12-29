@@ -220,7 +220,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.spell.titles.addAssociationTrick,
+        title: context.t.modules.spell.titles.addLinkedSpell,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

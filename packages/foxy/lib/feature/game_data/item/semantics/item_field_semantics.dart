@@ -52,12 +52,12 @@ abstract final class ItemFieldSemantics {
           label: FoxyMsg.metadataItemFieldSemanticsMagicNumber,
           specialValues: {
             0: FoxyMsg.metadataTrainerFieldSemanticsNone,
-            -1: FoxyMsg.metadataItemFieldSemanticsSkipMagicSearch,
+            -1: FoxyMsg.metadataItemFieldSemanticsSkipSpellLookup,
           },
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataItemFieldSemanticsAccompaniment,
+        label: FoxyMsg.metadataItemFieldSemanticsAttachedSpell,
         when: [...active, ColumnSemanticCondition.greaterThan(id, 0)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataMenuSpellTitle,

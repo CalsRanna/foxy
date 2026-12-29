@@ -1,9 +1,9 @@
 columns:
   biologicalTemplateId: "生物模板 ID"
-  conditionsOfPurchaseId: "购买条件 ID"
+  extendedCostId: "购买条件 ID"
   inventoryCeiling: "库存上限"
   itemOrList: "物品或列表"
-  nameOfBusinessman: "商人名称"
+  vendorName: "商人名称"
   sortingCommodities: "商品排序"
 fields:
   entry: "生物模板 ID"
@@ -13,5 +13,5 @@ fields:
   maxcount: "库存上限"
   slot: "商品排序"
   verifiedBuild: "验证版本"
-openTheBioTemplateToWhich: "打开所属生物模板"
+openCreatureTemplate: "打开所属生物模板"
 unlimited: "无限"

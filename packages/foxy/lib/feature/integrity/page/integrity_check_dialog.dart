@@ -33,11 +33,7 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
         if (phase == _ScanDialogPhase.cancelled) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: context
-                .t
-                .integrity
-                .integrityCheckDialog
-                .medicalCheckUpsAreCancelled,
+            title: context.t.integrity.integrityCheckDialog.scanCancelledTitle,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
@@ -46,11 +42,7 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
             ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                context
-                    .t
-                    .integrity
-                    .integrityCheckDialog
-                    .theDataCheckHasBeenCancelled,
+                context.t.integrity.integrityCheckDialog.scanCancelledMessage,
               ),
             ),
           );
@@ -61,22 +53,14 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
             context,
             _vm.errorMessage.value != null
                 ? context.t.resolve(_vm.errorMessage.value!)
-                : context
-                      .t
-                      .integrity
-                      .integrityCheckDialog
-                      .dataMedicalExaminationFailed,
+                : context.t.integrity.integrityCheckDialog.scanFailedTitle,
           );
         }
 
         if (phase == _ScanDialogPhase.succeeded) {
           final report = _result.value;
           final summary = report == null
-              ? context
-                    .t
-                    .integrity
-                    .integrityCheckDialog
-                    .dataExaminationCompleted
+              ? context.t.integrity.integrityCheckDialog.scanFinishedTitle
               : _formatSummary(report);
           return FoxyDialog(
             size: DialogSize.medium,
@@ -95,7 +79,7 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
         final cancelling = _vm.cancelling.value;
         final ratio = progress?.ratio ?? 0.0;
         final label = cancelling
-            ? context.t.integrity.integrityCheckDialog.unscanning
+            ? context.t.integrity.integrityCheckDialog.cancellingScan
             : progress == null
             ? context.t.integrity.integrityCheckDialog.preparingScan
             : progress.skipped
@@ -106,24 +90,24 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
                 context.t.resolve(progress.currentRuleLabel),
               );
         final detail = progress == null
-            ? context.t.integrity.integrityCheckDialog
-                  .completed0Rule0ProblemsDetected('${_vm.totalRuleCount}')
-            : context.t.integrity.integrityCheckDialog
-                  .completedValueAWatchFoundIt(
-                    completedRules: '${progress.completedRules}',
-                    totalRules: '${progress.totalRules}',
-                    tablesScanned: '${progress.tablesScanned}',
-                    issuesFound: '${progress.issuesFound}',
-                    errorCount: '${progress.errorCount}',
-                    warningCount: '${progress.warningCount}',
-                  );
+            ? context.t.integrity.integrityCheckDialog.scanStartedSummary(
+                '${_vm.totalRuleCount}',
+              )
+            : context.t.integrity.integrityCheckDialog.scanProgressSummary(
+                completedRules: '${progress.completedRules}',
+                totalRules: '${progress.totalRules}',
+                tablesScanned: '${progress.tablesScanned}',
+                issuesFound: '${progress.issuesFound}',
+                errorCount: '${progress.errorCount}',
+                warningCount: '${progress.warningCount}',
+              );
 
         // Block Esc/back while a scan is in flight: closing mid-run would leave
         // the scan running in the background with no visible state. Cancel (the
         // only exit shown here) is in-dialog.
         return FoxyDialog(
           size: DialogSize.medium,
-          title: context.t.integrity.integrityCheckDialog.scanning2,
+          title: context.t.integrity.integrityCheckDialog.scanningTitle,
           dismissible: false,
           actions: [
             FoxyButton.outline(
@@ -158,16 +142,16 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
   String _formatSummary(IntegrityReport report) {
     final skipped = report.skippedDbcTables.length;
     final skippedText = skipped > 0
-        ? context.t.integrity.integrityCheckDialog.formatSummary('$skipped')
+        ? context.t.integrity.integrityCheckDialog.skippedDbcSuffix('$skipped')
         : '';
     if (!report.hasIssues) {
-      return context.t.integrity.integrityCheckDialog.formatSummary2(
+      return context.t.integrity.integrityCheckDialog.completedNoIssues(
         scannedTableCount: '${report.scannedTableCount}',
         scannedRuleCount: '${report.scannedRuleCount}',
         skippedText: skippedText,
       );
     }
-    return context.t.integrity.integrityCheckDialog.formatSummary3(
+    return context.t.integrity.integrityCheckDialog.completedWithIssues(
       scannedTableCount: '${report.scannedTableCount}',
       scannedRuleCount: '${report.scannedRuleCount}',
       skippedText: skippedText,

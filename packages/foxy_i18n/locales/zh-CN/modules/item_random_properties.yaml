@@ -11,4 +11,4 @@ fields:
   nameLangZhCN: "@common.fields.name"
 titles:
   auxiliaryEffect: "附魔效果"
-  localizationOfRandomAttributeNames: "随机属性名称本地化"
+  randomPropertyNameTranslations: "随机属性名称本地化"

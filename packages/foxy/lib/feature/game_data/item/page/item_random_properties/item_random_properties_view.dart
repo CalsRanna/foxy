@@ -65,7 +65,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
                         .modules
                         .itemRandomProperties
                         .titles
-                        .localizationOfRandomAttributeNames,
+                        .randomPropertyNameTranslations,
                     placeholder: 'Name_lang_zhCN',
                     delegate:
                         ItemLocalePickerDelegates.dbcItemRandomPropertiesName,

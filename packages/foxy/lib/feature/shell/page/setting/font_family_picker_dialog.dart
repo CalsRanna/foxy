@@ -16,7 +16,8 @@ class FontFamilyPickerDialog extends StatefulWidget {
   static const defaultOptionValue = '';
   static const defaultOptionLabel =
       FoxyMsg.metadataFontFamilyPickerDialogDefaultFont;
-  static const previewSample = FoxyMsg.metadataFontFamilyPickerDialogValue0123;
+  static const previewSample =
+      FoxyMsg.metadataFontFamilyPickerDialogPreviewSample;
 
   final String? initialValue;
   final List<SystemFont> fonts;
@@ -46,8 +47,9 @@ class FontFamilyPickerDialog extends StatefulWidget {
     if (match != null) return match.displayName;
     return loading
         ? family
-        : (texts ?? FoxyTexts.chinese).shell.fontFamilyPickerDialog
-              .notInstalled(family);
+        : (texts ?? FoxyTexts.chinese).shell.fontFamilyPickerDialog.installed(
+            family,
+          );
   }
 }
 
@@ -237,7 +239,9 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
       if (current != null && current.isNotEmpty && !hasCurrentInInstalled)
         _FontFamilyOption(
           value: current,
-          label: context.t.shell.fontFamilyPickerDialog.notInstalled2(current),
+          label: context.t.shell.fontFamilyPickerDialog.notInstalledCurrent(
+            current,
+          ),
         ),
       ...fonts.map(
         (font) => _FontFamilyOption(

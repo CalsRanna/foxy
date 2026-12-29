@@ -102,7 +102,7 @@ class ItemRandomSuffixView extends StatelessWidget {
 
   Widget _buildEnchantmentSection(BuildContext context) {
     return FoxyFormSection(
-      title: context.t.modules.itemRandomSuffix.titles.auxiliariesAndWeights,
+      title: context.t.modules.itemRandomSuffix.titles.enchantmentsAndWeights,
       children: [
         FoxyFormRow.detail(
           children: [

@@ -65,11 +65,7 @@ class SpellGroupStackRuleView extends StatelessWidget {
                       return const SizedBox.shrink();
                     }
                     return Text(
-                      context
-                          .t
-                          .modules
-                          .spellGroup
-                          .theActSTechnicalTeamCurrently,
+                      context.t.modules.spellGroup.noStackRuleConfigured,
                       style: TextStyle(
                         fontSize: FoxyTheme.fontSizeSmall,
                         color: FoxyTheme.colorsOf(context).mutedForeground,

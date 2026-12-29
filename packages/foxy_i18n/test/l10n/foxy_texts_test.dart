@@ -66,7 +66,7 @@ void main() {
         'Spell name (SpellID)',
       );
       expect(
-        texts.resolve(FoxyMsg.filtersTalentSpellrank08),
+        texts.resolve(FoxyMsg.filtersTalentSpellRank),
         'Spell ID or name (SpellRank0..8)',
       );
       expect(
@@ -78,7 +78,7 @@ void main() {
         'Entry or GUID (entryorguid)',
       );
       expect(texts.resolve(FoxyMsg.metadataCreatureQuestEnderQuest), 'Quest');
-      expect(texts.modules.condition.objective0, 'Target 0');
+      expect(texts.modules.condition.firstTarget, 'Target 0');
       expect(texts.tabs.fetchingNpc, 'Quest givers');
       expect(texts.tabs.deliveryNpc, 'Quest turn-ins');
     },
@@ -105,10 +105,10 @@ void main() {
     const long = '1234567890123';
     final pack = FoxyTexts.community('en', {
       'shell.yaml':
-          'directorySettingRow:\n  fields:\n    directoryPath: "$long"\n  selectOrEnterPath: "$long {title}"',
+          'directorySettingRow:\n  fields:\n    directoryPath: "$long"\n  pathInputHint: "$long {title}"',
       'modules/item_display_info.yaml':
           'fields:\n  subIcon: "$long"\ntitles:\n  iconsAndModels: "$long"',
-      'modules/condition.yaml': 'fields:\n  articlesReferences: "$long"',
+      'modules/condition.yaml': 'fields:\n  itemOrReference: "$long"',
       'modules/disable.yaml': 'fields:\n  fieldId: "$long"',
       'modules/smart_script.yaml': 'fields:\n  triggerProbability: "$long"',
       'assistant.yaml':
@@ -119,7 +119,7 @@ void main() {
       unorderedEquals([
         'shell.directorySettingRow.fields.directoryPath',
         'modules.itemDisplayInfo.fields.subIcon',
-        'modules.condition.fields.articlesReferences',
+        'modules.condition.fields.itemOrReference',
         'modules.disable.fields.fieldId',
         'modules.smartScript.fields.triggerProbability',
         'assistant.agentProviderDialog.fields.reasoningSummary',
@@ -131,10 +131,7 @@ void main() {
     );
     expect(pack.shell.directorySettingRow.fields.directoryPath, '目录路径');
     expect(pack.modules.itemDisplayInfo.titles.iconsAndModels, long);
-    expect(
-      pack.shell.directorySettingRow.selectOrEnterPath('Path'),
-      '$long Path',
-    );
+    expect(pack.shell.directorySettingRow.pathInputHint('Path'), '$long Path');
   });
 
   test('numbered fields validate placeholders and rendered width', () {

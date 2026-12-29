@@ -157,7 +157,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
       );
       if (!mounted) return;
       DialogUtil.instance.successMessage(
-        FoxyTexts.msg.activity.activityLogDetail.theChangeWasCancelled,
+        FoxyTexts.msg.activity.activityLogDetail.changeUndone,
       );
       Navigator.of(context).pop();
     } catch (error) {
@@ -320,7 +320,7 @@ class _EmptyDetailState extends StatelessWidget {
         spacing: FoxyTheme.spacingXs,
         children: [
           Text(
-            context.t.activity.activityLogDetail.noChangeAtThisTime,
+            context.t.activity.activityLogDetail.noChanges,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeBody,
               fontWeight: FoxyTheme.fontWeightMedium,
@@ -328,7 +328,7 @@ class _EmptyDetailState extends StatelessWidget {
             ),
           ),
           Text(
-            context.t.activity.activityLogDetail.thisDynamicDoesNotRecordThe,
+            context.t.activity.activityLogDetail.noFieldLevelDetails,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               color: colors.mutedForeground,
@@ -883,7 +883,8 @@ class _RowSection extends StatelessWidget {
   }) {
     final colors = FoxyTheme.colorsOf(context);
     final message = switch ((isInsert, isDelete)) {
-      (true, _) => context.t.activity.activityLogDetail.buildEmptyChangesBody,
+      (true, _) =>
+        context.t.activity.activityLogDetail.newRecordWithoutInitialValues,
       (_, true) => context.t.activity.activityLogDetail.deleted,
       _ => context.t.activity.activityLogDetail.discrepanciesNotAvailable,
     };

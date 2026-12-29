@@ -42,7 +42,7 @@ class LootEntityPickerDelegates {
   late final _creatureLoot =
       FoxyEntityPickerDelegate<BriefCreatureLootTemplateEntity>(
         title: FoxyMsg.metadataLootPickerKillLoot,
-        errorLabel: FoxyMsg.metadataLootPickerCouldNotSearchLootTemplates,
+        errorLabel: FoxyMsg.metadataLootPickerLootTemplatesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerLootId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),
@@ -101,8 +101,7 @@ class LootEntityPickerDelegates {
   late final _disenchantLoot =
       FoxyEntityPickerDelegate<BriefDisenchantLootTemplateEntity>(
         title: FoxyMsg.metadataItemTemplateDisenchantId,
-        errorLabel:
-            FoxyMsg.metadataLootPickerCouldNotSearchDisassembleFallingTemplates,
+        errorLabel: FoxyMsg.metadataLootPickerDisenchantingLootSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerTemplateId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),
@@ -159,7 +158,7 @@ class LootEntityPickerDelegates {
   late final _gameObjectLoot =
       FoxyEntityPickerDelegate<BriefGameObjectLootTemplateEntity>(
         title: FoxyMsg.metadataLootPickerGameObjectDropTemplate,
-        errorLabel: FoxyMsg.metadataLootPickerCouldNotSearchLootTemplates,
+        errorLabel: FoxyMsg.metadataLootPickerLootTemplatesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerLootId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),
@@ -218,7 +217,7 @@ class LootEntityPickerDelegates {
   late final _pickpocketLoot =
       FoxyEntityPickerDelegate<BriefPickpocketingLootTemplateEntity>(
         title: FoxyMsg.metadataMenuPickpocketingLootTemplateTitle,
-        errorLabel: FoxyMsg.metadataLootPickerCouldNotSearchLootTemplates,
+        errorLabel: FoxyMsg.metadataLootPickerLootTemplatesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerLootId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),
@@ -278,7 +277,7 @@ class LootEntityPickerDelegates {
   late final _referenceLoot =
       FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>(
         title: FoxyMsg.metadataMenuReferenceLootTemplateTitle,
-        errorLabel: FoxyMsg.metadataLootPickerCouldNotSearchReferenceLoot,
+        errorLabel: FoxyMsg.metadataLootPickerReferenceLootSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerTemplateId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),
@@ -334,7 +333,7 @@ class LootEntityPickerDelegates {
   late final _skinningLoot =
       FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>(
         title: FoxyMsg.metadataMenuSkinningLootTemplateTitle,
-        errorLabel: FoxyMsg.metadataLootPickerCouldNotSearchLootTemplates,
+        errorLabel: FoxyMsg.metadataLootPickerLootTemplatesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerLootId),
           FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerItemName),

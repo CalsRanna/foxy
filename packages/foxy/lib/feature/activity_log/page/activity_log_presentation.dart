@@ -328,17 +328,15 @@ abstract final class ActivityLogPresentation {
     }
     if (diff.inMinutes < 60) {
       return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
-          .minAgo('${diff.inMinutes}');
+          .minutesAgo('${diff.inMinutes}');
     }
     if (diff.inHours < 24) {
-      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation.hAgo(
-        '${diff.inHours}',
-      );
+      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
+          .hoursAgo('${diff.inHours}');
     }
     if (diff.inDays < 30) {
-      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation.dAgo(
-        '${diff.inDays}',
-      );
+      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
+          .daysAgo('${diff.inDays}');
     }
     return '${dateTime.month}-${dateTime.day}';
   }

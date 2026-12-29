@@ -4,7 +4,7 @@ columns:
   pathId: "Path ID"
   pointNumber: "Point"
   value: "Coordinates (X, Y, Z)"
-  "value2": "Pause (ms)"
+  pauseMs: "Pause (ms)"
 fields:
   action: "Action"
   actionChance: "Chance (%)"
@@ -22,5 +22,5 @@ fields:
 titles:
   addPathPoint: "Add waypoint"
   editPathPoints: "Edit waypoint"
-  moveAndTrigger: "Movement and triggers"
+  movementAndTriggers: "Movement and triggers"
   spaceCoordinates: "Coordinates"

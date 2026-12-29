@@ -17,8 +17,8 @@ openFailed: "无法打开 GitHub 提交页面，可点击「{button}」手动提
 openPageFailed: "打开反馈页面失败：{error}"
 report:
   empty: "（未填写）"
-  buildEnvironmentSection: "### 环境信息\n- Foxy 版本：{appVersion}（{channel}）\n- 操作系统：{operatingSystem}\n- 服务端来源：{reportText}\n- 数据库：{databaseLabel}\n- 独立本地化表：{localeLabel}\n- DBC 状态：{dbcStatusLabel}"
-  buildMarkdown: "### 错误日志（data/error.log）\n```text\n{log}\n```"
+  environmentSection: "### 环境信息\n- Foxy 版本：{appVersion}（{channel}）\n- 操作系统：{operatingSystem}\n- 服务端来源：{reportText}\n- 数据库：{databaseLabel}\n- 独立本地化表：{localeLabel}\n- DBC 状态：{dbcStatusLabel}"
+  errorLogMarkdown: "### 错误日志（data/error.log）\n```text\n{log}\n```"
   detailedDescription: "### 详细描述\n{desc}"
   imported: "已导入 {imported} / {total}"
   typeOfFeedback: "### 反馈类型\n{label}"

@@ -145,7 +145,7 @@ class AchievementView extends StatelessWidget {
                         .modules
                         .achievement
                         .titles
-                        .incentiveLocalizationOfText,
+                        .rewardTextTranslations,
                     placeholder: 'Reward_lang_zhCN',
                     delegate: WorldLocalePickerDelegates.dbcAchievementReward,
                     onSaved: viewModel.applyRewardLocales,
@@ -183,12 +183,12 @@ class AchievementView extends StatelessWidget {
       ),
     );
     final flagsInput = FoxyFormItem(
-      label: context.t.modules.achievement.fields.flags2,
+      label: context.t.modules.achievement.fields.achievementFlags,
       child: FoxyFlagPicker(
         placeholder: 'Flags',
         controller: viewModel.flagsController,
         flags: AchievementConstants.achievementFlagOptions,
-        title: context.t.modules.achievement.fields.flags2,
+        title: context.t.modules.achievement.fields.achievementFlags,
       ),
     );
     final iconIdInput = FoxyFormItem(

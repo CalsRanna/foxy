@@ -4,20 +4,20 @@ conditionFieldSemantics:
   source: "来源{label:message}"
   sourceTemplate: "来源{label:message}模板"
 creatureFormationLinkedList:
-  failedToLoadFormation: "加载编队失败：{reason:message}"
+  formationLoadFailed: "加载编队失败：{reason:message}"
 databaseLocaleEditor:
-  buildTableChildren: "暂无多语言数据，点击添加按钮新增"
-  likeZhcn: "如 zhCN"
+  noLocaleRows: "暂无多语言数据，点击添加按钮新增"
+  localeExample: "如 zhCN"
 dbcLocaleFieldEditor:
   locale: "语言编号"
 dialog:
   progress: "进度"
 dialogUtil:
   confirmDeleteDescription: "确定要删除这条记录吗？此操作不可撤销。"
-  copyThisRecord: "确定要复制这条记录吗？"
+  confirmCopyRecord: "确定要复制这条记录吗？"
   failed: "{action}失败：{reason:message}"
-  picker: "选择器"
-  "picker2": "{label}选择器"
+  pickerTitle: "选择器"
+  pickerTitleWithLabel: "{label}选择器"
   succeeded: "{action}成功"
 disableFieldSemantics:
   disableSign: "{value:message}禁用标志"
@@ -42,22 +42,22 @@ itemFieldSemantics:
   subclass: "{value:message}子类别"
 localePicker:
   editTranslations: "编辑多语言"
-  saveTheRecordBeforeEditingTranslations: "保存记录后可编辑多语言"
+  saveBeforeEditingTranslations: "保存记录后可编辑多语言"
 lootEntityPickerDelegates:
   reference: "引用 #{reference}"
 markdown:
   code: "代码"
   copyCode: "复制代码"
-  couldNotCopyTheCode: "复制代码失败"
+  copyCodeFailed: "复制代码失败"
 npcVendorEntity:
-  listOfCommodities: "商品列表 #{item}"
+  commodityList: "商品列表 #{item}"
 npcVendorPickerSources:
   commodityListRecord: "商品列表 #{entry}（{rows} 条记录）"
 signedEntityPicker:
   invalidInput: "输入错误：{reason:message}"
   searchAndSelect: "搜索选择"
-  writeNegativeValuesAfterSelection: "选择后写入负值"
-  writePositiveValueAfterSelection: "选择后写入正值"
+  writeNegativeAfterSelection: "选择后写入负值"
+  writePositiveAfterSelection: "选择后写入正值"
 smartScriptFieldSemantics:
   flagAction: "{action:message} ({flag})"
 spellFieldSemantics:

@@ -123,7 +123,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     return [
       FoxyStringInput(
         controller: viewModel.searchController,
-        placeholder: context.t.integrity.integrityCheck.buildFiltersPlaceholder,
+        placeholder: context.t.integrity.integrityCheck.filterPlaceholder,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -132,7 +132,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Widget _buildSummaryBar(BuildContext context, IntegrityReport report) {
     final colors = FoxyTheme.colorsOf(context);
     final skippedCount = report.skippedDbcTables.length;
-    final scopeText = context.t.integrity.integrityCheck.buildSummaryBar(
+    final scopeText = context.t.integrity.integrityCheck.summaryBar(
       scannedTableCount: '${report.scannedTableCount}',
       scannedRuleCount: '${report.scannedRuleCount}',
       dBC: skippedCount > 0
@@ -154,7 +154,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         ),
         if (!report.hasIssues)
           FoxyBadge.tinted(
-            context.t.integrity.integrityCheck.label0Questions,
+            context.t.integrity.integrityCheck.zeroIssues,
             color: colors.successAccent,
             dot: true,
             size: FoxyBadgeSize.compact,
@@ -169,12 +169,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             )
           else
             FoxyBadge.neutral(
-              context.t.integrity.integrityCheck.label0Errors,
+              context.t.integrity.integrityCheck.zeroErrors,
               size: FoxyBadgeSize.compact,
             ),
           if (report.warningCount > 0)
             FoxyBadge.tinted(
-              context.t.integrity.integrityCheck.aWarning(
+              context.t.integrity.integrityCheck.warningsCount(
                 '${report.warningCount}',
               ),
               color: colors.warningAccent,
@@ -183,7 +183,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             )
           else
             FoxyBadge.neutral(
-              context.t.integrity.integrityCheck.label0Warnings,
+              context.t.integrity.integrityCheck.zeroWarnings,
               size: FoxyBadgeSize.compact,
             ),
         ],
@@ -270,7 +270,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     await Clipboard.setData(ClipboardData(text: reason));
     if (!mounted) return;
     DialogUtil.instance.successMessage(
-      FoxyTexts.msg.integrity.integrityCheck.theCauseOfTheAnomalyHas,
+      FoxyTexts.msg.integrity.integrityCheck.reasonCopied,
     );
   }
 
@@ -279,18 +279,10 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       return context.t.integrity.integrityCheck.emptyTableText;
     }
     if (report.totalIssueCount == 0) {
-      return context
-          .t
-          .integrity
-          .integrityCheck
-          .noDataProblemsHaveBeenIdentified;
+      return context.t.integrity.integrityCheck.lastScanNoIssues;
     }
     if (viewModel.filteredCount.value == 0) {
-      return context
-          .t
-          .integrity
-          .integrityCheck
-          .noMatchesUnderCurrentFilterConditions;
+      return context.t.integrity.integrityCheck.noMatchingIssues;
     }
     return context.t.common.noData;
   }
@@ -336,7 +328,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
               size: FoxyTheme.iconSizeMd,
             ),
             onPressed: () => _openIssue(issue),
-            child: Text(context.t.integrity.integrityCheck.goingToFixIt),
+            child: Text(context.t.integrity.integrityCheck.goToFix),
           ),
         ShadContextMenuItem(
           leading: const Icon(
@@ -371,11 +363,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             .map((entry) => '${entry.key} = ${entry.value}')
             .join(context.t.common.listSeparator);
         return FoxyDialog(
-          title: context
-              .t
-              .integrity
-              .integrityCheck
-              .detailsOfMedicalExaminationProblems,
+          title: context.t.integrity.integrityCheck.issueDetails,
           actions: [
             Expanded(
               child: Wrap(
@@ -391,9 +379,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                       HugeIcons.strokeRoundedAiSparkles,
                       size: FoxyTheme.iconSizeSm,
                     ),
-                    child: Text(
-                      context.t.integrity.integrityCheck.askTheScholar2,
-                    ),
+                    child: Text(context.t.integrity.integrityCheck.askAgent),
                   ),
                   if (listRoute != null)
                     FoxyButton.outline(
@@ -426,7 +412,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                     menu: detailRoute.menu,
                   );
                 },
-                child: Text(context.t.integrity.integrityCheck.goingToFixIt),
+                child: Text(context.t.integrity.integrityCheck.goToFix),
               ),
           ],
           child: SelectionArea(
@@ -461,11 +447,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                 if (detailRoute == null)
                   FoxyDialog.hint(
                     context,
-                    context
-                        .t
-                        .integrity
-                        .integrityCheck
-                        .showIssueDetailDialogChildren,
+                    context.t.integrity.integrityCheck.noDetailPageHint,
                   ),
                 _buildDetailRow(
                   context,

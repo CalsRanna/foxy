@@ -174,8 +174,7 @@ class _SettingPageState extends State<SettingPage> {
         SignalBuilder(
           builder: (_) => SettingItem(
             title: context.t.resolve(SettingEntry.themeMode.title),
-            description:
-                context.t.shell.setting.buildAppearanceSectionDescription,
+            description: context.t.shell.setting.appearanceSectionDescription,
             trailing: SettingThemeModeSelector(
               value: stateViewModel.themeMode.value,
               enabled: !_savingThemeMode,
@@ -186,8 +185,7 @@ class _SettingPageState extends State<SettingPage> {
         SignalBuilder(
           builder: (_) => SettingItem(
             title: context.t.resolve(SettingEntry.themePreset.title),
-            description:
-                context.t.shell.setting.buildAppearanceSectionDescription2,
+            description: context.t.shell.setting.themePresetSectionDescription,
             content: SettingThemePresetSelector(
               value: stateViewModel.themePreset.value,
               enabled: !_savingThemePreset,
@@ -206,8 +204,7 @@ class _SettingPageState extends State<SettingPage> {
             );
             return SettingItem(
               title: context.t.resolve(SettingEntry.fontFamily.title),
-              description:
-                  context.t.shell.setting.buildAppearanceSectionDescription3,
+              description: context.t.shell.setting.fontFamilySectionDescription,
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 spacing: FoxyTheme.spacingSm,
@@ -272,11 +269,7 @@ class _SettingPageState extends State<SettingPage> {
                 size: FoxyButtonSize.sm,
                 enabled: databaseSession.canDisconnect && !_disconnecting,
                 disabledTooltip: !databaseSession.canDisconnect
-                    ? context
-                          .t
-                          .shell
-                          .setting
-                          .buildDatabaseSectionDisabledTooltip
+                    ? context.t.shell.setting.disconnectDisabledTooltip
                     : null,
                 onPressed: _disconnectDatabase,
                 child: Text(
@@ -306,12 +299,12 @@ class _SettingPageState extends State<SettingPage> {
                 SettingItem(
                   title: context.t.resolve(SettingEntry.combinedExport.title),
                   description:
-                      context.t.shell.setting.buildDataSectionDescription,
+                      context.t.shell.setting.combinedExportDescription,
                   trailing: FoxyButton(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
                     disabledTooltip: busy
-                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        ? context.t.shell.setting.anotherSyncTaskRunning
                         : null,
                     onPressed: _showCombinedExportDialog,
                     child: Text(
@@ -328,13 +321,12 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 SettingItem(
                   title: context.t.resolve(SettingEntry.dbcImport.title),
-                  description:
-                      context.t.shell.setting.buildDataSectionDescription2,
+                  description: context.t.shell.setting.dbcImportDescription,
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
                     disabledTooltip: busy
-                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        ? context.t.shell.setting.anotherSyncTaskRunning
                         : null,
                     onPressed: _showImportDialog,
                     child: Text(
@@ -344,13 +336,12 @@ class _SettingPageState extends State<SettingPage> {
                 ),
                 SettingItem(
                   title: context.t.resolve(SettingEntry.dbcExport.title),
-                  description:
-                      context.t.shell.setting.buildDataSectionDescription3,
+                  description: context.t.shell.setting.dbcExportDescription,
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
                     disabledTooltip: busy
-                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        ? context.t.shell.setting.anotherSyncTaskRunning
                         : null,
                     onPressed: _showExportDialog,
                     child: Text(
@@ -360,13 +351,12 @@ class _SettingPageState extends State<SettingPage> {
                 ),
                 SettingItem(
                   title: context.t.resolve(SettingEntry.mpqExport.title),
-                  description:
-                      context.t.shell.setting.buildDataSectionDescription4,
+                  description: context.t.shell.setting.mpqExportDescription,
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
                     disabledTooltip: busy
-                        ? context.t.shell.setting.anotherSyncTaskIsRunning
+                        ? context.t.shell.setting.anotherSyncTaskRunning
                         : null,
                     onPressed: _showMpqExportDialog,
                     child: Text(
@@ -382,8 +372,7 @@ class _SettingPageState extends State<SettingPage> {
                 SignalBuilder(
                   builder: (_) => SettingItem(
                     title: context.t.resolve(SettingEntry.dbcReminder.title),
-                    description:
-                        context.t.shell.setting.buildDataSectionDescription5,
+                    description: context.t.shell.setting.dbcReminderDescription,
                     trailing: ShadSwitch(
                       value: stateViewModel.dbcReminderEnabled.value,
                       enabled: !_savingDbcReminder,
@@ -430,7 +419,7 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           SettingItem(
             title: context.t.resolve(SettingEntry.iconExtract.title),
-            description: context.t.shell.setting.buildIconSectionDescription,
+            description: context.t.shell.setting.iconExtractDescription,
             trailing: FoxyButton.outline(
               size: FoxyButtonSize.sm,
               enabled: !dataSync.iconExtract.isRunning,
@@ -462,12 +451,8 @@ class _SettingPageState extends State<SettingPage> {
                 return SettingItem(
                   title: context.t.resolve(SettingEntry.localeTables.title),
                   description: hasLocaleTables
-                      ? context
-                            .t
-                            .shell
-                            .setting
-                            .buildPreferencesSectionDescription
-                      : context.t.shell.setting.noLocaleTablesWereFoundIn,
+                      ? context.t.shell.setting.localeTablesDescription
+                      : context.t.shell.setting.noLocaleTablesFound,
                   trailing: ShadSwitch(
                     value: stateViewModel.localeEnabled.value,
                     enabled: hasLocaleTables && !_savingLocale,
@@ -483,8 +468,7 @@ class _SettingPageState extends State<SettingPage> {
           children: [
             SettingItem(
               title: context.t.resolve(SettingEntry.aiModel.title),
-              description:
-                  context.t.shell.setting.buildPreferencesSectionDescription2,
+              description: context.t.shell.setting.aiModelDescription,
               trailing: FoxyButton.outline(
                 size: FoxyButtonSize.sm,
                 enabled: !_editingAgentProvider,
@@ -542,7 +526,7 @@ class _SettingPageState extends State<SettingPage> {
         SignalBuilder(
           builder: (_) => SettingItem(
             title: context.t.resolve(SettingEntry.updateChannel.title),
-            description: context.t.shell.setting.buildUpdateSectionDescription,
+            description: context.t.shell.setting.updateChannelDescription,
             trailing: FoxySegmentedControl<ReleaseChannel>(
               value: stateViewModel.updateChannel.value,
               enabled:
@@ -567,7 +551,7 @@ class _SettingPageState extends State<SettingPage> {
         SignalBuilder(
           builder: (_) => SettingItem(
             title: context.t.resolve(SettingEntry.autoUpdateCheck.title),
-            description: context.t.shell.setting.buildUpdateSectionDescription2,
+            description: context.t.shell.setting.autoUpdateDescription,
             trailing: ShadSwitch(
               value: stateViewModel.autoUpdateCheckEnabled.value,
               enabled: !_savingAutoUpdateCheck,
@@ -577,7 +561,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SettingItem(
           title: context.t.resolve(SettingEntry.feedback.title),
-          description: context.t.shell.setting.buildUpdateSectionDescription3,
+          description: context.t.shell.setting.feedbackDescription,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _showFeedbackDialog,
@@ -586,7 +570,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SettingItem(
           title: context.t.resolve(SettingEntry.changelog.title),
-          description: context.t.shell.setting.buildUpdateSectionDescription4,
+          description: context.t.shell.setting.changelogDescription,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _openChangelog,
@@ -599,7 +583,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SettingItem(
           title: context.t.resolve(SettingEntry.projectPage.title),
-          description: context.t.shell.setting.buildUpdateSectionDescription5,
+          description: context.t.shell.setting.projectPageDescription,
           trailing: FoxyButton.outline(
             size: FoxyButtonSize.sm,
             onPressed: _openProjectPage,
@@ -620,7 +604,7 @@ class _SettingPageState extends State<SettingPage> {
     if (_disconnecting) return;
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
-      title: context.t.shell.setting.quitTheCurrentConnection,
+      title: context.t.shell.setting.disconnectButton,
       description: context.t.shell.setting.disconnectDatabaseDescription,
       confirmText: context.t.shell.setting.disconnect,
       destructive: true,
@@ -693,7 +677,7 @@ class _SettingPageState extends State<SettingPage> {
             ? 'https://github.com/CalsRanna/foxy/releases/tag/nightly'
             : 'https://github.com/CalsRanna/foxy/releases',
       ),
-      context.t.shell.setting.couldNotOpenUpdateLog,
+      context.t.shell.setting.openUpdateLogFailed,
     );
   }
 
@@ -835,7 +819,7 @@ class _SettingPageState extends State<SettingPage> {
       stateViewModel.setThemePreset(previous);
       if (!mounted) return;
       DialogUtil.instance.errorMessage(
-        FoxyTexts.msg.shell.setting.failedToSaveColourSettings(
+        FoxyTexts.msg.shell.setting.saveColorSettingsFailed(
           FoxyExceptions.describe(error),
         ),
       );
@@ -857,7 +841,7 @@ class _SettingPageState extends State<SettingPage> {
         : '';
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
-      title: context.t.shell.setting.switchingTheUpdatedChannelTo(label),
+      title: context.t.shell.setting.switchUpdateChannelConfirm(label),
       description: context.t.shell.setting.setUpdateChannelDescription(warning),
       confirmText: context.t.common.save,
     );
@@ -958,7 +942,7 @@ class _SettingPageState extends State<SettingPage> {
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
       title: context.t.shell.setting.extractGameIcons,
-      description: context.t.shell.setting.showIconExtractDialogDescription,
+      description: context.t.shell.setting.iconExtractDialogDescription,
       confirmText: context.t.shell.setting.startExtraction,
     );
     if (!confirmed || !mounted || dataSync.iconExtract.isRunning) return;
@@ -973,7 +957,7 @@ class _SettingPageState extends State<SettingPage> {
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
       title: context.t.shell.setting.importDbcFiles,
-      description: context.t.shell.setting.showImportDialogDescription,
+      description: context.t.shell.setting.importDialogDescription,
       confirmText: context.t.shell.setting.startImport,
       destructive: true,
     );

@@ -197,7 +197,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             },
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.trainer.columns.costOfCopper,
+            label: context.t.modules.trainer.columns.copperCost,
             width: 120,
             cell: (_, trainer) => Text(trainer.moneyCost.toString()),
           ),

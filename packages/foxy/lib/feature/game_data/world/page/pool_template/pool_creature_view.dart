@@ -207,7 +207,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.poolTemplate.titles.newBiomember,
+        title: context.t.modules.poolTemplate.titles.addCreatureMember,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -223,7 +223,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.poolTemplate.titles.editBiomember,
+        title: context.t.modules.poolTemplate.titles.editCreatureMember,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

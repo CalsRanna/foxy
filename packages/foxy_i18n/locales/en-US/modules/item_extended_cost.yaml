@@ -1,8 +1,8 @@
 columns:
-  "count0": "Count 0"
-  "count1": "Count 1"
+  firstItemCount: "Count 0"
+  secondItemCount: "Count 1"
   honours: "Honor points"
-  numberOfArenas: "Arena points"
+  arenaPoints: "Arena points"
 fields:
   arenaBracket: "Arena bracket"
   arenaPoints: "Arena points"
@@ -19,8 +19,8 @@ fields:
   "itemID4": "Item ID 4"
   itemPurchaseGroup: "Buy group"
   requiredArenaRating: "Req. rating"
-"item0": "Item 0"
-"item1": "Item 1"
+firstItem: "Item 0"
+secondItem: "Item 1"
 titles:
   itemsRequired: "Required items"
-  restrictedAndPurchaseGroup: "Restrictions and purchase groups"
+  restrictionsAndPurchaseGroup: "Restrictions and purchase groups"

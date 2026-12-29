@@ -232,7 +232,7 @@ class _DungeonAccessRequirementViewState
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: context.t.modules.dungeonAccessTemplate.columns.appliedCamps,
+            label: context.t.modules.dungeonAccessTemplate.columns.faction,
             cell: (context, item) => Text(
               context.t.resolveOr(
                 DungeonAccessConstants.factions[item.faction],
@@ -247,12 +247,7 @@ class _DungeonAccessRequirementViewState
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: context
-                .t
-                .modules
-                .dungeonAccessTemplate
-                .columns
-                .justCheckTheCaptain,
+            label: context.t.modules.dungeonAccessTemplate.columns.leaderOnly,
             cell: (_, item) => Text(
               context.t.resolveOr(
                 CreatureEnums.booleanOptions[item.leaderOnly],

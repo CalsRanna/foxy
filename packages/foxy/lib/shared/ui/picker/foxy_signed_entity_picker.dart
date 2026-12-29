@@ -249,16 +249,8 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         FoxyDialog.hint(
           context,
           _isPositive
-              ? context
-                    .t
-                    .shared
-                    .signedEntityPicker
-                    .writePositiveValueAfterSelection
-              : context
-                    .t
-                    .shared
-                    .signedEntityPicker
-                    .writeNegativeValuesAfterSelection,
+              ? context.t.shared.signedEntityPicker.writePositiveAfterSelection
+              : context.t.shared.signedEntityPicker.writeNegativeAfterSelection,
         ),
       ],
     );

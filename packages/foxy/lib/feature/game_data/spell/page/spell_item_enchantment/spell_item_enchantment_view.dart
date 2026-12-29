@@ -42,7 +42,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
                 .modules
                 .spellItemEnchantment
                 .titles
-                .localizeTheApproximationName,
+                .enchantmentNameTranslations,
             placeholder: 'Name_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellItemEnchantmentName,
             onSaved: viewModel.applyNameLocales,
@@ -345,7 +345,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
             ),
             child: FoxyEnumPicker<int>(
               title: context.t.modules.spellItemEnchantment.titles
-                  .theResistanceIsDifferent('$slot'),
+                  .resistanceSchool('$slot'),
               controller: argumentController.enumController,
               options: SpellItemEnchantmentConstants
                   .spellItemEnchantmentSchoolOptions,

@@ -84,7 +84,7 @@ class CreatureFormationLinkedListViewModel
     } catch (error) {
       if (!isDisposed) {
         final failure = FoxyTexts.msg.shared.creatureFormationLinkedList
-            .failedToLoadFormation(FoxyExceptions.describe(error));
+            .formationLoadFailed(FoxyExceptions.describe(error));
         lastRefreshFailure = failure;
         refreshError.value = failure;
       }

@@ -221,7 +221,7 @@ class SpellEffectSectionView extends StatelessWidget {
                   ),
                 ),
                 FoxyFormItem(
-                  label: context.t.modules.spell.fields.addEachGrade,
+                  label: context.t.modules.spell.fields.perLevelBonus,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectRealPointsPerLevel$i',
                     controller: pointsPerLevelCtrl,
@@ -270,7 +270,7 @@ class SpellEffectSectionView extends StatelessWidget {
                 FoxyFormItem(
                   label: context.t.modules.spell.fields.goalA,
                   child: FoxyEnumPicker<int>(
-                    title: context.t.modules.spell.titles.objectiveA(title),
+                    title: context.t.modules.spell.titles.targetA(title),
                     controller: targetACtrl,
                     options: SpellEnums.spellImplicitTargetOptions,
                     placeholder: 'ImplicitTargetA$i',
@@ -342,7 +342,7 @@ class SpellEffectSectionView extends StatelessWidget {
                   ),
                 ),
                 FoxyFormItem(
-                  label: context.t.modules.spell.fields.adToEaPoOfCo,
+                  label: context.t.modules.spell.fields.perComboPointBonus,
                   child: FoxyNumberInput<double>(
                     placeholder: 'EffectPointsPerCombo$i',
                     controller: comboCtrl,
@@ -361,7 +361,7 @@ class SpellEffectSectionView extends StatelessWidget {
                   ),
                 ),
                 FoxyFormItem(
-                  label: context.t.modules.spell.fields.triggerMagic,
+                  label: context.t.modules.spell.fields.triggerSpell,
                   child: FoxyEntityPicker(
                     delegate: SpellEntityPickerDelegates.spell,
                     placeholder: 'EffectTriggerSpell$i',

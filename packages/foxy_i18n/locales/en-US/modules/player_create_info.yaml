@@ -45,8 +45,8 @@ fields:
 newSkills: "Add skill"
 titles:
   addAction: "Add action"
-  addCustomMagic: "Add custom spell"
+  addCustomSpell: "Add custom spell"
   addStartItem: "Add starting item"
   editActions: "Edit action"
-  editCustomMagic: "Edit custom spell"
+  editCustomSpell: "Edit custom spell"
   editStartItem: "Edit starting item"

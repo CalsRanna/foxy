@@ -9,7 +9,7 @@ import 'package:get_it/get_it.dart';
 abstract final class NpcVendorPickerSources {
   static final item = SignedEntitySource(
     title: FoxyMsg.metadataCreatureQuestItemItemId,
-    errorLabel: FoxyMsg.metadataNpcPickerCouldNotSearchItem,
+    errorLabel: FoxyMsg.metadataNpcPickerItemSearchFailed,
     fetch: (page, id, name) async {
       final rows = await GetIt.instance
           .get<ItemTemplateRepository>()
@@ -29,8 +29,8 @@ abstract final class NpcVendorPickerSources {
   );
 
   static final vendorList = SignedEntitySource(
-    title: FoxyMsg.metadataCreaturePickerListOfCommodities,
-    errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchListOfCommodities,
+    title: FoxyMsg.metadataCreaturePickerVendorList,
+    errorLabel: FoxyMsg.metadataCreaturePickerVendorListSearchFailed,
     fetch: (page, id, name) async {
       final rows = await GetIt.instance
           .get<NpcVendorRepository>()

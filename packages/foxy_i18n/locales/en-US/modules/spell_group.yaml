@@ -13,7 +13,7 @@ showCreateDialogDescription: "Use a positive spell ID or a negative group ID to 
 showEditDialogDescription: "Use a positive spell ID or a negative group ID to nest a spell group (e.g. -1001 for group 1001)."
 spell: "Spells"
 subTechnologyGroup: "Nested spell group"
-theActSTechnicalTeamCurrently: "This group only exists in spell_group. Save to add its stacking rule to spell_group_stack_rules."
+noStackRuleConfigured: "This group only exists in spell_group. Save to add its stacking rule to spell_group_stack_rules."
 titles:
   addNewGroupMembers: "Add group member"
   editorialGroupMembers: "Edit group member"

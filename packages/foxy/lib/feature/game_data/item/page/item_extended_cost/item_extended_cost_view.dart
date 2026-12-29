@@ -208,7 +208,7 @@ class ItemExtendedCostView extends StatelessWidget {
                   .modules
                   .itemExtendedCost
                   .titles
-                  .restrictedAndPurchaseGroup,
+                  .restrictionsAndPurchaseGroup,
               children: requirementRows,
             ),
           ],

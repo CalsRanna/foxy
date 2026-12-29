@@ -79,7 +79,7 @@ class _ProspectingLootTemplateViewState
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.itemTemplate.fields.entry2,
+              label: context.t.modules.itemTemplate.fields.lootEntry,
               child: FoxyNumberInput<int>(
                 controller: viewModel.entryController,
                 placeholder: 'Entry',
@@ -92,7 +92,7 @@ class _ProspectingLootTemplateViewState
                 return FoxyFormItem(
                   label: hasReference
                       ? context.t.modules.itemTemplate.fields.item
-                      : context.t.modules.itemTemplate.fields.item2,
+                      : context.t.modules.itemTemplate.fields.lootItemId,
                   child: hasReference
                       ? FoxyNumberInput<int>(
                           controller: viewModel.itemController,

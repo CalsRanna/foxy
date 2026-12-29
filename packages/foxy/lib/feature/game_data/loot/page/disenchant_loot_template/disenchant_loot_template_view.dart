@@ -41,7 +41,7 @@ class DisenchantLootTemplateView extends StatelessWidget {
     final itemInput = FoxyFormItem(
       label: viewModel.hasReference.value
           ? context.t.modules.disenchantLootTemplate.fields.item
-          : context.t.modules.disenchantLootTemplate.fields.item2,
+          : context.t.modules.disenchantLootTemplate.fields.lootItemId,
       child: viewModel.hasReference.value
           ? FoxyNumberInput<int>(
               placeholder: 'Item',

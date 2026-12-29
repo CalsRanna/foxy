@@ -133,11 +133,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
               label: context.t.shell.updateDialog.downloadingFoxy(
                 update?.displayVersion ?? '',
               ),
-              detail: context
-                  .t
-                  .shell
-                  .updateDialog
-                  .rebootApplicationToCompleteUpdateAfter,
+              detail: context.t.shell.updateDialog.restartRequiredHint,
             ),
           );
         }
@@ -169,7 +165,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                context.t.shell.updateDialog.theNewVersionHasBeenDownloaded(
+                context.t.shell.updateDialog.updateReadyRestartHint(
                   update?.displayVersion ?? '',
                 ),
               ),
@@ -187,8 +183,8 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
               ? update.displayVersion
               : '${update.version}（${update.buildNumber}）';
           final notice = nightly
-              ? context.t.shell.updateDialog.useTheFoxyNightlyLibraryAfter
-              : context.t.shell.updateDialog.useTheFoxyLibraryAfterRestart;
+              ? context.t.shell.updateDialog.switchToNightlyHint
+              : context.t.shell.updateDialog.switchToStableHint;
           return FoxyDialog(
             size: DialogSize.large,
             title: switching
@@ -197,7 +193,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
                     update.displayVersion,
                   ),
             description: switching
-                ? context.t.shell.updateDialog.currentVersionChangesToTheShared(
+                ? context.t.shell.updateDialog.updateSharedDatabaseNotice(
                     value: _currentVersion.value ?? context.t.common.unknown,
                     versionText: nightly ? versionText : '$target $versionText',
                     notice: notice,
@@ -228,7 +224,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (upToDate) {
           return FoxyDialog(
             size: DialogSize.medium,
-            title: context.t.shell.updateDialog.itSTheLatestVersion,
+            title: context.t.shell.updateDialog.upToDate,
             actions: [
               FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
@@ -237,7 +233,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                context.t.shell.updateDialog.theCurrentVersionIsTheLatest,
+                context.t.shell.updateDialog.alreadyLatestVersion,
               ),
             ),
           );

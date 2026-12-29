@@ -105,7 +105,7 @@ class _ConditionListPageState extends State<ConditionListPage>
                 Text(condition.conditionTypeText(context.t)),
           ),
           FoxyTableColumn.flex(
-            label: context.t.modules.condition.columns.parameters1,
+            label: context.t.modules.condition.columns.conditionValue,
             cell: (_, condition) =>
                 Text(condition.conditionValue1Text(context.t)),
           ),

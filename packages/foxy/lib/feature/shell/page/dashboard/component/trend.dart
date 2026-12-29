@@ -60,7 +60,7 @@ class Trend extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  context.t.shell.trend.theRecordsOfChangesThatEdit,
+                  context.t.shell.trend.activityEmptyHint,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,

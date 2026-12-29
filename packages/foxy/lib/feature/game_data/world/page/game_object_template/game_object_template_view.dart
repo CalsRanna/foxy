@@ -56,7 +56,7 @@ class GameObjectTemplateView extends StatelessWidget {
                               .modules
                               .gameObjectTemplate
                               .fields
-                              .entry2,
+                              .templateEntry,
                           child: FoxyNumberInput<int>(
                             placeholder: 'entry',
                             controller: viewModel.entryController,

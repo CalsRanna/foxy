@@ -119,12 +119,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
                 Text(vendor.incrtime == 0 ? '-' : '${vendor.incrtime}s'),
           ),
           FoxyTableColumn.fixed(
-            label: context
-                .t
-                .modules
-                .creatureTemplate
-                .columns
-                .conditionsOfPurchaseId,
+            label: context.t.modules.creatureTemplate.columns.extendedCostId,
             width: 120,
             cell: (_, vendor) => Text(
               vendor.extendedCost == 0 ? '-' : vendor.extendedCost.toString(),

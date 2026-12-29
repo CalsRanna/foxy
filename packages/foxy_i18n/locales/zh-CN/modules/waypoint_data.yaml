@@ -4,7 +4,7 @@ columns:
   pathId: "路径 ID"
   pointNumber: "点序号"
   value: "坐标 (X, Y, Z)"
-  "value2": "停留 (ms)"
+  pauseMs: "停留 (ms)"
 fields:
   action: "触发动作"
   actionChance: "触发概率(%)"
@@ -22,5 +22,5 @@ fields:
 titles:
   addPathPoint: "新增路径点"
   editPathPoints: "编辑路径点"
-  moveAndTrigger: "移动与触发"
+  movementAndTriggers: "移动与触发"
   spaceCoordinates: "空间坐标"

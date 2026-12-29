@@ -263,12 +263,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context
-            .t
-            .modules
-            .skillLine
-            .titles
-            .newRacialAndProfessionalRestrictions,
+        title: context.t.modules.skillLine.titles.addRaceClassRestrictions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -284,12 +279,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context
-            .t
-            .modules
-            .skillLine
-            .titles
-            .editEthnicAndProfessionalLimitations,
+        title: context.t.modules.skillLine.titles.editRaceClassRestrictions,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

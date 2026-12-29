@@ -154,7 +154,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.waypointData.columns.value2,
+            label: context.t.modules.waypointData.columns.pauseMs,
             width: 120,
             cell: (_, item) => Text(item.delay.toString()),
           ),

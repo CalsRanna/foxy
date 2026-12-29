@@ -43,7 +43,7 @@ class FishingLootTemplateView extends StatelessWidget {
     final itemInput = FoxyFormItem(
       label: viewModel.hasReference.value
           ? context.t.modules.fishingLootTemplate.fields.item
-          : context.t.modules.fishingLootTemplate.fields.item2,
+          : context.t.modules.fishingLootTemplate.fields.lootItemId,
       child: viewModel.hasReference.value
           ? FoxyNumberInput<int>(
               placeholder: 'Item',

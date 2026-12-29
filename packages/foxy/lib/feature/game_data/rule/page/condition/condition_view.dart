@@ -57,15 +57,14 @@ class ConditionView extends StatelessWidget {
           final sourceTypeOrReferenceItem = FoxyFormItem(
             label: referenceTemplate
                 ? context.t.modules.condition.fields.sourceReferenceId
-                : context.t.modules.condition.fields.sourceReferenceId2,
+                : context.t.modules.condition.fields.sourceType,
             child: referenceTemplate
                 ? FoxyNumberInput<int>(
                     controller: viewModel.sourceReferenceIdController,
                     placeholder: 'SourceTypeOrReferenceId',
                   )
                 : FoxyEnumPicker<int>(
-                    title:
-                        context.t.modules.condition.fields.sourceReferenceId2,
+                    title: context.t.modules.condition.fields.sourceType,
                     controller: viewModel.sourceTypeController,
                     options: ConditionSourceTypes.conditionSourceTypeOptions,
                     placeholder: 'SourceTypeOrReferenceId',
@@ -88,19 +87,14 @@ class ConditionView extends StatelessWidget {
           final conditionTypeOrReferenceItem = FoxyFormItem(
             label: referenceCondition
                 ? context.t.modules.condition.fields.conditionReferenceId
-                : context.t.modules.condition.fields.conditionReferenceId2,
+                : context.t.modules.condition.fields.conditionType,
             child: referenceCondition
                 ? FoxyNumberInput<int>(
                     controller: viewModel.conditionReferenceIdController,
                     placeholder: 'ConditionTypeOrReference',
                   )
                 : FoxyEnumPicker<int>(
-                    title: context
-                        .t
-                        .modules
-                        .condition
-                        .fields
-                        .conditionReferenceId2,
+                    title: context.t.modules.condition.fields.conditionType,
                     controller: viewModel.conditionTypeController,
                     options: ConditionTypes.conditionTypeOptions,
                     placeholder: 'ConditionTypeOrReference',
@@ -316,8 +310,7 @@ class ConditionView extends StatelessWidget {
     }
 
     final label = switch (sourceType) {
-      >= 1 && <= 12 ||
-      28 => context.t.modules.condition.fields.articlesReferences,
+      >= 1 && <= 12 || 28 => context.t.modules.condition.fields.itemOrReference,
       13 || 17 || 18 || 21 || 24 => context.t.modules.condition.fields.spellId,
       14 => context.t.modules.condition.fields.npcTextId,
       15 => context.t.modules.condition.fields.optionId,
@@ -380,7 +373,7 @@ class ConditionView extends StatelessWidget {
       18 || 21 => context.t.modules.condition.fields.creatureId,
       20 => context.t.modules.condition.fields.value,
       22 => context.t.modules.condition.fields.conditionSourceTypeSmartEvent,
-      23 => context.t.modules.condition.fields.businessmanBiologicals,
+      23 => context.t.modules.condition.fields.vendorCreatureId,
       _ => context.t.modules.condition.fields.defaultSourceGroup,
     };
     return _numberItem(
@@ -420,9 +413,9 @@ class ConditionView extends StatelessWidget {
         ? 1
         : ConditionSourceTypes.targetCount(sourceType);
     return {
-      0: FoxyMsg.modulesConditionObjective0,
-      if (count > 1) 1: FoxyMsg.modulesConditionObjective1,
-      if (count > 2) 2: FoxyMsg.modulesConditionObjective2,
+      0: FoxyMsg.modulesConditionFirstTarget,
+      if (count > 1) 1: FoxyMsg.modulesConditionSecondTarget,
+      if (count > 2) 2: FoxyMsg.modulesConditionThirdTarget,
     };
   }
 

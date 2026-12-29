@@ -15,5 +15,5 @@ fields:
   "value3": "权重 3"
   "value4": "权重 4"
 titles:
-  auxiliariesAndWeights: "附魔与权重"
+  enchantmentsAndWeights: "附魔与权重"
   randomSuffixNameLocalizes: "随机后缀名称本地化"

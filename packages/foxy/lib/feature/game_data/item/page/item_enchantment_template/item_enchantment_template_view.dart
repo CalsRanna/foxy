@@ -79,7 +79,7 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
         ),
       ),
       ItemEnchantmentReferenceKind.randomSuffix => FoxyFormItem(
-        label: context.t.modules.itemEnchantmentTemplate.fields.ench2,
+        label: context.t.modules.itemEnchantmentTemplate.fields.randomSuffix,
         // The owning item's RandomSuffix selects this DBC, outside this row.
         // ignore: foxy_lint/picker_field_requires_meaning
         child: FoxyEntityPicker(
@@ -91,7 +91,7 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
       ),
       ItemEnchantmentReferenceKind.unbound ||
       ItemEnchantmentReferenceKind.conflict => FoxyFormItem(
-        label: context.t.modules.itemEnchantmentTemplate.fields.ench3,
+        label: context.t.modules.itemEnchantmentTemplate.fields.affixId,
         child: FoxyNumberInput<int>(
           placeholder: 'ench',
           controller: viewModel.enchController,

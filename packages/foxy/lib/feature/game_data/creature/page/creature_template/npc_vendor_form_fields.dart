@@ -43,7 +43,12 @@ class NpcVendorFormFields extends StatelessWidget {
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.entry4,
+              label: context
+                  .t
+                  .modules
+                  .creatureTemplate
+                  .fields
+                  .referencedCreatureEntry,
               child: useCreaturePicker
                   ? FoxyEntityPicker(
                       delegate: CreatureEntityPickerDelegates.creatureTemplate,
@@ -63,7 +68,7 @@ class NpcVendorFormFields extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: context.t.modules.creatureTemplate.fields.item3,
+              label: context.t.modules.creatureTemplate.fields.vendorItemOrList,
               child: FoxySignedEntityPicker(
                 positiveSource: NpcVendorPickerSources.item,
                 negativeSource: NpcVendorPickerSources.vendorList,

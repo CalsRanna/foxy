@@ -34,6 +34,6 @@ titles:
   auxiliaryTriggerConfiguration: "Enchantment proc settings"
   effectInformation: "Effect details"
   effectType: "Effect type {slot}"
-  localizeTheApproximationName: "Enchantment name translations"
+  enchantmentNameTranslations: "Enchantment name translations"
   other: "Other"
-  theResistanceIsDifferent: "Resistance school {slot}"
+  resistanceSchool: "Resistance school {slot}"

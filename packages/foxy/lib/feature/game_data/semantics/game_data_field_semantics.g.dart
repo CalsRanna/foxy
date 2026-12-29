@@ -1562,9 +1562,7 @@ abstract final class GameDataFieldSemantics {
           -1: FoxyMessage.of(
             FoxyTextId.metadataCreatureEquipmentIdSpecialValues,
           ),
-          0: FoxyMessage.of(
-            FoxyTextId.metadataCreatureEquipmentIdSpecialValues2,
-          ),
+          0: FoxyMessage.of(FoxyTextId.metadataCreatureUnarmed),
         },
         description: FoxyMessage.of(
           FoxyTextId.metadataCreatureEquipmentIdDescription,
@@ -1745,9 +1743,7 @@ abstract final class GameDataFieldSemantics {
         label: FoxyMessage.of(FoxyTextId.metadataCreaturePhaseMask),
         specialValues: {
           1: FoxyMessage.of(FoxyTextId.metadataCreaturePhaseMaskSpecialValues),
-          65535: FoxyMessage.of(
-            FoxyTextId.metadataCreaturePhaseMaskSpecialValues2,
-          ),
+          65535: FoxyMessage.of(FoxyTextId.metadataCreatureVisibleInAllPhases),
         },
         description: FoxyMessage.of(
           FoxyTextId.metadataCreaturePhaseMaskDescription,
@@ -7155,9 +7151,7 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_area_table': {
       'AmbienceID': ColumnSemantics.reference(
-        label: FoxyMessage.of(
-          FoxyTextId.metadataReferencePickerEnvironmentalSound,
-        ),
+        label: FoxyMessage.of(FoxyTextId.metadataReferencePickerAmbientSound),
         reference: ColumnReference(
           table: 'foxy.dbc_sound_ambience',
           column: 'ID',
@@ -25268,9 +25262,7 @@ abstract final class GameDataFieldSemantics {
         label: FoxyMessage.of(FoxyTextId.metadataCreaturePhaseMask),
         specialValues: {
           1: FoxyMessage.of(FoxyTextId.metadataCreaturePhaseMaskSpecialValues),
-          65535: FoxyMessage.of(
-            FoxyTextId.metadataCreaturePhaseMaskSpecialValues2,
-          ),
+          65535: FoxyMessage.of(FoxyTextId.metadataCreatureVisibleInAllPhases),
         },
         description: FoxyMessage.of(
           FoxyTextId.metadataGameObjectPhaseMaskDescription,
@@ -30691,7 +30683,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'map': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyTextId.metadataReferencePickerMapOfBirth),
+        label: FoxyMessage.of(FoxyTextId.metadataReferencePickerStartingMap),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'race': ColumnSemantics.enumValues(

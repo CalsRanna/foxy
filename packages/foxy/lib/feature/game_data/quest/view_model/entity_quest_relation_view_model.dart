@@ -14,9 +14,9 @@ import 'package:signals/signals.dart';
 class EntityQuestRelationViewModel
     with FieldControllerMixin, QueryVersionMixin {
   static const roleOptions = <int, FoxyMessage>{
-    1: FoxyMsg.metadataEntityQuestRelationOtherOrganiser,
-    2: FoxyMsg.metadataEntityQuestRelationDeliveryOfTasks,
-    3: FoxyMsg.metadataEntityQuestRelationReceivingAndDelivery,
+    1: FoxyMsg.metadataEntityQuestRelationQuestStarter,
+    2: FoxyMsg.metadataEntityQuestRelationQuestTurnIn,
+    3: FoxyMsg.metadataEntityQuestRelationQuestStarterOrTurnIn,
   };
 
   final _creatureStarterRepo = GetIt.instance

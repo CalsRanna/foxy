@@ -56,16 +56,16 @@ class _AgentComposerState extends State<AgentComposer> {
     );
     final recordContext = widget.recordContext;
     final hintText = !widget.ready
-        ? context.t.assistant.agentComposer.loadingModelConfiguration
+        ? context.t.assistant.agentComposer.loadingModelConfigurationEllipsis
         : widget.running
-        ? context.t.assistant.agentComposer.generatingAResponseCanContinueAsking
+        ? context.t.assistant.agentComposer.generatingCanContinueAsking
         : !widget.configured
-        ? context.t.assistant.agentComposer.configureTheAiModelInThe
+        ? context.t.assistant.agentComposer.configureModelFirst
         : recordContext != null
-        ? context.t.assistant.agentComposer.aroundPlusYourQuestions(
+        ? context.t.assistant.agentComposer.askAboutCurrentRecord(
             recordContext.displayLabelFor(context.t),
           )
-        : context.t.assistant.agentComposer.questionsToScholarsForExampleAbout;
+        : context.t.assistant.agentComposer.questionExamples;
     final hintColor = !widget.ready || widget.running
         ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaMuted)
         : colors.mutedForeground;
@@ -218,12 +218,12 @@ class _AgentComposerState extends State<AgentComposer> {
     final modelName = widget.modelName?.trim();
     final hasModel = widget.ready && modelName != null && modelName.isNotEmpty;
     final hint = !widget.ready
-        ? context.t.assistant.agentComposer.loadingModelConfiguration2
+        ? context.t.assistant.agentComposer.loadingModelConfigurationEllipsis
         : !widget.configured && !widget.running
-        ? context.t.assistant.agentComposer.modelServerNotConfigured
+        ? context.t.assistant.agentComposer.configureModelProvider
         : widget.running
-        ? context.t.assistant.agentComposer.clickOnTheRightButtonTo
-        : context.t.assistant.agentComposer.buildFooterMeta;
+        ? context.t.assistant.agentComposer.stopHint
+        : context.t.assistant.agentComposer.sendHint;
 
     return Row(
       spacing: FoxyTheme.spacingSm,
@@ -317,7 +317,7 @@ class _AgentComposerState extends State<AgentComposer> {
               icon: HugeIcons.strokeRoundedCancel01,
               size: FoxyIconButtonSize.xs,
               semanticLabel:
-                  context.t.assistant.agentComposer.clearTheContextOfTheRecord,
+                  context.t.assistant.agentComposer.clearRecordContext,
               foregroundColor: colors.mutedForeground,
               onPressed: widget.onClearRecordContext!,
             ),

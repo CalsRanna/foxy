@@ -76,7 +76,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
               ),
             ),
             FoxyFormItem(
-              label: context.t.modules.spell.fields.spellId3,
+              label: context.t.modules.spell.fields.rankSpellId,
               child: FoxyEntityPicker(
                 delegate: SpellEntityPickerDelegates.spell,
                 controller: viewModel.spellIdController,
@@ -195,7 +195,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.spell.titles.addAnEquivalenceOfMagic,
+        title: context.t.modules.spell.titles.addSpellRank,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -77,7 +77,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
               ),
             ),
             FoxyFormItem(
-              label: context.t.modules.gameEvent.fields.guid3,
+              label: context.t.modules.gameEvent.fields.vendorGuid,
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creature,
                 controller: viewModel.guidController,
@@ -154,7 +154,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.gameEvent.columns.nameOfBusinessman,
+            label: context.t.modules.gameEvent.columns.vendorName,
             width: 180,
             cell: (_, item) => Text(
               item.creatureName.isEmpty ? '-' : item.creatureName,
@@ -182,7 +182,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.gameEvent.columns.conditionsOfPurchaseId,
+            label: context.t.modules.gameEvent.columns.extendedCostId,
             width: 120,
             cell: (_, item) => Text(
               item.extendedCost == 0 ? '-' : item.extendedCost.toString(),

@@ -75,7 +75,7 @@ class _GameEventGameObjectQuestViewState
           ),
         ),
         FoxyFormItem(
-          label: context.t.modules.gameEvent.fields.id2,
+          label: context.t.modules.gameEvent.fields.gameObjectId,
           child: FoxyEntityPicker(
             delegate: WorldEntityPickerDelegates.gameObjectTemplate,
             controller: viewModel.idController,

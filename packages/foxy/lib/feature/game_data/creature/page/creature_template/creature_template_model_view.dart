@@ -158,8 +158,7 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
             cell: (_, item) => Text(item.displayScale.toString()),
           ),
           FoxyTableColumn.fixed(
-            label:
-                context.t.modules.creatureTemplate.columns.probabilityOfWeights,
+            label: context.t.modules.creatureTemplate.columns.weight,
             width: 120,
             cell: (_, item) => Text(item.probability.toString()),
           ),

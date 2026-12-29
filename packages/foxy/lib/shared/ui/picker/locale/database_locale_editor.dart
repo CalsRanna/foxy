@@ -245,7 +245,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                 ),
               ),
               Text(
-                context.t.shared.databaseLocaleEditor.buildTableChildren,
+                context.t.shared.databaseLocaleEditor.noLocaleRows,
                 style: TextStyle(
                   color: colors.mutedForeground,
                   fontSize: FoxyTheme.fontSizeBody,
@@ -279,7 +279,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   focusNode: row.localeFocusNode,
                   enabled: !_saving,
                   placeholder: Text(
-                    context.t.shared.databaseLocaleEditor.likeZhcn,
+                    context.t.shared.databaseLocaleEditor.localeExample,
                   ),
                 ),
               ),

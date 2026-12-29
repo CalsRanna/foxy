@@ -171,8 +171,8 @@ class _PlayerCreateInfoSpellCustomViewState
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
         title: isEditing
-            ? context.t.modules.playerCreateInfo.titles.editCustomMagic
-            : context.t.modules.playerCreateInfo.titles.addCustomMagic,
+            ? context.t.modules.playerCreateInfo.titles.editCustomSpell
+            : context.t.modules.playerCreateInfo.titles.addCustomSpell,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

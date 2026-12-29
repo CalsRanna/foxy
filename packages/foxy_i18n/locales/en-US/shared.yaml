@@ -4,20 +4,20 @@ conditionFieldSemantics:
   source: "Source {label}"
   sourceTemplate: "Source {label} Template"
 creatureFormationLinkedList:
-  failedToLoadFormation: "Failed to load formation: {reason}"
+  formationLoadFailed: "Failed to load formation: {reason}"
 databaseLocaleEditor:
-  buildTableChildren: "No translations yet. Click Add to create one."
-  likeZhcn: "e.g. zhCN"
+  noLocaleRows: "No translations yet. Click Add to create one."
+  localeExample: "e.g. zhCN"
 dbcLocaleFieldEditor:
   locale: "Locale"
 dialog:
   progress: "Progress"
 dialogUtil:
   confirmDeleteDescription: "Delete this record? This cannot be undone."
-  copyThisRecord: "Copy this record?"
+  confirmCopyRecord: "Copy this record?"
   failed: "{action} failed: {reason}"
-  picker: "Picker"
-  "picker2": "{label} picker"
+  pickerTitle: "Picker"
+  pickerTitleWithLabel: "{label} picker"
   succeeded: "{action} succeeded"
 disableFieldSemantics:
   disableSign: "{value} Disable sign"
@@ -42,22 +42,22 @@ itemFieldSemantics:
   subclass: "{value} Subclass"
 localePicker:
   editTranslations: "Edit translations"
-  saveTheRecordBeforeEditingTranslations: "Save the record before editing translations"
+  saveBeforeEditingTranslations: "Save the record before editing translations"
 lootEntityPickerDelegates:
   reference: "Reference #{reference}"
 markdown:
   code: "Code"
   copyCode: "Copy code"
-  couldNotCopyTheCode: "Could not copy the code"
+  copyCodeFailed: "Could not copy the code"
 npcVendorEntity:
-  listOfCommodities: "Vendor list #{item}"
+  commodityList: "Vendor list #{item}"
 npcVendorPickerSources:
   commodityListRecord: "Vendor list #{entry} ({rows} records)"
 signedEntityPicker:
   invalidInput: "Invalid input. {reason}"
   searchAndSelect: "Search and select"
-  writeNegativeValuesAfterSelection: "Stores a negative ID"
-  writePositiveValueAfterSelection: "Stores a positive ID"
+  writeNegativeAfterSelection: "Stores a negative ID"
+  writePositiveAfterSelection: "Stores a positive ID"
 smartScriptFieldSemantics:
   flagAction: "{action} ({flag})"
 spellFieldSemantics:

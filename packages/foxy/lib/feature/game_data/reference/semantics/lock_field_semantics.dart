@@ -15,11 +15,11 @@ abstract final class LockFieldSemantics {
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
           2 => const ColumnSemantics.enumValues(
-            label: FoxyMsg.metadataLockFieldSemanticsOpenTheLock,
+            label: FoxyMsg.metadataLockFieldSemanticsLockType,
             values: LockConstants.lockTypes,
           ),
           3 => const ColumnSemantics.reference(
-            label: FoxyMsg.metadataLockFieldSemanticsTheLockingTechnique,
+            label: FoxyMsg.metadataLockFieldSemanticsUnlockSpell,
             reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
           ),
           _ => const ColumnSemantics.unused(
@@ -50,7 +50,7 @@ abstract final class LockFieldSemantics {
           ],
           semantics: LockConstants.skillLockTypes.contains(method.key)
               ? const ColumnSemantics.number(
-                  label: FoxyMsg.metadataReferencePickerLevelOfSkillsRequired,
+                  label: FoxyMsg.metadataReferencePickerSkillRank,
                 )
               : const ColumnSemantics.unused(
                   label: FoxyMsg.metadataItemSetItemId10SpecialValues,

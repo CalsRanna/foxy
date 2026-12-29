@@ -496,11 +496,11 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       spacing: FoxyTheme.spacingLg,
       children: [
         FoxyFormSection(
-          title: context.t.modules.itemTemplate.titles.hurtsAndArmor,
+          title: context.t.modules.itemTemplate.titles.damageAndArmor,
           children: damageArmorRows,
         ),
         FoxyFormSection(
-          title: context.t.modules.itemTemplate.titles.propertiesAndScales,
+          title: context.t.modules.itemTemplate.titles.statsAndScaling,
           children: [
             ...scalingRows,
             _buildStatRow(
@@ -624,7 +624,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
           children: requirementRows,
         ),
         FoxyFormSection(
-          title: context.t.modules.itemTemplate.titles.slotsAndGems,
+          title: context.t.modules.itemTemplate.titles.socketsAndGems,
           children: socketGemRows,
         ),
         FoxyFormSection(
@@ -759,7 +759,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
             '$secondNumber',
           ),
           child: FoxyEnumPicker<int>(
-            title: context.t.modules.itemTemplate.titles.propertiesType2(
+            title: context.t.modules.itemTemplate.titles.secondStatType(
               '$secondNumber',
             ),
             controller: secondTypeController,

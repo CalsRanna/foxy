@@ -73,7 +73,7 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
           ),
         ),
         FoxyFormItem(
-          label: context.t.modules.gameEvent.fields.guid2,
+          label: context.t.modules.gameEvent.fields.gameObjectGuid,
           child: FoxyEntityPicker(
             delegate: WorldEntityPickerDelegates.gameObject,
             controller: viewModel.guidController,
@@ -178,8 +178,8 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.gameEvent.titles.addAnEventObject,
-        description: context.t.modules.gameEvent.showCreateDialogDescription2(
+        title: context.t.modules.gameEvent.titles.addEventGameObject,
+        description: context.t.modules.gameEvent.createSpawnDescription(
           '${widget.eventEntry}',
         ),
         actions: FoxyFormDialog.saveActions(
@@ -198,7 +198,7 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
         title: context.t.modules.gameEvent.titles.editEventObject,
-        description: context.t.modules.gameEvent.showEditDialogDescription2(
+        description: context.t.modules.gameEvent.editSpawnDescription(
           '${widget.eventEntry}',
         ),
         actions: FoxyFormDialog.saveActions(

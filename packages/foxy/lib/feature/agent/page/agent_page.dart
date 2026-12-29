@@ -53,15 +53,15 @@ class _AgentPageState extends State<AgentPage> {
   static const _starterPrompts = [
     (
       icon: HugeIcons.strokeRoundedPackage,
-      label: FoxyMsg.metadataAgentPageNumberOfGoodsOfVariousQuality,
+      label: FoxyMsg.metadataAgentPageCountItemsByQuality,
     ),
     (
       icon: HugeIcons.strokeRoundedSwords,
-      label: FoxyMsg.metadataAgentPageQueryElitesAbove80,
+      label: FoxyMsg.metadataAgentPageFindEliteAbove80,
     ),
     (
       icon: HugeIcons.strokeRoundedSparkles,
-      label: FoxyMsg.metadataAgentPageSearchForMagicWithTransmissionEffects,
+      label: FoxyMsg.metadataAgentPageFindTeleportSpells,
     ),
   ];
   static const _sessionListWidth = 240.0;
@@ -261,7 +261,7 @@ class _AgentPageState extends State<AgentPage> {
                         header: true,
                         child: Text(
                           configured
-                              ? context.t.assistant.agent.whatWouldYouLikeToKnow
+                              ? context.t.assistant.agent.welcomePrompt
                               : context.t.assistant.agent.configureAiModel,
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -275,12 +275,13 @@ class _AgentPageState extends State<AgentPage> {
                         constraints: const BoxConstraints(maxWidth: 460),
                         child: Text(
                           configured
-                              ? context.t.assistant.agent.buildEmptyStateChild
-                              : context.t.assistant.agent.buildEmptyStateChild2(
-                                  context.t.resolve(
-                                    SettingSection.preferences.label,
-                                  ),
-                                ),
+                              ? context.t.assistant.agent.emptyStateDescription
+                              : context.t.assistant.agent
+                                    .emptyStateConfigureModel(
+                                      context.t.resolve(
+                                        SettingSection.preferences.label,
+                                      ),
+                                    ),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeBody,
@@ -879,7 +880,7 @@ class _AgentPageState extends State<AgentPage> {
   Future<void> _confirmDelete(AgentChatSessionMeta meta) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: context.t.assistant.agent.deleteChat,
-      description: context.t.assistant.agent.areYouSureYouWantTo(meta.title),
+      description: context.t.assistant.agent.confirmDeleteChat(meta.title),
       confirmText: context.t.common.delete,
       destructive: true,
     );
@@ -993,7 +994,7 @@ class _AgentPageState extends State<AgentPage> {
   }
 
   String _reasoningLabel(int durationMs) {
-    if (durationMs < 1000) return context.t.assistant.agent.thinking2;
+    if (durationMs < 1000) return context.t.assistant.agent.thinkingDone;
     final seconds = (durationMs / 1000).round();
     if (seconds < 60) {
       return context.t.assistant.agent.thinkingSeconds('$seconds');

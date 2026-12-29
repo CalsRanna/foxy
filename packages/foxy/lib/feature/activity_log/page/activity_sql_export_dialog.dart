@@ -49,11 +49,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         : _generating
         ? context.t.activity.activitySqlExportDialog.generatingSql
         : !hasSql
-        ? context
-              .t
-              .activity
-              .activitySqlExportDialog
-              .thereIsCurrentlyNoSqlStatement
+        ? context.t.activity.activitySqlExportDialog.noExportableSql
         : null;
 
     return FoxyDialog(
@@ -112,14 +108,14 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     final colors = FoxyTheme.colorsOf(context);
     final summary = result.skippedCount > 0
         ? result.statementCount > 0
-              ? context.t.activity.activitySqlExportDialog.buildNoticeSection(
-                  skippedCount: '${result.skippedCount}',
-                  statementCount: '${result.statementCount}',
-                )
-              : context.t.activity.activitySqlExportDialog.buildNoticeSection2(
-                  '${result.skippedCount}',
-                )
-        : context.t.activity.activitySqlExportDialog.exportContainsWarning(
+              ? context.t.activity.activitySqlExportDialog
+                    .skippedWithStatements(
+                      skippedCount: '${result.skippedCount}',
+                      statementCount: '${result.statementCount}',
+                    )
+              : context.t.activity.activitySqlExportDialog
+                    .skippedWithoutStatements('${result.skippedCount}')
+        : context.t.activity.activitySqlExportDialog.exportWarnings(
             '${result.warnings.length}',
           );
     return SelectionArea(
@@ -180,7 +176,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
             _regenerateSql();
           },
           label: Text(
-            context.t.activity.activitySqlExportDialog.buildOptionBarLabel,
+            context.t.activity.activitySqlExportDialog.excludeDbcTables,
           ),
         ),
         ShadCheckbox(
@@ -192,7 +188,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
             _regenerateSql();
           },
           label: Text(
-            context.t.activity.activitySqlExportDialog.buildOptionBarLabel2,
+            context.t.activity.activitySqlExportDialog.prefixDeleteStatements,
           ),
         ),
       ],
@@ -219,24 +215,24 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
                             .t
                             .activity
                             .activitySqlExportDialog
-                            .buildPreviewPanelChild
+                            .sqlGenerationFailed
                       : result.skippedCount > 0
                       ? context
                             .t
                             .activity
                             .activitySqlExportDialog
-                            .buildPreviewPanelChild2
+                            .allChangesSkipped
                       : _excludeDbc
                       ? context
                             .t
                             .activity
                             .activitySqlExportDialog
-                            .buildPreviewPanelChild3
+                            .noWorldSqlForFilters
                       : context
                             .t
                             .activity
                             .activitySqlExportDialog
-                            .buildPreviewPanelChild4,
+                            .noSqlForRecord,
                 ),
               ),
             )
@@ -261,7 +257,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     await Clipboard.setData(ClipboardData(text: sql));
     if (!mounted) return;
     DialogUtil.instance.successMessage(
-      FoxyTexts.msg.activity.activitySqlExportDialog.copyedSqlToClipboard,
+      FoxyTexts.msg.activity.activitySqlExportDialog.copiedSqlToClipboard,
     );
   }
 
@@ -300,7 +296,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         _failed = true;
       });
       DialogUtil.instance.errorMessage(
-        FoxyTexts.msg.activity.activitySqlExportDialog.failedToGenerateSql(
+        FoxyTexts.msg.activity.activitySqlExportDialog.generateSqlFailed(
           FoxyExceptions.describe(error),
         ),
       );

@@ -272,7 +272,7 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
             ? context.t.modules.emoteText.titles.openSlotDialogTitle(
                 '${row.slotIndex}',
               )
-            : context.t.modules.emoteText.titles.openSlotDialogTitle2(
+            : context.t.modules.emoteText.titles.editSlotTextTitle(
                 '${row.slotIndex}',
               ),
         actions: FoxyFormDialog.saveActions(

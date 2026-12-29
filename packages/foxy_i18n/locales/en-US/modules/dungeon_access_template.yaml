@@ -1,9 +1,9 @@
 columns:
-  appliedCamps: "Faction"
+  faction: "Faction"
   comment: "Comment"
   condition: "Requirement"
   conditionDifficultyId: "Difficulty"
-  justCheckTheCaptain: "Leader only"
+  leaderOnly: "Leader only"
   map: "Map"
   maxLevel: "Max level"
   minLevel: "Min level"

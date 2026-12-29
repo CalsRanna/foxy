@@ -12,7 +12,7 @@ fields:
   entry: "掉落模板 ID"
   groupId: "组ID"
   item: "引用行标识"
-  "item2": "物品ID"
+  lootItemId: "物品ID"
   lootMode: "掉落模式"
   maxCount: "最大数量"
   minCount: "最小数量"

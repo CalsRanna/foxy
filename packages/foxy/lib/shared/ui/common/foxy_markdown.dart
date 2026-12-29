@@ -270,7 +270,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
     } on PlatformException {
       if (mounted) {
         DialogUtil.instance.errorMessage(
-          FoxyTexts.msg.shared.markdown.couldNotCopyTheCode,
+          FoxyTexts.msg.shared.markdown.copyCodeFailed,
         );
       }
       return;

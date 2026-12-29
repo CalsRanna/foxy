@@ -39,7 +39,7 @@ class CreatureDialogForm extends StatelessWidget {
         ),
         FoxyDialog.sectionTitle(
           context,
-          context.t.modules.creature.refreshAndMove,
+          context.t.modules.creature.respawnAndMovement,
         ),
         FoxyFormRow.dialog(
           children: [fields.phaseMask, fields.spawnMask, fields.spawnTimeSecs],
@@ -118,7 +118,7 @@ class CreatureView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: context.t.modules.creature.titles.refreshAndMove,
+              title: context.t.modules.creature.titles.respawnAndMovement,
               children: [
                 FoxyFormRow.detail(
                   children: [

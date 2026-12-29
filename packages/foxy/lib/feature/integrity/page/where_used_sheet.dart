@@ -230,11 +230,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           children: [
             FoxyDialog.hint(
               context,
-              context
-                  .t
-                  .integrity
-                  .whereUsedSheet
-                  .quotedQueriesCouldNotBeCompleted,
+              context.t.integrity.whereUsedSheet.queryIncomplete,
             ),
             FoxyButton.outline(
               size: FoxyButtonSize.sm,
@@ -294,7 +290,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
             color: colors.mutedForeground,
           ),
           Text(
-            context.t.integrity.whereUsedSheet.noOtherTableCitingThisRecord,
+            context.t.integrity.whereUsedSheet.noReferences,
             style: TextStyle(
               color: colors.foreground,
               fontSize: FoxyTheme.fontSizeBody,
@@ -303,7 +299,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           ),
           FoxyDialog.hint(
             context,
-            context.t.integrity.whereUsedSheet.buildEmptyStateChildren(
+            context.t.integrity.whereUsedSheet.safeToModify(
               '${report.scannedTableCount}',
             ),
           ),
@@ -430,13 +426,12 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                           Expanded(
                             child: FoxyDialog.hint(
                               context,
-                              context.t.integrity.whereUsedSheet
-                                  .buildGroupCardChild(
-                                    value: '${group.records.length}',
-                                    totalCount: '${group.totalCount}',
-                                    valueOther:
-                                        '${group.totalCount - group.records.length}',
-                                  ),
+                              context.t.integrity.whereUsedSheet.previewTruncated(
+                                value: '${group.records.length}',
+                                totalCount: '${group.totalCount}',
+                                valueOther:
+                                    '${group.totalCount - group.records.length}',
+                              ),
                             ),
                           ),
                         ],
@@ -591,7 +586,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         Expanded(
           child: FoxyDialog.hint(
             context,
-            context.t.integrity.whereUsedSheet.buildSkippedDbcNoticeChild(
+            context.t.integrity.whereUsedSheet.skippedDbcNotice(
               value: '${skipped.length}',
               labels: labels,
               suffix: suffix,
@@ -610,12 +605,12 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         .where((group) => group.errorMessage != null)
         .length;
     final summary = failedTableCount > 0
-        ? context.t.integrity.whereUsedSheet.buildSummaryBar(
+        ? context.t.integrity.whereUsedSheet.summaryWithFailures(
             totalHitCount: '${report.totalHitCount}',
             hitTableCount: '${report.hitTableCount}',
             failedTableCount: '$failedTableCount',
           )
-        : context.t.integrity.whereUsedSheet.buildSummaryBar2(
+        : context.t.integrity.whereUsedSheet.summary(
             totalHitCount: '${report.totalHitCount}',
             hitTableCount: '${report.hitTableCount}',
           );
@@ -708,7 +703,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         barrierDismissible: false,
         builder: (dialogContext) => DialogUtil.errorDialog(
           dialogContext,
-          dialogContext.t.integrity.whereUsedSheet.quotingQueryFailed(message),
+          dialogContext.t.integrity.whereUsedSheet.queryFailed(message),
         ),
       );
     }

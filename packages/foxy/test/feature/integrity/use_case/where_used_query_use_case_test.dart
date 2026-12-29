@@ -214,7 +214,7 @@ void main() {
             dependsOn: const ['Reference'],
             branches: (_) => const [
               ColumnSemanticBranch(
-                label: FoxyMsg.metadataLootFieldSemanticsDirectDropReference0,
+                label: FoxyMsg.metadataLootFieldSemanticsDirectItemDrop,
                 when: [ColumnSemanticCondition.equals('Reference', 0)],
                 semantics: ColumnSemantics.reference(
                   label: FoxyMsg.metadataCreatureQuestItemItemId,

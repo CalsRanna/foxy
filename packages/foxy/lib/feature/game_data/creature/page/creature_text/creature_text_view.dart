@@ -119,7 +119,7 @@ class CreatureTextView extends StatelessWidget {
 
   Widget _buildTextSection(BuildContext context) {
     return FoxyFormSection(
-      title: context.t.modules.creatureText.titles.textAndPerformance,
+      title: context.t.modules.creatureText.titles.textAndPresentation,
       children: [
         FoxyFormRow.detail(
           children: [

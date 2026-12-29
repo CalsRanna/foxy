@@ -208,8 +208,8 @@ class _GameObjectListViewState extends State<GameObjectListView>
       builder: (dialogContext) => FoxyFormDialog(
         tableName: editor.formTableName,
         title: key == null
-            ? context.t.modules.gameObject.titles.addAnExampleOfGameObject
-            : context.t.modules.gameObject.titles.editAnExampleOfTheObject,
+            ? context.t.modules.gameObject.titles.addGameObjectSpawn
+            : context.t.modules.gameObject.titles.editGameObjectSpawn,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: editor.submitting,

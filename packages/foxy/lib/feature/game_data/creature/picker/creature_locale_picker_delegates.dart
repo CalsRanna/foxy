@@ -50,7 +50,7 @@ class CreatureLocalePickerDelegates {
     fields: ['locale', 'greetingLang'],
     fieldLabels: [
       FoxyMsg.metadataCreatureTextLanguage,
-      FoxyMsg.metadataCreaturePickerTribute,
+      FoxyMsg.metadataCreaturePickerGreeting,
     ],
     onLoad: _loadTrainerLocaleRows,
     onSave: (entry, changes) async {

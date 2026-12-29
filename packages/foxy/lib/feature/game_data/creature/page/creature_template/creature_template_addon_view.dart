@@ -39,7 +39,12 @@ class CreatureTemplateAddonView extends StatelessWidget {
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: context.t.modules.creatureTemplate.fields.entry2,
+                        label: context
+                            .t
+                            .modules
+                            .creatureTemplate
+                            .fields
+                            .addonCreatureId,
                         child: FoxyNumberInput<int>(
                           controller: viewModel.entryController,
                           placeholder: 'entry',

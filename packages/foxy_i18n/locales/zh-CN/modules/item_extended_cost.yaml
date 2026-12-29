@@ -1,8 +1,8 @@
 columns:
-  "count0": "数量0"
-  "count1": "数量1"
+  firstItemCount: "数量0"
+  secondItemCount: "数量1"
   honours: "荣誉点数"
-  numberOfArenas: "竞技场点数"
+  arenaPoints: "竞技场点数"
 fields:
   arenaBracket: "竞技场赛制"
   arenaPoints: "竞技场点数"
@@ -20,8 +20,8 @@ fields:
   "itemID4": "物品 ID 4"
   itemPurchaseGroup: "物品购买组"
   requiredArenaRating: "所需评级"
-"item0": "物品0"
-"item1": "物品1"
+firstItem: "物品0"
+secondItem: "物品1"
 titles:
   itemsRequired: "所需物品"
-  restrictedAndPurchaseGroup: "限制与购买组"
+  restrictionsAndPurchaseGroup: "限制与购买组"

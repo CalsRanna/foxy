@@ -282,7 +282,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
+                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -352,7 +352,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
+                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -422,7 +422,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
+                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -466,7 +466,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilADbcTaskIsRunning,
+                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -674,9 +674,8 @@ class DbcSyncUtil {
               errors: [
                 DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  failure: FoxyTexts.msg.sync.dbcSyncUtil.startExportMessage2(
-                    text,
-                  ),
+                  failure: FoxyTexts.msg.sync.dbcSyncUtil
+                      .workerExitedUnexpectedly(text),
                 ),
               ],
             ),

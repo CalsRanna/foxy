@@ -70,7 +70,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
         FoxyFormRow.dialog(
           children: [
             FoxyFormItem(
-              label: context.t.modules.questTemplate.fields.id2,
+              label: context.t.modules.questTemplate.fields.gameObjectId,
               child: FoxyEntityPicker(
                 delegate: WorldEntityPickerDelegates.gameObjectTemplate,
                 controller: viewModel.idController,
@@ -173,7 +173,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.questTemplate.titles.addANewAcceptanceObject,
+        title: context.t.modules.questTemplate.titles.addQuestStarterObject,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

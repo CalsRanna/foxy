@@ -7,6 +7,6 @@ columns:
 fields:
   chance: "几率(%)"
   ench: "随机属性词缀"
-  "ench2": "随机后缀词缀"
-  "ench3": "词缀 ID"
+  randomSuffix: "随机后缀词缀"
+  affixId: "词缀 ID"
   entry: "附魔组 ID"

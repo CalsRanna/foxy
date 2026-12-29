@@ -45,7 +45,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
     final itemInput = FoxyFormItem(
       label: viewModel.hasReference.value
           ? context.t.modules.referenceLootTemplate.fields.item
-          : context.t.modules.referenceLootTemplate.fields.item2,
+          : context.t.modules.referenceLootTemplate.fields.lootItemId,
       child: viewModel.hasReference.value
           ? FoxyNumberInput<int>(
               placeholder: 'Item',

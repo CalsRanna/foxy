@@ -25,7 +25,7 @@ abstract final class GossipActionField {
         ),
       ),
       GossipActionTarget.vendorList => FoxyFormItem(
-        label: context.t.modules.gossipMenuOption.fields.actionMenuId2,
+        label: context.t.modules.gossipMenuOption.fields.vendorListId,
         child: FoxyEntityPicker(
           delegate: CreatureEntityPickerDelegates.vendorList,
           controller: actionMenuIdController,
@@ -33,7 +33,7 @@ abstract final class GossipActionField {
         ),
       ),
       GossipActionTarget.parameter => FoxyFormItem(
-        label: context.t.modules.gossipMenuOption.fields.actionMenuId3,
+        label: context.t.modules.gossipMenuOption.fields.actionParameter,
         child: FoxyNumberInput<int>(
           controller: actionMenuIdController,
           placeholder: 'ActionMenuID',

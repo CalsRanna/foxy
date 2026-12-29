@@ -28,36 +28,35 @@ abstract final class SpellItemEnchantmentFieldSemantics {
             IntegerFieldEditor.enumValue when entry.key == 4 =>
               const ColumnSemantics.enumValues(
                 label: FoxyMsg
-                    .metadataSpellItemEnchantmentFieldSemanticsTheResistanceIsDifferent,
+                    .metadataSpellItemEnchantmentFieldSemanticsResistanceSchool,
                 values: SpellItemEnchantmentConstants
                     .spellItemEnchantmentSchoolOptions,
               ),
             IntegerFieldEditor.enumValue when entry.key == 5 =>
               const ColumnSemantics.enumValues(
                 label: FoxyMsg
-                    .metadataSpellItemEnchantmentFieldSemanticsAuxiliaryProperties,
+                    .metadataSpellItemEnchantmentFieldSemanticsEnchantmentStat,
                 values: SpellItemEnchantmentConstants
                     .spellItemEnchantmentStatOptions,
               ),
             _ => const ColumnSemantics.number(
               label: FoxyMsg
-                  .metadataSpellItemEnchantmentFieldSemanticsAuxiliaryArguments,
+                  .metadataSpellItemEnchantmentFieldSemanticsEnchantmentParameter,
             ),
           },
         ),
     ];
   }
 
-  static List<ColumnSemanticBranch> comparator(
-    List<String> dependsOn,
-  ) => _forColor(
-    dependsOn.single,
-    const ColumnSemantics.enumValues(
-      label: FoxyMsg
-          .metadataSpellItemEnchantmentFieldSemanticsComparisonOfCalculations,
-      values: SpellItemEnchantmentConstants.gemComparators,
-    ),
-  );
+  static List<ColumnSemanticBranch> comparator(List<String> dependsOn) =>
+      _forColor(
+        dependsOn.single,
+        const ColumnSemantics.enumValues(
+          label: FoxyMsg
+              .metadataSpellItemEnchantmentFieldSemanticsComparisonOperator,
+          values: SpellItemEnchantmentConstants.gemComparators,
+        ),
+      );
 
   static List<ColumnSemanticBranch> quantity(List<String> dependsOn) {
     final [left, right] = dependsOn;
@@ -73,7 +72,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
           semantics: type.key == 0
               ? const ColumnSemantics.number(
                   label: FoxyMsg
-                      .metadataSpellItemEnchantmentFieldSemanticsNumberOfFixedStones,
+                      .metadataSpellItemEnchantmentFieldSemanticsFixedGemCount,
                 )
               : _unused,
         ),
@@ -84,8 +83,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
       _forColor(
         dependsOn.single,
         const ColumnSemantics.enumValues(
-          label:
-              FoxyMsg.metadataSpellItemEnchantmentFieldSemanticsRightContrast,
+          label: FoxyMsg.metadataSpellItemEnchantmentFieldSemanticsRightOperand,
           values: SpellItemEnchantmentConstants.rightOperands,
         ),
       );
@@ -107,8 +105,7 @@ abstract final class SpellItemEnchantmentFieldSemantics {
   ) => [
     _disabled(left),
     ColumnSemanticBranch(
-      label: FoxyMsg
-          .metadataSpellItemEnchantmentFieldSemanticsCompareNumberOfGemstones,
+      label: FoxyMsg.metadataSpellItemEnchantmentFieldSemanticsCompareGemCounts,
       when: _active(left),
       semantics: meaning,
     ),

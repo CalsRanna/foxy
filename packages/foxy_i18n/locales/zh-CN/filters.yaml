@@ -26,7 +26,7 @@ currencyType:
 dbcFactionTemplate:
   nameLangZhCN: "阵营名称（Name_lang_zhCN）"
 disable:
-  "commentParams0Params1": "备注或参数（comment / params_0 / params_1）"
+  commentOrParams: "备注或参数（comment / params_0 / params_1）"
   sourcetype: "来源类型（sourceType）"
 dungeonAccessTemplate:
   id: "编号（id）"
@@ -46,7 +46,7 @@ glyphProperty:
   spellid: "法术名称（SpellID）"
 gossipMenu:
   menuid: "编号（MenuID）"
-  "text00Text01": "文本（text0_0 / text0_1）"
+  text: "文本（text0_0 / text0_1）"
 gossipMenuOption:
   actionmenuid: "目标菜单 ID（ActionMenuID）"
   menuid: "菜单 ID（MenuID）"
@@ -56,7 +56,7 @@ holiday:
 instanceTemplate:
   script: "脚本（script）"
 itemDisplayInfo:
-  "modelname0Inventoryicon0": "模型或图标（ModelName0 / InventoryIcon0）"
+  modelOrIcon: "模型或图标（ModelName0 / InventoryIcon0）"
 itemEnchantmentTemplate:
   ench: "附魔编号或名称（ench）"
 itemExtendedCost:
@@ -94,7 +94,7 @@ spellGroup:
   description: "描述（description）"
   groupId: "分组编号（group_id）"
 talent:
-  "spellrank08": "法术编号或名称（SpellRank0..8）"
+  spellRank: "法术编号或名称（SpellRank0..8）"
 trainer:
   greeting: "问候语（Greeting）"
   id: "编号（Id）"

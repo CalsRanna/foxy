@@ -62,7 +62,7 @@ abstract final class DisableFieldSemantics {
           label: FoxyMsg.metadataDisableFieldSemanticsFieldId,
         ),
         4 => const ColumnSemantics.reference(
-          label: FoxyMsg.metadataDisableFieldSemanticsConditionsOfAchievementId,
+          label: FoxyMsg.metadataDisableFieldSemanticsCriterionId,
           reference: ColumnReference(
             table: 'foxy.dbc_achievement_criteria',
             column: 'ID',

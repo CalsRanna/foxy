@@ -23,7 +23,7 @@ class SignedEntitySources {
 
   late final _creature = SignedEntitySource(
     title: FoxyMsg.metadataMenuCreatureTemplateTitle,
-    errorLabel: FoxyMsg.metadataCreaturePickerCouldNotSearchCreatureTemplate,
+    errorLabel: FoxyMsg.metadataCreaturePickerCreatureTemplatesSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<CreatureTemplateRepository>();
       final items = await repo.getBriefCreatureTemplates(
@@ -42,7 +42,7 @@ class SignedEntitySources {
 
   late final _gameObject = SignedEntitySource(
     title: FoxyMsg.metadataMenuGameObjectTemplateTitle,
-    errorLabel: FoxyMsg.metadataSignedPickerCouldNotSearchGameObjectTemplate,
+    errorLabel: FoxyMsg.metadataSignedPickerGameObjectTemplatesSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<GameObjectTemplateRepository>();
       final items = await repo.getBriefGameObjectTemplates(
@@ -62,7 +62,7 @@ class SignedEntitySources {
 
   late final _questSort = SignedEntitySource(
     title: FoxyMsg.metadataMenuQuestSortTitle,
-    errorLabel: FoxyMsg.metadataSignedPickerCouldNotSearchQuestSort,
+    errorLabel: FoxyMsg.metadataSignedPickerQuestCategoriesSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<QuestSortRepository>();
       final items = await repo.getBriefQuestSorts(
@@ -81,7 +81,7 @@ class SignedEntitySources {
 
   late final _areaTable = SignedEntitySource(
     title: FoxyMsg.metadataMenuAreaTableTitle,
-    errorLabel: FoxyMsg.metadataSignedPickerCouldNotSearchArea,
+    errorLabel: FoxyMsg.metadataSignedPickerAreasSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<AreaTableRepository>();
       final items = await repo.getBriefAreaTables(

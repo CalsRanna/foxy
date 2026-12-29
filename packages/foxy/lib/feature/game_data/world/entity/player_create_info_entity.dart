@@ -27,7 +27,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataReferencePickerMapOfBirth,
+    FoxyMsg.metadataReferencePickerStartingMap,
     table: 'foxy.dbc_map',
     column: 'ID',
   )

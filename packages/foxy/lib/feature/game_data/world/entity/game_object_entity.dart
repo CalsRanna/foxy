@@ -60,7 +60,7 @@ class GameObjectEntity with _GameObjectEntityMixin {
     FoxyMsg.metadataCreaturePhaseMask,
     specialValues: {
       1: FoxyMsg.metadataCreaturePhaseMaskSpecialValues,
-      65535: FoxyMsg.metadataCreaturePhaseMaskSpecialValues2,
+      65535: FoxyMsg.metadataCreatureVisibleInAllPhases,
     },
     description: FoxyMsg.metadataGameObjectPhaseMaskDescription,
   )

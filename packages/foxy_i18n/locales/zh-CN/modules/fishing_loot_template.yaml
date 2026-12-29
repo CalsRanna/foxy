@@ -11,7 +11,7 @@ fields:
   entry: "区域 ID"
   groupId: "组 ID"
   item: "引用行标识"
-  "item2": "掉落物品"
+  lootItemId: "掉落物品"
   lootMode: "掉落模式"
   maxCount: "最大数量"
   minCount: "最小数量"

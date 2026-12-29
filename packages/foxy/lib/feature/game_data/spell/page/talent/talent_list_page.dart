@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: TalentEntity,
   filters: (
     id: FoxyMsg.filtersBroadcastTextId,
-    spell: FoxyMsg.filtersTalentSpellrank08,
+    spell: FoxyMsg.filtersTalentSpellRank,
   ),
 );
 

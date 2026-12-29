@@ -47,7 +47,7 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
                 child: FoxyStringInput(
                   controller: controller,
                   placeholder: context.t.shell.directorySettingRow
-                      .selectOrEnterPath(context.t.resolve(target.title)),
+                      .pathInputHint(context.t.resolve(target.title)),
                 ),
               ),
               FoxyButton.outline(
@@ -148,12 +148,12 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                                 .t
                                 .shell
                                 .directorySettingRow
-                                .notConfiguredToExtractIconsAnd
+                                .clientDirectoryNotConfigured
                           : context
                                 .t
                                 .shell
                                 .directorySettingRow
-                                .notConfiguredForImportingAndExporting,
+                                .dbcDirectoryNotConfigured,
                       style: detailStyle,
                     )
                   else

@@ -97,7 +97,7 @@ void main() {
     expect(FoxyTexts.chinese.resolve(error), contains('客户端目录'));
     expect(FoxyTexts.english.resolve(error), 'Client directory is required.');
     final custom = FoxyTexts.community('en-US', {
-      'shell.yaml': 'setupStatus:\n  pleaseChoose: "Select {label}"',
+      'shell.yaml': 'setupStatus:\n  fieldRequired: "Select {label}"',
     });
     expect(custom.resolve(error), FoxyTexts.chinese.resolve(error));
   });

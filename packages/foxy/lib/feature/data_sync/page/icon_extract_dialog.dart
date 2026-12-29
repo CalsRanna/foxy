@@ -66,7 +66,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           return DialogUtil.errorDialog(
             context,
             message == null
-                ? context.t.sync.iconExtractDialog.iconHasFailed
+                ? context.t.sync.iconExtractDialog.iconExtractFailed
                 : context.t.resolve(message),
           );
         }

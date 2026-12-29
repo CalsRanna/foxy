@@ -204,7 +204,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.creatureTemplate.titles.addBioMagic,
+        title: context.t.modules.creatureTemplate.titles.addCreatureSpell,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -221,7 +221,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.creatureTemplate.titles.editBioMethodology,
+        title: context.t.modules.creatureTemplate.titles.editCreatureSpell,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

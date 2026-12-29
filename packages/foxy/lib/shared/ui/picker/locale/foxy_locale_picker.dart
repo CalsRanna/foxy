@@ -82,11 +82,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             enabled: canOpen,
             semanticLabel: canOpen
                 ? context.t.shared.localePicker.editTranslations
-                : context
-                      .t
-                      .shared
-                      .localePicker
-                      .saveTheRecordBeforeEditingTranslations,
+                : context.t.shared.localePicker.saveBeforeEditingTranslations,
             foregroundColor: colors.mutedForeground,
             onPressed: _openLocaleDialog,
           );

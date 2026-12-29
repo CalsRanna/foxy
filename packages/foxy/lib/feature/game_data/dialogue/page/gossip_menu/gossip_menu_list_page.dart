@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: GossipMenuEntity,
   filters: (
     menuId: FoxyMsg.filtersGossipMenuMenuid,
-    text: FoxyMsg.filtersGossipMenuText00Text01,
+    text: FoxyMsg.filtersGossipMenuText,
   ),
 );
 

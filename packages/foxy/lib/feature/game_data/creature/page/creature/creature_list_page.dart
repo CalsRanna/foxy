@@ -208,8 +208,8 @@ class _CreatureListViewState extends State<CreatureListView>
       builder: (dialogContext) => FoxyFormDialog(
         tableName: editor.formTableName,
         title: key == null
-            ? context.t.modules.creature.titles.newBiologicalExample
-            : context.t.modules.creature.titles.editBiologicalExamples,
+            ? context.t.modules.creature.titles.addCreatureSpawn
+            : context.t.modules.creature.titles.editCreatureSpawn,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: editor.submitting,

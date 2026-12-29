@@ -98,8 +98,12 @@ class DbcFactionView extends StatelessWidget {
                   return FoxyLocalePicker(
                     entry: id,
                     controller: viewModel.descriptionLangZhCNController,
-                    title:
-                        context.t.modules.dbcFaction.titles.localizationOfCamps,
+                    title: context
+                        .t
+                        .modules
+                        .dbcFaction
+                        .titles
+                        .factionDescriptionTranslations,
                     placeholder: 'Description_lang_zhCN',
                     delegate: WorldLocalePickerDelegates.dbcFactionDescription,
                     onSaved: viewModel.applyDescriptionLocales,

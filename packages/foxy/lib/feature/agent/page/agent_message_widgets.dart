@@ -136,7 +136,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
     } on PlatformException {
       if (mounted) {
         DialogUtil.instance.errorMessage(
-          FoxyTexts.msg.assistant.agentMessageWidgets.failedToCopyReply,
+          FoxyTexts.msg.assistant.agentMessageWidgets.copyReplyFailed,
         );
       }
       return;

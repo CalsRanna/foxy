@@ -177,7 +177,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
         title: context.t.modules.gameEvent.titles.newEventRefreshPool,
-        description: context.t.modules.gameEvent.showCreateDialogDescription3(
+        description: context.t.modules.gameEvent.createPoolDescription(
           '${widget.eventEntry}',
         ),
         actions: FoxyFormDialog.saveActions(
@@ -196,7 +196,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
         title: context.t.modules.gameEvent.titles.editEventRefreshPool,
-        description: context.t.modules.gameEvent.showEditDialogDescription3(
+        description: context.t.modules.gameEvent.editPoolDescription(
           '${widget.eventEntry}',
         ),
         actions: FoxyFormDialog.saveActions(

@@ -75,17 +75,17 @@ class CreatureTemplateDetailPage extends StatefulWidget {
         12: (texts ?? FoxyTexts.chinese)
             .modules
             .creatureTemplate
-            .disabledTabTooltips2,
+            .disabledTabTooltipLoot,
       if ((template?.pickpocketLoot ?? 0) <= 0)
         13: (texts ?? FoxyTexts.chinese)
             .modules
             .creatureTemplate
-            .disabledTabTooltips3,
+            .disabledTabTooltipPickpocketLoot,
       if ((template?.skinLoot ?? 0) <= 0)
         14: (texts ?? FoxyTexts.chinese)
             .modules
             .creatureTemplate
-            .disabledTabTooltips4,
+            .disabledTabTooltipSkinningLoot,
     };
   }
 }

@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: ItemDisplayInfoEntity,
   filters: (
     id: FoxyMsg.filtersBroadcastTextId,
-    name: FoxyMsg.filtersItemDisplayInfoModelname0Inventoryicon0,
+    name: FoxyMsg.filtersItemDisplayInfoModelOrIcon,
   ),
 );
 

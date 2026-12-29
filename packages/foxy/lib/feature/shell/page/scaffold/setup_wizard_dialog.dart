@@ -243,22 +243,22 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       children: [
         FoxyDialog.sectionTitle(
           context,
-          context.t.shell.setupWizardDialog.step3CompleteSettings,
+          context.t.shell.setupWizardDialog.finishSetupStepTitle,
         ),
         if (importsDbc)
           FoxyDialog.hint(
             context,
-            context.t.shell.setupWizardDialog.buildStep3Children,
+            context.t.shell.setupWizardDialog.dbcStepDescription,
           ),
         if (extractsIcons)
           FoxyDialog.hint(
             context,
-            context.t.shell.setupWizardDialog.drawsTheGameIconFromThe,
+            context.t.shell.setupWizardDialog.extractGameIconsHint,
           ),
         if (!importsDbc && !extractsIcons)
           FoxyDialog.hint(
             context,
-            context.t.shell.setupWizardDialog.buildStep3Children2,
+            context.t.shell.setupWizardDialog.configureLaterDescription,
           ),
       ],
     );

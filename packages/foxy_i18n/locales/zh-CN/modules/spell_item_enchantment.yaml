@@ -36,6 +36,6 @@ titles:
   auxiliaryTriggerConfiguration: "附魔触发配置"
   effectInformation: "效果信息"
   effectType: "效果类型 {slot}"
-  localizeTheApproximationName: "附魔名称本地化"
+  enchantmentNameTranslations: "附魔名称本地化"
   other: "其他"
-  theResistanceIsDifferent: "抗性系别 {slot}"
+  resistanceSchool: "抗性系别 {slot}"

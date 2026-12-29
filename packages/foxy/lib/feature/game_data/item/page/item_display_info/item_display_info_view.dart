@@ -128,7 +128,7 @@ class ItemDisplayInfoView extends StatelessWidget {
               viewModel.helmetGeosetVisId0Controller,
             ),
             _intField(
-              context.t.modules.itemDisplayInfo.fields.theHelmetIsVisible,
+              context.t.modules.itemDisplayInfo.fields.femaleHelmVisible,
               'HelmetGeosetVisID1',
               viewModel.helmetGeosetVisId1Controller,
             ),
@@ -206,7 +206,7 @@ class ItemDisplayInfoView extends StatelessWidget {
               viewModel.texture2Controller,
             ),
             _stringField(
-              context.t.modules.itemDisplayInfo.fields.aTorsoSticker,
+              context.t.modules.itemDisplayInfo.fields.upperTorsoTexture,
               'Texture3',
               viewModel.texture3Controller,
             ),
@@ -215,7 +215,7 @@ class ItemDisplayInfoView extends StatelessWidget {
         FoxyFormRow.detail(
           children: [
             _stringField(
-              context.t.modules.itemDisplayInfo.fields.aTorsoSticker2,
+              context.t.modules.itemDisplayInfo.fields.lowerTorsoTexture,
               'Texture4',
               viewModel.texture4Controller,
             ),

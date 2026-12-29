@@ -141,7 +141,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
                       .modules
                       .achievement
                       .titles
-                      .localizationOfTheConditionOfAchievement,
+                      .criterionDescriptionTranslations,
                   placeholder: 'Description_lang_zhCN',
                   delegate: WorldLocalePickerDelegates
                       .dbcAchievementCriteriaDescription,
@@ -160,7 +160,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         ),
         FoxyDialog.sectionTitle(
           context,
-          context.t.modules.achievement.conditionsAttachedAndTiming,
+          context.t.modules.achievement.conditionsAndTiming,
         ),
         FoxyFormRow.dialog(
           children: [

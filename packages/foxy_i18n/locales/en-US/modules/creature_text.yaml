@@ -19,4 +19,4 @@ fields:
   textRange: "Range"
   type: "Chat type"
 titles:
-  textAndPerformance: "Dialogue and presentation"
+  textAndPresentation: "Dialogue and presentation"

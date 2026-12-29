@@ -28,7 +28,7 @@ class DbcReminderDialog extends StatelessWidget {
     return FoxyDialog(
       size: DialogSize.medium,
       title: context.t.shell.dbcReminderDialog.unimportedDbcDataFound,
-      description: context.t.shell.dbcReminderDialog.goToSetupDataToolTo,
+      description: context.t.shell.dbcReminderDialog.importLatestDbcHint,
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
@@ -51,7 +51,7 @@ class DbcReminderDialog extends StatelessWidget {
           spacing: FoxyTheme.spacingLg,
           children: [
             FoxyDialog.body(
-              context.t.shell.dbcReminderDialog.theDbcTableHasNotBeen(
+              context.t.shell.dbcReminderDialog.missingDbcTablesHint(
                 '${result.missingTables.length}',
               ),
             ),

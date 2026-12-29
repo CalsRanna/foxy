@@ -108,7 +108,7 @@ class _InstanceTemplateListPageState extends State<InstanceTemplateListPage>
           ),
           FoxyTableColumn.fixed(
             width: 120,
-            label: context.t.modules.instanceTemplate.columns.permissionToRide,
+            label: context.t.modules.instanceTemplate.columns.allowMounts,
             cell: (_, item) => Text(
               context.t.resolveOr(
                 CreatureEnums.booleanOptions[item.allowMount],

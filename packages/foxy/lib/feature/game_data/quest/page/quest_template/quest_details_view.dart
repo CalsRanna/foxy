@@ -39,7 +39,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
       FoxyFormRow.detail(
         children: [
           FoxyFormItem(
-            label: context.t.modules.questTemplate.fields.id3,
+            label: context.t.modules.questTemplate.fields.itemEntry,
             child: FoxyNumberInput<int>(
               controller: vm.idController,
               placeholder: 'ID',

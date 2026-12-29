@@ -33,7 +33,7 @@ extension type ActivityTerms<R>._(_Emit<R> _emit) {
 extension type ActivityActivityLogDetailTerms<R>._(_Emit<R> _emit) {
   R get after => _emit(FoxyTextId.activityActivityLogDetailAfter);
   R get before => _emit(FoxyTextId.activityActivityLogDetailBefore);
-  R get buildEmptyChangesBody => _emit(FoxyTextId.activityActivityLogDetailBuildEmptyChangesBody);
+  R get changeUndone => _emit(FoxyTextId.activityActivityLogDetailChangeUndone);
   R get confirmUndo => _emit(FoxyTextId.activityActivityLogDetailConfirmUndo);
   R get copySource => _emit(FoxyTextId.activityActivityLogDetailCopySource);
   R get deleted => _emit(FoxyTextId.activityActivityLogDetailDeleted);
@@ -43,12 +43,12 @@ extension type ActivityActivityLogDetailTerms<R>._(_Emit<R> _emit) {
   R get field => _emit(FoxyTextId.activityActivityLogDetailField);
   R fields(String fieldCount) => _emit(FoxyTextId.activityActivityLogDetailFields, [fieldCount]);
   R impactLog(String value) => _emit(FoxyTextId.activityActivityLogDetailImpactLog, [value]);
-  R get noChangeAtThisTime => _emit(FoxyTextId.activityActivityLogDetailNoChangeAtThisTime);
+  R get newRecordWithoutInitialValues => _emit(FoxyTextId.activityActivityLogDetailNewRecordWithoutInitialValues);
+  R get noChanges => _emit(FoxyTextId.activityActivityLogDetailNoChanges);
+  R get noFieldLevelDetails => _emit(FoxyTextId.activityActivityLogDetailNoFieldLevelDetails);
   R get primaryKeyChanged => _emit(FoxyTextId.activityActivityLogDetailPrimaryKeyChanged);
   R rollbackDescription(String label) => _emit(FoxyTextId.activityActivityLogDetailRollbackDescription, [label]);
   R get sourceWorldBankUnknown => _emit(FoxyTextId.activityActivityLogDetailSourceWorldBankUnknown);
-  R get theChangeWasCancelled => _emit(FoxyTextId.activityActivityLogDetailTheChangeWasCancelled);
-  R get thisDynamicDoesNotRecordThe => _emit(FoxyTextId.activityActivityLogDetailThisDynamicDoesNotRecordThe);
   R get undo => _emit(FoxyTextId.activityActivityLogDetailUndo);
   R get undoChange => _emit(FoxyTextId.activityActivityLogDetailUndoChange);
   R get undoing => _emit(FoxyTextId.activityActivityLogDetailUndoing);
@@ -57,37 +57,37 @@ extension type ActivityActivityLogDetailTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ActivityActivityLogPresentationTerms<R>._(_Emit<R> _emit) {
-  R dAgo(String inDays) => _emit(FoxyTextId.activityActivityLogPresentationDAgo, [inDays]);
+  R daysAgo(String inDays) => _emit(FoxyTextId.activityActivityLogPresentationDaysAgo, [inDays]);
   R get emptyString => _emit(FoxyTextId.activityActivityLogPresentationEmptyString);
-  R hAgo(String inHours) => _emit(FoxyTextId.activityActivityLogPresentationHAgo, [inHours]);
+  R hoursAgo(String inHours) => _emit(FoxyTextId.activityActivityLogPresentationHoursAgo, [inHours]);
   R get justNow => _emit(FoxyTextId.activityActivityLogPresentationJustNow);
-  R minAgo(String inMinutes) => _emit(FoxyTextId.activityActivityLogPresentationMinAgo, [inMinutes]);
+  R minutesAgo(String inMinutes) => _emit(FoxyTextId.activityActivityLogPresentationMinutesAgo, [inMinutes]);
 }
 
 extension type ActivityActivitySqlExportDialogTerms<R>._(_Emit<R> _emit) {
-  R buildNoticeSection({required String skippedCount, required String statementCount}) => _emit(FoxyTextId.activityActivitySqlExportDialogBuildNoticeSection, [skippedCount, statementCount]);
-  R buildNoticeSection2(String skippedCount) => _emit(FoxyTextId.activityActivitySqlExportDialogBuildNoticeSection2, [skippedCount]);
-  R get buildOptionBarLabel => _emit(FoxyTextId.activityActivitySqlExportDialogBuildOptionBarLabel);
-  R get buildOptionBarLabel2 => _emit(FoxyTextId.activityActivitySqlExportDialogBuildOptionBarLabel2);
-  R get buildPreviewPanelChild => _emit(FoxyTextId.activityActivitySqlExportDialogBuildPreviewPanelChild);
-  R get buildPreviewPanelChild2 => _emit(FoxyTextId.activityActivitySqlExportDialogBuildPreviewPanelChild2);
-  R get buildPreviewPanelChild3 => _emit(FoxyTextId.activityActivitySqlExportDialogBuildPreviewPanelChild3);
-  R get buildPreviewPanelChild4 => _emit(FoxyTextId.activityActivitySqlExportDialogBuildPreviewPanelChild4);
+  R get allChangesSkipped => _emit(FoxyTextId.activityActivitySqlExportDialogAllChangesSkipped);
+  R get copiedSqlToClipboard => _emit(FoxyTextId.activityActivitySqlExportDialogCopiedSqlToClipboard);
   R get copySql => _emit(FoxyTextId.activityActivitySqlExportDialogCopySql);
-  R get copyedSqlToClipboard => _emit(FoxyTextId.activityActivitySqlExportDialogCopyedSqlToClipboard);
-  R exportContainsWarning(String value) => _emit(FoxyTextId.activityActivitySqlExportDialogExportContainsWarning, [value]);
+  R get excludeDbcTables => _emit(FoxyTextId.activityActivitySqlExportDialogExcludeDbcTables);
   R get exportSql => _emit(FoxyTextId.activityActivitySqlExportDialogExportSql);
-  R failedToGenerateSql(FoxyMessage reason) => _emit(FoxyTextId.activityActivitySqlExportDialogFailedToGenerateSql, [reason]);
+  R exportWarnings(String value) => _emit(FoxyTextId.activityActivitySqlExportDialogExportWarnings, [value]);
+  R generateSqlFailed(FoxyMessage reason) => _emit(FoxyTextId.activityActivitySqlExportDialogGenerateSqlFailed, [reason]);
   R get generatingSql => _emit(FoxyTextId.activityActivitySqlExportDialogGeneratingSql);
+  R get noExportableSql => _emit(FoxyTextId.activityActivitySqlExportDialogNoExportableSql);
+  R get noSqlForRecord => _emit(FoxyTextId.activityActivitySqlExportDialogNoSqlForRecord);
+  R get noWorldSqlForFilters => _emit(FoxyTextId.activityActivitySqlExportDialogNoWorldSqlForFilters);
+  R get prefixDeleteStatements => _emit(FoxyTextId.activityActivitySqlExportDialogPrefixDeleteStatements);
   R get saveAs => _emit(FoxyTextId.activityActivitySqlExportDialogSaveAs);
+  R skippedWithStatements({required String skippedCount, required String statementCount}) => _emit(FoxyTextId.activityActivitySqlExportDialogSkippedWithStatements, [skippedCount, statementCount]);
+  R skippedWithoutStatements(String skippedCount) => _emit(FoxyTextId.activityActivitySqlExportDialogSkippedWithoutStatements, [skippedCount]);
   R get sqlFileSaved => _emit(FoxyTextId.activityActivitySqlExportDialogSqlFileSaved);
+  R get sqlGenerationFailed => _emit(FoxyTextId.activityActivitySqlExportDialogSqlGenerationFailed);
   R get sqlScript => _emit(FoxyTextId.activityActivitySqlExportDialogSqlScript);
-  R get thereIsCurrentlyNoSqlStatement => _emit(FoxyTextId.activityActivitySqlExportDialogThereIsCurrentlyNoSqlStatement);
 }
 
 extension type ActivityActivitySqlExporterTerms<R>._(_Emit<R> _emit) {
-  R export({required String keyDesc, required String table}) => _emit(FoxyTextId.activityActivitySqlExporterExport, [keyDesc, table]);
-  R noDetails({required String id, required String name}) => _emit(FoxyTextId.activityActivitySqlExporterNoDetails, [id, name]);
+  R skippedMissingRowDetails({required String id, required String name}) => _emit(FoxyTextId.activityActivitySqlExporterSkippedMissingRowDetails, [id, name]);
+  R skippedMissingSnapshot({required String keyDesc, required String table}) => _emit(FoxyTextId.activityActivitySqlExporterSkippedMissingSnapshot, [keyDesc, table]);
 }
 
 extension type ActivityRollbackActivityLogUseCaseTerms<R>._(_Emit<R> _emit) {
@@ -117,13 +117,13 @@ extension type AssistantTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type AssistantAgentTerms<R>._(_Emit<R> _emit) {
-  R areYouSureYouWantTo(String title) => _emit(FoxyTextId.assistantAgentAreYouSureYouWantTo, [title]);
-  R get buildEmptyStateChild => _emit(FoxyTextId.assistantAgentBuildEmptyStateChild);
-  R buildEmptyStateChild2(String label) => _emit(FoxyTextId.assistantAgentBuildEmptyStateChild2, [label]);
   R call({required String arguments, required String name}) => _emit(FoxyTextId.assistantAgentCall, [arguments, name]);
   R get configureAiModel => _emit(FoxyTextId.assistantAgentConfigureAiModel);
+  R confirmDeleteChat(String title) => _emit(FoxyTextId.assistantAgentConfirmDeleteChat, [title]);
   R get conversation => _emit(FoxyTextId.assistantAgentConversation);
   R get deleteChat => _emit(FoxyTextId.assistantAgentDeleteChat);
+  R emptyStateConfigureModel(String label) => _emit(FoxyTextId.assistantAgentEmptyStateConfigureModel, [label]);
+  R get emptyStateDescription => _emit(FoxyTextId.assistantAgentEmptyStateDescription);
   R failedToDeleteSession(FoxyMessage reason) => _emit(FoxyTextId.assistantAgentFailedToDeleteSession, [reason]);
   R foxyRunDiagnostic(String text) => _emit(FoxyTextId.assistantAgentFoxyRunDiagnostic, [text]);
   R get generating => _emit(FoxyTextId.assistantAgentGenerating);
@@ -138,45 +138,45 @@ extension type AssistantAgentTerms<R>._(_Emit<R> _emit) {
   R get scrollToBottom => _emit(FoxyTextId.assistantAgentScrollToBottom);
   R secondFailure(String failureCount) => _emit(FoxyTextId.assistantAgentSecondFailure, [failureCount]);
   R get thinking => _emit(FoxyTextId.assistantAgentThinking);
-  R get thinking2 => _emit(FoxyTextId.assistantAgentThinking2);
+  R get thinkingDone => _emit(FoxyTextId.assistantAgentThinkingDone);
   R thinkingMin(String minutes) => _emit(FoxyTextId.assistantAgentThinkingMin, [minutes]);
   R thinkingMinSec({required String minutes, required String remainder}) => _emit(FoxyTextId.assistantAgentThinkingMinSec, [minutes, remainder]);
   R thinkingSeconds(String seconds) => _emit(FoxyTextId.assistantAgentThinkingSeconds, [seconds]);
   R toolsCallNumbers({required String callCount, required String failureSummary}) => _emit(FoxyTextId.assistantAgentToolsCallNumbers, [callCount, failureSummary]);
   R get toolsUnderImplementation => _emit(FoxyTextId.assistantAgentToolsUnderImplementation);
-  R get whatWouldYouLikeToKnow => _emit(FoxyTextId.assistantAgentWhatWouldYouLikeToKnow);
+  R get welcomePrompt => _emit(FoxyTextId.assistantAgentWelcomePrompt);
 }
 
 extension type AssistantAgentComposerTerms<R>._(_Emit<R> _emit) {
-  R aroundPlusYourQuestions(String displayLabel) => _emit(FoxyTextId.assistantAgentComposerAroundPlusYourQuestions, [displayLabel]);
-  R get buildFooterMeta => _emit(FoxyTextId.assistantAgentComposerBuildFooterMeta);
-  R get clearTheContextOfTheRecord => _emit(FoxyTextId.assistantAgentComposerClearTheContextOfTheRecord);
-  R get clickOnTheRightButtonTo => _emit(FoxyTextId.assistantAgentComposerClickOnTheRightButtonTo);
-  R get configureTheAiModelInThe => _emit(FoxyTextId.assistantAgentComposerConfigureTheAiModelInThe);
+  R askAboutCurrentRecord(String displayLabel) => _emit(FoxyTextId.assistantAgentComposerAskAboutCurrentRecord, [displayLabel]);
+  R get clearRecordContext => _emit(FoxyTextId.assistantAgentComposerClearRecordContext);
+  R get configureModelFirst => _emit(FoxyTextId.assistantAgentComposerConfigureModelFirst);
+  R get configureModelProvider => _emit(FoxyTextId.assistantAgentComposerConfigureModelProvider);
   R get currentRecord => _emit(FoxyTextId.assistantAgentComposerCurrentRecord);
-  R get generatingAResponseCanContinueAsking => _emit(FoxyTextId.assistantAgentComposerGeneratingAResponseCanContinueAsking);
+  R get generatingCanContinueAsking => _emit(FoxyTextId.assistantAgentComposerGeneratingCanContinueAsking);
   R get loadingModelConfiguration => _emit(FoxyTextId.assistantAgentComposerLoadingModelConfiguration);
-  R get loadingModelConfiguration2 => _emit(FoxyTextId.assistantAgentComposerLoadingModelConfiguration2);
-  R get modelServerNotConfigured => _emit(FoxyTextId.assistantAgentComposerModelServerNotConfigured);
-  R get questionsToScholarsForExampleAbout => _emit(FoxyTextId.assistantAgentComposerQuestionsToScholarsForExampleAbout);
+  R get loadingModelConfigurationEllipsis => _emit(FoxyTextId.assistantAgentComposerLoadingModelConfigurationEllipsis);
+  R get questionExamples => _emit(FoxyTextId.assistantAgentComposerQuestionExamples);
   R get sendEnter => _emit(FoxyTextId.assistantAgentComposerSendEnter);
+  R get sendHint => _emit(FoxyTextId.assistantAgentComposerSendHint);
   R get stop => _emit(FoxyTextId.assistantAgentComposerStop);
+  R get stopHint => _emit(FoxyTextId.assistantAgentComposerStopHint);
 }
 
 extension type AssistantAgentMessageWidgetsTerms<R>._(_Emit<R> _emit) {
+  R get copyReplyFailed => _emit(FoxyTextId.assistantAgentMessageWidgetsCopyReplyFailed);
   R get copyResponse => _emit(FoxyTextId.assistantAgentMessageWidgetsCopyResponse);
-  R get failedToCopyReply => _emit(FoxyTextId.assistantAgentMessageWidgetsFailedToCopyReply);
 }
 
 extension type AssistantAgentProviderDialogTerms<R>._(_Emit<R> _emit) {
   AssistantAgentProviderDialogFieldsTerms<R> get fields => AssistantAgentProviderDialogFieldsTerms._(_emit);
-  R get forExampleGpt4O => _emit(FoxyTextId.assistantAgentProviderDialogForExampleGpt4O);
-  R get localServiceCanBeLeftEmpty => _emit(FoxyTextId.assistantAgentProviderDialogLocalServiceCanBeLeftEmpty);
+  R get invalidBaseUrl => _emit(FoxyTextId.assistantAgentProviderDialogInvalidBaseUrl);
+  R get localServiceOptional => _emit(FoxyTextId.assistantAgentProviderDialogLocalServiceOptional);
+  R get missingRequiredFields => _emit(FoxyTextId.assistantAgentProviderDialogMissingRequiredFields);
+  R get modelExample => _emit(FoxyTextId.assistantAgentProviderDialogModelExample);
   R get modelProvider => _emit(FoxyTextId.assistantAgentProviderDialogModelProvider);
-  R get submit => _emit(FoxyTextId.assistantAgentProviderDialogSubmit);
-  R get submit2 => _emit(FoxyTextId.assistantAgentProviderDialogSubmit2);
-  R get summaryOfRequestsForReasoningModels => _emit(FoxyTextId.assistantAgentProviderDialogSummaryOfRequestsForReasoningModels);
-  R useAnyResponsesCompatibleProviderRequests(String baseUrl) => _emit(FoxyTextId.assistantAgentProviderDialogUseAnyResponsesCompatibleProviderRequests, [baseUrl]);
+  R get reasoningSummary => _emit(FoxyTextId.assistantAgentProviderDialogReasoningSummary);
+  R responsesApiHint(String baseUrl) => _emit(FoxyTextId.assistantAgentProviderDialogResponsesApiHint, [baseUrl]);
 }
 
 extension type AssistantAgentProviderDialogFieldsTerms<R>._(_Emit<R> _emit) {
@@ -326,22 +326,22 @@ extension type FeedbackFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type FeedbackReportTerms<R>._(_Emit<R> _emit) {
-  R buildEnvironmentSection({required String appVersion, required String channel, required String databaseLabel, required String dbcStatusLabel, required String localeLabel, required String operatingSystem, required String reportText}) => _emit(FoxyTextId.feedbackReportBuildEnvironmentSection, [appVersion, channel, databaseLabel, dbcStatusLabel, localeLabel, operatingSystem, reportText]);
-  R buildMarkdown(String log) => _emit(FoxyTextId.feedbackReportBuildMarkdown, [log]);
   R detailedDescription(String desc) => _emit(FoxyTextId.feedbackReportDetailedDescription, [desc]);
   R get empty => _emit(FoxyTextId.feedbackReportEmpty);
+  R environmentSection({required String appVersion, required String channel, required String databaseLabel, required String dbcStatusLabel, required String localeLabel, required String operatingSystem, required String reportText}) => _emit(FoxyTextId.feedbackReportEnvironmentSection, [appVersion, channel, databaseLabel, dbcStatusLabel, localeLabel, operatingSystem, reportText]);
+  R errorLogMarkdown(String log) => _emit(FoxyTextId.feedbackReportErrorLogMarkdown, [log]);
   R imported({required String imported, required String total}) => _emit(FoxyTextId.feedbackReportImported, [imported, total]);
   R typeOfFeedback(String label) => _emit(FoxyTextId.feedbackReportTypeOfFeedback, [label]);
 }
 
 extension type HelpTerms<R>._(_Emit<R> _emit) {
   R dependsOn(String value) => _emit(FoxyTextId.helpDependsOn, [value]);
+  R get fieldUnused => _emit(FoxyTextId.helpFieldUnused);
   R kindOfBranchMeaning(String value) => _emit(FoxyTextId.helpKindOfBranchMeaning, [value]);
+  R get meaningDependsOnOtherFields => _emit(FoxyTextId.helpMeaningDependsOnOtherFields);
   R get negative => _emit(FoxyTextId.helpNegative);
   R references(String target) => _emit(FoxyTextId.helpReferences, [target]);
   R get specialValues => _emit(FoxyTextId.helpSpecialValues);
-  R get theMeaningDependsOnOtherFields => _emit(FoxyTextId.helpTheMeaningDependsOnOtherFields);
-  R get thisFieldIsUnusedInThis => _emit(FoxyTextId.helpThisFieldIsUnusedInThis);
 }
 
 extension type IntegrityTerms<R>._(_Emit<R> _emit) {
@@ -354,56 +354,56 @@ extension type IntegrityTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type IntegrityIntegrityCheckTerms<R>._(_Emit<R> _emit) {
-  R aWarning(String warningCount) => _emit(FoxyTextId.integrityIntegrityCheckAWarning, [warningCount]);
+  R get askAgent => _emit(FoxyTextId.integrityIntegrityCheckAskAgent);
   R get askTheScholar => _emit(FoxyTextId.integrityIntegrityCheckAskTheScholar);
-  R get askTheScholar2 => _emit(FoxyTextId.integrityIntegrityCheckAskTheScholar2);
-  R get buildFiltersPlaceholder => _emit(FoxyTextId.integrityIntegrityCheckBuildFiltersPlaceholder);
-  R buildSummaryBar({required String dBC, required String scannedRuleCount, required String scannedTableCount}) => _emit(FoxyTextId.integrityIntegrityCheckBuildSummaryBar, [dBC, scannedRuleCount, scannedTableCount]);
   R get copyReasonUnusual => _emit(FoxyTextId.integrityIntegrityCheckCopyReasonUnusual);
-  R get detailsOfMedicalExaminationProblems => _emit(FoxyTextId.integrityIntegrityCheckDetailsOfMedicalExaminationProblems);
   R get emptyTableText => _emit(FoxyTextId.integrityIntegrityCheckEmptyTableText);
   R error(String errorCount) => _emit(FoxyTextId.integrityIntegrityCheckError, [errorCount]);
-  R get goingToFixIt => _emit(FoxyTextId.integrityIntegrityCheckGoingToFixIt);
+  R get filterPlaceholder => _emit(FoxyTextId.integrityIntegrityCheckFilterPlaceholder);
+  R get goToFix => _emit(FoxyTextId.integrityIntegrityCheckGoToFix);
   R get integrityCheck => _emit(FoxyTextId.integrityIntegrityCheckIntegrityCheck);
   R get issue => _emit(FoxyTextId.integrityIntegrityCheckIssue);
-  R get label0Errors => _emit(FoxyTextId.integrityIntegrityCheckLabel0Errors);
-  R get label0Questions => _emit(FoxyTextId.integrityIntegrityCheckLabel0Questions);
-  R get label0Warnings => _emit(FoxyTextId.integrityIntegrityCheckLabel0Warnings);
+  R get issueDetails => _emit(FoxyTextId.integrityIntegrityCheckIssueDetails);
   R get lastScan => _emit(FoxyTextId.integrityIntegrityCheckLastScan);
+  R get lastScanNoIssues => _emit(FoxyTextId.integrityIntegrityCheckLastScanNoIssues);
   R get location => _emit(FoxyTextId.integrityIntegrityCheckLocation);
-  R get noDataProblemsHaveBeenIdentified => _emit(FoxyTextId.integrityIntegrityCheckNoDataProblemsHaveBeenIdentified);
-  R get noMatchesUnderCurrentFilterConditions => _emit(FoxyTextId.integrityIntegrityCheckNoMatchesUnderCurrentFilterConditions);
+  R get noDetailPageHint => _emit(FoxyTextId.integrityIntegrityCheckNoDetailPageHint);
+  R get noMatchingIssues => _emit(FoxyTextId.integrityIntegrityCheckNoMatchingIssues);
   R open(FoxyMessage title) => _emit(FoxyTextId.integrityIntegrityCheckOpen, [title]);
   R queryFailed(FoxyMessage reason) => _emit(FoxyTextId.integrityIntegrityCheckQueryFailed, [reason]);
   R get reason => _emit(FoxyTextId.integrityIntegrityCheckReason);
+  R get reasonCopied => _emit(FoxyTextId.integrityIntegrityCheckReasonCopied);
   R get recordKey => _emit(FoxyTextId.integrityIntegrityCheckRecordKey);
   R get rule => _emit(FoxyTextId.integrityIntegrityCheckRule);
   R get severity => _emit(FoxyTextId.integrityIntegrityCheckSeverity);
-  R get showIssueDetailDialogChildren => _emit(FoxyTextId.integrityIntegrityCheckShowIssueDetailDialogChildren);
   R get startScan => _emit(FoxyTextId.integrityIntegrityCheckStartScan);
+  R summaryBar({required String dBC, required String scannedRuleCount, required String scannedTableCount}) => _emit(FoxyTextId.integrityIntegrityCheckSummaryBar, [dBC, scannedRuleCount, scannedTableCount]);
   R get table => _emit(FoxyTextId.integrityIntegrityCheckTable);
   R tableWithName({required FoxyMessage label, required String table}) => _emit(FoxyTextId.integrityIntegrityCheckTableWithName, [label, table]);
-  R get theCauseOfTheAnomalyHas => _emit(FoxyTextId.integrityIntegrityCheckTheCauseOfTheAnomalyHas);
   R get viewDetails => _emit(FoxyTextId.integrityIntegrityCheckViewDetails);
+  R warningsCount(String warningCount) => _emit(FoxyTextId.integrityIntegrityCheckWarningsCount, [warningCount]);
+  R get zeroErrors => _emit(FoxyTextId.integrityIntegrityCheckZeroErrors);
+  R get zeroIssues => _emit(FoxyTextId.integrityIntegrityCheckZeroIssues);
+  R get zeroWarnings => _emit(FoxyTextId.integrityIntegrityCheckZeroWarnings);
 }
 
 extension type IntegrityIntegrityCheckDialogTerms<R>._(_Emit<R> _emit) {
   R get cancelScan => _emit(FoxyTextId.integrityIntegrityCheckDialogCancelScan);
-  R completed0Rule0ProblemsDetected(String totalRuleCount) => _emit(FoxyTextId.integrityIntegrityCheckDialogCompleted0Rule0ProblemsDetected, [totalRuleCount]);
-  R completedValueAWatchFoundIt({required String completedRules, required String errorCount, required String issuesFound, required String tablesScanned, required String totalRules, required String warningCount}) => _emit(FoxyTextId.integrityIntegrityCheckDialogCompletedValueAWatchFoundIt, [completedRules, errorCount, issuesFound, tablesScanned, totalRules, warningCount]);
-  R get dataExaminationCompleted => _emit(FoxyTextId.integrityIntegrityCheckDialogDataExaminationCompleted);
-  R get dataMedicalExaminationFailed => _emit(FoxyTextId.integrityIntegrityCheckDialogDataMedicalExaminationFailed);
-  R formatSummary(String skipped) => _emit(FoxyTextId.integrityIntegrityCheckDialogFormatSummary, [skipped]);
-  R formatSummary2({required String scannedRuleCount, required String scannedTableCount, required String skippedText}) => _emit(FoxyTextId.integrityIntegrityCheckDialogFormatSummary2, [scannedRuleCount, scannedTableCount, skippedText]);
-  R formatSummary3({required String errorCount, required String scannedRuleCount, required String scannedTableCount, required String skippedText, required String warningCount}) => _emit(FoxyTextId.integrityIntegrityCheckDialogFormatSummary3, [errorCount, scannedRuleCount, scannedTableCount, skippedText, warningCount]);
-  R get medicalCheckUpsAreCancelled => _emit(FoxyTextId.integrityIntegrityCheckDialogMedicalCheckUpsAreCancelled);
+  R get cancellingScan => _emit(FoxyTextId.integrityIntegrityCheckDialogCancellingScan);
+  R completedNoIssues({required String scannedRuleCount, required String scannedTableCount, required String skippedText}) => _emit(FoxyTextId.integrityIntegrityCheckDialogCompletedNoIssues, [scannedRuleCount, scannedTableCount, skippedText]);
+  R completedWithIssues({required String errorCount, required String scannedRuleCount, required String scannedTableCount, required String skippedText, required String warningCount}) => _emit(FoxyTextId.integrityIntegrityCheckDialogCompletedWithIssues, [errorCount, scannedRuleCount, scannedTableCount, skippedText, warningCount]);
   R get preparingScan => _emit(FoxyTextId.integrityIntegrityCheckDialogPreparingScan);
+  R get scanCancelledMessage => _emit(FoxyTextId.integrityIntegrityCheckDialogScanCancelledMessage);
+  R get scanCancelledTitle => _emit(FoxyTextId.integrityIntegrityCheckDialogScanCancelledTitle);
   R get scanComplete => _emit(FoxyTextId.integrityIntegrityCheckDialogScanComplete);
+  R get scanFailedTitle => _emit(FoxyTextId.integrityIntegrityCheckDialogScanFailedTitle);
+  R get scanFinishedTitle => _emit(FoxyTextId.integrityIntegrityCheckDialogScanFinishedTitle);
+  R scanProgressSummary({required String completedRules, required String errorCount, required String issuesFound, required String tablesScanned, required String totalRules, required String warningCount}) => _emit(FoxyTextId.integrityIntegrityCheckDialogScanProgressSummary, [completedRules, errorCount, issuesFound, tablesScanned, totalRules, warningCount]);
+  R scanStartedSummary(String totalRuleCount) => _emit(FoxyTextId.integrityIntegrityCheckDialogScanStartedSummary, [totalRuleCount]);
   R scanning(String currentRuleLabel) => _emit(FoxyTextId.integrityIntegrityCheckDialogScanning, [currentRuleLabel]);
-  R get scanning2 => _emit(FoxyTextId.integrityIntegrityCheckDialogScanning2);
+  R get scanningTitle => _emit(FoxyTextId.integrityIntegrityCheckDialogScanningTitle);
   R skipDbcNotImported(String currentRuleLabel) => _emit(FoxyTextId.integrityIntegrityCheckDialogSkipDbcNotImported, [currentRuleLabel]);
-  R get theDataCheckHasBeenCancelled => _emit(FoxyTextId.integrityIntegrityCheckDialogTheDataCheckHasBeenCancelled);
-  R get unscanning => _emit(FoxyTextId.integrityIntegrityCheckDialogUnscanning);
+  R skippedDbcSuffix(String skipped) => _emit(FoxyTextId.integrityIntegrityCheckDialogSkippedDbcSuffix, [skipped]);
 }
 
 extension type IntegrityIntegrityCycleCheckTerms<R>._(_Emit<R> _emit) {
@@ -411,26 +411,26 @@ extension type IntegrityIntegrityCycleCheckTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type IntegrityIntegrityScanRulesTerms<R>._(_Emit<R> _emit) {
-  R quotedTemplatesDoesNotExist({required FoxyMessage sourceTableLabel, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesQuotedTemplatesDoesNotExist, [sourceTableLabel, value]);
-  R ruleCreatureConfigBrokenReasonBuilder({required FoxyMessage label, required String sourceColumn, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleCreatureConfigBrokenReasonBuilder, [label, sourceColumn, targetTable, value]);
-  R ruleEntranceReferenceBrokenReasonBuilder({required FoxyMessage fieldLabel, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleEntranceReferenceBrokenReasonBuilder, [fieldLabel, targetTable, value]);
-  R ruleItemNotSyncedDbcReason(String dbcFile) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleItemNotSyncedDbcReason, [dbcFile]);
-  R ruleLootGroupChanceExceededReason({required String formatted, required String group}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleLootGroupChanceExceededReason, [formatted, group]);
-  R ruleLootItemMissingReasonBuilder({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleLootItemMissingReasonBuilder, [targetTable, value]);
-  R rulePoolEventBrokenReason(String node) => _emit(FoxyTextId.integrityIntegrityScanRulesRulePoolEventBrokenReason, [node]);
-  R rulePoolEventBrokenReason2(String node) => _emit(FoxyTextId.integrityIntegrityScanRulesRulePoolEventBrokenReason2, [node]);
-  R rulePoolEventBrokenReasonBuilder({required FoxyMessage fieldLabel, required FoxyMessage parent, required String toLowerCase, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRulePoolEventBrokenReasonBuilder, [fieldLabel, parent, toLowerCase, value]);
-  R rulePoolEventBrokenReasonBuilder2({required FoxyMessage fieldLabel, required String sourceColumn, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRulePoolEventBrokenReasonBuilder2, [fieldLabel, sourceColumn, targetTable, value]);
-  R ruleQuestRelationMissingReasonBuilder({required FoxyMessage noun, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleQuestRelationMissingReasonBuilder, [noun, targetTable, value]);
-  R ruleReferenceLootBrokenReasonBuilder({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleReferenceLootBrokenReasonBuilder, [targetTable, value]);
-  R ruleSpawnReferenceBrokenReasonBuilder({required FoxyMessage targetTableLabel, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleSpawnReferenceBrokenReasonBuilder, [targetTableLabel, value]);
-  R ruleSpawnReferenceBrokenReasonBuilder2({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleSpawnReferenceBrokenReasonBuilder2, [targetTable, value]);
-  R ruleSpawnReferenceBrokenReasonBuilder3(String value) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleSpawnReferenceBrokenReasonBuilder3, [value]);
-  R ruleSpawnReferenceBrokenReasonBuilder4({required FoxyMessage leader, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleSpawnReferenceBrokenReasonBuilder4, [leader, value]);
-  R ruleSpawnReferenceBrokenReasonBuilder5({required String abs, required FoxyMessage targetTableLabel}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleSpawnReferenceBrokenReasonBuilder5, [abs, targetTableLabel]);
-  R ruleVendorItemMissingReasonBuilder(String abs) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleVendorItemMissingReasonBuilder, [abs]);
-  R ruleVendorItemMissingReasonBuilder2({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleVendorItemMissingReasonBuilder2, [targetTable, value]);
-  R ruleWorldDbcReferenceMissingReasonBuilder({required FoxyMessage fieldLabel, required String targetFile, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesRuleWorldDbcReferenceMissingReasonBuilder, [fieldLabel, targetFile, value]);
+  R eventCycle(String node) => _emit(FoxyTextId.integrityIntegrityScanRulesEventCycle, [node]);
+  R itemNotSyncedDbc(String dbcFile) => _emit(FoxyTextId.integrityIntegrityScanRulesItemNotSyncedDbc, [dbcFile]);
+  R lootGroupChanceExceeded({required String formatted, required String group}) => _emit(FoxyTextId.integrityIntegrityScanRulesLootGroupChanceExceeded, [formatted, group]);
+  R missingCreatureConfigTarget({required FoxyMessage label, required String sourceColumn, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingCreatureConfigTarget, [label, sourceColumn, targetTable, value]);
+  R missingEntranceReference({required FoxyMessage fieldLabel, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingEntranceReference, [fieldLabel, targetTable, value]);
+  R missingFormationLeaderSpawn({required FoxyMessage leader, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingFormationLeaderSpawn, [leader, value]);
+  R missingLootItem({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingLootItem, [targetTable, value]);
+  R missingMovementOverrideSpawn(String value) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingMovementOverrideSpawn, [value]);
+  R missingPoolReference({required FoxyMessage fieldLabel, required FoxyMessage parent, required String toLowerCase, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingPoolReference, [fieldLabel, parent, toLowerCase, value]);
+  R missingPoolTarget({required FoxyMessage fieldLabel, required String sourceColumn, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingPoolTarget, [fieldLabel, sourceColumn, targetTable, value]);
+  R missingQuestRelationTarget({required FoxyMessage noun, required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingQuestRelationTarget, [noun, targetTable, value]);
+  R missingReferenceLootGroup({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingReferenceLootGroup, [targetTable, value]);
+  R missingSmartScriptSpawn({required String abs, required FoxyMessage targetTableLabel}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingSmartScriptSpawn, [abs, targetTableLabel]);
+  R missingSpawnAddonTarget({required FoxyMessage targetTableLabel, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingSpawnAddonTarget, [targetTableLabel, value]);
+  R missingTemplate({required FoxyMessage sourceTableLabel, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingTemplate, [sourceTableLabel, value]);
+  R missingVendorItem({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingVendorItem, [targetTable, value]);
+  R missingVendorItemList(String abs) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingVendorItemList, [abs]);
+  R missingWaypointNode({required String targetTable, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingWaypointNode, [targetTable, value]);
+  R missingWorldDbcReference({required FoxyMessage fieldLabel, required String targetFile, required String value}) => _emit(FoxyTextId.integrityIntegrityScanRulesMissingWorldDbcReference, [fieldLabel, targetFile, value]);
+  R poolCycle(String node) => _emit(FoxyTextId.integrityIntegrityScanRulesPoolCycle, [node]);
 }
 
 extension type IntegrityScanTerms<R>._(_Emit<R> _emit) {
@@ -440,25 +440,25 @@ extension type IntegrityScanTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type IntegrityWhereUsedSheetTerms<R>._(_Emit<R> _emit) {
-  R buildEmptyStateChildren(String scannedTableCount) => _emit(FoxyTextId.integrityWhereUsedSheetBuildEmptyStateChildren, [scannedTableCount]);
-  R buildGroupCardChild({required String totalCount, required String value, required String valueOther}) => _emit(FoxyTextId.integrityWhereUsedSheetBuildGroupCardChild, [totalCount, value, valueOther]);
-  R buildSkippedDbcNoticeChild({required String labels, required String suffix, required String value}) => _emit(FoxyTextId.integrityWhereUsedSheetBuildSkippedDbcNoticeChild, [labels, suffix, value]);
-  R buildSummaryBar({required String failedTableCount, required String hitTableCount, required String totalHitCount}) => _emit(FoxyTextId.integrityWhereUsedSheetBuildSummaryBar, [failedTableCount, hitTableCount, totalHitCount]);
-  R buildSummaryBar2({required String hitTableCount, required String totalHitCount}) => _emit(FoxyTextId.integrityWhereUsedSheetBuildSummaryBar2, [hitTableCount, totalHitCount]);
   R get checkingAssociationTableStructure => _emit(FoxyTextId.integrityWhereUsedSheetCheckingAssociationTableStructure);
   R get collapseAll => _emit(FoxyTextId.integrityWhereUsedSheetCollapseAll);
   R get expandAll => _emit(FoxyTextId.integrityWhereUsedSheetExpandAll);
   R fieldWithBranch({required FoxyMessage branch, required FoxyMessage field}) => _emit(FoxyTextId.integrityWhereUsedSheetFieldWithBranch, [branch, field]);
-  R get noOtherTableCitingThisRecord => _emit(FoxyTextId.integrityWhereUsedSheetNoOtherTableCitingThisRecord);
+  R get noReferences => _emit(FoxyTextId.integrityWhereUsedSheetNoReferences);
+  R previewTruncated({required String totalCount, required String value, required String valueOther}) => _emit(FoxyTextId.integrityWhereUsedSheetPreviewTruncated, [totalCount, value, valueOther]);
   R previous({required String totalCount, required String value}) => _emit(FoxyTextId.integrityWhereUsedSheetPrevious, [totalCount, value]);
   R get query => _emit(FoxyTextId.integrityWhereUsedSheetQuery);
   R get queryAnomaly => _emit(FoxyTextId.integrityWhereUsedSheetQueryAnomaly);
+  R queryFailed(FoxyMessage message) => _emit(FoxyTextId.integrityWhereUsedSheetQueryFailed, [message]);
+  R get queryIncomplete => _emit(FoxyTextId.integrityWhereUsedSheetQueryIncomplete);
   R get queryingReferences => _emit(FoxyTextId.integrityWhereUsedSheetQueryingReferences);
-  R get quotedQueriesCouldNotBeCompleted => _emit(FoxyTextId.integrityWhereUsedSheetQuotedQueriesCouldNotBeCompleted);
-  R quotingQueryFailed(FoxyMessage message) => _emit(FoxyTextId.integrityWhereUsedSheetQuotingQueryFailed, [message]);
   R get references => _emit(FoxyTextId.integrityWhereUsedSheetReferences);
   R rule(String totalCount) => _emit(FoxyTextId.integrityWhereUsedSheetRule, [totalCount]);
+  R safeToModify(String scannedTableCount) => _emit(FoxyTextId.integrityWhereUsedSheetSafeToModify, [scannedTableCount]);
   R scannedTable({required String completedTables, required String currentTableLabel, required String totalTables}) => _emit(FoxyTextId.integrityWhereUsedSheetScannedTable, [completedTables, currentTableLabel, totalTables]);
+  R skippedDbcNotice({required String labels, required String suffix, required String value}) => _emit(FoxyTextId.integrityWhereUsedSheetSkippedDbcNotice, [labels, suffix, value]);
+  R summary({required String hitTableCount, required String totalHitCount}) => _emit(FoxyTextId.integrityWhereUsedSheetSummary, [hitTableCount, totalHitCount]);
+  R summaryWithFailures({required String failedTableCount, required String hitTableCount, required String totalHitCount}) => _emit(FoxyTextId.integrityWhereUsedSheetSummaryWithFailures, [failedTableCount, hitTableCount, totalHitCount]);
   R get wait => _emit(FoxyTextId.integrityWhereUsedSheetWait);
 }
 
@@ -547,7 +547,7 @@ extension type ModulesTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesAchievementTerms<R>._(_Emit<R> _emit) {
   ModulesAchievementColumnsTerms<R> get columns => ModulesAchievementColumnsTerms._(_emit);
-  R get conditionsAttachedAndTiming => _emit(FoxyTextId.modulesAchievementConditionsAttachedAndTiming);
+  R get conditionsAndTiming => _emit(FoxyTextId.modulesAchievementConditionsAndTiming);
   ModulesAchievementFieldsTerms<R> get fields => ModulesAchievementFieldsTerms._(_emit);
   ModulesAchievementTitlesTerms<R> get titles => ModulesAchievementTitlesTerms._(_emit);
 }
@@ -562,6 +562,7 @@ extension type ModulesAchievementColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesAchievementFieldsTerms<R>._(_Emit<R> _emit) {
+  R get achievementFlags => _emit(FoxyTextId.modulesAchievementFieldsAchievementFlags);
   R get achievementId => _emit(FoxyTextId.modulesAchievementFieldsAchievementId);
   R get assetId => _emit(FoxyTextId.modulesAchievementFieldsAssetId);
   R get body => _emit(FoxyTextId.modulesAchievementFieldsBody);
@@ -572,16 +573,15 @@ extension type ModulesAchievementFieldsTerms<R>._(_Emit<R> _emit) {
   R get failAsset => _emit(FoxyTextId.modulesAchievementFieldsFailAsset);
   R get failEvent => _emit(FoxyTextId.modulesAchievementFieldsFailEvent);
   R get flags => _emit(FoxyTextId.modulesAchievementFieldsFlags);
-  R get flags2 => _emit(FoxyTextId.modulesAchievementFieldsFlags2);
   R get iconID => _emit(FoxyTextId.modulesAchievementFieldsIconID);
   R get id => _emit(FoxyTextId.modulesAchievementFieldsId);
-  R get id2 => _emit(FoxyTextId.modulesAchievementFieldsId2);
   R get instanceID => _emit(FoxyTextId.modulesAchievementFieldsInstanceID);
   R get itemId => _emit(FoxyTextId.modulesAchievementFieldsItemId);
   R get mailTemplateId => _emit(FoxyTextId.modulesAchievementFieldsMailTemplateId);
   R get minimumcriteria => _emit(FoxyTextId.modulesAchievementFieldsMinimumcriteria);
   R get points => _emit(FoxyTextId.modulesAchievementFieldsPoints);
   R get quantity => _emit(FoxyTextId.modulesAchievementFieldsQuantity);
+  R get rewardEntry => _emit(FoxyTextId.modulesAchievementFieldsRewardEntry);
   R get rewardLangZhCN => _emit(FoxyTextId.modulesAchievementFieldsRewardLangZhCN);
   R get sender => _emit(FoxyTextId.modulesAchievementFieldsSender);
   R get sharescriteria => _emit(FoxyTextId.modulesAchievementFieldsSharescriteria);
@@ -601,15 +601,15 @@ extension type ModulesAchievementFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesAchievementTitlesTerms<R>._(_Emit<R> _emit) {
   R get addReachingConditions => _emit(FoxyTextId.modulesAchievementTitlesAddReachingConditions);
+  R get criterionDescriptionTranslations => _emit(FoxyTextId.modulesAchievementTitlesCriterionDescriptionTranslations);
   R get editCondition => _emit(FoxyTextId.modulesAchievementTitlesEditCondition);
-  R get incentiveLocalizationOfText => _emit(FoxyTextId.modulesAchievementTitlesIncentiveLocalizationOfText);
   R get localisedText => _emit(FoxyTextId.modulesAchievementTitlesLocalisedText);
-  R get localizationOfTheConditionOfAchievement => _emit(FoxyTextId.modulesAchievementTitlesLocalizationOfTheConditionOfAchievement);
   R get localizeDescription => _emit(FoxyTextId.modulesAchievementTitlesLocalizeDescription);
   R get localizingTitles => _emit(FoxyTextId.modulesAchievementTitlesLocalizingTitles);
   R get other => _emit(FoxyTextId.modulesAchievementTitlesOther);
   R get rewardMail => _emit(FoxyTextId.modulesAchievementTitlesRewardMail);
-  R get titleAndItemAwards => _emit(FoxyTextId.modulesAchievementTitlesTitleAndItemAwards);
+  R get rewardTextTranslations => _emit(FoxyTextId.modulesAchievementTitlesRewardTextTranslations);
+  R get titleAndItemRewards => _emit(FoxyTextId.modulesAchievementTitlesTitleAndItemRewards);
 }
 
 extension type ModulesAreaTableTerms<R>._(_Emit<R> _emit) {
@@ -656,9 +656,9 @@ extension type ModulesAreaTableFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesAreaTableTitlesTerms<R>._(_Emit<R> _emit) {
+  R get areaNameTranslations => _emit(FoxyTextId.modulesAreaTableTitlesAreaNameTranslations);
   R get environmentAndSound => _emit(FoxyTextId.modulesAreaTableTitlesEnvironmentAndSound);
   R get liquidType => _emit(FoxyTextId.modulesAreaTableTitlesLiquidType);
-  R get localizationOfAreaNames => _emit(FoxyTextId.modulesAreaTableTitlesLocalizationOfAreaNames);
 }
 
 extension type ModulesAreaTriggerTerms<R>._(_Emit<R> _emit) {
@@ -740,29 +740,27 @@ extension type ModulesConditionTerms<R>._(_Emit<R> _emit) {
   ModulesConditionColumnsTerms<R> get columns => ModulesConditionColumnsTerms._(_emit);
   R get creature => _emit(FoxyTextId.modulesConditionCreature);
   ModulesConditionFieldsTerms<R> get fields => ModulesConditionFieldsTerms._(_emit);
-  R get objective0 => _emit(FoxyTextId.modulesConditionObjective0);
-  R get objective1 => _emit(FoxyTextId.modulesConditionObjective1);
-  R get objective2 => _emit(FoxyTextId.modulesConditionObjective2);
+  R get firstTarget => _emit(FoxyTextId.modulesConditionFirstTarget);
+  R get secondTarget => _emit(FoxyTextId.modulesConditionSecondTarget);
+  R get thirdTarget => _emit(FoxyTextId.modulesConditionThirdTarget);
   ModulesConditionTitlesTerms<R> get titles => ModulesConditionTitlesTerms._(_emit);
 }
 
 extension type ModulesConditionColumnsTerms<R>._(_Emit<R> _emit) {
   R get annotations => _emit(FoxyTextId.modulesConditionColumnsAnnotations);
   R get condition => _emit(FoxyTextId.modulesConditionColumnsCondition);
-  R get parameters1 => _emit(FoxyTextId.modulesConditionColumnsParameters1);
+  R get conditionValue => _emit(FoxyTextId.modulesConditionColumnsConditionValue);
   R get sourceEntry => _emit(FoxyTextId.modulesConditionColumnsSourceEntry);
   R get sourceType => _emit(FoxyTextId.modulesConditionColumnsSourceType);
 }
 
 extension type ModulesConditionFieldsTerms<R>._(_Emit<R> _emit) {
-  R get articlesReferences => _emit(FoxyTextId.modulesConditionFieldsArticlesReferences);
-  R get businessmanBiologicals => _emit(FoxyTextId.modulesConditionFieldsBusinessmanBiologicals);
   R get comment => _emit(FoxyTextId.modulesConditionFieldsComment);
   R get conditionMode => _emit(FoxyTextId.modulesConditionFieldsConditionMode);
   R get conditionReferenceId => _emit(FoxyTextId.modulesConditionFieldsConditionReferenceId);
-  R get conditionReferenceId2 => _emit(FoxyTextId.modulesConditionFieldsConditionReferenceId2);
   R get conditionSourceTypeSmartEvent => _emit(FoxyTextId.modulesConditionFieldsConditionSourceTypeSmartEvent);
   R get conditionTarget => _emit(FoxyTextId.modulesConditionFieldsConditionTarget);
+  R get conditionType => _emit(FoxyTextId.modulesConditionFieldsConditionType);
   R get creatureId => _emit(FoxyTextId.modulesConditionFieldsCreatureId);
   R get defaultSourceGroup => _emit(FoxyTextId.modulesConditionFieldsDefaultSourceGroup);
   R get defaultSourceId => _emit(FoxyTextId.modulesConditionFieldsDefaultSourceId);
@@ -773,6 +771,7 @@ extension type ModulesConditionFieldsTerms<R>._(_Emit<R> _emit) {
   R get gameObject => _emit(FoxyTextId.modulesConditionFieldsGameObject);
   R get generateGuid => _emit(FoxyTextId.modulesConditionFieldsGenerateGuid);
   R get itemId => _emit(FoxyTextId.modulesConditionFieldsItemId);
+  R get itemOrReference => _emit(FoxyTextId.modulesConditionFieldsItemOrReference);
   R get logicalGrouping => _emit(FoxyTextId.modulesConditionFieldsLogicalGrouping);
   R get lootTemplates => _emit(FoxyTextId.modulesConditionFieldsLootTemplates);
   R get negativeCondition => _emit(FoxyTextId.modulesConditionFieldsNegativeCondition);
@@ -785,9 +784,10 @@ extension type ModulesConditionFieldsTerms<R>._(_Emit<R> _emit) {
   R get sourceId => _emit(FoxyTextId.modulesConditionFieldsSourceId);
   R get sourceMode => _emit(FoxyTextId.modulesConditionFieldsSourceMode);
   R get sourceReferenceId => _emit(FoxyTextId.modulesConditionFieldsSourceReferenceId);
-  R get sourceReferenceId2 => _emit(FoxyTextId.modulesConditionFieldsSourceReferenceId2);
+  R get sourceType => _emit(FoxyTextId.modulesConditionFieldsSourceType);
   R get spellId => _emit(FoxyTextId.modulesConditionFieldsSpellId);
   R get value => _emit(FoxyTextId.modulesConditionFieldsValue);
+  R get vendorCreatureId => _emit(FoxyTextId.modulesConditionFieldsVendorCreatureId);
 }
 
 extension type ModulesConditionTitlesTerms<R>._(_Emit<R> _emit) {
@@ -802,11 +802,11 @@ extension type ModulesCreatureTerms<R>._(_Emit<R> _emit) {
   R get exampleOverwrite => _emit(FoxyTextId.modulesCreatureExampleOverwrite);
   R failed({required String action, required FoxyMessage reason}) => _emit(FoxyTextId.modulesCreatureFailed, [action, reason]);
   ModulesCreatureFieldsTerms<R> get fields => ModulesCreatureFieldsTerms._(_emit);
-  R get outOfMembership => _emit(FoxyTextId.modulesCreatureOutOfMembership);
-  R get refreshAndMove => _emit(FoxyTextId.modulesCreatureRefreshAndMove);
   R get reload => _emit(FoxyTextId.modulesCreatureReload);
   R removeDescription(String leaderGuid) => _emit(FoxyTextId.modulesCreatureRemoveDescription, [leaderGuid]);
-  R removeDescription2(String memberGuid) => _emit(FoxyTextId.modulesCreatureRemoveDescription2, [memberGuid]);
+  R removeFromFormationDescription(String memberGuid) => _emit(FoxyTextId.modulesCreatureRemoveFromFormationDescription, [memberGuid]);
+  R get removeMember => _emit(FoxyTextId.modulesCreatureRemoveMember);
+  R get respawnAndMovement => _emit(FoxyTextId.modulesCreatureRespawnAndMovement);
   R succeeded(String action) => _emit(FoxyTextId.modulesCreatureSucceeded, [action]);
   R template(String id) => _emit(FoxyTextId.modulesCreatureTemplate, [id]);
   ModulesCreatureTitlesTerms<R> get titles => ModulesCreatureTitlesTerms._(_emit);
@@ -816,14 +816,14 @@ extension type ModulesCreatureColumnsTerms<R>._(_Emit<R> _emit) {
   R get angle => _emit(FoxyTextId.modulesCreatureColumnsAngle);
   R get area => _emit(FoxyTextId.modulesCreatureColumnsArea);
   R get coordinatesXYZ => _emit(FoxyTextId.modulesCreatureColumnsCoordinatesXYZ);
+  R get firstTurnPoint => _emit(FoxyTextId.modulesCreatureColumnsFirstTurnPoint);
   R get followDistance => _emit(FoxyTextId.modulesCreatureColumnsFollowDistance);
   R get lineUp => _emit(FoxyTextId.modulesCreatureColumnsLineUp);
   R get map => _emit(FoxyTextId.modulesCreatureColumnsMap);
   R get refreshTimeSecs => _emit(FoxyTextId.modulesCreatureColumnsRefreshTimeSecs);
+  R get secondTurnPoint => _emit(FoxyTextId.modulesCreatureColumnsSecondTurnPoint);
   R get subregion => _emit(FoxyTextId.modulesCreatureColumnsSubregion);
   R get templateName => _emit(FoxyTextId.modulesCreatureColumnsTemplateName);
-  R get value1 => _emit(FoxyTextId.modulesCreatureColumnsValue1);
-  R get value2 => _emit(FoxyTextId.modulesCreatureColumnsValue2);
 }
 
 extension type ModulesCreatureFieldsTerms<R>._(_Emit<R> _emit) {
@@ -874,25 +874,25 @@ extension type ModulesCreatureFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesCreatureTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addANewBiologicalFormation => _emit(FoxyTextId.modulesCreatureTitlesAddANewBiologicalFormation);
-  R get editBiologicalExamples => _emit(FoxyTextId.modulesCreatureTitlesEditBiologicalExamples);
-  R get editBiologicalFormations => _emit(FoxyTextId.modulesCreatureTitlesEditBiologicalFormations);
+  R get addCreatureFormation => _emit(FoxyTextId.modulesCreatureTitlesAddCreatureFormation);
+  R get addCreatureSpawn => _emit(FoxyTextId.modulesCreatureTitlesAddCreatureSpawn);
+  R get editCreatureFormation => _emit(FoxyTextId.modulesCreatureTitlesEditCreatureFormation);
+  R get editCreatureSpawn => _emit(FoxyTextId.modulesCreatureTitlesEditCreatureSpawn);
   R get exampleOverwrite => _emit(FoxyTextId.modulesCreatureTitlesExampleOverwrite);
-  R get newBiologicalExample => _emit(FoxyTextId.modulesCreatureTitlesNewBiologicalExample);
   R get overwriteData => _emit(FoxyTextId.modulesCreatureTitlesOverwriteData);
-  R get refreshAndMove => _emit(FoxyTextId.modulesCreatureTitlesRefreshAndMove);
+  R get respawnAndMovement => _emit(FoxyTextId.modulesCreatureTitlesRespawnAndMovement);
 }
 
 extension type ModulesCreatureTemplateTerms<R>._(_Emit<R> _emit) {
   ModulesCreatureTemplateColumnsTerms<R> get columns => ModulesCreatureTemplateColumnsTerms._(_emit);
+  R get disabledTabTooltipLoot => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltipLoot);
+  R get disabledTabTooltipPickpocketLoot => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltipPickpocketLoot);
+  R get disabledTabTooltipSkinningLoot => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltipSkinningLoot);
   R get disabledTabTooltips => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltips);
-  R get disabledTabTooltips2 => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltips2);
-  R get disabledTabTooltips3 => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltips3);
-  R get disabledTabTooltips4 => _emit(FoxyTextId.modulesCreatureTemplateDisabledTabTooltips4);
   ModulesCreatureTemplateFieldsTerms<R> get fields => ModulesCreatureTemplateFieldsTerms._(_emit);
   R get no => _emit(FoxyTextId.modulesCreatureTemplateNo);
   R quoteDropTemplate(String reference) => _emit(FoxyTextId.modulesCreatureTemplateQuoteDropTemplate, [reference]);
-  R get textAndPerformance => _emit(FoxyTextId.modulesCreatureTemplateTextAndPerformance);
+  R get textAndPresentation => _emit(FoxyTextId.modulesCreatureTemplateTextAndPresentation);
   ModulesCreatureTemplateTitlesTerms<R> get titles => ModulesCreatureTemplateTitlesTerms._(_emit);
   R unknown(String school) => _emit(FoxyTextId.modulesCreatureTemplateUnknown, [school]);
   R get unlimited => _emit(FoxyTextId.modulesCreatureTemplateUnlimited);
@@ -904,8 +904,8 @@ extension type ModulesCreatureTemplateColumnsTerms<R>._(_Emit<R> _emit) {
   R get chance => _emit(FoxyTextId.modulesCreatureTemplateColumnsChance);
   R get chatType => _emit(FoxyTextId.modulesCreatureTemplateColumnsChatType);
   R get comment => _emit(FoxyTextId.modulesCreatureTemplateColumnsComment);
-  R get conditionsOfPurchaseId => _emit(FoxyTextId.modulesCreatureTemplateColumnsConditionsOfPurchaseId);
   R get count => _emit(FoxyTextId.modulesCreatureTemplateColumnsCount);
+  R get extendedCostId => _emit(FoxyTextId.modulesCreatureTemplateColumnsExtendedCostId);
   R get group => _emit(FoxyTextId.modulesCreatureTemplateColumnsGroup);
   R get groupId => _emit(FoxyTextId.modulesCreatureTemplateColumnsGroupId);
   R get inventoryCeiling => _emit(FoxyTextId.modulesCreatureTemplateColumnsInventoryCeiling);
@@ -920,19 +920,20 @@ extension type ModulesCreatureTemplateColumnsTerms<R>._(_Emit<R> _emit) {
   R get maxLevel => _emit(FoxyTextId.modulesCreatureTemplateColumnsMaxLevel);
   R get minLevel => _emit(FoxyTextId.modulesCreatureTemplateColumnsMinLevel);
   R get modelName => _emit(FoxyTextId.modulesCreatureTemplateColumnsModelName);
-  R get probabilityOfWeights => _emit(FoxyTextId.modulesCreatureTemplateColumnsProbabilityOfWeights);
   R get quest => _emit(FoxyTextId.modulesCreatureTemplateColumnsQuest);
   R get resistance => _emit(FoxyTextId.modulesCreatureTemplateColumnsResistance);
   R get scale => _emit(FoxyTextId.modulesCreatureTemplateColumnsScale);
+  R get school => _emit(FoxyTextId.modulesCreatureTemplateColumnsSchool);
   R get secondHandWeapons => _emit(FoxyTextId.modulesCreatureTemplateColumnsSecondHandWeapons);
   R get showId => _emit(FoxyTextId.modulesCreatureTemplateColumnsShowId);
   R get sortingCommodities => _emit(FoxyTextId.modulesCreatureTemplateColumnsSortingCommodities);
   R get title => _emit(FoxyTextId.modulesCreatureTemplateColumnsTitle);
-  R get typeOfResistance => _emit(FoxyTextId.modulesCreatureTemplateColumnsTypeOfResistance);
   R get value => _emit(FoxyTextId.modulesCreatureTemplateColumnsValue);
+  R get weight => _emit(FoxyTextId.modulesCreatureTemplateColumnsWeight);
 }
 
 extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
+  R get addonCreatureId => _emit(FoxyTextId.modulesCreatureTemplateFieldsAddonCreatureId);
   R get aiName => _emit(FoxyTextId.modulesCreatureTemplateFieldsAiName);
   R get armorModifier => _emit(FoxyTextId.modulesCreatureTemplateFieldsArmorModifier);
   R get auras => _emit(FoxyTextId.modulesCreatureTemplateFieldsAuras);
@@ -943,11 +944,13 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get bytes2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsBytes2);
   R get chance => _emit(FoxyTextId.modulesCreatureTemplateFieldsChance);
   R get chase => _emit(FoxyTextId.modulesCreatureTemplateFieldsChase);
+  R get clientBuild => _emit(FoxyTextId.modulesCreatureTemplateFieldsClientBuild);
   R get comment => _emit(FoxyTextId.modulesCreatureTemplateFieldsComment);
   R get creatureDisplayID => _emit(FoxyTextId.modulesCreatureTemplateFieldsCreatureDisplayID);
   R get creatureEntry => _emit(FoxyTextId.modulesCreatureTemplateFieldsCreatureEntry);
   R get creatureId => _emit(FoxyTextId.modulesCreatureTemplateFieldsCreatureId);
   R get creatureImmunitiesId => _emit(FoxyTextId.modulesCreatureTemplateFieldsCreatureImmunitiesId);
+  R get creatureType => _emit(FoxyTextId.modulesCreatureTemplateFieldsCreatureType);
   R get damageModifier => _emit(FoxyTextId.modulesCreatureTemplateFieldsDamageModifier);
   R get damageSchool => _emit(FoxyTextId.modulesCreatureTemplateFieldsDamageSchool);
   R get detectionRange => _emit(FoxyTextId.modulesCreatureTemplateFieldsDetectionRange);
@@ -959,9 +962,6 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get dynamicFlags => _emit(FoxyTextId.modulesCreatureTemplateFieldsDynamicFlags);
   R get emote => _emit(FoxyTextId.modulesCreatureTemplateFieldsEmote);
   R get entry => _emit(FoxyTextId.modulesCreatureTemplateFieldsEntry);
-  R get entry2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsEntry2);
-  R get entry3 => _emit(FoxyTextId.modulesCreatureTemplateFieldsEntry3);
-  R get entry4 => _emit(FoxyTextId.modulesCreatureTemplateFieldsEntry4);
   R get exp => _emit(FoxyTextId.modulesCreatureTemplateFieldsExp);
   R get experienceModifier => _emit(FoxyTextId.modulesCreatureTemplateFieldsExperienceModifier);
   R get extendedCost => _emit(FoxyTextId.modulesCreatureTemplateFieldsExtendedCost);
@@ -972,7 +972,6 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get gossipMenuId => _emit(FoxyTextId.modulesCreatureTemplateFieldsGossipMenuId);
   R get ground => _emit(FoxyTextId.modulesCreatureTemplateFieldsGround);
   R get groupId => _emit(FoxyTextId.modulesCreatureTemplateFieldsGroupId);
-  R get groupId2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsGroupId2);
   R get healthModifier => _emit(FoxyTextId.modulesCreatureTemplateFieldsHealthModifier);
   R get hoverHeight => _emit(FoxyTextId.modulesCreatureTemplateFieldsHoverHeight);
   R get iconName => _emit(FoxyTextId.modulesCreatureTemplateFieldsIconName);
@@ -983,8 +982,6 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get isTeamAward1 => _emit(FoxyTextId.modulesCreatureTemplateFieldsIsTeamAward1);
   R get isTeamAward2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsIsTeamAward2);
   R get item => _emit(FoxyTextId.modulesCreatureTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsItem2);
-  R get item3 => _emit(FoxyTextId.modulesCreatureTemplateFieldsItem3);
   R get itemID1 => _emit(FoxyTextId.modulesCreatureTemplateFieldsItemID1);
   R get itemID2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsItemID2);
   R get itemID3 => _emit(FoxyTextId.modulesCreatureTemplateFieldsItemID3);
@@ -994,6 +991,7 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get labelIndex => _emit(FoxyTextId.modulesCreatureTemplateFieldsLabelIndex);
   R get language => _emit(FoxyTextId.modulesCreatureTemplateFieldsLanguage);
   R get lootId => _emit(FoxyTextId.modulesCreatureTemplateFieldsLootId);
+  R get lootItemId => _emit(FoxyTextId.modulesCreatureTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesCreatureTemplateFieldsLootMode);
   R get manaModifier => _emit(FoxyTextId.modulesCreatureTemplateFieldsManaModifier);
   R get maxCount => _emit(FoxyTextId.modulesCreatureTemplateFieldsMaxCount);
@@ -1014,7 +1012,6 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get petSpellDataId => _emit(FoxyTextId.modulesCreatureTemplateFieldsPetSpellDataId);
   R get pickpocketLoot => _emit(FoxyTextId.modulesCreatureTemplateFieldsPickpocketLoot);
   R get probability => _emit(FoxyTextId.modulesCreatureTemplateFieldsProbability);
-  R get probability2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsProbability2);
   R get questRequired => _emit(FoxyTextId.modulesCreatureTemplateFieldsQuestRequired);
   R get racialLeader => _emit(FoxyTextId.modulesCreatureTemplateFieldsRacialLeader);
   R get random => _emit(FoxyTextId.modulesCreatureTemplateFieldsRandom);
@@ -1022,6 +1019,7 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get rangeVariance => _emit(FoxyTextId.modulesCreatureTemplateFieldsRangeVariance);
   R get rank => _emit(FoxyTextId.modulesCreatureTemplateFieldsRank);
   R get reference => _emit(FoxyTextId.modulesCreatureTemplateFieldsReference);
+  R get referencedCreatureEntry => _emit(FoxyTextId.modulesCreatureTemplateFieldsReferencedCreatureEntry);
   R get regenHealth => _emit(FoxyTextId.modulesCreatureTemplateFieldsRegenHealth);
   R get resistance => _emit(FoxyTextId.modulesCreatureTemplateFieldsResistance);
   R get rewOnKillRepFaction1 => _emit(FoxyTextId.modulesCreatureTemplateFieldsRewOnKillRepFaction1);
@@ -1042,40 +1040,42 @@ extension type ModulesCreatureTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get subName => _emit(FoxyTextId.modulesCreatureTemplateFieldsSubName);
   R get swim => _emit(FoxyTextId.modulesCreatureTemplateFieldsSwim);
   R get teamDependent => _emit(FoxyTextId.modulesCreatureTemplateFieldsTeamDependent);
+  R get templateEntry => _emit(FoxyTextId.modulesCreatureTemplateFieldsTemplateEntry);
   R get text => _emit(FoxyTextId.modulesCreatureTemplateFieldsText);
+  R get textGroupId => _emit(FoxyTextId.modulesCreatureTemplateFieldsTextGroupId);
+  R get textProbability => _emit(FoxyTextId.modulesCreatureTemplateFieldsTextProbability);
   R get textRange => _emit(FoxyTextId.modulesCreatureTemplateFieldsTextRange);
   R get trainerId => _emit(FoxyTextId.modulesCreatureTemplateFieldsTrainerId);
   R get type => _emit(FoxyTextId.modulesCreatureTemplateFieldsType);
-  R get type2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsType2);
   R get typeFlags => _emit(FoxyTextId.modulesCreatureTemplateFieldsTypeFlags);
   R get unitClass => _emit(FoxyTextId.modulesCreatureTemplateFieldsUnitClass);
   R get unitFlags => _emit(FoxyTextId.modulesCreatureTemplateFieldsUnitFlags);
   R get unitFlags2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsUnitFlags2);
   R get vehicleId => _emit(FoxyTextId.modulesCreatureTemplateFieldsVehicleId);
+  R get vendorItemOrList => _emit(FoxyTextId.modulesCreatureTemplateFieldsVendorItemOrList);
   R get verifiedBuild => _emit(FoxyTextId.modulesCreatureTemplateFieldsVerifiedBuild);
-  R get verifiedBuild2 => _emit(FoxyTextId.modulesCreatureTemplateFieldsVerifiedBuild2);
   R get visibilityDistanceType => _emit(FoxyTextId.modulesCreatureTemplateFieldsVisibilityDistanceType);
 }
 
 extension type ModulesCreatureTemplateTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addBioMagic => _emit(FoxyTextId.modulesCreatureTemplateTitlesAddBioMagic);
-  R get addBiologicalLines => _emit(FoxyTextId.modulesCreatureTemplateTitlesAddBiologicalLines);
+  R get addCreatureSpell => _emit(FoxyTextId.modulesCreatureTemplateTitlesAddCreatureSpell);
+  R get addCreatureText => _emit(FoxyTextId.modulesCreatureTemplateTitlesAddCreatureText);
   R get addDrop => _emit(FoxyTextId.modulesCreatureTemplateTitlesAddDrop);
   R get addResistance => _emit(FoxyTextId.modulesCreatureTemplateTitlesAddResistance);
   R get combatProperties => _emit(FoxyTextId.modulesCreatureTemplateTitlesCombatProperties);
   R get defaultTrainerBinding => _emit(FoxyTextId.modulesCreatureTemplateTitlesDefaultTrainerBinding);
   R get difficultyAndScripts => _emit(FoxyTextId.modulesCreatureTemplateTitlesDifficultyAndScripts);
   R get drop => _emit(FoxyTextId.modulesCreatureTemplateTitlesDrop);
-  R get editBioMethodology => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditBioMethodology);
-  R get editBiologicalLines => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditBiologicalLines);
   R get editCommodities => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditCommodities);
+  R get editCreatureSpell => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditCreatureSpell);
+  R get editCreatureText => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditCreatureText);
   R get editDeviceTemplate => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditDeviceTemplate);
   R get editFall => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditFall);
   R get editResistance => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditResistance);
   R get editSkinModel => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditSkinModel);
   R get editTaskItems => _emit(FoxyTextId.modulesCreatureTemplateTitlesEditTaskItems);
+  R get flagsAndImmunities => _emit(FoxyTextId.modulesCreatureTemplateTitlesFlagsAndImmunities);
   R get killReputation => _emit(FoxyTextId.modulesCreatureTemplateTitlesKillReputation);
-  R get markingAndImmunization => _emit(FoxyTextId.modulesCreatureTemplateTitlesMarkingAndImmunization);
   R get moveProperties => _emit(FoxyTextId.modulesCreatureTemplateTitlesMoveProperties);
   R get movement => _emit(FoxyTextId.modulesCreatureTemplateTitlesMovement);
   R get newAppearanceModel => _emit(FoxyTextId.modulesCreatureTemplateTitlesNewAppearanceModel);
@@ -1084,7 +1084,7 @@ extension type ModulesCreatureTemplateTitlesTerms<R>._(_Emit<R> _emit) {
   R get newTaskItems => _emit(FoxyTextId.modulesCreatureTemplateTitlesNewTaskItems);
   R get overwriteData => _emit(FoxyTextId.modulesCreatureTemplateTitlesOverwriteData);
   R get serviceendExtraMarker => _emit(FoxyTextId.modulesCreatureTemplateTitlesServiceendExtraMarker);
-  R get typeAndCamp => _emit(FoxyTextId.modulesCreatureTemplateTitlesTypeAndCamp);
+  R get typeAndFaction => _emit(FoxyTextId.modulesCreatureTemplateTitlesTypeAndFaction);
 }
 
 extension type ModulesCreatureTextTerms<R>._(_Emit<R> _emit) {
@@ -1118,7 +1118,7 @@ extension type ModulesCreatureTextFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesCreatureTextTitlesTerms<R>._(_Emit<R> _emit) {
-  R get textAndPerformance => _emit(FoxyTextId.modulesCreatureTextTitlesTextAndPerformance);
+  R get textAndPresentation => _emit(FoxyTextId.modulesCreatureTextTitlesTextAndPresentation);
 }
 
 extension type ModulesCurrencyTypeTerms<R>._(_Emit<R> _emit) {
@@ -1182,9 +1182,9 @@ extension type ModulesDbcFactionFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesDbcFactionTitlesTerms<R>._(_Emit<R> _emit) {
+  R get factionDescriptionTranslations => _emit(FoxyTextId.modulesDbcFactionTitlesFactionDescriptionTranslations);
   R get fatherCamping => _emit(FoxyTextId.modulesDbcFactionTitlesFatherCamping);
   R get initialRevealConfiguration => _emit(FoxyTextId.modulesDbcFactionTitlesInitialRevealConfiguration);
-  R get localizationOfCamps => _emit(FoxyTextId.modulesDbcFactionTitlesLocalizationOfCamps);
   R get localizeCampNames => _emit(FoxyTextId.modulesDbcFactionTitlesLocalizeCampNames);
 }
 
@@ -1235,10 +1235,10 @@ extension type ModulesDisableTerms<R>._(_Emit<R> _emit) {
 extension type ModulesDisableColumnsTerms<R>._(_Emit<R> _emit) {
   R get comment => _emit(FoxyTextId.modulesDisableColumnsComment);
   R get disableType => _emit(FoxyTextId.modulesDisableColumnsDisableType);
+  R get firstParam => _emit(FoxyTextId.modulesDisableColumnsFirstParam);
   R get flags => _emit(FoxyTextId.modulesDisableColumnsFlags);
   R get objectiveId => _emit(FoxyTextId.modulesDisableColumnsObjectiveId);
-  R get parameters0 => _emit(FoxyTextId.modulesDisableColumnsParameters0);
-  R get parameters1 => _emit(FoxyTextId.modulesDisableColumnsParameters1);
+  R get secondParam => _emit(FoxyTextId.modulesDisableColumnsSecondParam);
 }
 
 extension type ModulesDisableFieldsTerms<R>._(_Emit<R> _emit) {
@@ -1286,7 +1286,7 @@ extension type ModulesDisenchantLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get entry => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsEntry);
   R get groupId => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsGroupId);
   R get item => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsItem2);
+  R get lootItemId => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsLootMode);
   R get maxCount => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsMaxCount);
   R get minCount => _emit(FoxyTextId.modulesDisenchantLootTemplateFieldsMinCount);
@@ -1301,11 +1301,11 @@ extension type ModulesDungeonAccessTemplateTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesDungeonAccessTemplateColumnsTerms<R>._(_Emit<R> _emit) {
-  R get appliedCamps => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsAppliedCamps);
   R get comment => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsComment);
   R get condition => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsCondition);
   R get conditionDifficultyId => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsConditionDifficultyId);
-  R get justCheckTheCaptain => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsJustCheckTheCaptain);
+  R get faction => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsFaction);
+  R get leaderOnly => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsLeaderOnly);
   R get map => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsMap);
   R get maxLevel => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsMaxLevel);
   R get minLevel => _emit(FoxyTextId.modulesDungeonAccessTemplateColumnsMinLevel);
@@ -1379,10 +1379,10 @@ extension type ModulesEmoteTextFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesEmoteTextTitlesTerms<R>._(_Emit<R> _emit) {
+  R editSlotTextTitle(String slotIndex) => _emit(FoxyTextId.modulesEmoteTextTitlesEditSlotTextTitle, [slotIndex]);
   R get emoteText => _emit(FoxyTextId.modulesEmoteTextTitlesEmoteText);
   R get localizeEmoticonText => _emit(FoxyTextId.modulesEmoteTextTitlesLocalizeEmoticonText);
   R openSlotDialogTitle(String slotIndex) => _emit(FoxyTextId.modulesEmoteTextTitlesOpenSlotDialogTitle, [slotIndex]);
-  R openSlotDialogTitle2(String slotIndex) => _emit(FoxyTextId.modulesEmoteTextTitlesOpenSlotDialogTitle2, [slotIndex]);
 }
 
 extension type ModulesFishingLootTemplateTerms<R>._(_Emit<R> _emit) {
@@ -1406,7 +1406,7 @@ extension type ModulesFishingLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get entry => _emit(FoxyTextId.modulesFishingLootTemplateFieldsEntry);
   R get groupId => _emit(FoxyTextId.modulesFishingLootTemplateFieldsGroupId);
   R get item => _emit(FoxyTextId.modulesFishingLootTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesFishingLootTemplateFieldsItem2);
+  R get lootItemId => _emit(FoxyTextId.modulesFishingLootTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesFishingLootTemplateFieldsLootMode);
   R get maxCount => _emit(FoxyTextId.modulesFishingLootTemplateFieldsMaxCount);
   R get minCount => _emit(FoxyTextId.modulesFishingLootTemplateFieldsMinCount);
@@ -1416,17 +1416,17 @@ extension type ModulesFishingLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesGameEventTerms<R>._(_Emit<R> _emit) {
   ModulesGameEventColumnsTerms<R> get columns => ModulesGameEventColumnsTerms._(_emit);
+  R createPoolDescription(String eventEntry) => _emit(FoxyTextId.modulesGameEventCreatePoolDescription, [eventEntry]);
+  R createSpawnDescription(String eventEntry) => _emit(FoxyTextId.modulesGameEventCreateSpawnDescription, [eventEntry]);
   R disablePeriod(String eventEntry) => _emit(FoxyTextId.modulesGameEventDisablePeriod, [eventEntry]);
+  R editPoolDescription(String eventEntry) => _emit(FoxyTextId.modulesGameEventEditPoolDescription, [eventEntry]);
+  R editSpawnDescription(String eventEntry) => _emit(FoxyTextId.modulesGameEventEditSpawnDescription, [eventEntry]);
   R enableDuringPeriod(String eventEntry) => _emit(FoxyTextId.modulesGameEventEnableDuringPeriod, [eventEntry]);
   ModulesGameEventFieldsTerms<R> get fields => ModulesGameEventFieldsTerms._(_emit);
   R periodHide(String eventEntry) => _emit(FoxyTextId.modulesGameEventPeriodHide, [eventEntry]);
   R periodUpdate(String eventEntry) => _emit(FoxyTextId.modulesGameEventPeriodUpdate, [eventEntry]);
   R showCreateDialogDescription(String eventEntry) => _emit(FoxyTextId.modulesGameEventShowCreateDialogDescription, [eventEntry]);
-  R showCreateDialogDescription2(String eventEntry) => _emit(FoxyTextId.modulesGameEventShowCreateDialogDescription2, [eventEntry]);
-  R showCreateDialogDescription3(String eventEntry) => _emit(FoxyTextId.modulesGameEventShowCreateDialogDescription3, [eventEntry]);
   R showEditDialogDescription(String eventEntry) => _emit(FoxyTextId.modulesGameEventShowEditDialogDescription, [eventEntry]);
-  R showEditDialogDescription2(String eventEntry) => _emit(FoxyTextId.modulesGameEventShowEditDialogDescription2, [eventEntry]);
-  R showEditDialogDescription3(String eventEntry) => _emit(FoxyTextId.modulesGameEventShowEditDialogDescription3, [eventEntry]);
   ModulesGameEventTitlesTerms<R> get titles => ModulesGameEventTitlesTerms._(_emit);
   R get unlimited => _emit(FoxyTextId.modulesGameEventUnlimited);
 }
@@ -1434,13 +1434,13 @@ extension type ModulesGameEventTerms<R>._(_Emit<R> _emit) {
 extension type ModulesGameEventColumnsTerms<R>._(_Emit<R> _emit) {
   R get biologicalGuid => _emit(FoxyTextId.modulesGameEventColumnsBiologicalGuid);
   R get businessmanGuid => _emit(FoxyTextId.modulesGameEventColumnsBusinessmanGuid);
-  R get conditionsOfPurchaseId => _emit(FoxyTextId.modulesGameEventColumnsConditionsOfPurchaseId);
   R get creatureTemplate => _emit(FoxyTextId.modulesGameEventColumnsCreatureTemplate);
+  R get durationMinutes => _emit(FoxyTextId.modulesGameEventColumnsDurationMinutes);
   R get eventType => _emit(FoxyTextId.modulesGameEventColumnsEventType);
+  R get extendedCostId => _emit(FoxyTextId.modulesGameEventColumnsExtendedCostId);
   R get holidayId => _emit(FoxyTextId.modulesGameEventColumnsHolidayId);
   R get inventoryCeiling => _emit(FoxyTextId.modulesGameEventColumnsInventoryCeiling);
   R get item => _emit(FoxyTextId.modulesGameEventColumnsItem);
-  R get nameOfBusinessman => _emit(FoxyTextId.modulesGameEventColumnsNameOfBusinessman);
   R get objectGuid => _emit(FoxyTextId.modulesGameEventColumnsObjectGuid);
   R get objectTemplate => _emit(FoxyTextId.modulesGameEventColumnsObjectTemplate);
   R get preEventDescription => _emit(FoxyTextId.modulesGameEventColumnsPreEventDescription);
@@ -1452,7 +1452,7 @@ extension type ModulesGameEventColumnsTerms<R>._(_Emit<R> _emit) {
   R get taskName => _emit(FoxyTextId.modulesGameEventColumnsTaskName);
   R get triggerBehavior => _emit(FoxyTextId.modulesGameEventColumnsTriggerBehavior);
   R get value => _emit(FoxyTextId.modulesGameEventColumnsValue);
-  R get value2 => _emit(FoxyTextId.modulesGameEventColumnsValue2);
+  R get vendorName => _emit(FoxyTextId.modulesGameEventColumnsVendorName);
 }
 
 extension type ModulesGameEventFieldsTerms<R>._(_Emit<R> _emit) {
@@ -1461,13 +1461,12 @@ extension type ModulesGameEventFieldsTerms<R>._(_Emit<R> _emit) {
   R get endTime => _emit(FoxyTextId.modulesGameEventFieldsEndTime);
   R get eventEntry => _emit(FoxyTextId.modulesGameEventFieldsEventEntry);
   R get extendedCost => _emit(FoxyTextId.modulesGameEventFieldsExtendedCost);
+  R get gameObjectGuid => _emit(FoxyTextId.modulesGameEventFieldsGameObjectGuid);
+  R get gameObjectId => _emit(FoxyTextId.modulesGameEventFieldsGameObjectId);
   R get guid => _emit(FoxyTextId.modulesGameEventFieldsGuid);
-  R get guid2 => _emit(FoxyTextId.modulesGameEventFieldsGuid2);
-  R get guid3 => _emit(FoxyTextId.modulesGameEventFieldsGuid3);
   R get holiday => _emit(FoxyTextId.modulesGameEventFieldsHoliday);
   R get holidayStage => _emit(FoxyTextId.modulesGameEventFieldsHolidayStage);
   R get id => _emit(FoxyTextId.modulesGameEventFieldsId);
-  R get id2 => _emit(FoxyTextId.modulesGameEventFieldsId2);
   R get incrtime => _emit(FoxyTextId.modulesGameEventFieldsIncrtime);
   R get item => _emit(FoxyTextId.modulesGameEventFieldsItem);
   R get length => _emit(FoxyTextId.modulesGameEventFieldsLength);
@@ -1479,14 +1478,16 @@ extension type ModulesGameEventFieldsTerms<R>._(_Emit<R> _emit) {
   R get questId => _emit(FoxyTextId.modulesGameEventFieldsQuestId);
   R get slot => _emit(FoxyTextId.modulesGameEventFieldsSlot);
   R get startTime => _emit(FoxyTextId.modulesGameEventFieldsStartTime);
+  R get vendorGuid => _emit(FoxyTextId.modulesGameEventFieldsVendorGuid);
   R get worldEvent => _emit(FoxyTextId.modulesGameEventFieldsWorldEvent);
 }
 
 extension type ModulesGameEventTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addAnEventObject => _emit(FoxyTextId.modulesGameEventTitlesAddAnEventObject);
+  R get addCreatureQuest => _emit(FoxyTextId.modulesGameEventTitlesAddCreatureQuest);
+  R get addEventGameObject => _emit(FoxyTextId.modulesGameEventTitlesAddEventGameObject);
   R get addPreEvents => _emit(FoxyTextId.modulesGameEventTitlesAddPreEvents);
   R get additionalSeasonalTasks => _emit(FoxyTextId.modulesGameEventTitlesAdditionalSeasonalTasks);
-  R get editBiologicalTasks => _emit(FoxyTextId.modulesGameEventTitlesEditBiologicalTasks);
+  R get editCreatureQuest => _emit(FoxyTextId.modulesGameEventTitlesEditCreatureQuest);
   R get editEventCommodities => _emit(FoxyTextId.modulesGameEventTitlesEditEventCommodities);
   R get editEventObject => _emit(FoxyTextId.modulesGameEventTitlesEditEventObject);
   R get editEventOrganism => _emit(FoxyTextId.modulesGameEventTitlesEditEventOrganism);
@@ -1494,7 +1495,6 @@ extension type ModulesGameEventTitlesTerms<R>._(_Emit<R> _emit) {
   R get editObjectTasks => _emit(FoxyTextId.modulesGameEventTitlesEditObjectTasks);
   R get editPreEvents => _emit(FoxyTextId.modulesGameEventTitlesEditPreEvents);
   R get editSeasonTasks => _emit(FoxyTextId.modulesGameEventTitlesEditSeasonTasks);
-  R get newBiologicalTask => _emit(FoxyTextId.modulesGameEventTitlesNewBiologicalTask);
   R get newEventCommodity => _emit(FoxyTextId.modulesGameEventTitlesNewEventCommodity);
   R get newEventOrganism => _emit(FoxyTextId.modulesGameEventTitlesNewEventOrganism);
   R get newEventRefreshPool => _emit(FoxyTextId.modulesGameEventTitlesNewEventRefreshPool);
@@ -1506,7 +1506,7 @@ extension type ModulesGameObjectTerms<R>._(_Emit<R> _emit) {
   ModulesGameObjectColumnsTerms<R> get columns => ModulesGameObjectColumnsTerms._(_emit);
   ModulesGameObjectFieldsTerms<R> get fields => ModulesGameObjectFieldsTerms._(_emit);
   R get positionRotate => _emit(FoxyTextId.modulesGameObjectPositionRotate);
-  R get refreshAndScript => _emit(FoxyTextId.modulesGameObjectRefreshAndScript);
+  R get respawnAndScripts => _emit(FoxyTextId.modulesGameObjectRespawnAndScripts);
   R template(String templateId) => _emit(FoxyTextId.modulesGameObjectTemplate, [templateId]);
   ModulesGameObjectTitlesTerms<R> get titles => ModulesGameObjectTitlesTerms._(_emit);
 }
@@ -1549,11 +1549,11 @@ extension type ModulesGameObjectFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesGameObjectTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addAnExampleOfGameObject => _emit(FoxyTextId.modulesGameObjectTitlesAddAnExampleOfGameObject);
-  R get editAnExampleOfTheObject => _emit(FoxyTextId.modulesGameObjectTitlesEditAnExampleOfTheObject);
+  R get addGameObjectSpawn => _emit(FoxyTextId.modulesGameObjectTitlesAddGameObjectSpawn);
+  R get editGameObjectSpawn => _emit(FoxyTextId.modulesGameObjectTitlesEditGameObjectSpawn);
   R get parentRotate => _emit(FoxyTextId.modulesGameObjectTitlesParentRotate);
   R get positionRotate => _emit(FoxyTextId.modulesGameObjectTitlesPositionRotate);
-  R get refreshAndScript => _emit(FoxyTextId.modulesGameObjectTitlesRefreshAndScript);
+  R get respawnAndScripts => _emit(FoxyTextId.modulesGameObjectTitlesRespawnAndScripts);
 }
 
 extension type ModulesGameObjectTemplateTerms<R>._(_Emit<R> _emit) {
@@ -1561,7 +1561,7 @@ extension type ModulesGameObjectTemplateTerms<R>._(_Emit<R> _emit) {
   R get disabledTabTooltips => _emit(FoxyTextId.modulesGameObjectTemplateDisabledTabTooltips);
   ModulesGameObjectTemplateFieldsTerms<R> get fields => ModulesGameObjectTemplateFieldsTerms._(_emit);
   R get no => _emit(FoxyTextId.modulesGameObjectTemplateNo);
-  R get onlyTreasureBoxAndFishPoint => _emit(FoxyTextId.modulesGameObjectTemplateOnlyTreasureBoxAndFishPoint);
+  R get onlyChestsAndFishingHoles => _emit(FoxyTextId.modulesGameObjectTemplateOnlyChestsAndFishingHoles);
   R quoteDropTemplate(String reference) => _emit(FoxyTextId.modulesGameObjectTemplateQuoteDropTemplate, [reference]);
   ModulesGameObjectTemplateTitlesTerms<R> get titles => ModulesGameObjectTemplateTitlesTerms._(_emit);
   R get yes => _emit(FoxyTextId.modulesGameObjectTemplateYes);
@@ -1587,7 +1587,6 @@ extension type ModulesGameObjectTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R display(String labelIndex) => _emit(FoxyTextId.modulesGameObjectTemplateFieldsDisplay, [labelIndex]);
   R get displayId => _emit(FoxyTextId.modulesGameObjectTemplateFieldsDisplayId);
   R get entry => _emit(FoxyTextId.modulesGameObjectTemplateFieldsEntry);
-  R get entry2 => _emit(FoxyTextId.modulesGameObjectTemplateFieldsEntry2);
   R get faction => _emit(FoxyTextId.modulesGameObjectTemplateFieldsFaction);
   R get flags => _emit(FoxyTextId.modulesGameObjectTemplateFieldsFlags);
   R get gameObjectEntry => _emit(FoxyTextId.modulesGameObjectTemplateFieldsGameObjectEntry);
@@ -1595,8 +1594,8 @@ extension type ModulesGameObjectTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get iconName => _emit(FoxyTextId.modulesGameObjectTemplateFieldsIconName);
   R get idx => _emit(FoxyTextId.modulesGameObjectTemplateFieldsIdx);
   R get item => _emit(FoxyTextId.modulesGameObjectTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesGameObjectTemplateFieldsItem2);
   R get itemId => _emit(FoxyTextId.modulesGameObjectTemplateFieldsItemId);
+  R get lootItemId => _emit(FoxyTextId.modulesGameObjectTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesGameObjectTemplateFieldsLootMode);
   R get maxCount => _emit(FoxyTextId.modulesGameObjectTemplateFieldsMaxCount);
   R get maxgold => _emit(FoxyTextId.modulesGameObjectTemplateFieldsMaxgold);
@@ -1607,6 +1606,7 @@ extension type ModulesGameObjectTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get reference => _emit(FoxyTextId.modulesGameObjectTemplateFieldsReference);
   R get scriptName => _emit(FoxyTextId.modulesGameObjectTemplateFieldsScriptName);
   R get size => _emit(FoxyTextId.modulesGameObjectTemplateFieldsSize);
+  R get templateEntry => _emit(FoxyTextId.modulesGameObjectTemplateFieldsTemplateEntry);
   R get type => _emit(FoxyTextId.modulesGameObjectTemplateFieldsType);
   R get unk1 => _emit(FoxyTextId.modulesGameObjectTemplateFieldsUnk1);
   R get verifiedBuild => _emit(FoxyTextId.modulesGameObjectTemplateFieldsVerifiedBuild);
@@ -1743,8 +1743,7 @@ extension type ModulesGossipMenuOptionColumnsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesGossipMenuOptionFieldsTerms<R>._(_Emit<R> _emit) {
   R get actionMenuId => _emit(FoxyTextId.modulesGossipMenuOptionFieldsActionMenuId);
-  R get actionMenuId2 => _emit(FoxyTextId.modulesGossipMenuOptionFieldsActionMenuId2);
-  R get actionMenuId3 => _emit(FoxyTextId.modulesGossipMenuOptionFieldsActionMenuId3);
+  R get actionParameter => _emit(FoxyTextId.modulesGossipMenuOptionFieldsActionParameter);
   R get actionPoiId => _emit(FoxyTextId.modulesGossipMenuOptionFieldsActionPoiId);
   R get boxBroadcastTextId => _emit(FoxyTextId.modulesGossipMenuOptionFieldsBoxBroadcastTextId);
   R get boxCoded => _emit(FoxyTextId.modulesGossipMenuOptionFieldsBoxCoded);
@@ -1757,6 +1756,7 @@ extension type ModulesGossipMenuOptionFieldsTerms<R>._(_Emit<R> _emit) {
   R get optionNpcFlag => _emit(FoxyTextId.modulesGossipMenuOptionFieldsOptionNpcFlag);
   R get optionText => _emit(FoxyTextId.modulesGossipMenuOptionFieldsOptionText);
   R get optionType => _emit(FoxyTextId.modulesGossipMenuOptionFieldsOptionType);
+  R get vendorListId => _emit(FoxyTextId.modulesGossipMenuOptionFieldsVendorListId);
   R get verifiedBuild => _emit(FoxyTextId.modulesGossipMenuOptionFieldsVerifiedBuild);
 }
 
@@ -1845,10 +1845,10 @@ extension type ModulesInstanceTemplateTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesInstanceTemplateColumnsTerms<R>._(_Emit<R> _emit) {
+  R get allowMounts => _emit(FoxyTextId.modulesInstanceTemplateColumnsAllowMounts);
   R get fatherMap => _emit(FoxyTextId.modulesInstanceTemplateColumnsFatherMap);
   R get mapName => _emit(FoxyTextId.modulesInstanceTemplateColumnsMapName);
   R get mapNumber => _emit(FoxyTextId.modulesInstanceTemplateColumnsMapNumber);
-  R get permissionToRide => _emit(FoxyTextId.modulesInstanceTemplateColumnsPermissionToRide);
   R get script => _emit(FoxyTextId.modulesInstanceTemplateColumnsScript);
 }
 
@@ -1871,8 +1871,7 @@ extension type ModulesItemDisplayInfoColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemDisplayInfoFieldsTerms<R>._(_Emit<R> _emit) {
-  R get aTorsoSticker => _emit(FoxyTextId.modulesItemDisplayInfoFieldsATorsoSticker);
-  R get aTorsoSticker2 => _emit(FoxyTextId.modulesItemDisplayInfoFieldsATorsoSticker2);
+  R get femaleHelmVisible => _emit(FoxyTextId.modulesItemDisplayInfoFieldsFemaleHelmVisible);
   R get flags => _emit(FoxyTextId.modulesItemDisplayInfoFieldsFlags);
   R get footpad => _emit(FoxyTextId.modulesItemDisplayInfoFieldsFootpad);
   R get groupSoundIndex => _emit(FoxyTextId.modulesItemDisplayInfoFieldsGroupSoundIndex);
@@ -1884,15 +1883,16 @@ extension type ModulesItemDisplayInfoFieldsTerms<R>._(_Emit<R> _emit) {
   R get leftModelSticker => _emit(FoxyTextId.modulesItemDisplayInfoFieldsLeftModelSticker);
   R get lowerArmPap => _emit(FoxyTextId.modulesItemDisplayInfoFieldsLowerArmPap);
   R get lowerLegPixmap => _emit(FoxyTextId.modulesItemDisplayInfoFieldsLowerLegPixmap);
+  R get lowerTorsoTexture => _emit(FoxyTextId.modulesItemDisplayInfoFieldsLowerTorsoTexture);
   R get mainIcon => _emit(FoxyTextId.modulesItemDisplayInfoFieldsMainIcon);
   R get particleColorId => _emit(FoxyTextId.modulesItemDisplayInfoFieldsParticleColorId);
   R get rightModel => _emit(FoxyTextId.modulesItemDisplayInfoFieldsRightModel);
   R get rightModelTab => _emit(FoxyTextId.modulesItemDisplayInfoFieldsRightModelTab);
   R get spellVisualId => _emit(FoxyTextId.modulesItemDisplayInfoFieldsSpellVisualId);
   R get subIcon => _emit(FoxyTextId.modulesItemDisplayInfoFieldsSubIcon);
-  R get theHelmetIsVisible => _emit(FoxyTextId.modulesItemDisplayInfoFieldsTheHelmetIsVisible);
   R get topArmMap => _emit(FoxyTextId.modulesItemDisplayInfoFieldsTopArmMap);
   R get topLegSticker => _emit(FoxyTextId.modulesItemDisplayInfoFieldsTopLegSticker);
+  R get upperTorsoTexture => _emit(FoxyTextId.modulesItemDisplayInfoFieldsUpperTorsoTexture);
   R get value0 => _emit(FoxyTextId.modulesItemDisplayInfoFieldsValue0);
   R get value1 => _emit(FoxyTextId.modulesItemDisplayInfoFieldsValue1);
   R get value2 => _emit(FoxyTextId.modulesItemDisplayInfoFieldsValue2);
@@ -1918,26 +1918,26 @@ extension type ModulesItemEnchantmentTemplateColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemEnchantmentTemplateFieldsTerms<R>._(_Emit<R> _emit) {
+  R get affixId => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsAffixId);
   R get chance => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsChance);
   R get ench => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsEnch);
-  R get ench2 => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsEnch2);
-  R get ench3 => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsEnch3);
   R get entry => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsEntry);
+  R get randomSuffix => _emit(FoxyTextId.modulesItemEnchantmentTemplateFieldsRandomSuffix);
 }
 
 extension type ModulesItemExtendedCostTerms<R>._(_Emit<R> _emit) {
   ModulesItemExtendedCostColumnsTerms<R> get columns => ModulesItemExtendedCostColumnsTerms._(_emit);
   ModulesItemExtendedCostFieldsTerms<R> get fields => ModulesItemExtendedCostFieldsTerms._(_emit);
-  R get item0 => _emit(FoxyTextId.modulesItemExtendedCostItem0);
-  R get item1 => _emit(FoxyTextId.modulesItemExtendedCostItem1);
+  R get firstItem => _emit(FoxyTextId.modulesItemExtendedCostFirstItem);
+  R get secondItem => _emit(FoxyTextId.modulesItemExtendedCostSecondItem);
   ModulesItemExtendedCostTitlesTerms<R> get titles => ModulesItemExtendedCostTitlesTerms._(_emit);
 }
 
 extension type ModulesItemExtendedCostColumnsTerms<R>._(_Emit<R> _emit) {
-  R get count0 => _emit(FoxyTextId.modulesItemExtendedCostColumnsCount0);
-  R get count1 => _emit(FoxyTextId.modulesItemExtendedCostColumnsCount1);
+  R get arenaPoints => _emit(FoxyTextId.modulesItemExtendedCostColumnsArenaPoints);
+  R get firstItemCount => _emit(FoxyTextId.modulesItemExtendedCostColumnsFirstItemCount);
   R get honours => _emit(FoxyTextId.modulesItemExtendedCostColumnsHonours);
-  R get numberOfArenas => _emit(FoxyTextId.modulesItemExtendedCostColumnsNumberOfArenas);
+  R get secondItemCount => _emit(FoxyTextId.modulesItemExtendedCostColumnsSecondItemCount);
 }
 
 extension type ModulesItemExtendedCostFieldsTerms<R>._(_Emit<R> _emit) {
@@ -1961,7 +1961,7 @@ extension type ModulesItemExtendedCostFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesItemExtendedCostTitlesTerms<R>._(_Emit<R> _emit) {
   R get itemsRequired => _emit(FoxyTextId.modulesItemExtendedCostTitlesItemsRequired);
-  R get restrictedAndPurchaseGroup => _emit(FoxyTextId.modulesItemExtendedCostTitlesRestrictedAndPurchaseGroup);
+  R get restrictionsAndPurchaseGroup => _emit(FoxyTextId.modulesItemExtendedCostTitlesRestrictionsAndPurchaseGroup);
 }
 
 extension type ModulesItemRandomPropertiesTerms<R>._(_Emit<R> _emit) {
@@ -1987,7 +1987,7 @@ extension type ModulesItemRandomPropertiesFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesItemRandomPropertiesTitlesTerms<R>._(_Emit<R> _emit) {
   R get auxiliaryEffect => _emit(FoxyTextId.modulesItemRandomPropertiesTitlesAuxiliaryEffect);
-  R get localizationOfRandomAttributeNames => _emit(FoxyTextId.modulesItemRandomPropertiesTitlesLocalizationOfRandomAttributeNames);
+  R get randomPropertyNameTranslations => _emit(FoxyTextId.modulesItemRandomPropertiesTitlesRandomPropertyNameTranslations);
 }
 
 extension type ModulesItemRandomSuffixTerms<R>._(_Emit<R> _emit) {
@@ -2017,7 +2017,7 @@ extension type ModulesItemRandomSuffixFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesItemRandomSuffixTitlesTerms<R>._(_Emit<R> _emit) {
-  R get auxiliariesAndWeights => _emit(FoxyTextId.modulesItemRandomSuffixTitlesAuxiliariesAndWeights);
+  R get enchantmentsAndWeights => _emit(FoxyTextId.modulesItemRandomSuffixTitlesEnchantmentsAndWeights);
   R get randomSuffixNameLocalizes => _emit(FoxyTextId.modulesItemRandomSuffixTitlesRandomSuffixNameLocalizes);
 }
 
@@ -2135,7 +2135,6 @@ extension type ModulesItemTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get dmgmin2 => _emit(FoxyTextId.modulesItemTemplateFieldsDmgmin2);
   R get duration => _emit(FoxyTextId.modulesItemTemplateFieldsDuration);
   R get entry => _emit(FoxyTextId.modulesItemTemplateFieldsEntry);
-  R get entry2 => _emit(FoxyTextId.modulesItemTemplateFieldsEntry2);
   R get fireres => _emit(FoxyTextId.modulesItemTemplateFieldsFireres);
   R firstType(String firstNumber) => _emit(FoxyTextId.modulesItemTemplateFieldsFirstType, [firstNumber]);
   R firstValue(String firstNumber) => _emit(FoxyTextId.modulesItemTemplateFieldsFirstValue, [firstNumber]);
@@ -2150,12 +2149,13 @@ extension type ModulesItemTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get holyres => _emit(FoxyTextId.modulesItemTemplateFieldsHolyres);
   R get inventoryType => _emit(FoxyTextId.modulesItemTemplateFieldsInventoryType);
   R get item => _emit(FoxyTextId.modulesItemTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesItemTemplateFieldsItem2);
   R get itemLevel => _emit(FoxyTextId.modulesItemTemplateFieldsItemLevel);
   R get itemLimitCategory => _emit(FoxyTextId.modulesItemTemplateFieldsItemLimitCategory);
   R get itemset => _emit(FoxyTextId.modulesItemTemplateFieldsItemset);
   R get languageId => _emit(FoxyTextId.modulesItemTemplateFieldsLanguageId);
   R get lockid => _emit(FoxyTextId.modulesItemTemplateFieldsLockid);
+  R get lootEntry => _emit(FoxyTextId.modulesItemTemplateFieldsLootEntry);
+  R get lootItemId => _emit(FoxyTextId.modulesItemTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesItemTemplateFieldsLootMode);
   R get mapId => _emit(FoxyTextId.modulesItemTemplateFieldsMapId);
   R get material => _emit(FoxyTextId.modulesItemTemplateFieldsMaterial);
@@ -2213,20 +2213,20 @@ extension type ModulesItemTemplateFieldsTerms<R>._(_Emit<R> _emit) {
 extension type ModulesItemTemplateTitlesTerms<R>._(_Emit<R> _emit) {
   R get addDrop => _emit(FoxyTextId.modulesItemTemplateTitlesAddDrop);
   R get booksAndScripts => _emit(FoxyTextId.modulesItemTemplateTitlesBooksAndScripts);
+  R get containersAndMiscellaneous => _emit(FoxyTextId.modulesItemTemplateTitlesContainersAndMiscellaneous);
+  R get damageAndArmor => _emit(FoxyTextId.modulesItemTemplateTitlesDamageAndArmor);
   R get editFall => _emit(FoxyTextId.modulesItemTemplateTitlesEditFall);
   R get flags => _emit(FoxyTextId.modulesItemTemplateTitlesFlags);
-  R get hurtsAndArmor => _emit(FoxyTextId.modulesItemTemplateTitlesHurtsAndArmor);
   R magicTriggerType(String number) => _emit(FoxyTextId.modulesItemTemplateTitlesMagicTriggerType, [number]);
   R get needs => _emit(FoxyTextId.modulesItemTemplateTitlesNeeds);
-  R get packageAndRandom => _emit(FoxyTextId.modulesItemTemplateTitlesPackageAndRandom);
-  R get packagingsAndMiscellaneous => _emit(FoxyTextId.modulesItemTemplateTitlesPackagingsAndMiscellaneous);
   R get pricesAndQuantities => _emit(FoxyTextId.modulesItemTemplateTitlesPricesAndQuantities);
-  R get propertiesAndScales => _emit(FoxyTextId.modulesItemTemplateTitlesPropertiesAndScales);
   R propertiesType(String firstNumber) => _emit(FoxyTextId.modulesItemTemplateTitlesPropertiesType, [firstNumber]);
-  R propertiesType2(String secondNumber) => _emit(FoxyTextId.modulesItemTemplateTitlesPropertiesType2, [secondNumber]);
   R get resistances => _emit(FoxyTextId.modulesItemTemplateTitlesResistances);
-  R get slotsAndGems => _emit(FoxyTextId.modulesItemTemplateTitlesSlotsAndGems);
+  R secondStatType(String secondNumber) => _emit(FoxyTextId.modulesItemTemplateTitlesSecondStatType, [secondNumber]);
+  R get setsAndRandomEnchantments => _emit(FoxyTextId.modulesItemTemplateTitlesSetsAndRandomEnchantments);
+  R get socketsAndGems => _emit(FoxyTextId.modulesItemTemplateTitlesSocketsAndGems);
   R get spell => _emit(FoxyTextId.modulesItemTemplateTitlesSpell);
+  R get statsAndScaling => _emit(FoxyTextId.modulesItemTemplateTitlesStatsAndScaling);
 }
 
 extension type ModulesLootTemplateTerms<R>._(_Emit<R> _emit) {
@@ -2250,7 +2250,7 @@ extension type ModulesLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get entry => _emit(FoxyTextId.modulesLootTemplateFieldsEntry);
   R get groupId => _emit(FoxyTextId.modulesLootTemplateFieldsGroupId);
   R get item => _emit(FoxyTextId.modulesLootTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesLootTemplateFieldsItem2);
+  R get lootItemId => _emit(FoxyTextId.modulesLootTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesLootTemplateFieldsLootMode);
   R get maxCount => _emit(FoxyTextId.modulesLootTemplateFieldsMaxCount);
   R get minCount => _emit(FoxyTextId.modulesLootTemplateFieldsMinCount);
@@ -2279,7 +2279,7 @@ extension type ModulesMailLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get entry => _emit(FoxyTextId.modulesMailLootTemplateFieldsEntry);
   R get groupId => _emit(FoxyTextId.modulesMailLootTemplateFieldsGroupId);
   R get item => _emit(FoxyTextId.modulesMailLootTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesMailLootTemplateFieldsItem2);
+  R get lootItemId => _emit(FoxyTextId.modulesMailLootTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesMailLootTemplateFieldsLootMode);
   R get maxCount => _emit(FoxyTextId.modulesMailLootTemplateFieldsMaxCount);
   R get minCount => _emit(FoxyTextId.modulesMailLootTemplateFieldsMinCount);
@@ -2294,8 +2294,8 @@ extension type ModulesNpcTextTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesNpcTextColumnsTerms<R>._(_Emit<R> _emit) {
-  R get text0 => _emit(FoxyTextId.modulesNpcTextColumnsText0);
-  R get text1 => _emit(FoxyTextId.modulesNpcTextColumnsText1);
+  R get firstText => _emit(FoxyTextId.modulesNpcTextColumnsFirstText);
+  R get secondText => _emit(FoxyTextId.modulesNpcTextColumnsSecondText);
 }
 
 extension type ModulesNpcTextFieldsTerms<R>._(_Emit<R> _emit) {
@@ -2315,26 +2315,26 @@ extension type ModulesNpcTextFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesNpcTextTitlesTerms<R>._(_Emit<R> _emit) {
+  R firstVariantText(String labelIndex) => _emit(FoxyTextId.modulesNpcTextTitlesFirstVariantText, [labelIndex]);
   R group(String labelIndex) => _emit(FoxyTextId.modulesNpcTextTitlesGroup, [labelIndex]);
-  R text0(String labelIndex) => _emit(FoxyTextId.modulesNpcTextTitlesText0, [labelIndex]);
-  R text1(String labelIndex) => _emit(FoxyTextId.modulesNpcTextTitlesText1, [labelIndex]);
+  R secondVariantText(String labelIndex) => _emit(FoxyTextId.modulesNpcTextTitlesSecondVariantText, [labelIndex]);
   R textLanguage(String labelIndex) => _emit(FoxyTextId.modulesNpcTextTitlesTextLanguage, [labelIndex]);
 }
 
 extension type ModulesNpcVendorTerms<R>._(_Emit<R> _emit) {
   ModulesNpcVendorColumnsTerms<R> get columns => ModulesNpcVendorColumnsTerms._(_emit);
   ModulesNpcVendorFieldsTerms<R> get fields => ModulesNpcVendorFieldsTerms._(_emit);
-  R get openTheBioTemplateToWhich => _emit(FoxyTextId.modulesNpcVendorOpenTheBioTemplateToWhich);
+  R get openCreatureTemplate => _emit(FoxyTextId.modulesNpcVendorOpenCreatureTemplate);
   R get unlimited => _emit(FoxyTextId.modulesNpcVendorUnlimited);
 }
 
 extension type ModulesNpcVendorColumnsTerms<R>._(_Emit<R> _emit) {
   R get biologicalTemplateId => _emit(FoxyTextId.modulesNpcVendorColumnsBiologicalTemplateId);
-  R get conditionsOfPurchaseId => _emit(FoxyTextId.modulesNpcVendorColumnsConditionsOfPurchaseId);
+  R get extendedCostId => _emit(FoxyTextId.modulesNpcVendorColumnsExtendedCostId);
   R get inventoryCeiling => _emit(FoxyTextId.modulesNpcVendorColumnsInventoryCeiling);
   R get itemOrList => _emit(FoxyTextId.modulesNpcVendorColumnsItemOrList);
-  R get nameOfBusinessman => _emit(FoxyTextId.modulesNpcVendorColumnsNameOfBusinessman);
   R get sortingCommodities => _emit(FoxyTextId.modulesNpcVendorColumnsSortingCommodities);
+  R get vendorName => _emit(FoxyTextId.modulesNpcVendorColumnsVendorName);
 }
 
 extension type ModulesNpcVendorFieldsTerms<R>._(_Emit<R> _emit) {
@@ -2421,10 +2421,10 @@ extension type ModulesPlayerCreateInfoFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesPlayerCreateInfoTitlesTerms<R>._(_Emit<R> _emit) {
   R get addAction => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesAddAction);
-  R get addCustomMagic => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesAddCustomMagic);
+  R get addCustomSpell => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesAddCustomSpell);
   R get addStartItem => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesAddStartItem);
   R get editActions => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesEditActions);
-  R get editCustomMagic => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesEditCustomMagic);
+  R get editCustomSpell => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesEditCustomSpell);
   R get editStartItem => _emit(FoxyTextId.modulesPlayerCreateInfoTitlesEditStartItem);
 }
 
@@ -2440,13 +2440,13 @@ extension type ModulesPoolTemplateColumnsTerms<R>._(_Emit<R> _emit) {
   R get annotations => _emit(FoxyTextId.modulesPoolTemplateColumnsAnnotations);
   R get biologicalGuid => _emit(FoxyTextId.modulesPoolTemplateColumnsBiologicalGuid);
   R get creatureTemplate => _emit(FoxyTextId.modulesPoolTemplateColumnsCreatureTemplate);
-  R get iLlCleanUpThePool => _emit(FoxyTextId.modulesPoolTemplateColumnsILlCleanUpThePool);
   R get koizumiDescription => _emit(FoxyTextId.modulesPoolTemplateColumnsKoizumiDescription);
   R get objectGuid => _emit(FoxyTextId.modulesPoolTemplateColumnsObjectGuid);
   R get objectTemplate => _emit(FoxyTextId.modulesPoolTemplateColumnsObjectTemplate);
   R get questId => _emit(FoxyTextId.modulesPoolTemplateColumnsQuestId);
   R get refreshCaps => _emit(FoxyTextId.modulesPoolTemplateColumnsRefreshCaps);
   R get strengthProbability => _emit(FoxyTextId.modulesPoolTemplateColumnsStrengthProbability);
+  R get subpool => _emit(FoxyTextId.modulesPoolTemplateColumnsSubpool);
   R get taskName => _emit(FoxyTextId.modulesPoolTemplateColumnsTaskName);
 }
 
@@ -2454,23 +2454,23 @@ extension type ModulesPoolTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get chance => _emit(FoxyTextId.modulesPoolTemplateFieldsChance);
   R get description => _emit(FoxyTextId.modulesPoolTemplateFieldsDescription);
   R get entry => _emit(FoxyTextId.modulesPoolTemplateFieldsEntry);
-  R get entry2 => _emit(FoxyTextId.modulesPoolTemplateFieldsEntry2);
+  R get gameObjectGuid => _emit(FoxyTextId.modulesPoolTemplateFieldsGameObjectGuid);
   R get guid => _emit(FoxyTextId.modulesPoolTemplateFieldsGuid);
-  R get guid2 => _emit(FoxyTextId.modulesPoolTemplateFieldsGuid2);
   R get maxLimit => _emit(FoxyTextId.modulesPoolTemplateFieldsMaxLimit);
   R get motherPool => _emit(FoxyTextId.modulesPoolTemplateFieldsMotherPool);
   R get poolEntry => _emit(FoxyTextId.modulesPoolTemplateFieldsPoolEntry);
   R get poolId => _emit(FoxyTextId.modulesPoolTemplateFieldsPoolId);
+  R get templateEntry => _emit(FoxyTextId.modulesPoolTemplateFieldsTemplateEntry);
 }
 
 extension type ModulesPoolTemplateTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addASubPoolMember => _emit(FoxyTextId.modulesPoolTemplateTitlesAddASubPoolMember);
-  R get editBiomember => _emit(FoxyTextId.modulesPoolTemplateTitlesEditBiomember);
+  R get addCreatureMember => _emit(FoxyTextId.modulesPoolTemplateTitlesAddCreatureMember);
+  R get addGameObjectMember => _emit(FoxyTextId.modulesPoolTemplateTitlesAddGameObjectMember);
+  R get addSubpoolMember => _emit(FoxyTextId.modulesPoolTemplateTitlesAddSubpoolMember);
+  R get editCreatureMember => _emit(FoxyTextId.modulesPoolTemplateTitlesEditCreatureMember);
   R get editObjectMembers => _emit(FoxyTextId.modulesPoolTemplateTitlesEditObjectMembers);
+  R get editSubpoolMember => _emit(FoxyTextId.modulesPoolTemplateTitlesEditSubpoolMember);
   R get editTaskMember => _emit(FoxyTextId.modulesPoolTemplateTitlesEditTaskMember);
-  R get memberOfTheEditorSKoizumi => _emit(FoxyTextId.modulesPoolTemplateTitlesMemberOfTheEditorSKoizumi);
-  R get membershipOfNewObjects => _emit(FoxyTextId.modulesPoolTemplateTitlesMembershipOfNewObjects);
-  R get newBiomember => _emit(FoxyTextId.modulesPoolTemplateTitlesNewBiomember);
   R get newTaskMembers => _emit(FoxyTextId.modulesPoolTemplateTitlesNewTaskMembers);
 }
 
@@ -2523,7 +2523,7 @@ extension type ModulesQuestInfoFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesQuestInfoTitlesTerms<R>._(_Emit<R> _emit) {
-  R get localizationOfJobTypeNames => _emit(FoxyTextId.modulesQuestInfoTitlesLocalizationOfJobTypeNames);
+  R get questTypeNameTranslations => _emit(FoxyTextId.modulesQuestInfoTitlesQuestTypeNameTranslations);
 }
 
 extension type ModulesQuestSortTerms<R>._(_Emit<R> _emit) {
@@ -2574,9 +2574,8 @@ extension type ModulesQuestTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get emoteOnIncomplete => _emit(FoxyTextId.modulesQuestTemplateFieldsEmoteOnIncomplete);
   R get exclusiveGroup => _emit(FoxyTextId.modulesQuestTemplateFieldsExclusiveGroup);
   R get flags => _emit(FoxyTextId.modulesQuestTemplateFieldsFlags);
+  R get gameObjectId => _emit(FoxyTextId.modulesQuestTemplateFieldsGameObjectId);
   R get id => _emit(FoxyTextId.modulesQuestTemplateFieldsId);
-  R get id2 => _emit(FoxyTextId.modulesQuestTemplateFieldsId2);
-  R get id3 => _emit(FoxyTextId.modulesQuestTemplateFieldsId3);
   R get itemDrop1 => _emit(FoxyTextId.modulesQuestTemplateFieldsItemDrop1);
   R get itemDrop2 => _emit(FoxyTextId.modulesQuestTemplateFieldsItemDrop2);
   R get itemDrop3 => _emit(FoxyTextId.modulesQuestTemplateFieldsItemDrop3);
@@ -2585,6 +2584,7 @@ extension type ModulesQuestTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get itemDropQuantity2 => _emit(FoxyTextId.modulesQuestTemplateFieldsItemDropQuantity2);
   R get itemDropQuantity3 => _emit(FoxyTextId.modulesQuestTemplateFieldsItemDropQuantity3);
   R get itemDropQuantity4 => _emit(FoxyTextId.modulesQuestTemplateFieldsItemDropQuantity4);
+  R get itemEntry => _emit(FoxyTextId.modulesQuestTemplateFieldsItemEntry);
   R get logDescription => _emit(FoxyTextId.modulesQuestTemplateFieldsLogDescription);
   R get logTitle => _emit(FoxyTextId.modulesQuestTemplateFieldsLogTitle);
   R get maxLevel => _emit(FoxyTextId.modulesQuestTemplateFieldsMaxLevel);
@@ -2698,26 +2698,26 @@ extension type ModulesQuestTemplateFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type ModulesQuestTemplateTitlesTerms<R>._(_Emit<R> _emit) {
   R get accessConditions => _emit(FoxyTextId.modulesQuestTemplateTitlesAccessConditions);
-  R get addANewAcceptanceObject => _emit(FoxyTextId.modulesQuestTemplateTitlesAddANewAcceptanceObject);
   R get addDeliveryNpc => _emit(FoxyTextId.modulesQuestTemplateTitlesAddDeliveryNpc);
-  R get addIntakeOfNpc => _emit(FoxyTextId.modulesQuestTemplateTitlesAddIntakeOfNpc);
+  R get addQuestStarterNpc => _emit(FoxyTextId.modulesQuestTemplateTitlesAddQuestStarterNpc);
+  R get addQuestStarterObject => _emit(FoxyTextId.modulesQuestTemplateTitlesAddQuestStarterObject);
   R get addTaskAssociate => _emit(FoxyTextId.modulesQuestTemplateTitlesAddTaskAssociate);
   R get basicIncentives => _emit(FoxyTextId.modulesQuestTemplateTitlesBasicIncentives);
   R get editDeliveryObject => _emit(FoxyTextId.modulesQuestTemplateTitlesEditDeliveryObject);
-  R get editDeliveryToNpc => _emit(FoxyTextId.modulesQuestTemplateTitlesEditDeliveryToNpc);
+  R get editQuestEnderNpc => _emit(FoxyTextId.modulesQuestTemplateTitlesEditQuestEnderNpc);
   R get editReceiveNpc => _emit(FoxyTextId.modulesQuestTemplateTitlesEditReceiveNpc);
   R get editReceiveObject => _emit(FoxyTextId.modulesQuestTemplateTitlesEditReceiveObject);
-  R get emoticonsAndFinishedText => _emit(FoxyTextId.modulesQuestTemplateTitlesEmoticonsAndFinishedText);
-  R get emoticonsAndRewardText => _emit(FoxyTextId.modulesQuestTemplateTitlesEmoticonsAndRewardText);
+  R get emotesAndCompletionText => _emit(FoxyTextId.modulesQuestTemplateTitlesEmotesAndCompletionText);
+  R get emotesAndRewardText => _emit(FoxyTextId.modulesQuestTemplateTitlesEmotesAndRewardText);
   R get incentives => _emit(FoxyTextId.modulesQuestTemplateTitlesIncentives);
-  R get incentivesAndSpecialities => _emit(FoxyTextId.modulesQuestTemplateTitlesIncentivesAndSpecialities);
-  R get incentivesForPrestige => _emit(FoxyTextId.modulesQuestTemplateTitlesIncentivesForPrestige);
+  R get locationAndOther => _emit(FoxyTextId.modulesQuestTemplateTitlesLocationAndOther);
   R get missionChain => _emit(FoxyTextId.modulesQuestTemplateTitlesMissionChain);
   R get missionObjective => _emit(FoxyTextId.modulesQuestTemplateTitlesMissionObjective);
   R get missionSDown => _emit(FoxyTextId.modulesQuestTemplateTitlesMissionSDown);
   R get newDeliveryObject => _emit(FoxyTextId.modulesQuestTemplateTitlesNewDeliveryObject);
   R get offerEmotes => _emit(FoxyTextId.modulesQuestTemplateTitlesOfferEmotes);
-  R get positionsAndOther => _emit(FoxyTextId.modulesQuestTemplateTitlesPositionsAndOther);
+  R get reputationRewards => _emit(FoxyTextId.modulesQuestTemplateTitlesReputationRewards);
+  R get rewardsAndSpecialFlags => _emit(FoxyTextId.modulesQuestTemplateTitlesRewardsAndSpecialFlags);
   R get taskMarker => _emit(FoxyTextId.modulesQuestTemplateTitlesTaskMarker);
   R get taskSpecialMarks => _emit(FoxyTextId.modulesQuestTemplateTitlesTaskSpecialMarks);
   R get taskText => _emit(FoxyTextId.modulesQuestTemplateTitlesTaskText);
@@ -2747,7 +2747,7 @@ extension type ModulesReferenceLootTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get entry => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsEntry);
   R get groupId => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsGroupId);
   R get item => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsItem2);
+  R get lootItemId => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsLootMode);
   R get maxCount => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsMaxCount);
   R get minCount => _emit(FoxyTextId.modulesReferenceLootTemplateFieldsMinCount);
@@ -2896,14 +2896,14 @@ extension type ModulesSkillLineFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesSkillLineTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addAssociationTrick => _emit(FoxyTextId.modulesSkillLineTitlesAddAssociationTrick);
+  R get addLinkedSpell => _emit(FoxyTextId.modulesSkillLineTitlesAddLinkedSpell);
+  R get addRaceClassRestrictions => _emit(FoxyTextId.modulesSkillLineTitlesAddRaceClassRestrictions);
   R get alternativeVerbLocalisation => _emit(FoxyTextId.modulesSkillLineTitlesAlternativeVerbLocalisation);
   R get editAssociation => _emit(FoxyTextId.modulesSkillLineTitlesEditAssociation);
-  R get editEthnicAndProfessionalLimitations => _emit(FoxyTextId.modulesSkillLineTitlesEditEthnicAndProfessionalLimitations);
+  R get editRaceClassRestrictions => _emit(FoxyTextId.modulesSkillLineTitlesEditRaceClassRestrictions);
   R get localisedText => _emit(FoxyTextId.modulesSkillLineTitlesLocalisedText);
-  R get localizationOfSkillLines => _emit(FoxyTextId.modulesSkillLineTitlesLocalizationOfSkillLines);
-  R get localizationOfSkillLines2 => _emit(FoxyTextId.modulesSkillLineTitlesLocalizationOfSkillLines2);
-  R get newRacialAndProfessionalRestrictions => _emit(FoxyTextId.modulesSkillLineTitlesNewRacialAndProfessionalRestrictions);
+  R get skillLineDescriptionTranslations => _emit(FoxyTextId.modulesSkillLineTitlesSkillLineDescriptionTranslations);
+  R get skillLineNameTranslations => _emit(FoxyTextId.modulesSkillLineTitlesSkillLineNameTranslations);
 }
 
 extension type ModulesSmartScriptTerms<R>._(_Emit<R> _emit) {
@@ -2963,8 +2963,8 @@ extension type ModulesSpellColumnsTerms<R>._(_Emit<R> _emit) {
   R get comment => _emit(FoxyTextId.modulesSpellColumnsComment);
   R get count => _emit(FoxyTextId.modulesSpellColumnsCount);
   R get currentSpell => _emit(FoxyTextId.modulesSpellColumnsCurrentSpell);
-  R get endOfAssignment => _emit(FoxyTextId.modulesSpellColumnsEndOfAssignment);
-  R get endOfTaskMask => _emit(FoxyTextId.modulesSpellColumnsEndOfTaskMask);
+  R get endQuest => _emit(FoxyTextId.modulesSpellColumnsEndQuest);
+  R get endQuestMask => _emit(FoxyTextId.modulesSpellColumnsEndQuestMask);
   R get firstSteps => _emit(FoxyTextId.modulesSpellColumnsFirstSteps);
   R get group => _emit(FoxyTextId.modulesSpellColumnsGroup);
   R get haloDescription => _emit(FoxyTextId.modulesSpellColumnsHaloDescription);
@@ -2975,16 +2975,14 @@ extension type ModulesSpellColumnsTerms<R>._(_Emit<R> _emit) {
   R get magicName => _emit(FoxyTextId.modulesSpellColumnsMagicName);
   R get quest => _emit(FoxyTextId.modulesSpellColumnsQuest);
   R get spellRanks => _emit(FoxyTextId.modulesSpellColumnsSpellRanks);
+  R get startQuest => _emit(FoxyTextId.modulesSpellColumnsStartQuest);
   R get startTaskMask => _emit(FoxyTextId.modulesSpellColumnsStartTaskMask);
-  R get startTheMission => _emit(FoxyTextId.modulesSpellColumnsStartTheMission);
   R get subname => _emit(FoxyTextId.modulesSpellColumnsSubname);
   R get type => _emit(FoxyTextId.modulesSpellColumnsType);
 }
 
 extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get activeIconID => _emit(FoxyTextId.modulesSpellFieldsActiveIconID);
-  R get adToEaPoOfCo => _emit(FoxyTextId.modulesSpellFieldsAdToEaPoOfCo);
-  R get addEachGrade => _emit(FoxyTextId.modulesSpellFieldsAddEachGrade);
   R get apBonus => _emit(FoxyTextId.modulesSpellFieldsApBonus);
   R get apDotBonus => _emit(FoxyTextId.modulesSpellFieldsApDotBonus);
   R get area => _emit(FoxyTextId.modulesSpellFieldsArea);
@@ -3011,7 +3009,6 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get category => _emit(FoxyTextId.modulesSpellFieldsCategory);
   R get categoryRecoveryTime => _emit(FoxyTextId.modulesSpellFieldsCategoryRecoveryTime);
   R get chance => _emit(FoxyTextId.modulesSpellFieldsChance);
-  R get chance2 => _emit(FoxyTextId.modulesSpellFieldsChance2);
   R get channelInterruptFlags => _emit(FoxyTextId.modulesSpellFieldsChannelInterruptFlags);
   R get charges => _emit(FoxyTextId.modulesSpellFieldsCharges);
   R get comment => _emit(FoxyTextId.modulesSpellFieldsComment);
@@ -3039,6 +3036,7 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get excludeTargetAuraState => _emit(FoxyTextId.modulesSpellFieldsExcludeTargetAuraState);
   R get facingCasterFlags => _emit(FoxyTextId.modulesSpellFieldsFacingCasterFlags);
   R get firstSpellId => _emit(FoxyTextId.modulesSpellFieldsFirstSpellId);
+  R get fixedChance => _emit(FoxyTextId.modulesSpellFieldsFixedChance);
   R get gender => _emit(FoxyTextId.modulesSpellFieldsGender);
   R get goalA => _emit(FoxyTextId.modulesSpellFieldsGoalA);
   R get groupId => _emit(FoxyTextId.modulesSpellFieldsGroupId);
@@ -3046,7 +3044,7 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get id => _emit(FoxyTextId.modulesSpellFieldsId);
   R get interruptFlags => _emit(FoxyTextId.modulesSpellFieldsInterruptFlags);
   R get item => _emit(FoxyTextId.modulesSpellFieldsItem);
-  R get item2 => _emit(FoxyTextId.modulesSpellFieldsItem2);
+  R get lootItemId => _emit(FoxyTextId.modulesSpellFieldsLootItemId);
   R get lootMode => _emit(FoxyTextId.modulesSpellFieldsLootMode);
   R get manaCost => _emit(FoxyTextId.modulesSpellFieldsManaCost);
   R get manaCostPct => _emit(FoxyTextId.modulesSpellFieldsManaCostPct);
@@ -3070,9 +3068,12 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get nameSubtextLangZhCN => _emit(FoxyTextId.modulesSpellFieldsNameSubtextLangZhCN);
   R get nameSubtextlangFlags => _emit(FoxyTextId.modulesSpellFieldsNameSubtextlangFlags);
   R get namelangFlags => _emit(FoxyTextId.modulesSpellFieldsNamelangFlags);
+  R get perComboPointBonus => _emit(FoxyTextId.modulesSpellFieldsPerComboPointBonus);
+  R get perLevelBonus => _emit(FoxyTextId.modulesSpellFieldsPerLevelBonus);
   R get powerDisplayID => _emit(FoxyTextId.modulesSpellFieldsPowerDisplayID);
   R get powerType => _emit(FoxyTextId.modulesSpellFieldsPowerType);
   R get preventionType => _emit(FoxyTextId.modulesSpellFieldsPreventionType);
+  R get procBaseSpellId => _emit(FoxyTextId.modulesSpellFieldsProcBaseSpellId);
   R get procChance => _emit(FoxyTextId.modulesSpellFieldsProcChance);
   R get procCharges => _emit(FoxyTextId.modulesSpellFieldsProcCharges);
   R get procFlags => _emit(FoxyTextId.modulesSpellFieldsProcFlags);
@@ -3087,6 +3088,7 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get radius => _emit(FoxyTextId.modulesSpellFieldsRadius);
   R get rangeIndex => _emit(FoxyTextId.modulesSpellFieldsRangeIndex);
   R get rank => _emit(FoxyTextId.modulesSpellFieldsRank);
+  R get rankSpellId => _emit(FoxyTextId.modulesSpellFieldsRankSpellId);
   R get reagent0 => _emit(FoxyTextId.modulesSpellFieldsReagent0);
   R get reagent1 => _emit(FoxyTextId.modulesSpellFieldsReagent1);
   R get reagent2 => _emit(FoxyTextId.modulesSpellFieldsReagent2);
@@ -3130,8 +3132,6 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get spellFamilyName => _emit(FoxyTextId.modulesSpellFieldsSpellFamilyName);
   R get spellIconID => _emit(FoxyTextId.modulesSpellFieldsSpellIconID);
   R get spellId => _emit(FoxyTextId.modulesSpellFieldsSpellId);
-  R get spellId2 => _emit(FoxyTextId.modulesSpellFieldsSpellId2);
-  R get spellId3 => _emit(FoxyTextId.modulesSpellFieldsSpellId3);
   R get spellLevel => _emit(FoxyTextId.modulesSpellFieldsSpellLevel);
   R get spellMissileID => _emit(FoxyTextId.modulesSpellFieldsSpellMissileID);
   R get spellPhaseMask => _emit(FoxyTextId.modulesSpellFieldsSpellPhaseMask);
@@ -3151,74 +3151,74 @@ extension type ModulesSpellFieldsTerms<R>._(_Emit<R> _emit) {
   R get targets => _emit(FoxyTextId.modulesSpellFieldsTargets);
   R get totem0 => _emit(FoxyTextId.modulesSpellFieldsTotem0);
   R get totem1 => _emit(FoxyTextId.modulesSpellFieldsTotem1);
-  R get triggerMagic => _emit(FoxyTextId.modulesSpellFieldsTriggerMagic);
+  R get triggerSpell => _emit(FoxyTextId.modulesSpellFieldsTriggerSpell);
   R get type => _emit(FoxyTextId.modulesSpellFieldsType);
   R get value => _emit(FoxyTextId.modulesSpellFieldsValue);
   R get volatile => _emit(FoxyTextId.modulesSpellFieldsVolatile);
 }
 
 extension type ModulesSpellTitlesTerms<R>._(_Emit<R> _emit) {
-  R get addANewSpellToDrop => _emit(FoxyTextId.modulesSpellTitlesAddANewSpellToDrop);
-  R get addAnEquivalenceOfMagic => _emit(FoxyTextId.modulesSpellTitlesAddAnEquivalenceOfMagic);
-  R get addAssociationTrick => _emit(FoxyTextId.modulesSpellTitlesAddAssociationTrick);
-  R get addMagic => _emit(FoxyTextId.modulesSpellTitlesAddMagic);
+  R get addLinkedSpell => _emit(FoxyTextId.modulesSpellTitlesAddLinkedSpell);
+  R get addSpellLoot => _emit(FoxyTextId.modulesSpellTitlesAddSpellLoot);
+  R get addSpellRank => _emit(FoxyTextId.modulesSpellTitlesAddSpellRank);
+  R get anyEquipmentSubclass => _emit(FoxyTextId.modulesSpellTitlesAnyEquipmentSubclass);
+  R get attributesEx => _emit(FoxyTextId.modulesSpellTitlesAttributesEx);
+  R get attributesExB => _emit(FoxyTextId.modulesSpellTitlesAttributesExB);
+  R get attributesExC => _emit(FoxyTextId.modulesSpellTitlesAttributesExC);
+  R get attributesExD => _emit(FoxyTextId.modulesSpellTitlesAttributesExD);
+  R get attributesExE => _emit(FoxyTextId.modulesSpellTitlesAttributesExE);
+  R get attributesExF => _emit(FoxyTextId.modulesSpellTitlesAttributesExF);
+  R get attributesExG => _emit(FoxyTextId.modulesSpellTitlesAttributesExG);
   R get baseFilter => _emit(FoxyTextId.modulesSpellTitlesBaseFilter);
+  R get castingAndCooldowns => _emit(FoxyTextId.modulesSpellTitlesCastingAndCooldowns);
   R get categoryType => _emit(FoxyTextId.modulesSpellTitlesCategoryType);
-  R get chancesAndCooling => _emit(FoxyTextId.modulesSpellTitlesChancesAndCooling);
+  R get chancesAndCooldowns => _emit(FoxyTextId.modulesSpellTitlesChancesAndCooldowns);
   R classMask(String part) => _emit(FoxyTextId.modulesSpellTitlesClassMask, [part]);
   R get customAttributes => _emit(FoxyTextId.modulesSpellTitlesCustomAttributes);
   R get deformExclusion => _emit(FoxyTextId.modulesSpellTitlesDeformExclusion);
-  R get deformationExcludes32Bits => _emit(FoxyTextId.modulesSpellTitlesDeformationExcludes32Bits);
-  R get deformationMask32BitHigh => _emit(FoxyTextId.modulesSpellTitlesDeformationMask32BitHigh);
-  R get doItAndCoolIt => _emit(FoxyTextId.modulesSpellTitlesDoItAndCoolIt);
   R get editAssociation => _emit(FoxyTextId.modulesSpellTitlesEditAssociation);
   R get editLegalEquivalence => _emit(FoxyTextId.modulesSpellTitlesEditLegalEquivalence);
-  R get editRegionalApplicationConditions => _emit(FoxyTextId.modulesSpellTitlesEditRegionalApplicationConditions);
-  R get effects0 => _emit(FoxyTextId.modulesSpellTitlesEffects0);
-  R get effects1 => _emit(FoxyTextId.modulesSpellTitlesEffects1);
-  R get effects2 => _emit(FoxyTextId.modulesSpellTitlesEffects2);
+  R get editSpellAreaRequirements => _emit(FoxyTextId.modulesSpellTitlesEditSpellAreaRequirements);
+  R get editSpellLoot => _emit(FoxyTextId.modulesSpellTitlesEditSpellLoot);
+  R get endQuestStatus => _emit(FoxyTextId.modulesSpellTitlesEndQuestStatus);
+  R get excludedFormsUpperBits => _emit(FoxyTextId.modulesSpellTitlesExcludedFormsUpperBits);
+  R get firstEffect => _emit(FoxyTextId.modulesSpellTitlesFirstEffect);
+  R get formMaskUpperBits => _emit(FoxyTextId.modulesSpellTitlesFormMaskUpperBits);
   R halo(String title) => _emit(FoxyTextId.modulesSpellTitlesHalo, [title]);
   R get haloDescriptionLocalize => _emit(FoxyTextId.modulesSpellTitlesHaloDescriptionLocalize);
   R get iconVisual => _emit(FoxyTextId.modulesSpellTitlesIconVisual);
   R get lawEnforcementNeeds => _emit(FoxyTextId.modulesSpellTitlesLawEnforcementNeeds);
-  R get localizationOfMagicNames => _emit(FoxyTextId.modulesSpellTitlesLocalizationOfMagicNames);
-  R get localizationOfTechnicalSubtitles => _emit(FoxyTextId.modulesSpellTitlesLocalizationOfTechnicalSubtitles);
   R get marker => _emit(FoxyTextId.modulesSpellTitlesMarker);
   R mechanisms(String title) => _emit(FoxyTextId.modulesSpellTitlesMechanisms, [title]);
   R get newAreaApplicationConditions => _emit(FoxyTextId.modulesSpellTitlesNewAreaApplicationConditions);
-  R objectiveA(String title) => _emit(FoxyTextId.modulesSpellTitlesObjectiveA, [title]);
-  R get objectiveAndStatus => _emit(FoxyTextId.modulesSpellTitlesObjectiveAndStatus);
   R objectiveB(String title) => _emit(FoxyTextId.modulesSpellTitlesObjectiveB, [title]);
   R get otherAdvancedProperties => _emit(FoxyTextId.modulesSpellTitlesOtherAdvancedProperties);
-  R get otherOrganiser => _emit(FoxyTextId.modulesSpellTitlesOtherOrganiser);
-  R get otherOrganiser2 => _emit(FoxyTextId.modulesSpellTitlesOtherOrganiser2);
   R get resourceConsumption => _emit(FoxyTextId.modulesSpellTitlesResourceConsumption);
-  R get subcategoryOfEquipment0OpenEnded => _emit(FoxyTextId.modulesSpellTitlesSubcategoryOfEquipment0OpenEnded);
-  R get theEditingTrickFell => _emit(FoxyTextId.modulesSpellTitlesTheEditingTrickFell);
-  R get theoremIsLocalized => _emit(FoxyTextId.modulesSpellTitlesTheoremIsLocalized);
-  R get totemsAndMaterials => _emit(FoxyTextId.modulesSpellTitlesTotemsAndMaterials);
+  R get secondEffect => _emit(FoxyTextId.modulesSpellTitlesSecondEffect);
+  R get spellBonuses => _emit(FoxyTextId.modulesSpellTitlesSpellBonuses);
+  R get spellDescriptionTranslations => _emit(FoxyTextId.modulesSpellTitlesSpellDescriptionTranslations);
+  R get spellNameTranslations => _emit(FoxyTextId.modulesSpellTitlesSpellNameTranslations);
+  R get spellSubtitleTranslations => _emit(FoxyTextId.modulesSpellTitlesSpellSubtitleTranslations);
+  R get startQuestStatus => _emit(FoxyTextId.modulesSpellTitlesStartQuestStatus);
+  R targetA(String title) => _emit(FoxyTextId.modulesSpellTitlesTargetA, [title]);
+  R get targetsAndStatus => _emit(FoxyTextId.modulesSpellTitlesTargetsAndStatus);
+  R get thirdEffect => _emit(FoxyTextId.modulesSpellTitlesThirdEffect);
+  R get totemsAndReagents => _emit(FoxyTextId.modulesSpellTitlesTotemsAndReagents);
   R get transformMask => _emit(FoxyTextId.modulesSpellTitlesTransformMask);
   R get trigger => _emit(FoxyTextId.modulesSpellTitlesTrigger);
   R get triggerCondition => _emit(FoxyTextId.modulesSpellTitlesTriggerCondition);
   R type(String title) => _emit(FoxyTextId.modulesSpellTitlesType, [title]);
   R get value => _emit(FoxyTextId.modulesSpellTitlesValue);
-  R get value2 => _emit(FoxyTextId.modulesSpellTitlesValue2);
-  R get value3 => _emit(FoxyTextId.modulesSpellTitlesValue3);
-  R get value4 => _emit(FoxyTextId.modulesSpellTitlesValue4);
-  R get value5 => _emit(FoxyTextId.modulesSpellTitlesValue5);
-  R get value6 => _emit(FoxyTextId.modulesSpellTitlesValue6);
-  R get value7 => _emit(FoxyTextId.modulesSpellTitlesValue7);
-  R get value8 => _emit(FoxyTextId.modulesSpellTitlesValue8);
 }
 
 extension type ModulesSpellGroupTerms<R>._(_Emit<R> _emit) {
   ModulesSpellGroupColumnsTerms<R> get columns => ModulesSpellGroupColumnsTerms._(_emit);
   ModulesSpellGroupFieldsTerms<R> get fields => ModulesSpellGroupFieldsTerms._(_emit);
+  R get noStackRuleConfigured => _emit(FoxyTextId.modulesSpellGroupNoStackRuleConfigured);
   R get showCreateDialogDescription => _emit(FoxyTextId.modulesSpellGroupShowCreateDialogDescription);
   R get showEditDialogDescription => _emit(FoxyTextId.modulesSpellGroupShowEditDialogDescription);
   R get spell => _emit(FoxyTextId.modulesSpellGroupSpell);
   R get subTechnologyGroup => _emit(FoxyTextId.modulesSpellGroupSubTechnologyGroup);
-  R get theActSTechnicalTeamCurrently => _emit(FoxyTextId.modulesSpellGroupTheActSTechnicalTeamCurrently);
   ModulesSpellGroupTitlesTerms<R> get titles => ModulesSpellGroupTitlesTerms._(_emit);
 }
 
@@ -3291,9 +3291,9 @@ extension type ModulesSpellItemEnchantmentTitlesTerms<R>._(_Emit<R> _emit) {
   R get auxiliaryTriggerConfiguration => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesAuxiliaryTriggerConfiguration);
   R get effectInformation => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesEffectInformation);
   R effectType(String slot) => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesEffectType, [slot]);
-  R get localizeTheApproximationName => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesLocalizeTheApproximationName);
+  R get enchantmentNameTranslations => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesEnchantmentNameTranslations);
   R get other => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesOther);
-  R theResistanceIsDifferent(String slot) => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesTheResistanceIsDifferent, [slot]);
+  R resistanceSchool(String slot) => _emit(FoxyTextId.modulesSpellItemEnchantmentTitlesResistanceSchool, [slot]);
 }
 
 extension type ModulesTalentTerms<R>._(_Emit<R> _emit) {
@@ -3337,9 +3337,9 @@ extension type ModulesTalentFieldsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesTalentTitlesTerms<R>._(_Emit<R> _emit) {
-  R get aClassOfMagic => _emit(FoxyTextId.modulesTalentTitlesAClassOfMagic);
   R get classMask => _emit(FoxyTextId.modulesTalentTitlesClassMask);
   R get preconditions => _emit(FoxyTextId.modulesTalentTitlesPreconditions);
+  R get spellRank => _emit(FoxyTextId.modulesTalentTitlesSpellRank);
 }
 
 extension type ModulesTrainerTerms<R>._(_Emit<R> _emit) {
@@ -3350,7 +3350,7 @@ extension type ModulesTrainerTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesTrainerColumnsTerms<R>._(_Emit<R> _emit) {
-  R get costOfCopper => _emit(FoxyTextId.modulesTrainerColumnsCostOfCopper);
+  R get copperCost => _emit(FoxyTextId.modulesTrainerColumnsCopperCost);
   R get learningRequirements => _emit(FoxyTextId.modulesTrainerColumnsLearningRequirements);
   R get levelRequirements => _emit(FoxyTextId.modulesTrainerColumnsLevelRequirements);
   R get skillId => _emit(FoxyTextId.modulesTrainerColumnsSkillId);
@@ -3380,7 +3380,7 @@ extension type ModulesTrainerFieldsTerms<R>._(_Emit<R> _emit) {
 extension type ModulesTrainerTitlesTerms<R>._(_Emit<R> _emit) {
   R get editorialTrainerSkills => _emit(FoxyTextId.modulesTrainerTitlesEditorialTrainerSkills);
   R get newTrainerSkills => _emit(FoxyTextId.modulesTrainerTitlesNewTrainerSkills);
-  R get typeOfTrainee => _emit(FoxyTextId.modulesTrainerTitlesTypeOfTrainee);
+  R get trainerType => _emit(FoxyTextId.modulesTrainerTitlesTrainerType);
 }
 
 extension type ModulesWaypointDataTerms<R>._(_Emit<R> _emit) {
@@ -3393,9 +3393,9 @@ extension type ModulesWaypointDataColumnsTerms<R>._(_Emit<R> _emit) {
   R get actions => _emit(FoxyTextId.modulesWaypointDataColumnsActions);
   R get movement => _emit(FoxyTextId.modulesWaypointDataColumnsMovement);
   R get pathId => _emit(FoxyTextId.modulesWaypointDataColumnsPathId);
+  R get pauseMs => _emit(FoxyTextId.modulesWaypointDataColumnsPauseMs);
   R get pointNumber => _emit(FoxyTextId.modulesWaypointDataColumnsPointNumber);
   R get value => _emit(FoxyTextId.modulesWaypointDataColumnsValue);
-  R get value2 => _emit(FoxyTextId.modulesWaypointDataColumnsValue2);
 }
 
 extension type ModulesWaypointDataFieldsTerms<R>._(_Emit<R> _emit) {
@@ -3417,7 +3417,7 @@ extension type ModulesWaypointDataFieldsTerms<R>._(_Emit<R> _emit) {
 extension type ModulesWaypointDataTitlesTerms<R>._(_Emit<R> _emit) {
   R get addPathPoint => _emit(FoxyTextId.modulesWaypointDataTitlesAddPathPoint);
   R get editPathPoints => _emit(FoxyTextId.modulesWaypointDataTitlesEditPathPoints);
-  R get moveAndTrigger => _emit(FoxyTextId.modulesWaypointDataTitlesMoveAndTrigger);
+  R get movementAndTriggers => _emit(FoxyTextId.modulesWaypointDataTitlesMovementAndTriggers);
   R get spaceCoordinates => _emit(FoxyTextId.modulesWaypointDataTitlesSpaceCoordinates);
 }
 
@@ -3463,12 +3463,12 @@ extension type SharedConditionFieldSemanticsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SharedCreatureFormationLinkedListTerms<R>._(_Emit<R> _emit) {
-  R failedToLoadFormation(FoxyMessage reason) => _emit(FoxyTextId.sharedCreatureFormationLinkedListFailedToLoadFormation, [reason]);
+  R formationLoadFailed(FoxyMessage reason) => _emit(FoxyTextId.sharedCreatureFormationLinkedListFormationLoadFailed, [reason]);
 }
 
 extension type SharedDatabaseLocaleEditorTerms<R>._(_Emit<R> _emit) {
-  R get buildTableChildren => _emit(FoxyTextId.sharedDatabaseLocaleEditorBuildTableChildren);
-  R get likeZhcn => _emit(FoxyTextId.sharedDatabaseLocaleEditorLikeZhcn);
+  R get localeExample => _emit(FoxyTextId.sharedDatabaseLocaleEditorLocaleExample);
+  R get noLocaleRows => _emit(FoxyTextId.sharedDatabaseLocaleEditorNoLocaleRows);
 }
 
 extension type SharedDbcLocaleFieldEditorTerms<R>._(_Emit<R> _emit) {
@@ -3480,11 +3480,11 @@ extension type SharedDialogTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SharedDialogUtilTerms<R>._(_Emit<R> _emit) {
+  R get confirmCopyRecord => _emit(FoxyTextId.sharedDialogUtilConfirmCopyRecord);
   R get confirmDeleteDescription => _emit(FoxyTextId.sharedDialogUtilConfirmDeleteDescription);
-  R get copyThisRecord => _emit(FoxyTextId.sharedDialogUtilCopyThisRecord);
   R failed({required String action, required FoxyMessage reason}) => _emit(FoxyTextId.sharedDialogUtilFailed, [action, reason]);
-  R get picker => _emit(FoxyTextId.sharedDialogUtilPicker);
-  R picker2(String label) => _emit(FoxyTextId.sharedDialogUtilPicker2, [label]);
+  R get pickerTitle => _emit(FoxyTextId.sharedDialogUtilPickerTitle);
+  R pickerTitleWithLabel(String label) => _emit(FoxyTextId.sharedDialogUtilPickerTitleWithLabel, [label]);
   R succeeded(String action) => _emit(FoxyTextId.sharedDialogUtilSucceeded, [action]);
 }
 
@@ -3523,7 +3523,7 @@ extension type SharedItemFieldSemanticsTerms<R>._(_Emit<R> _emit) {
 
 extension type SharedLocalePickerTerms<R>._(_Emit<R> _emit) {
   R get editTranslations => _emit(FoxyTextId.sharedLocalePickerEditTranslations);
-  R get saveTheRecordBeforeEditingTranslations => _emit(FoxyTextId.sharedLocalePickerSaveTheRecordBeforeEditingTranslations);
+  R get saveBeforeEditingTranslations => _emit(FoxyTextId.sharedLocalePickerSaveBeforeEditingTranslations);
 }
 
 extension type SharedLootEntityPickerDelegatesTerms<R>._(_Emit<R> _emit) {
@@ -3533,11 +3533,11 @@ extension type SharedLootEntityPickerDelegatesTerms<R>._(_Emit<R> _emit) {
 extension type SharedMarkdownTerms<R>._(_Emit<R> _emit) {
   R get code => _emit(FoxyTextId.sharedMarkdownCode);
   R get copyCode => _emit(FoxyTextId.sharedMarkdownCopyCode);
-  R get couldNotCopyTheCode => _emit(FoxyTextId.sharedMarkdownCouldNotCopyTheCode);
+  R get copyCodeFailed => _emit(FoxyTextId.sharedMarkdownCopyCodeFailed);
 }
 
 extension type SharedNpcVendorEntityTerms<R>._(_Emit<R> _emit) {
-  R listOfCommodities(String item) => _emit(FoxyTextId.sharedNpcVendorEntityListOfCommodities, [item]);
+  R commodityList(String item) => _emit(FoxyTextId.sharedNpcVendorEntityCommodityList, [item]);
 }
 
 extension type SharedNpcVendorPickerSourcesTerms<R>._(_Emit<R> _emit) {
@@ -3547,8 +3547,8 @@ extension type SharedNpcVendorPickerSourcesTerms<R>._(_Emit<R> _emit) {
 extension type SharedSignedEntityPickerTerms<R>._(_Emit<R> _emit) {
   R invalidInput(FoxyMessage reason) => _emit(FoxyTextId.sharedSignedEntityPickerInvalidInput, [reason]);
   R get searchAndSelect => _emit(FoxyTextId.sharedSignedEntityPickerSearchAndSelect);
-  R get writeNegativeValuesAfterSelection => _emit(FoxyTextId.sharedSignedEntityPickerWriteNegativeValuesAfterSelection);
-  R get writePositiveValueAfterSelection => _emit(FoxyTextId.sharedSignedEntityPickerWritePositiveValueAfterSelection);
+  R get writeNegativeAfterSelection => _emit(FoxyTextId.sharedSignedEntityPickerWriteNegativeAfterSelection);
+  R get writePositiveAfterSelection => _emit(FoxyTextId.sharedSignedEntityPickerWritePositiveAfterSelection);
 }
 
 extension type SharedSmartScriptFieldSemanticsTerms<R>._(_Emit<R> _emit) {
@@ -3602,7 +3602,7 @@ extension type ShellTerms<R>._(_Emit<R> _emit) {
 extension type ShellBootstrapTerms<R>._(_Emit<R> _emit) {
   R get connectMessage => _emit(FoxyTextId.shellBootstrapConnectMessage);
   R get connectingToDatabase => _emit(FoxyTextId.shellBootstrapConnectingToDatabase);
-  R get loadingConnectionConfigurationFailed => _emit(FoxyTextId.shellBootstrapLoadingConnectionConfigurationFailed);
+  R get loadConnectionSettingsFailed => _emit(FoxyTextId.shellBootstrapLoadConnectionSettingsFailed);
   R get showNightlyNoticeMessage => _emit(FoxyTextId.shellBootstrapShowNightlyNoticeMessage);
   R get showNightlyNoticeTitle => _emit(FoxyTextId.shellBootstrapShowNightlyNoticeTitle);
   R get warning => _emit(FoxyTextId.shellBootstrapWarning);
@@ -3610,7 +3610,7 @@ extension type ShellBootstrapTerms<R>._(_Emit<R> _emit) {
 
 extension type ShellBootstrapSimulatorFormTerms<R>._(_Emit<R> _emit) {
   R get connect => _emit(FoxyTextId.shellBootstrapSimulatorFormConnect);
-  R get connectToAzerothcoreMysqlDatabase => _emit(FoxyTextId.shellBootstrapSimulatorFormConnectToAzerothcoreMysqlDatabase);
+  R get connectAzerothcoreMysql => _emit(FoxyTextId.shellBootstrapSimulatorFormConnectAzerothcoreMysql);
   R get enterDatabasePassword => _emit(FoxyTextId.shellBootstrapSimulatorFormEnterDatabasePassword);
   R get hidePassword => _emit(FoxyTextId.shellBootstrapSimulatorFormHidePassword);
   R get host => _emit(FoxyTextId.shellBootstrapSimulatorFormHost);
@@ -3623,19 +3623,19 @@ extension type ShellBootstrapSimulatorFormTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ShellBootstrapWorkflowTerms<R>._(_Emit<R> _emit) {
-  R failedToLoadConnectionConfiguration(FoxyMessage reason) => _emit(FoxyTextId.shellBootstrapWorkflowFailedToLoadConnectionConfiguration, [reason]);
+  R connectionSettingsLoadFailed(FoxyMessage reason) => _emit(FoxyTextId.shellBootstrapWorkflowConnectionSettingsLoadFailed, [reason]);
 }
 
 extension type ShellDashboardTerms<R>._(_Emit<R> _emit) {
   R get dashboard => _emit(FoxyTextId.shellDashboardDashboard);
-  R failedToLoadDashboardData(FoxyMessage reason) => _emit(FoxyTextId.shellDashboardFailedToLoadDashboardData, [reason]);
+  R dashboardDataLoadFailed(FoxyMessage reason) => _emit(FoxyTextId.shellDashboardDashboardDataLoadFailed, [reason]);
 }
 
 extension type ShellDbcReminderDialogTerms<R>._(_Emit<R> _emit) {
   R get goToImport => _emit(FoxyTextId.shellDbcReminderDialogGoToImport);
-  R get goToSetupDataToolTo => _emit(FoxyTextId.shellDbcReminderDialogGoToSetupDataToolTo);
+  R get importLatestDbcHint => _emit(FoxyTextId.shellDbcReminderDialogImportLatestDbcHint);
+  R missingDbcTablesHint(String value) => _emit(FoxyTextId.shellDbcReminderDialogMissingDbcTablesHint, [value]);
   R get remindMeLater => _emit(FoxyTextId.shellDbcReminderDialogRemindMeLater);
-  R theDbcTableHasNotBeen(String value) => _emit(FoxyTextId.shellDbcReminderDialogTheDbcTableHasNotBeen, [value]);
   R get unimportedDbcDataFound => _emit(FoxyTextId.shellDbcReminderDialogUnimportedDbcDataFound);
   R waitTable(String value) => _emit(FoxyTextId.shellDbcReminderDialogWaitTable, [value]);
 }
@@ -3643,12 +3643,12 @@ extension type ShellDbcReminderDialogTerms<R>._(_Emit<R> _emit) {
 extension type ShellDirectorySettingRowTerms<R>._(_Emit<R> _emit) {
   R get browse => _emit(FoxyTextId.shellDirectorySettingRowBrowse);
   R chooseDirectoryFailed(FoxyMessage reason) => _emit(FoxyTextId.shellDirectorySettingRowChooseDirectoryFailed, [reason]);
+  R get clientDirectoryNotConfigured => _emit(FoxyTextId.shellDirectorySettingRowClientDirectoryNotConfigured);
+  R get dbcDirectoryNotConfigured => _emit(FoxyTextId.shellDirectorySettingRowDbcDirectoryNotConfigured);
   R get directoryMissing => _emit(FoxyTextId.shellDirectorySettingRowDirectoryMissing);
   ShellDirectorySettingRowFieldsTerms<R> get fields => ShellDirectorySettingRowFieldsTerms._(_emit);
-  R get notConfiguredForImportingAndExporting => _emit(FoxyTextId.shellDirectorySettingRowNotConfiguredForImportingAndExporting);
-  R get notConfiguredToExtractIconsAnd => _emit(FoxyTextId.shellDirectorySettingRowNotConfiguredToExtractIconsAnd);
+  R pathInputHint(String title) => _emit(FoxyTextId.shellDirectorySettingRowPathInputHint, [title]);
   R saveDirectoryFailed(FoxyMessage reason) => _emit(FoxyTextId.shellDirectorySettingRowSaveDirectoryFailed, [reason]);
-  R selectOrEnterPath(String title) => _emit(FoxyTextId.shellDirectorySettingRowSelectOrEnterPath, [title]);
 }
 
 extension type ShellDirectorySettingRowFieldsTerms<R>._(_Emit<R> _emit) {
@@ -3664,9 +3664,9 @@ extension type ShellFeatureCardTerms<R>._(_Emit<R> _emit) {
 
 extension type ShellFontFamilyPickerDialogTerms<R>._(_Emit<R> _emit) {
   R get fontName => _emit(FoxyTextId.shellFontFamilyPickerDialogFontName);
+  R installed(String family) => _emit(FoxyTextId.shellFontFamilyPickerDialogInstalled, [family]);
   R get noMatchingFonts => _emit(FoxyTextId.shellFontFamilyPickerDialogNoMatchingFonts);
-  R notInstalled(String family) => _emit(FoxyTextId.shellFontFamilyPickerDialogNotInstalled, [family]);
-  R notInstalled2(String current) => _emit(FoxyTextId.shellFontFamilyPickerDialogNotInstalled2, [current]);
+  R notInstalledCurrent(String current) => _emit(FoxyTextId.shellFontFamilyPickerDialogNotInstalledCurrent, [current]);
   R get preview => _emit(FoxyTextId.shellFontFamilyPickerDialogPreview);
   R get readingSystemFonts => _emit(FoxyTextId.shellFontFamilyPickerDialogReadingSystemFonts);
   R get selectInterfaceFont => _emit(FoxyTextId.shellFontFamilyPickerDialogSelectInterfaceFont);
@@ -3690,7 +3690,7 @@ extension type ShellMoreTerms<R>._(_Emit<R> _emit) {
   R get noMatchingModules => _emit(FoxyTextId.shellMoreNoMatchingModules);
   R get pinToSidebar => _emit(FoxyTextId.shellMorePinToSidebar);
   R get removeFromFavorites => _emit(FoxyTextId.shellMoreRemoveFromFavorites);
-  R get searchByModuleNameOrDescription => _emit(FoxyTextId.shellMoreSearchByModuleNameOrDescription);
+  R get searchByNameOrDescription => _emit(FoxyTextId.shellMoreSearchByNameOrDescription);
   R get unpin => _emit(FoxyTextId.shellMoreUnpin);
   R updateFavoritesFailed(FoxyMessage reason) => _emit(FoxyTextId.shellMoreUpdateFavoritesFailed, [reason]);
   R updatePinFailed(FoxyMessage reason) => _emit(FoxyTextId.shellMoreUpdatePinFailed, [reason]);
@@ -3698,20 +3698,20 @@ extension type ShellMoreTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ShellQuickJumpDialogTerms<R>._(_Emit<R> _emit) {
-  R get buildSearchHeader => _emit(FoxyTextId.shellQuickJumpDialogBuildSearchHeader);
-  R get continueToFindMoreMatchingEntities => _emit(FoxyTextId.shellQuickJumpDialogContinueToFindMoreMatchingEntities);
   R get current => _emit(FoxyTextId.shellQuickJumpDialogCurrent);
   R get emptyMessage => _emit(FoxyTextId.shellQuickJumpDialogEmptyMessage);
-  R emptyMessage2(String minAsciiQueryLength) => _emit(FoxyTextId.shellQuickJumpDialogEmptyMessage2, [minAsciiQueryLength]);
+  R get findMoreMatchingRecords => _emit(FoxyTextId.shellQuickJumpDialogFindMoreMatchingRecords);
   R footerSummary(String value) => _emit(FoxyTextId.shellQuickJumpDialogFooterSummary, [value]);
-  R footerSummary2({required String suffix, required String value, required String visibleResultCount}) => _emit(FoxyTextId.shellQuickJumpDialogFooterSummary2, [suffix, value, visibleResultCount]);
+  R footerSummaryWithRecords({required String suffix, required String value, required String visibleResultCount}) => _emit(FoxyTextId.shellQuickJumpDialogFooterSummaryWithRecords, [suffix, value, visibleResultCount]);
   R get goTo => _emit(FoxyTextId.shellQuickJumpDialogGoTo);
   R get loadingMore => _emit(FoxyTextId.shellQuickJumpDialogLoadingMore);
-  R get loadingMore2 => _emit(FoxyTextId.shellQuickJumpDialogLoadingMore2);
+  R get loadingMoreWithEllipsis => _emit(FoxyTextId.shellQuickJumpDialogLoadingMoreWithEllipsis);
   R get moreQuery => _emit(FoxyTextId.shellQuickJumpDialogMoreQuery);
   R get noMatchingModules => _emit(FoxyTextId.shellQuickJumpDialogNoMatchingModules);
-  R get noModulesOrEntitiesMatched => _emit(FoxyTextId.shellQuickJumpDialogNoModulesOrEntitiesMatched);
-  R get searchByModuleNameOrIdentifier => _emit(FoxyTextId.shellQuickJumpDialogSearchByModuleNameOrIdentifier);
+  R get noMatchingModulesOrEntities => _emit(FoxyTextId.shellQuickJumpDialogNoMatchingModulesOrEntities);
+  R noModulesEntitySearchHint(String minAsciiQueryLength) => _emit(FoxyTextId.shellQuickJumpDialogNoModulesEntitySearchHint, [minAsciiQueryLength]);
+  R get searchByNameOrIdentifier => _emit(FoxyTextId.shellQuickJumpDialogSearchByNameOrIdentifier);
+  R get searchPlaceholder => _emit(FoxyTextId.shellQuickJumpDialogSearchPlaceholder);
   R get searchingEntity => _emit(FoxyTextId.shellQuickJumpDialogSearchingEntity);
   R totalItem({required String suffix, required String visibleResultCount}) => _emit(FoxyTextId.shellQuickJumpDialogTotalItem, [suffix, visibleResultCount]);
 }
@@ -3730,53 +3730,53 @@ extension type ShellScaffoldTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ShellServerDirReminderDialogTerms<R>._(_Emit<R> _emit) {
-  R get goToTheSettingsGameEnvironment => _emit(FoxyTextId.shellServerDirReminderDialogGoToTheSettingsGameEnvironment);
+  R get configureServerDirectoryHint => _emit(FoxyTextId.shellServerDirReminderDialogConfigureServerDirectoryHint);
   R get remindMeLater => _emit(FoxyTextId.shellServerDirReminderDialogRemindMeLater);
+  R get serverDbcDirectoryMissing => _emit(FoxyTextId.shellServerDirReminderDialogServerDbcDirectoryMissing);
   R get serverDirectoryMissing => _emit(FoxyTextId.shellServerDirReminderDialogServerDirectoryMissing);
-  R get theServerDbcDirectoryConfigurationHas => _emit(FoxyTextId.shellServerDirReminderDialogTheServerDbcDirectoryConfigurationHas);
 }
 
 extension type ShellSettingTerms<R>._(_Emit<R> _emit) {
-  R get anotherSyncTaskIsRunning => _emit(FoxyTextId.shellSettingAnotherSyncTaskIsRunning);
-  R get buildAppearanceSectionDescription => _emit(FoxyTextId.shellSettingBuildAppearanceSectionDescription);
-  R get buildAppearanceSectionDescription2 => _emit(FoxyTextId.shellSettingBuildAppearanceSectionDescription2);
-  R get buildAppearanceSectionDescription3 => _emit(FoxyTextId.shellSettingBuildAppearanceSectionDescription3);
-  R get buildDataSectionDescription => _emit(FoxyTextId.shellSettingBuildDataSectionDescription);
-  R get buildDataSectionDescription2 => _emit(FoxyTextId.shellSettingBuildDataSectionDescription2);
-  R get buildDataSectionDescription3 => _emit(FoxyTextId.shellSettingBuildDataSectionDescription3);
-  R get buildDataSectionDescription4 => _emit(FoxyTextId.shellSettingBuildDataSectionDescription4);
-  R get buildDataSectionDescription5 => _emit(FoxyTextId.shellSettingBuildDataSectionDescription5);
-  R get buildDatabaseSectionDisabledTooltip => _emit(FoxyTextId.shellSettingBuildDatabaseSectionDisabledTooltip);
-  R get buildIconSectionDescription => _emit(FoxyTextId.shellSettingBuildIconSectionDescription);
-  R get buildPreferencesSectionDescription => _emit(FoxyTextId.shellSettingBuildPreferencesSectionDescription);
-  R get buildPreferencesSectionDescription2 => _emit(FoxyTextId.shellSettingBuildPreferencesSectionDescription2);
-  R get buildUpdateSectionDescription => _emit(FoxyTextId.shellSettingBuildUpdateSectionDescription);
-  R get buildUpdateSectionDescription2 => _emit(FoxyTextId.shellSettingBuildUpdateSectionDescription2);
-  R get buildUpdateSectionDescription3 => _emit(FoxyTextId.shellSettingBuildUpdateSectionDescription3);
-  R get buildUpdateSectionDescription4 => _emit(FoxyTextId.shellSettingBuildUpdateSectionDescription4);
-  R get buildUpdateSectionDescription5 => _emit(FoxyTextId.shellSettingBuildUpdateSectionDescription5);
-  R get couldNotOpenUpdateLog => _emit(FoxyTextId.shellSettingCouldNotOpenUpdateLog);
+  R get aiModelDescription => _emit(FoxyTextId.shellSettingAiModelDescription);
+  R get anotherSyncTaskRunning => _emit(FoxyTextId.shellSettingAnotherSyncTaskRunning);
+  R get appearanceSectionDescription => _emit(FoxyTextId.shellSettingAppearanceSectionDescription);
+  R get autoUpdateDescription => _emit(FoxyTextId.shellSettingAutoUpdateDescription);
+  R get changelogDescription => _emit(FoxyTextId.shellSettingChangelogDescription);
+  R get combinedExportDescription => _emit(FoxyTextId.shellSettingCombinedExportDescription);
   R currentVersion(String version) => _emit(FoxyTextId.shellSettingCurrentVersion, [version]);
   R get dataEditing => _emit(FoxyTextId.shellSettingDataEditing);
   R get database => _emit(FoxyTextId.shellSettingDatabase);
+  R get dbcExportDescription => _emit(FoxyTextId.shellSettingDbcExportDescription);
+  R get dbcImportDescription => _emit(FoxyTextId.shellSettingDbcImportDescription);
+  R get dbcReminderDescription => _emit(FoxyTextId.shellSettingDbcReminderDescription);
   R get disconnect => _emit(FoxyTextId.shellSettingDisconnect);
+  R get disconnectButton => _emit(FoxyTextId.shellSettingDisconnectButton);
   R get disconnectDatabaseDescription => _emit(FoxyTextId.shellSettingDisconnectDatabaseDescription);
+  R get disconnectDisabledTooltip => _emit(FoxyTextId.shellSettingDisconnectDisabledTooltip);
   R exitingConnectionFailed(FoxyMessage reason) => _emit(FoxyTextId.shellSettingExitingConnectionFailed, [reason]);
   R get extractGameIcons => _emit(FoxyTextId.shellSettingExtractGameIcons);
   R get extractingGameIcons => _emit(FoxyTextId.shellSettingExtractingGameIcons);
-  R failedToSaveColourSettings(FoxyMessage reason) => _emit(FoxyTextId.shellSettingFailedToSaveColourSettings, [reason]);
+  R get feedbackDescription => _emit(FoxyTextId.shellSettingFeedbackDescription);
+  R get fontFamilySectionDescription => _emit(FoxyTextId.shellSettingFontFamilySectionDescription);
   R get gameIcons => _emit(FoxyTextId.shellSettingGameIcons);
+  R get iconExtractDescription => _emit(FoxyTextId.shellSettingIconExtractDescription);
+  R get iconExtractDialogDescription => _emit(FoxyTextId.shellSettingIconExtractDialogDescription);
   R get importDbcFiles => _emit(FoxyTextId.shellSettingImportDbcFiles);
+  R get importDialogDescription => _emit(FoxyTextId.shellSettingImportDialogDescription);
   R get importReminders => _emit(FoxyTextId.shellSettingImportReminders);
   R get individualImportsAndExports => _emit(FoxyTextId.shellSettingIndividualImportsAndExports);
+  R get localeTablesDescription => _emit(FoxyTextId.shellSettingLocaleTablesDescription);
   R get lorekeeper => _emit(FoxyTextId.shellSettingLorekeeper);
   R modelServerConfigurationFailed(FoxyMessage reason) => _emit(FoxyTextId.shellSettingModelServerConfigurationFailed, [reason]);
   R get modelServerConfigurationSaved => _emit(FoxyTextId.shellSettingModelServerConfigurationSaved);
+  R get mpqExportDescription => _emit(FoxyTextId.shellSettingMpqExportDescription);
   R get noDatabaseConnection => _emit(FoxyTextId.shellSettingNoDatabaseConnection);
-  R get noLocaleTablesWereFoundIn => _emit(FoxyTextId.shellSettingNoLocaleTablesWereFoundIn);
+  R get noLocaleTablesFound => _emit(FoxyTextId.shellSettingNoLocaleTablesFound);
   R get openHomepageFailed => _emit(FoxyTextId.shellSettingOpenHomepageFailed);
+  R get openUpdateLogFailed => _emit(FoxyTextId.shellSettingOpenUpdateLogFailed);
+  R get projectPageDescription => _emit(FoxyTextId.shellSettingProjectPageDescription);
   R get quickExport => _emit(FoxyTextId.shellSettingQuickExport);
-  R get quitTheCurrentConnection => _emit(FoxyTextId.shellSettingQuitTheCurrentConnection);
+  R saveColorSettingsFailed(FoxyMessage reason) => _emit(FoxyTextId.shellSettingSaveColorSettingsFailed, [reason]);
   R saveLocaleSettingsFailed(FoxyMessage reason) => _emit(FoxyTextId.shellSettingSaveLocaleSettingsFailed, [reason]);
   R saveReminderFailed(FoxyMessage reason) => _emit(FoxyTextId.shellSettingSaveReminderFailed, [reason]);
   R saveUpdateChannelFailed(FoxyMessage reason) => _emit(FoxyTextId.shellSettingSaveUpdateChannelFailed, [reason]);
@@ -3786,29 +3786,30 @@ extension type ShellSettingTerms<R>._(_Emit<R> _emit) {
   R get setUpdateChannel => _emit(FoxyTextId.shellSettingSetUpdateChannel);
   R setUpdateChannelDescription(String warning) => _emit(FoxyTextId.shellSettingSetUpdateChannelDescription, [warning]);
   R get settings => _emit(FoxyTextId.shellSettingSettings);
-  R get showIconExtractDialogDescription => _emit(FoxyTextId.shellSettingShowIconExtractDialogDescription);
-  R get showImportDialogDescription => _emit(FoxyTextId.shellSettingShowImportDialogDescription);
   R get stable => _emit(FoxyTextId.shellSettingStable);
   R get startExtraction => _emit(FoxyTextId.shellSettingStartExtraction);
   R get startImport => _emit(FoxyTextId.shellSettingStartImport);
-  R switchingTheUpdatedChannelTo(String label) => _emit(FoxyTextId.shellSettingSwitchingTheUpdatedChannelTo, [label]);
+  R switchUpdateChannelConfirm(String label) => _emit(FoxyTextId.shellSettingSwitchUpdateChannelConfirm, [label]);
+  R get themePresetSectionDescription => _emit(FoxyTextId.shellSettingThemePresetSectionDescription);
+  R get updateChannelDescription => _emit(FoxyTextId.shellSettingUpdateChannelDescription);
   R get updates => _emit(FoxyTextId.shellSettingUpdates);
 }
 
 extension type ShellSetupStatusTerms<R>._(_Emit<R> _emit) {
-  R directoryDoesNotExist(String trimmed) => _emit(FoxyTextId.shellSetupStatusDirectoryDoesNotExist, [trimmed]);
-  R pleaseChoose(FoxyMessage label) => _emit(FoxyTextId.shellSetupStatusPleaseChoose, [label]);
+  R directoryNotFound(String trimmed) => _emit(FoxyTextId.shellSetupStatusDirectoryNotFound, [trimmed]);
+  R fieldRequired(FoxyMessage label) => _emit(FoxyTextId.shellSetupStatusFieldRequired, [label]);
 }
 
 extension type ShellSetupWizardDialogTerms<R>._(_Emit<R> _emit) {
   R get back => _emit(FoxyTextId.shellSetupWizardDialogBack);
-  R get buildStep3Children => _emit(FoxyTextId.shellSetupWizardDialogBuildStep3Children);
-  R get buildStep3Children2 => _emit(FoxyTextId.shellSetupWizardDialogBuildStep3Children2);
   R get checkingDbcData => _emit(FoxyTextId.shellSetupWizardDialogCheckingDbcData);
   R get clientDirectory => _emit(FoxyTextId.shellSetupWizardDialogClientDirectory);
-  R get drawsTheGameIconFromThe => _emit(FoxyTextId.shellSetupWizardDialogDrawsTheGameIconFromThe);
+  R get configureLaterDescription => _emit(FoxyTextId.shellSetupWizardDialogConfigureLaterDescription);
+  R get dbcStepDescription => _emit(FoxyTextId.shellSetupWizardDialogDbcStepDescription);
+  R get extractGameIconsHint => _emit(FoxyTextId.shellSetupWizardDialogExtractGameIconsHint);
   R get extractingIcons => _emit(FoxyTextId.shellSetupWizardDialogExtractingIcons);
   R get finishSetup => _emit(FoxyTextId.shellSetupWizardDialogFinishSetup);
+  R get finishSetupStepTitle => _emit(FoxyTextId.shellSetupWizardDialogFinishSetupStepTitle);
   R get firstTimeSetup => _emit(FoxyTextId.shellSetupWizardDialogFirstTimeSetup);
   R get importingDbc => _emit(FoxyTextId.shellSetupWizardDialogImportingDbc);
   R get next => _emit(FoxyTextId.shellSetupWizardDialogNext);
@@ -3817,7 +3818,6 @@ extension type ShellSetupWizardDialogTerms<R>._(_Emit<R> _emit) {
   R ruleStepSettings({required String stepIndex, required String title}) => _emit(FoxyTextId.shellSetupWizardDialogRuleStepSettings, [stepIndex, title]);
   R get serverDirectory => _emit(FoxyTextId.shellSetupWizardDialogServerDirectory);
   R get skip => _emit(FoxyTextId.shellSetupWizardDialogSkip);
-  R get step3CompleteSettings => _emit(FoxyTextId.shellSetupWizardDialogStep3CompleteSettings);
 }
 
 extension type ShellShortcutGuideTerms<R>._(_Emit<R> _emit) {
@@ -3825,37 +3825,37 @@ extension type ShellShortcutGuideTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ShellTrendTerms<R>._(_Emit<R> _emit) {
+  R get activityEmptyHint => _emit(FoxyTextId.shellTrendActivityEmptyHint);
   R get developments => _emit(FoxyTextId.shellTrendDevelopments);
   R fields(String changes) => _emit(FoxyTextId.shellTrendFields, [changes]);
   R get noActivity => _emit(FoxyTextId.shellTrendNoActivity);
-  R get theRecordsOfChangesThatEdit => _emit(FoxyTextId.shellTrendTheRecordsOfChangesThatEdit);
 }
 
 extension type ShellUpdateDialogTerms<R>._(_Emit<R> _emit) {
+  R get alreadyLatestVersion => _emit(FoxyTextId.shellUpdateDialogAlreadyLatestVersion);
   R get cancelDownload => _emit(FoxyTextId.shellUpdateDialogCancelDownload);
   R get checkForUpdates => _emit(FoxyTextId.shellUpdateDialogCheckForUpdates);
   R get checkingForUpdates => _emit(FoxyTextId.shellUpdateDialogCheckingForUpdates);
   R currentVersion(String value) => _emit(FoxyTextId.shellUpdateDialogCurrentVersion, [value]);
-  R currentVersionChangesToTheShared({required String notice, required String value, required String versionText}) => _emit(FoxyTextId.shellUpdateDialogCurrentVersionChangesToTheShared, [notice, value, versionText]);
   R currentVersionValue({required String value, required String versionText}) => _emit(FoxyTextId.shellUpdateDialogCurrentVersionValue, [value, versionText]);
   R get downloadAndSwitch => _emit(FoxyTextId.shellUpdateDialogDownloadAndSwitch);
   R get downloadAndUpdate => _emit(FoxyTextId.shellUpdateDialogDownloadAndUpdate);
   R downloadingFoxy(String displayVersion) => _emit(FoxyTextId.shellUpdateDialogDownloadingFoxy, [displayVersion]);
   R get downloadingUpdate => _emit(FoxyTextId.shellUpdateDialogDownloadingUpdate);
-  R get itSTheLatestVersion => _emit(FoxyTextId.shellUpdateDialogItSTheLatestVersion);
   R get later => _emit(FoxyTextId.shellUpdateDialogLater);
   R newVersionFound(String displayVersion) => _emit(FoxyTextId.shellUpdateDialogNewVersionFound, [displayVersion]);
   R get notSpecifiedInThisUpdate => _emit(FoxyTextId.shellUpdateDialogNotSpecifiedInThisUpdate);
-  R get rebootApplicationToCompleteUpdateAfter => _emit(FoxyTextId.shellUpdateDialogRebootApplicationToCompleteUpdateAfter);
   R get rebootImmediately => _emit(FoxyTextId.shellUpdateDialogRebootImmediately);
+  R get restartRequiredHint => _emit(FoxyTextId.shellUpdateDialogRestartRequiredHint);
   R get restarting => _emit(FoxyTextId.shellUpdateDialogRestarting);
   R get stable => _emit(FoxyTextId.shellUpdateDialogStable);
   R switchTo(String target) => _emit(FoxyTextId.shellUpdateDialogSwitchTo, [target]);
-  R get theCurrentVersionIsTheLatest => _emit(FoxyTextId.shellUpdateDialogTheCurrentVersionIsTheLatest);
-  R theNewVersionHasBeenDownloaded(String displayVersion) => _emit(FoxyTextId.shellUpdateDialogTheNewVersionHasBeenDownloaded, [displayVersion]);
+  R get switchToNightlyHint => _emit(FoxyTextId.shellUpdateDialogSwitchToNightlyHint);
+  R get switchToStableHint => _emit(FoxyTextId.shellUpdateDialogSwitchToStableHint);
+  R get upToDate => _emit(FoxyTextId.shellUpdateDialogUpToDate);
   R get updateReady => _emit(FoxyTextId.shellUpdateDialogUpdateReady);
-  R get useTheFoxyLibraryAfterRestart => _emit(FoxyTextId.shellUpdateDialogUseTheFoxyLibraryAfterRestart);
-  R get useTheFoxyNightlyLibraryAfter => _emit(FoxyTextId.shellUpdateDialogUseTheFoxyNightlyLibraryAfter);
+  R updateReadyRestartHint(String displayVersion) => _emit(FoxyTextId.shellUpdateDialogUpdateReadyRestartHint, [displayVersion]);
+  R updateSharedDatabaseNotice({required String notice, required String value, required String versionText}) => _emit(FoxyTextId.shellUpdateDialogUpdateSharedDatabaseNotice, [notice, value, versionText]);
 }
 
 extension type ShellVersionTerms<R>._(_Emit<R> _emit) {
@@ -3895,6 +3895,7 @@ extension type SyncTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SyncCombinedExportDialogTerms<R>._(_Emit<R> _emit) {
+  R combinedExportCompleted({required String completed, required String name, required String skipped}) => _emit(FoxyTextId.syncCombinedExportDialogCombinedExportCompleted, [completed, name, skipped]);
   R get configureDirectories => _emit(FoxyTextId.syncCombinedExportDialogConfigureDirectories);
   R copiedFiles(String copied) => _emit(FoxyTextId.syncCombinedExportDialogCopiedFiles, [copied]);
   R defaultFilename(String defaultPatchFileName) => _emit(FoxyTextId.syncCombinedExportDialogDefaultFilename, [defaultPatchFileName]);
@@ -3905,7 +3906,6 @@ extension type SyncCombinedExportDialogTerms<R>._(_Emit<R> _emit) {
   R get exportDbcAndMpq => _emit(FoxyTextId.syncCombinedExportDialogExportDbcAndMpq);
   R get exportingDbcAndMpq => _emit(FoxyTextId.syncCombinedExportDialogExportingDbcAndMpq);
   SyncCombinedExportDialogFieldsTerms<R> get fields => SyncCombinedExportDialogFieldsTerms._(_emit);
-  R filesAndPatchCreated({required String completed, required String name, required String skipped}) => _emit(FoxyTextId.syncCombinedExportDialogFilesAndPatchCreated, [completed, name, skipped]);
   R get invalidFilename => _emit(FoxyTextId.syncCombinedExportDialogInvalidFilename);
   R get noMatchingTables => _emit(FoxyTextId.syncCombinedExportDialogNoMatchingTables);
   R get noTablesToExport => _emit(FoxyTextId.syncCombinedExportDialogNoTablesToExport);
@@ -3951,7 +3951,7 @@ extension type SyncDbcExportSelectionMixinTerms<R>._(_Emit<R> _emit) {
   R applyProgress({required String completedFiles, required String rowText, required String totalFiles}) => _emit(FoxyTextId.syncDbcExportSelectionMixinApplyProgress, [completedFiles, rowText, totalFiles]);
   R okay(String processedRows) => _emit(FoxyTextId.syncDbcExportSelectionMixinOkay, [processedRows]);
   R selectedList({required String selectableCount, required String selectedCount}) => _emit(FoxyTextId.syncDbcExportSelectionMixinSelectedList, [selectableCount, selectedCount]);
-  R selectionFor({required String summary, required String value, required String visibleSelected}) => _emit(FoxyTextId.syncDbcExportSelectionMixinSelectionFor, [summary, value, visibleSelected]);
+  R selectionSummaryWithMatches({required String summary, required String value, required String visibleSelected}) => _emit(FoxyTextId.syncDbcExportSelectionMixinSelectionSummaryWithMatches, [summary, value, visibleSelected]);
 }
 
 extension type SyncDbcExportWorkerTerms<R>._(_Emit<R> _emit) {
@@ -3986,7 +3986,7 @@ extension type SyncDbcImportWorkerTerms<R>._(_Emit<R> _emit) {
 extension type SyncDbcImportWorkflowTerms<R>._(_Emit<R> _emit) {
   R applyProgress({required String completedFiles, required String rowText, required String totalFiles}) => _emit(FoxyTextId.syncDbcImportWorkflowApplyProgress, [completedFiles, rowText, totalFiles]);
   R checkTables(FoxyMessage reason) => _emit(FoxyTextId.syncDbcImportWorkflowCheckTables, [reason]);
-  R failedToLoadDbcConfiguration(FoxyMessage reason) => _emit(FoxyTextId.syncDbcImportWorkflowFailedToLoadDbcConfiguration, [reason]);
+  R dbcSettingsLoadFailed(FoxyMessage reason) => _emit(FoxyTextId.syncDbcImportWorkflowDbcSettingsLoadFailed, [reason]);
   R importError(FoxyMessage reason) => _emit(FoxyTextId.syncDbcImportWorkflowImportError, [reason]);
   R line({required String processedRows, required String totalRows}) => _emit(FoxyTextId.syncDbcImportWorkflowLine, [processedRows, totalRows]);
   R okay(String processedRows) => _emit(FoxyTextId.syncDbcImportWorkflowOkay, [processedRows]);
@@ -3995,20 +3995,20 @@ extension type SyncDbcImportWorkflowTerms<R>._(_Emit<R> _emit) {
 
 extension type SyncDbcSyncSummaryTerms<R>._(_Emit<R> _emit) {
   R dbcSyncFailureSummary({required String completed, required FoxyMessage operation, required FoxyMessage result, required String skipped}) => _emit(FoxyTextId.syncDbcSyncSummaryDbcSyncFailureSummary, [completed, operation, result, skipped]);
+  R emptyTablesSkipped(String skipped) => _emit(FoxyTextId.syncDbcSyncSummaryEmptyTablesSkipped, [skipped]);
   R errorCount(String value) => _emit(FoxyTextId.syncDbcSyncSummaryErrorCount, [value]);
   R iconExtractionFailureSummary({required String extracted, required String skipped, required FoxyMessage suffix, required FoxyMessage top}) => _emit(FoxyTextId.syncDbcSyncSummaryIconExtractionFailureSummary, [extracted, skipped, suffix, top]);
   R join({required FoxyMessage first, required FoxyMessage second}) => _emit(FoxyTextId.syncDbcSyncSummaryJoin, [first, second]);
   R label({required FoxyMessage top, required FoxyMessage value}) => _emit(FoxyTextId.syncDbcSyncSummaryLabel, [top, value]);
   R mpqExportFailureSummary(String completed) => _emit(FoxyTextId.syncDbcSyncSummaryMpqExportFailureSummary, [completed]);
-  R skipAnEmptyTable(String skipped) => _emit(FoxyTextId.syncDbcSyncSummarySkipAnEmptyTable, [skipped]);
   R sourceError({required FoxyMessage failure, required String source}) => _emit(FoxyTextId.syncDbcSyncSummarySourceError, [failure, source]);
 }
 
 extension type SyncDbcSyncUtilTerms<R>._(_Emit<R> _emit) {
   R missingFields(String value) => _emit(FoxyTextId.syncDbcSyncUtilMissingFields, [value]);
   R startExportMessage(String n) => _emit(FoxyTextId.syncDbcSyncUtilStartExportMessage, [n]);
-  R startExportMessage2(String text) => _emit(FoxyTextId.syncDbcSyncUtilStartExportMessage2, [text]);
   R startImportMessage(String text) => _emit(FoxyTextId.syncDbcSyncUtilStartImportMessage, [text]);
+  R workerExitedUnexpectedly(String text) => _emit(FoxyTextId.syncDbcSyncUtilWorkerExitedUnexpectedly, [text]);
 }
 
 extension type SyncDbcTableSelectListTerms<R>._(_Emit<R> _emit) {
@@ -4023,15 +4023,15 @@ extension type SyncIconExtractDialogTerms<R>._(_Emit<R> _emit) {
   R get extractingIcons => _emit(FoxyTextId.syncIconExtractDialogExtractingIcons);
   R get extractionComplete => _emit(FoxyTextId.syncIconExtractDialogExtractionComplete);
   R get gameIconExtractionCancelled => _emit(FoxyTextId.syncIconExtractDialogGameIconExtractionCancelled);
-  R get iconHasFailed => _emit(FoxyTextId.syncIconExtractDialogIconHasFailed);
+  R get iconExtractFailed => _emit(FoxyTextId.syncIconExtractDialogIconExtractFailed);
   R iconsExtracted({required String extracted, required String skipped}) => _emit(FoxyTextId.syncIconExtractDialogIconsExtracted, [extracted, skipped]);
   R get noClientDirectoryConfigured => _emit(FoxyTextId.syncIconExtractDialogNoClientDirectoryConfigured);
 }
 
 extension type SyncIconExtractWorkflowTerms<R>._(_Emit<R> _emit) {
   R applyProgress({required String completed, required String total}) => _emit(FoxyTextId.syncIconExtractWorkflowApplyProgress, [completed, total]);
+  R clientSettingsLoadFailed(FoxyMessage reason) => _emit(FoxyTextId.syncIconExtractWorkflowClientSettingsLoadFailed, [reason]);
   R errorExtracting(FoxyMessage reason) => _emit(FoxyTextId.syncIconExtractWorkflowErrorExtracting, [reason]);
-  R failedToLoadClientConfiguration(FoxyMessage reason) => _emit(FoxyTextId.syncIconExtractWorkflowFailedToLoadClientConfiguration, [reason]);
 }
 
 extension type SyncMpqExportDialogTerms<R>._(_Emit<R> _emit) {

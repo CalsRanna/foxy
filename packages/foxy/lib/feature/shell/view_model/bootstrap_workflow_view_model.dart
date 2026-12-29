@@ -72,7 +72,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
     } catch (error) {
       if (token != _attemptToken) return;
       errorMessage.value = FoxyTexts.msg.shell.bootstrapWorkflow
-          .failedToLoadConnectionConfiguration(FoxyExceptions.describe(error));
+          .connectionSettingsLoadFailed(FoxyExceptions.describe(error));
       status.value = WorkflowStatus.failed;
       rethrow;
     }

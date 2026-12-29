@@ -66,7 +66,7 @@ class SkillLineView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: entry,
             controller: viewModel.displayNameLangZhCNController,
-            title: context.t.modules.skillLine.titles.localizationOfSkillLines,
+            title: context.t.modules.skillLine.titles.skillLineNameTranslations,
             placeholder: 'DisplayName_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSkillLineDisplayName,
             onSaved: viewModel.applyDisplayNameLocales,
@@ -82,7 +82,12 @@ class SkillLineView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: entry,
             controller: viewModel.descriptionLangZhCNController,
-            title: context.t.modules.skillLine.titles.localizationOfSkillLines2,
+            title: context
+                .t
+                .modules
+                .skillLine
+                .titles
+                .skillLineDescriptionTranslations,
             placeholder: 'Description_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSkillLineDescription,
             onSaved: viewModel.applyDescriptionLocales,

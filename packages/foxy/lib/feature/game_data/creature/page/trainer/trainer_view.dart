@@ -29,7 +29,7 @@ class TrainerView extends StatelessWidget {
     final typeInput = FoxyFormItem(
       label: context.t.modules.trainer.fields.type,
       child: FoxyEnumPicker<int>(
-        title: context.t.modules.trainer.titles.typeOfTrainee,
+        title: context.t.modules.trainer.titles.trainerType,
         controller: viewModel.typeController,
         options: TrainerConstants.trainerTypeOptions,
         placeholder: 'Type',

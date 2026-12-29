@@ -227,7 +227,7 @@ class TalentView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: context.t.modules.talent.titles.aClassOfMagic,
+              title: context.t.modules.talent.titles.spellRank,
               children: [
                 FoxyFormRow.detail(
                   children: [

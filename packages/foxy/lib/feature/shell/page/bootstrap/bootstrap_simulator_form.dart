@@ -99,7 +99,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                               .t
                               .shell
                               .bootstrapSimulatorForm
-                              .connectToAzerothcoreMysqlDatabase,
+                              .connectAzerothcoreMysql,
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeSmall,
                             color: colors.mutedForeground,

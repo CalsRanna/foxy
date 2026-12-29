@@ -220,14 +220,14 @@ final class FeedbackReport {
         maxChars: maxLogChars ?? defaultMaxLogChars,
       );
       if (log.isNotEmpty) {
-        sections.add(_texts.feedback.report.buildMarkdown(log));
+        sections.add(_texts.feedback.report.errorLogMarkdown(log));
       }
     }
     return sections.join('\n\n');
   }
 
   String _buildEnvironmentSection() {
-    return _texts.feedback.report.buildEnvironmentSection(
+    return _texts.feedback.report.environmentSection(
       appVersion: diagnostics.appVersion,
       channel: diagnostics.channel,
       operatingSystem: diagnostics.operatingSystem,

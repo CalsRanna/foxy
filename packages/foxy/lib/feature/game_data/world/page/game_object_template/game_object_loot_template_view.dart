@@ -177,7 +177,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
                 return FoxyFormItem(
                   label: hasReference
                       ? context.t.modules.gameObjectTemplate.fields.item
-                      : context.t.modules.gameObjectTemplate.fields.item2,
+                      : context.t.modules.gameObjectTemplate.fields.lootItemId,
                   child: hasReference
                       ? FoxyNumberInput<int>(
                           controller: viewModel.itemController,

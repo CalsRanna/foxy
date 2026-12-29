@@ -29,6 +29,6 @@ fields:
   tabID: "天赋页"
   tierID: "层"
 titles:
-  aClassOfMagic: "法术等级"
+  spellRank: "法术等级"
   classMask: "分类掩码"
   preconditions: "前置条件"

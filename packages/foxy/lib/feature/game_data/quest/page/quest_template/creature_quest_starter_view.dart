@@ -173,7 +173,7 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.questTemplate.titles.addIntakeOfNpc,
+        title: context.t.modules.questTemplate.titles.addQuestStarterNpc,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -20,7 +20,7 @@ const _module = FoxyListModule(
   entity: NpcTextEntity,
   filters: (
     id: FoxyMsg.filtersBroadcastTextId,
-    text: FoxyMsg.filtersGossipMenuText00Text01,
+    text: FoxyMsg.filtersGossipMenuText,
   ),
 );
 
@@ -97,7 +97,7 @@ class _NpcTextListPageState extends State<NpcTextListPage>
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: context.t.modules.npcText.columns.text0,
+            label: context.t.modules.npcText.columns.firstText,
             cell: (_, item) => Text(
               item.displayText0,
               maxLines: 1,
@@ -105,7 +105,7 @@ class _NpcTextListPageState extends State<NpcTextListPage>
             ),
           ),
           FoxyTableColumn.flex(
-            label: context.t.modules.npcText.columns.text1,
+            label: context.t.modules.npcText.columns.secondText,
             cell: (_, item) => Text(
               item.displayText1,
               maxLines: 1,

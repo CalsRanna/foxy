@@ -55,8 +55,7 @@ abstract final class ConditionFieldSemantics {
   static const _lootSourceTables = <(int, FoxyMessage, String, bool)>[
     (
       1,
-      FoxyMsg
-          .metadataConditionFieldSemanticsConditionSourceTypeCreatureLootTemplate,
+      FoxyMsg.metadataConditionFieldSemanticsCreatureLoot,
       'creature_loot_template',
       false,
     ),
@@ -80,15 +79,14 @@ abstract final class ConditionFieldSemantics {
     ),
     (
       5,
-      FoxyMsg
-          .metadataConditionFieldSemanticsConditionSourceTypeItemLootTemplate,
+      FoxyMsg.metadataConditionFieldSemanticsItemLoot,
       'item_loot_template',
       false,
     ),
     (6, FoxyMsg.metadataMenuMailLootTemplateTitle, 'mail_loot_template', true),
     (
       7,
-      FoxyMsg.metadataTableDisplayNamesMillingLoot,
+      FoxyMsg.metadataTableDisplayNamesMillingLootTemplate,
       'milling_loot_template',
       false,
     ),
@@ -100,7 +98,7 @@ abstract final class ConditionFieldSemantics {
     ),
     (
       9,
-      FoxyMsg.metadataTableDisplayNamesProspectingLoot,
+      FoxyMsg.metadataTableDisplayNamesProspectingLootTemplate,
       'prospecting_loot_template',
       false,
     ),
@@ -118,7 +116,7 @@ abstract final class ConditionFieldSemantics {
     ),
     (
       12,
-      FoxyMsg.metadataTableDisplayNamesSpellLoot,
+      FoxyMsg.metadataTableDisplayNamesSpellLootTemplate,
       'spell_loot_template',
       false,
     ),
@@ -134,13 +132,12 @@ abstract final class ConditionFieldSemantics {
           label: label,
           when: [ColumnSemanticCondition.equals(typeColumn, type)],
           semantics: const ColumnSemantics.reference(
-            label: FoxyMsg.metadataConditionFieldSemanticsDroppedFromSource,
+            label: FoxyMsg.metadataConditionFieldSemanticsSourceLootItem,
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
         ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeSpellImplicitTarget,
+        label: FoxyMsg.metadataConditionFieldSemanticsImplicitSpellTarget,
         when: [ColumnSemanticCondition.equals(typeColumn, 13)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataConditionFieldSemanticsSourceTechnique,
@@ -156,11 +153,10 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeCreatureTemplateVehicle,
+        label: FoxyMsg.metadataConditionFieldSemanticsCreatureVehicle,
         when: [ColumnSemanticCondition.equals(typeColumn, 16)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataConditionFieldSemanticsSourceCarrierOrganisms,
+          label: FoxyMsg.metadataConditionFieldSemanticsSourceVehicleCreature,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -184,8 +180,7 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeQuestAvailable,
+        label: FoxyMsg.metadataConditionFieldSemanticsQuestAvailable,
         when: [ColumnSemanticCondition.equals(typeColumn, 19)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataConditionFieldSemanticsSourceTasks,
@@ -193,8 +188,7 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeVehicleSpell,
+        label: FoxyMsg.metadataConditionFieldSemanticsVehicleSpell,
         when: [ColumnSemanticCondition.equals(typeColumn, 21)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataConditionFieldSemanticsSourceTechnique,
@@ -202,15 +196,14 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataConditionFieldSemanticsSmartaiEventBiological,
+        label: FoxyMsg.metadataConditionFieldSemanticsSmartaiEventCreature,
         when: [
           ColumnSemanticCondition.equals(typeColumn, 22),
           ColumnSemanticCondition.equals(sourceIdColumn, 0),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label:
-              FoxyMsg.metadataConditionFieldSemanticsSourceBiologicalTemplate,
+          label: FoxyMsg.metadataConditionFieldSemanticsSourceCreatureTemplate,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -236,12 +229,12 @@ abstract final class ConditionFieldSemantics {
         label: FoxyMsg.metadataMenuNpcVendorTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 23)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataConditionFieldSemanticsSalesFromSources,
+          label: FoxyMsg.metadataConditionFieldSemanticsSourceVendorItem,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataTableDisplayNamesConditionSourceTypeSpellProc,
+        label: FoxyMsg.metadataTableDisplayNamesSpellProc,
         when: [ColumnSemanticCondition.equals(typeColumn, 24)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataConditionFieldSemanticsSourceTechnique,
@@ -249,8 +242,7 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeCreatureRespawn,
+        label: FoxyMsg.metadataConditionFieldSemanticsCreatureRespawn,
         when: [ColumnSemanticCondition.equals(typeColumn, 29)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataConditionFieldSemanticsSourceOrganisms,
@@ -261,8 +253,7 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeObjectVisibility,
+        label: FoxyMsg.metadataConditionFieldSemanticsObjectVisibility,
         when: [ColumnSemanticCondition.equals(typeColumn, 30)],
         semantics: const ColumnSemantics.reference(
           label: FoxyMsg.metadataConditionFieldSemanticsSourceGameObject,
@@ -319,11 +310,10 @@ abstract final class ConditionFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg
-            .metadataConditionFieldSemanticsConditionSourceTypeVehicleSpell,
+        label: FoxyMsg.metadataConditionFieldSemanticsVehicleSpell,
         when: [ColumnSemanticCondition.equals(typeColumn, 21)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataConditionFieldSemanticsSourceCarrierOrganisms,
+          label: FoxyMsg.metadataConditionFieldSemanticsSourceVehicleCreature,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -334,7 +324,7 @@ abstract final class ConditionFieldSemantics {
         label: FoxyMsg.metadataMenuNpcVendorTitle,
         when: [ColumnSemanticCondition.equals(typeColumn, 23)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataConditionFieldSemanticsSourceMerchantBiology,
+          label: FoxyMsg.metadataConditionFieldSemanticsSourceVendorCreature,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -377,16 +367,13 @@ abstract final class ConditionFieldSemantics {
         semantics: _meaning(
           specFor(config),
           specialValues: type == 31 && value1Column != null
-              ? const {
-                  0: FoxyMsg
-                      .metadataConditionFieldSemanticsNoObjectEntriesRestrictedNoList,
-                }
+              ? const {0: FoxyMsg.metadataConditionFieldSemanticsAnyEntryNoJoin}
               : const {},
         ),
       );
     }),
     ColumnSemanticBranch(
-      label: FoxyMsg.metadataConditionFieldSemanticsQuoteConditionTemplate,
+      label: FoxyMsg.metadataConditionFieldSemanticsReferenceConditionTemplate,
       when: [ColumnSemanticCondition.lessThan(typeColumn, 0)],
       semantics: _meaning(specFor(ConditionValueConfig.forType(-1))),
     ),

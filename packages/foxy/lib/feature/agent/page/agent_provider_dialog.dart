@@ -34,8 +34,9 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
     return FoxyDialog(
       size: DialogSize.medium,
       title: context.t.assistant.agentProviderDialog.modelProvider,
-      description: context.t.assistant.agentProviderDialog
-          .useAnyResponsesCompatibleProviderRequests('{Base URL}'),
+      description: context.t.assistant.agentProviderDialog.responsesApiHint(
+        '{Base URL}',
+      ),
       actions: [
         FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
@@ -60,8 +61,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             label: context.t.assistant.agentProviderDialog.fields.modelName,
             child: FoxyStringInput(
               controller: _modelController,
-              placeholder:
-                  context.t.assistant.agentProviderDialog.forExampleGpt4O,
+              placeholder: context.t.assistant.agentProviderDialog.modelExample,
               onSubmitted: (_) => _submit(),
             ),
           ),
@@ -69,11 +69,8 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             label: 'API Key',
             child: FoxyStringInput(
               controller: _apiKeyController,
-              placeholder: context
-                  .t
-                  .assistant
-                  .agentProviderDialog
-                  .localServiceCanBeLeftEmpty,
+              placeholder:
+                  context.t.assistant.agentProviderDialog.localServiceOptional,
               obscureText: true,
               onSubmitted: (_) => _submit(),
             ),
@@ -89,11 +86,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
                     setState(() => _requestReasoningSummary = value),
                 label: FoxyDialog.hint(
                   context,
-                  context
-                      .t
-                      .assistant
-                      .agentProviderDialog
-                      .summaryOfRequestsForReasoningModels,
+                  context.t.assistant.agentProviderDialog.reasoningSummary,
                 ),
               ),
             ),
@@ -124,7 +117,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
     final model = _modelController.collect().trim();
     if (baseUrl.isEmpty || model.isEmpty) {
       DialogUtil.instance.errorMessage(
-        FoxyTexts.msg.assistant.agentProviderDialog.submit,
+        FoxyTexts.msg.assistant.agentProviderDialog.missingRequiredFields,
       );
       return;
     }
@@ -137,7 +130,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
         uri.host.isNotEmpty;
     if (!validBaseUrl) {
       DialogUtil.instance.errorMessage(
-        FoxyTexts.msg.assistant.agentProviderDialog.submit2,
+        FoxyTexts.msg.assistant.agentProviderDialog.invalidBaseUrl,
       );
       return;
     }

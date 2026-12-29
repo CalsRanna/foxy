@@ -153,19 +153,19 @@ abstract final class AchievementFieldSemantics {
       label: FoxyMsg.metadataItemSetItemId10SpecialValues,
     ),
     18 => const ColumnSemantics.number(
-      label: FoxyMsg.metadataAchievementFieldSemanticsLimitedNumberOfCopies,
+      label: FoxyMsg.metadataAchievementFieldSemanticsInstanceLimit,
     ),
     30 => const ColumnSemantics.number(
       label: FoxyMsg.metadataAchievementFieldSemanticsFieldTargetId,
     ),
     38 || 39 => const ColumnSemantics.number(
-      label: FoxyMsg.metadataAchievementFieldSemanticsNumberOfTeamsInTheArena,
+      label: FoxyMsg.metadataAchievementFieldSemanticsArenaTeamSize,
     ),
     49 => const ColumnSemantics.number(
       label: FoxyMsg.metadataSpellEquippedItemInvTypes,
     ),
     50 || 51 => const ColumnSemantics.number(
-      label: FoxyMsg.metadataAchievementFieldSemanticsNumberOfDice,
+      label: FoxyMsg.metadataAchievementFieldSemanticsRollValue,
     ),
     _ => null,
   };

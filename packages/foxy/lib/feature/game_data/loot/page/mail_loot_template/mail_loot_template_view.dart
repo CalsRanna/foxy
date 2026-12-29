@@ -43,7 +43,7 @@ class MailLootTemplateView extends StatelessWidget {
     final itemInput = FoxyFormItem(
       label: viewModel.hasReference.value
           ? context.t.modules.mailLootTemplate.fields.item
-          : context.t.modules.mailLootTemplate.fields.item2,
+          : context.t.modules.mailLootTemplate.fields.lootItemId,
       child: viewModel.hasReference.value
           ? FoxyNumberInput<int>(
               placeholder: 'Item',

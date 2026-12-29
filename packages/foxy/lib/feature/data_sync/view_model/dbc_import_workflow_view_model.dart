@@ -109,7 +109,7 @@ class DbcImportWorkflowViewModel {
     } catch (error) {
       if (token != _attemptToken) return;
       _fail(
-        FoxyTexts.msg.sync.dbcImportWorkflow.failedToLoadDbcConfiguration(
+        FoxyTexts.msg.sync.dbcImportWorkflow.dbcSettingsLoadFailed(
           FoxyExceptions.describe(error),
         ),
       );

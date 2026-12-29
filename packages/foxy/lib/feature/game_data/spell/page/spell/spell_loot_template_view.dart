@@ -88,7 +88,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
                 return FoxyFormItem(
                   label: hasReference
                       ? context.t.modules.spell.fields.item
-                      : context.t.modules.spell.fields.item2,
+                      : context.t.modules.spell.fields.lootItemId,
                   child: hasReference
                       ? FoxyNumberInput<int>(
                           controller: viewModel.itemController,
@@ -309,7 +309,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.spell.titles.addANewSpellToDrop,
+        title: context.t.modules.spell.titles.addSpellLoot,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -325,7 +325,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         tableName: viewModel.formTableName,
-        title: context.t.modules.spell.titles.theEditingTrickFell,
+        title: context.t.modules.spell.titles.editSpellLoot,
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

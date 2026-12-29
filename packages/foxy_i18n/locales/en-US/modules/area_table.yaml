@@ -32,4 +32,4 @@ rQuoteFallingTemplate: "(R) Reference loot template #{reference}"
 titles:
   environmentAndSound: "Environment and sound"
   liquidType: "Liquid type"
-  localizationOfAreaNames: "Area name translations"
+  areaNameTranslations: "Area name translations"

@@ -22,7 +22,7 @@ const _module = FoxyListModule(
   filters: (
     sourceType: FoxyMsg.filtersDisableSourcetype,
     entry: FoxyMsg.filtersCreatureTemplateEntry,
-    comment: FoxyMsg.filtersDisableCommentParams0Params1,
+    comment: FoxyMsg.filtersDisableCommentOrParams,
   ),
 );
 
@@ -121,7 +121,7 @@ class _DisableListPageState extends State<DisableListPage>
             cell: (_, item) => Text(item.flags.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.disable.columns.parameters0,
+            label: context.t.modules.disable.columns.firstParam,
             width: 140,
             cell: (_, item) => Text(
               item.params0,
@@ -130,7 +130,7 @@ class _DisableListPageState extends State<DisableListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.disable.columns.parameters1,
+            label: context.t.modules.disable.columns.secondParam,
             width: 140,
             cell: (_, item) => Text(
               item.params1,

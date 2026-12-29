@@ -106,7 +106,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.npcVendor.columns.nameOfBusinessman,
+            label: context.t.modules.npcVendor.columns.vendorName,
             width: 180,
             cell: (_, item) => Text(
               item.displayCreatureName.isEmpty ? '-' : item.displayCreatureName,
@@ -148,7 +148,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: context.t.modules.npcVendor.columns.conditionsOfPurchaseId,
+            label: context.t.modules.npcVendor.columns.extendedCostId,
             width: 120,
             cell: (_, item) => Text(
               item.extendedCost > 0 ? item.extendedCost.toString() : '-',
@@ -170,9 +170,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
                   size: FoxyTheme.iconSizeMd,
                 ),
                 onPressed: () => _openCreature(item.entry),
-                child: Text(
-                  context.t.modules.npcVendor.openTheBioTemplateToWhich,
-                ),
+                child: Text(context.t.modules.npcVendor.openCreatureTemplate),
               ),
             ],
           );

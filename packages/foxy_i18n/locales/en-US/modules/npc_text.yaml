@@ -1,6 +1,6 @@
 columns:
-  "text0": "Text 0"
-  "text1": "Text 1"
+  firstText: "Text 0"
+  secondText: "Text 1"
 fields:
   broadcast: "Broadcast ID"
   "delay1": "Delay 1"
@@ -16,6 +16,6 @@ fields:
   verifiedBuild: "Build"
 titles:
   group: "Group {labelIndex}"
-  "text0": "Text {labelIndex}-0"
-  "text1": "Text {labelIndex}-1"
+  firstVariantText: "Text {labelIndex}-0"
+  secondVariantText: "Text {labelIndex}-1"
   textLanguage: "Text {labelIndex} · Language"

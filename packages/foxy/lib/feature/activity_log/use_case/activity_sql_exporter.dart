@@ -26,7 +26,9 @@ abstract final class ActivitySqlExporter {
       final rows = log.details?.rows ?? const <ActivityRowChange>[];
       if (rows.isEmpty) {
         skippedCount++;
-        warnings.add(terms.noDetails(id: '${log.id}', name: log.entityName));
+        warnings.add(
+          terms.skippedMissingRowDetails(id: '${log.id}', name: log.entityName),
+        );
         continue;
       }
 
@@ -42,7 +44,10 @@ abstract final class ActivitySqlExporter {
         if (generated == null) {
           skippedCount++;
           final keyDesc = _formatKeySummary(row.afterKey ?? row.beforeKey);
-          final warning = terms.export(table: row.table, keyDesc: keyDesc);
+          final warning = terms.skippedMissingSnapshot(
+            table: row.table,
+            keyDesc: keyDesc,
+          );
           warnings.add(warning);
           // A community translation can contain line breaks. Keep the entire
           // warning inside a SQL comment.

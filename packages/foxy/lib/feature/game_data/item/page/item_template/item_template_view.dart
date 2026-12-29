@@ -391,7 +391,12 @@ class ItemTemplateView extends StatelessWidget {
               children: basicRows,
             ),
             FoxyFormSection(
-              title: context.t.modules.itemTemplate.titles.packageAndRandom,
+              title: context
+                  .t
+                  .modules
+                  .itemTemplate
+                  .titles
+                  .setsAndRandomEnchantments,
               children: setRows,
             ),
             FoxyFormSection(
@@ -404,7 +409,7 @@ class ItemTemplateView extends StatelessWidget {
                   .modules
                   .itemTemplate
                   .titles
-                  .packagingsAndMiscellaneous,
+                  .containersAndMiscellaneous,
               children: containerMiscRows,
             ),
             FoxyFormSection(

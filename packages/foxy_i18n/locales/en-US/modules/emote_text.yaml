@@ -31,4 +31,4 @@ titles:
   emoteText: "Emote text"
   localizeEmoticonText: "Emote text translations"
   openSlotDialogTitle: "Add EmoteText{slotIndex} text"
-  "openSlotDialogTitle2": "Edit EmoteText{slotIndex} text"
+  editSlotTextTitle: "Edit EmoteText{slotIndex} text"

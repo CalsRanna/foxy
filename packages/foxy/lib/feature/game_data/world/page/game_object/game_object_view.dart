@@ -46,7 +46,7 @@ class GameObjectDialogForm extends StatelessWidget {
         FoxyFormRow.dialog(children: [fields.rotation3, fields.orientation]),
         FoxyDialog.sectionTitle(
           context,
-          context.t.modules.gameObject.refreshAndScript,
+          context.t.modules.gameObject.respawnAndScripts,
         ),
         FoxyFormRow.dialog(
           children: [fields.phaseMask, fields.spawnMask, fields.spawnTimeSecs],
@@ -121,7 +121,7 @@ class GameObjectView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(
-              title: context.t.modules.gameObject.titles.refreshAndScript,
+              title: context.t.modules.gameObject.titles.respawnAndScripts,
               children: [
                 FoxyFormRow.detail(
                   children: [

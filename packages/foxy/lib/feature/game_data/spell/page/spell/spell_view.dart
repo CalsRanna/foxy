@@ -41,7 +41,7 @@ class SpellView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.nameLangZhCNController,
-            title: context.t.modules.spell.titles.localizationOfMagicNames,
+            title: context.t.modules.spell.titles.spellNameTranslations,
             placeholder: 'Name_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellName,
             onSaved: vm.applyNameLocales,
@@ -57,8 +57,7 @@ class SpellView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.nameSubtextLangZhCNController,
-            title:
-                context.t.modules.spell.titles.localizationOfTechnicalSubtitles,
+            title: context.t.modules.spell.titles.spellSubtitleTranslations,
             placeholder: 'NameSubtext_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellNameSubtext,
             onSaved: vm.applyNameSubtextLocales,
@@ -74,7 +73,7 @@ class SpellView extends StatelessWidget {
           return FoxyLocalePicker(
             entry: entry,
             controller: vm.descriptionLangZhCNController,
-            title: context.t.modules.spell.titles.theoremIsLocalized,
+            title: context.t.modules.spell.titles.spellDescriptionTranslations,
             placeholder: 'Description_lang_zhCN',
             delegate: SpellLocalePickerDelegates.dbcSpellDescription,
             onSaved: vm.applyDescriptionLocales,
@@ -502,7 +501,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExController,
         flags: SpellFlags.spellAttr1Options,
-        title: context.t.modules.spell.titles.value2,
+        title: context.t.modules.spell.titles.attributesEx,
         placeholder: 'AttributesEx',
       ),
     );
@@ -511,7 +510,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExBController,
         flags: SpellFlags.spellAttr2Options,
-        title: context.t.modules.spell.titles.value3,
+        title: context.t.modules.spell.titles.attributesExB,
         placeholder: 'AttributesExB',
       ),
     );
@@ -520,7 +519,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExCController,
         flags: SpellFlags.spellAttr3Options,
-        title: context.t.modules.spell.titles.value4,
+        title: context.t.modules.spell.titles.attributesExC,
         placeholder: 'AttributesExC',
       ),
     );
@@ -529,7 +528,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExDController,
         flags: SpellFlags.spellAttr4Options,
-        title: context.t.modules.spell.titles.value5,
+        title: context.t.modules.spell.titles.attributesExD,
         placeholder: 'AttributesExD',
       ),
     );
@@ -538,7 +537,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExEController,
         flags: SpellFlags.spellAttr5Options,
-        title: context.t.modules.spell.titles.value6,
+        title: context.t.modules.spell.titles.attributesExE,
         placeholder: 'AttributesExE',
       ),
     );
@@ -547,7 +546,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExFController,
         flags: SpellFlags.spellAttr6Options,
-        title: context.t.modules.spell.titles.value7,
+        title: context.t.modules.spell.titles.attributesExF,
         placeholder: 'AttributesExF',
       ),
     );
@@ -556,7 +555,7 @@ class SpellView extends StatelessWidget {
       child: FoxyFlagPicker(
         controller: vm.attributesExGController,
         flags: SpellFlags.spellAttr7Options,
-        title: context.t.modules.spell.titles.value8,
+        title: context.t.modules.spell.titles.attributesExG,
         placeholder: 'AttributesExG',
       ),
     );
@@ -629,8 +628,7 @@ class SpellView extends StatelessWidget {
           return FoxyFlagPicker(
             controller: controller,
             flags: flags,
-            title:
-                context.t.modules.spell.titles.subcategoryOfEquipment0OpenEnded,
+            title: context.t.modules.spell.titles.anyEquipmentSubclass,
             placeholder: 'EquippedItemSubclass',
           );
         },
@@ -863,11 +861,11 @@ class SpellView extends StatelessWidget {
               children: categoryRows,
             ),
             FoxyFormSection(
-              title: context.t.modules.spell.titles.doItAndCoolIt,
+              title: context.t.modules.spell.titles.castingAndCooldowns,
               children: [...castingRows, ...recoveryRows],
             ),
             FoxyFormSection(
-              title: context.t.modules.spell.titles.objectiveAndStatus,
+              title: context.t.modules.spell.titles.targetsAndStatus,
               children: [...targetRows, ...stateRows],
             ),
             FoxyFormSection(
@@ -888,17 +886,17 @@ class SpellView extends StatelessWidget {
             ),
             SpellEffectSectionView(
               viewModel: viewModel,
-              title: context.t.modules.spell.titles.effects0,
+              title: context.t.modules.spell.titles.firstEffect,
               index: 0,
             ),
             SpellEffectSectionView(
               viewModel: viewModel,
-              title: context.t.modules.spell.titles.effects1,
+              title: context.t.modules.spell.titles.secondEffect,
               index: 1,
             ),
             SpellEffectSectionView(
               viewModel: viewModel,
-              title: context.t.modules.spell.titles.effects2,
+              title: context.t.modules.spell.titles.thirdEffect,
               index: 2,
             ),
             SpellReagentSectionView(viewModel: viewModel),

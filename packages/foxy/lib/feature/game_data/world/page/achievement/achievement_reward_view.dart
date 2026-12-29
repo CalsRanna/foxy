@@ -57,12 +57,13 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
               children: [
                 FoxyFormSection(
                   title:
-                      context.t.modules.achievement.titles.titleAndItemAwards,
+                      context.t.modules.achievement.titles.titleAndItemRewards,
                   children: [
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: context.t.modules.achievement.fields.id2,
+                          label:
+                              context.t.modules.achievement.fields.rewardEntry,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.idController,
                             placeholder: 'ID',

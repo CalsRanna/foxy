@@ -60,7 +60,7 @@ class CreatureEntity with _CreatureEntityMixin {
     FoxyMsg.metadataCreaturePhaseMask,
     specialValues: {
       1: FoxyMsg.metadataCreaturePhaseMaskSpecialValues,
-      65535: FoxyMsg.metadataCreaturePhaseMaskSpecialValues2,
+      65535: FoxyMsg.metadataCreatureVisibleInAllPhases,
     },
     description: FoxyMsg.metadataCreaturePhaseMaskDescription,
   )
@@ -71,7 +71,7 @@ class CreatureEntity with _CreatureEntityMixin {
     FoxyMsg.metadataCreatureEquipmentId,
     specialValues: {
       -1: FoxyMsg.metadataCreatureEquipmentIdSpecialValues,
-      0: FoxyMsg.metadataCreatureEquipmentIdSpecialValues2,
+      0: FoxyMsg.metadataCreatureUnarmed,
     },
     description: FoxyMsg.metadataCreatureEquipmentIdDescription,
   )

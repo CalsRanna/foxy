@@ -257,7 +257,7 @@ abstract final class FoxyFeatureCatalog {
       filters: [
         FoxyMsg.filtersDisableSourcetype,
         FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersDisableCommentParams0Params1,
+        FoxyMsg.filtersDisableCommentOrParams,
       ],
     ),
     'disenchantLootTemplate': FoxyFeatureModule(
@@ -437,10 +437,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'gossipMenu': FoxyFeatureModule(
       primaryTable: 'gossip_menu',
-      filters: [
-        FoxyMsg.filtersGossipMenuMenuid,
-        FoxyMsg.filtersGossipMenuText00Text01,
-      ],
+      filters: [FoxyMsg.filtersGossipMenuMenuid, FoxyMsg.filtersGossipMenuText],
       tabs: [
         FoxyFeatureTab(
           label: FoxyMsg.tabsOptions,
@@ -477,7 +474,7 @@ abstract final class FoxyFeatureCatalog {
       primaryTable: 'foxy.dbc_item_display_info',
       filters: [
         FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemDisplayInfoModelname0Inventoryicon0,
+        FoxyMsg.filtersItemDisplayInfoModelOrIcon,
       ],
     ),
     'itemEnchantmentTemplate': FoxyFeatureModule(
@@ -551,10 +548,7 @@ abstract final class FoxyFeatureCatalog {
     'npcText': FoxyFeatureModule(
       primaryTable: 'npc_text',
       localeTable: 'npc_text_locale',
-      filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersGossipMenuText00Text01,
-      ],
+      filters: [FoxyMsg.filtersBroadcastTextId, FoxyMsg.filtersGossipMenuText],
     ),
     'npcVendor': FoxyFeatureModule(
       primaryTable: 'npc_vendor',
@@ -834,10 +828,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'talent': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_talent',
-      filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersTalentSpellrank08,
-      ],
+      filters: [FoxyMsg.filtersBroadcastTextId, FoxyMsg.filtersTalentSpellRank],
     ),
     'trainer': FoxyFeatureModule(
       primaryTable: 'trainer',

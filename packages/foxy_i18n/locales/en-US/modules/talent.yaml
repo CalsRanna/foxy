@@ -28,6 +28,6 @@ fields:
   tabID: "Talent tab"
   tierID: "Tier"
 titles:
-  aClassOfMagic: "Spell rank"
+  spellRank: "Spell rank"
   classMask: "Class mask"
   preconditions: "Prerequisites"

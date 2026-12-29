@@ -57,8 +57,12 @@ class _GameObjectTemplateAddonViewState
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label:
-                            context.t.modules.gameObjectTemplate.fields.entry2,
+                        label: context
+                            .t
+                            .modules
+                            .gameObjectTemplate
+                            .fields
+                            .templateEntry,
                         child: FoxyNumberInput<int>(
                           placeholder: 'entry',
                           controller: viewModel.entryController,

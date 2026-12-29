@@ -1,6 +1,6 @@
 columns:
-  "text0": "文本 0"
-  "text1": "文本 1"
+  firstText: "文本 0"
+  secondText: "文本 1"
 fields:
   broadcast: "广播文本"
   "delay1": "延迟 1"
@@ -17,6 +17,6 @@ fields:
   verifiedBuild: "验证版本"
 titles:
   group: "组 {labelIndex}"
-  "text0": "文本 {labelIndex}-0"
-  "text1": "文本 {labelIndex}-1"
+  firstVariantText: "文本 {labelIndex}-0"
+  secondVariantText: "文本 {labelIndex}-1"
   textLanguage: "文本 {labelIndex} · 语言"

@@ -13,5 +13,5 @@ fields:
   "value3": "Weight 3"
   "value4": "Weight 4"
 titles:
-  auxiliariesAndWeights: "Enchantments and weights"
+  enchantmentsAndWeights: "Enchantments and weights"
   randomSuffixNameLocalizes: "Random suffix name translations"
