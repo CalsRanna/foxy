@@ -31,7 +31,7 @@ void main() {
         expect(term.ref, id.ref?.path);
         expect(term.names, id.names);
         expect(term.pluralSlot, id.pluralSlot);
-        expect(LanguageSchema.isFieldLabel(term.path), id.isField);
+        expect(FoxyCatalogRules.isFieldLabel(term.path), id.isField);
       }
       final compiler = LanguageCompiler(schema);
       final zh = compiler.compile('zh-CN', base.source);
@@ -45,6 +45,47 @@ void main() {
       expect(en.report.unreachablePluralForms, isEmpty);
       expect(zh.catalog.entries, FoxyCatalogZh.entries);
       expect(en.catalog.entries, FoxyCatalogEn.entries);
+    },
+  );
+
+  test(
+    'numeric game keys generate constants without defining game options',
+    () {
+      const source = {'game/sample.yaml': 'rank:\n  "4": Fourth'};
+      final output = generator.generate(source, source);
+      expect(output.msg, contains('static const gameSampleRank4 ='));
+      expect(output.terms, isNot(contains('GameSample')));
+      expect(output.lookups, isNot(contains('FoxyTextId.gameSampleRank4')));
+      expect(output.lookups, contains('"game.sample": "game/sample.yaml"'));
+    },
+  );
+
+  test(
+    'static catalogs reject parameterized messages and metadata references',
+    () {
+      for (final file in [
+        'game/sample.yaml',
+        'metadata.yaml',
+        'ui_defaults.yaml',
+      ]) {
+        expect(
+          () => generator.generate(
+            {file: 'value: "{total:int}"'},
+            {file: 'value: "{total}"'},
+          ),
+          throwsFormatException,
+        );
+      }
+      expect(
+        () => generator.generate(
+          {
+            'metadata.yaml': 'value: "@common.save"',
+            'common.yaml': 'save: Save',
+          },
+          {'common.yaml': 'save: Save'},
+        ),
+        throwsFormatException,
+      );
     },
   );
 

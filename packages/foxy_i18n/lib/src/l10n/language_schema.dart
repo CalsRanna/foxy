@@ -13,11 +13,6 @@ final class LanguageSchema {
   static final parameter = RegExp(
     r'\{([a-z][a-zA-Z0-9]*)(?::(int|double|num|message)(,plural)?)?\}',
   );
-  // Match the form label budget before any community text reaches Flutter.
-  static final _wide = RegExp(
-    r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2fa1f}\u3000-\u303f\uff01-\uff60]',
-    unicode: true,
-  );
 
   final List<LanguageTerm> terms;
   final Map<String, String> aliases;
@@ -33,14 +28,6 @@ final class LanguageSchema {
 
   Map<String, Object?> read(Map<String, String> files) =>
       LanguageSource.read(files, leaves: {...slots.keys, ...aliases.keys});
-
-  static bool fitsField(String source) {
-    final label = source.replaceAll(RegExp(r'[ \t\r\n]'), '');
-    final width = label.runes.length + _wide.allMatches(label).length;
-    return width > 0 && width <= 12 && !source.contains('\n');
-  }
-
-  static bool isFieldLabel(String path) => path.contains('.fields.');
 
   /// Only generation needs Dart parameter types and normalized base text.
   /// References keep their own slot and inherit the target's signature.

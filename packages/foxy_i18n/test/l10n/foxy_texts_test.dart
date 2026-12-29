@@ -9,6 +9,7 @@ void main() {
   test('official packs share the same typed API', () {
     final en = FoxyTexts.english;
     final zh = FoxyTexts.chinese;
+    expect(identical(FoxyTerms.msg, FoxyTexts.msg), isTrue);
     final String label = en.modules.itemTemplate.fields.name;
     final FoxyMessage pending = msg.modules.itemTemplate.fields.name;
     expect(label, 'Name');
@@ -189,37 +190,32 @@ void main() {
     );
   });
 
-  test(
-    'translation may reorder and repeat arguments but cannot change options',
-    () {
-      final edition = LanguageEdition.community('en', {
-        'language.yaml': 'report: "{total} {current} {current} {invalid}"',
-        'game/item.yaml': 'quality:\n  "99": Fake\n  "4": Purple',
-        'common.yaml': 'results:\n  one: "{count}"\nsave: "@common.cancel"',
-      });
-      final t = edition.texts;
-      expect(t.language.report(total: 6, current: 4, invalid: 2), '6 4 4 2');
-      expect(t.game.item.quality[4], 'Purple');
-      expect(t.game.item.quality.containsKey(99), isFalse);
-      expect(
-        edition.report.invalid,
-        unorderedEquals([
-          'common.save',
-          'common.results',
-          'game.item.quality.99',
-        ]),
-      );
-      expect(
-        {for (final issue in edition.report.issues) issue.path: issue.kind},
-        equals({
-          'common.save': PackIssueKind.disallowedReference,
-          'common.results': PackIssueKind.invalidPlural,
-          'game.item.quality.99': PackIssueKind.unknownKey,
-        }),
-      );
-      expect(t.common.results(2), '共 2 条');
-    },
-  );
+  test('translations may reorder arguments but cannot introduce keys', () {
+    final edition = LanguageEdition.community('en', {
+      'language.yaml': 'report: "{total} {current} {current} {invalid}"',
+      'common/extra.yaml': 'unknown: Unsupported',
+      'common.yaml': 'results:\n  one: "{count}"\nsave: "@common.cancel"',
+    });
+    final t = edition.texts;
+    expect(t.language.report(total: 6, current: 4, invalid: 2), '6 4 4 2');
+    expect(
+      edition.report.invalid,
+      unorderedEquals([
+        'common.save',
+        'common.results',
+        'common.extra.unknown',
+      ]),
+    );
+    expect(
+      {for (final issue in edition.report.issues) issue.path: issue.kind},
+      equals({
+        'common.save': PackIssueKind.disallowedReference,
+        'common.results': PackIssueKind.invalidPlural,
+        'common.extra.unknown': PackIssueKind.unknownKey,
+      }),
+    );
+    expect(t.common.results(2), '共 2 条');
+  });
 
   test('generator supports generic int plurals, explicit plural markers, and aliases', () {
     final zh = {
@@ -306,7 +302,7 @@ void main() {
       throwsFormatException,
     );
     final files = {
-      'game/item.yaml': 'quality:\n  "0": Poor\n  "4": Epic',
+      'game/sample.yaml': 'options:\n  "0": First\n  "4": Last',
       'common.yaml': 'results: "Total {count:int}"',
     };
     final en = {...files, 'common.yaml': 'results: "{count}"'};

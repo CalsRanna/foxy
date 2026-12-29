@@ -1,9 +1,7 @@
-import 'dart:io';
-
 import 'package:foxy/shared/l10n/language_pack.dart';
+import 'package:foxy/shared/l10n/language_pack_store.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
-import 'package:path/path.dart' as p;
 import 'package:signals/signals.dart';
 
 /// The preference stores an edition, not a locale. The system choice remains
@@ -18,7 +16,7 @@ class LanguageViewModel {
   final loading = signal(false);
   final saving = signal(false);
 
-  final _fingerprints = <String, (int, int)>{};
+  final _store = LanguagePackStore();
   Future<void>? _loadingFuture;
 
   FoxyTexts? get active {
@@ -49,10 +47,7 @@ class LanguageViewModel {
     if (!installed.peek().containsKey(id)) throw ArgumentError.value(id);
     saving.value = true;
     try {
-      final directory = _directory(config);
-      final file = File(p.join(directory.path, 'pack-$id.foxylang'));
-      if (await file.exists()) await file.delete();
-      _fingerprints.remove(id);
+      await _store.remove(config.configPath, id);
       final remaining = Map<String, LanguagePack>.of(installed.peek())
         ..remove(id);
       installed.value = Map.unmodifiable(remaining);
@@ -82,49 +77,19 @@ class LanguageViewModel {
     Map<String, dynamic> values,
   ) async {
     final preference = values[_key];
-    if (preference is! String) {
-      selected.value = null;
-      return;
-    }
-    if (preference == zh || preference == en) {
-      selected.value = preference;
-      return;
-    }
-    if (!LanguagePack.isValidId(preference)) {
-      selected.value = null;
-      return;
-    }
-    if (installed.peek().containsKey(preference)) {
-      selected.value = preference;
-      return;
-    }
-    final file = File(
-      p.join(_directory(config).path, 'pack-$preference.foxylang'),
-    );
-    try {
-      if (!await file.exists()) {
-        selected.value = null;
-        return;
+    if (preference is String &&
+        preference != zh &&
+        preference != en &&
+        !installed.peek().containsKey(preference)) {
+      final pack = await _store.read(config.configPath, preference);
+      if (pack != null) {
+        installed.value = Map.unmodifiable({
+          ...installed.peek(),
+          pack.id: pack,
+        });
       }
-      final stat = await file.stat();
-      final pack = await LanguagePack.readAsync(file);
-      if (pack.id != preference) {
-        LoggerUtil.instance.w(
-          'Ignoring mismatched translation pack id: ${pack.id}',
-        );
-        selected.value = null;
-        return;
-      }
-      _fingerprints[pack.id] = (
-        stat.modified.millisecondsSinceEpoch,
-        stat.size,
-      );
-      installed.value = Map.unmodifiable({...installed.peek(), pack.id: pack});
-      selected.value = preference;
-    } on Object catch (error) {
-      LoggerUtil.instance.w('Ignoring unreadable translation: $error');
-      selected.value = null;
     }
+    restore(values);
   }
 
   Future<void> select(
@@ -145,16 +110,7 @@ class LanguageViewModel {
     saving.value = true;
     try {
       if (install != null) {
-        final directory = await _directory(config).create(recursive: true);
-        final path = p.join(directory.path, 'pack-${install.id}.foxylang');
-        final temp = File('$path.tmp');
-        await temp.writeAsBytes(install.export(), flush: true);
-        await temp.rename(path);
-        final stat = await File(path).stat();
-        _fingerprints[install.id] = (
-          stat.modified.millisecondsSinceEpoch,
-          stat.size,
-        );
+        await _store.install(config.configPath, install);
         installed.value = Map.unmodifiable({
           ...installed.peek(),
           install.id: install,
@@ -170,65 +126,20 @@ class LanguageViewModel {
   }
 
   Future<void> _scanInstalled(ConfigUtil config) async {
-    final previous = installed.peek();
-    final packs = <String, LanguagePack>{};
-    final nextFingerprints = <String, (int, int)>{};
-    final pending = <(File, String, (int, int))>[];
-    final dir = _directory(config);
-    try {
-      if (dir.existsSync()) {
-        for (final entry in dir.listSync(followLinks: false)) {
-          if (entry is! File || !entry.path.endsWith('.foxylang')) continue;
-          final name = p.basename(entry.path);
-          if (!name.startsWith('pack-')) continue;
-          final expectedId = name.substring(5, name.length - 9);
-          if (!LanguagePack.isValidId(expectedId)) continue;
-          try {
-            final stat = entry.statSync();
-            final fingerprint = (
-              stat.modified.millisecondsSinceEpoch,
-              stat.size,
-            );
-            final cached = previous[expectedId];
-            if (cached != null && _fingerprints[expectedId] == fingerprint) {
-              packs[expectedId] = cached;
-              nextFingerprints[expectedId] = fingerprint;
-            } else {
-              pending.add((entry, expectedId, fingerprint));
-            }
-          } on FileSystemException catch (error) {
-            LoggerUtil.instance.w('Ignoring unreadable translation: $error');
-          }
-        }
-      }
-    } on FileSystemException catch (error) {
-      LoggerUtil.instance.w('Cannot list language packs: $error');
-    }
-
-    if (pending.isNotEmpty) {
+    final scan = _store.scan(config.configPath);
+    final Map<String, LanguagePack> packs;
+    if (scan is Future<Map<String, LanguagePack>>) {
       loading.value = true;
       try {
-        for (final (entry, expectedId, fingerprint) in pending) {
-          try {
-            final pack = await LanguagePack.readAsync(entry);
-            if (pack.id == expectedId) {
-              packs[pack.id] = pack;
-              nextFingerprints[pack.id] = fingerprint;
-            }
-          } on Object catch (error) {
-            LoggerUtil.instance.w('Ignoring unreadable translation: $error');
-          }
-        }
+        packs = await scan;
       } finally {
         loading.value = false;
       }
+    } else {
+      packs = scan;
     }
-
-    _fingerprints
-      ..clear()
-      ..addAll(nextFingerprints);
-    if (packs.isNotEmpty || previous.isNotEmpty) {
-      installed.value = Map.unmodifiable(packs);
+    if (packs.isNotEmpty || installed.peek().isNotEmpty) {
+      installed.value = packs;
     }
     final currentId = selected.peek();
     if (currentId != null &&
@@ -241,6 +152,4 @@ class LanguageViewModel {
 
   static FoxyTexts systemTexts(String language) =>
       language == 'zh' ? FoxyTexts.chinese : FoxyTexts.english;
-  static Directory _directory(ConfigUtil config) =>
-      Directory(p.join(p.dirname(config.configPath), 'languages'));
 }

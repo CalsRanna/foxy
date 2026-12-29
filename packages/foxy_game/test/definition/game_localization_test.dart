@@ -3,18 +3,32 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('item quality translations match ItemEnums.itemQualityOptions', () {
-    final en = FoxyTexts.english;
-    final zh = FoxyTexts.chinese;
-    expect(
-      en.game.item.quality.keys,
-      orderedEquals(ItemEnums.itemQualityOptions.keys),
+  test('item quality IDs and order belong to the game definitions', () {
+    const options = ItemEnums.itemQualityOptions;
+    final ids = FoxyTextId.values.where(
+      (id) => id.path.startsWith('game.item.quality.'),
     );
-    expect(zh.game.item.quality, {
-      for (final entry in ItemEnums.itemQualityOptions.entries)
-        entry.key: zh.resolve(entry.value),
+    expect(
+      ids.map((id) => id.path),
+      unorderedEquals([
+        for (final value in options.keys) 'game.item.quality.$value',
+      ]),
+    );
+    for (final entry in options.entries) {
+      final id = entry.value.id!;
+      expect(id.path, 'game.item.quality.${entry.key}');
+      expect(id.ref, isNull);
+      expect(id.names, isEmpty);
+    }
+    expect(FoxyTexts.english.resolve(options[4]!), 'Epic');
+    expect(FoxyTexts.chinese.resolve(options[4]!), '史诗');
+    final edition = LanguageEdition.community('en', {
+      'game/item.yaml': 'quality:\n  "99": Fake\n  "4": Purple',
     });
-    expect(en.game.item.quality[4], 'Epic');
+    expect(edition.report.invalid, ['game.item.quality.99']);
+    expect(edition.report.issues.single.kind, PackIssueKind.unknownKey);
+    expect(edition.texts.resolve(options[4]!), 'Purple');
+    expect(options.keys, orderedEquals([0, 1, 2, 3, 4, 5, 6, 7]));
   });
 
   test(

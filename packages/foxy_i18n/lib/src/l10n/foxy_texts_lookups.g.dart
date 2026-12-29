@@ -2,17 +2,6 @@
 // dart format off
 part of 'foxy_texts.dart';
 
-const _qualities = <int, FoxyTextId>{
-  0: FoxyTextId.gameItemQuality0,
-  1: FoxyTextId.gameItemQuality1,
-  2: FoxyTextId.gameItemQuality2,
-  3: FoxyTextId.gameItemQuality3,
-  4: FoxyTextId.gameItemQuality4,
-  5: FoxyTextId.gameItemQuality5,
-  6: FoxyTextId.gameItemQuality6,
-  7: FoxyTextId.gameItemQuality7,
-};
-
 const _aliases = <String, FoxyTextId>{
 };
 

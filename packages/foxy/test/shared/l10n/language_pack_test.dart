@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/l10n/language_pack.dart';
+import 'package:foxy/shared/l10n/language_pack_store.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/state/language_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -101,6 +102,86 @@ void main() {
     expect(issues['common.results']!.detail, contains('{bad}'));
     expect(issues['common.copy']!.kind, PackIssueKind.disallowedReference);
     expect(pack.texts.common.results(2), '共 2 条');
+  });
+
+  group('LanguagePackStore', () {
+    late Directory dir;
+    late String configPath;
+    late LanguagePackStore store;
+
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('foxy_pack_store_');
+      configPath = _Config(dir).configPath;
+      store = LanguagePackStore();
+    });
+    tearDown(() => dir.delete(recursive: true));
+
+    test(
+      'installs, replaces and removes the same edition without stale snapshots',
+      () async {
+        final first = LanguagePack.decode(_archive('one', 'save: First'));
+        final second = LanguagePack.decode(_archive('one', 'save: Second'));
+        await store.install(configPath, first);
+        final original = await store.scan(configPath);
+        expect(original['one'], same(first));
+        expect(() => original.clear(), throwsUnsupportedError);
+        await store.install(configPath, second);
+        expect((await store.scan(configPath))['one'], same(second));
+        expect(original['one'], same(first));
+        final restored = await LanguagePackStore().read(configPath, 'one');
+        expect(restored!.export(), second.export());
+        expect(
+          await File(p.join(dir.path, 'languages', 'pack-one.foxylang.tmp'))
+              .exists(),
+          isFalse,
+        );
+        await store.remove(configPath, 'one');
+        expect(await store.read(configPath, 'one'), isNull);
+        expect(await store.scan(configPath), isEmpty);
+      },
+    );
+
+    test(
+      'rescans changed files and ignores invalid or mismatched archives',
+      () async {
+        final pack = LanguagePack.decode(_archive('one', 'save: First'));
+        await store.install(configPath, pack);
+        final file = File(p.join(dir.path, 'languages', 'pack-one.foxylang'));
+        final cached = store.scan(configPath);
+        expect(cached, isA<Map<String, LanguagePack>>());
+        expect((await cached)['one'], same(pack));
+        await file.writeAsBytes(_archive('one', 'save: ChangedExternally'));
+        final changed = await store.scan(configPath);
+        expect(changed['one']!.texts.common.save, 'ChangedExternally');
+        expect(await store.read(configPath, 'one'), same(changed['one']));
+        await file.writeAsBytes(_archive('two', 'save: Wrong'));
+        expect(await store.scan(configPath), isEmpty);
+        expect(await store.read(configPath, 'one'), isNull);
+        await file.writeAsString('invalid');
+        expect(await store.scan(configPath), isEmpty);
+        expect(await store.read(configPath, '../outside'), isNull);
+        await expectLater(
+          store.remove(configPath, '../outside'),
+          throwsArgumentError,
+        );
+      },
+    );
+
+    test(
+      'a scan only returns files from its own configuration directory',
+      () async {
+        final pack = LanguagePack.decode(_archive('one', 'save: First'));
+        await store.install(configPath, pack);
+        final other = p.join(dir.path, 'second', 'config.yaml');
+        expect(await store.scan(other), isEmpty);
+        expect(
+          (await store.scan(configPath))['one']!.texts.common.save,
+          'First',
+        );
+        await File(p.join(dir.path, 'languages', 'pack-one.foxylang')).delete();
+        expect(await store.scan(configPath), isEmpty);
+      },
+    );
   });
 
   test(

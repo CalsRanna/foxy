@@ -13,7 +13,7 @@ import 'dart:io';
 
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/asset.dart';
-import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:laconic/laconic.dart';
 
 final class ActivityConflictException extends FoxyException {
@@ -83,7 +83,7 @@ sealed class FoxyException implements Exception {
 /// behavior). Diagnostic info destined only for logs should use
 /// `error.toString()` (English) directly, not this function.
 abstract final class FoxyExceptions {
-  static final _errors = FoxyTexts.msg.errors;
+  static final _errors = FoxyTerms.msg.errors;
 
   static FoxyMessage describe(Object error) => switch (error) {
     // List refreshes await (rows, count). Report the first failed query

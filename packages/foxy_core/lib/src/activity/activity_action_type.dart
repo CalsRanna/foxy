@@ -1,4 +1,4 @@
-import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// Action kind recorded in `foxy.activity_log` and written-entity events.
 enum ActivityActionType {

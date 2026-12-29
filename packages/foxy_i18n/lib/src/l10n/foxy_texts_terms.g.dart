@@ -1,10 +1,11 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
-part of 'foxy_texts.dart';
+part of 'foxy_terms.dart';
 
 class FoxyTerms<R> {
+  static const msg = FoxyTerms<FoxyMessage>.forRenderer(FoxyMessage.create);
   final _Emit<R> _emit;
-  const FoxyTerms._(this._emit);
+  const FoxyTerms.forRenderer(this._emit);
   ActivityTerms<R> get activity => ActivityTerms._(_emit);
   AssetsTerms<R> get assets => AssetsTerms._(_emit);
   AssistantTerms<R> get assistant => AssistantTerms._(_emit);

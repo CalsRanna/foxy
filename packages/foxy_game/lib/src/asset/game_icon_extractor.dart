@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:foxy_game/src/asset/game_icon_extract_progress.dart';
 import 'package:foxy_game/src/asset/game_icon_paths.dart';
 import 'package:foxy_game/src/asset/game_mpq_source.dart';
-import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:path/path.dart' as p;
 
 /// Extracts game icons from the WoW client's locale MPQs into a local
@@ -87,13 +87,13 @@ class GameIconExtractor {
         extracted: 0,
         skipped: 0,
         failed: 1,
-        errors: [FoxyTexts.msg.assets.noArchives(localeDataDir)],
+        errors: [FoxyTerms.msg.assets.noArchives(localeDataDir)],
         cancelled: false,
       );
     }
 
     onProgress?.call(
-      GameIconExtractStatus(FoxyTexts.msg.assets.scanning(locale)),
+      GameIconExtractStatus(FoxyTerms.msg.assets.scanning(locale)),
     );
     final errors = <FoxyMessage>[];
     var failed = 0;
@@ -119,7 +119,7 @@ class GameIconExtractor {
         failed++;
         _recordError(
           errors,
-          FoxyTexts.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
+          FoxyTerms.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
         );
       } finally {
         source?.close();
@@ -162,7 +162,7 @@ class GameIconExtractor {
                 failed++;
                 _recordError(
                   errors,
-                  FoxyTexts.msg.assets.emptyFile(entry.value),
+                  FoxyTerms.msg.assets.emptyFile(entry.value),
                 );
               } else {
                 // Atomic-ish write: write to a `.part` file first, then
@@ -177,7 +177,7 @@ class GameIconExtractor {
               failed++;
               _recordError(
                 errors,
-                FoxyTexts.msg.assets.diagnostic('${entry.value}: $error'),
+                FoxyTerms.msg.assets.diagnostic('${entry.value}: $error'),
               );
             }
           }
@@ -193,7 +193,7 @@ class GameIconExtractor {
         failed += entries.length;
         _recordError(
           errors,
-          FoxyTexts.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
+          FoxyTerms.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
         );
       } finally {
         source?.close();
@@ -351,7 +351,7 @@ class GameIconExtractor {
     final dataDir = p.join(clientDir, 'Data');
     try {
       if (!Directory(dataDir).existsSync()) {
-        return FoxyTexts.msg.assets.missingData(clientDir);
+        return FoxyTerms.msg.assets.missingData(clientDir);
       }
       final subDirs =
           Directory(dataDir)
@@ -361,13 +361,13 @@ class GameIconExtractor {
               .toList()
             ..sort();
       return subDirs.isEmpty
-          ? FoxyTexts.msg.assets.emptyData(clientDir)
-          : FoxyTexts.msg.assets.noLocaleArchives(
+          ? FoxyTerms.msg.assets.emptyData(clientDir)
+          : FoxyTerms.msg.assets.noLocaleArchives(
               clientDir: clientDir,
               folders: subDirs.join('、'),
             );
     } on FileSystemException catch (error) {
-      return FoxyTexts.msg.assets.unreadableData(
+      return FoxyTerms.msg.assets.unreadableData(
         clientDir: clientDir,
         error: '$error',
       );

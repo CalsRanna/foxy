@@ -1,3 +1,4 @@
+import 'package:foxy_i18n/src/l10n/foxy_catalog_rules.dart';
 import 'package:foxy_i18n/src/l10n/language_report.dart';
 import 'package:foxy_i18n/src/l10n/language_schema.dart';
 
@@ -83,15 +84,7 @@ final class LanguageCompiler {
       );
     }
     final source = text.startsWith('@@') ? text.substring(1) : text;
-    if (LanguageSchema.isFieldLabel(path) &&
-        !LanguageSchema.fitsField(
-          source.replaceAll(LanguageSchema.parameter, '0'),
-        )) {
-      throw PackFormatException(
-        PackIssueKind.fieldTooWide,
-        'Invalid field label width: $path',
-      );
-    }
+    FoxyCatalogRules.validateTemplate(path, source);
     final parts = <Object>[];
     final used = <int>{};
     var start = 0;

@@ -27,10 +27,6 @@ void main(List<String> args) {
   writeGenerated('lib/src/l10n/foxy_catalog_en.g.dart', generated.en, check);
 }
 
-final _filterLabel = RegExp(
-  r'^[^\s()\uFF08\uFF09]+(?: [^\s()\uFF08\uFF09]+)*\uFF08[A-Za-z0-9_ /.]+\uFF09$',
-);
-
 /// Produces typed message IDs, const message constants, a fluent accessor tree,
 /// and two standalone precompiled data libraries from the same YAML schema.
 GeneratedTexts generate(
@@ -47,40 +43,13 @@ GeneratedTexts generate(
   final entries = {for (final entry in entryList) entry.path: entry};
   final groups = <String, Set<String>>{'': <String>{}};
   final symbols = <String>{};
-  final qualityKeys = <int>[];
   for (final entry in entryList) {
     final path = entry.path;
-    final params = base.parameters[path]!;
-    final ref = entry.ref;
-    if (path.startsWith('filters.') &&
-        (ref != null || !_filterLabel.hasMatch(base.source[path]!))) {
-      throw FormatException('Invalid filter label format: $path');
-    }
     if (!symbols.add(entry.id)) {
       throw FormatException('Duplicate symbol: $path');
     }
-    if (path.startsWith('game.item.quality.')) {
-      final qualityId = int.tryParse(
-        path.substring('game.item.quality.'.length),
-      );
-      if (qualityId == null || params.isNotEmpty || ref != null) {
-        throw FormatException('Invalid item quality option: $path');
-      }
-      qualityKeys.add(qualityId);
-      continue;
-    }
-    if (path.startsWith('game.')) {
-      if (params.isNotEmpty) {
-        throw FormatException('Invalid game option: $path');
-      }
-      continue;
-    }
-    if (isDefault(path) && !path.startsWith('tabs.')) {
-      if (params.isNotEmpty || ref != null) {
-        throw FormatException('Expected static metadata: $path');
-      }
-      continue;
-    }
+    FoxyCatalogRules.validateBase(entry, base.source[path]);
+    if (FoxyCatalogRules.constantsOnly(path)) continue;
     var group = '';
     for (final part in path.split('.')) {
       if (!RegExp(r'^[a-z]').hasMatch(part)) {
@@ -93,7 +62,6 @@ GeneratedTexts generate(
       group = group.isEmpty ? part : '$group.$part';
     }
   }
-  qualityKeys.sort();
 
   for (final pair in aliases.entries) {
     if (entries.containsKey(pair.key)) {
@@ -107,7 +75,7 @@ GeneratedTexts generate(
   final idOut = _partHeader('foxy_text_id.dart')..writeln('enum FoxyTextId {');
   for (final entry in entryList) {
     final ref = entry.ref;
-    final isField = LanguageSchema.isFieldLabel(entry.path);
+    final isField = FoxyCatalogRules.isFieldLabel(entry.path);
     final options = [
       if (ref != null) 'ref: ${_symbol(ref)}',
       if (entry.names.isNotEmpty) 'names: ${_literal(entry.names)}',
@@ -138,7 +106,7 @@ GeneratedTexts generate(
     ..writeln('abstract final class FoxyMsg {');
   for (final entry in entryList) {
     if (entry.names.isNotEmpty) continue;
-    final ctor = LanguageSchema.isFieldLabel(entry.path)
+    final ctor = FoxyCatalogRules.isFieldLabel(entry.path)
         ? 'FoxyFieldLabel.of'
         : 'FoxyMessage.of';
     msgOut.writeln(
@@ -147,7 +115,7 @@ GeneratedTexts generate(
   }
   msgOut.writeln('}');
 
-  final termsOut = _partHeader('foxy_texts.dart');
+  final termsOut = _partHeader('foxy_terms.dart');
   var firstGroup = true;
   for (final group in groups.entries) {
     if (!firstGroup) termsOut.writeln();
@@ -155,8 +123,11 @@ GeneratedTexts generate(
     if (group.key.isEmpty) {
       termsOut
         ..writeln('class FoxyTerms<R> {')
+        ..writeln(
+          '  static const msg = FoxyTerms<FoxyMessage>.forRenderer(FoxyMessage.create);',
+        )
         ..writeln('  final _Emit<R> _emit;')
-        ..writeln('  const FoxyTerms._(this._emit);');
+        ..writeln('  const FoxyTerms.forRenderer(this._emit);');
     } else {
       termsOut.writeln(
         'extension type ${_upper(_symbol(group.key))}Terms<R>._(_Emit<R> _emit) {',
@@ -173,14 +144,7 @@ GeneratedTexts generate(
     termsOut.writeln('}');
   }
 
-  final lookupsOut = _partHeader('foxy_texts.dart');
-  lookupsOut.writeln('const _qualities = <int, FoxyTextId>{');
-  for (final value in qualityKeys) {
-    lookupsOut.writeln('  $value: FoxyTextId.gameItemQuality$value,');
-  }
-  lookupsOut
-    ..writeln('};')
-    ..writeln()
+  final lookupsOut = _partHeader('foxy_texts.dart')
     ..writeln('const _aliases = <String, FoxyTextId>{');
   for (final alias in aliases.keys.toList()..sort()) {
     final target = entries[aliases[alias]!]!;
@@ -220,9 +184,6 @@ GeneratedTexts generate(
     en: enOut,
   );
 }
-
-bool isDefault(String path) =>
-    const {'metadata', 'filters', 'uiDefaults'}.contains(path.split('.').first);
 
 void writeGenerated(String path, String code, bool check) {
   final normalized = code.replaceAll('\r\n', '\n');

@@ -1,6 +1,8 @@
 import 'package:foxy_i18n/src/l10n/foxy_catalog_en.dart';
+import 'package:foxy_i18n/src/l10n/foxy_catalog_rules.dart';
 import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
 import 'package:foxy_i18n/src/l10n/foxy_message.dart';
+import 'package:foxy_i18n/src/l10n/foxy_terms.dart';
 import 'package:foxy_i18n/src/l10n/foxy_text_id.dart';
 import 'package:foxy_i18n/src/l10n/language_compiler.dart';
 import 'package:foxy_i18n/src/l10n/language_plurals.dart';
@@ -8,41 +10,30 @@ import 'package:foxy_i18n/src/l10n/language_report.dart';
 import 'package:foxy_i18n/src/l10n/language_schema.dart';
 
 part 'foxy_texts_lookups.g.dart';
-part 'foxy_texts_terms.g.dart';
 part 'language_edition.dart';
 part 'language_template.dart';
-
-typedef _Emit<R> = R Function(FoxyTextId id, [List<Object> args]);
 
 /// One immutable selection. The widget tree replaces this object on every
 /// switch, including switches between two packs with the same locale.
 final class FoxyTexts extends FoxyTerms<String> {
-  static const msg = FoxyTerms<FoxyMessage>._(FoxyMessage.create);
+  static const msg = FoxyTerms.msg;
   static final chinese = FoxyTexts._(_Table('zh-CN', FoxyCatalogZh.entries));
   static final english = FoxyTexts._(_Table('en-US', FoxyCatalogEn.entries));
 
   final _Table _table;
 
-  late final game = (
-    item: (
-      quality: Map<int, String>.unmodifiable({
-        for (final e in _qualities.entries) e.key: _emit(e.value),
-      }),
-    ),
-  );
-
-  FoxyTexts._(this._table) : super._(_table.render);
+  FoxyTexts._(this._table) : super.forRenderer(_table.render);
 
   String get fallbackLocale => _table.fallback?.locale ?? 'zh-CN';
   String get locale => _table.locale;
 
   String resolve(FoxyMessage message) =>
-      message.literal ?? _emit(message.id!, message.args);
+      message.literal ?? _table.render(message.id!, message.args);
 
   String resolveField(FoxyFieldLabel label) {
     final literal = label.literal;
     if (literal != null) return literal;
-    return _emit(label.id!, label.args);
+    return _table.render(label.id!, label.args);
   }
 
   String resolveOr(FoxyMessage? message, String fallback) =>
@@ -114,7 +105,7 @@ final class _Table {
     final text = result.toString();
     if (id.isField &&
         !identical(this, FoxyTexts.chinese._table) &&
-        !LanguageSchema.fitsField(text)) {
+        !FoxyCatalogRules.fitsField(text)) {
       return null;
     }
     return text;
