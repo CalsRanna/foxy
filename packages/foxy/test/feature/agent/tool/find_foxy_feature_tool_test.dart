@@ -26,7 +26,9 @@ void main() {
       final catalog = FindFoxyFeatureTool(
         RouterMenu.values
             .where((menu) => !sidebar.contains(menu))
-            .map((menu) => _module(menu, '${menu.label}卡片'))
+            .map(
+              (menu) => _module(menu, '${menu.listTitle(FoxyTexts.chinese)}卡片'),
+            )
             .toList(),
       );
       final registeredRoutes = FoxyRouter.router.routes
@@ -40,10 +42,10 @@ void main() {
             'features': [
               containsPair('path', [
                 if (!sidebar.contains(menu)) ...[
-                  RouterMenu.more.label,
-                  '${menu.label}卡片',
+                  RouterMenu.more.listTitle(FoxyTexts.chinese),
+                  '${menu.listTitle(FoxyTexts.chinese)}卡片',
                 ],
-                menu.label,
+                menu.listTitle(FoxyTexts.chinese),
               ]),
             ],
           });
@@ -84,7 +86,9 @@ void main() {
           final features = (result['features'] as List<Object?>)
               .cast<Map<String, Object?>>();
           final matched = features.where(
-            (entry) => (entry['path'] as List<Object?>).contains(menu.label),
+            (entry) => (entry['path'] as List<Object?>).contains(
+              menu.listTitle(FoxyTexts.chinese),
+            ),
           );
           expect(
             matched,
@@ -116,8 +120,9 @@ void main() {
               .cast<Map<String, Object?>>();
           expect(
             features.any(
-              (entry) =>
-                  (entry['path'] as List<Object?>).contains(pair.value.label),
+              (entry) => (entry['path'] as List<Object?>).contains(
+                pair.value.listTitle(FoxyTexts.chinese),
+              ),
             ),
             isTrue,
             reason: '${pair.key} should match ${pair.value.name}',

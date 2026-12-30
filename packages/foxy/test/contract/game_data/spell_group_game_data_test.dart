@@ -50,9 +50,12 @@ void main() {
       const subGroupMember = BriefSpellGroupEntity(id: 1001, spellId: -1002);
 
       expect(spellMember.isSubGroup, isFalse);
-      expect(spellMember.displayName, 'Arcane Intellect - Rank 1');
+      expect(
+        spellMember.displayNameFor(FoxyTexts.chinese),
+        'Arcane Intellect - Rank 1',
+      );
       expect(subGroupMember.isSubGroup, isTrue);
-      expect(subGroupMember.displayName, '子法术组 #1002');
+      expect(subGroupMember.displayNameFor(FoxyTexts.chinese), '子法术组 #1002');
     },
   );
 

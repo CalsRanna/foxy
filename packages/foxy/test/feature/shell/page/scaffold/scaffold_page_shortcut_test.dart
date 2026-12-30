@@ -272,7 +272,7 @@ void main() {
         .map((e) => e.data!)
         .toList();
     final original = crumbs();
-    expect(original.last, RouterMenu.spell.detailLabel);
+    expect(original.last, RouterMenu.spell.detailTitle(FoxyTexts.chinese));
     language.value = FoxyTexts.english;
     await tester.pumpAndSettle();
     expect(crumbs(), [
@@ -574,7 +574,9 @@ void main() {
       '${shortcut ? 'Ctrl/Cmd+B' : 'The sidebar button'} toggles the sidebar labels',
       (tester) async {
         await pumpApp(tester);
-        final label = find.text(RouterMenu.setting.label);
+        final label = find.text(
+          RouterMenu.setting.listTitle(FoxyTexts.chinese),
+        );
         expect(label, findsNothing);
 
         for (final expand in [true, false]) {

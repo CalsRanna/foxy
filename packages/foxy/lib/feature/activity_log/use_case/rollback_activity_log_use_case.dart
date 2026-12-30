@@ -18,7 +18,10 @@ class RollbackActivityLogUseCase {
   EventBus get _bus => _eventBus ?? GetIt.instance.get<EventBus>();
   Laconic get _database => _laconic ?? Database.instance.laconic;
 
-  Future<void> execute(ActivityLogEntity activity, {FoxyTexts? texts}) async {
+  Future<void> execute(
+    ActivityLogEntity activity, {
+    required FoxyTexts texts,
+  }) async {
     if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
       throw const ActivityDatabaseException('missing activity world database');
     }
@@ -51,10 +54,7 @@ class RollbackActivityLogUseCase {
             worldDatabase: activity.worldDatabase,
             module: activity.module,
             actionType: _inverseActionType(activity.actionType),
-            entityName: (texts ?? FoxyTexts.chinese)
-                .activity
-                .rollbackActivityLogUseCase
-                .undo(suffix),
+            entityName: texts.activity.rollbackActivityLogUseCase.undo(suffix),
             createdAt: DateTime.now(),
           ),
         );

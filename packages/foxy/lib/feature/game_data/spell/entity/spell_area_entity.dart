@@ -124,13 +124,7 @@ extension BriefSpellAreaEntityLabel on BriefSpellAreaEntity {
 
   String get questEndLabel => _referenceLabel(questEnd, questEndTitle);
 
-  /// Matching quest end status labels, with the raw mask as a fallback.
-  String get questEndStatusLabel => questEndStatusText(FoxyTexts.chinese);
-
   String get questStartLabel => _referenceLabel(questStart, questStartTitle);
-
-  /// Matching quest start status labels, with the raw mask as a fallback.
-  String get questStartStatusLabel => questStartStatusText(FoxyTexts.chinese);
 
   String questEndStatusText(FoxyTexts texts) => FlagItem.maskLabel(
     questEndStatus,

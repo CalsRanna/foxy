@@ -24,6 +24,7 @@ import 'package:foxy/feature/game_data/world/repository/player_create_info_actio
 import 'package:foxy/feature/game_data/world/repository/player_create_info_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 import 'integration_mysql.dart';
@@ -236,7 +237,8 @@ void main() {
       ]);
       expect(await repository.countVendorLists(entry: 11, name: '渔夫'), 0);
       expect(
-        (await repository.getBriefNpcVendors(77)).single.displayName,
+        (await repository.getBriefNpcVendors(77)).single
+            .displayNameFor(FoxyTexts.chinese),
         '商品列表 #10',
       );
     },
@@ -250,7 +252,7 @@ void main() {
       extendedCost: 1,
     );
     expect(rows.single.displayCreatureName, '渔夫');
-    expect(rows.single.displayName, '钓竿');
+    expect(rows.single.displayNameFor(FoxyTexts.chinese), '钓竿');
     expect(
       await repository.countAllNpcVendors(
         entry: '渔夫',

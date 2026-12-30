@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 /// JSONL-backed persistence for agent chat sessions.
@@ -391,6 +392,13 @@ class AgentSessionStore {
 
   File _titleFileOf(String id) =>
       File(p.join(_root.path, '$id$_titleExtension'));
+
+  static Map<String, Object?> diagnosticInputItem(FoxyMessage label) => {
+    'role': 'assistant',
+    'content': FoxyTexts.chinese.assistant.agent.foxyRunDiagnostic(
+      FoxyTexts.chinese.resolve(label),
+    ),
+  };
 
   /// Folder name of a world database: a readable prefix plus a hash, so
   /// names that differ only in case or punctuation keep their own folder.

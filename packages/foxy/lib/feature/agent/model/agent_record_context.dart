@@ -38,9 +38,6 @@ final class AgentRecordContext {
     this.loadingSummary = false,
   });
 
-  /// Compact display label shown in the composer chip and user message tag.
-  String get displayLabel => displayLabelFor(FoxyTexts.chinese);
-
   @override
   int get hashCode => Object.hash(
     table,

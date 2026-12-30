@@ -102,9 +102,7 @@ class DbcTableSelectList extends StatelessWidget {
         .map(
           (item) => summary.sourceError(
             source: item.dbcFileName,
-            failure:
-                item.countFailure ??
-                FoxyTexts.msg.errors.detail(item.countError!),
+            failure: item.countFailureMessage!,
           ),
         )
         .reduce((first, second) => summary.join(first: first, second: second));

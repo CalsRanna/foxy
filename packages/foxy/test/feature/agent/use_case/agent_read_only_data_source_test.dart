@@ -48,7 +48,10 @@ void main() {
       final full = await describe(includeBranches: true);
       final definition =
           GameDataFieldSemantics.values['foxy.dbc_spell']![field]!;
-      expect(full['branches'], definition.toJson(column: field)['branches']);
+      expect(
+        full['branches'],
+        definition.toJson(column: field, texts: FoxyTexts.chinese)['branches'],
+      );
       expect(summary['branchCount'], definition.branches.length);
 
       final partial = await describe(

@@ -141,9 +141,6 @@ extension BriefGossipMenuOptionEntityDisplay on BriefGossipMenuOptionEntity {
 }
 
 extension BriefGossipMenuOptionEntityLabel on BriefGossipMenuOptionEntity {
-  /// Matching NPC flag labels, with the raw mask as a fallback.
-  String get optionNpcFlagLabel => optionNpcFlagText(FoxyTexts.chinese);
-
   String optionNpcFlagText(FoxyTexts texts) => FlagItem.maskLabel(
     optionNpcFlag,
     CreatureFlags.npcFlagOptions,

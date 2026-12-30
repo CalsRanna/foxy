@@ -13,8 +13,6 @@ class SignedEntityBrief {
     required FoxyMessage this._message,
   }) : _name = null;
 
-  String get name => displayName(FoxyTexts.chinese);
-
   String displayName(FoxyTexts texts) => _name ?? texts.resolve(_message!);
 }
 

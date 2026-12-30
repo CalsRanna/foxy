@@ -262,13 +262,17 @@ class DbcImportWorkflowViewModel {
               .metadataDbcImportWorkflowViewModelDbcTableStructureIsIncompatible
         : FoxyMsg.metadataDbcImportWorkflowViewModelDbcTableCheckFailed;
     final details = blocking.take(5).map((result) {
+      final failure = result.failure;
+      if (failure != null) {
+        return summary.sourceError(source: result.tableName, failure: failure);
+      }
       final message = result.message;
       if (message == null || message.isEmpty) {
         return msg.errors.detail('${result.tableName} (${result.state.name})');
       }
       return summary.sourceError(
         source: result.tableName,
-        failure: result.failure ?? msg.errors.detail(message),
+        failure: msg.errors.detail(message),
       );
     });
     final text = details.fold(

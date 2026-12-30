@@ -113,7 +113,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
 
   /// Starts a full scan; returns the new report on completion, or `null` when
   /// the scan was cancelled, failed, or already running.
-  Future<IntegrityReport?> startScan({FoxyTexts? texts}) async {
+  Future<IntegrityReport?> startScan({required FoxyTexts texts}) async {
     if (isDisposed || isScanning) return null;
     _initialLoadAttempted = true;
     _invalidatePage();

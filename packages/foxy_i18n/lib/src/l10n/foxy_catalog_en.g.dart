@@ -209,6 +209,7 @@ abstract final class FoxyCatalogEn {
     "Update verification failed. Try again.",
     "Invalid input. Check the values and try again.",
     "Foxy",
+    [0," (",1,")"],
     "Cancel",
     "Report copied",
     "Copy report",

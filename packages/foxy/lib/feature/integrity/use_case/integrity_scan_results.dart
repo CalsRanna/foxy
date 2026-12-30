@@ -161,7 +161,7 @@ final class IntegrityScanResults {
   }
 
   String tableLabel(String table) {
-    return TableDisplayNames.of(table) ?? dbcFileName(table);
+    return TableDisplayNames.of(table, texts: _texts) ?? dbcFileName(table);
   }
 
   void _emitProgress({bool skipped = false}) {

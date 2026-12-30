@@ -52,12 +52,6 @@ class PlayerCreateInfoCastSpellEntity
 
 extension BriefPlayerCreateInfoCastSpellEntityLabel
     on BriefPlayerCreateInfoCastSpellEntity {
-  /// Matching class labels, with the raw mask as a fallback.
-  String get classMaskLabel => classMaskText(FoxyTexts.chinese);
-
-  /// Matching race labels, with the raw mask as a fallback.
-  String get raceMaskLabel => raceMaskText(FoxyTexts.chinese);
-
   String classMaskText(FoxyTexts texts) => FlagItem.maskLabel(
     classMask,
     PlayerCreateInfoConstants.playerCreateClassMaskFlags,

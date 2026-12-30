@@ -41,7 +41,7 @@ class GameObjectTemplateDetailPage extends StatefulWidget {
 
   static Map<int, String> disabledTabTooltips(
     int? entry, {
-    FoxyTexts? texts,
+    required FoxyTexts texts,
     GameObjectTemplateEntity? template,
   }) {
     if (entry == null || entry <= 0 || lootTemplateId(template) > 0) {
@@ -50,14 +50,8 @@ class GameObjectTemplateDetailPage extends StatefulWidget {
     final isLootType = template?.type == 3 || template?.type == 25;
     return {
       3: isLootType
-          ? (texts ?? FoxyTexts.chinese)
-                .modules
-                .gameObjectTemplate
-                .disabledTabTooltips
-          : (texts ?? FoxyTexts.chinese)
-                .modules
-                .gameObjectTemplate
-                .onlyChestsAndFishingHoles,
+          ? texts.modules.gameObjectTemplate.disabledTabTooltips
+          : texts.modules.gameObjectTemplate.onlyChestsAndFishingHoles,
     };
   }
 

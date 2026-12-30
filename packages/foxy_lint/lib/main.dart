@@ -25,6 +25,7 @@ import 'package:foxy_lint/src/rules/no_chinese_throw.dart';
 import 'package:foxy_lint/src/rules/no_disallowed_button.dart';
 import 'package:foxy_lint/src/rules/no_disallowed_state_management.dart';
 import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
+import 'package:foxy_lint/src/rules/no_hardcoded_chinese_texts.dart';
 import 'package:foxy_lint/src/rules/no_inline_banner.dart';
 import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
 import 'package:foxy_lint/src/rules/no_letter_spacing.dart';
@@ -96,6 +97,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoDisallowedButton())
       ..registerWarningRule(NoDisallowedStateManagement())
       ..registerWarningRule(NoFlexInView())
+      ..registerWarningRule(NoHardcodedChineseTexts())
       ..registerWarningRule(NoInlineBanner())
       ..registerWarningRule(NoKPrefixedStaticMember())
       ..registerWarningRule(NoLetterSpacing())

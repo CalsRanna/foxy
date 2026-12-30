@@ -129,7 +129,7 @@ void main() {
         laconic: Laconic(driver),
         eventBus: bus,
       );
-      await useCase.execute(activity);
+      await useCase.execute(activity, texts: FoxyTexts.chinese);
 
       expect(driver.transactionDepth, 0);
       expect(driver.beginCount, 1);
@@ -226,7 +226,7 @@ void main() {
         eventBus: bus,
       );
       await expectLater(
-        useCase.execute(activity),
+        useCase.execute(activity, texts: FoxyTexts.chinese),
         throwsA(isA<RecordNotFoundException>()),
       );
       expect(driver.rollbackCount, 1);

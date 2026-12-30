@@ -7,6 +7,7 @@ import 'package:foxy/feature/activity_log/use_case/rollback_activity_log_use_cas
 import 'package:foxy/feature/game_data/spell/entity/spell_custom_attr_entity.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_custom_attr_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 import 'integration_mysql.dart';
 
@@ -79,11 +80,13 @@ void main() {
       expect(await logs.getActivityLogs(), isEmpty);
       expect(await logs.countActivityLogs(), 0);
       await expectLater(
-        rollback.execute(log),
+        rollback.execute(log, texts: FoxyTexts.chinese),
         throwsA(isA<ActivityDatabaseException>()),
       );
       await expectLater(
-        exporter.execute([log]),
+        exporter.execute([
+          log,
+        ], options: ActivitySqlExportOptions(texts: FoxyTexts.chinese)),
         throwsA(isA<ActivityDatabaseException>()),
       );
       expect((await repo.getSpellCustomAttr(100))!.attributes, 1);
@@ -118,7 +121,7 @@ void main() {
       expect(log.details!.rows.single.beforeRow!['attributes'], 1);
       expect(log.worldDatabase, isNull);
       await expectLater(
-        rollback.execute(log),
+        rollback.execute(log, texts: FoxyTexts.chinese),
         throwsA(isA<ActivityDatabaseException>()),
       );
       expect(await repo.countSpellCustomAttrs(), 0);
@@ -136,7 +139,7 @@ void main() {
       });
       await repo.updateSpellCustomAttr(1, attr(1, 3));
       await expectLater(
-        rollback.execute(log),
+        rollback.execute(log, texts: FoxyTexts.chinese),
         throwsA(isA<ActivityConflictException>()),
       );
       expect((await repo.getSpellCustomAttr(1))!.attributes, 3);
@@ -145,7 +148,7 @@ void main() {
       await db.laconic.statement(
         "update spell_custom_attr set note = 'keep' where spell_id = 1",
       );
-      await rollback.execute(log);
+      await rollback.execute(log, texts: FoxyTexts.chinese);
       expect((await repo.getSpellCustomAttr(1))!.attributes, 1);
       expect((await repo.getSpellCustomAttr(2))!.attributes, 1);
       final rows = await db.laconic.select(
@@ -168,7 +171,7 @@ void main() {
       });
       await repo.updateSpellCustomAttr(200, attr(200, 8));
       await expectLater(
-        rollback.execute(created),
+        rollback.execute(created, texts: FoxyTexts.chinese),
         throwsA(isA<ActivityConflictException>()),
       );
       expect((await repo.getSpellCustomAttr(200))!.attributes, 8);
@@ -177,7 +180,10 @@ void main() {
         () => repo.updateSpellCustomAttr(200, attr(201, 9)),
       );
       await repo.destroySpellCustomAttr(201);
-      final patch = await exporter.execute([moved, created]);
+      final patch = await exporter.execute([
+        moved,
+        created,
+      ], options: ActivitySqlExportOptions(texts: FoxyTexts.chinese));
       expect(patch.skippedCount, 0);
       expect(patch.sql, contains('VALUES (200, 7, NULL)'));
       expect(
@@ -195,10 +201,10 @@ void main() {
         await repo.storeSpellCustomAttr(attr(100, 1));
       });
       final inverse = bus.on<EntityWrittenEvent>().first;
-      await rollback.execute(log);
+      await rollback.execute(log, texts: FoxyTexts.chinese);
       expect(await repo.getSpellCustomAttr(100), isNull);
       final restored = bus.on<EntityWrittenEvent>().first;
-      await rollback.execute((await inverse).log);
+      await rollback.execute((await inverse).log, texts: FoxyTexts.chinese);
       expect((await repo.getSpellCustomAttr(100))!.attributes, 1);
       expect(
         (await restored).log.details!.rows.single.afterRow,

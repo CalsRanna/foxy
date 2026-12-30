@@ -38,18 +38,16 @@ class FontFamilyPickerDialog extends StatefulWidget {
     String? family,
     List<SystemFont> fonts, {
     bool loading = false,
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) {
     if (family == null || family.isEmpty) {
-      return (texts ?? FoxyTexts.chinese).resolve(defaultOptionLabel);
+      return texts.resolve(defaultOptionLabel);
     }
     final match = fonts.where((font) => font.family == family).firstOrNull;
     if (match != null) return match.displayName;
     return loading
         ? family
-        : (texts ?? FoxyTexts.chinese).shell.fontFamilyPickerDialog.installed(
-            family,
-          );
+        : texts.shell.fontFamilyPickerDialog.installed(family);
   }
 }
 
@@ -66,12 +64,12 @@ class _FontFamilyOption {
     this.isDefault = false,
   });
 
-  bool matchesQuery(String query) {
+  bool matchesQuery(String query, FoxyTexts texts) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
     if (isDefault) {
       return label.toLowerCase().contains(q) ||
-          FoxyTexts.chinese.shell.fontFamilyPickerDialog.system.contains(q) ||
+          texts.shell.fontFamilyPickerDialog.system.toLowerCase().contains(q) ||
           'default'.contains(q) ||
           'system'.contains(q);
     }
@@ -203,7 +201,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
     final q = _searchController.text.trim().toLowerCase();
     _rows = q.isEmpty
         ? _allOptions
-        : _allOptions.where((row) => row.matchesQuery(q)).toList();
+        : _allOptions.where((row) => row.matchesQuery(q, context.t)).toList();
   }
 
   @override
@@ -287,7 +285,9 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
 
   void _search(String query) {
     setState(() {
-      _rows = _allOptions.where((row) => row.matchesQuery(query)).toList();
+      _rows = _allOptions
+          .where((row) => row.matchesQuery(query, context.t))
+          .toList();
       _queryVersion++;
     });
   }

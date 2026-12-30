@@ -223,8 +223,10 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                 children: [
                   _DiagnosticItem(
                     label: l10n.feedback.appLabel,
-                    value:
-                        '${l10n.resolve(diagnostics.appVersionLabel)}（${diagnostics.channel}）',
+                    value: l10n.feedback.appVersionWithChannel(
+                      appVersion: l10n.resolve(diagnostics.appVersionLabel),
+                      channel: diagnostics.channel,
+                    ),
                   ),
                   _DiagnosticItem(
                     label: l10n.feedback.systemLabel,

@@ -4,6 +4,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/app/router/router_node.dart';
 import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('RouterNode keeps the actual route and breadcrumb state', () {
@@ -15,7 +16,7 @@ void main() {
     );
     final renamed = node.copyWith(label: '新标签');
 
-    expect(renamed.label, '新标签');
+    expect(renamed.labelFor(FoxyTexts.chinese), '新标签');
     expect(identical(renamed.route, route), isTrue);
     expect(renamed.parentMenu, RouterMenu.condition);
   });
@@ -42,7 +43,7 @@ void main() {
     );
     final lastNode = facade.path.value.last;
 
-    expect(lastNode.label, '条件详情');
+    expect(lastNode.labelFor(FoxyTexts.chinese), '条件详情');
     expect(identical(lastNode.route, detailRoute), isTrue);
     expect(detailRoute.args!.conditionKey, key);
   });

@@ -193,9 +193,11 @@ void main() {
         issueStore: store,
         rules: const [IntegrityRuleId.entranceReferenceBroken],
       );
-      expect((await scan.execute()).totalIssueCount, 0);
+      expect((await scan.execute(texts: FoxyTexts.chinese)).totalIssueCount, 0);
       await db.statement('delete from item_template where entry=42');
-      final issue = store.issuesFor((await scan.execute()).scanId).single;
+      final issue = store
+          .issuesFor((await scan.execute(texts: FoxyTexts.chinese)).scanId)
+          .single;
       expect(issue.reason, contains('item_template'));
       expect(issue.keyValues, {'dungeon_access_id': id});
       await db.statement('insert into item_template values (43)');
@@ -210,7 +212,7 @@ void main() {
         ),
         [(1, 42, null), (2, 43, 0)],
       );
-      expect((await scan.execute()).totalIssueCount, 0);
+      expect((await scan.execute(texts: FoxyTexts.chinese)).totalIssueCount, 0);
       await access.storeDungeonAccessTemplate(
         saved.copyWith(id: 255, difficulty: 2),
       );

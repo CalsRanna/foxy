@@ -32,10 +32,11 @@ void main() {
         raceMask: 1 | 8,
         classMask: 1 | 4,
       );
-      expect(skill.raceMaskLabel, '人类, 暗夜精灵');
-      expect(skill.classMaskLabel, '战士, 猎人');
+      expect(skill.raceMaskText(FoxyTexts.chinese), '人类, 暗夜精灵');
+      expect(skill.classMaskText(FoxyTexts.chinese), '战士, 猎人');
       expect(
-        const BriefPlayerCreateInfoSkillEntity(raceMask: 0).raceMaskLabel,
+        const BriefPlayerCreateInfoSkillEntity(raceMask: 0)
+            .raceMaskText(FoxyTexts.chinese),
         '0',
       );
     },

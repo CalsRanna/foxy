@@ -5,6 +5,7 @@ import 'package:foxy_agent/src/tools/query_sql_tool.dart';
 import 'package:foxy_agent/src/tools/read_only_data_source.dart';
 import 'package:foxy_agent/src/tools/read_only_tool_input.dart';
 import 'package:foxy_agent/src/tools/table_catalog.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Combines catalog and server-time tools with the data source's query tool.
 /// The data source executes `query_sql` over catalog base tables.
@@ -126,8 +127,9 @@ final class DescribeFieldValuesTool extends AgentTool {
               column.name,
               context,
               includeBranches: includeBranches == true,
+              texts: FoxyTexts.chinese,
             )
-          : semantics.toJson(column: column.name),
+          : semantics.toJson(column: column.name, texts: FoxyTexts.chinese),
     };
   }
 }

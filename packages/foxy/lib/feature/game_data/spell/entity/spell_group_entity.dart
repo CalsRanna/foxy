@@ -33,8 +33,6 @@ class SpellGroupEntity with _SpellGroupEntityMixin {
 }
 
 extension BriefSpellGroupEntityDisplay on BriefSpellGroupEntity {
-  String get displayName => displayNameFor(FoxyTexts.chinese);
-
   bool get isSubGroup => spellId < 0;
 
   String displayNameFor(FoxyTexts texts) {

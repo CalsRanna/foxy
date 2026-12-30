@@ -60,32 +60,19 @@ class CreatureTemplateDetailPage extends StatefulWidget {
 
   static Map<int, String> disabledTabTooltips(
     int? entry, {
-    FoxyTexts? texts,
+    required FoxyTexts texts,
     required int pathId,
     CreatureTemplateEntity? template,
   }) {
     if (entry == null || entry <= 0) return const {};
     return {
-      if (pathId <= 0)
-        2: (texts ?? FoxyTexts.chinese)
-            .modules
-            .creatureTemplate
-            .disabledTabTooltips,
+      if (pathId <= 0) 2: texts.modules.creatureTemplate.disabledTabTooltips,
       if ((template?.lootId ?? 0) <= 0)
-        12: (texts ?? FoxyTexts.chinese)
-            .modules
-            .creatureTemplate
-            .disabledTabTooltipLoot,
+        12: texts.modules.creatureTemplate.disabledTabTooltipLoot,
       if ((template?.pickpocketLoot ?? 0) <= 0)
-        13: (texts ?? FoxyTexts.chinese)
-            .modules
-            .creatureTemplate
-            .disabledTabTooltipPickpocketLoot,
+        13: texts.modules.creatureTemplate.disabledTabTooltipPickpocketLoot,
       if ((template?.skinLoot ?? 0) <= 0)
-        14: (texts ?? FoxyTexts.chinese)
-            .modules
-            .creatureTemplate
-            .disabledTabTooltipSkinningLoot,
+        14: texts.modules.creatureTemplate.disabledTabTooltipSkinningLoot,
     };
   }
 }

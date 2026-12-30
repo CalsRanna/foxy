@@ -37,14 +37,11 @@ class CreatureDetailPage extends StatefulWidget {
 
   static Map<int, String> disabledTabTooltips(
     int? id, {
-    FoxyTexts? texts,
+    required FoxyTexts texts,
     required int pathId,
   }) {
     if (id == null || id <= 0) return const {};
-    return {
-      if (pathId <= 0)
-        3: (texts ?? FoxyTexts.chinese).modules.creature.disabledTabTooltips,
-    };
+    return {if (pathId <= 0) 3: texts.modules.creature.disabledTabTooltips};
   }
 }
 

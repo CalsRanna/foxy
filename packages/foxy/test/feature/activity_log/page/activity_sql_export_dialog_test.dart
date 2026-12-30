@@ -271,7 +271,7 @@ class _FailingExportActivitySqlUseCase extends ExportActivitySqlUseCase {
   @override
   Future<ActivitySqlExportResult> execute(
     Iterable<ActivityLogEntity> logs, {
-    ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
+    required ActivitySqlExportOptions options,
     DateTime? exportedAt,
   }) async {
     calls++;
@@ -283,7 +283,7 @@ class _FakeExportActivitySqlUseCase extends ExportActivitySqlUseCase {
   @override
   Future<ActivitySqlExportResult> execute(
     Iterable<ActivityLogEntity> logs, {
-    ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
+    required ActivitySqlExportOptions options,
     DateTime? exportedAt,
   }) {
     return ActivitySqlExporter.export(

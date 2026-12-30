@@ -11,6 +11,7 @@ import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart'
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 import '../feature/integrity/support/in_memory_integrity_issue_store.dart';
 import 'integration_mysql.dart';
@@ -55,7 +56,7 @@ void main() {
         IntegrityRuleId.referenceLootBroken,
       ],
     );
-    final report = await scan.execute();
+    final report = await scan.execute(texts: FoxyTexts.chinese);
     final issues = store.issuesFor(report.scanId);
     expect(issues.map((issue) => (issue.table, issue.reason)), [
       ('creature_template', '掉落编号 lootid = 5 在 creature_loot_template 中不存在'),
@@ -76,7 +77,7 @@ void main() {
     ]) {
       await db.statement('insert into $values');
     }
-    expect((await scan.execute()).totalIssueCount, 0);
+    expect((await scan.execute(texts: FoxyTexts.chinese)).totalIssueCount, 0);
   });
 
   test(
@@ -122,7 +123,7 @@ void main() {
         issueStore: store,
         rules: const [IntegrityRuleId.questRelationMissing],
       );
-      final report = await scan.execute();
+      final report = await scan.execute(texts: FoxyTexts.chinese);
       final issues = store.issuesFor(report.scanId);
       const creature = '生物 41 在 creature_template 中不存在';
       const gameObject = '游戏对象 51 在 gameobject_template 中不存在';
@@ -154,7 +155,7 @@ void main() {
       await db.statement('insert into gameobject_template values (51)');
       await db.statement('insert into quest_template values (71),(72)');
       await db.statement('insert into game_event values (12)');
-      expect((await scan.execute()).totalIssueCount, 0);
+      expect((await scan.execute(texts: FoxyTexts.chinese)).totalIssueCount, 0);
     },
   );
 
@@ -219,7 +220,7 @@ void main() {
       routeKeyColumnsFor: resolver.routeKeyColumns,
       issueStore: store,
     );
-    final report = await scan.execute();
+    final report = await scan.execute(texts: FoxyTexts.chinese);
     final issues = store.issuesFor(report.scanId);
     List<IntegrityIssue> from(String table) =>
         issues.where((issue) => issue.table == table).toList();
@@ -295,14 +296,16 @@ void main() {
     await db.statement('insert into gameobject values (80,52)');
     await db.statement('insert into game_event values (13)');
     await db.statement('insert into waypoint_data values (800,1),(900,1)');
-    final remaining = store.issuesFor((await scan.execute()).scanId);
+    final remaining = store.issuesFor(
+      (await scan.execute(texts: FoxyTexts.chinese)).scanId,
+    );
     expect(
       remaining.map((issue) => issue.table),
       unorderedEquals(['creature', 'gameobject']),
     );
     await db.statement('insert into creature_template values (52)');
     await db.statement('insert into gameobject_template values (42)');
-    expect((await scan.execute()).totalIssueCount, 0);
+    expect((await scan.execute(texts: FoxyTexts.chinese)).totalIssueCount, 0);
   });
 
   test('pool and event references keep their order and labels', () async {
@@ -334,7 +337,7 @@ void main() {
       issueStore: store,
       rules: const [IntegrityRuleId.poolEventBroken],
     );
-    final report = await scan.execute();
+    final report = await scan.execute(texts: FoxyTexts.chinese);
     expect(store.issuesFor(report.scanId).map((issue) => issue.reason), [
       '父刷新池 mother_pool = 1 在 pool_template 中不存在',
       '子刷新池 pool_id = 2 在 pool_template 中不存在',
@@ -385,7 +388,7 @@ void main() {
         IntegrityRuleId.referenceLootBroken,
       ],
     );
-    final report = await scan.execute();
+    final report = await scan.execute(texts: FoxyTexts.chinese);
     final issues = store.issuesFor(report.scanId);
     expect(report.ruleResults.map((result) => result.totalCount), [4, 2]);
     expect(issues.map((issue) => issue.keyValues), [
@@ -423,7 +426,7 @@ void main() {
       issueStore: store,
       rules: const [IntegrityRuleId.lootGroupChanceExceeded],
     );
-    final report = await scan.execute();
+    final report = await scan.execute(texts: FoxyTexts.chinese);
     final issue = store.issuesFor(report.scanId).single;
     expect(issue.reason, '分组 3 概率合计 120%，超过 100%');
 

@@ -259,38 +259,36 @@ abstract final class ActivityLogPresentation {
   }
 
   /// Resolves a human-readable field label, falling back to the column name.
-  static String fieldLabel(String table, String column, {FoxyTexts? texts}) {
+  static String fieldLabel(
+    String table,
+    String column, {
+    required FoxyTexts texts,
+  }) {
     final bareTable = _stripSchema(table);
     final fallback = _fallbackFieldLabels[bareTable]?[column];
-    if (fallback != null) return (texts ?? FoxyTexts.chinese).resolve(fallback);
+    if (fallback != null) return texts.resolve(fallback);
     final label = columnSemantics(table, column)?.label;
     if (label == null) return column;
-    return (texts ?? FoxyTexts.chinese).resolve(label);
+    return texts.resolve(label);
   }
 
   /// Formats a primary-key scalar without semantic translation.
-  static String formatKeyValue(
-    Object? value, {
-    FoxyTexts? texts,
-  }) => switch (value) {
-    null => 'NULL',
-    '' =>
-      (texts ?? FoxyTexts.chinese).activity.activityLogPresentation.emptyString,
-    _ => '$value',
-  };
+  static String formatKeyValue(Object? value, {required FoxyTexts texts}) =>
+      switch (value) {
+        null => 'NULL',
+        '' => texts.activity.activityLogPresentation.emptyString,
+        _ => '$value',
+      };
 
   /// Formats enum labels and special numeric values with their stored ID.
   static String formatValue(
     Object? value, {
     ColumnSemantics? semantics,
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) {
     if (value == null) return 'NULL';
     if (value == '') {
-      return (texts ?? FoxyTexts.chinese)
-          .activity
-          .activityLogPresentation
-          .emptyString;
+      return texts.activity.activityLogPresentation.emptyString;
     }
     if (semantics != null) {
       final stored = semantics.kind == ColumnSemanticKind.enumList
@@ -312,31 +310,33 @@ abstract final class ActivityLogPresentation {
   static Color removedColorFor(Brightness brightness) =>
       actionColor(ActivityActionType.delete, brightness: brightness);
 
-  /// Resolves a Chinese display name for a table or module identifier,
+  /// Resolves a localized display name for a table or module identifier,
   /// returning null when no label is known.
-  static String? tableDisplayName(String tableOrModule, {FoxyTexts? texts}) =>
-      TableDisplayNames.of(tableOrModule, texts: texts);
+  static String? tableDisplayName(
+    String tableOrModule, {
+    required FoxyTexts texts,
+  }) => TableDisplayNames.of(tableOrModule, texts: texts);
 
-  static String timeAgo(DateTime dateTime, {DateTime? now, FoxyTexts? texts}) {
+  static String timeAgo(
+    DateTime dateTime, {
+    DateTime? now,
+    required FoxyTexts texts,
+  }) {
     final current = now ?? DateTime.now();
     final diff = current.difference(dateTime);
     if (diff.inMinutes < 1) {
-      return (texts ?? FoxyTexts.chinese)
-          .activity
-          .activityLogPresentation
-          .justNow;
+      return texts.activity.activityLogPresentation.justNow;
     }
     if (diff.inMinutes < 60) {
-      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
-          .minutesAgo('${diff.inMinutes}');
+      return texts.activity.activityLogPresentation.minutesAgo(
+        '${diff.inMinutes}',
+      );
     }
     if (diff.inHours < 24) {
-      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
-          .hoursAgo('${diff.inHours}');
+      return texts.activity.activityLogPresentation.hoursAgo('${diff.inHours}');
     }
     if (diff.inDays < 30) {
-      return (texts ?? FoxyTexts.chinese).activity.activityLogPresentation
-          .daysAgo('${diff.inDays}');
+      return texts.activity.activityLogPresentation.daysAgo('${diff.inDays}');
     }
     return '${dateTime.month}-${dateTime.day}';
   }

@@ -88,7 +88,7 @@ void main() {
     expect(vm.state.value, IntegrityScanState.idle);
     expect(vm.report.value, isNull);
     expect(store.queryCalls, isEmpty);
-    await vm.startScan();
+    await vm.startScan(texts: FoxyTexts.chinese);
     expect(vm.state.value, IntegrityScanState.done);
     expect(vm.report.value!.totalIssueCount, 0);
     expect(vm.filteredCount.value, 0);
@@ -134,7 +134,7 @@ void main() {
       final gate = Completer<void>();
       final loading = holdRead(gate);
       await pumpEventQueue();
-      final scan = vm.startScan();
+      final scan = vm.startScan(texts: FoxyTexts.chinese);
       vm.cancelScan();
       expect(await scan, isNull);
       expect(vm.loadingPage.value, isFalse);
@@ -191,7 +191,7 @@ void main() {
     final loading = vm.loadLatest();
     await pumpEventQueue();
     store.pageGate = null;
-    final result = await vm.startScan();
+    final result = await vm.startScan(texts: FoxyTexts.chinese);
     vm.searchController.init('loot');
     vm.search();
     await pumpEventQueue();

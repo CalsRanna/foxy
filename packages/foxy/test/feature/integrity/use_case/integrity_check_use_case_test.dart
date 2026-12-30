@@ -22,7 +22,7 @@ void main() {
       final report = await _useCase(
         db,
         store: store,
-      ).execute(onProgress: progress.add);
+      ).execute(texts: FoxyTexts.chinese, onProgress: progress.add);
 
       expect(report.cancelled, isFalse);
       expect(report.scanId, isNotEmpty);
@@ -59,7 +59,7 @@ void main() {
       final report = await _useCase(
         db,
         rules: const [IntegrityRuleId.worldDbcReferenceMissing],
-      ).execute(onProgress: progress.add);
+      ).execute(texts: FoxyTexts.chinese, onProgress: progress.add);
 
       expect(report.skippedDbcTables.map((table) => table.fileName).toSet(), {
         'ItemExtendedCost.dbc',
@@ -94,7 +94,7 @@ void main() {
         store: store,
         rules: const [IntegrityRuleId.vendorItemMissing],
       );
-      final report = await check.execute();
+      final report = await check.execute(texts: FoxyTexts.chinese);
       final issue = store.issuesFor(report.scanId).single;
       expect(issue.reason, '引用的商品列表 34040 在 npc_vendor 中不存在');
       expect(issue.keyValues['item'], -34040);
@@ -158,7 +158,7 @@ void main() {
           IntegrityRuleId.vendorItemMissing,
           IntegrityRuleId.lootGroupChanceExceeded,
         ],
-      ).execute(onProgress: progress.add);
+      ).execute(texts: FoxyTexts.chinese, onProgress: progress.add);
       final issues = store.issuesFor(report.scanId);
 
       final lootIssue = issues.firstWhere(
@@ -223,7 +223,7 @@ void main() {
         IntegrityRuleId.lootItemMissing,
         IntegrityRuleId.referenceLootBroken,
       ],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
     final calls = db.dataCalls().where(
       (call) => call.sql.contains('NOT EXISTS'),
     );
@@ -259,7 +259,7 @@ void main() {
     await _useCase(
       db,
       rules: const [IntegrityRuleId.lootItemMissing],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
     expect(db.dataCalls(), isEmpty);
   });
 
@@ -304,7 +304,7 @@ void main() {
         db,
         store: store,
         rules: const [IntegrityRuleId.lootItemMissing],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       final result = report.ruleResults.single;
       expect(result.totalCount, batch + 210);
@@ -363,7 +363,7 @@ void main() {
         IntegrityRuleId.referenceLootBroken,
         IntegrityRuleId.poolEventBroken,
       ],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
     final issues = store.issuesFor(report.scanId);
 
     final referenceCycles = issues
@@ -440,7 +440,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.poolEventBroken],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     expect(store.issuesFor(report.scanId).map((issue) => issue.keyValues), [
       {'mother_pool': 2, 'pool_id': 3},
@@ -470,7 +470,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.poolEventBroken],
-    ).execute(cancelToken: token);
+    ).execute(texts: FoxyTexts.chinese, cancelToken: token);
 
     expect(report.cancelled, isTrue);
     expect(await store.loadLatestReport(), isNull);
@@ -509,7 +509,7 @@ void main() {
         db,
         store: store,
         rules: const [IntegrityRuleId.referenceLootBroken],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       expect(referencePages, (chainLength + 2) ~/ batch + 1);
       final cycles = store
@@ -547,7 +547,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.itemNotSyncedDbc],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
     final issues = store.issuesFor(report.scanId);
 
     expect(issues, hasLength(3));
@@ -587,7 +587,7 @@ void main() {
         query: db.query,
         issueStore: InMemoryIntegrityIssueStore(),
         rules: const [IntegrityRuleId.questRelationMissing],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       final sql = db.dataCalls().single.sql;
       expect(sql, contains('FROM `creature_queststarter` t'));
@@ -630,7 +630,7 @@ void main() {
         query: db.query,
         issueStore: store,
         rules: const [IntegrityRuleId.creatureConfigBroken],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       final call = db.dataCalls().single;
       expect(call.sql, contains('t.`kind` = ?'));
@@ -664,7 +664,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.worldDbcReferenceMissing],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
     final issues = store.issuesFor(report.scanId);
 
     expect(report.skippedDbcTables, isEmpty);
@@ -709,7 +709,7 @@ void main() {
         query: db.query,
         issueStore: InMemoryIntegrityIssueStore(),
         rules: const [IntegrityRuleId.worldDbcReferenceMissing],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       expect(report.skippedDbcTables, isEmpty);
       final spellCall = db.dataCalls().singleWhere(
@@ -771,7 +771,7 @@ void main() {
         query: db.query,
         issueStore: InMemoryIntegrityIssueStore(),
         rules: const [IntegrityRuleId.worldDbcReferenceMissing],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       expect(report.skippedDbcTables.map((table) => table.fileName), [
         'Spell.dbc',
@@ -815,6 +815,7 @@ void main() {
           store: store,
           scanIdGenerator: () => 'cancelled-scan',
         ).execute(
+          texts: FoxyTexts.chinese,
           cancelToken: token,
           onProgress: (progress) {
             if (progress.completedRules >= 1) token.cancel();
@@ -840,7 +841,7 @@ void main() {
         store: store,
         rules: const [],
         scanIdGenerator: () => 'previous',
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
       final failure = StateError('query failed');
       final db = _FakeDb(
         _allTables(),
@@ -870,7 +871,10 @@ void main() {
           IntegrityRuleId.itemNotSyncedDbc,
         ],
       );
-      await expectLater(scan.execute(), throwsA(same(failure)));
+      await expectLater(
+        scan.execute(texts: FoxyTexts.chinese),
+        throwsA(same(failure)),
+      );
       expect(store.issuesFor('failed'), isEmpty);
       expect(await store.loadLatestReport(), same(previous));
     },
@@ -893,7 +897,7 @@ void main() {
       store: store,
       rules: const [IntegrityRuleId.spawnReferenceBroken],
     );
-    final report = await scan.execute();
+    final report = await scan.execute(texts: FoxyTexts.chinese);
     // Missing target tables must not turn every row into a dangling reference.
     expect(report.errorCount, 1);
     final page = await scan.queryPage(
@@ -926,7 +930,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.lootItemMissing],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     final issue = store.issuesFor(report.scanId).single;
     expect(issue.recordKey, 'Entry=409 · Item=4828');
@@ -976,7 +980,7 @@ void main() {
         db,
         store: store,
         rules: const [IntegrityRuleId.lootGroupChanceExceeded],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       final chanceCalls = db
           .dataCalls()
@@ -1043,7 +1047,7 @@ void main() {
         db,
         store: store,
         rules: const [IntegrityRuleId.lootItemMissing],
-      ).execute();
+      ).execute(texts: FoxyTexts.chinese);
 
       expect(report.ruleResults.single.totalCount, batch + 2);
       final calls = db
@@ -1095,7 +1099,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.itemNotSyncedDbc],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     expect(report.ruleResults.single.totalCount, batch);
     final calls = db
@@ -1152,7 +1156,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.lootGroupChanceExceeded],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     expect(report.ruleResults.single.totalCount, batch + 1);
     final calls = db
@@ -1206,7 +1210,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.lootItemMissing],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     expect(report.ruleResults.single.totalCount, 1);
     final call = db.dataCalls().firstWhere(
@@ -1254,7 +1258,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.poolEventBroken],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     final cycles = store
         .issuesFor(report.scanId)
@@ -1301,7 +1305,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.poolEventBroken],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     final cycles = store
         .issuesFor(report.scanId)
@@ -1340,7 +1344,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.referenceLootBroken],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     expect(report.ruleResults.single.totalCount, 2);
     final call = db.dataCalls().firstWhere(
@@ -1393,7 +1397,7 @@ void main() {
       db,
       store: store,
       rules: const [IntegrityRuleId.lootItemMissing],
-    ).execute();
+    ).execute(texts: FoxyTexts.chinese);
 
     expect(report.ruleResults.single.totalCount, 2);
     final issues = store.issuesFor(report.scanId);

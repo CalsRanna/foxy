@@ -208,6 +208,7 @@ enum FoxyTextId {
   errorsUpdateVerification("errors.updateVerification"),
   errorsValidation("errors.validation"),
   feedbackAppLabel("feedback.appLabel"),
+  feedbackAppVersionWithChannel("feedback.appVersionWithChannel"),
   feedbackCancelButton("feedback.cancelButton"),
   feedbackCopiedToast("feedback.copiedToast"),
   feedbackCopyButton("feedback.copyButton"),

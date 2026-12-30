@@ -47,18 +47,10 @@ final class ReferenceEdge {
 
   bool get isTargetDbcTable => ReferenceGraph.isDbcTableName(targetTable);
 
-  /// Display label for [sourceTable], falling back to the raw table name.
-  String get sourceTableLabel =>
-      TableDisplayNames.of(sourceTable) ?? sourceTable;
-
   /// Message for [sourceTable], falling back to a literal raw table name.
   FoxyMessage get sourceTableMessage =>
       TableDisplayNames.messageOf(sourceTable) ??
       FoxyMessage.literal(sourceTable);
-
-  /// Display label for [targetTable], falling back to the raw table name.
-  String get targetTableLabel =>
-      TableDisplayNames.of(targetTable) ?? targetTable;
 
   /// Message for [targetTable], falling back to a literal raw table name.
   FoxyMessage get targetTableMessage =>
@@ -330,7 +322,9 @@ final class ReferenceGraph {
     }
     return ReferenceSourceGroup(
       sourceTable: sourceTable,
-      sourceTableLabel: TableDisplayNames.of(sourceTable) ?? sourceTable,
+      sourceTableMessage:
+          TableDisplayNames.messageOf(sourceTable) ??
+          FoxyMessage.literal(sourceTable),
       isDbcTable: isDbcTableName(sourceTable),
       edges: List<ReferenceEdge>.unmodifiable(edges),
       sourceColumns: List<String>.unmodifiable(columns),
@@ -378,8 +372,8 @@ final class ReferenceSourceGroup {
   /// Normalized source table name.
   final String sourceTable;
 
-  /// Display label for [sourceTable], falling back to the raw table name.
-  final String sourceTableLabel;
+  /// Display message for [sourceTable], falling back to the raw table name.
+  final FoxyMessage sourceTableMessage;
 
   /// Whether [sourceTable] belongs to the optional `foxy.dbc_*` schema.
   final bool isDbcTable;
@@ -392,7 +386,7 @@ final class ReferenceSourceGroup {
 
   const ReferenceSourceGroup({
     required this.sourceTable,
-    required this.sourceTableLabel,
+    required this.sourceTableMessage,
     required this.isDbcTable,
     required this.edges,
     required this.sourceColumns,

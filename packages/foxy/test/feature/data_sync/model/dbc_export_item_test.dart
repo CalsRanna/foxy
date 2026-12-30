@@ -13,9 +13,9 @@ void main() {
 
       expect(empty.countFailed, isFalse);
       expect(empty.canSelect, isTrue);
-      expect(empty.recordCountLabel, '空表');
+      expect(empty.countLabel(FoxyTexts.chinese), '空表');
 
-      expect(filled.recordCountLabel, '12 条');
+      expect(filled.countLabel(FoxyTexts.chinese), '12 条');
       expect(filled.countLabel(FoxyTexts.english), '12 rows');
       expect(filled.canSelect, isTrue);
     });
@@ -31,7 +31,7 @@ void main() {
 
         expect(failed.countFailed, isTrue);
         expect(failed.canSelect, isFalse);
-        expect(failed.recordCountLabel, '计数失败');
+        expect(failed.countLabel(FoxyTexts.chinese), '计数失败');
         expect(failed.selected, isFalse);
       },
     );
@@ -44,7 +44,7 @@ void main() {
       );
       final toggled = failed.copyWith(selected: true);
 
-      expect(toggled.countError, 'boom');
+      expect(FoxyTexts.chinese.resolve(toggled.countFailureMessage!), 'boom');
       expect(toggled.recordCount, isNull);
       expect(toggled.selected, isTrue);
     });

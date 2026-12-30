@@ -147,21 +147,6 @@ class ConditionEntity with _ConditionEntityMixin {
 }
 
 extension BriefConditionEntityLabel on BriefConditionEntity {
-  /// Condition-type labels: non-negative values map to enums, negative
-  /// values mean a reference.
-  String get conditionTypeLabel => conditionTypeText(FoxyTexts.chinese);
-
-  /// Display label for parameter 1, using the field spec for the condition type.
-  ///
-  /// Negative condition types are references and use the raw number.
-  /// Select specs show the option label, and flag specs list the matching labels.
-  /// Other specs use the raw number.
-  String get conditionValue1Label => conditionValue1Text(FoxyTexts.chinese);
-
-  /// Source-type labels: non-negative values map to enums, negative values
-  /// mean a reference.
-  String get sourceTypeLabel => sourceTypeText(FoxyTexts.chinese);
-
   String conditionTypeText(FoxyTexts texts) {
     final id = conditionTypeOrReference;
     if (id < 0) {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('GameDataFieldSemantics reference consistency', () {
@@ -84,13 +85,20 @@ void main() {
         expect(next['matchMode'] ?? 'exact', 'exact');
 
         final field = GameDataFieldSemantics.values['npc_vendor']!['item']!;
-        final row = field.describeForRow('item', {'item': -34040});
+        final row = field.describeForRow('item', {
+          'item': -34040,
+        }, texts: FoxyTexts.chinese);
         expect(row['value'], -34040);
         expect(
           (row['branch'] as Map)['semantics']['reference']['matchMode'],
           'negated',
         );
-        expect(field.describeForRow('item', {'item': 0})['status'], 'unknown');
+        expect(
+          field.describeForRow('item', {
+            'item': 0,
+          }, texts: FoxyTexts.chinese)['status'],
+          'unknown',
+        );
       },
     );
 

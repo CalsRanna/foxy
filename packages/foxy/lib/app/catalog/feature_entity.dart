@@ -39,11 +39,6 @@ class FeatureEntity {
   }
   String get category => menu.category;
 
-  String get description =>
-      _overrideDescription ?? FoxyTexts.chinese.resolve(menu.description);
-
-  String get name => _overrideName ?? FoxyTexts.chinese.resolve(menu.title);
-
   FeatureEntity copyWith({bool? isPinned, bool? isFavorite}) {
     return FeatureEntity(
       menu: menu,

@@ -86,8 +86,6 @@ extension BriefNpcVendorEntityDisplay on BriefNpcVendorEntity {
   String get displayCreatureName =>
       creatureLocaleName.isNotEmpty ? creatureLocaleName : creatureName;
 
-  String get displayName => displayNameFor(FoxyTexts.chinese);
-
   String displayNameFor(FoxyTexts texts) {
     if (item < 0) {
       return texts.shared.npcVendorEntity.commodityList('${-item}');

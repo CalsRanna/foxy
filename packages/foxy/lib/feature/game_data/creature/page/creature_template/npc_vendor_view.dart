@@ -98,7 +98,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
               );
               return FoxyIconText(
                 iconPath: vendor.itemIcon,
-                name: vendor.displayName,
+                name: vendor.displayNameFor(context.t),
                 nameColor: qualityColor,
               );
             },

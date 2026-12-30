@@ -1,4 +1,5 @@
 appLabel: "Foxy"
+appVersionWithChannel: "{appVersion}（{channel}）"
 cancelButton: "取消"
 copiedToast: "已复制反馈内容"
 copyButton: "复制反馈内容"

@@ -262,6 +262,8 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   }
 
   Future<void> _regenerateSql({bool initial = false}) async {
+    final texts = _texts;
+    if (texts == null) return;
     final token = ++_generationToken;
     if (initial) {
       _generating = true;
@@ -279,7 +281,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       final result = await useCase.execute(
         [widget.activity],
         options: ActivitySqlExportOptions(
-          texts: _texts,
+          texts: texts,
           excludeDbc: _excludeDbc,
           idempotent: _idempotent,
         ),

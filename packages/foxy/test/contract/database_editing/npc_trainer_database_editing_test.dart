@@ -77,7 +77,7 @@ void main() {
       );
       expect(FoxyTexts.chinese.resolve(brief.typeLabel), '专业技能训练师');
       expect(brief.displayGreeting, '你好');
-      expect(brief.displayRequirement, '炼金术');
+      expect(brief.displayRequirementFor(FoxyTexts.chinese), '炼金术');
       final en = FoxyTexts.english;
       expect(brief.displayRequirementFor(en), '炼金术');
       const warrior = BriefTrainerEntity(type: 0, requirement: 1);

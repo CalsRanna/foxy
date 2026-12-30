@@ -292,6 +292,7 @@ extension type ErrorsTerms<R>._(_Emit<R> _emit) {
 
 extension type FeedbackTerms<R>._(_Emit<R> _emit) {
   R get appLabel => _emit(FoxyTextId.feedbackAppLabel);
+  R appVersionWithChannel({required String appVersion, required String channel}) => _emit(FoxyTextId.feedbackAppVersionWithChannel, [appVersion, channel]);
   R get cancelButton => _emit(FoxyTextId.feedbackCancelButton);
   R get copiedToast => _emit(FoxyTextId.feedbackCopiedToast);
   R get copyButton => _emit(FoxyTextId.feedbackCopyButton);

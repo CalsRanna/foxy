@@ -19,6 +19,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 产品文案统一由 YAML 管理。编译期注解、枚举、菜单、设置项、表显示名和静态游戏定义引用生成的 `FoxyMsg` 常量（类型为 `FoxyMessage` / `FoxyFieldLabel`）；`foxy_ui` 独立使用时使用手写的 `FoxyUiDefaults` 中文兜底，由 `FoxyTextScope` 注入 `FoxyUiLabels` 提供当前译文。静态标签在显示时用 `context.t.resolve` / `context.t.resolveField` 解析，禁止按译文判断业务逻辑。
 - 生成代码引用 `FoxyTexts` / `FoxyMessage` 时，由其 `part` 宿主文件导入 `package:foxy_i18n/foxy_i18n.dart`。生成器只产出 `.g.dart` 片段，不写入 import，宿主文件须自行保证导入。
 - 依赖 UI 组件的 `FoxyTextScope` 放在 `shared/ui`，界面语言偏好枚举 `FoxyLanguageMode` 放在 `shared/state`。
+- `page`、`shared/ui`（`foxy_text_scope.dart` 兜底除外）、`view_model`、`entity`、`picker` 角色中禁止直接引用 `FoxyTexts.chinese` —— 由 lint `no_hardcoded_chinese_texts` 强制。面向 LLM 工具/提示词和历史库表快照的规范中文留在非 UI 角色中显式传入。
 
 ## 2. 命名与结构
 
@@ -95,6 +96,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_disallowed_button` | UI 源码禁止使用 Material/Cupertino 按钮及裸 `ShadButton` / `ShadIconButton`（统一使用 `FoxyButton` / `FoxyIconButton` / `FoxySegmentedControl`） |
 | `no_disallowed_state_management` | 禁止导入 Provider / Riverpod / Bloc 状态管理包 |
 | `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |
+| `no_hardcoded_chinese_texts` | `page`、`shared/ui`（`foxy_text_scope.dart` 除外）、`view_model`、`entity`、`picker` 禁止直接引用 `FoxyTexts.chinese`，必须从 `context.t`、显式 `FoxyTexts` 参数或 `FoxyMessage` 获取文案 |
 | `no_inline_banner` | UI 源码禁止定义或实例化行内提示/警告横幅（`ShadAlert`、`MaterialBanner` 及 `*Banner` 组件） |
 | `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
 | `no_letter_spacing` | UI 源码禁止显式传入 `letterSpacing:`（含 `0`），字距统一交给字体默认值；确需字距时先证明必要性再立令牌 |

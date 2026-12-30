@@ -1183,15 +1183,43 @@ void main() {
     );
 
     testWidgets(
-      'header resolves the target table display name in the active language',
+      'header and group titles resolve table display names in the active language',
       (tester) async {
         final useCase = WhereUsedQueryUseCase(
-          graph: ReferenceGraph.fromSemantics(
-            const {},
-            matchModeOverrides: const {},
-          ),
-          routeKeyColumnsFor: (_) => const ['entry'],
-          query: (_, _) async => const [],
+          graph: ReferenceGraph.fromSemantics({
+            'creature_loot_template':
+                GameDataFieldSemantics.values['creature_loot_template']!,
+          }),
+          routeKeyColumnsFor: resolver.routeKeyColumns,
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Entry',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Item',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Reference',
+                },
+              ];
+            }
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 1},
+              ];
+            }
+            return const [
+              {'Entry': 11502, 'Item': 19019, 'Reference': 0},
+            ];
+          },
         );
         final routerFacade = _RecordingRouterFacade();
 
@@ -1226,7 +1254,9 @@ void main() {
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         expect(find.text('Item template #19019'), findsOneWidget);
+        expect(find.text('Creature loot'), findsOneWidget);
         expect(find.textContaining('物品模板'), findsNothing);
+        expect(find.textContaining('生物击杀掉落'), findsNothing);
       },
     );
   });

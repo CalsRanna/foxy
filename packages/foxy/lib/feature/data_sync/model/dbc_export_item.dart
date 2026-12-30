@@ -17,13 +17,11 @@ class DbcExportItem {
   });
 
   bool get canSelect => !countFailed;
-  String? get countError => countFailure == null
-      ? _countError
-      : FoxyTexts.chinese.resolve(countFailure!);
   bool get countFailed => _countError != null || countFailure != null;
+  FoxyMessage? get countFailureMessage =>
+      countFailure ??
+      (_countError == null ? null : FoxyTexts.msg.errors.detail(_countError));
   String get dbcFileName => definition.fileName;
-
-  String get recordCountLabel => countLabel(FoxyTexts.chinese);
 
   String get tableName => definition.tableName;
 

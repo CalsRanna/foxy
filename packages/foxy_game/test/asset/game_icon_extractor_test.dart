@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:foxy_game/asset.dart';
 import 'package:foxy_game/src/asset/game_mpq_source.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -226,7 +227,10 @@ void main() {
 
         expect(result.extracted, 1);
         expect(result.failed, 1);
-        expect(result.errors.single, contains('patch-zhCN.MPQ'));
+        expect(
+          FoxyTexts.chinese.resolve(result.issues.single),
+          contains('patch-zhCN.MPQ'),
+        );
         expect(result.success, isFalse);
       },
     );
@@ -306,8 +310,9 @@ void main() {
       final result = _extractor(tempDir, outputDir, const {}).extract();
       expect(result.success, isFalse);
       expect(result.failed, 1);
-      expect(result.errors.single, contains('Data'));
-      expect(result.errors.single, contains('没有 Data 目录'));
+      final message = FoxyTexts.chinese.resolve(result.issues.single);
+      expect(message, contains('Data'));
+      expect(message, contains('没有 Data 目录'));
     });
 
     test(
@@ -318,8 +323,9 @@ void main() {
         final result = _extractor(clientRoot, outputDir, const {}).extract();
         expect(result.success, isFalse);
         expect(result.failed, 1);
-        expect(result.errors.single, contains('没有含 MPQ 归档的子目录'));
-        expect(result.errors.single, contains('zhCN'));
+        final message = FoxyTexts.chinese.resolve(result.issues.single);
+        expect(message, contains('没有含 MPQ 归档的子目录'));
+        expect(message, contains('zhCN'));
       },
     );
   });

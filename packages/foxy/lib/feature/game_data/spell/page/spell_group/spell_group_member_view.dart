@@ -115,7 +115,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
                 ? Text(item.displayNameFor(context.t))
                 : FoxyIconText(
                     iconPath: item.textureFilename,
-                    name: item.displayName,
+                    name: item.displayNameFor(context.t),
                   ),
           ),
         ],

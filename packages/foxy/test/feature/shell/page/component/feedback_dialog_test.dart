@@ -338,6 +338,11 @@ void main() {
     expect(find.text('Server source'), findsOneWidget);
     expect(find.text('Environment'), findsOneWidget);
     expect(find.text('Error log'), findsOneWidget);
+    expect(
+      find.textContaining('1.5.4+154 (stable)', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.textContaining('（', findRichText: true), findsNothing);
     expect(find.textContaining('2 lines'), findsOneWidget);
     expect(find.text('问题反馈'), findsNothing);
   });

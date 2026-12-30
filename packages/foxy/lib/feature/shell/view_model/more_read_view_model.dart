@@ -9,11 +9,9 @@ class MoreReadViewModel {
   final selectedCategory = signal<String?>(null);
   final searchController = StringFieldController();
 
-  late final filteredModules = computed(() => filtered(FoxyTexts.chinese));
   MoreReadViewModel(this._features);
 
   void dispose() {
-    filteredModules.dispose();
     searchController.dispose();
   }
 

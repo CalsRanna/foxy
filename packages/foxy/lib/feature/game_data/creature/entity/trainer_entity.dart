@@ -54,8 +54,6 @@ extension BriefTrainerEntityDisplay on BriefTrainerEntity {
   String get displayGreeting =>
       localeGreeting.isNotEmpty ? localeGreeting : greeting;
 
-  String get displayRequirement => displayRequirementFor(FoxyTexts.chinese);
-
   FoxyMessage get typeLabel =>
       TrainerConstants.trainerTypeOptions[type] ??
       FoxyMessage.literal(type.toString());

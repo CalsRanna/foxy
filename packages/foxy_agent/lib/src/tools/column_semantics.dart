@@ -10,9 +10,9 @@ final class ColumnFlag {
 
   const ColumnFlag({required this.value, required this.label});
 
-  Map<String, Object?> toJson({FoxyTexts? texts}) => {
+  Map<String, Object?> toJson({required FoxyTexts texts}) => {
     'value': value,
-    'label': (texts ?? FoxyTexts.chinese).resolve(label),
+    'label': texts.resolve(label),
   };
 }
 
@@ -39,11 +39,11 @@ final class ColumnReference {
 
   Map<String, Object?> matchDetails(
     ReferenceMatchMode mode, {
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) => {
     if (mode != ReferenceMatchMode.exact) 'matchMode': mode.name,
     if (negativeMeaning != null)
-      'negativeMeaning': (texts ?? FoxyTexts.chinese).resolve(negativeMeaning!),
+      'negativeMeaning': texts.resolve(negativeMeaning!),
   };
 
   ReferenceMatchMode matchModeFor(
@@ -62,7 +62,7 @@ final class ColumnReference {
 
   Map<String, Object?> toJson({
     ReferenceMatchMode? matchMode,
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) => {
     'table': table,
     'column': column,
@@ -85,9 +85,9 @@ final class ColumnSemanticBranch {
   Map<String, Object?> toJson({
     required bool compact,
     String? sourceColumn,
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) => {
-    'label': (texts ?? FoxyTexts.chinese).resolve(label),
+    'label': texts.resolve(label),
     'when': when.map((condition) => condition.toJson()).toList(),
     'semantics': compact || semantics.reference != null
         ? semantics.summaryJson(
@@ -325,7 +325,7 @@ final class ColumnSemantics {
     String column,
     Map<String, Object?> context, {
     bool includeBranches = false,
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) {
     final matching = _buildBranches!(dependsOn)
         .where((branch) => branch.when.every((test) => test.matches(context)))
@@ -385,39 +385,37 @@ final class ColumnSemantics {
   /// Compact form shown by `describe_table`.
   Map<String, Object?> summaryJson({
     ReferenceMatchMode? matchMode,
-    FoxyTexts? texts,
+    required FoxyTexts texts,
   }) {
-    final resolved = texts ?? FoxyTexts.chinese;
     return {
       'kind': _kindName,
       if (_kind == ColumnSemanticKind.enumList) 'separator': ',',
-      'label': resolved.resolve(label),
-      if (description != null) 'description': resolved.resolve(description!),
+      'label': texts.resolve(label),
+      if (description != null) 'description': texts.resolve(description!),
       if (reference != null)
-        'reference': reference!.toJson(matchMode: matchMode, texts: resolved),
+        'reference': reference!.toJson(matchMode: matchMode, texts: texts),
       if (dependsOn.isNotEmpty) 'dependsOn': dependsOn,
       if (_specialValues.isNotEmpty)
         'specialValues': {
           for (final entry in _specialValues.entries)
-            '${entry.key}': resolved.resolve(entry.value),
+            '${entry.key}': texts.resolve(entry.value),
         },
     };
   }
 
   /// Full form returned by `describe_field_values`.
-  Map<String, Object?> toJson({String? column, FoxyTexts? texts}) {
-    final resolved = texts ?? FoxyTexts.chinese;
+  Map<String, Object?> toJson({String? column, required FoxyTexts texts}) {
     return {
-      ...summaryJson(texts: resolved),
+      ...summaryJson(texts: texts),
       ...switch (_kind) {
         ColumnSemanticKind.enumValues || ColumnSemanticKind.enumList => {
           'values': {
             for (final entry in _values.entries)
-              '${entry.key}': resolved.resolve(entry.value),
+              '${entry.key}': texts.resolve(entry.value),
           },
         },
         ColumnSemanticKind.flags => {
-          'flags': [for (final flag in flags) flag.toJson(texts: resolved)],
+          'flags': [for (final flag in flags) flag.toJson(texts: texts)],
         },
         ColumnSemanticKind.conditional => {
           'branches': _buildBranches!(dependsOn)
@@ -425,7 +423,7 @@ final class ColumnSemantics {
                 (branch) => branch.toJson(
                   compact: true,
                   sourceColumn: column,
-                  texts: resolved,
+                  texts: texts,
                 ),
               )
               .toList(),
@@ -436,11 +434,10 @@ final class ColumnSemantics {
   }
 
   /// Label of a stored enum value or a special value in a resolved branch.
-  String? valueLabel(Object? value, {FoxyTexts? texts}) {
-    final resolved = texts ?? FoxyTexts.chinese;
+  String? valueLabel(Object? value, {required FoxyTexts texts}) {
     if (_kind != ColumnSemanticKind.enumList) {
       final msg = _specialValues[value] ?? _values[value];
-      return msg == null ? null : resolved.resolve(msg);
+      return msg == null ? null : texts.resolve(msg);
     }
     if (value is! String) return null;
     var recognized = false;
@@ -449,7 +446,7 @@ final class ColumnSemantics {
       final raw = token.trim();
       final msg = _values[int.tryParse(raw, radix: 10)];
       if (msg != null) recognized = true;
-      labels.add(msg == null ? raw : resolved.resolve(msg));
+      labels.add(msg == null ? raw : texts.resolve(msg));
     }
     return recognized ? labels.join('、') : null;
   }

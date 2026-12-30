@@ -228,7 +228,7 @@ class _EnumPickerResult<T> {
 
 class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
   final _textController = TextEditingController();
-  FoxyTexts _texts = FoxyTexts.chinese;
+  FoxyTexts? _texts;
   late final _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
   bool _dialogOpen = false;
 
@@ -330,11 +330,13 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
   }
 
   void _syncText() {
+    final texts = _texts;
+    if (texts == null) return;
     final value = widget.controller.controller.value;
     _textController.text = value == null
         ? ''
         : widget.options[value] == null
         ? value.toString()
-        : _texts.resolve(widget.options[value]!);
+        : texts.resolve(widget.options[value]!);
   }
 }

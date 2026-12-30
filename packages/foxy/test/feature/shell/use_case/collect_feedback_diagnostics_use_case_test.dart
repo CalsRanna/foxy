@@ -80,7 +80,7 @@ void main() {
       'Unknown version',
     );
     expect(FoxyTexts.chinese.resolve(diagnostics.databaseLabel), '未连接');
-    expect(diagnostics.dbcStatusLabel, '未检测');
+    expect(diagnostics.dbcStatus(FoxyTexts.chinese), '未检测');
     expect(FoxyTexts.chinese.resolve(diagnostics.localeLabel), '未启用');
     expect(diagnostics.hasErrorLog, isFalse);
     expect(diagnostics.errorLogLineCount, 0);

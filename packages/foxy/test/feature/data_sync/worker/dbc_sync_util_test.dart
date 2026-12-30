@@ -39,7 +39,7 @@ void main() {
     expect(results, hasLength(1));
     expect(results.single.success, isFalse);
     expect(
-      results.single.errors.single.message,
+      results.single.errors.single.messageFor(FoxyTexts.chinese),
       contains('directory does not exist'),
     );
     expect(util.isRunning, isFalse);
@@ -82,7 +82,10 @@ void main() {
 
     final secondResult = secondEvents.whereType<DbcSyncResult>().single;
     expect(secondResult.success, isFalse);
-    expect(secondResult.errors.single.message, contains('已有 DBC 任务正在运行'));
+    expect(
+      secondResult.errors.single.messageFor(FoxyTexts.chinese),
+      contains('已有 DBC 任务正在运行'),
+    );
     final failure = DbcSyncSummary.dbcSyncFailureSummary(
       secondResult,
       FoxyMsg.metadataDbcImportWorkflowViewModelImport,
@@ -167,7 +170,9 @@ void main() {
         .timeout(const Duration(seconds: 5));
 
     expect(
-      second.whereType<DbcSyncResult>().single.errors.single.message,
+      second.whereType<DbcSyncResult>().single.errors.single.messageFor(
+        FoxyTexts.chinese,
+      ),
       contains('已有 DBC 任务正在运行'),
     );
     // Release the first task so the test ends cleanly.
@@ -234,7 +239,9 @@ void main() {
         .timeout(const Duration(seconds: 15));
 
     final result = events.whereType<DbcSyncResult>().single;
-    final text = result.errors.map((e) => e.message).join('\n');
+    final text = result.errors
+        .map((e) => e.messageFor(FoxyTexts.chinese))
+        .join('\n');
     // DB connection only happens after a successful scan; the state must
     // no longer be "no DBC files found".
     expect(text, isNot(contains('未在目录中找到需要的 DBC 文件')));
@@ -268,7 +275,7 @@ void main() {
       final result = events.whereType<DbcSyncResult>().single;
       expect(result.success, isFalse);
       expect(
-        result.errors.map((e) => e.message).join('\n'),
+        result.errors.map((e) => e.messageFor(FoxyTexts.chinese)).join('\n'),
         contains('multiple files match'),
       );
     },

@@ -129,10 +129,10 @@ abstract final class TableDisplayNames {
 
   /// Resolves a display name for a table or module identifier,
   /// stripping any leading schema qualifier and handling `*_locale` suffixes.
-  static String? of(String tableOrModule, {FoxyTexts? texts}) {
+  static String? of(String tableOrModule, {required FoxyTexts texts}) {
     final message = messageOf(tableOrModule);
     if (message == null) return null;
-    return (texts ?? FoxyTexts.chinese).resolve(message);
+    return texts.resolve(message);
   }
 
   static String _stripSchema(String table) {

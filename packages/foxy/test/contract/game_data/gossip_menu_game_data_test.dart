@@ -5,6 +5,7 @@ import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_locale
 import 'package:foxy/feature/game_data/dialogue/entity/npc_text_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/npc_text_locale_entity.dart';
 import 'package:foxy/feature/game_data/reference/entity/point_of_interest_entity.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('gossip_menu and all related entities cover the physical columns', () {
@@ -43,9 +44,10 @@ void main() {
 
   test('NPC flag masks expand to labels and unmatched values fall back', () {
     const option = BriefGossipMenuOptionEntity(optionNpcFlag: 0x01 | 0x80);
-    expect(option.optionNpcFlagLabel, '对话, 商人');
+    expect(option.optionNpcFlagText(FoxyTexts.chinese), '对话, 商人');
     expect(
-      const BriefGossipMenuOptionEntity(optionNpcFlag: 0).optionNpcFlagLabel,
+      const BriefGossipMenuOptionEntity(optionNpcFlag: 0)
+          .optionNpcFlagText(FoxyTexts.chinese),
       '0',
     );
   });

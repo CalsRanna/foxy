@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/shell/model/feedback_report.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   const sampleDiagnostics = FeedbackDiagnostics(
@@ -65,13 +66,14 @@ void main() {
 
   group('FeedbackReport formatting and GitHub URI', () {
     test('builds Markdown with heading, environment, and optional log', () {
-      const report = FeedbackReport(
+      final report = FeedbackReport(
         kind: FeedbackKind.bug,
         serverOrigin: FeedbackServerOrigin.oneClick,
         title: '导出后游戏内未生效',
         description: '修改物品名称并导出 MPQ',
         diagnostics: sampleDiagnostics,
         includeErrorLog: true,
+        texts: FoxyTexts.chinese,
       );
 
       expect(report.formattedTitle, '[Bug] 导出后游戏内未生效');
@@ -85,13 +87,14 @@ void main() {
       expect(withLog, contains('DBC 状态：已导入 28 / 28'));
       expect(withLog, contains('### 错误日志（data/error.log）'));
 
-      const withoutLog = FeedbackReport(
+      final withoutLog = FeedbackReport(
         kind: FeedbackKind.feature,
         serverOrigin: FeedbackServerOrigin.docker,
         title: '[建议] 已带前缀标题',
         description: '   ',
         diagnostics: sampleDiagnostics,
         includeErrorLog: false,
+        texts: FoxyTexts.chinese,
       );
       expect(withoutLog.formattedTitle, '[建议] 已带前缀标题');
       final body = withoutLog.buildMarkdown();
@@ -119,6 +122,7 @@ void main() {
           errorLogLineCount: 40,
         ),
         includeErrorLog: true,
+        texts: FoxyTexts.chinese,
       );
 
       final uri = report.buildGitHubIssueUri(urlLengthLimit: 2000);

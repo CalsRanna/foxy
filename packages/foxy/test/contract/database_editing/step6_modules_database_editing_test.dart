@@ -226,42 +226,74 @@ void main() {
           341,
         );
 
-        expect(ActivityLogPresentation.tableDisplayName('dbc_holidays'), '节日');
-        expect(ActivityLogPresentation.tableDisplayName('game_event'), '世界事件');
         expect(
-          ActivityLogPresentation.tableDisplayName('game_event_creature'),
+          ActivityLogPresentation.tableDisplayName(
+            'dbc_holidays',
+            texts: FoxyTexts.chinese,
+          ),
+          '节日',
+        );
+        expect(
+          ActivityLogPresentation.tableDisplayName(
+            'game_event',
+            texts: FoxyTexts.chinese,
+          ),
+          '世界事件',
+        );
+        expect(
+          ActivityLogPresentation.tableDisplayName(
+            'game_event_creature',
+            texts: FoxyTexts.chinese,
+          ),
           '事件生物',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('game_event_gameobject'),
+          ActivityLogPresentation.tableDisplayName(
+            'game_event_gameobject',
+            texts: FoxyTexts.chinese,
+          ),
           '事件物体',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('game_event_creature_quest'),
+          ActivityLogPresentation.tableDisplayName(
+            'game_event_creature_quest',
+            texts: FoxyTexts.chinese,
+          ),
           '事件生物任务',
         );
         expect(
           ActivityLogPresentation.tableDisplayName(
             'game_event_gameobject_quest',
+            texts: FoxyTexts.chinese,
           ),
           '事件物体任务',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('game_event_npc_vendor'),
+          ActivityLogPresentation.tableDisplayName(
+            'game_event_npc_vendor',
+            texts: FoxyTexts.chinese,
+          ),
           '事件商品',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('game_event_pool'),
+          ActivityLogPresentation.tableDisplayName(
+            'game_event_pool',
+            texts: FoxyTexts.chinese,
+          ),
           '事件刷新池',
         );
         expect(
           ActivityLogPresentation.tableDisplayName(
             'game_event_seasonal_questrelation',
+            texts: FoxyTexts.chinese,
           ),
           '事件季节任务',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('game_event_prerequisite'),
+          ActivityLogPresentation.tableDisplayName(
+            'game_event_prerequisite',
+            texts: FoxyTexts.chinese,
+          ),
           '事件前置依赖',
         );
 

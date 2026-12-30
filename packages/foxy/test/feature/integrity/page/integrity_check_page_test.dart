@@ -349,7 +349,10 @@ void main() {
     await tester.pumpAndSettle();
 
     final lastNode = facade.path.value.last;
-    expect(lastNode.label, RouterMenu.creatureLootTemplate.detailLabel);
+    expect(
+      lastNode.labelFor(FoxyTexts.chinese),
+      RouterMenu.creatureLootTemplate.detailTitle(FoxyTexts.chinese),
+    );
     expect(facade.activeMenu, RouterMenu.integrityCheck);
   });
 
@@ -540,8 +543,8 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '前往修复'));
       await tester.pumpAndSettle();
       expect(
-        facade.path.value.last.label,
-        RouterMenu.creatureLootTemplate.detailLabel,
+        facade.path.value.last.labelFor(FoxyTexts.chinese),
+        RouterMenu.creatureLootTemplate.detailTitle(FoxyTexts.chinese),
       );
       expect(facade.activeMenu, RouterMenu.integrityCheck);
     },
@@ -574,7 +577,7 @@ void main() {
     expect(context, isNotNull);
     expect(context!.table, 'creature_loot_template');
     expect(context.recordName, '掉落物品缺失');
-    expect(context.displayLabel, contains('掉落物品缺失'));
+    expect(context.displayLabelFor(FoxyTexts.chinese), contains('掉落物品缺失'));
     expect(context.summaryFields['异常原因'], contains('4828'));
   });
 

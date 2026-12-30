@@ -460,7 +460,7 @@ void main() {
               field.describeForRow('Requirement', {
                     'Type': type,
                     'Requirement': value,
-                  })['valueLabel']
+                  }, texts: FoxyTexts.chinese)['valueLabel']
                   as String?;
           expect(label(2, 0), '无');
           expect(label(0, 1), '战士');
@@ -487,15 +487,24 @@ void main() {
             expect(targets(table, arg, {effect: type, arg: 38}), isEmpty);
           }
           expect(
-            field.describeForRow(arg, {effect: 4, arg: 2})['valueLabel'],
+            field.describeForRow(arg, {
+              effect: 4,
+              arg: 2,
+            }, texts: FoxyTexts.chinese)['valueLabel'],
             '火焰',
           );
           expect(
-            field.describeForRow(arg, {effect: 5, arg: 38})['valueLabel'],
+            field.describeForRow(arg, {
+              effect: 5,
+              arg: 38,
+            }, texts: FoxyTexts.chinese)['valueLabel'],
             '攻击强度',
           );
           expect(
-            field.describeForRow(arg, {effect: 5, arg: 28})['valueLabel'],
+            field.describeForRow(arg, {
+              effect: 5,
+              arg: 28,
+            }, texts: FoxyTexts.chinese)['valueLabel'],
             isNull,
           );
         }

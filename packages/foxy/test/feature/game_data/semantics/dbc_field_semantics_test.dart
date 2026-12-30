@@ -24,7 +24,7 @@ void main() {
       expect(
         field.describeForRow('${prefix}_asset', {
           '${prefix}_event': 13,
-        })['status'],
+        }, texts: FoxyTexts.chinese)['status'],
         'unknown',
       );
     }
@@ -61,7 +61,7 @@ void main() {
             1 << e.key: e.value,
         },
       );
-      expect(meaning.valueLabel(0), '不限子类');
+      expect(meaning.valueLabel(0, texts: FoxyTexts.chinese), '不限子类');
     }
   });
 
@@ -72,9 +72,14 @@ void main() {
       final left = 'Lt_operandType$i';
       final right = 'Rt_operandType$i';
       final value = fields['Rt_operand$i']!;
-      expect(fields[left]!.valueLabel(4), '蓝色');
+      expect(fields[left]!.valueLabel(4, texts: FoxyTexts.chinese), '蓝色');
       expect(_resolve(fields['Operator$i']!, {left: 1}).values.keys, [2, 3, 5]);
-      expect(_resolve(fields[right]!, {left: 1}).valueLabel(0), '固定数量');
+      expect(
+        _resolve(fields[right]!, {
+          left: 1,
+        }).valueLabel(0, texts: FoxyTexts.chinese),
+        '固定数量',
+      );
       expect(
         _resolve(value, {left: 0, right: 0}).kind,
         ColumnSemanticKind.unused,
@@ -98,10 +103,10 @@ void main() {
     }.entries) {
       final field = fields[e.key]!;
       expect(
-        field.valueLabel('1, 2,9999,bad'),
+        field.valueLabel('1, 2,9999,bad', texts: FoxyTexts.chinese),
         '${FoxyTexts.chinese.resolve(e.value[1]!)}、${FoxyTexts.chinese.resolve(e.value[2]!)}、9999、bad',
       );
-      expect(field.valueLabel('9999,bad'), isNull);
+      expect(field.valueLabel('9999,bad', texts: FoxyTexts.chinese), isNull);
     }
   });
 
@@ -178,7 +183,12 @@ void main() {
         _resolve(lock[index]!, {type: 1}).reference?.table,
         'item_template',
       );
-      expect(_resolve(lock[index]!, {type: 2}).valueLabel(3), '采矿');
+      expect(
+        _resolve(lock[index]!, {
+          type: 2,
+        }).valueLabel(3, texts: FoxyTexts.chinese),
+        '采矿',
+      );
       expect(
         _resolve(lock[index]!, {type: 3}).reference?.table,
         'foxy.dbc_spell',
@@ -192,7 +202,10 @@ void main() {
         ColumnSemanticKind.unused,
       );
       expect(
-        lock[index]!.describeForRow(index, {type: 99, index: 42})['status'],
+        lock[index]!.describeForRow(index, {
+          type: 99,
+          index: 42,
+        }, texts: FoxyTexts.chinese)['status'],
         'unknown',
       );
     }
@@ -240,7 +253,7 @@ void main() {
       final unknown = field.describeForRow('EffectMiscValue$i', {
         ...row,
         'Effect$i': 9999,
-      });
+      }, texts: FoxyTexts.chinese);
       expect(unknown['status'], 'unknown');
       expect(unknown['value'], 42);
     }
@@ -259,7 +272,9 @@ void main() {
       expect(_resolve(field, aura(78)).reference?.table, 'creature_template');
       expect(_resolve(field, aura(30)).reference?.table, 'foxy.dbc_skill_line');
       expect(
-        field.describeForRow('EffectMiscValue$i', {'Effect$i': 6})['status'],
+        field.describeForRow('EffectMiscValue$i', {
+          'Effect$i': 6,
+        }, texts: FoxyTexts.chinese)['status'],
         'needsContext',
       );
     }
@@ -269,7 +284,7 @@ void main() {
     'criteria use Type zero and leave unknown client types uninterpreted',
     () {
       final field = criteria['Asset_ID']!;
-      expect(criteria['Type']!.valueLabel(0), '击杀生物');
+      expect(criteria['Type']!.valueLabel(0, texts: FoxyTexts.chinese), '击杀生物');
       expect(
         AchievementConstants.achievementCriteriaStoredTypes.difference(
           criteria['Type']!.values.keys.toSet(),
@@ -294,7 +309,7 @@ void main() {
       final unknown = field.describeForRow('Asset_ID', {
         'Type': 999,
         'Asset_ID': 88,
-      });
+      }, texts: FoxyTexts.chinese);
       expect(unknown['status'], 'unknown');
       expect(unknown['value'], 88);
     },
@@ -331,7 +346,9 @@ void main() {
       ]);
       expect(_resolve(field, {'ClassID': 2}).values, contains(0));
       expect(
-        field.describeForRow('SubclassID', {'ClassID': 99})['status'],
+        field.describeForRow('SubclassID', {
+          'ClassID': 99,
+        }, texts: FoxyTexts.chinese)['status'],
         'unknown',
       );
     },

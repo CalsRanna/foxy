@@ -258,9 +258,7 @@ class AgentViewModel with FieldControllerMixin {
         contextLabel: contextLabel,
       ),
     );
-    final titleSource = recordContext == null
-        ? text
-        : '${recordContext.displayLabel}：$text';
+    final titleSource = contextLabel == null ? text : '$contextLabel：$text';
     if (firstMessage) unawaited(_nameSession(session, config, titleSource));
 
     var promptForModel = recordContext == null
@@ -426,13 +424,7 @@ class AgentViewModel with FieldControllerMixin {
       FoxyExceptions.describe(error),
     );
     final text = run.texts.resolve(label);
-    // The model's replay context is independent of community translations.
-    final item = <String, Object?>{
-      'role': 'assistant',
-      'content': FoxyTexts.chinese.assistant.agent.foxyRunDiagnostic(
-        FoxyTexts.chinese.resolve(label),
-      ),
-    };
+    final item = AgentSessionStore.diagnosticInputItem(label);
     final session = run.session;
     session.messages.add(
       AgentChatMessage(role: AgentChatRole.error, text: text, label: label),

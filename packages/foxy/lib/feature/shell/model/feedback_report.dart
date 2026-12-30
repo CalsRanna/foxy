@@ -35,7 +35,6 @@ final class FeedbackDiagnostics {
       ? FoxyMsg.metadataFeedbackReportDisconnected
       : FoxyMessage.literal(databaseVersion!);
 
-  String get dbcStatusLabel => dbcStatus(FoxyTexts.chinese);
   bool get hasErrorLog => errorLog.trim().isNotEmpty;
 
   FoxyMessage get localeLabel => localeEnabled
@@ -129,9 +128,9 @@ final class FeedbackReport {
   final FeedbackDiagnostics diagnostics;
   final bool includeErrorLog;
 
-  final FoxyTexts? texts;
+  final FoxyTexts texts;
   const FeedbackReport({
-    this.texts,
+    required this.texts,
     required this.kind,
     required this.serverOrigin,
     required this.title,
@@ -143,10 +142,10 @@ final class FeedbackReport {
     final trimmed = title.trim();
     if (trimmed.isEmpty) return '';
     if (trimmed.startsWith('[')) return trimmed;
-    return '${_texts.resolve(kind.titlePrefix)}$trimmed';
+    return '${texts.resolve(kind.titlePrefix)}$trimmed';
   }
 
-  FoxyTexts get _texts => texts ?? FoxyTexts.chinese;
+  FoxyTexts get _texts => texts;
 
   /// Builds a GitHub new-issue URL with title, label, and body prefilled.
   ///

@@ -349,7 +349,7 @@ void main() {
         (group) => group.sourceTable == 'creature_loot_template',
       );
       expect(lootGroup.records.single.matchedColumns, ['Item']);
-      expect(lootGroup.records.single.matchedLabels, [
+      expect(lootGroup.records.single.matchedLabelsFor(FoxyTexts.chinese), [
         '物品（直接掉落物品（Reference = 0））',
       ]);
       expect(lootGroup.records.single.matchedLabelsFor(FoxyTexts.english), [
@@ -429,7 +429,7 @@ void main() {
       expect(groups['over']!.records, hasLength(50));
       expect(groups['over']!.records.last.displayKey, '#50');
       expect(groups['over']!.hasMore, isTrue);
-      expect(groups['failed']!.errorMessage, isNotEmpty);
+      expect(groups['failed']!.errorFor(FoxyTexts.chinese), isNotEmpty);
       expect(groups['failed']!.totalCount, 0);
       expect(groups['failed']!.records, isEmpty);
       expect(groups['failed']!.hasMore, isFalse);
@@ -591,7 +591,7 @@ void main() {
         final failed = report.groups.singleWhere(
           (group) => group.sourceTable == 'achievement_reward',
         );
-        expect(failed.errorMessage, isNotNull);
+        expect(failed.errorFor(FoxyTexts.chinese), isNotNull);
 
         final succeeded = report.groups.singleWhere(
           (group) => group.sourceTable == 'npc_vendor',

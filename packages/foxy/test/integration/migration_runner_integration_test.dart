@@ -177,12 +177,12 @@ void main() {
       );
       for (final feature in features) {
         expect(
-          feature.name,
+          feature.displayName(FoxyTexts.chinese),
           FoxyTexts.chinese.resolve(feature.menu.title),
           reason: feature.menu.name,
         );
         expect(
-          feature.description,
+          feature.displayDescription(FoxyTexts.chinese),
           FoxyTexts.chinese.resolve(feature.menu.description),
           reason: feature.menu.name,
         );
@@ -239,20 +239,20 @@ void main() {
     );
     final quest = features.first;
     expect(quest.menu, RouterMenu.questTemplate);
-    expect(quest.name, '我的任务');
+    expect(quest.displayName(FoxyTexts.chinese), '我的任务');
     expect(
-      quest.description,
+      quest.displayDescription(FoxyTexts.chinese),
       FoxyTexts.chinese.resolve(RouterMenu.questTemplate.description),
     );
     expect(quest.isPinned, isFalse);
     expect(quest.isFavorite, isTrue);
     final item = features.singleWhere((f) => f.menu == RouterMenu.itemTemplate);
-    expect(item.name, '物品模板');
-    expect(item.description, '自定义说明');
+    expect(item.displayName(FoxyTexts.chinese), '物品模板');
+    expect(item.displayDescription(FoxyTexts.chinese), '自定义说明');
     expect(item.isFavorite, isFalse);
     const menu = RouterMenu.spellGroup;
     final added = features.singleWhere((f) => f.menu == menu);
-    expect(added.name, '法术组叠加规则');
+    expect(added.displayName(FoxyTexts.chinese), '法术组叠加规则');
     expect(added.isPinned, isFalse);
     expect(added.isFavorite, isFalse);
 
@@ -268,9 +268,12 @@ void main() {
     final savedFeature = saved.singleWhere((f) => f.menu == menu);
     expect(savedFeature.isPinned, isTrue);
     expect(savedFeature.isFavorite, isTrue);
-    expect(savedFeature.name, FoxyTexts.chinese.resolve(menu.title));
     expect(
-      savedFeature.description,
+      savedFeature.displayName(FoxyTexts.chinese),
+      FoxyTexts.chinese.resolve(menu.title),
+    );
+    expect(
+      savedFeature.displayDescription(FoxyTexts.chinese),
       FoxyTexts.chinese.resolve(menu.description),
     );
     final row = (await _featureRows()).singleWhere(

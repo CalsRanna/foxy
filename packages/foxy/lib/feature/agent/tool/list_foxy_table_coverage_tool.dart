@@ -148,8 +148,11 @@ final class ListFoxyTableCoverageTool extends AgentTool {
     final menu = module.menu;
     final catalog = menu.catalog;
     final path = [
-      if (!module.isPinned) ...[RouterMenu.more.label, module.name],
-      menu.label,
+      if (!module.isPinned) ...[
+        RouterMenu.more.listTitle(FoxyTexts.chinese),
+        module.displayName(FoxyTexts.chinese),
+      ],
+      menu.listTitle(FoxyTexts.chinese),
     ];
     final tabLabels = {
       for (final tab in catalog.tabs) tab: FoxyTexts.chinese.resolve(tab.label),
@@ -165,7 +168,7 @@ final class ListFoxyTableCoverageTool extends AgentTool {
           _TableCoverageEntry(
             menu: menu.name,
             kind: 'locale',
-            path: [...path, menu.detailLabel, '本地化'],
+            path: [...path, menu.detailTitle(FoxyTexts.chinese), '本地化'],
           ),
         ),
       for (final tab in catalog.tabs) ...[
@@ -178,7 +181,11 @@ final class ListFoxyTableCoverageTool extends AgentTool {
                   ? 'tab_table'
                   : 'tab_form',
               tab: tabLabels[tab]!,
-              path: [...path, menu.detailLabel, tabLabels[tab]!],
+              path: [
+                ...path,
+                menu.detailTitle(FoxyTexts.chinese),
+                tabLabels[tab]!,
+              ],
             ),
           ),
         if (includeLocale && tab.localeTable != null)
@@ -188,7 +195,12 @@ final class ListFoxyTableCoverageTool extends AgentTool {
               menu: menu.name,
               kind: 'locale',
               tab: tabLabels[tab]!,
-              path: [...path, menu.detailLabel, tabLabels[tab]!, '本地化'],
+              path: [
+                ...path,
+                menu.detailTitle(FoxyTexts.chinese),
+                tabLabels[tab]!,
+                '本地化',
+              ],
             ),
           ),
       ],

@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/dialogue/entity/broadcast_text_entity.dar
 import 'package:foxy/feature/game_data/dialogue/entity/broadcast_text_locale_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/broadcast_text_locale_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   group('BroadcastText and CreatureText database editing', () {
@@ -159,19 +160,31 @@ void main() {
       'ActivityLogPresentation resolves Chinese table names for text modules',
       () {
         expect(
-          ActivityLogPresentation.tableDisplayName('broadcast_text'),
+          ActivityLogPresentation.tableDisplayName(
+            'broadcast_text',
+            texts: FoxyTexts.chinese,
+          ),
           '广播文本',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('broadcast_text_locale'),
+          ActivityLogPresentation.tableDisplayName(
+            'broadcast_text_locale',
+            texts: FoxyTexts.chinese,
+          ),
           '广播文本本地化',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('creature_text'),
+          ActivityLogPresentation.tableDisplayName(
+            'creature_text',
+            texts: FoxyTexts.chinese,
+          ),
           '生物台词',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('creature_text_locale'),
+          ActivityLogPresentation.tableDisplayName(
+            'creature_text_locale',
+            texts: FoxyTexts.chinese,
+          ),
           '生物台词本地化',
         );
       },

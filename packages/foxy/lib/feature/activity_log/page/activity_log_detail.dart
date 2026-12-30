@@ -93,9 +93,13 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
                   row: row,
                   showTableLabel:
                       rows.length > 1 ||
-                      ActivityLogPresentation.tableDisplayName(row.table) !=
+                      ActivityLogPresentation.tableDisplayName(
+                            row.table,
+                            texts: context.t,
+                          ) !=
                           ActivityLogPresentation.tableDisplayName(
                             activity.module,
+                            texts: context.t,
                           ),
                   showRowAction:
                       rows.length > 1 ||

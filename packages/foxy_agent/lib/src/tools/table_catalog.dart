@@ -1,4 +1,5 @@
 import 'package:foxy_agent/src/tools/column_semantics.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Metadata for one column of a queryable table.
 final class ColumnInfo {
@@ -32,7 +33,8 @@ final class ColumnInfo {
     if (label.isNotEmpty) 'label': label,
     'type': type,
     if (primaryKey) 'primaryKey': true,
-    if (semantics != null) 'semantics': semantics!.summaryJson(),
+    if (semantics != null)
+      'semantics': semantics!.summaryJson(texts: FoxyTexts.chinese),
   };
 }
 

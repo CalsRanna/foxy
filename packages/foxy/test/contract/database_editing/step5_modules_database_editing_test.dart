@@ -191,23 +191,62 @@ void main() {
         '暴风城',
       );
 
-      expect(ActivityLogPresentation.tableDisplayName('dbc_faction'), '阵营');
       expect(
-        ActivityLogPresentation.tableDisplayName('dbc_faction_template'),
+        ActivityLogPresentation.tableDisplayName(
+          'dbc_faction',
+          texts: FoxyTexts.chinese,
+        ),
+        '阵营',
+      );
+      expect(
+        ActivityLogPresentation.tableDisplayName(
+          'dbc_faction_template',
+          texts: FoxyTexts.chinese,
+        ),
         '阵营模板',
       );
-      expect(ActivityLogPresentation.tableDisplayName('waypoint_data'), '路径点');
-      expect(ActivityLogPresentation.tableDisplayName('pool_template'), '刷新池');
       expect(
-        ActivityLogPresentation.tableDisplayName('pool_creature'),
+        ActivityLogPresentation.tableDisplayName(
+          'waypoint_data',
+          texts: FoxyTexts.chinese,
+        ),
+        '路径点',
+      );
+      expect(
+        ActivityLogPresentation.tableDisplayName(
+          'pool_template',
+          texts: FoxyTexts.chinese,
+        ),
+        '刷新池',
+      );
+      expect(
+        ActivityLogPresentation.tableDisplayName(
+          'pool_creature',
+          texts: FoxyTexts.chinese,
+        ),
         '刷新池生物成员',
       );
       expect(
-        ActivityLogPresentation.tableDisplayName('pool_gameobject'),
+        ActivityLogPresentation.tableDisplayName(
+          'pool_gameobject',
+          texts: FoxyTexts.chinese,
+        ),
         '刷新池物体成员',
       );
-      expect(ActivityLogPresentation.tableDisplayName('pool_pool'), '刷新池子池成员');
-      expect(ActivityLogPresentation.tableDisplayName('pool_quest'), '刷新池任务成员');
+      expect(
+        ActivityLogPresentation.tableDisplayName(
+          'pool_pool',
+          texts: FoxyTexts.chinese,
+        ),
+        '刷新池子池成员',
+      );
+      expect(
+        ActivityLogPresentation.tableDisplayName(
+          'pool_quest',
+          texts: FoxyTexts.chinese,
+        ),
+        '刷新池任务成员',
+      );
 
       expect(FoxyTexts.chinese.resolve(RouterMenu.dbcFaction.title), '阵营');
       expect(

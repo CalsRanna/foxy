@@ -4,6 +4,7 @@ import 'package:foxy/feature/agent/semantics/character_agent_field_semantics.dar
 import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:laconic/laconic.dart';
 
 /// Read-only data access for the built-in agent tools.
@@ -173,7 +174,7 @@ select CAST(CURRENT_TIMESTAMP(6) AS CHAR) as `localTime`,
         name: first.table,
         database: database,
         label:
-            TableDisplayNames.of(qualified) ??
+            TableDisplayNames.of(qualified, texts: FoxyTexts.chinese) ??
             (database.isEmpty && first.table.toLowerCase().endsWith('_dbc')
                 ? 'DBC 服务端覆写表（通常为空）'
                 : ''),

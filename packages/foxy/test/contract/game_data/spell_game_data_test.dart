@@ -83,7 +83,7 @@ void main() {
       questStartStatus: 0x01 | 0x08,
       questEndStatus: 0,
     );
-    expect(area.questStartStatusLabel, '未接取, 进行中');
-    expect(area.questEndStatusLabel, '0');
+    expect(area.questStartStatusText(FoxyTexts.chinese), '未接取, 进行中');
+    expect(area.questEndStatusText(FoxyTexts.chinese), '0');
   });
 }

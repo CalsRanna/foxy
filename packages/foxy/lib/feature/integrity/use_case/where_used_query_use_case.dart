@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:foxy/app/catalog/reference_graph.dart';
-import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -119,7 +118,7 @@ final class WhereUsedQueryUseCase {
         skippedDbcTables.add(
           WhereUsedSkippedDbcTable(
             table: group.sourceTable,
-            label: group.sourceTableLabel,
+            label: group.sourceTableMessage,
           ),
         );
       }
@@ -155,7 +154,7 @@ final class WhereUsedQueryUseCase {
           WhereUsedProgress(
             completedTables: completed,
             totalTables: totalTables,
-            currentTableLabel: group.sourceTableLabel,
+            currentTableLabel: group.sourceTableMessage,
           ),
         );
 
@@ -173,7 +172,7 @@ final class WhereUsedQueryUseCase {
           WhereUsedProgress(
             completedTables: completed,
             totalTables: totalTables,
-            currentTableLabel: group.sourceTableLabel,
+            currentTableLabel: group.sourceTableMessage,
           ),
         );
       }
@@ -198,8 +197,7 @@ final class WhereUsedQueryUseCase {
 
     final hits = [
       for (final result in resultsByIndex)
-        if (result != null &&
-            (result.totalCount > 0 || result.errorMessage != null))
+        if (result != null && (result.totalCount > 0 || result.hasError))
           result,
     ];
 
@@ -324,17 +322,19 @@ final class WhereUsedQueryUseCase {
             groupColumns.add(column);
           }
         }
-        for (final label in record.matchedLabels) {
-          if (seenGroupLabels.add(label)) {
-            groupLabels.add(label);
+        for (final match in record.matchedFields) {
+          final key = match.branch == null
+              ? match.field.key
+              : '${match.field.key}:${match.branch!.key}';
+          if (seenGroupLabels.add(key)) {
+            groupLabels.add(key);
           }
         }
       }
 
       return WhereUsedGroupResult(
         sourceTable: group.sourceTable,
-        sourceTableLabel:
-            TableDisplayNames.of(group.sourceTable) ?? group.sourceTable,
+        sourceTableLabel: group.sourceTableMessage,
         isDbcTable: group.isDbcTable,
         totalCount: total,
         records: List<WhereUsedRecord>.unmodifiable(records),
@@ -347,7 +347,7 @@ final class WhereUsedQueryUseCase {
       if (cancelToken?.isCancelled ?? false) return null;
       return WhereUsedGroupResult(
         sourceTable: group.sourceTable,
-        sourceTableLabel: group.sourceTableLabel,
+        sourceTableLabel: group.sourceTableMessage,
         isDbcTable: group.isDbcTable,
         totalCount: 0,
         records: const [],

@@ -681,7 +681,7 @@ class _TableSelectListHarnessState extends State<_TableSelectListHarness> {
                 ? DbcExportItem(
                     definition: item.definition,
                     recordCount: recordCount,
-                    countError: item.countError,
+                    countFailure: item.countFailureMessage,
                     selected: item.selected,
                   )
                 : item,

@@ -101,14 +101,32 @@ void main() {
     test(
       'ActivityLogPresentation and RouterMenu resolve all step 3 modules',
       () {
-        expect(ActivityLogPresentation.tableDisplayName('disables'), '全局禁用');
-        expect(ActivityLogPresentation.tableDisplayName('game_tele'), '传送点');
         expect(
-          ActivityLogPresentation.tableDisplayName('fishing_loot_template'),
+          ActivityLogPresentation.tableDisplayName(
+            'disables',
+            texts: FoxyTexts.chinese,
+          ),
+          '全局禁用',
+        );
+        expect(
+          ActivityLogPresentation.tableDisplayName(
+            'game_tele',
+            texts: FoxyTexts.chinese,
+          ),
+          '传送点',
+        );
+        expect(
+          ActivityLogPresentation.tableDisplayName(
+            'fishing_loot_template',
+            texts: FoxyTexts.chinese,
+          ),
           '钓鱼掉落',
         );
         expect(
-          ActivityLogPresentation.tableDisplayName('mail_loot_template'),
+          ActivityLogPresentation.tableDisplayName(
+            'mail_loot_template',
+            texts: FoxyTexts.chinese,
+          ),
           '邮件掉落',
         );
         expect(FoxyTexts.chinese.resolve(RouterMenu.disable.title), '全局禁用');

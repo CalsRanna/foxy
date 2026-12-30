@@ -24,22 +24,28 @@ class DbcSyncError {
   final String? tableName;
   final String? fileName;
   final DbcSyncStage stage;
-  final String message;
+  final String? _plainMessage;
   final FoxyMessage? failure;
 
   const DbcSyncError({
     this.tableName,
     this.fileName,
     required this.stage,
-    required this.message,
-  }) : failure = null;
+    required String message,
+  }) : _plainMessage = message,
+       failure = null;
 
-  DbcSyncError.localized({
+  const DbcSyncError.localized({
     this.tableName,
     this.fileName,
     required this.stage,
     required FoxyMessage this.failure,
-  }) : message = FoxyTexts.chinese.resolve(failure);
+  }) : _plainMessage = null;
+
+  String get message => _plainMessage ?? failure!.key;
+
+  String messageFor(FoxyTexts texts) =>
+      failure == null ? _plainMessage! : texts.resolve(failure!);
 
   @override
   String toString() {
@@ -120,18 +126,15 @@ class DbcSyncWarning {
 class DbcTableCheckResult {
   final String tableName;
   final DbcTableState state;
-  final String? _message;
+  final String? message;
   final FoxyMessage? failure;
 
   const DbcTableCheckResult({
     required this.tableName,
     required this.state,
-    this._message,
+    this.message,
     this.failure,
   });
-
-  String? get message =>
-      failure == null ? _message : FoxyTexts.chinese.resolve(failure!);
 }
 
 enum DbcTableState { missing, empty, ready, incompatible, error }

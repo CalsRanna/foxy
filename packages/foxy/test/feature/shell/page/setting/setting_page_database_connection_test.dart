@@ -36,6 +36,7 @@ import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -303,7 +304,7 @@ void main() {
         dispose: (vm) => vm.dispose(),
       );
       final integrity = GetIt.instance.get<IntegrityCheckViewModel>();
-      await integrity.startScan();
+      await integrity.startScan(texts: FoxyTexts.chinese);
       integrity.searchController.init('loot');
       integrity.search();
 

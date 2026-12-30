@@ -419,9 +419,6 @@ enum RouterMenu {
   String get category =>
       primaryTable.startsWith('foxy.dbc_') ? 'dbc' : 'database';
 
-  String get detailLabel => detailTitle(FoxyTexts.chinese);
-  String get label => listTitle(FoxyTexts.chinese);
-
   String get primaryTable => catalog.primaryTable;
 
   /// Returns the route for this menu

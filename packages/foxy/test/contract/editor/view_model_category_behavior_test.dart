@@ -81,7 +81,7 @@ void main() {
     viewModel.searchController.init('  aLP  ');
     viewModel.search();
     viewModel.setCategory('database');
-    expect(viewModel.filteredModules.value, [alpha, beta]);
+    expect(viewModel.filtered(FoxyTexts.chinese), [alpha, beta]);
 
     final pinned = beta.copyWith(isPinned: true);
     state.replaceFeatures([
@@ -89,12 +89,12 @@ void main() {
       pinned,
       FeatureEntity(menu: RouterMenu.questTemplate, name: 'Gamma'),
     ]);
-    expect(viewModel.filteredModules.value, [pinned]);
+    expect(viewModel.filtered(FoxyTexts.chinese), [pinned]);
 
     viewModel.reset();
     expect(viewModel.searchController.collect(), isEmpty);
     expect(viewModel.selectedCategory.value, isNull);
-    expect(viewModel.filteredModules.value, state.allFeatures.value);
+    expect(viewModel.filtered(FoxyTexts.chinese), state.allFeatures.value);
   });
 
   test('StateViewModel updates atomically on success and retains its state on failure', () async {

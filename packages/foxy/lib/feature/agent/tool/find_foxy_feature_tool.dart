@@ -135,16 +135,17 @@ final class FindFoxyFeatureTool extends AgentTool {
       for (final module in modules) ..._moduleEntries(module),
       ...SettingSection.values.map((section) {
         final label = _zh(section.label);
-        return _FeatureEntry(label, [
-          RouterMenu.setting.label,
+        return _FeatureEntry(
           label,
-        ], '在侧栏打开「${RouterMenu.setting.label}」，选择「$label」。');
+          [RouterMenu.setting.listTitle(FoxyTexts.chinese), label],
+          '在侧栏打开「${RouterMenu.setting.listTitle(FoxyTexts.chinese)}」，选择「$label」。',
+        );
       }),
       ...SettingEntry.values.map(_settingEntry),
       ...DirectoryConfigTarget.values.map((target) {
         final title = _zh(target.title);
         return _FeatureEntry(title, [
-          RouterMenu.setting.label,
+          RouterMenu.setting.listTitle(FoxyTexts.chinese),
           _zh(SettingSection.environment.label),
           _zh(DirectoryConfigTarget.groupLabel),
           title,
@@ -156,14 +157,14 @@ final class FindFoxyFeatureTool extends AgentTool {
   }
 
   static _FeatureEntry _dashboardEntry(DashboardFeature feature) {
-    final dashboard = RouterMenu.dashboard.label;
+    final dashboard = RouterMenu.dashboard.listTitle(FoxyTexts.chinese);
     final label = _zh(feature.label);
     final activity = _zh(DashboardFeature.activityLog.label);
     return switch (feature) {
       DashboardFeature.frequentModules => _FeatureEntry(
         label,
         [dashboard, label],
-        '在「$dashboard」的「$label」卡片快速进入已收藏模块；在「${RouterMenu.more.label}」中悬浮卡片点击图标或右键菜单可「钉到侧边栏」或「收藏到首页」。',
+        '在「$dashboard」的「$label」卡片快速进入已收藏模块；在「${RouterMenu.more.listTitle(FoxyTexts.chinese)}」中悬浮卡片点击图标或右键菜单可「钉到侧边栏」或「收藏到首页」。',
         keywords: const ['收藏', '常用模块', '钉到侧边栏', '置顶', '侧栏固定'],
       ),
       DashboardFeature.activityLog => _FeatureEntry(
@@ -210,37 +211,39 @@ final class FindFoxyFeatureTool extends AgentTool {
   static List<_FeatureEntry> _moduleEntries(FeatureEntity module) {
     final menu = module.menu;
     final catalog = menu.catalog;
+    final moduleName = module.displayName(FoxyTexts.chinese);
+    final moreLabel = RouterMenu.more.listTitle(FoxyTexts.chinese);
     final path = [
-      if (!module.isPinned) ...[RouterMenu.more.label, module.name],
-      menu.label,
+      if (!module.isPinned) ...[moreLabel, moduleName],
+      menu.listTitle(FoxyTexts.chinese),
     ];
     final open = module.isPinned
-        ? '在侧栏打开「${module.name}」。'
-        : '在「${RouterMenu.more.label}」搜索并打开「${module.name}」。';
+        ? '在侧栏打开「$moduleName」。'
+        : '在「$moreLabel」搜索并打开「$moduleName」。';
     final lookup = _formatLookup(catalog.filters.map(_zh).toList());
     return [
       _FeatureEntry(
-        module.name,
+        moduleName,
         path,
-        '$open$lookup 打开「${menu.detailLabel}」。在「基本信息」修改字段后点击「保存」。',
-        description: module.description,
+        '$open$lookup 打开「${menu.detailTitle(FoxyTexts.chinese)}」。在「基本信息」修改字段后点击「保存」。',
+        description: module.displayDescription(FoxyTexts.chinese),
         keywords: [
           menu.name,
           menu.route.routeName,
-          menu.detailLabel,
+          menu.detailTitle(FoxyTexts.chinese),
           _stripDatabasePrefix(catalog.primaryTable),
           ...?_moduleKeywords[menu],
         ],
       ),
       if (catalog.localeTable case final localeTable?)
         _FeatureEntry(
-          '${module.name}本地化',
-          [...path, menu.detailLabel, '本地化'],
-          '$open$lookup 打开「${menu.detailLabel}」，点击文本字段旁的本地化按钮编辑并保存。',
+          '$moduleName本地化',
+          [...path, menu.detailTitle(FoxyTexts.chinese), '本地化'],
+          '$open$lookup 打开「${menu.detailTitle(FoxyTexts.chinese)}」，点击文本字段旁的本地化按钮编辑并保存。',
           keywords: [
             _stripDatabasePrefix(localeTable),
             '${_zh(menu.title)}本地化',
-            '${module.name}翻译',
+            '$moduleName翻译',
           ],
         ),
       ...catalog.tabs.expand(
@@ -261,7 +264,7 @@ final class FindFoxyFeatureTool extends AgentTool {
         '设置「DBC 输出目录」「MPQ 输出目录」和「MPQ 文件名」，选中要导出的表，再点击「导出」。',
       SettingEntry.dbcImport =>
         '导入会整表替换与本次导入文件对应的已有 `foxy.dbc_*` 表。'
-            '先在「${RouterMenu.setting.label} → $envLabel → '
+            '先在「${RouterMenu.setting.listTitle(FoxyTexts.chinese)} → $envLabel → '
             '$groupLabel → $serverDirTitle」核对服务端目录。'
             '已配置 DBC 目录时，点击「$actionLabel」会弹出确认弹窗，点击「开始导入」后开始导入。',
       SettingEntry.dbcExport => '在弹窗设置「输出目录」，选中要导出的表，再点击「导出」。',
@@ -364,7 +367,7 @@ final class FindFoxyFeatureTool extends AgentTool {
     return _FeatureEntry(
       title,
       [
-        RouterMenu.setting.label,
+        RouterMenu.setting.listTitle(FoxyTexts.chinese),
         sectionLabel,
         if (entry.title != entry.actionLabel &&
             (entry.section != SettingSection.data ||
@@ -401,7 +404,7 @@ final class FindFoxyFeatureTool extends AgentTool {
         const ['引用查询', '反向引用', 'Where Used', 'Ctrl+U', 'Cmd+U'],
       ),
       FoxyShortcut.askAgent => (
-        '在已保存记录的详情页中，点击顶栏右上角「$label」图标按钮，或$combo，携带当前记录上下文新建「${RouterMenu.agent.label}」空白会话发起提问。',
+        '在已保存记录的详情页中，点击顶栏右上角「$label」图标按钮，或$combo，携带当前记录上下文新建「${RouterMenu.agent.listTitle(FoxyTexts.chinese)}」空白会话发起提问。',
         const ['问博学者', '询问博学者', '记录上下文', 'Ctrl+L', 'Cmd+L'],
       ),
       FoxyShortcut.combinedExport => (
@@ -409,11 +412,11 @@ final class FindFoxyFeatureTool extends AgentTool {
         const ['一键导出快捷键', 'Ctrl+Shift+E', 'Cmd+Shift+E'],
       ),
       FoxyShortcut.openSettings => (
-        '$combo，打开「${RouterMenu.setting.label}」页面。',
+        '$combo，打开「${RouterMenu.setting.listTitle(FoxyTexts.chinese)}」页面。',
         const ['设置快捷键', 'Ctrl+,', 'Cmd+,'],
       ),
       FoxyShortcut.newAgentSession => (
-        '在「${RouterMenu.agent.label}」页面中，$combo，新建一个空白对话会话。',
+        '在「${RouterMenu.agent.listTitle(FoxyTexts.chinese)}」页面中，$combo，新建一个空白对话会话。',
         const ['新建会话', '新对话', 'Ctrl+N', 'Cmd+N'],
       ),
       FoxyShortcut.exitApp => (
@@ -423,18 +426,18 @@ final class FindFoxyFeatureTool extends AgentTool {
     };
     return _FeatureEntry(
       label,
-      [RouterMenu.dashboard.label, guide, label],
+      [RouterMenu.dashboard.listTitle(FoxyTexts.chinese), guide, label],
       steps,
       keywords: [mac, other, ...keywords],
     );
   }
 
   static _FeatureEntry _sidebarEntry(RouterMenu menu) => _FeatureEntry(
-    menu.label,
-    [menu.label],
+    menu.listTitle(FoxyTexts.chinese),
+    [menu.listTitle(FoxyTexts.chinese)],
     menu == RouterMenu.more
-        ? '在侧栏打开「${menu.label}」，使用「搜索模块名称或说明」或按「全部 / 世界库 / DBC」筛选查找功能卡片；悬浮卡片可钉到侧边栏或收藏到首页。'
-        : '在侧栏打开「${menu.label}」。',
+        ? '在侧栏打开「${menu.listTitle(FoxyTexts.chinese)}」，使用「搜索模块名称或说明」或按「全部 / 世界库 / DBC」筛选查找功能卡片；悬浮卡片可钉到侧边栏或收藏到首页。'
+        : '在侧栏打开「${menu.listTitle(FoxyTexts.chinese)}」。',
     keywords: [menu.name, menu.route.routeName],
   );
 
@@ -458,11 +461,11 @@ final class FindFoxyFeatureTool extends AgentTool {
       FoxyFeatureTabKind.table =>
         '$open$lookup 打开「$label」后，点击「新增」添加记录，或双击现有行编辑并点击「更新」。',
       FoxyFeatureTabKind.form =>
-        '$open$lookup 打开「${menu.detailLabel}」后切换至「$label」编辑并保存。',
+        '$open$lookup 打开「${menu.detailTitle(FoxyTexts.chinese)}」后切换至「$label」编辑并保存。',
     };
     final precondition = override?.precondition;
     final steps = precondition == null ? baseSteps : '$baseSteps$precondition';
-    final tabPath = [...path, menu.detailLabel, label];
+    final tabPath = [...path, menu.detailTitle(FoxyTexts.chinese), label];
     final tables = tabTables(menu, tab);
     return [
       _FeatureEntry(
@@ -479,7 +482,7 @@ final class FindFoxyFeatureTool extends AgentTool {
         _FeatureEntry(
           '$name本地化',
           [...tabPath, '本地化'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「$label」，'
+          '$open$lookup 打开「${menu.detailTitle(FoxyTexts.chinese)}」后切换至「$label」，'
               '点击文本字段旁的本地化按钮编辑并保存。',
           keywords: [_stripDatabasePrefix(localeTable), '$name本地化'],
         ),

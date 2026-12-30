@@ -3,6 +3,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/repository/npc_vendor_repository.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_linked_list_view_model.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 
@@ -46,7 +47,7 @@ void main() {
       );
 
       expect(brief.displayCreatureName, '商人');
-      expect(brief.displayName, 'Sword');
+      expect(brief.displayNameFor(FoxyTexts.chinese), 'Sword');
       expect(
         const BriefNpcVendorEntity(creatureName: 'Trader').displayCreatureName,
         'Trader',

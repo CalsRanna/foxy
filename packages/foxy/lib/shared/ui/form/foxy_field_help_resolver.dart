@@ -29,7 +29,15 @@ class FoxyFieldHelpResolver {
     required this.tableLabelOf,
   });
 
-  FoxyTexts get _texts => texts ?? FoxyTexts.chinese;
+  FoxyTexts get _texts {
+    final resolved = texts;
+    if (resolved == null) {
+      throw StateError(
+        'FoxyFieldHelpResolver must be localized with texts before resolving',
+      );
+    }
+    return resolved;
+  }
 
   FoxyFieldHelpResolver localized(FoxyTexts texts) => FoxyFieldHelpResolver(
     semantics: semantics,

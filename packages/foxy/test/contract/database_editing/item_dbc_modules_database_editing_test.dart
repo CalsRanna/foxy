@@ -32,15 +32,24 @@ void main() {
 
     test('ActivityLogPresentation resolves Chinese table names for item DBC modules', () {
       expect(
-        ActivityLogPresentation.tableDisplayName('dbc_item_random_properties'),
+        ActivityLogPresentation.tableDisplayName(
+          'dbc_item_random_properties',
+          texts: FoxyTexts.chinese,
+        ),
         '随机属性',
       );
       expect(
-        ActivityLogPresentation.tableDisplayName('dbc_item_random_suffix'),
+        ActivityLogPresentation.tableDisplayName(
+          'dbc_item_random_suffix',
+          texts: FoxyTexts.chinese,
+        ),
         '随机后缀',
       );
       expect(
-        ActivityLogPresentation.tableDisplayName('dbc_item_display_info'),
+        ActivityLogPresentation.tableDisplayName(
+          'dbc_item_display_info',
+          texts: FoxyTexts.chinese,
+        ),
         '物品外观',
       );
     });

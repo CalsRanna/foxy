@@ -38,9 +38,13 @@ void main() {
         isNotEmpty,
         reason: menu.name,
       );
-      expect(TableDisplayNames.of(menu.primaryTable), title, reason: menu.name);
-      expect(menu.label, '$title列表');
-      expect(menu.detailLabel, '$title详情');
+      expect(
+        TableDisplayNames.of(menu.primaryTable, texts: FoxyTexts.chinese),
+        title,
+        reason: menu.name,
+      );
+      expect(menu.listTitle(FoxyTexts.chinese), '$title列表');
+      expect(menu.detailTitle(FoxyTexts.chinese), '$title详情');
     }
   });
 
@@ -58,13 +62,25 @@ void main() {
         'description': '自定义说明',
         'is_pinned': 1,
       });
-      expect(feature.name, title);
-      expect(feature.description, '自定义说明');
+      expect(feature.displayName(FoxyTexts.chinese), title);
+      expect(feature.displayDescription(FoxyTexts.chinese), '自定义说明');
       expect(feature.isPinned, isTrue);
-      expect(TableDisplayNames.of(menu.primaryTable), title);
+      expect(
+        TableDisplayNames.of(menu.primaryTable, texts: FoxyTexts.chinese),
+        title,
+      );
     }
-    expect(TableDisplayNames.of('spell_group'), '法术分组');
-    expect(TableDisplayNames.of('world.quest_template_locale'), '任务模板本地化');
+    expect(
+      TableDisplayNames.of('spell_group', texts: FoxyTexts.chinese),
+      '法术分组',
+    );
+    expect(
+      TableDisplayNames.of(
+        'world.quest_template_locale',
+        texts: FoxyTexts.chinese,
+      ),
+      '任务模板本地化',
+    );
   });
 
   test(
@@ -79,7 +95,7 @@ void main() {
       addTearDown(viewModel.dispose);
 
       final initialGroups = FeatureDomain.groupFeatures(
-        viewModel.filteredModules.value,
+        viewModel.filtered(FoxyTexts.chinese),
       );
       expect(initialGroups.map((g) => g.domain), [
         FeatureDomain.creature,
@@ -89,14 +105,14 @@ void main() {
 
       viewModel.setCategory('dbc');
       expect(
-        FeatureDomain.groupFeatures(viewModel.filteredModules.value)
+        FeatureDomain.groupFeatures(viewModel.filtered(FoxyTexts.chinese))
             .map((g) => g.domain),
         [FeatureDomain.spell],
       );
 
       viewModel.reset();
       expect(viewModel.selectedCategory.value, isNull);
-      expect(viewModel.filteredModules.value, hasLength(3));
+      expect(viewModel.filtered(FoxyTexts.chinese), hasLength(3));
     },
   );
 

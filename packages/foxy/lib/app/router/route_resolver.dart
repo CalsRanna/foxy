@@ -271,7 +271,7 @@ final class RouteResolver {
           route: SettingRoute(),
           menu: RouterMenu.setting,
           table: 'setting',
-          tableLabel: RouterMenu.setting.label,
+          tableLabel: RouterMenu.setting.listTitle(FoxyTexts.chinese),
           isDetailRoute: false,
         );
       }

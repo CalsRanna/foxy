@@ -208,7 +208,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
               totalTables: '${progress.totalTables}',
               currentTableLabel: progress.currentTableLabel == null
                   ? ''
-                  : ' · ${progress.currentTableLabel!}',
+                  : ' · ${context.t.resolve(progress.currentTableLabel!)}',
             );
       return FoxyDialog.loadingPanel(
         context,
@@ -314,7 +314,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final expanded = _expandedTables.contains(group.sourceTable);
     final showMatchRole =
         group.matchedLabels.length > 1 || group.matchedColumns.length > 1;
-    final countText = group.errorMessage != null
+    final countText = group.hasError
         ? context.t.integrity.whereUsedSheet.queryAnomaly
         : group.hasMore
         ? context.t.integrity.whereUsedSheet.previous(
@@ -322,6 +322,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
             totalCount: '${group.totalCount}',
           )
         : context.t.integrity.whereUsedSheet.rule('${group.totalCount}');
+
+    final sourceTableLabel = context.t.resolve(group.sourceTableLabel);
 
     return FoxyDialog.panel(
       context,
@@ -331,7 +333,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         children: [
           _WhereUsedHoverRow(
             onTap: () => _toggleGroup(group.sourceTable),
-            semanticLabel: group.sourceTableLabel,
+            semanticLabel: sourceTableLabel,
             expanded: expanded,
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -354,7 +356,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                       children: [
                         Flexible(
                           child: Text(
-                            group.sourceTableLabel,
+                            sourceTableLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -373,7 +375,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                       ],
                     ),
                   ),
-                  group.errorMessage != null
+                  group.hasError
                       ? FoxyBadge.tinted(countText, color: colors.destructive)
                       : FoxyBadge.neutral(
                           countText,
@@ -385,7 +387,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           ),
           if (expanded) ...[
             const Divider(height: 1),
-            if (group.errorMessage != null)
+            if (group.hasError)
               Padding(
                 padding: const EdgeInsets.all(FoxyTheme.spacingLg),
                 child: Text(
@@ -571,7 +573,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   ) {
     final labels = skipped
         .take(5)
-        .map((table) => table.label)
+        .map((table) => context.t.resolve(table.label))
         .join(context.t.common.listSeparator);
     final suffix = skipped.length > 5
         ? context.t.integrity.whereUsedSheet.wait
@@ -603,7 +605,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final allExpanded =
         hasMultipleGroups && _expandedTables.length == report.groups.length;
     final failedTableCount = report.groups
-        .where((group) => group.errorMessage != null)
+        .where((group) => group.hasError)
         .length;
     final summary = failedTableCount > 0
         ? context.t.integrity.whereUsedSheet.summaryWithFailures(
@@ -688,7 +690,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           )
           ..addAll(
             report.groups
-                .where((group) => group.errorMessage != null)
+                .where((group) => group.hasError)
                 .map((group) => group.sourceTable),
           );
       });

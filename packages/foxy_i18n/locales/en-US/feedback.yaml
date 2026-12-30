@@ -1,4 +1,5 @@
 appLabel: "Foxy"
+appVersionWithChannel: "{appVersion} ({channel})"
 cancelButton: "Cancel"
 copiedToast: "Report copied"
 copyButton: "Copy report"

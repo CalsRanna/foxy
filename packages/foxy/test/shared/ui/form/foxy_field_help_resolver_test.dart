@@ -17,9 +17,10 @@ import 'package:signals/signals.dart';
 
 void main() {
   group('FoxyFieldHelpResolver', () {
-    const resolver = FoxyFieldHelpResolver(
+    final resolver = FoxyFieldHelpResolver(
       semantics: GameDataFieldSemantics.values,
       tableLabelOf: TableDisplayNames.messageOf,
+      texts: FoxyTexts.chinese,
     );
 
     test('returns null for unannotated columns and unknown tables', () {
@@ -55,7 +56,7 @@ void main() {
     test(
       'formats descriptions across number, text, enum, flags, and reference',
       () {
-        const customResolver = FoxyFieldHelpResolver(
+        final customResolver = FoxyFieldHelpResolver(
           semantics: {
             'sample': {
               'bare': ColumnSemantics.number(label: FoxyMessage.literal('纯数字')),
@@ -89,6 +90,7 @@ void main() {
             },
           },
           tableLabelOf: TableDisplayNames.messageOf,
+          texts: FoxyTexts.chinese,
         );
 
         expect(customResolver.resolve('sample', 'bare'), isNull);

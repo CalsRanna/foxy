@@ -27,8 +27,6 @@ class RouterNode {
   }) : assert(label != null || menu != null || detailMenu != null),
        _label = label;
 
-  String get label => labelFor(FoxyTexts.chinese);
-
   RouterNode copyWith({
     RouterMenu? menu,
     String? label,

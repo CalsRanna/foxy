@@ -56,11 +56,11 @@ void main() {
           ]),
         );
 
-        final result = await ActivitySqlExporter.export([
-          laterDelete,
-          middleUpdate,
-          earlierCreate,
-        ], exportedAt: DateTime.utc(2026, 11, 30, 13, 0));
+        final result = await ActivitySqlExporter.export(
+          [laterDelete, middleUpdate, earlierCreate],
+          options: ActivitySqlExportOptions(texts: FoxyTexts.chinese),
+          exportedAt: DateTime.utc(2026, 11, 30, 13, 0),
+        );
 
         expect(result.statementCount, 4);
         expect(result.sql, contains("VALUES (9001, 'Init', 0)"));
@@ -115,7 +115,8 @@ void main() {
 
       final result = await ActivitySqlExporter.export(
         [dbcLog, worldLog],
-        options: const ActivitySqlExportOptions(
+        options: ActivitySqlExportOptions(
+          texts: FoxyTexts.chinese,
           excludeDbc: true,
           idempotent: false,
         ),
@@ -149,7 +150,9 @@ void main() {
         ]),
       );
 
-      final result = await ActivitySqlExporter.export([log]);
+      final result = await ActivitySqlExporter.export([
+        log,
+      ], options: ActivitySqlExportOptions(texts: FoxyTexts.chinese));
 
       expect(result.statementCount, 0);
       expect(result.skippedCount, 1);

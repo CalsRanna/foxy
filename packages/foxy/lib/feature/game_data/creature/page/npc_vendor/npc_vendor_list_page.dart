@@ -125,7 +125,8 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
                 context,
                 item.itemQuality,
               );
-              if (item.displayName.isEmpty) {
+              final displayName = item.displayNameFor(context.t);
+              if (displayName.isEmpty) {
                 return Text(
                   item.item.toString(),
                   style: TextStyle(color: color),
@@ -133,7 +134,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
               }
               return FoxyIconText(
                 iconPath: item.itemIcon,
-                name: '${item.displayName} (${item.item})',
+                name: '$displayName (${item.item})',
                 nameColor: color,
               );
             },

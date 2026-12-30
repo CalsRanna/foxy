@@ -10,11 +10,10 @@ abstract final class ActivitySqlExporter {
 
   static Future<ActivitySqlExportResult> export(
     Iterable<ActivityLogEntity> logs, {
-    ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
+    required ActivitySqlExportOptions options,
     DateTime? exportedAt,
   }) async {
-    final terms =
-        (options.texts ?? FoxyTexts.chinese).activity.activitySqlExporter;
+    final terms = options.texts.activity.activitySqlExporter;
     final ordered = logs.toList()..sort(_compareChronologically);
     final now = exportedAt ?? DateTime.now();
     final body = StringBuffer();
@@ -227,12 +226,12 @@ abstract final class ActivitySqlExporter {
 final class ActivitySqlExportOptions {
   final bool excludeDbc;
   final bool idempotent;
-  final FoxyTexts? texts;
+  final FoxyTexts texts;
 
   const ActivitySqlExportOptions({
     this.excludeDbc = false,
     this.idempotent = true,
-    this.texts,
+    required this.texts,
   });
 }
 
@@ -258,7 +257,7 @@ class ExportActivitySqlUseCase {
 
   Future<ActivitySqlExportResult> execute(
     Iterable<ActivityLogEntity> logs, {
-    ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
+    required ActivitySqlExportOptions options,
     DateTime? exportedAt,
   }) async {
     final world = Database.instance.config?.database;

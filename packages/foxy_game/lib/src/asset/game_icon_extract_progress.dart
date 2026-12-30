@@ -1,4 +1,4 @@
-import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// Per-file count progress.
 final class GameIconExtractCount extends GameIconExtractProgress {
@@ -34,10 +34,6 @@ final class GameIconExtractResult extends GameIconExtractProgress {
     required this.cancelled,
   }) : issues = errors;
 
-  List<String> get errors => [
-    for (final issue in issues) FoxyTexts.chinese.resolve(issue),
-  ];
-
   bool get success => !cancelled && failed == 0;
 }
 
@@ -46,6 +42,4 @@ final class GameIconExtractStatus extends GameIconExtractProgress {
   final FoxyMessage status;
 
   const GameIconExtractStatus(this.status);
-
-  String get message => FoxyTexts.chinese.resolve(status);
 }

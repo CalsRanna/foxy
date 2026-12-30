@@ -16,8 +16,8 @@ final class WhereUsedGroupResult {
   /// Normalized physical name of the referencing table.
   final String sourceTable;
 
-  /// Human-readable Chinese display name of [sourceTable].
-  final String sourceTableLabel;
+  /// Localized display message for [sourceTable].
+  final FoxyMessage sourceTableLabel;
 
   /// Whether [sourceTable] belongs to the optional `foxy.dbc_*` schema.
   final bool isDbcTable;
@@ -51,7 +51,7 @@ final class WhereUsedGroupResult {
     this.failure,
   });
 
-  String? get errorMessage => errorFor(FoxyTexts.chinese);
+  bool get hasError => failure != null || _errorMessage != null;
 
   bool get hasMore => totalCount > records.length;
 
@@ -63,7 +63,7 @@ final class WhereUsedGroupResult {
 final class WhereUsedProgress {
   final int completedTables;
   final int totalTables;
-  final String? currentTableLabel;
+  final FoxyMessage? currentTableLabel;
 
   const WhereUsedProgress({
     required this.completedTables,
@@ -100,8 +100,6 @@ final class WhereUsedRecord {
     required this.matchedFields,
     this.previewText,
   });
-
-  List<String> get matchedLabels => matchedLabelsFor(FoxyTexts.chinese);
 
   List<String> matchedLabelsFor(FoxyTexts texts) => [
     for (final match in matchedFields)
@@ -146,15 +144,14 @@ final class WhereUsedReport {
   int get totalHitCount =>
       _hitGroups.fold(0, (sum, group) => sum + group.totalCount);
 
-  Iterable<WhereUsedGroupResult> get _hitGroups => groups.where(
-    (group) => group.errorMessage == null && group.totalCount > 0,
-  );
+  Iterable<WhereUsedGroupResult> get _hitGroups =>
+      groups.where((group) => !group.hasError && group.totalCount > 0);
 }
 
 /// Optional `foxy.dbc_*` source table skipped because it has not been imported.
 final class WhereUsedSkippedDbcTable {
   final String table;
-  final String label;
+  final FoxyMessage label;
 
   const WhereUsedSkippedDbcTable({required this.table, required this.label});
 }

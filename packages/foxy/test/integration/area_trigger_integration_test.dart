@@ -17,6 +17,7 @@ import 'package:foxy/feature/game_data/world/view_model/area_trigger_tavern_link
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 import '../feature/integrity/support/in_memory_integrity_issue_store.dart';
@@ -120,15 +121,19 @@ void main() {
       issueStore: store,
       rules: const [IntegrityRuleId.entranceReferenceBroken],
     );
-    final issue = store.issuesFor((await scan.execute()).scanId).single;
+    final issue = store
+        .issuesFor((await scan.execute(texts: FoxyTexts.chinese)).scanId)
+        .single;
     expect(
       resolver.resolveDetail(issue.table, issue.keyValues)?.route,
       AreaTriggerDetailRoute(areaTriggerKey: 71),
     );
     await db.statement('insert into quest_template values(42)');
-    expect((await scan.execute()).totalIssueCount, 0);
+    expect((await scan.execute(texts: FoxyTexts.chinese)).totalIssueCount, 0);
     await triggers.destroyAreaTrigger(71);
-    final orphans = store.issuesFor((await scan.execute()).scanId);
+    final orphans = store.issuesFor(
+      (await scan.execute(texts: FoxyTexts.chinese)).scanId,
+    );
     expect(orphans.map((row) => row.table), [
       'areatrigger_teleport',
       'areatrigger_involvedrelation',

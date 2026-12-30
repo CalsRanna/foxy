@@ -57,6 +57,7 @@ plugins:
       no_disallowed_button: true
       no_disallowed_state_management: true
       no_flex_in_view: true
+      no_hardcoded_chinese_texts: true
       no_inline_banner: true
       no_k_prefixed_static_member: true
       no_letter_spacing: true

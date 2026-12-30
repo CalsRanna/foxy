@@ -2,6 +2,7 @@ import 'package:foxy_agent/src/agent_tool.dart';
 import 'package:foxy_agent/src/tools/column_semantics.dart';
 import 'package:foxy_agent/src/tools/read_only_tool_input.dart';
 import 'package:foxy_agent/src/tools/table_catalog.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Describes catalog references in either direction for one table.
 ///
@@ -120,7 +121,7 @@ final class DescribeReferencesTool extends AgentTool {
       'sourceColumn': column.name,
       'targetTable': target.qualifiedName,
       'targetColumn': targetColumn.name,
-      ...reference.matchDetails(matchMode),
+      ...reference.matchDetails(matchMode, texts: FoxyTexts.chinese),
       if (conditional) 'conditional': true,
       if (conditional && dependsOn.isNotEmpty) 'dependsOn': dependsOn,
     };
