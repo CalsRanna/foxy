@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/button/foxy_button.dart';
-import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/layout/foxy_header.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
@@ -29,22 +28,12 @@ class FoxyListPageLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final labels = FoxyUiLabels.of(context);
     final actions = Row(
       spacing: FoxyTheme.spacingSm,
       children: [
-        FoxyButton(
-          onPressed: onSearch,
-          child: Text(
-            FoxyUiLabels.maybeOf(context)?.search ??
-                FoxyUiDefaults.commonSearch,
-          ),
-        ),
-        FoxyButton.ghost(
-          onPressed: onReset,
-          child: Text(
-            FoxyUiLabels.maybeOf(context)?.reset ?? FoxyUiDefaults.commonReset,
-          ),
-        ),
+        FoxyButton(onPressed: onSearch, child: Text(labels.search)),
+        FoxyButton.ghost(onPressed: onReset, child: Text(labels.reset)),
       ],
     );
     final lastRow = filters.length > 3 ? filters.sublist(3) : filters;

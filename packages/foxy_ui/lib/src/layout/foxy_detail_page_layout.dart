@@ -144,8 +144,7 @@ class _FoxyNewRecordBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     return FoxyBadge.tinted(
-      FoxyUiLabels.maybeOf(context)?.newRecord ??
-          FoxyUiDefaults.commonNewRecord,
+      FoxyUiLabels.of(context).newRecord,
       color: colors.primary,
     );
   }

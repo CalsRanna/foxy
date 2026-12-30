@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -104,6 +103,7 @@ abstract final class FoxyContextMenu {
     bool busy = false,
     List<ShadContextMenuItem> extraItems = const [],
   }) {
+    final labels = FoxyUiLabels.of(context);
     final destructive = FoxyTheme.colorsOf(context).destructive;
     show(
       context: context,
@@ -116,9 +116,7 @@ abstract final class FoxyContextMenu {
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: onEdit,
-          child: Text(
-            FoxyUiLabels.maybeOf(context)?.edit ?? FoxyUiDefaults.commonEdit,
-          ),
+          child: Text(labels.edit),
         ),
         if (onCopy != null)
           ShadContextMenuItem(
@@ -128,9 +126,7 @@ abstract final class FoxyContextMenu {
               size: FoxyTheme.iconSizeMd,
             ),
             onPressed: onCopy,
-            child: Text(
-              FoxyUiLabels.maybeOf(context)?.copy ?? FoxyUiDefaults.commonCopy,
-            ),
+            child: Text(labels.copy),
           ),
         ...extraItems,
         if (onDelete != null)
@@ -142,11 +138,7 @@ abstract final class FoxyContextMenu {
               color: destructive,
             ),
             onPressed: onDelete,
-            child: Text(
-              FoxyUiLabels.maybeOf(context)?.delete ??
-                  FoxyUiDefaults.commonDelete,
-              style: TextStyle(color: destructive),
-            ),
+            child: Text(labels.delete, style: TextStyle(color: destructive)),
           ),
       ],
     );

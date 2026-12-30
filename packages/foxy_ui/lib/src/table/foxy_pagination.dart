@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foxy_ui/src/foxy_ui_defaults.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
@@ -27,21 +26,20 @@ class FoxyPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = FoxyUiLabels.maybeOf(context);
+    final labels = FoxyUiLabels.of(context);
     // Ensure count is at least 1.
     final count = max(1, (total / pageSize).ceil());
     final canGoLeft = page > 1;
     final canGoRight = page < count;
     final left = _FoxyPaginationTile(
       disabled: !canGoLeft,
-      semanticLabel:
-          labels?.previous ?? FoxyUiDefaults.commonPaginationPrevious,
+      semanticLabel: labels.previous,
       onClick: canGoLeft ? () => change(-1, count) : null,
       child: const Icon(HugeIcons.strokeRoundedArrowLeft01),
     );
     final right = _FoxyPaginationTile(
       disabled: !canGoRight,
-      semanticLabel: labels?.next ?? FoxyUiDefaults.commonPaginationNext,
+      semanticLabel: labels.next,
       onClick: canGoRight ? () => change(1, count) : null,
       child: const Icon(HugeIcons.strokeRoundedArrowRight01),
     );
@@ -125,7 +123,7 @@ class FoxyPagination extends StatelessWidget {
       }
       if (lower > 2) {
         final less = _FoxyPaginationTile(
-          semanticLabel: labels?.back ?? FoxyUiDefaults.commonPaginationBack,
+          semanticLabel: labels.back,
           onClick: () => change(-3, count),
           child: const Icon(HugeIcons.strokeRoundedMoreHorizontal),
         );
@@ -133,8 +131,7 @@ class FoxyPagination extends StatelessWidget {
       }
       if (upper < count - 1) {
         final more = _FoxyPaginationTile(
-          semanticLabel:
-              labels?.forward ?? FoxyUiDefaults.commonPaginationForward,
+          semanticLabel: labels.forward,
           onClick: () => change(3, count),
           child: const Icon(HugeIcons.strokeRoundedMoreHorizontal),
         );
@@ -152,11 +149,7 @@ class FoxyPagination extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: FoxyTheme.spacingXs),
               child: Text(
-                labels?.results(total) ??
-                    FoxyUiDefaults.commonResults.replaceAll(
-                      '{count:int}',
-                      total.toString(),
-                    ),
+                labels.results(total),
                 style: TextStyle(
                   color: mutedColor,
                   fontSize: FoxyTheme.fontSizeSmall,
@@ -321,7 +314,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final labels = FoxyUiLabels.maybeOf(context);
+    final labels = FoxyUiLabels.of(context);
     final muted = colors.mutedForeground;
     final foreground = colors.foreground;
     final borderColor = colors.input;
@@ -337,10 +330,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
       mainAxisSize: MainAxisSize.min,
       spacing: FoxyTheme.spacingXs,
       children: [
-        Text(
-          labels?.jump ?? FoxyUiDefaults.commonPaginationJump,
-          style: labelStyle,
-        ),
+        Text(labels.jump, style: labelStyle),
         ListenableBuilder(
           listenable: _focusNode,
           builder: (_, child) => Container(
@@ -378,10 +368,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
             ),
           ),
         ),
-        Text(
-          labels?.page ?? FoxyUiDefaults.commonPaginationPage,
-          style: labelStyle,
-        ),
+        Text(labels.page, style: labelStyle),
       ],
     );
   }

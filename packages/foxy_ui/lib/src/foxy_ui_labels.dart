@@ -1,7 +1,44 @@
 import 'package:flutter/widgets.dart';
 
-/// Supplied by the host so shared widgets do not depend on an app catalog.
+/// Ambient scope supplying localized UI strings to shared `foxy_ui` widgets
+/// without coupling `foxy_ui` to an application i18n catalog.
 class FoxyUiLabels extends InheritedWidget {
+  final FoxyUiStrings data;
+
+  const FoxyUiLabels({super.key, required this.data, required super.child});
+
+  @override
+  bool updateShouldNotify(FoxyUiLabels oldWidget) => data != oldWidget.data;
+
+  static FoxyUiStrings of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FoxyUiLabels>()?.data ??
+      FoxyUiStrings.fallback;
+}
+
+/// Immutable bundle of localized UI strings consumed by `foxy_ui` widgets.
+///
+/// Falls back to [FoxyUiStrings.fallback] (Chinese) when widgets are rendered
+/// outside a host [FoxyUiLabels] scope.
+@immutable
+final class FoxyUiStrings {
+  static const fallback = FoxyUiStrings(
+    back: '向前跳页',
+    copy: '复制',
+    create: '新增',
+    delete: '删除',
+    edit: '编辑',
+    forward: '向后跳页',
+    jump: '跳至',
+    newRecord: '新建',
+    next: '下一页',
+    noData: '暂无数据',
+    page: '页',
+    previous: '上一页',
+    reset: '重置',
+    results: _defaultResults,
+    search: '查询',
+  );
+
   final String back;
   final String copy;
   final String create;
@@ -18,9 +55,7 @@ class FoxyUiLabels extends InheritedWidget {
   final String Function(int) results;
   final String search;
 
-  const FoxyUiLabels({
-    super.key,
-    required super.child,
+  const FoxyUiStrings({
     required this.back,
     required this.copy,
     required this.create,
@@ -39,23 +74,44 @@ class FoxyUiLabels extends InheritedWidget {
   });
 
   @override
-  bool updateShouldNotify(FoxyUiLabels oldWidget) =>
-      back != oldWidget.back ||
-      copy != oldWidget.copy ||
-      create != oldWidget.create ||
-      delete != oldWidget.delete ||
-      edit != oldWidget.edit ||
-      forward != oldWidget.forward ||
-      jump != oldWidget.jump ||
-      newRecord != oldWidget.newRecord ||
-      next != oldWidget.next ||
-      noData != oldWidget.noData ||
-      page != oldWidget.page ||
-      previous != oldWidget.previous ||
-      reset != oldWidget.reset ||
-      results != oldWidget.results ||
-      search != oldWidget.search;
+  int get hashCode => Object.hash(
+    back,
+    copy,
+    create,
+    delete,
+    edit,
+    forward,
+    jump,
+    newRecord,
+    next,
+    noData,
+    page,
+    previous,
+    reset,
+    results,
+    search,
+  );
 
-  static FoxyUiLabels? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<FoxyUiLabels>();
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is FoxyUiStrings &&
+        back == other.back &&
+        copy == other.copy &&
+        create == other.create &&
+        delete == other.delete &&
+        edit == other.edit &&
+        forward == other.forward &&
+        jump == other.jump &&
+        newRecord == other.newRecord &&
+        next == other.next &&
+        noData == other.noData &&
+        page == other.page &&
+        previous == other.previous &&
+        reset == other.reset &&
+        results == other.results &&
+        search == other.search;
+  }
+
+  static String _defaultResults(int count) => '共 $count 条';
 }

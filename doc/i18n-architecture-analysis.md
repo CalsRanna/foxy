@@ -39,7 +39,7 @@ flowchart TB
   subgraph Consumers["4. 各层消费方式"]
     PURE["纯 Dart 底层包<br/>foxy_annotation / foxy_game / foxy_core / foxy_agent<br/>及 Isolate Worker"]
     APP["主应用 foxy<br/>FoxyLanguageMode -> FoxyApp -> FoxyTextScope<br/>context.t / context.t.resolve(...)"]
-    UI["foxy_ui (零 i18n 依赖)<br/>FoxyUiLabels (由宿主注入)<br/>FoxyUiDefaults (独立运行兜底)"]
+    UI["foxy_ui (零 i18n 依赖)<br/>FoxyUiLabels / FoxyUiStrings<br/>内置中文 fallback"]
   end
 
   ZH --> LS
@@ -104,7 +104,7 @@ flowchart TB
 
 ### 2.5 Flutter 联动与 `foxy_ui` 依赖反转
 - [FoxyLanguageMode](../packages/foxy/lib/shared/state/foxy_language_mode.dart)（`system` / `zh` / `en`）持久化于 `config.yaml` 与 `FoxyStateViewModel.interfaceLanguage`，由 [FoxyApp](../packages/foxy/lib/app/foxy_app.dart) 同步驱动 `ShadApp.router(locale: ...)` 与 [FoxyTextScope](../packages/foxy/lib/shared/ui/foxy_text_scope.dart)，实现单帧热切换。
-- `foxy_ui` 零 `foxy_i18n` 依赖：由 `FoxyTextScope` 注入 [FoxyUiLabels](../packages/foxy_ui/lib/src/foxy_ui_labels.dart)，脱离主应用时退化为手写的 [FoxyUiDefaults](../packages/foxy_ui/lib/src/foxy_ui_defaults.dart)。
+- `foxy_ui` 零 `foxy_i18n` 依赖：由 `FoxyTextScope` 缓存并注入 [FoxyUiLabels](../packages/foxy_ui/lib/src/foxy_ui_labels.dart)（`FoxyUiStrings`），脱离主应用时 `FoxyUiLabels.of(context)` 自动退化为内置 `FoxyUiStrings.fallback`。
 - 界面语言（`foxy_i18n`）与游戏数据库/DBC 多语言（`DbcLocale` / `FoxyLocalePicker`）完全正交隔离。
 
 ### 2.6 Lint 与测试立体防线
@@ -152,11 +152,11 @@ flowchart TB
   - 公开不可变的 `FoxyCatalogTable`，同时支持「内置预编译数组」和「外部社区语言包 Overlay（按 `FoxyMessageId.path` 加载并回退到 `en-US` 对应槽位）」，加载完成后仍保持 O(1) 查表；
   - 将复数判定抽象为 `typedef PluralCategoryResolver = String Function(int count)` 随 locale 注入，编译器按目标语言放行对应 CLDR 复数分支。
 
-### 4.5 收敛 `foxy_ui` 注入样板并缓存语言单例
-- **痛点**：`foxy_ui` 每新增一个公共组件文案，需要同步改动 4 个文件（[foxy_ui_defaults.dart](../packages/foxy_ui/lib/src/foxy_ui_defaults.dart)、[foxy_ui_labels.dart](../packages/foxy_ui/lib/src/foxy_ui_labels.dart)、[foxy_text_scope.dart](../packages/foxy/lib/shared/ui/foxy_text_scope.dart)、`common.yaml`）；且 `FoxyTextScope` 每次重建都会重新实例化 15 字段的 `FoxyUiLabels` 并创建 `texts.common.results` 方法 tear-off，`updateShouldNotify` 需逐字段比对。
-- **改进设计**：
-  - 将 15 个字段合并为不可变数据类 `FoxyUiStrings`（自带 `const FoxyUiStrings.zhDefaults()` 直接替代 `FoxyUiDefaults`），`FoxyUiLabels` 仅持有一个 `final FoxyUiStrings data;` 字段；
-  - 在应用层按 `FoxyTexts` 预缓存对应的 `FoxyUiStrings` 单例，`updateShouldNotify` 简化为单次比较，避免多余分配与子树重建。
+### 4.5 收敛 `foxy_ui` 注入样板并缓存语言单例（已落地）
+- **原痛点**：`foxy_ui` 每新增一个公共组件文案需同步改动 4 个文件；调用侧存在 15 处 `maybeOf(context)?.xxx ?? FoxyUiDefaults.xxx` 样板（含 `FoxyPagination` 手写 `.replaceAll`）；更关键的是 `FoxyTextScope` 每次传入 `results: texts.common.results`（`extension type` 方法 tear-off 每次生成新闭包），导致 `FoxyUiLabels.updateShouldNotify` 在同语言重建时恒返回 `true` 误刷子树。
+- **已落地改进**：
+  - 将 15 个字段合并为不可变数据类 `FoxyUiStrings`（内置 `static const fallback` 直接替代 `FoxyUiDefaults`），`FoxyUiLabels` 仅持单一 `data` 字段并提供 `FoxyUiLabels.of(context)` 统一取值；
+  - `FoxyTextScope` 通过 `Expando<FoxyUiStrings>` 按 `FoxyTexts` 实例弱缓存 `FoxyUiStrings`，彻底修复同语言重建时 `FoxyUiLabels.updateShouldNotify` 误触发问题并补齐回归测试。
 
 ---
 
@@ -166,7 +166,7 @@ flowchart TB
 
 1. **近期高性价比（随时可做，风险低、体感收益直接）**
    - **4.1 分层常量命名空间**（已完成）：拆分 `FoxyConstMessages` 为 40 个 `Foxy*Messages` 常量类，改善日常编码与阅读体验。
-   - **4.5 收敛 `FoxyUiLabels` / `FoxyUiDefaults`**：消除多处样板并缓存实例。
+   - **4.5 收敛 `FoxyUiLabels` / `FoxyUiDefaults`**（已完成）：合并为 `FoxyUiStrings` + `FoxyUiLabels.of(context)`，并在 `FoxyTextScope` 中按 `FoxyTexts` 缓存实例修复误重建缺陷。
    - **4.3 死词条静态检查**：接入检查脚本，防止 8,700+ 词条持续腐化。
 2. **远期按需触发（出现真实业务诉求时再开启）**
    - **4.4 可插拔社区语言包与 CLDR 复数**：待计划支持第三语种或社区翻译包时再实施（当前 `FoxyMessage.key` 已预留兼容锚点）。

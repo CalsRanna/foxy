@@ -6,7 +6,6 @@ export 'package:foxy_ui/src/form/foxy_form_help_scope.dart';
 export 'package:foxy_ui/src/form/foxy_form_item.dart';
 export 'package:foxy_ui/src/form/foxy_form_row.dart';
 export 'package:foxy_ui/src/form/foxy_form_section.dart';
-export 'package:foxy_ui/src/foxy_ui_defaults.dart';
 export 'package:foxy_ui/src/foxy_ui_labels.dart';
 export 'package:foxy_ui/src/game_asset/foxy_blp_icon_provider.dart';
 export 'package:foxy_ui/src/game_asset/foxy_game_asset_icon.dart';
