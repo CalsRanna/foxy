@@ -13,7 +13,7 @@ part 'gossip_menu_option_entity.g.dart';
 class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataGossipMenuOptionMenuId,
+    FoxyConstMessages.metadataGossipMenuOptionMenuId,
     dependsOn: ['menuId'],
     branches: GossipMenuOptionFieldSemantics.menuId,
   )
@@ -26,7 +26,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataGossipMenuOptionOptionIcon,
+    FoxyConstMessages.metadataGossipMenuOptionOptionIcon,
     values: GossipMenuOptionConstants.gossipOptionIcons,
   )
   @FoxyFullField('OptionIcon')
@@ -34,14 +34,15 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyMsg.metadataGossipMenuOptionOptionText,
-    description: FoxyMsg.metadataGossipMenuOptionOptionTextDescription,
+    FoxyConstMessages.metadataGossipMenuOptionOptionText,
+    description:
+        FoxyConstMessages.metadataGossipMenuOptionOptionTextDescription,
   )
   @FoxyFullField('OptionText')
   final String optionText;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataGossipMenuOptionOptionBroadcastTextId,
+    FoxyConstMessages.metadataGossipMenuOptionOptionBroadcastTextId,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -50,7 +51,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreaturePickerType,
+    FoxyConstMessages.metadataCreaturePickerType,
     values: GossipMenuOptionConstants.gossipOptionTypes,
   )
   @FoxyFullField('OptionType')
@@ -58,36 +59,36 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataGossipMenuOptionOptionNpcFlag,
+    FoxyConstMessages.metadataGossipMenuOptionOptionNpcFlag,
     flags: CreatureFlags.npcFlagOptions,
   )
   @FoxyFullField('OptionNpcFlag')
   final int optionNpcFlag;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataGossipMenuOptionBoxCoded,
+    FoxyConstMessages.metadataGossipMenuOptionBoxCoded,
     values: GossipMenuOptionConstants.gossipBooleanOptions,
-    description: FoxyMsg.metadataGossipMenuOptionBoxCodedDescription,
+    description: FoxyConstMessages.metadataGossipMenuOptionBoxCodedDescription,
   )
   @FoxyFullField('BoxCoded')
   final int boxCoded;
 
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataGossipMenuOptionBoxMoney,
-    description: FoxyMsg.metadataGossipMenuOptionBoxMoneyDescription,
+    FoxyConstMessages.metadataGossipMenuOptionBoxMoney,
+    description: FoxyConstMessages.metadataGossipMenuOptionBoxMoneyDescription,
   )
   @FoxyFullField('BoxMoney')
   final int boxMoney;
 
   @FoxyFieldMeaning.text(
-    FoxyMsg.metadataGossipMenuOptionBoxText,
-    description: FoxyMsg.metadataGossipMenuOptionBoxTextDescription,
+    FoxyConstMessages.metadataGossipMenuOptionBoxText,
+    description: FoxyConstMessages.metadataGossipMenuOptionBoxTextDescription,
   )
   @FoxyFullField('BoxText')
   final String boxText;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataGossipMenuOptionBoxBroadcastTextId,
+    FoxyConstMessages.metadataGossipMenuOptionBoxBroadcastTextId,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -96,7 +97,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataGossipMenuOptionActionMenuId,
+    FoxyConstMessages.metadataGossipMenuOptionActionMenuId,
     dependsOn: ['optionType', 'actionMenuId'],
     branches: GossipMenuOptionFieldSemantics.actionMenuId,
   )
@@ -104,7 +105,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int actionMenuId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataGossipMenuOptionActionPoiId,
+    FoxyConstMessages.metadataGossipMenuOptionActionPoiId,
     table: 'points_of_interest',
     column: 'ID',
   )

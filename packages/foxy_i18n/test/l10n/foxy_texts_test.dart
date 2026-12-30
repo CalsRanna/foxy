@@ -9,7 +9,7 @@ void main() {
   test('official catalogs share the same typed API', () {
     final en = FoxyTexts.english;
     final zh = FoxyTexts.chinese;
-    expect(identical(FoxyTerms.msg, FoxyTexts.msg), isTrue);
+    expect(identical(FoxyMessageAccessors.msg, FoxyTexts.msg), isTrue);
     final String label = en.modules.itemTemplate.fields.name;
     final FoxyMessage pending = msg.modules.itemTemplate.fields.name;
     expect(label, 'Name');
@@ -20,8 +20,8 @@ void main() {
   });
 
   test('FoxyMessage supports const constants, value equality, and fields', () {
-    const constantSave = FoxyMsg.commonSave;
-    const constantField = FoxyMsg.modulesItemTemplateFieldsName;
+    const constantSave = FoxyConstMessages.commonSave;
+    const constantField = FoxyConstMessages.modulesItemTemplateFieldsName;
     final runtimeSave = msg.common.save;
     final runtimeField = msg.modules.itemTemplate.fields.name;
 
@@ -44,26 +44,29 @@ void main() {
     () {
       final texts = FoxyTexts.english;
       expect(
-        texts.resolve(FoxyMsg.filtersGemPropertyEnchantId),
+        texts.resolve(FoxyConstMessages.filtersGemPropertyEnchantId),
         'Enchantment name (Enchant_ID)',
       );
       expect(
-        texts.resolve(FoxyMsg.filtersGlyphPropertySpellid),
+        texts.resolve(FoxyConstMessages.filtersGlyphPropertySpellid),
         'Spell name (SpellID)',
       );
       expect(
-        texts.resolve(FoxyMsg.filtersTalentSpellRank),
+        texts.resolve(FoxyConstMessages.filtersTalentSpellRank),
         'Spell ID or name (SpellRank0..8)',
       );
       expect(
-        texts.resolve(FoxyMsg.filtersDbcFactionTemplateNameLangZhCN),
+        texts.resolve(FoxyConstMessages.filtersDbcFactionTemplateNameLangZhCN),
         'Faction name (Name_lang_zhCN)',
       );
       expect(
-        texts.resolve(FoxyMsg.filtersSmartScriptEntryorguid),
+        texts.resolve(FoxyConstMessages.filtersSmartScriptEntryorguid),
         'Entry or GUID (entryorguid)',
       );
-      expect(texts.resolve(FoxyMsg.metadataCreatureQuestEnderQuest), 'Quest');
+      expect(
+        texts.resolve(FoxyConstMessages.metadataCreatureQuestEnderQuest),
+        'Quest',
+      );
       expect(texts.modules.condition.firstTarget, 'Target 0');
       expect(texts.tabs.fetchingNpc, 'Quest givers');
       expect(texts.tabs.deliveryNpc, 'Quest turn-ins');
@@ -77,8 +80,14 @@ void main() {
     );
     expect(FoxyTexts.chinese.resolve(message), contains('/games/{folders}'));
     expect(FoxyTexts.english.resolve(message), contains('/games/{folders}'));
-    expect(FoxyTexts.chinese.resolve(FoxyMsg.assetsExtracting), isNotEmpty);
-    expect(FoxyTexts.english.resolve(FoxyMsg.assetsExtracting), isNotEmpty);
+    expect(
+      FoxyTexts.chinese.resolve(FoxyConstMessages.assetsExtracting),
+      isNotEmpty,
+    );
+    expect(
+      FoxyTexts.english.resolve(FoxyConstMessages.assetsExtracting),
+      isNotEmpty,
+    );
   });
 
   test('nested messages resolve cleanly and user text is never reparsed', () {
@@ -103,7 +112,7 @@ void main() {
       output.msg,
       contains(
         'static const modulesDemoFieldsName = FoxyMessage.of('
-        'FoxyTextId.modulesDemoFieldsName);',
+        'FoxyMessageId.modulesDemoFieldsName);',
       ),
     );
   });
@@ -132,7 +141,7 @@ void main() {
       expect(
         output.msg,
         contains(
-          'static const commonSave = FoxyMessage.of(FoxyTextId.commonSave);',
+          'static const commonSave = FoxyMessage.of(FoxyMessageId.commonSave);',
         ),
       );
 

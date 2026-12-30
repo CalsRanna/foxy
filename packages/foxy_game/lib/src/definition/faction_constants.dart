@@ -8,14 +8,20 @@ import 'package:foxy_i18n/message.dart';
 abstract final class FactionConstants {
   /// Bitmask flags for `Faction.dbc` (`ReputationFlags0..3`).
   static const reputationFlags = <FlagItem>[
-    FlagItem(0x01, FoxyMsg.gameFactionOptionsReputationFlagsValue1),
-    FlagItem(0x02, FoxyMsg.gameFactionOptionsReputationFlagsValue2),
-    FlagItem(0x04, FoxyMsg.gameFactionOptionsAchievementFlagOptionsValue2),
-    FlagItem(0x08, FoxyMsg.gameFactionOptionsReputationFlagsValue8),
-    FlagItem(0x10, FoxyMsg.gameFactionOptionsReputationFlagsValue16),
-    FlagItem(0x20, FoxyMsg.gameFactionOptionsReputationFlagsValue32),
-    FlagItem(0x40, FoxyMsg.gameFactionOptionsReputationFlagsValue64),
-    FlagItem(0x80, FoxyMsg.gameFactionOptionsNpcFlagOptionsValue16777216),
+    FlagItem(0x01, FoxyConstMessages.gameFactionOptionsReputationFlagsValue1),
+    FlagItem(0x02, FoxyConstMessages.gameFactionOptionsReputationFlagsValue2),
+    FlagItem(
+      0x04,
+      FoxyConstMessages.gameFactionOptionsAchievementFlagOptionsValue2,
+    ),
+    FlagItem(0x08, FoxyConstMessages.gameFactionOptionsReputationFlagsValue8),
+    FlagItem(0x10, FoxyConstMessages.gameFactionOptionsReputationFlagsValue16),
+    FlagItem(0x20, FoxyConstMessages.gameFactionOptionsReputationFlagsValue32),
+    FlagItem(0x40, FoxyConstMessages.gameFactionOptionsReputationFlagsValue64),
+    FlagItem(
+      0x80,
+      FoxyConstMessages.gameFactionOptionsNpcFlagOptionsValue16777216,
+    ),
   ];
 
   /// Group bitmask for `FactionTemplate.dbc` (`FactionGroup`, `FriendGroup`,
@@ -23,28 +29,76 @@ abstract final class FactionConstants {
   static const factionMasks = <FlagItem>[
     FlagItem(
       0x01,
-      FoxyMsg.gameFactionOptionsConditionObjectTypeMaskFlagsValue16,
+      FoxyConstMessages.gameFactionOptionsConditionObjectTypeMaskFlagsValue16,
     ),
-    FlagItem(0x02, FoxyMsg.gameFactionOptionsAchievementFactionOptionsValue1),
-    FlagItem(0x04, FoxyMsg.gameFactionOptionsAchievementFactionOptionsValue0),
-    FlagItem(0x08, FoxyMsg.gameFactionOptionsFactionMasksValue8),
+    FlagItem(
+      0x02,
+      FoxyConstMessages.gameFactionOptionsAchievementFactionOptionsValue1,
+    ),
+    FlagItem(
+      0x04,
+      FoxyConstMessages.gameFactionOptionsAchievementFactionOptionsValue0,
+    ),
+    FlagItem(0x08, FoxyConstMessages.gameFactionOptionsFactionMasksValue8),
   ];
 
   /// Behavior flags for `FactionTemplate.dbc` (`Flags`).
   static const factionTemplateFlags = <FlagItem>[
-    FlagItem(0x0001, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue1),
-    FlagItem(0x0002, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue2),
-    FlagItem(0x0004, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue4),
-    FlagItem(0x0008, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue8),
-    FlagItem(0x0010, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue16),
-    FlagItem(0x0020, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue32),
-    FlagItem(0x0040, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue64),
-    FlagItem(0x0080, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue128),
-    FlagItem(0x0100, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue256),
-    FlagItem(0x0200, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue512),
-    FlagItem(0x0400, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue1024),
-    FlagItem(0x0800, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue2048),
-    FlagItem(0x1000, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue4096),
-    FlagItem(0x2000, FoxyMsg.gameFactionOptionsFactionTemplateFlagsValue8192),
+    FlagItem(
+      0x0001,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue1,
+    ),
+    FlagItem(
+      0x0002,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue2,
+    ),
+    FlagItem(
+      0x0004,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue4,
+    ),
+    FlagItem(
+      0x0008,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue8,
+    ),
+    FlagItem(
+      0x0010,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue16,
+    ),
+    FlagItem(
+      0x0020,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue32,
+    ),
+    FlagItem(
+      0x0040,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue64,
+    ),
+    FlagItem(
+      0x0080,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue128,
+    ),
+    FlagItem(
+      0x0100,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue256,
+    ),
+    FlagItem(
+      0x0200,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue512,
+    ),
+    FlagItem(
+      0x0400,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue1024,
+    ),
+    FlagItem(
+      0x0800,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue2048,
+    ),
+    FlagItem(
+      0x1000,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue4096,
+    ),
+    FlagItem(
+      0x2000,
+      FoxyConstMessages.gameFactionOptionsFactionTemplateFlagsValue8192,
+    ),
   ];
 }

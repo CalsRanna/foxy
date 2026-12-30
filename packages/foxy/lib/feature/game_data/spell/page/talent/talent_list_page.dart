@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.talent,
   entity: TalentEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    spell: FoxyMsg.filtersTalentSpellRank,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    spell: FoxyConstMessages.filtersTalentSpellRank,
   ),
 );
 

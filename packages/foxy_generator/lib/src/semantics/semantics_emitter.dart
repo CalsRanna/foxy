@@ -60,7 +60,7 @@ final class SemanticsEmitter {
   }
 
   String _emitMessage(MessageRef ref) => ref.idName != null
-      ? 'FoxyMessage.of(FoxyTextId.${ref.idName})'
+      ? 'FoxyMessage.of(FoxyMessageId.${ref.idName})'
       : 'FoxyMessage.literal(${dartStringLiteral(ref.literal!)})';
 
   String _values(Map<int, MessageRef> values) =>

@@ -11,7 +11,7 @@ part 'player_create_info_skill_entity.g.dart';
 class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataSkillLineAbilityRaceMask,
+    FoxyConstMessages.metadataSkillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('raceMask', key: true)
@@ -19,7 +19,7 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataSkillLineAbilityClassMask,
+    FoxyConstMessages.metadataSkillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('classMask', key: true)
@@ -27,7 +27,7 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataPlayerCreateInfoSkillSkill,
+    FoxyConstMessages.metadataPlayerCreateInfoSkillSkill,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )

@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.dbcFaction,
   entity: DbcFactionEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    name: FoxyMsg.filtersItemSetNameLangZhCN,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    name: FoxyConstMessages.filtersItemSetNameLangZhCN,
   ),
 );
 

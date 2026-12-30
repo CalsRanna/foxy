@@ -18,8 +18,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.playerCreateInfo,
   entity: PlayerCreateInfoEntity,
   filters: (
-    race: FoxyMsg.filtersPlayerCreateInfoRace,
-    class_: FoxyMsg.filtersPlayerCreateInfoLabelClass,
+    race: FoxyConstMessages.filtersPlayerCreateInfoRace,
+    class_: FoxyConstMessages.filtersPlayerCreateInfoLabelClass,
   ),
 );
 

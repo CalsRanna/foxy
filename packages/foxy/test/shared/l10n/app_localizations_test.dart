@@ -55,10 +55,10 @@ void main() {
       expect(custom.displayName(t), '设置');
       expect(custom.displayDescription(t), '物品模板');
       expect(
-        FoxyTexts.chinese.resolve(FoxyMsg.filtersPageTextText),
+        FoxyTexts.chinese.resolve(FoxyConstMessages.filtersPageTextText),
         '文本（Text）',
       );
-      expect(t.resolve(FoxyMsg.filtersPageTextText), 'Text');
+      expect(t.resolve(FoxyConstMessages.filtersPageTextText), 'Text');
     },
   );
   test('static option labels and refresh failures resolve at display time', () {

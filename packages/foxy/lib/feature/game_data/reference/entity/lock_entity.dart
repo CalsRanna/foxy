@@ -14,56 +14,56 @@ class LockEntity with _LockEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType0,
+    FoxyConstMessages.metadataLockType0,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type0')
   final int type0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType1,
+    FoxyConstMessages.metadataLockType1,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type1')
   final int type1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType2,
+    FoxyConstMessages.metadataLockType2,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type2')
   final int type2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType3,
+    FoxyConstMessages.metadataLockType3,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type3')
   final int type3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType4,
+    FoxyConstMessages.metadataLockType4,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type4')
   final int type4;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType5,
+    FoxyConstMessages.metadataLockType5,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type5')
   final int type5;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType6,
+    FoxyConstMessages.metadataLockType6,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type6')
   final int type6;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataLockType7,
+    FoxyConstMessages.metadataLockType7,
     values: LockConstants.keyTypes,
   )
   @FoxyFullField('Type7')
@@ -71,7 +71,7 @@ class LockEntity with _LockEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex0,
+    FoxyConstMessages.metadataLockIndex0,
     dependsOn: ['type0'],
     branches: LockFieldSemantics.index,
   )
@@ -79,7 +79,7 @@ class LockEntity with _LockEntityMixin {
   final int index0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex1,
+    FoxyConstMessages.metadataLockIndex1,
     dependsOn: ['type1'],
     branches: LockFieldSemantics.index,
   )
@@ -87,7 +87,7 @@ class LockEntity with _LockEntityMixin {
   final int index1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex2,
+    FoxyConstMessages.metadataLockIndex2,
     dependsOn: ['type2'],
     branches: LockFieldSemantics.index,
   )
@@ -95,7 +95,7 @@ class LockEntity with _LockEntityMixin {
   final int index2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex3,
+    FoxyConstMessages.metadataLockIndex3,
     dependsOn: ['type3'],
     branches: LockFieldSemantics.index,
   )
@@ -103,7 +103,7 @@ class LockEntity with _LockEntityMixin {
   final int index3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex4,
+    FoxyConstMessages.metadataLockIndex4,
     dependsOn: ['type4'],
     branches: LockFieldSemantics.index,
   )
@@ -111,7 +111,7 @@ class LockEntity with _LockEntityMixin {
   final int index4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex5,
+    FoxyConstMessages.metadataLockIndex5,
     dependsOn: ['type5'],
     branches: LockFieldSemantics.index,
   )
@@ -119,7 +119,7 @@ class LockEntity with _LockEntityMixin {
   final int index5;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex6,
+    FoxyConstMessages.metadataLockIndex6,
     dependsOn: ['type6'],
     branches: LockFieldSemantics.index,
   )
@@ -127,7 +127,7 @@ class LockEntity with _LockEntityMixin {
   final int index6;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockIndex7,
+    FoxyConstMessages.metadataLockIndex7,
     dependsOn: ['type7'],
     branches: LockFieldSemantics.index,
   )
@@ -136,7 +136,7 @@ class LockEntity with _LockEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill0,
+    FoxyConstMessages.metadataLockSkill0,
     dependsOn: ['type0', 'index0'],
     branches: LockFieldSemantics.skill,
   )
@@ -144,7 +144,7 @@ class LockEntity with _LockEntityMixin {
   final int skill0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill1,
+    FoxyConstMessages.metadataLockSkill1,
     dependsOn: ['type1', 'index1'],
     branches: LockFieldSemantics.skill,
   )
@@ -152,7 +152,7 @@ class LockEntity with _LockEntityMixin {
   final int skill1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill2,
+    FoxyConstMessages.metadataLockSkill2,
     dependsOn: ['type2', 'index2'],
     branches: LockFieldSemantics.skill,
   )
@@ -160,7 +160,7 @@ class LockEntity with _LockEntityMixin {
   final int skill2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill3,
+    FoxyConstMessages.metadataLockSkill3,
     dependsOn: ['type3', 'index3'],
     branches: LockFieldSemantics.skill,
   )
@@ -168,7 +168,7 @@ class LockEntity with _LockEntityMixin {
   final int skill3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill4,
+    FoxyConstMessages.metadataLockSkill4,
     dependsOn: ['type4', 'index4'],
     branches: LockFieldSemantics.skill,
   )
@@ -176,7 +176,7 @@ class LockEntity with _LockEntityMixin {
   final int skill4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill5,
+    FoxyConstMessages.metadataLockSkill5,
     dependsOn: ['type5', 'index5'],
     branches: LockFieldSemantics.skill,
   )
@@ -184,7 +184,7 @@ class LockEntity with _LockEntityMixin {
   final int skill5;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill6,
+    FoxyConstMessages.metadataLockSkill6,
     dependsOn: ['type6', 'index6'],
     branches: LockFieldSemantics.skill,
   )
@@ -192,7 +192,7 @@ class LockEntity with _LockEntityMixin {
   final int skill6;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataLockSkill7,
+    FoxyConstMessages.metadataLockSkill7,
     dependsOn: ['type7', 'index7'],
     branches: LockFieldSemantics.skill,
   )

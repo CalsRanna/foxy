@@ -34,8 +34,8 @@ class SettingLanguageModeSelector extends StatelessWidget {
   }
 
   static FoxyMessage _label(FoxyLanguageMode mode) => switch (mode) {
-    FoxyLanguageMode.system => FoxyMsg.languageSystem,
-    FoxyLanguageMode.zh => FoxyMsg.languageOfficialZh,
-    FoxyLanguageMode.en => FoxyMsg.languageOfficialEn,
+    FoxyLanguageMode.system => FoxyConstMessages.languageSystem,
+    FoxyLanguageMode.zh => FoxyConstMessages.languageOfficialZh,
+    FoxyLanguageMode.en => FoxyConstMessages.languageOfficialEn,
   };
 }

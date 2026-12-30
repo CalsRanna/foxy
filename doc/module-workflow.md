@@ -40,7 +40,7 @@
 
 在业务域的 `page/<module>/` 下实现以下文件。
 
-- [ ] 在 `xxx_list_page.dart` 顶层声明一个 [FoxyListModule 常量](codegen/usage.md#列表页声明)。指定 `RouterMenu.xxx`、主实体类型和按显示顺序排列的筛选消息引用（`FoxyMsg.filters…`）。列表页与详情页使用相同的类名前缀。
+- [ ] 在 `xxx_list_page.dart` 顶层声明一个 [FoxyListModule 常量](codegen/usage.md#列表页声明)。指定 `RouterMenu.xxx`、主实体类型和按显示顺序排列的筛选消息引用（`FoxyConstMessages.filters…`）。列表页与详情页使用相同的类名前缀。
 - [ ] 在列表页用 `@RoutePage`、`FoxyListPageLayout`、`FoxyTableSection` 和 `FoxyDataTable`。筛选控件列表直接写在 `filters`，或由同类方法用 `=> [...]`、`{ return [...]; }` 返回。文本用 `FoxyStringInput`，整数用 `FoxyIntFilterInput`，绑定 `onSubmitted`，`placeholder` 按顺序使用 `context.t.resolve(_module.filters.字段名)`，对应文案在 `filters.yaml` 以 `中文（column）` 格式维护。
 - [ ] 新增、双击和右键编辑统一调用 `RouterFacade` 实例的 `navigateToDetail`，传 `parentMenu: _module.menu` 和 `route: XxxDetailRoute(xxxKey: key)`。独立列表不弹行编辑框。
 - [ ] 在 `xxx_detail_page.dart` 用 `@RoutePage` 标记详情页，默认构造器接收一个可空的记录键参数 `int? xxxKey` 或 `XxxKey? xxxKey`。用它初始化详情 ViewModel。将 `viewModel.persistedKey.value` 直接传入 `FoxyDetailPageLayout.persistedKey`，新建时为 `null`。仅用 `recordKey` 显示格式化标识。布局内放 `FoxyTab`，首项为 `context.t.common.basicInfo`（基本信息）。
@@ -73,12 +73,12 @@
 
 ## 5. 完成注册
 
-- [ ] 独立模块的主表直接使用菜单标题。仅对没有独立入口的新表，在 [TableDisplayNames](../packages/foxy/lib/app/catalog/table_display_names.dart) 用不含 schema 的表名登记 `FoxyMsg.metadataTableDisplayNames…` 显示名（词条写入 `metadata.yaml` 并重新生成）。
+- [ ] 独立模块的主表直接使用菜单标题。仅对没有独立入口的新表，在 [TableDisplayNames](../packages/foxy/lib/app/catalog/table_display_names.dart) 用不含 schema 的表名登记 `FoxyConstMessages.metadataTableDisplayNames…` 显示名（词条写入 `metadata.yaml` 并重新生成）。
 - [ ] 在所属业务域 `<domain>_di.dart` 中，页面和子表 ViewModel 用 `registerFactory`，仓库和 UseCase 用 `registerLazySingleton`。已有域由 [game_data_di.dart](../packages/foxy/lib/app/di/game_data_di.dart) 汇总。参考 [dialogue_di.dart](../packages/foxy/lib/feature/game_data/dialogue/dialogue_di.dart)。
 
 **仅新增独立入口时**，再核对以下三项。纯子表直接进入第 6 节。
 
-- [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表标题和说明（`FoxyMsg.metadataMenu…` 常量）、未占用的图标 `icon` 和「更多」分组 `domain`。
+- [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表标题和说明（`FoxyConstMessages.metadataMenu…` 常量）、未占用的图标 `icon` 和「更多」分组 `domain`。
 - [ ] 列表页和详情页标题分别使用 `_module.menu.listTitle(context.t)`、`RouterMenu.xxx.detailTitle(context.t)`。生成的主表名决定分类，`foxy.dbc_*` 归为 `dbc`，其余归为 `database`。
 - [ ] 验证模块在没有偏好记录时也能显示。新增入口无需向 `foxy.features` 插入记录。修改旧模块的默认文案时，将历史迁移最终写入的原文分别保留为 `legacyTitle` 或 `legacyDescription`，验证自定义文案仍然生效。
 

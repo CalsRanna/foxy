@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.skillLine,
   entity: SkillLineEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    name: FoxyMsg.filtersSkillLineDisplaynameLangZhCN,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    name: FoxyConstMessages.filtersSkillLineDisplaynameLangZhCN,
   ),
 );
 

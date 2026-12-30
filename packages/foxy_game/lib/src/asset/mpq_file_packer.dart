@@ -43,7 +43,7 @@ abstract final class MpqFilePacker {
       return 0;
     }
 
-    onStatus?.call('packing', FoxyMsg.assetsPacking);
+    onStatus?.call('packing', FoxyConstMessages.assetsPacking);
     final tmpPath =
         '$mpqFilePath.foxy.${DateTime.now().microsecondsSinceEpoch}.tmp';
     var replaced = false;

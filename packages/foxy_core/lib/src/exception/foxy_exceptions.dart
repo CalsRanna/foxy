@@ -83,7 +83,7 @@ sealed class FoxyException implements Exception {
 /// behavior). Diagnostic info destined only for logs should use
 /// `error.toString()` (English) directly, not this function.
 abstract final class FoxyExceptions {
-  static final _errors = FoxyTerms.msg.errors;
+  static final _errors = FoxyMessageAccessors.msg.errors;
 
   static FoxyMessage describe(Object error) => switch (error) {
     // List refreshes await (rows, count). Report the first failed query

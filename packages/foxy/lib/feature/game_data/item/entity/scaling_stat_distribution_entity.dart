@@ -13,7 +13,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataScalingStatDistributionStatId0,
+    FoxyConstMessages.metadataScalingStatDistributionStatId0,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID0')
@@ -21,7 +21,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataScalingStatDistributionStatId1,
+    FoxyConstMessages.metadataScalingStatDistributionStatId1,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID1')
@@ -29,7 +29,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType2,
+    FoxyConstMessages.metadataItemTemplateStatType2,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID2')
@@ -37,7 +37,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType3,
+    FoxyConstMessages.metadataItemTemplateStatType3,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID3')
@@ -45,7 +45,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType4,
+    FoxyConstMessages.metadataItemTemplateStatType4,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID4')
@@ -53,7 +53,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType5,
+    FoxyConstMessages.metadataItemTemplateStatType5,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID5')
@@ -61,7 +61,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType6,
+    FoxyConstMessages.metadataItemTemplateStatType6,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID6')
@@ -69,7 +69,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType7,
+    FoxyConstMessages.metadataItemTemplateStatType7,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID7')
@@ -77,7 +77,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType8,
+    FoxyConstMessages.metadataItemTemplateStatType8,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID8')
@@ -85,7 +85,7 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataItemTemplateStatType9,
+    FoxyConstMessages.metadataItemTemplateStatType9,
     values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
   )
   @FoxyFullField('StatID9')

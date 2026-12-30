@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.dbcFactionTemplate,
   entity: DbcFactionTemplateEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    name: FoxyMsg.filtersDbcFactionTemplateNameLangZhCN,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    name: FoxyConstMessages.filtersDbcFactionTemplateNameLangZhCN,
   ),
 );
 

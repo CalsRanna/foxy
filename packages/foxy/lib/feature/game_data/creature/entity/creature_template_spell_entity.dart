@@ -13,7 +13,7 @@ part 'creature_template_spell_entity.g.dart';
 class CreatureTemplateSpellEntity with _CreatureTemplateSpellEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureDefaultTrainerCreatureId,
+    FoxyConstMessages.metadataCreatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -26,7 +26,7 @@ class CreatureTemplateSpellEntity with _CreatureTemplateSpellEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuSpellTitle,
+    FoxyConstMessages.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

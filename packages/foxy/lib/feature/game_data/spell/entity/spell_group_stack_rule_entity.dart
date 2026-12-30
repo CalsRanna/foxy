@@ -11,7 +11,7 @@ part 'spell_group_stack_rule_entity.g.dart';
 class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataSpellGroupStackRuleGroupId,
+    FoxyConstMessages.metadataSpellGroupStackRuleGroupId,
     table: 'spell_group',
     column: 'id',
   )
@@ -20,7 +20,7 @@ class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellGroupStackRuleStackRule,
+    FoxyConstMessages.metadataSpellGroupStackRuleStackRule,
     values: SpellEnums.spellGroupStackRuleOptions,
   )
   @FoxyFullField('stack_rule')
@@ -43,7 +43,9 @@ class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
 extension BriefSpellGroupStackRuleEntityLabel
     on BriefSpellGroupStackRuleEntity {
   FoxyMessage get stackRuleLabel {
-    if (!hasStackRule) return FoxyMsg.metadataSpellGroupStackRuleNotSet;
+    if (!hasStackRule) {
+      return FoxyConstMessages.metadataSpellGroupStackRuleNotSet;
+    }
     return SpellEnums.spellGroupStackRuleOptions[stackRule] ??
         FoxyMessage.literal(stackRule.toString());
   }

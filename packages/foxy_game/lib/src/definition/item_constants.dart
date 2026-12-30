@@ -7,164 +7,171 @@ abstract final class ItemConstants {
   static const itemSubclasses = [
     // 0: Consumable
     [
-      FoxyMsg.gameItemConstantsConsumable, // Consumable
-      FoxyMsg.gameItemConstantsPotion, // Potion
-      FoxyMsg.gameItemConstantsElixir, // Elixir
-      FoxyMsg.gameItemConstantsFlask, // Flask
-      FoxyMsg.gameItemConstantsScroll, // Scroll
-      FoxyMsg.gameItemConstantsFoodAndDrinks, // Food & Drink
-      FoxyMsg.gameItemConstantsItemEnhancement, // Item Enhancement
-      FoxyMsg.gameItemConstantsMechanicImmuneMaskOptionsValue65536, // Bandage
-      FoxyMsg.gameItemConstantsOther, // Other
+      FoxyConstMessages.gameItemConstantsConsumable, // Consumable
+      FoxyConstMessages.gameItemConstantsPotion, // Potion
+      FoxyConstMessages.gameItemConstantsElixir, // Elixir
+      FoxyConstMessages.gameItemConstantsFlask, // Flask
+      FoxyConstMessages.gameItemConstantsScroll, // Scroll
+      FoxyConstMessages.gameItemConstantsFoodAndDrinks, // Food & Drink
+      FoxyConstMessages.gameItemConstantsItemEnhancement, // Item Enhancement
+      FoxyConstMessages
+          .gameItemConstantsMechanicImmuneMaskOptionsValue65536, // Bandage
+      FoxyConstMessages.gameItemConstantsOther, // Other
     ],
     // 1: Container
     [
-      FoxyMsg.gameItemConstantsBag, // Bag
-      FoxyMsg.gameItemConstantsSoulBag, // Soul Bag
-      FoxyMsg.gameItemConstantsHerbBag, // Herb Bag
-      FoxyMsg.gameItemConstantsEnchantingBag, // Enchanting Bag
-      FoxyMsg.gameItemConstantsEngineeringBag, // Engineering Bag
-      FoxyMsg.gameItemConstantsGemBag, // Gem Bag
-      FoxyMsg.gameItemConstantsMiningBag, // Mining Bag
-      FoxyMsg.gameItemConstantsLeatherworkingBag, // Leatherworking Bag
-      FoxyMsg.gameItemConstantsInscriptionBag, // Inscription Bag
+      FoxyConstMessages.gameItemConstantsBag, // Bag
+      FoxyConstMessages.gameItemConstantsSoulBag, // Soul Bag
+      FoxyConstMessages.gameItemConstantsHerbBag, // Herb Bag
+      FoxyConstMessages.gameItemConstantsEnchantingBag, // Enchanting Bag
+      FoxyConstMessages.gameItemConstantsEngineeringBag, // Engineering Bag
+      FoxyConstMessages.gameItemConstantsGemBag, // Gem Bag
+      FoxyConstMessages.gameItemConstantsMiningBag, // Mining Bag
+      FoxyConstMessages
+          .gameItemConstantsLeatherworkingBag, // Leatherworking Bag
+      FoxyConstMessages.gameItemConstantsInscriptionBag, // Inscription Bag
     ],
     // 2: Weapon
     [
-      FoxyMsg.gameItemConstantsAxe1H, // Axe 1H
-      FoxyMsg.gameItemConstantsAxe2H, // Axe 2H
-      FoxyMsg.gameItemConstantsBow, // Bow
-      FoxyMsg.gameItemConstantsGun, // Gun
-      FoxyMsg.gameItemConstantsMace1H, // Mace 1H
-      FoxyMsg.gameItemConstantsMace2H, // Mace 2H
-      FoxyMsg.gameItemConstantsPolearm, // Polearm
-      FoxyMsg.gameItemConstantsSword1H, // Sword 1H
-      FoxyMsg.gameItemConstantsSword2H, // Sword 2H
-      FoxyMsg.gameItemConstantsObsolete, // Obsolete
-      FoxyMsg.gameItemConstantsStaff, // Staff
-      FoxyMsg.gameItemConstantsExotic, // Exotic
-      FoxyMsg.gameItemConstantsExotic2, // Exotic
-      FoxyMsg.gameItemConstantsFistWeapon, // Fist Weapon
-      FoxyMsg.gameItemConstantsMisc, // Misc
-      FoxyMsg.gameItemConstantsDagger, // Dagger
-      FoxyMsg.gameItemConstantsThrown, // Thrown
-      FoxyMsg.gameItemConstantsSpear, // Spear
-      FoxyMsg.gameItemConstantsCrossbow, // Crossbow
-      FoxyMsg.gameItemConstantsWand, // Wand
-      FoxyMsg.gameItemConstantsFishingPole, // Fishing Pole
+      FoxyConstMessages.gameItemConstantsAxe1H, // Axe 1H
+      FoxyConstMessages.gameItemConstantsAxe2H, // Axe 2H
+      FoxyConstMessages.gameItemConstantsBow, // Bow
+      FoxyConstMessages.gameItemConstantsGun, // Gun
+      FoxyConstMessages.gameItemConstantsMace1H, // Mace 1H
+      FoxyConstMessages.gameItemConstantsMace2H, // Mace 2H
+      FoxyConstMessages.gameItemConstantsPolearm, // Polearm
+      FoxyConstMessages.gameItemConstantsSword1H, // Sword 1H
+      FoxyConstMessages.gameItemConstantsSword2H, // Sword 2H
+      FoxyConstMessages.gameItemConstantsObsolete, // Obsolete
+      FoxyConstMessages.gameItemConstantsStaff, // Staff
+      FoxyConstMessages.gameItemConstantsExotic, // Exotic
+      FoxyConstMessages.gameItemConstantsExotic2, // Exotic
+      FoxyConstMessages.gameItemConstantsFistWeapon, // Fist Weapon
+      FoxyConstMessages.gameItemConstantsMisc, // Misc
+      FoxyConstMessages.gameItemConstantsDagger, // Dagger
+      FoxyConstMessages.gameItemConstantsThrown, // Thrown
+      FoxyConstMessages.gameItemConstantsSpear, // Spear
+      FoxyConstMessages.gameItemConstantsCrossbow, // Crossbow
+      FoxyConstMessages.gameItemConstantsWand, // Wand
+      FoxyConstMessages.gameItemConstantsFishingPole, // Fishing Pole
     ],
     // 3: Jewelry
     [
-      FoxyMsg.gameItemConstantsGemPropertyColorOptionsValue2, // Red
-      FoxyMsg.gameItemConstantsGemPropertyColorOptionsValue8, // Blue
-      FoxyMsg.gameItemConstantsGemPropertyColorOptionsValue4, // Yellow
-      FoxyMsg.gameItemConstantsPurple, // Purple
-      FoxyMsg.gameItemConstantsGreen, // Green
-      FoxyMsg.gameItemConstantsOrange, // Orange
-      FoxyMsg.gameItemConstantsGemPropertyColorOptionsValue1, // Meta
-      FoxyMsg.gameItemConstantsSimple, // Simple
-      FoxyMsg.gameItemConstantsPrismatic, // Prismatic
+      FoxyConstMessages.gameItemConstantsGemPropertyColorOptionsValue2, // Red
+      FoxyConstMessages.gameItemConstantsGemPropertyColorOptionsValue8, // Blue
+      FoxyConstMessages
+          .gameItemConstantsGemPropertyColorOptionsValue4, // Yellow
+      FoxyConstMessages.gameItemConstantsPurple, // Purple
+      FoxyConstMessages.gameItemConstantsGreen, // Green
+      FoxyConstMessages.gameItemConstantsOrange, // Orange
+      FoxyConstMessages.gameItemConstantsGemPropertyColorOptionsValue1, // Meta
+      FoxyConstMessages.gameItemConstantsSimple, // Simple
+      FoxyConstMessages.gameItemConstantsPrismatic, // Prismatic
     ],
     // 4: Armor
     [
-      FoxyMsg.gameItemConstantsMisc, // Misc
-      FoxyMsg.gameItemConstantsCloth, // Cloth
-      FoxyMsg.gameItemConstantsLeather, // Leather
-      FoxyMsg.gameItemConstantsMail, // Mail
-      FoxyMsg.gameItemConstantsPlate, // Plate
-      FoxyMsg.gameItemConstantsBuckler, // Buckler
-      FoxyMsg.gameItemConstantsShield, // Shield
-      FoxyMsg.gameItemConstantsLibram, // Libram
-      FoxyMsg.gameItemConstantsIdol, // Idol
-      FoxyMsg.gameItemConstantsCreatureTypeOptionsValue11, // Totem
-      FoxyMsg.gameItemConstantsSigil, // Sigil
+      FoxyConstMessages.gameItemConstantsMisc, // Misc
+      FoxyConstMessages.gameItemConstantsCloth, // Cloth
+      FoxyConstMessages.gameItemConstantsLeather, // Leather
+      FoxyConstMessages.gameItemConstantsMail, // Mail
+      FoxyConstMessages.gameItemConstantsPlate, // Plate
+      FoxyConstMessages.gameItemConstantsBuckler, // Buckler
+      FoxyConstMessages.gameItemConstantsShield, // Shield
+      FoxyConstMessages.gameItemConstantsLibram, // Libram
+      FoxyConstMessages.gameItemConstantsIdol, // Idol
+      FoxyConstMessages.gameItemConstantsCreatureTypeOptionsValue11, // Totem
+      FoxyConstMessages.gameItemConstantsSigil, // Sigil
     ],
     // 5: Reagent
-    [FoxyMsg.gameItemConstantsReagent], // Reagent
+    [FoxyConstMessages.gameItemConstantsReagent], // Reagent
     // 6: Projectile
     [
-      FoxyMsg.gameItemConstantsWand2, // Wand
-      FoxyMsg.gameItemConstantsBolt, // Bolt
-      FoxyMsg.gameItemConstantsArrow, // Arrow
-      FoxyMsg.gameItemConstantsBullet, // Bullet
-      FoxyMsg.gameItemConstantsThrown2, // Thrown
+      FoxyConstMessages.gameItemConstantsWand2, // Wand
+      FoxyConstMessages.gameItemConstantsBolt, // Bolt
+      FoxyConstMessages.gameItemConstantsArrow, // Arrow
+      FoxyConstMessages.gameItemConstantsBullet, // Bullet
+      FoxyConstMessages.gameItemConstantsThrown2, // Thrown
     ],
     // 7: Trade Goods
     [
-      FoxyMsg.gameItemConstantsTradeGoods, // Trade Goods
-      FoxyMsg.gameItemConstantsParts, // Parts
-      FoxyMsg.gameItemConstantsExplosives, // Explosives
-      FoxyMsg.gameItemConstantsDevices, // Devices
-      FoxyMsg.gameItemConstantsJewelcrafting, // Jewelcrafting
-      FoxyMsg.gameItemConstantsCloth2, // Cloth
-      FoxyMsg.gameItemConstantsLeather2, // Leather
-      FoxyMsg.gameItemConstantsMetalsAndOres, // Metal & Stone
-      FoxyMsg.gameItemConstantsMeat, // Meat
-      FoxyMsg.gameItemConstantsHerb, // Herb
-      FoxyMsg.gameItemConstantsCreatureTypeOptionsValue4, // Elemental
-      FoxyMsg.gameItemConstantsOther, // Other
-      FoxyMsg.gameItemConstantsEnchanting, // Enchanting
-      FoxyMsg.gameItemConstantsMaterials, // Materials
-      FoxyMsg.gameItemConstantsArmorEnchant, // Armor Enchant
-      FoxyMsg.gameItemConstantsWeaponEnchant, // Weapon Enchant
+      FoxyConstMessages.gameItemConstantsTradeGoods, // Trade Goods
+      FoxyConstMessages.gameItemConstantsParts, // Parts
+      FoxyConstMessages.gameItemConstantsExplosives, // Explosives
+      FoxyConstMessages.gameItemConstantsDevices, // Devices
+      FoxyConstMessages.gameItemConstantsJewelcrafting, // Jewelcrafting
+      FoxyConstMessages.gameItemConstantsCloth2, // Cloth
+      FoxyConstMessages.gameItemConstantsLeather2, // Leather
+      FoxyConstMessages.gameItemConstantsMetalsAndOres, // Metal & Stone
+      FoxyConstMessages.gameItemConstantsMeat, // Meat
+      FoxyConstMessages.gameItemConstantsHerb, // Herb
+      FoxyConstMessages.gameItemConstantsCreatureTypeOptionsValue4, // Elemental
+      FoxyConstMessages.gameItemConstantsOther, // Other
+      FoxyConstMessages.gameItemConstantsEnchanting, // Enchanting
+      FoxyConstMessages.gameItemConstantsMaterials, // Materials
+      FoxyConstMessages.gameItemConstantsArmorEnchant, // Armor Enchant
+      FoxyConstMessages.gameItemConstantsWeaponEnchant, // Weapon Enchant
     ],
     // 8: Generic (obsolete)
-    [FoxyMsg.gameItemConstantsGeneric], // Generic
+    [FoxyConstMessages.gameItemConstantsGeneric], // Generic
     // 9: Recipe
     [
-      FoxyMsg.gameItemConstantsBook, // Book
-      FoxyMsg.gameItemConstantsLeatherworking, // Leatherworking
-      FoxyMsg.gameItemConstantsTailoring, // Tailoring
-      FoxyMsg.gameItemConstantsEngineering, // Engineering
-      FoxyMsg.gameItemConstantsBlacksmithing, // Blacksmithing
-      FoxyMsg.gameItemConstantsCooking, // Cooking
-      FoxyMsg.gameItemConstantsAlchemy, // Alchemy
-      FoxyMsg.gameItemConstantsFirstAid, // First Aid
-      FoxyMsg.gameItemConstantsEnchanting, // Enchanting
-      FoxyMsg.gameItemConstantsFishing, // Fishing
-      FoxyMsg.gameItemConstantsJewelcrafting, // Jewelcrafting
+      FoxyConstMessages.gameItemConstantsBook, // Book
+      FoxyConstMessages.gameItemConstantsLeatherworking, // Leatherworking
+      FoxyConstMessages.gameItemConstantsTailoring, // Tailoring
+      FoxyConstMessages.gameItemConstantsEngineering, // Engineering
+      FoxyConstMessages.gameItemConstantsBlacksmithing, // Blacksmithing
+      FoxyConstMessages.gameItemConstantsCooking, // Cooking
+      FoxyConstMessages.gameItemConstantsAlchemy, // Alchemy
+      FoxyConstMessages.gameItemConstantsFirstAid, // First Aid
+      FoxyConstMessages.gameItemConstantsEnchanting, // Enchanting
+      FoxyConstMessages.gameItemConstantsFishing, // Fishing
+      FoxyConstMessages.gameItemConstantsJewelcrafting, // Jewelcrafting
     ],
     // 10: Currency
-    [FoxyMsg.gameItemConstantsCurrency], // Currency
+    [FoxyConstMessages.gameItemConstantsCurrency], // Currency
     // 11: Quiver
     [
-      FoxyMsg.gameItemConstantsQuiverObsolete, // Quiver Obsolete
-      FoxyMsg.gameItemConstantsAmmoPouchObsolete, // Ammo Pouch Obsolete
-      FoxyMsg.gameItemConstantsQuiver, // Quiver
-      FoxyMsg.gameItemConstantsAmmoPouch, // Ammo Pouch
+      FoxyConstMessages.gameItemConstantsQuiverObsolete, // Quiver Obsolete
+      FoxyConstMessages
+          .gameItemConstantsAmmoPouchObsolete, // Ammo Pouch Obsolete
+      FoxyConstMessages.gameItemConstantsQuiver, // Quiver
+      FoxyConstMessages.gameItemConstantsAmmoPouch, // Ammo Pouch
     ],
     // 12: Quest
-    [FoxyMsg.gameItemConstantsNpcFlagOptionsValue2], // Quest
+    [FoxyConstMessages.gameItemConstantsNpcFlagOptionsValue2], // Quest
     // 13: Key
     [
-      FoxyMsg.gameItemConstantsKey, // Key
-      FoxyMsg.gameItemConstantsLockpick, // Lockpick
+      FoxyConstMessages.gameItemConstantsKey, // Key
+      FoxyConstMessages.gameItemConstantsLockpick, // Lockpick
     ],
     // 14: Permanent (obsolete)
-    [FoxyMsg.gameItemConstantsPermanent], // Permanent
+    [FoxyConstMessages.gameItemConstantsPermanent], // Permanent
     // 15: Miscellaneous
     [
-      FoxyMsg.gameItemConstantsJunk, // Junk
-      FoxyMsg.gameItemConstantsReagent, // Reagent
-      FoxyMsg.gameItemConstantsCompanion, // Companion
-      FoxyMsg.gameItemConstantsHolidays, // Holiday
-      FoxyMsg.gameItemConstantsOther, // Other
-      FoxyMsg.gameItemConstantsUnitFlagOptionsValue134217728, // Mount
+      FoxyConstMessages.gameItemConstantsJunk, // Junk
+      FoxyConstMessages.gameItemConstantsReagent, // Reagent
+      FoxyConstMessages.gameItemConstantsCompanion, // Companion
+      FoxyConstMessages.gameItemConstantsHolidays, // Holiday
+      FoxyConstMessages.gameItemConstantsOther, // Other
+      FoxyConstMessages.gameItemConstantsUnitFlagOptionsValue134217728, // Mount
     ],
     // 16: Glyph
     [
-      FoxyMsg.gameItemConstantsConditionErrorTypeOptionsValue0, // None
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue1, // Warrior
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue2, // Paladin
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue4, // Hunter
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue8, // Rogue
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue16, // Priest
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue32, // Death Knight
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue64, // Shaman
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue128, // Mage
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue256, // Warlock
-      FoxyMsg.gameItemConstantsConditionErrorTypeOptionsValue0, // None
-      FoxyMsg.gameItemConstantsConditionClassFlagsValue1024, // Druid
+      FoxyConstMessages
+          .gameItemConstantsConditionErrorTypeOptionsValue0, // None
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue1, // Warrior
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue2, // Paladin
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue4, // Hunter
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue8, // Rogue
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue16, // Priest
+      FoxyConstMessages
+          .gameItemConstantsConditionClassFlagsValue32, // Death Knight
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue64, // Shaman
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue128, // Mage
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue256, // Warlock
+      FoxyConstMessages
+          .gameItemConstantsConditionErrorTypeOptionsValue0, // None
+      FoxyConstMessages.gameItemConstantsConditionClassFlagsValue1024, // Druid
     ],
   ];
 

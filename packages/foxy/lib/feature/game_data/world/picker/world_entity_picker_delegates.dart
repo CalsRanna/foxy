@@ -79,25 +79,28 @@ class WorldEntityPickerDelegates {
 
   late final _instanceTemplate =
       FoxyEntityPickerDelegate<BriefInstanceTemplateEntity>(
-        title: FoxyMsg.metadataMenuInstanceTemplateTitle,
-        errorLabel: FoxyMsg.metadataWorldPickerInstanceTemplatesSearchFailed,
+        title: FoxyConstMessages.metadataMenuInstanceTemplateTitle,
+        errorLabel:
+            FoxyConstMessages.metadataWorldPickerInstanceTemplatesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter(FoxyMsg.metadataReferencePickerMapNameOrId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerScript),
+          FoxyEntityPickerFilter(
+            FoxyConstMessages.metadataReferencePickerMapNameOrId,
+          ),
+          FoxyEntityPickerFilter(FoxyConstMessages.metadataWorldPickerScript),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerMapNumber,
+            header: FoxyConstMessages.metadataWorldPickerMapNumber,
             width: 120,
             text: (BriefInstanceTemplateEntity row) => row.map.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataReferencePickerMapName,
+            header: FoxyConstMessages.metadataReferencePickerMapName,
             text: (BriefInstanceTemplateEntity row) =>
                 row.mapName.isEmpty ? '-' : row.mapName,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerScript,
+            header: FoxyConstMessages.metadataWorldPickerScript,
             text: (BriefInstanceTemplateEntity row) =>
                 row.script.isEmpty ? '-' : row.script,
           ),
@@ -123,27 +126,31 @@ class WorldEntityPickerDelegates {
       );
 
   late final _achievement = FoxyEntityPickerDelegate<BriefAchievementEntity>(
-    title: FoxyMsg.metadataMenuAchievementTitle,
-    errorLabel: FoxyMsg.metadataWorldPickerAchievementsSearchFailed,
+    title: FoxyConstMessages.metadataMenuAchievementTitle,
+    errorLabel: FoxyConstMessages.metadataWorldPickerAchievementsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataWorldPickerAchievementsId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerAchievementName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataWorldPickerAchievementsId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyConstMessages.metadataWorldPickerAchievementName,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefAchievementEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         cell: (BriefAchievementEntity value) => FoxyIconText(
           iconPath: value.textureFilename,
           name: value.titleLangZhCN,
         ),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataWorldPickerAnnotations,
+        header: FoxyConstMessages.metadataWorldPickerAnnotations,
         text: (BriefAchievementEntity value) => value.descriptionLangZhCN,
       ),
     ],
@@ -167,25 +174,29 @@ class WorldEntityPickerDelegates {
 
   late final _achievementCategory =
       FoxyEntityPickerDelegate<BriefAchievementCategoryEntity>(
-        title: FoxyMsg.metadataAchievementCategory,
-        errorLabel:
-            FoxyMsg.metadataWorldPickerAchievementCategoriesSearchFailed,
+        title: FoxyConstMessages.metadataAchievementCategory,
+        errorLabel: FoxyConstMessages
+            .metadataWorldPickerAchievementCategoriesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerCategoryId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerCategoryName),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataItemPickerCategoryId,
+          ),
+          FoxyEntityPickerFilter(
+            FoxyConstMessages.metadataItemPickerCategoryName,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerId,
+            header: FoxyConstMessages.metadataCreaturePickerId,
             width: 120,
             text: (BriefAchievementCategoryEntity value) => value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerName,
+            header: FoxyConstMessages.metadataCreaturePickerName,
             text: (BriefAchievementCategoryEntity value) => value.nameLangZhCN,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataAchievementCategoryParent,
+            header: FoxyConstMessages.metadataAchievementCategoryParent,
             width: 120,
             text: (BriefAchievementCategoryEntity value) =>
                 value.parent.toString(),
@@ -212,24 +223,26 @@ class WorldEntityPickerDelegates {
       );
 
   late final _areaTable = FoxyEntityPickerDelegate<BriefAreaTableEntity>(
-    title: FoxyMsg.metadataMenuAreaTableTitle,
-    errorLabel: FoxyMsg.metadataSignedPickerAreasSearchFailed,
+    title: FoxyConstMessages.metadataMenuAreaTableTitle,
+    errorLabel: FoxyConstMessages.metadataSignedPickerAreasSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataWorldPickerAreaId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerAreaName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataWorldPickerAreaId,
+      ),
+      FoxyEntityPickerFilter(FoxyConstMessages.metadataWorldPickerAreaName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefAreaTableEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         text: (BriefAreaTableEntity t) => t.areaNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataWorldPickerAreaNumber,
+        header: FoxyConstMessages.metadataWorldPickerAreaNumber,
         width: 120,
         text: (BriefAreaTableEntity t) => t.continentId.toString(),
       ),
@@ -246,24 +259,26 @@ class WorldEntityPickerDelegates {
   );
 
   late final _dbcFaction = FoxyEntityPickerDelegate<BriefDbcFactionEntity>(
-    title: FoxyMsg.metadataMenuDbcFactionTitle,
-    errorLabel: FoxyMsg.metadataWorldPickerFactionsSearchFailed,
+    title: FoxyConstMessages.metadataMenuDbcFactionTitle,
+    errorLabel: FoxyConstMessages.metadataWorldPickerFactionsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataWorldPickerFactionId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerFactionName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataWorldPickerFactionId,
+      ),
+      FoxyEntityPickerFilter(FoxyConstMessages.metadataWorldPickerFactionName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefDbcFactionEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         text: (BriefDbcFactionEntity t) => t.nameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerDescription,
+        header: FoxyConstMessages.metadataItemPickerDescription,
         text: (BriefDbcFactionEntity t) => t.descriptionLangZhCN,
       ),
     ],
@@ -280,24 +295,29 @@ class WorldEntityPickerDelegates {
 
   late final _dbcFactionTemplate =
       FoxyEntityPickerDelegate<BriefDbcFactionTemplateEntity>(
-        title: FoxyMsg.metadataMenuDbcFactionTemplateTitle,
-        errorLabel: FoxyMsg.metadataWorldPickerFactionTemplatesSearchFailed,
+        title: FoxyConstMessages.metadataMenuDbcFactionTemplateTitle,
+        errorLabel:
+            FoxyConstMessages.metadataWorldPickerFactionTemplatesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataLootPickerTemplateId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerFactionName),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataLootPickerTemplateId,
+          ),
+          FoxyEntityPickerFilter(
+            FoxyConstMessages.metadataWorldPickerFactionName,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataLootPickerTemplateId,
+            header: FoxyConstMessages.metadataLootPickerTemplateId,
             width: 120,
             text: (BriefDbcFactionTemplateEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerFactionName,
+            header: FoxyConstMessages.metadataWorldPickerFactionName,
             text: (BriefDbcFactionTemplateEntity t) => t.displayName,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerGroupFriendlyHostile,
+            header: FoxyConstMessages.metadataWorldPickerGroupFriendlyHostile,
             width: 140,
             text: (BriefDbcFactionTemplateEntity t) =>
                 '${t.factionGroup} / ${t.friendGroup} / ${t.enemyGroup}',
@@ -325,11 +345,12 @@ class WorldEntityPickerDelegates {
 
   late final _destructibleModelData =
       FoxyEntityPickerDelegate<BriefDestructibleModelDataEntity>(
-        title: FoxyMsg.metadataWorldPickerDisruptableModelData,
-        errorLabel: FoxyMsg.metadataWorldPickerDestructibleModelsSearchFailed,
+        title: FoxyConstMessages.metadataWorldPickerDisruptableModelData,
+        errorLabel:
+            FoxyConstMessages.metadataWorldPickerDestructibleModelsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMsg.metadataWorldPickerModelDataId,
+            FoxyConstMessages.metadataWorldPickerModelDataId,
           ),
         ],
         columns: [
@@ -339,17 +360,17 @@ class WorldEntityPickerDelegates {
             text: (BriefDestructibleModelDataEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerFirstWmoState,
+            header: FoxyConstMessages.metadataWorldPickerFirstWmoState,
             text: (BriefDestructibleModelDataEntity row) =>
                 row.state1Wmo.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerSecondWmoState,
+            header: FoxyConstMessages.metadataWorldPickerSecondWmoState,
             text: (BriefDestructibleModelDataEntity row) =>
                 row.state2Wmo.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerThirdWmoState,
+            header: FoxyConstMessages.metadataWorldPickerThirdWmoState,
             text: (BriefDestructibleModelDataEntity row) =>
                 row.state3Wmo.toString(),
           ),
@@ -369,26 +390,30 @@ class WorldEntityPickerDelegates {
       );
 
   late final _gameEvent = FoxyEntityPickerDelegate<BriefGameEventEntity>(
-    title: FoxyMsg.metadataMenuGameEventTitle,
-    errorLabel: FoxyMsg.metadataWorldPickerGameEventsSearchFailed,
+    title: FoxyConstMessages.metadataMenuGameEventTitle,
+    errorLabel: FoxyConstMessages.metadataWorldPickerGameEventsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataWorldPickerEventId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerEventDescription),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataWorldPickerEventId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyConstMessages.metadataWorldPickerEventDescription,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefGameEventEntity t) => t.eventEntry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataWorldPickerHolidayId,
+        header: FoxyConstMessages.metadataWorldPickerHolidayId,
         width: 120,
         text: (BriefGameEventEntity t) =>
             t.holiday == 0 ? '-' : t.holiday.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerDescription,
+        header: FoxyConstMessages.metadataItemPickerDescription,
         text: (BriefGameEventEntity t) => t.description,
       ),
     ],
@@ -407,11 +432,14 @@ class WorldEntityPickerDelegates {
   );
 
   late final _gameObject = FoxyEntityPickerDelegate<BriefGameObjectEntity>(
-    title: FoxyMsg.metadataMenuGameObjectTitle,
-    errorLabel: FoxyMsg.metadataWorldPickerGameObjectSpawnsSearchFailed,
+    title: FoxyConstMessages.metadataMenuGameObjectTitle,
+    errorLabel:
+        FoxyConstMessages.metadataWorldPickerGameObjectSpawnsSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(FoxyMessage.literal('GUID')),
-      FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerTemplateName),
+      FoxyEntityPickerFilter(
+        FoxyConstMessages.metadataCreaturePickerTemplateName,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -420,16 +448,16 @@ class WorldEntityPickerDelegates {
         text: (spawn) => spawn.guid.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerTemplateName,
+        header: FoxyConstMessages.metadataCreaturePickerTemplateName,
         text: (spawn) => spawn.templateName.isEmpty ? '-' : spawn.templateName,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreatureMapId,
+        header: FoxyConstMessages.metadataCreatureMapId,
         width: 120,
         text: (spawn) => spawn.mapId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerCoordinatesXYZ,
+        header: FoxyConstMessages.metadataCreaturePickerCoordinatesXYZ,
         text: (spawn) =>
             '${spawn.positionX.toStringAsFixed(2)}, '
             '${spawn.positionY.toStringAsFixed(2)}, '
@@ -449,11 +477,16 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectArtKit =
       FoxyEntityPickerDelegate<BriefGameObjectArtKitEntity>(
-        title: FoxyMsg.metadataWorldPickerGameObjectArtKit,
-        errorLabel: FoxyMsg.metadataWorldPickerGameObjectArtKitSearchFailed,
+        title: FoxyConstMessages.metadataWorldPickerGameObjectArtKit,
+        errorLabel:
+            FoxyConstMessages.metadataWorldPickerGameObjectArtKitSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataWorldPickerArtKitId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataWorldPickerResourcePath),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataWorldPickerArtKitId,
+          ),
+          FoxyEntityPickerFilter(
+            FoxyConstMessages.metadataWorldPickerResourcePath,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -462,11 +495,11 @@ class WorldEntityPickerDelegates {
             text: (BriefGameObjectArtKitEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerTexture,
+            header: FoxyConstMessages.metadataWorldPickerTexture,
             text: (BriefGameObjectArtKitEntity row) => row.textureVariation0,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataWorldPickerAttachModel,
+            header: FoxyConstMessages.metadataWorldPickerAttachModel,
             text: (BriefGameObjectArtKitEntity row) => row.attachModel0,
           ),
         ],
@@ -492,11 +525,16 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectDisplayInfo =
       FoxyEntityPickerDelegate<BriefGameObjectDisplayInfoEntity>(
-        title: FoxyMsg.metadataWorldPickerGameObjectDisplayInfo,
-        errorLabel: FoxyMsg.metadataWorldPickerGameObjectDisplaysSearchFailed,
+        title: FoxyConstMessages.metadataWorldPickerGameObjectDisplayInfo,
+        errorLabel:
+            FoxyConstMessages.metadataWorldPickerGameObjectDisplaysSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerShowId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerModelName),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataItemPickerShowId,
+          ),
+          FoxyEntityPickerFilter(
+            FoxyConstMessages.metadataCreaturePickerModelName,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -505,7 +543,7 @@ class WorldEntityPickerDelegates {
             text: (BriefGameObjectDisplayInfoEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerModelName,
+            header: FoxyConstMessages.metadataCreaturePickerModelName,
             text: (BriefGameObjectDisplayInfoEntity row) => row.modelName,
           ),
         ],
@@ -531,26 +569,27 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectTemplate =
       FoxyEntityPickerDelegate<BriefGameObjectTemplateEntity>(
-        title: FoxyMsg.metadataMenuGameObjectTemplateTitle,
-        errorLabel: FoxyMsg.metadataSignedPickerGameObjectTemplatesSearchFailed,
+        title: FoxyConstMessages.metadataMenuGameObjectTemplateTitle,
+        errorLabel: FoxyConstMessages
+            .metadataSignedPickerGameObjectTemplatesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMsg.metadataWorldPickerGameObjectTemplateId,
+            FoxyConstMessages.metadataWorldPickerGameObjectTemplateId,
           ),
-          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
+          FoxyEntityPickerFilter(FoxyConstMessages.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerId,
+            header: FoxyConstMessages.metadataCreaturePickerId,
             width: 120,
             text: (BriefGameObjectTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerName,
+            header: FoxyConstMessages.metadataCreaturePickerName,
             text: (BriefGameObjectTemplateEntity t) => t.displayName,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerType,
+            header: FoxyConstMessages.metadataCreaturePickerType,
             width: 120,
             text: (BriefGameObjectTemplateEntity t) => t.type.toString(),
           ),
@@ -576,8 +615,8 @@ class WorldEntityPickerDelegates {
       );
 
   late final _holiday = FoxyEntityPickerDelegate<BriefHolidayEntity>(
-    title: FoxyMsg.metadataMenuHolidayTitle,
-    errorLabel: FoxyMsg.metadataWorldPickerHolidaysSearchFailed,
+    title: FoxyConstMessages.metadataMenuHolidayTitle,
+    errorLabel: FoxyConstMessages.metadataWorldPickerHolidaysSearchFailed,
     filters: const [FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID'))],
     columns: [
       FoxyEntityPickerColumn(
@@ -586,12 +625,12 @@ class WorldEntityPickerDelegates {
         text: (BriefHolidayEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataWorldPickerNameId,
+        header: FoxyConstMessages.metadataWorldPickerNameId,
         width: 120,
         text: (BriefHolidayEntity row) => row.holidayNameId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataWorldPickerTexture,
+        header: FoxyConstMessages.metadataWorldPickerTexture,
         text: (BriefHolidayEntity row) => row.textureFileName,
       ),
     ],
@@ -607,25 +646,27 @@ class WorldEntityPickerDelegates {
   );
 
   late final _poolTemplate = FoxyEntityPickerDelegate<BriefPoolTemplateEntity>(
-    title: FoxyMsg.metadataMenuPoolTemplateTitle,
-    errorLabel: FoxyMsg.metadataWorldPickerSpawnPoolsSearchFailed,
+    title: FoxyConstMessages.metadataMenuPoolTemplateTitle,
+    errorLabel: FoxyConstMessages.metadataWorldPickerSpawnPoolsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataWorldPickerRefreshPoolId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerDescription),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataWorldPickerRefreshPoolId,
+      ),
+      FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerDescription),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefPoolTemplateEntity t) => t.entry.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataWorldPickerUpperLimit,
+        header: FoxyConstMessages.metadataWorldPickerUpperLimit,
         width: 120,
         text: (BriefPoolTemplateEntity t) => t.maxLimit.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerDescription,
+        header: FoxyConstMessages.metadataItemPickerDescription,
         text: (BriefPoolTemplateEntity t) => t.description,
       ),
     ],

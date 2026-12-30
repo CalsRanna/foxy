@@ -17,7 +17,7 @@ class PageTextEntity with _PageTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataPageTextNextPageId,
+    FoxyConstMessages.metadataPageTextNextPageId,
     table: 'page_text',
     column: 'ID',
   )

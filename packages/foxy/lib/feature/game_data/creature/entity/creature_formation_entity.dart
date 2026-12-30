@@ -14,7 +14,7 @@ typedef CreatureFormationRow = ({
 class CreatureFormationEntity with _CreatureFormationEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureFormationLeaderGuid,
+    FoxyConstMessages.metadataCreatureFormationLeaderGuid,
     table: 'creature',
     column: 'guid',
   )
@@ -23,7 +23,7 @@ class CreatureFormationEntity with _CreatureFormationEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureFormationMemberGuid,
+    FoxyConstMessages.metadataCreatureFormationMemberGuid,
     table: 'creature',
     column: 'guid',
   )
@@ -31,38 +31,42 @@ class CreatureFormationEntity with _CreatureFormationEntityMixin {
   final int memberGuid;
 
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataCreatureFormationDist,
-    description: FoxyMsg.metadataCreatureFormationDistDescription,
+    FoxyConstMessages.metadataCreatureFormationDist,
+    description: FoxyConstMessages.metadataCreatureFormationDistDescription,
   )
   @FoxyFullField('dist')
   final double dist;
 
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataCreatureFormationAngle,
-    description: FoxyMsg.metadataCreatureFormationAngleDescription,
+    FoxyConstMessages.metadataCreatureFormationAngle,
+    description: FoxyConstMessages.metadataCreatureFormationAngleDescription,
   )
   @FoxyFullField('angle')
   final double angle;
 
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataCreatureFormationGroupAI,
+    FoxyConstMessages.metadataCreatureFormationGroupAI,
     flags: CreatureFlags.formationOptions,
   )
   @FoxyFullField('groupAI')
   final int groupAI;
 
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataCreatureFormationPoint1,
-    specialValues: {0: FoxyMsg.metadataCreatureFormationPoint1SpecialValues},
-    description: FoxyMsg.metadataCreatureFormationPoint1Description,
+    FoxyConstMessages.metadataCreatureFormationPoint1,
+    specialValues: {
+      0: FoxyConstMessages.metadataCreatureFormationPoint1SpecialValues,
+    },
+    description: FoxyConstMessages.metadataCreatureFormationPoint1Description,
   )
   @FoxyFullField('point_1')
   final int point1;
 
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataCreatureFormationPoint2,
-    specialValues: {0: FoxyMsg.metadataCreatureFormationPoint1SpecialValues},
-    description: FoxyMsg.metadataCreatureFormationPoint2Description,
+    FoxyConstMessages.metadataCreatureFormationPoint2,
+    specialValues: {
+      0: FoxyConstMessages.metadataCreatureFormationPoint1SpecialValues,
+    },
+    description: FoxyConstMessages.metadataCreatureFormationPoint2Description,
   )
   @FoxyFullField('point_2')
   final int point2;

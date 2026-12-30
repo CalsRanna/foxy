@@ -411,7 +411,7 @@ void main() {
             .ancestor(
               of: find.text(
                 FoxyTexts.chinese.resolve(
-                  FoxyMsg.uiDefaultsThemePresetStormwind,
+                  FoxyConstMessages.uiDefaultsThemePresetStormwind,
                 ),
               ),
               matching: find.byWidgetPredicate(
@@ -521,7 +521,11 @@ void main() {
     await tester.pump();
     await gesture.moveTo(
       tester.getCenter(
-        find.text(FoxyTexts.chinese.resolve(FoxyMsg.uiDefaultsThemePresetFoxy)),
+        find.text(
+          FoxyTexts.chinese.resolve(
+            FoxyConstMessages.uiDefaultsThemePresetFoxy,
+          ),
+        ),
       ),
     );
     await tester.pump();

@@ -13,14 +13,14 @@ class CreatureImmunityEntity with _CreatureImmunityEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataCreatureImmunitySchoolMask,
+    FoxyConstMessages.metadataCreatureImmunitySchoolMask,
     flags: SpellFlags.spellSchoolMaskOptions,
   )
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataCreatureImmunityDispelTypeMask,
+    FoxyConstMessages.metadataCreatureImmunityDispelTypeMask,
     flags: CreatureFlags.dispelTypeMaskOptions,
   )
   @FoxyFullField('DispelTypeMask')
@@ -28,21 +28,21 @@ class CreatureImmunityEntity with _CreatureImmunityEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataCreatureImmunityMechanicsMask,
+    FoxyConstMessages.metadataCreatureImmunityMechanicsMask,
     flags: CreatureFlags.mechanicImmuneMaskOptions,
   )
   @FoxyFullField('MechanicsMask')
   final int mechanicsMask;
 
   @FoxyFieldMeaning.enumList(
-    FoxyMsg.metadataCreatureImmunityEffects,
+    FoxyConstMessages.metadataCreatureImmunityEffects,
     values: SpellEnums.spellEffectOptions,
   )
   @FoxyFullField('Effects')
   final String effects;
 
   @FoxyFieldMeaning.enumList(
-    FoxyMsg.metadataCreatureImmunityAuras,
+    FoxyConstMessages.metadataCreatureImmunityAuras,
     values: SpellEnums.spellAuraTypeOptions,
   )
   @FoxyFullField('Auras')

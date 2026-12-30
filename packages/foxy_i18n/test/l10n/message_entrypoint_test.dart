@@ -7,21 +7,21 @@ void main() {
   test(
     'typed messages need no catalog, including fields and nested reasons',
     () {
-      const msg = FoxyTerms.msg;
-      expect(msg.common.save, FoxyMsg.commonSave);
+      const msg = FoxyMessageAccessors.msg;
+      expect(msg.common.save, FoxyConstMessages.commonSave);
       expect(
         msg.common.results(2),
-        const FoxyMessage.of(FoxyTextId.commonResults, [2]),
+        const FoxyMessage.of(FoxyMessageId.commonResults, [2]),
       );
       final failure = msg.errors.saveFailed(msg.errors.duplicateKey);
-      expect(failure.id, FoxyTextId.errorsSaveFailed);
-      expect(failure.args, [FoxyMsg.errorsDuplicateKey]);
+      expect(failure.id, FoxyMessageId.errorsSaveFailed);
+      expect(failure.args, [FoxyConstMessages.errorsDuplicateKey]);
       expect(() => failure.args.clear(), throwsUnsupportedError);
       final archiveError = msg.assets.noLocaleArchives(
         folders: 'zhCN',
         clientDir: '/wow',
       );
-      expect(archiveError.id, FoxyTextId.assetsNoLocaleArchives);
+      expect(archiveError.id, FoxyMessageId.assetsNoLocaleArchives);
       expect(archiveError.args, ['/wow', 'zhCN']);
       expect(
         msg.modules.itemTemplate.fields.firstType('3'),
@@ -31,16 +31,16 @@ void main() {
   );
 
   test('message entrypoint supports const FoxyMessage', () {
-    const save = FoxyMsg.commonSave;
-    const field = FoxyMsg.modulesItemTemplateFieldsName;
-    const direct = FoxyMessage.of(FoxyTextId.commonSave);
+    const save = FoxyConstMessages.commonSave;
+    const field = FoxyConstMessages.modulesItemTemplateFieldsName;
+    const direct = FoxyMessage.of(FoxyMessageId.commonSave);
     const directField = FoxyMessage.of(
-      FoxyTextId.modulesItemTemplateFieldsName,
+      FoxyMessageId.modulesItemTemplateFieldsName,
     );
 
     expect(save, direct);
     expect(field, directField);
-    expect(save.id, FoxyTextId.commonSave);
+    expect(save.id, FoxyMessageId.commonSave);
     expect(save.key, 'common.save');
     expect(field.key, 'modules.itemTemplate.fields.name');
   });

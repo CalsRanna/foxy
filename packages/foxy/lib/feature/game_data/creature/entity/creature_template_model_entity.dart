@@ -10,7 +10,7 @@ part 'creature_template_model_entity.g.dart';
 class CreatureTemplateModelEntity with _CreatureTemplateModelEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuCreatureTemplateTitle,
+    FoxyConstMessages.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -23,7 +23,7 @@ class CreatureTemplateModelEntity with _CreatureTemplateModelEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureTemplateModelCreatureDisplayID,
+    FoxyConstMessages.metadataCreatureTemplateModelCreatureDisplayID,
     table: 'foxy.dbc_creature_display_info',
     column: 'ID',
   )

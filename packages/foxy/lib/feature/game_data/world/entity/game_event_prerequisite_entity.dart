@@ -10,7 +10,7 @@ part 'game_event_prerequisite_entity.g.dart';
 class GameEventPrerequisiteEntity with _GameEventPrerequisiteEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuGameEventTitle,
+    FoxyConstMessages.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
   )
@@ -19,7 +19,7 @@ class GameEventPrerequisiteEntity with _GameEventPrerequisiteEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataGameEventPrerequisitePrerequisiteEvent,
+    FoxyConstMessages.metadataGameEventPrerequisitePrerequisiteEvent,
     table: 'game_event',
     column: 'eventEntry',
   )

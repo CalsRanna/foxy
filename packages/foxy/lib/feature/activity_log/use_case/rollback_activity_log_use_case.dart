@@ -231,12 +231,14 @@ class RollbackActivityLogUseCase {
     final rows = activity.details?.rows ?? const <ActivityRowChange>[];
     if (rows.isEmpty) {
       return const RollbackEligibility.ineligible(
-        FoxyMsg.metadataRollbackActivityLogUseCaseMissingChangeDetails,
+        FoxyConstMessages
+            .metadataRollbackActivityLogUseCaseMissingChangeDetails,
       );
     }
     if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
       return const RollbackEligibility.ineligible(
-        FoxyMsg.metadataRollbackActivityLogUseCaseMissingSourceWorldDatabase,
+        FoxyConstMessages
+            .metadataRollbackActivityLogUseCaseMissingSourceWorldDatabase,
       );
     }
     for (final row in rows) {
@@ -246,19 +248,21 @@ class RollbackActivityLogUseCase {
           beforeKey?.isEmpty == true ||
           afterKey?.isEmpty == true) {
         return const RollbackEligibility.ineligible(
-          FoxyMsg.metadataRollbackActivityLogUseCaseMissingPrimaryKey,
+          FoxyConstMessages.metadataRollbackActivityLogUseCaseMissingPrimaryKey,
         );
       }
       if (beforeKey == null &&
           (row.afterRow == null || row.afterRow!.isEmpty)) {
         return const RollbackEligibility.ineligible(
-          FoxyMsg.metadataRollbackActivityLogUseCaseMissingInsertSnapshot,
+          FoxyConstMessages
+              .metadataRollbackActivityLogUseCaseMissingInsertSnapshot,
         );
       }
       if (beforeKey != null && afterKey == null) {
         if (row.beforeRow == null || row.beforeRow!.isEmpty) {
           return const RollbackEligibility.ineligible(
-            FoxyMsg.metadataRollbackActivityLogUseCaseMissingDeleteSnapshot,
+            FoxyConstMessages
+                .metadataRollbackActivityLogUseCaseMissingDeleteSnapshot,
           );
         }
       }
@@ -267,7 +271,8 @@ class RollbackActivityLogUseCase {
           row.changes.isEmpty &&
           _equality.equals(beforeKey, afterKey)) {
         return const RollbackEligibility.ineligible(
-          FoxyMsg.metadataRollbackActivityLogUseCaseNoUndoableFieldChanges,
+          FoxyConstMessages
+              .metadataRollbackActivityLogUseCaseNoUndoableFieldChanges,
         );
       }
     }

@@ -16,7 +16,7 @@ class DbcItemEntity with _DbcItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataDbcItemClassId,
+    FoxyConstMessages.metadataDbcItemClassId,
     values: ItemEnums.itemClassOptions,
   )
   @FoxyFullField('ClassID')
@@ -24,7 +24,7 @@ class DbcItemEntity with _DbcItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataDbcItemSubclassId,
+    FoxyConstMessages.metadataDbcItemSubclassId,
     dependsOn: ['classId'],
     branches: ItemFieldSemantics.subclass,
   )
@@ -35,7 +35,7 @@ class DbcItemEntity with _DbcItemEntityMixin {
   final int soundOverrideSubclassId;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataDbcItemMaterial,
+    FoxyConstMessages.metadataDbcItemMaterial,
     values: ItemEnums.itemMaterialOptions,
   )
   @FoxyFullField('Material')
@@ -43,7 +43,7 @@ class DbcItemEntity with _DbcItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataDbcItemDisplayInfoId,
+    FoxyConstMessages.metadataDbcItemDisplayInfoId,
     table: 'foxy.dbc_item_display_info',
     column: 'ID',
   )
@@ -52,14 +52,14 @@ class DbcItemEntity with _DbcItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataDbcItemInventoryType,
+    FoxyConstMessages.metadataDbcItemInventoryType,
     values: ItemEnums.itemInventoryTypeOptions,
   )
   @FoxyFullField('InventoryType')
   final int inventoryType;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataDbcItemSheatheType,
+    FoxyConstMessages.metadataDbcItemSheatheType,
     values: ItemEnums.itemSheathOptions,
   )
   @FoxyFullField('SheatheType')

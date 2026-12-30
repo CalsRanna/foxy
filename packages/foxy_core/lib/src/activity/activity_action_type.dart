@@ -2,10 +2,10 @@ import 'package:foxy_i18n/message.dart';
 
 /// Action kind recorded in `foxy.activity_log` and written-entity events.
 enum ActivityActionType {
-  create(FoxyMsg.metadataActivityActionTypeCreate),
-  update(FoxyMsg.metadataActivityActionTypeUpdate),
-  delete(FoxyMsg.metadataActivityActionTypeDelete),
-  copy(FoxyMsg.metadataActivityActionTypeCopy);
+  create(FoxyConstMessages.metadataActivityActionTypeCreate),
+  update(FoxyConstMessages.metadataActivityActionTypeUpdate),
+  delete(FoxyConstMessages.metadataActivityActionTypeDelete),
+  copy(FoxyConstMessages.metadataActivityActionTypeCopy);
 
   final FoxyMessage label;
 

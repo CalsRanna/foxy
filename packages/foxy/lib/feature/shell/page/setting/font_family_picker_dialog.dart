@@ -15,9 +15,9 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 class FontFamilyPickerDialog extends StatefulWidget {
   static const defaultOptionValue = '';
   static const defaultOptionLabel =
-      FoxyMsg.metadataFontFamilyPickerDialogDefaultFont;
+      FoxyConstMessages.metadataFontFamilyPickerDialogDefaultFont;
   static const previewSample =
-      FoxyMsg.metadataFontFamilyPickerDialogPreviewSample;
+      FoxyConstMessages.metadataFontFamilyPickerDialogPreviewSample;
 
   final String? initialValue;
   final List<SystemFont> fonts;

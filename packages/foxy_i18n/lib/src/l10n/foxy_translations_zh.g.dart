@@ -2,7 +2,7 @@
 // dart format off
 part of 'foxy_translations_zh.dart';
 
-abstract final class FoxyCatalogZh {
+abstract final class FoxyTranslationsZh {
   static const entries = <Object>[
     "变更后",
     "变更前",

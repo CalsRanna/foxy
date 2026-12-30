@@ -12,7 +12,7 @@ part 'quest_request_items_entity.g.dart';
 class QuestRequestItemsEntity with _QuestRequestItemsEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureQuestEnderQuest,
+    FoxyConstMessages.metadataCreatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )
@@ -21,7 +21,7 @@ class QuestRequestItemsEntity with _QuestRequestItemsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataQuestRequestItemsEmoteOnComplete,
+    FoxyConstMessages.metadataQuestRequestItemsEmoteOnComplete,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -30,7 +30,7 @@ class QuestRequestItemsEntity with _QuestRequestItemsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataQuestRequestItemsEmoteOnIncomplete,
+    FoxyConstMessages.metadataQuestRequestItemsEmoteOnIncomplete,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )

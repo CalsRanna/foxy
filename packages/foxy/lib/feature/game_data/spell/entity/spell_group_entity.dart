@@ -19,7 +19,7 @@ class SpellGroupEntity with _SpellGroupEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellGroupSpellId,
+    FoxyConstMessages.metadataSpellGroupSpellId,
     dependsOn: ['spellId'],
     branches: SpellGroupFieldSemantics.spellId,
   )

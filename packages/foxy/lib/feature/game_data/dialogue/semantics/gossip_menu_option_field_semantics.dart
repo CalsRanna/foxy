@@ -7,11 +7,12 @@ abstract final class GossipMenuOptionFieldSemantics {
     final [type, menu] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataGossipMenuOptionFieldSemanticsNoTargetSpecified,
+        label: FoxyConstMessages
+            .metadataGossipMenuOptionFieldSemanticsNoTargetSpecified,
         when: [ColumnSemanticCondition.equals(menu, 0)],
         semantics: const ColumnSemantics.number(
-          label:
-              FoxyMsg.metadataGossipMenuOptionFieldSemanticsNoTargetSpecified,
+          label: FoxyConstMessages
+              .metadataGossipMenuOptionFieldSemanticsNoTargetSpecified,
         ),
       ),
       for (final option in GossipMenuOptionConstants.gossipOptionTypes.entries)
@@ -23,18 +24,19 @@ abstract final class GossipMenuOptionFieldSemantics {
           ],
           semantics: switch (GossipActionTarget.forOptionType(option.key)) {
             GossipActionTarget.menu => const ColumnSemantics.reference(
-              label: FoxyMsg.metadataGossipMenuOptionFieldSemanticsTargetMenu,
+              label: FoxyConstMessages
+                  .metadataGossipMenuOptionFieldSemanticsTargetMenu,
               reference: ColumnReference(
                 table: 'gossip_menu',
                 column: 'MenuID',
               ),
             ),
             GossipActionTarget.vendorList => const ColumnSemantics.reference(
-              label: FoxyMsg.metadataCreaturePickerVendorList,
+              label: FoxyConstMessages.metadataCreaturePickerVendorList,
               reference: ColumnReference(table: 'npc_vendor', column: 'entry'),
             ),
             GossipActionTarget.parameter => const ColumnSemantics.number(
-              label: FoxyMsg
+              label: FoxyConstMessages
                   .metadataGossipMenuOptionFieldSemanticsActionParameters,
             ),
           },
@@ -46,19 +48,19 @@ abstract final class GossipMenuOptionFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label:
-            FoxyMsg.metadataGossipMenuOptionFieldSemanticsDefaultOptionsGroup,
+        label: FoxyConstMessages
+            .metadataGossipMenuOptionFieldSemanticsDefaultOptionsGroup,
         when: [ColumnSemanticCondition.equals(column, 0)],
         semantics: const ColumnSemantics.number(
-          label:
-              FoxyMsg.metadataGossipMenuOptionFieldSemanticsDefaultOptionsGroup,
+          label: FoxyConstMessages
+              .metadataGossipMenuOptionFieldSemanticsDefaultOptionsGroup,
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataGossipMenuOptionMenuId,
+        label: FoxyConstMessages.metadataGossipMenuOptionMenuId,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataGossipMenuOptionMenuId,
+          label: FoxyConstMessages.metadataGossipMenuOptionMenuId,
           reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
         ),
       ),

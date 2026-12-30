@@ -11,12 +11,12 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 /// fixtures may use [FoxyMessage.literal] so non-translatable literals never
 /// pollute the translation catalog.
 base class FoxyMessage {
-  final FoxyTextId? id;
+  final FoxyMessageId? id;
   final String? literal;
   final List<Object> args;
 
   /// Runtime constructor that freezes [args] and returns a [FoxyMessage].
-  factory FoxyMessage.create(FoxyTextId id, [List<Object> args = const []]) {
+  factory FoxyMessage.create(FoxyMessageId id, [List<Object> args = const []]) {
     final frozen = args.isEmpty
         ? const <Object>[]
         : List<Object>.unmodifiable(args);
@@ -25,7 +25,7 @@ base class FoxyMessage {
 
   const FoxyMessage.literal(String this.literal) : id = null, args = const [];
 
-  const FoxyMessage.of(FoxyTextId this.id, [this.args = const []])
+  const FoxyMessage.of(FoxyMessageId this.id, [this.args = const []])
     : literal = null;
 
   @override

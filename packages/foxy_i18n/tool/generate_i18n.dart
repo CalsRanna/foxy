@@ -71,7 +71,7 @@ GeneratedTexts generate(
   }
 
   final idOut = _partHeader('foxy_message_ids.dart')
-    ..writeln('enum FoxyTextId {');
+    ..writeln('enum FoxyMessageId {');
   for (final entry in entryList) {
     final options = [
       if (entry.pluralSlot != null) 'pluralSlot: ${entry.pluralSlot}',
@@ -85,35 +85,35 @@ GeneratedTexts generate(
     ..writeln()
     ..writeln('  final String path;')
     ..writeln('  final int? pluralSlot;')
-    ..writeln('  const FoxyTextId(this.path, {this.pluralSlot});')
+    ..writeln('  const FoxyMessageId(this.path, {this.pluralSlot});')
     ..writeln('}');
 
   final msgOut = _partHeader('foxy_const_messages.dart')
     ..writeln(
       '/// Compile-time constant message references for all parameterless entries.',
     )
-    ..writeln('abstract final class FoxyMsg {');
+    ..writeln('abstract final class FoxyConstMessages {');
   for (final entry in entryList) {
     if (entry.names.isNotEmpty) continue;
     msgOut.writeln(
-      '  static const ${entry.id} = FoxyMessage.of(FoxyTextId.${entry.id});',
+      '  static const ${entry.id} = FoxyMessage.of(FoxyMessageId.${entry.id});',
     );
   }
   msgOut.writeln('}');
 
-  final termsOut = _partHeader('foxy_terms.dart');
+  final termsOut = _partHeader('foxy_message_accessors.dart');
   var firstGroup = true;
   for (final group in groups.entries) {
     if (!firstGroup) termsOut.writeln();
     firstGroup = false;
     if (group.key.isEmpty) {
       termsOut
-        ..writeln('class FoxyTerms<R> {')
+        ..writeln('class FoxyMessageAccessors<R> {')
         ..writeln(
-          '  static const msg = FoxyTerms<FoxyMessage>.forRenderer(FoxyMessage.create);',
+          '  static const msg = FoxyMessageAccessors<FoxyMessage>.forRenderer(FoxyMessage.create);',
         )
         ..writeln('  final _Emit<R> _emit;')
-        ..writeln('  const FoxyTerms.forRenderer(this._emit);');
+        ..writeln('  const FoxyMessageAccessors.forRenderer(this._emit);');
     } else {
       termsOut.writeln(
         'extension type ${_upper(_symbol(group.key))}Terms<R>._(_Emit<R> _emit) {',
@@ -132,12 +132,12 @@ GeneratedTexts generate(
 
   final zhOut = _writeCatalog(
     owner: 'foxy_translations_zh.dart',
-    className: 'FoxyCatalogZh',
+    className: 'FoxyTranslationsZh',
     compiled: compiledZh,
   );
   final enOut = _writeCatalog(
     owner: 'foxy_translations_en.dart',
-    className: 'FoxyCatalogEn',
+    className: 'FoxyTranslationsEn',
     compiled: compiledEn,
   );
 
@@ -228,7 +228,7 @@ extension _DartTerm on LanguageTerm {
   String get id => _symbol(path);
 
   String accessor(String name, Map<String, String> parameters) {
-    if (parameters.isEmpty) return 'R get $name => _emit(FoxyTextId.$id);';
+    if (parameters.isEmpty) return 'R get $name => _emit(FoxyMessageId.$id);';
     final arguments = names.map((key) {
       final kind = parameters[key]!;
       return '${kind == 'message' ? 'FoxyMessage' : kind} $key';
@@ -236,6 +236,6 @@ extension _DartTerm on LanguageTerm {
     final signature = parameters.length == 1
         ? arguments.single
         : '{required ${arguments.join(', required ')}}';
-    return 'R $name($signature) => _emit(FoxyTextId.$id, [${names.join(', ')}]);';
+    return 'R $name($signature) => _emit(FoxyMessageId.$id, [${names.join(', ')}]);';
   }
 }

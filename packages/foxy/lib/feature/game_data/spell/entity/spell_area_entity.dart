@@ -16,7 +16,7 @@ part 'spell_area_entity.g.dart';
 class SpellAreaEntity with _SpellAreaEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuSpellTitle,
+    FoxyConstMessages.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -25,7 +25,7 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuAreaTableTitle,
+    FoxyConstMessages.metadataMenuAreaTableTitle,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -34,7 +34,7 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataSpellAreaQuestStart,
+    FoxyConstMessages.metadataSpellAreaQuestStart,
     table: 'quest_template',
     column: 'ID',
   )
@@ -43,7 +43,7 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataSpellAreaQuestEnd,
+    FoxyConstMessages.metadataSpellAreaQuestEnd,
     table: 'quest_template',
     column: 'ID',
   )
@@ -52,43 +52,44 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataSpellAreaAuraSpell,
-    negativeMeaning: FoxyMsg.metadataSpellAreaAuraSpellNegativeMeaning,
+    FoxyConstMessages.metadataSpellAreaAuraSpell,
+    negativeMeaning:
+        FoxyConstMessages.metadataSpellAreaAuraSpellNegativeMeaning,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: FoxyMsg.metadataSpellAreaAuraSpellDescription,
+    description: FoxyConstMessages.metadataSpellAreaAuraSpellDescription,
   )
   @FoxyFullField('aura_spell', key: true)
   final int auraSpell;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataSkillLineAbilityRaceMask,
+    FoxyConstMessages.metadataSkillLineAbilityRaceMask,
     flags: ItemFlags.allowableRaceOptions,
-    description: FoxyMsg.metadataSpellAreaRacemaskDescription,
+    description: FoxyConstMessages.metadataSpellAreaRacemaskDescription,
   )
   @FoxyFullField('racemask', key: true)
   final int racemask;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureModelInfoGender,
+    FoxyConstMessages.metadataCreatureModelInfoGender,
     values: SpellEnums.spellAreaGenderOptions,
   )
   @FoxyFullField('gender', key: true)
   final int gender;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellAreaAutocast,
+    FoxyConstMessages.metadataSpellAreaAutocast,
     values: CreatureEnums.booleanOptions,
-    description: FoxyMsg.metadataSpellAreaAutocastDescription,
+    description: FoxyConstMessages.metadataSpellAreaAutocastDescription,
   )
   @FoxyFullField('autocast')
   final int autocast;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataSpellAreaQuestStartStatus,
+    FoxyConstMessages.metadataSpellAreaQuestStartStatus,
     flags: SpellFlags.spellAreaQuestStatusOptions,
   )
   @FoxyFullField('quest_start_status')
@@ -96,7 +97,7 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataSpellAreaQuestEndStatus,
+    FoxyConstMessages.metadataSpellAreaQuestEndStatus,
     flags: SpellFlags.spellAreaQuestStatusOptions,
   )
   @FoxyFullField('quest_end_status')

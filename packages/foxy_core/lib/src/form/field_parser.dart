@@ -9,7 +9,9 @@ abstract final class FieldParser {
     final v = double.tryParse(s);
     if (v == null) {
       final label = field.isEmpty
-          ? FoxyTexts.english.resolve(FoxyMsg.metadataFieldParserLabel)
+          ? FoxyTexts.english.resolve(
+              FoxyConstMessages.metadataFieldParserLabel,
+            )
           : field;
       throw FormatException('invalid number for "$label": $text');
     }
@@ -27,7 +29,9 @@ abstract final class FieldParser {
     final v = int.tryParse(s);
     if (v == null) {
       final label = field.isEmpty
-          ? FoxyTexts.english.resolve(FoxyMsg.metadataFieldParserLabel)
+          ? FoxyTexts.english.resolve(
+              FoxyConstMessages.metadataFieldParserLabel,
+            )
           : field;
       throw FormatException('invalid integer for "$label": $text');
     }
