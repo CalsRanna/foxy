@@ -164,7 +164,7 @@ class _GameObjectFields {
   );
 
   FoxyFormItem get guid => FoxyFormItem(
-    label: 'GUID',
+    label: texts.modules.gameObject.fields.guid,
     child: FoxyNumberInput<int>(
       controller: viewModel.guidController,
       placeholder: 'guid',

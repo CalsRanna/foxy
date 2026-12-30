@@ -53,5 +53,7 @@ agentProviderDialog:
   reasoningSummary: "Request a reasoning summary if the model supports it"
   responsesApiHint: "Use a provider that supports the Responses API. Foxy sends requests to {baseUrl}/responses."
   fields:
+    apiKey: "API key"
+    baseUrl: "Base URL"
     modelName: "Model name"
     reasoningSummary: "Reasoning"

@@ -227,7 +227,7 @@ class _CreatureFields {
   );
 
   FoxyFormItem get guid => FoxyFormItem(
-    label: 'GUID',
+    label: texts.modules.creature.fields.guid,
     child: FoxyNumberInput<int>(
       controller: viewModel.guidController,
       placeholder: 'guid',

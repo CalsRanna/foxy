@@ -32,6 +32,7 @@ fields:
   flight: "飞行模式"
   ground: "地面移动"
   groupAI: "编队行为"
+  guid: "实例编号"
   id: "生物模板"
   interactionPauseTimer: "交互停顿时长"
   leaderGuid: "队长实例"

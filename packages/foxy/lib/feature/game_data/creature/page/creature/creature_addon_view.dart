@@ -38,7 +38,7 @@ class CreatureAddonView extends StatelessWidget {
                   FoxyFormRow.detail(
                     children: [
                       FoxyFormItem(
-                        label: 'GUID',
+                        label: context.t.modules.creature.fields.guid,
                         child: FoxyNumberInput<int>(
                           controller: viewModel.guidController,
                           placeholder: 'guid',

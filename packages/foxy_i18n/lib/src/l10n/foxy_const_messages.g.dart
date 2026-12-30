@@ -70,6 +70,8 @@ abstract final class FoxyConstMessages {
   static const assistantAgentComposerStopHint = FoxyMessage.of(FoxyMessageId.assistantAgentComposerStopHint);
   static const assistantAgentMessageWidgetsCopyReplyFailed = FoxyMessage.of(FoxyMessageId.assistantAgentMessageWidgetsCopyReplyFailed);
   static const assistantAgentMessageWidgetsCopyResponse = FoxyMessage.of(FoxyMessageId.assistantAgentMessageWidgetsCopyResponse);
+  static const assistantAgentProviderDialogFieldsApiKey = FoxyMessage.of(FoxyMessageId.assistantAgentProviderDialogFieldsApiKey);
+  static const assistantAgentProviderDialogFieldsBaseUrl = FoxyMessage.of(FoxyMessageId.assistantAgentProviderDialogFieldsBaseUrl);
   static const assistantAgentProviderDialogFieldsModelName = FoxyMessage.of(FoxyMessageId.assistantAgentProviderDialogFieldsModelName);
   static const assistantAgentProviderDialogFieldsReasoningSummary = FoxyMessage.of(FoxyMessageId.assistantAgentProviderDialogFieldsReasoningSummary);
   static const assistantAgentProviderDialogInvalidBaseUrl = FoxyMessage.of(FoxyMessageId.assistantAgentProviderDialogInvalidBaseUrl);
@@ -6215,6 +6217,7 @@ abstract final class FoxyConstMessages {
   static const modulesConditionFieldsOptionId = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsOptionId);
   static const modulesConditionFieldsQuestId = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsQuestId);
   static const modulesConditionFieldsScriptName = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsScriptName);
+  static const modulesConditionFieldsSmartAiGuid = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsSmartAiGuid);
   static const modulesConditionFieldsSourceEntry = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsSourceEntry);
   static const modulesConditionFieldsSourceGroup = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsSourceGroup);
   static const modulesConditionFieldsSourceId = FoxyMessage.of(FoxyMessageId.modulesConditionFieldsSourceId);
@@ -6260,6 +6263,7 @@ abstract final class FoxyConstMessages {
   static const modulesCreatureFieldsFlight = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsFlight);
   static const modulesCreatureFieldsGround = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsGround);
   static const modulesCreatureFieldsGroupAI = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsGroupAI);
+  static const modulesCreatureFieldsGuid = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsGuid);
   static const modulesCreatureFieldsId = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsId);
   static const modulesCreatureFieldsInteractionPauseTimer = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsInteractionPauseTimer);
   static const modulesCreatureFieldsLeaderGuid = FoxyMessage.of(FoxyMessageId.modulesCreatureFieldsLeaderGuid);
@@ -6496,6 +6500,7 @@ abstract final class FoxyConstMessages {
   static const modulesCreatureTextFieldsDuration = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsDuration);
   static const modulesCreatureTextFieldsEmote = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsEmote);
   static const modulesCreatureTextFieldsGroupId = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsGroupId);
+  static const modulesCreatureTextFieldsId = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsId);
   static const modulesCreatureTextFieldsLanguage = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsLanguage);
   static const modulesCreatureTextFieldsProbability = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsProbability);
   static const modulesCreatureTextFieldsSound = FoxyMessage.of(FoxyMessageId.modulesCreatureTextFieldsSound);
@@ -6754,6 +6759,7 @@ abstract final class FoxyConstMessages {
   static const modulesGameObjectColumnsTemplateName = FoxyMessage.of(FoxyMessageId.modulesGameObjectColumnsTemplateName);
   static const modulesGameObjectFieldsAnimProgress = FoxyMessage.of(FoxyMessageId.modulesGameObjectFieldsAnimProgress);
   static const modulesGameObjectFieldsAreaId = FoxyMessage.of(FoxyMessageId.modulesGameObjectFieldsAreaId);
+  static const modulesGameObjectFieldsGuid = FoxyMessage.of(FoxyMessageId.modulesGameObjectFieldsGuid);
   static const modulesGameObjectFieldsId = FoxyMessage.of(FoxyMessageId.modulesGameObjectFieldsId);
   static const modulesGameObjectFieldsInvisibilityType = FoxyMessage.of(FoxyMessageId.modulesGameObjectFieldsInvisibilityType);
   static const modulesGameObjectFieldsInvisibilityValue = FoxyMessage.of(FoxyMessageId.modulesGameObjectFieldsInvisibilityValue);
@@ -6795,6 +6801,7 @@ abstract final class FoxyConstMessages {
   static const modulesGameObjectTemplateColumnsQuest = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateColumnsQuest);
   static const modulesGameObjectTemplateColumnsType = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateColumnsType);
   static const modulesGameObjectTemplateDisabledTabTooltips = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateDisabledTabTooltips);
+  static const modulesGameObjectTemplateFieldsAiName = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateFieldsAiName);
   static const modulesGameObjectTemplateFieldsCastBarCaption = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateFieldsCastBarCaption);
   static const modulesGameObjectTemplateFieldsChance = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateFieldsChance);
   static const modulesGameObjectTemplateFieldsComment = FoxyMessage.of(FoxyMessageId.modulesGameObjectTemplateFieldsComment);
@@ -7462,6 +7469,8 @@ abstract final class FoxyConstMessages {
   static const modulesQuestTemplateFieldsObjectiveText4 = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsObjectiveText4);
   static const modulesQuestTemplateFieldsPOIContinent = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsPOIContinent);
   static const modulesQuestTemplateFieldsPOIPriority = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsPOIPriority);
+  static const modulesQuestTemplateFieldsPOIX = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsPOIX);
+  static const modulesQuestTemplateFieldsPOIY = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsPOIY);
   static const modulesQuestTemplateFieldsPrevQuestID = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsPrevQuestID);
   static const modulesQuestTemplateFieldsProvidedItemCount = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsProvidedItemCount);
   static const modulesQuestTemplateFieldsQuest = FoxyMessage.of(FoxyMessageId.modulesQuestTemplateFieldsQuest);
@@ -7724,6 +7733,7 @@ abstract final class FoxyConstMessages {
   static const modulesSmartScriptFieldsEventFlags = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsEventFlags);
   static const modulesSmartScriptFieldsEventPhaseMask = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsEventPhaseMask);
   static const modulesSmartScriptFieldsEventType = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsEventType);
+  static const modulesSmartScriptFieldsId = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsId);
   static const modulesSmartScriptFieldsLinkEventId = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsLinkEventId);
   static const modulesSmartScriptFieldsOrientation = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsOrientation);
   static const modulesSmartScriptFieldsSourceType = FoxyMessage.of(FoxyMessageId.modulesSmartScriptFieldsSourceType);

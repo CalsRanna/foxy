@@ -32,7 +32,7 @@ class GameObjectAddonView extends StatelessWidget {
                 FoxyFormRow.detail(
                   children: [
                     FoxyFormItem(
-                      label: 'GUID',
+                      label: context.t.modules.gameObject.fields.guid,
                       child: FoxyNumberInput<int>(
                         controller: viewModel.guidController,
                         placeholder: 'guid',

@@ -578,14 +578,14 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
             ),
           ),
           FoxyFormItem(
-            label: 'POI X',
+            label: context.t.modules.questTemplate.fields.pOIX,
             child: FoxyNumberInput<double>(
               placeholder: 'POIx',
               controller: vm.poiXController,
             ),
           ),
           FoxyFormItem(
-            label: 'POI Y',
+            label: context.t.modules.questTemplate.fields.pOIY,
             child: FoxyNumberInput<double>(
               placeholder: 'POIy',
               controller: vm.poiYController,

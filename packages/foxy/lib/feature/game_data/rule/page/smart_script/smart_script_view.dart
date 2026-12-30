@@ -72,7 +72,11 @@ class SmartScriptView extends StatelessWidget {
                             placeholder: 'source_type',
                           ),
                         ),
-                        _numberItem('ID', 'id', viewModel.idController),
+                        _numberItem(
+                          context.t.modules.smartScript.fields.id,
+                          'id',
+                          viewModel.idController,
+                        ),
                         _numberItem(
                           context.t.modules.smartScript.fields.linkEventId,
                           'link',

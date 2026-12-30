@@ -60,7 +60,7 @@ class CreatureTextView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: 'ID',
+              label: context.t.modules.creatureText.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',

@@ -44,6 +44,8 @@ fields:
   "objectiveText4": "Objective 4"
   pOIContinent: "POI map"
   pOIPriority: "POI priority"
+  pOIX: "POI X"
+  pOIY: "POI Y"
   prevQuestID: "Prev. quest"
   providedItemCount: "Supply count"
   quest: "Quest ID"

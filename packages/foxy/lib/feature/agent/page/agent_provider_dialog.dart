@@ -50,7 +50,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
         spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormItem(
-            label: 'Base URL',
+            label: context.t.assistant.agentProviderDialog.fields.baseUrl,
             child: FoxyStringInput(
               controller: _baseUrlController,
               placeholder: 'https://api.openai.com/v1',
@@ -66,7 +66,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             ),
           ),
           FoxyFormItem(
-            label: 'API Key',
+            label: context.t.assistant.agentProviderDialog.fields.apiKey,
             child: FoxyStringInput(
               controller: _apiKeyController,
               placeholder:

@@ -32,6 +32,7 @@ fields:
   flight: "Flight mode"
   ground: "Ground mode"
   groupAI: "Formation"
+  guid: "Spawn GUID"
   id: "Creature ID"
   interactionPauseTimer: "Pause (ms)"
   leaderGuid: "Leader GUID"

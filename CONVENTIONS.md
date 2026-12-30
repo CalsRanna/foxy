@@ -80,6 +80,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
 | `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
 | `entity_scalar_only` | Entity 的实例字段按列声明，显式或推断类型均不得为 `List`、`Map` 或 `Set`。静态查找表和局部计算可用集合 |
+| `form_item_label_use_i18n` | `FoxyFormItem(label: ...)` 的标签必须来自 i18n：`context.t` 词条访问器、`context.t.resolve(...)` / `context.t.resolveOr(...)`（消息不得来自 `FoxyMessage.literal`）或 `null` / 省略；局部变量、形参实参与无副作用方法返回值会向下追溯，条件与 switch 表达式的每个分支都须满足，禁止硬编码字符串字面量 |
 | `foxy_filter_type_match` | `@FoxyFilter` 的构造器必须与目标列的 Dart 类型一致（`text`→`String`、`integer`→`int`、`decimal`→`double`、`boolean`→`bool`） |
 | `foxy_form_dialog_layout` | `FoxyFormDialog` 表单用 `FoxyFormRow.dialog`，每行传入 1 至 3 个带标签的 `FoxyFormItem`，组件固定三列等宽并补齐空列。动态字段在原列中切换 |
 | `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |

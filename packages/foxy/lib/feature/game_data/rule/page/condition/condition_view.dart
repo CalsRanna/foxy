@@ -316,7 +316,7 @@ class ConditionView extends StatelessWidget {
       15 => context.t.modules.condition.fields.optionId,
       16 || 20 || 29 => context.t.modules.condition.fields.creatureId,
       19 => context.t.modules.condition.fields.questId,
-      22 => 'SmartAI/GUID',
+      22 => context.t.modules.condition.fields.smartAiGuid,
       23 => context.t.modules.condition.fields.itemId,
       30 =>
         sourceGroup == 0
