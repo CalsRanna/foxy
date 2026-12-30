@@ -10,7 +10,7 @@ part 'creature_template_movement_entity.g.dart';
 class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuCreatureTemplateTitle,
+    FoxyConstMessages.metadataMenuCreatureTemplateTitle,
     table: 'creature_template',
     column: 'entry',
   )
@@ -19,7 +19,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureMovementOverrideGround,
+    FoxyConstMessages.metadataCreatureMovementOverrideGround,
     values: CreatureEnums.creatureGroundMovementOptions,
   )
   @FoxyFullField('Ground')
@@ -27,7 +27,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureMovementOverrideSwim,
+    FoxyConstMessages.metadataCreatureMovementOverrideSwim,
     values: CreatureEnums.booleanOptions,
   )
   @FoxyFullField('Swim')
@@ -35,7 +35,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureMovementOverrideFlight,
+    FoxyConstMessages.metadataCreatureMovementOverrideFlight,
     values: CreatureEnums.creatureFlightMovementOptions,
   )
   @FoxyFullField('Flight')
@@ -43,7 +43,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureMovementOverrideRooted,
+    FoxyConstMessages.metadataCreatureMovementOverrideRooted,
     values: CreatureEnums.booleanOptions,
   )
   @FoxyFullField('Rooted')
@@ -51,7 +51,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureMovementOverrideChase,
+    FoxyConstMessages.metadataCreatureMovementOverrideChase,
     values: CreatureEnums.creatureChaseMovementOptions,
   )
   @FoxyFullField('Chase')
@@ -59,7 +59,7 @@ class CreatureTemplateMovementEntity with _CreatureTemplateMovementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataCreatureMovementOverrideRandom,
+    FoxyConstMessages.metadataCreatureMovementOverrideRandom,
     values: CreatureEnums.creatureRandomMovementOptions,
   )
   @FoxyFullField('Random')

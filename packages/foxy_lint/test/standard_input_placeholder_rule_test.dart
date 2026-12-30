@@ -14,7 +14,7 @@ void main() {
 @reflectiveTest
 class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
   static const _localizedFilters = r"""
-abstract final class FoxyMsg {
+abstract final class FoxyConstMessages {
   static const filtersEntry = '编号（entry）';
   static const filtersName = '名称（name）';
   static const other = '其他';
@@ -24,8 +24,8 @@ class FoxyListModule<T extends Record> {
   const FoxyListModule({required this.filters});
 }
 const _module = FoxyListModule(filters: (
-  entry: FoxyMsg.filtersEntry,
-  name: FoxyMsg.filtersName,
+  entry: FoxyConstMessages.filtersEntry,
+  name: FoxyConstMessages.filtersName,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});
@@ -102,7 +102,7 @@ class SampleListPage {
 
   void test_literalAndOtherFilters_report() async {
     const source = r"""
-class FoxyMsg {
+class FoxyConstMessages {
   static const filtersEntry = '编号（entry）';
   static const other = '其他';
 }
@@ -112,7 +112,7 @@ class FoxyListModule<T extends Record> {
 }
 const _module = FoxyListModule(filters: (
   entry: '编号（entry）',
-  name: FoxyMsg.other,
+  name: FoxyConstMessages.other,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});
@@ -133,7 +133,10 @@ Object build(Context context) => FoxyListPageLayout(
 """;
     await assertDiagnostics(source, [
       lint(source.lastIndexOf("'编号（entry）'"), "'编号（entry）'".length),
-      lint(source.lastIndexOf('FoxyMsg.other'), 'FoxyMsg.other'.length),
+      lint(
+        source.lastIndexOf('FoxyConstMessages.other'),
+        'FoxyConstMessages.other'.length,
+      ),
     ]);
   }
 
@@ -157,7 +160,7 @@ Object build(Context context) => FoxyListPageLayout(
 
   void test_reorderedAndUnusedLabels_report() async {
     const source = r"""
-abstract final class FoxyMsg {
+abstract final class FoxyConstMessages {
   static const filtersEntry = 1;
   static const filtersName = 2;
 }
@@ -166,8 +169,8 @@ class FoxyListModule<T extends Record> {
   const FoxyListModule({required this.filters});
 }
 const _module = FoxyListModule(filters: (
-  entry: FoxyMsg.filtersEntry,
-  name: FoxyMsg.filtersName,
+  entry: FoxyConstMessages.filtersEntry,
+  name: FoxyConstMessages.filtersName,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});
@@ -188,7 +191,10 @@ Object build(Context context) => FoxyListPageLayout(
 );
 """;
     await assertDiagnostics(source, [
-      lint(source.indexOf('FoxyMsg.filtersName'), 'FoxyMsg.filtersName'.length),
+      lint(
+        source.indexOf('FoxyConstMessages.filtersName'),
+        'FoxyConstMessages.filtersName'.length,
+      ),
       lint(
         source.indexOf('placeholder: context.t.resolve(_module.filters.name)'),
         'placeholder: context.t.resolve(_module.filters.name)'.length,
@@ -198,7 +204,7 @@ Object build(Context context) => FoxyListPageLayout(
 
   void test_standardListPlaceholders_doesNotReport() async {
     await assertNoDiagnostics(r"""
-abstract final class FoxyMsg {
+abstract final class FoxyConstMessages {
   static const filtersEntry = '编号（entry）';
   static const filtersName = '名称（name）';
   static const filtersRank = '法术编号（SpellRank0..8）';
@@ -208,9 +214,9 @@ class FoxyListModule<T extends Record> {
   const FoxyListModule({required this.filters});
 }
 const _module = FoxyListModule(filters: (
-  entry: FoxyMsg.filtersEntry,
-  name: FoxyMsg.filtersName,
-  rank: FoxyMsg.filtersRank,
+  entry: FoxyConstMessages.filtersEntry,
+  name: FoxyConstMessages.filtersName,
+  rank: FoxyConstMessages.filtersRank,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});

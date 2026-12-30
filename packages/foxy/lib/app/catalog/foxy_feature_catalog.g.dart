@@ -7,17 +7,17 @@ abstract final class FoxyFeatureCatalog {
     'achievement': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_achievement',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersAchievementTitleLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersAchievementTitleLangZhCN,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCriteria,
+          label: FoxyConstMessages.tabsCriteria,
           table: 'foxy.dbc_achievement_criteria',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsRewards,
+          label: FoxyConstMessages.tabsRewards,
           table: 'achievement_reward',
           localeTable: 'achievement_reward_locale',
           kind: FoxyFeatureTabKind.form,
@@ -27,12 +27,12 @@ abstract final class FoxyFeatureCatalog {
     'areaTable': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_area_table',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersAreaTableAreanameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersAreaTableAreanameLangZhCN,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsFishingLoot,
+          label: FoxyConstMessages.tabsFishingLoot,
           table: 'fishing_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -41,22 +41,22 @@ abstract final class FoxyFeatureCatalog {
     'areaTrigger': FoxyFeatureModule(
       primaryTable: 'areatrigger',
       filters: [
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersAreaTriggerMap,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersAreaTriggerMap,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsDestination,
+          label: FoxyConstMessages.tabsDestination,
           table: 'areatrigger_teleport',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsQuestRelations,
+          label: FoxyConstMessages.tabsQuestRelations,
           table: 'areatrigger_involvedrelation',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsInn,
+          label: FoxyConstMessages.tabsInn,
           table: 'areatrigger_tavern',
           kind: FoxyFeatureTabKind.form,
         ),
@@ -66,43 +66,46 @@ abstract final class FoxyFeatureCatalog {
       primaryTable: 'broadcast_text',
       localeTable: 'broadcast_text_locale',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersBroadcastTextMaletextFemaletext,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersBroadcastTextMaletextFemaletext,
       ],
     ),
     'condition': FoxyFeatureModule(
       primaryTable: 'conditions',
       filters: [
-        FoxyMsg.filtersConditionSourcetypeorreferenceid,
-        FoxyMsg.filtersConditionSourceentry,
+        FoxyConstMessages.filtersConditionSourcetypeorreferenceid,
+        FoxyConstMessages.filtersConditionSourceentry,
       ],
     ),
     'creature': FoxyFeatureModule(
       primaryTable: 'creature',
-      filters: [FoxyMsg.filtersSharedGuid, FoxyMsg.filtersCreatureName],
+      filters: [
+        FoxyConstMessages.filtersSharedGuid,
+        FoxyConstMessages.filtersCreatureName,
+      ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsAddon,
+          label: FoxyConstMessages.tabsAddon,
           table: 'creature_addon',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsMovementOverrides,
+          label: FoxyConstMessages.tabsMovementOverrides,
           table: 'creature_movement_override',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsWaypoints,
+          label: FoxyConstMessages.tabsWaypoints,
           table: 'waypoint_data',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCreatureFormation,
+          label: FoxyConstMessages.tabsCreatureFormation,
           table: 'creature_formations',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSmartaiScripts,
+          label: FoxyConstMessages.tabsSmartaiScripts,
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -111,105 +114,105 @@ abstract final class FoxyFeatureCatalog {
     'creatureLootTemplate': FoxyFeatureModule(
       primaryTable: 'creature_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'creatureTemplate': FoxyFeatureModule(
       primaryTable: 'creature_template',
       localeTable: 'creature_template_locale',
       filters: [
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersCreatureTemplateName,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersCreatureTemplateName,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsAddon,
+          label: FoxyConstMessages.tabsAddon,
           table: 'creature_template_addon',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsWaypoints,
+          label: FoxyConstMessages.tabsWaypoints,
           table: 'waypoint_data',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsModels,
+          label: FoxyConstMessages.tabsModels,
           table: 'creature_template_model',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsMovement,
+          label: FoxyConstMessages.tabsMovement,
           table: 'creature_template_movement',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsKillReputation,
+          label: FoxyConstMessages.tabsKillReputation,
           table: 'creature_onkill_reputation',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsResistances,
+          label: FoxyConstMessages.tabsResistances,
           table: 'creature_template_resistance',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCreatureSpells,
+          label: FoxyConstMessages.tabsCreatureSpells,
           table: 'creature_template_spell',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsEquipment,
+          label: FoxyConstMessages.tabsEquipment,
           table: 'creature_equip_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsQuestItems,
+          label: FoxyConstMessages.tabsQuestItems,
           table: 'creature_questitem',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsVendor,
+          label: FoxyConstMessages.tabsVendor,
           table: 'npc_vendor',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsTrainer,
+          label: FoxyConstMessages.tabsTrainer,
           table: 'creature_default_trainer',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsKillLoot,
+          label: FoxyConstMessages.tabsKillLoot,
           table: 'creature_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsPickpocketingLoot,
+          label: FoxyConstMessages.tabsPickpocketingLoot,
           table: 'pickpocketing_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSkinningLoot,
+          label: FoxyConstMessages.tabsSkinningLoot,
           table: 'skinning_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCreatureText,
+          label: FoxyConstMessages.tabsCreatureText,
           table: 'creature_text',
           localeTable: 'creature_text_locale',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSmartaiScripts,
+          label: FoxyConstMessages.tabsSmartaiScripts,
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsLinkedQuests,
+          label: FoxyConstMessages.tabsLinkedQuests,
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSpawns,
+          label: FoxyConstMessages.tabsSpawns,
           table: 'creature',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -219,27 +222,27 @@ abstract final class FoxyFeatureCatalog {
       primaryTable: 'creature_text',
       localeTable: 'creature_text_locale',
       filters: [
-        FoxyMsg.filtersCreatureTextCreatureidName,
-        FoxyMsg.filtersCreatureTextText,
-        FoxyMsg.filtersCreatureTextComment,
+        FoxyConstMessages.filtersCreatureTextCreatureidName,
+        FoxyConstMessages.filtersCreatureTextText,
+        FoxyConstMessages.filtersCreatureTextComment,
       ],
     ),
     'currencyType': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_currency_types',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersCurrencyTypeItemid,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersCurrencyTypeItemid,
       ],
     ),
     'dbcFaction': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_faction',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemSetNameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemSetNameLangZhCN,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsFactionTemplate,
+          label: FoxyConstMessages.tabsFactionTemplate,
           table: 'foxy.dbc_faction_template',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -248,35 +251,35 @@ abstract final class FoxyFeatureCatalog {
     'dbcFactionTemplate': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_faction_template',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersDbcFactionTemplateNameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersDbcFactionTemplateNameLangZhCN,
       ],
     ),
     'disable': FoxyFeatureModule(
       primaryTable: 'disables',
       filters: [
-        FoxyMsg.filtersDisableSourcetype,
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersDisableCommentOrParams,
+        FoxyConstMessages.filtersDisableSourcetype,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersDisableCommentOrParams,
       ],
     ),
     'disenchantLootTemplate': FoxyFeatureModule(
       primaryTable: 'disenchant_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'dungeonAccessTemplate': FoxyFeatureModule(
       primaryTable: 'dungeon_access_template',
       filters: [
-        FoxyMsg.filtersDungeonAccessTemplateId,
-        FoxyMsg.filtersDungeonAccessTemplateMapId,
-        FoxyMsg.filtersCreatureTextComment,
+        FoxyConstMessages.filtersDungeonAccessTemplateId,
+        FoxyConstMessages.filtersDungeonAccessTemplateMapId,
+        FoxyConstMessages.filtersCreatureTextComment,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsRequirements,
+          label: FoxyConstMessages.tabsRequirements,
           table: 'dungeon_access_requirements',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -284,10 +287,13 @@ abstract final class FoxyFeatureCatalog {
     ),
     'emoteText': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_emotes_text',
-      filters: [FoxyMsg.filtersBroadcastTextId, FoxyMsg.filtersEmoteTextName],
+      filters: [
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersEmoteTextName,
+      ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsText,
+          label: FoxyConstMessages.tabsText,
           table: 'foxy.dbc_emotes_text_data',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -296,56 +302,56 @@ abstract final class FoxyFeatureCatalog {
     'fishingLootTemplate': FoxyFeatureModule(
       primaryTable: 'fishing_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersFishingLootTemplateAreanameLangZhCN,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersFishingLootTemplateAreanameLangZhCN,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'gameEvent': FoxyFeatureModule(
       primaryTable: 'game_event',
       filters: [
-        FoxyMsg.filtersGameEventEvententry,
-        FoxyMsg.filtersSpellGroupDescription,
-        FoxyMsg.filtersGameEventHoliday,
+        FoxyConstMessages.filtersGameEventEvententry,
+        FoxyConstMessages.filtersSpellGroupDescription,
+        FoxyConstMessages.filtersGameEventHoliday,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsEventCreatures,
+          label: FoxyConstMessages.tabsEventCreatures,
           table: 'game_event_creature',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsEventObjects,
+          label: FoxyConstMessages.tabsEventObjects,
           table: 'game_event_gameobject',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCreatureQuests,
+          label: FoxyConstMessages.tabsCreatureQuests,
           table: 'game_event_creature_quest',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsObjectQuests,
+          label: FoxyConstMessages.tabsObjectQuests,
           table: 'game_event_gameobject_quest',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsEventItems,
+          label: FoxyConstMessages.tabsEventItems,
           table: 'game_event_npc_vendor',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSpawnPool,
+          label: FoxyConstMessages.tabsSpawnPool,
           table: 'game_event_pool',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSeasonalQuests,
+          label: FoxyConstMessages.tabsSeasonalQuests,
           table: 'game_event_seasonal_questrelation',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsPrerequisites,
+          label: FoxyConstMessages.tabsPrerequisites,
           table: 'game_event_prerequisite',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -353,15 +359,18 @@ abstract final class FoxyFeatureCatalog {
     ),
     'gameObject': FoxyFeatureModule(
       primaryTable: 'gameobject',
-      filters: [FoxyMsg.filtersSharedGuid, FoxyMsg.filtersCreatureName],
+      filters: [
+        FoxyConstMessages.filtersSharedGuid,
+        FoxyConstMessages.filtersCreatureName,
+      ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsAddon,
+          label: FoxyConstMessages.tabsAddon,
           table: 'gameobject_addon',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSmartaiScripts,
+          label: FoxyConstMessages.tabsSmartaiScripts,
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -370,44 +379,44 @@ abstract final class FoxyFeatureCatalog {
     'gameObjectLootTemplate': FoxyFeatureModule(
       primaryTable: 'gameobject_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'gameObjectTemplate': FoxyFeatureModule(
       primaryTable: 'gameobject_template',
       localeTable: 'gameobject_template_locale',
       filters: [
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersCreatureTemplateName,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersCreatureTemplateName,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsAddon,
+          label: FoxyConstMessages.tabsAddon,
           table: 'gameobject_template_addon',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsQuestItems,
+          label: FoxyConstMessages.tabsQuestItems,
           table: 'gameobject_questitem',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsObjectLoot,
+          label: FoxyConstMessages.tabsObjectLoot,
           table: 'gameobject_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSmartaiScripts,
+          label: FoxyConstMessages.tabsSmartaiScripts,
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsLinkedQuests,
+          label: FoxyConstMessages.tabsLinkedQuests,
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSpawns,
+          label: FoxyConstMessages.tabsSpawns,
           table: 'gameobject',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -416,31 +425,34 @@ abstract final class FoxyFeatureCatalog {
     'gameTele': FoxyFeatureModule(
       primaryTable: 'game_tele',
       filters: [
-        FoxyMsg.filtersDungeonAccessTemplateId,
-        FoxyMsg.filtersCreatureTemplateName,
-        FoxyMsg.filtersGameTeleMapMapnameLangZhCN,
+        FoxyConstMessages.filtersDungeonAccessTemplateId,
+        FoxyConstMessages.filtersCreatureTemplateName,
+        FoxyConstMessages.filtersGameTeleMapMapnameLangZhCN,
       ],
     ),
     'gemProperty': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_gem_properties',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersGemPropertyEnchantId,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersGemPropertyEnchantId,
       ],
     ),
     'glyphProperty': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_glyph_properties',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersGlyphPropertySpellid,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersGlyphPropertySpellid,
       ],
     ),
     'gossipMenu': FoxyFeatureModule(
       primaryTable: 'gossip_menu',
-      filters: [FoxyMsg.filtersGossipMenuMenuid, FoxyMsg.filtersGossipMenuText],
+      filters: [
+        FoxyConstMessages.filtersGossipMenuMenuid,
+        FoxyConstMessages.filtersGossipMenuText,
+      ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsOptions,
+          label: FoxyConstMessages.tabsOptions,
           table: 'gossip_menu_option',
           localeTable: 'gossip_menu_option_locale',
           kind: FoxyFeatureTabKind.table,
@@ -451,87 +463,87 @@ abstract final class FoxyFeatureCatalog {
       primaryTable: 'gossip_menu_option',
       localeTable: 'gossip_menu_option_locale',
       filters: [
-        FoxyMsg.filtersGossipMenuOptionMenuid,
-        FoxyMsg.filtersGossipMenuOptionOptiontext,
-        FoxyMsg.filtersGossipMenuOptionActionmenuid,
+        FoxyConstMessages.filtersGossipMenuOptionMenuid,
+        FoxyConstMessages.filtersGossipMenuOptionOptiontext,
+        FoxyConstMessages.filtersGossipMenuOptionActionmenuid,
       ],
     ),
     'holiday': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_holidays',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersHolidayTexturefilename,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersHolidayTexturefilename,
       ],
     ),
     'instanceTemplate': FoxyFeatureModule(
       primaryTable: 'instance_template',
       filters: [
-        FoxyMsg.filtersAreaTriggerMap,
-        FoxyMsg.filtersInstanceTemplateScript,
+        FoxyConstMessages.filtersAreaTriggerMap,
+        FoxyConstMessages.filtersInstanceTemplateScript,
       ],
     ),
     'itemDisplayInfo': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_display_info',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemDisplayInfoModelOrIcon,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemDisplayInfoModelOrIcon,
       ],
     ),
     'itemEnchantmentTemplate': FoxyFeatureModule(
       primaryTable: 'item_enchantment_template',
       filters: [
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersItemEnchantmentTemplateEnch,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersItemEnchantmentTemplateEnch,
       ],
     ),
     'itemExtendedCost': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_extended_cost',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'itemRandomProperties': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_random_properties',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemRandomPropertiesNameLangZhCNName,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemRandomPropertiesNameLangZhCNName,
       ],
     ),
     'itemRandomSuffix': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_random_suffix',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemRandomSuffixNameLangZhCNInternalname,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemRandomSuffixNameLangZhCNInternalname,
       ],
     ),
     'itemSet': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_set',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemSetNameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemSetNameLangZhCN,
       ],
     ),
     'itemTemplate': FoxyFeatureModule(
       primaryTable: 'item_template',
       localeTable: 'item_template_locale',
       filters: [
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersCreatureTemplateName,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersCreatureTemplateName,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsItemLoot,
+          label: FoxyConstMessages.tabsItemLoot,
           table: 'item_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsProspectingLoot,
+          label: FoxyConstMessages.tabsProspectingLoot,
           table: 'prospecting_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsMillingLoot,
+          label: FoxyConstMessages.tabsMillingLoot,
           table: 'milling_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -540,65 +552,71 @@ abstract final class FoxyFeatureCatalog {
     'mailLootTemplate': FoxyFeatureModule(
       primaryTable: 'mail_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersMailLootTemplateSubjectLangZhCN,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersMailLootTemplateSubjectLangZhCN,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'npcText': FoxyFeatureModule(
       primaryTable: 'npc_text',
       localeTable: 'npc_text_locale',
-      filters: [FoxyMsg.filtersBroadcastTextId, FoxyMsg.filtersGossipMenuText],
+      filters: [
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersGossipMenuText,
+      ],
     ),
     'npcVendor': FoxyFeatureModule(
       primaryTable: 'npc_vendor',
       filters: [
-        FoxyMsg.filtersNpcVendorEntryName,
-        FoxyMsg.filtersNpcVendorItemName,
-        FoxyMsg.filtersNpcVendorExtendedcost,
+        FoxyConstMessages.filtersNpcVendorEntryName,
+        FoxyConstMessages.filtersNpcVendorItemName,
+        FoxyConstMessages.filtersNpcVendorExtendedcost,
       ],
     ),
     'pageText': FoxyFeatureModule(
       primaryTable: 'page_text',
       localeTable: 'page_text_locale',
-      filters: [FoxyMsg.filtersBroadcastTextId, FoxyMsg.filtersPageTextText],
+      filters: [
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersPageTextText,
+      ],
     ),
     'pickpocketingLootTemplate': FoxyFeatureModule(
       primaryTable: 'pickpocketing_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'playerCreateInfo': FoxyFeatureModule(
       primaryTable: 'playercreateinfo',
       filters: [
-        FoxyMsg.filtersPlayerCreateInfoRace,
-        FoxyMsg.filtersPlayerCreateInfoLabelClass,
+        FoxyConstMessages.filtersPlayerCreateInfoRace,
+        FoxyConstMessages.filtersPlayerCreateInfoLabelClass,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsActionButtons,
+          label: FoxyConstMessages.tabsActionButtons,
           table: 'playercreateinfo_action',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsStartingItems,
+          label: FoxyConstMessages.tabsStartingItems,
           table: 'playercreateinfo_item',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsStartingSkills,
+          label: FoxyConstMessages.tabsStartingSkills,
           table: 'playercreateinfo_skills',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCustomSpells,
+          label: FoxyConstMessages.tabsCustomSpells,
           table: 'playercreateinfo_spell_custom',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsLoginSpells,
+          label: FoxyConstMessages.tabsLoginSpells,
           table: 'playercreateinfo_cast_spell',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -607,27 +625,27 @@ abstract final class FoxyFeatureCatalog {
     'poolTemplate': FoxyFeatureModule(
       primaryTable: 'pool_template',
       filters: [
-        FoxyMsg.filtersCreatureTemplateEntry,
-        FoxyMsg.filtersSpellGroupDescription,
+        FoxyConstMessages.filtersCreatureTemplateEntry,
+        FoxyConstMessages.filtersSpellGroupDescription,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCreatures,
+          label: FoxyConstMessages.tabsCreatures,
           table: 'pool_creature',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsObjects,
+          label: FoxyConstMessages.tabsObjects,
           table: 'pool_gameobject',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSubpools,
+          label: FoxyConstMessages.tabsSubpools,
           table: 'pool_pool',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsQuests,
+          label: FoxyConstMessages.tabsQuests,
           table: 'pool_quest',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -635,69 +653,69 @@ abstract final class FoxyFeatureCatalog {
     ),
     'questFactionReward': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_quest_faction_reward',
-      filters: [FoxyMsg.filtersBroadcastTextId],
+      filters: [FoxyConstMessages.filtersBroadcastTextId],
     ),
     'questInfo': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_quest_info',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersQuestInfoInfonameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersQuestInfoInfonameLangZhCN,
       ],
     ),
     'questSort': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_quest_sort',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersQuestSortSortnameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersQuestSortSortnameLangZhCN,
       ],
     ),
     'questTemplate': FoxyFeatureModule(
       primaryTable: 'quest_template',
       localeTable: 'quest_template_locale',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersQuestTemplateLogtitle,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersQuestTemplateLogtitle,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsAddon,
+          label: FoxyConstMessages.tabsAddon,
           table: 'quest_template_addon',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsOfferEmotes,
+          label: FoxyConstMessages.tabsOfferEmotes,
           table: 'quest_details',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCompletionDialogue,
+          label: FoxyConstMessages.tabsCompletionDialogue,
           table: 'quest_request_items',
           localeTable: 'quest_request_items_locale',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsRewardDialogue,
+          label: FoxyConstMessages.tabsRewardDialogue,
           table: 'quest_offer_reward',
           localeTable: 'quest_offer_reward_locale',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsFetchingNpc,
+          label: FoxyConstMessages.tabsFetchingNpc,
           table: 'creature_queststarter',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsDeliveryNpc,
+          label: FoxyConstMessages.tabsDeliveryNpc,
           table: 'creature_questender',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsStartingObjects,
+          label: FoxyConstMessages.tabsStartingObjects,
           table: 'gameobject_queststarter',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsEndingObjects,
+          label: FoxyConstMessages.tabsEndingObjects,
           table: 'gameobject_questender',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -706,35 +724,35 @@ abstract final class FoxyFeatureCatalog {
     'referenceLootTemplate': FoxyFeatureModule(
       primaryTable: 'reference_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'scalingStatDistribution': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_scaling_stat_distribution',
-      filters: [FoxyMsg.filtersBroadcastTextId],
+      filters: [FoxyConstMessages.filtersBroadcastTextId],
     ),
     'scalingStatValue': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_scaling_stat_values',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersScalingStatValueCharlevel,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersScalingStatValueCharlevel,
       ],
     ),
     'skillLine': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_skill_line',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersSkillLineDisplaynameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersSkillLineDisplaynameLangZhCN,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsLinkedSpells,
+          label: FoxyConstMessages.tabsLinkedSpells,
           table: 'foxy.dbc_skill_line_ability',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsRaceAndClassRestrictions,
+          label: FoxyConstMessages.tabsRaceAndClassRestrictions,
           table: 'foxy.dbc_skill_race_class_info',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -743,56 +761,56 @@ abstract final class FoxyFeatureCatalog {
     'skinningLootTemplate': FoxyFeatureModule(
       primaryTable: 'skinning_loot_template',
       filters: [
-        FoxyMsg.filtersCreatureLootTemplateEntry,
-        FoxyMsg.filtersItemExtendedCostName,
+        FoxyConstMessages.filtersCreatureLootTemplateEntry,
+        FoxyConstMessages.filtersItemExtendedCostName,
       ],
     ),
     'smartScript': FoxyFeatureModule(
       primaryTable: 'smart_scripts',
       filters: [
-        FoxyMsg.filtersSmartScriptEntryorguid,
-        FoxyMsg.filtersCreatureTextComment,
+        FoxyConstMessages.filtersSmartScriptEntryorguid,
+        FoxyConstMessages.filtersCreatureTextComment,
       ],
     ),
     'spell': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_spell',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemSetNameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemSetNameLangZhCN,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsBonusCoefficients,
+          label: FoxyConstMessages.tabsBonusCoefficients,
           table: 'spell_bonus_data',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsCustomAttributes,
+          label: FoxyConstMessages.tabsCustomAttributes,
           table: 'spell_custom_attr',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsProcSettings,
+          label: FoxyConstMessages.tabsProcSettings,
           table: 'spell_proc',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsAreaRequirements,
+          label: FoxyConstMessages.tabsAreaRequirements,
           table: 'spell_area',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsLinkedSpells,
+          label: FoxyConstMessages.tabsLinkedSpells,
           table: 'spell_linked_spell',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSpellRanks,
+          label: FoxyConstMessages.tabsSpellRanks,
           table: 'spell_ranks',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: FoxyMsg.tabsSpellLoot,
+          label: FoxyConstMessages.tabsSpellLoot,
           table: 'spell_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -801,12 +819,12 @@ abstract final class FoxyFeatureCatalog {
     'spellGroup': FoxyFeatureModule(
       primaryTable: 'spell_group_stack_rules',
       filters: [
-        FoxyMsg.filtersSpellGroupGroupId,
-        FoxyMsg.filtersSpellGroupDescription,
+        FoxyConstMessages.filtersSpellGroupGroupId,
+        FoxyConstMessages.filtersSpellGroupDescription,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsMembers,
+          label: FoxyConstMessages.tabsMembers,
           table: 'spell_group',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -815,12 +833,12 @@ abstract final class FoxyFeatureCatalog {
     'spellItemEnchantment': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_spell_item_enchantment',
       filters: [
-        FoxyMsg.filtersBroadcastTextId,
-        FoxyMsg.filtersItemSetNameLangZhCN,
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersItemSetNameLangZhCN,
       ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsProcSettings,
+          label: FoxyConstMessages.tabsProcSettings,
           table: 'spell_enchant_proc_data',
           kind: FoxyFeatureTabKind.form,
         ),
@@ -828,15 +846,21 @@ abstract final class FoxyFeatureCatalog {
     ),
     'talent': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_talent',
-      filters: [FoxyMsg.filtersBroadcastTextId, FoxyMsg.filtersTalentSpellRank],
+      filters: [
+        FoxyConstMessages.filtersBroadcastTextId,
+        FoxyConstMessages.filtersTalentSpellRank,
+      ],
     ),
     'trainer': FoxyFeatureModule(
       primaryTable: 'trainer',
       localeTable: 'trainer_locale',
-      filters: [FoxyMsg.filtersTrainerId, FoxyMsg.filtersTrainerGreeting],
+      filters: [
+        FoxyConstMessages.filtersTrainerId,
+        FoxyConstMessages.filtersTrainerGreeting,
+      ],
       tabs: [
         FoxyFeatureTab(
-          label: FoxyMsg.tabsTaughtSkills,
+          label: FoxyConstMessages.tabsTaughtSkills,
           table: 'trainer_spell',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -845,9 +869,9 @@ abstract final class FoxyFeatureCatalog {
     'waypointData': FoxyFeatureModule(
       primaryTable: 'waypoint_data',
       filters: [
-        FoxyMsg.filtersWaypointDataId,
-        FoxyMsg.filtersWaypointDataPoint,
-        FoxyMsg.filtersWaypointDataMoveType,
+        FoxyConstMessages.filtersWaypointDataId,
+        FoxyConstMessages.filtersWaypointDataPoint,
+        FoxyConstMessages.filtersWaypointDataMoveType,
       ],
     ),
   };

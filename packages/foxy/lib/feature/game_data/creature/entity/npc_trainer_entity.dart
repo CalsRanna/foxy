@@ -16,7 +16,7 @@ part 'npc_trainer_entity.g.dart';
 class NpcTrainerEntity with _NpcTrainerEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuTrainerTitle,
+    FoxyConstMessages.metadataMenuTrainerTitle,
     table: 'trainer',
     column: 'Id',
   )
@@ -25,7 +25,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuSpellTitle,
+    FoxyConstMessages.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -34,15 +34,15 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataNpcTrainerMoneyCost,
-    description: FoxyMsg.metadataNpcTrainerMoneyCostDescription,
+    FoxyConstMessages.metadataNpcTrainerMoneyCost,
+    description: FoxyConstMessages.metadataNpcTrainerMoneyCostDescription,
   )
   @FoxyFullField('MoneyCost')
   final int moneyCost;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataNpcTrainerReqSkillLine,
+    FoxyConstMessages.metadataNpcTrainerReqSkillLine,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -53,7 +53,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqSkillRank;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataNpcTrainerReqAbility1,
+    FoxyConstMessages.metadataNpcTrainerReqAbility1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -61,7 +61,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqAbility1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataNpcTrainerReqAbility2,
+    FoxyConstMessages.metadataNpcTrainerReqAbility2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -69,7 +69,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqAbility2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataNpcTrainerReqAbility3,
+    FoxyConstMessages.metadataNpcTrainerReqAbility3,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

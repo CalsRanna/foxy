@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 void main() {
   test('item quality IDs and order belong to the game definitions', () {
     const options = ItemEnums.itemQualityOptions;
-    final ids = FoxyTextId.values.where(
+    final ids = FoxyMessageId.values.where(
       (id) => id.path.startsWith('game.item.quality.'),
     );
     expect(

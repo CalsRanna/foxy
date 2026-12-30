@@ -23,8 +23,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.creature,
   entity: CreatureEntity,
   filters: (
-    guid: FoxyMsg.filtersSharedGuid,
-    templateName: FoxyMsg.filtersCreatureName,
+    guid: FoxyConstMessages.filtersSharedGuid,
+    templateName: FoxyConstMessages.filtersCreatureName,
   ),
 );
 

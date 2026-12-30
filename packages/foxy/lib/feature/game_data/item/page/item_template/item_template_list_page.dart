@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemTemplate,
   entity: ItemTemplateEntity,
   filters: (
-    entry: FoxyMsg.filtersCreatureTemplateEntry,
-    name: FoxyMsg.filtersCreatureTemplateName,
+    entry: FoxyConstMessages.filtersCreatureTemplateEntry,
+    name: FoxyConstMessages.filtersCreatureTemplateName,
   ),
 );
 

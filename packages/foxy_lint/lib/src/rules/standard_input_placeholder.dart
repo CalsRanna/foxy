@@ -18,7 +18,7 @@ class StandardInputPlaceholder extends AnalysisRule {
     'standard_input_placeholder',
     'Input placeholder does not follow the project format convention.',
     correctionMessage:
-        'Reference FoxyMsg.filters* constants in FoxyListModule.filters '
+        'Reference FoxyConstMessages.filters* constants in FoxyListModule.filters '
         'and resolve them in order as context.t.resolve(...) list placeholders. '
         'Use English column names in detail/sub-table forms.',
     severity: DiagnosticSeverity.WARNING,
@@ -28,7 +28,7 @@ class StandardInputPlaceholder extends AnalysisRule {
     : super(
         name: 'standard_input_placeholder',
         description:
-            'Enforces FoxyMsg.filters* list-page filter placeholders and '
+            'Enforces FoxyConstMessages.filters* list-page filter placeholders and '
             'English column-name placeholders in detail/sub-table forms.',
       );
 
@@ -74,7 +74,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       final label = field.label;
       final validMessage =
           label is PrefixedIdentifier &&
-          label.prefix.name == 'FoxyMsg' &&
+          label.prefix.name == 'FoxyConstMessages' &&
           label.identifier.name.startsWith('filters');
       if (index >= collector.filters.length || !validMessage) {
         rule.reportAtNode(label);

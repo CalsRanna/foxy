@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemExtendedCost,
   entity: ItemExtendedCostEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    itemName: FoxyMsg.filtersItemExtendedCostName,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    itemName: FoxyConstMessages.filtersItemExtendedCostName,
   ),
 );
 

@@ -8,8 +8,8 @@ import 'package:get_it/get_it.dart';
 /// Positive IDs sell an item. Negative IDs include a vendor list.
 abstract final class NpcVendorPickerSources {
   static final item = SignedEntitySource(
-    title: FoxyMsg.metadataCreatureQuestItemItemId,
-    errorLabel: FoxyMsg.metadataNpcPickerItemSearchFailed,
+    title: FoxyConstMessages.metadataCreatureQuestItemItemId,
+    errorLabel: FoxyConstMessages.metadataNpcPickerItemSearchFailed,
     fetch: (page, id, name) async {
       final rows = await GetIt.instance
           .get<ItemTemplateRepository>()
@@ -29,8 +29,8 @@ abstract final class NpcVendorPickerSources {
   );
 
   static final vendorList = SignedEntitySource(
-    title: FoxyMsg.metadataCreaturePickerVendorList,
-    errorLabel: FoxyMsg.metadataCreaturePickerVendorListSearchFailed,
+    title: FoxyConstMessages.metadataCreaturePickerVendorList,
+    errorLabel: FoxyConstMessages.metadataCreaturePickerVendorListSearchFailed,
     fetch: (page, id, name) async {
       final rows = await GetIt.instance
           .get<NpcVendorRepository>()

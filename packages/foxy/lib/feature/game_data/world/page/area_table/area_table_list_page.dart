@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.areaTable,
   entity: AreaTableEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    name: FoxyMsg.filtersAreaTableAreanameLangZhCN,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    name: FoxyConstMessages.filtersAreaTableAreanameLangZhCN,
   ),
 );
 

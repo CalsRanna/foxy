@@ -87,13 +87,13 @@ class GameIconExtractor {
         extracted: 0,
         skipped: 0,
         failed: 1,
-        errors: [FoxyTerms.msg.assets.noArchives(localeDataDir)],
+        errors: [FoxyMessageAccessors.msg.assets.noArchives(localeDataDir)],
         cancelled: false,
       );
     }
 
     onProgress?.call(
-      GameIconExtractStatus(FoxyTerms.msg.assets.scanning(locale)),
+      GameIconExtractStatus(FoxyMessageAccessors.msg.assets.scanning(locale)),
     );
     final errors = <FoxyMessage>[];
     var failed = 0;
@@ -119,14 +119,18 @@ class GameIconExtractor {
         failed++;
         _recordError(
           errors,
-          FoxyTerms.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
+          FoxyMessageAccessors.msg.assets.diagnostic(
+            '${p.basename(archivePath)}: $error',
+          ),
         );
       } finally {
         source?.close();
       }
     }
 
-    onProgress?.call(const GameIconExtractStatus(FoxyMsg.assetsExtracting));
+    onProgress?.call(
+      const GameIconExtractStatus(FoxyConstMessages.assetsExtracting),
+    );
     Directory(outputDir).createSync(recursive: true);
     final byArchive = <String, List<MapEntry<String, String>>>{};
     for (final entry in index.entries) {
@@ -162,7 +166,7 @@ class GameIconExtractor {
                 failed++;
                 _recordError(
                   errors,
-                  FoxyTerms.msg.assets.emptyFile(entry.value),
+                  FoxyMessageAccessors.msg.assets.emptyFile(entry.value),
                 );
               } else {
                 // Atomic-ish write: write to a `.part` file first, then
@@ -177,7 +181,9 @@ class GameIconExtractor {
               failed++;
               _recordError(
                 errors,
-                FoxyTerms.msg.assets.diagnostic('${entry.value}: $error'),
+                FoxyMessageAccessors.msg.assets.diagnostic(
+                  '${entry.value}: $error',
+                ),
               );
             }
           }
@@ -193,7 +199,9 @@ class GameIconExtractor {
         failed += entries.length;
         _recordError(
           errors,
-          FoxyTerms.msg.assets.diagnostic('${p.basename(archivePath)}: $error'),
+          FoxyMessageAccessors.msg.assets.diagnostic(
+            '${p.basename(archivePath)}: $error',
+          ),
         );
       } finally {
         source?.close();
@@ -351,7 +359,7 @@ class GameIconExtractor {
     final dataDir = p.join(clientDir, 'Data');
     try {
       if (!Directory(dataDir).existsSync()) {
-        return FoxyTerms.msg.assets.missingData(clientDir);
+        return FoxyMessageAccessors.msg.assets.missingData(clientDir);
       }
       final subDirs =
           Directory(dataDir)
@@ -361,13 +369,13 @@ class GameIconExtractor {
               .toList()
             ..sort();
       return subDirs.isEmpty
-          ? FoxyTerms.msg.assets.emptyData(clientDir)
-          : FoxyTerms.msg.assets.noLocaleArchives(
+          ? FoxyMessageAccessors.msg.assets.emptyData(clientDir)
+          : FoxyMessageAccessors.msg.assets.noLocaleArchives(
               clientDir: clientDir,
               folders: subDirs.join('、'),
             );
     } on FileSystemException catch (error) {
-      return FoxyTerms.msg.assets.unreadableData(
+      return FoxyMessageAccessors.msg.assets.unreadableData(
         clientDir: clientDir,
         error: '$error',
       );
@@ -394,7 +402,7 @@ class GameIconExtractor {
     if (errors.length < _maxRecordedErrors) {
       errors.add(message);
     } else if (errors.length == _maxRecordedErrors) {
-      errors.add(FoxyMsg.assetsOmitted);
+      errors.add(FoxyConstMessages.assetsOmitted);
     }
   }
 }

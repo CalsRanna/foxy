@@ -7,7 +7,7 @@ import 'generator_test_support.dart';
 
 void main() {
   test('reads translated filters and tabs without resolving Flutter', () async {
-    final assets = _assets(filters: '(entry: FoxyMsg.filtersEntry,)');
+    final assets = _assets(filters: '(entry: FoxyConstMessages.filtersEntry,)');
     const detail =
         '$_creature/page/creature_template/creature_template_detail_page.dart';
     assets[detail] = assets[detail]!.replaceFirst(
@@ -21,8 +21,8 @@ void main() {
       outputs: {
         _catalogOutputAsset: decodedMatches(
           allOf(
-            contains('filters: [FoxyMsg.filtersEntry]'),
-            contains('label: FoxyMsg.tabsAddon'),
+            contains('filters: [FoxyConstMessages.filtersEntry]'),
+            contains('label: FoxyConstMessages.tabsAddon'),
           ),
         ),
       },

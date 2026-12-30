@@ -23,7 +23,7 @@ part 'creature_equip_template_entity.g.dart';
 class CreatureEquipTemplateEntity with _CreatureEquipTemplateEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureDefaultTrainerCreatureId,
+    FoxyConstMessages.metadataCreatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -36,7 +36,7 @@ class CreatureEquipTemplateEntity with _CreatureEquipTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureEquipTemplateItemID1,
+    FoxyConstMessages.metadataCreatureEquipTemplateItemID1,
     table: 'item_template',
     column: 'entry',
   )
@@ -45,7 +45,7 @@ class CreatureEquipTemplateEntity with _CreatureEquipTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureEquipTemplateItemID2,
+    FoxyConstMessages.metadataCreatureEquipTemplateItemID2,
     table: 'item_template',
     column: 'entry',
   )
@@ -54,7 +54,7 @@ class CreatureEquipTemplateEntity with _CreatureEquipTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureEquipTemplateItemID3,
+    FoxyConstMessages.metadataCreatureEquipTemplateItemID3,
     table: 'item_template',
     column: 'entry',
   )

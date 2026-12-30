@@ -15,7 +15,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableContinentId,
+    FoxyConstMessages.metadataAreaTableContinentId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -23,7 +23,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int continentId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableParentAreaId,
+    FoxyConstMessages.metadataAreaTableParentAreaId,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -34,14 +34,14 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int areaBit;
 
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataAreaTableFlags,
+    FoxyConstMessages.metadataAreaTableFlags,
     flags: AreaTableConstants.areaFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableSoundProviderPref,
+    FoxyConstMessages.metadataAreaTableSoundProviderPref,
     table: 'foxy.dbc_sound_provider_preferences',
     column: 'ID',
   )
@@ -49,7 +49,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPref;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableSoundProviderPrefUnderwater,
+    FoxyConstMessages.metadataAreaTableSoundProviderPrefUnderwater,
     table: 'foxy.dbc_sound_provider_preferences',
     column: 'ID',
   )
@@ -57,7 +57,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPrefUnderwater;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataReferencePickerAmbientSound,
+    FoxyConstMessages.metadataReferencePickerAmbientSound,
     table: 'foxy.dbc_sound_ambience',
     column: 'ID',
   )
@@ -66,7 +66,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataReferencePickerRegionalMusic,
+    FoxyConstMessages.metadataReferencePickerRegionalMusic,
     table: 'foxy.dbc_zone_music',
     column: 'ID',
   )
@@ -74,7 +74,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int zoneMusic;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableIntroSound,
+    FoxyConstMessages.metadataAreaTableIntroSound,
     table: 'foxy.dbc_zone_intro_music_table',
     column: 'ID',
   )
@@ -138,14 +138,14 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int areaNameLangFlags;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataAreaTableFactionGroupMask,
+    FoxyConstMessages.metadataAreaTableFactionGroupMask,
     values: AreaTableConstants.areaTeamOptions,
   )
   @FoxyFullField('FactionGroupMask')
   final int factionGroupMask;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableLiquidTypeId0,
+    FoxyConstMessages.metadataAreaTableLiquidTypeId0,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -153,7 +153,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId0;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableLiquidTypeId1,
+    FoxyConstMessages.metadataAreaTableLiquidTypeId1,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -161,7 +161,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableLiquidTypeId2,
+    FoxyConstMessages.metadataAreaTableLiquidTypeId2,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -169,7 +169,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataAreaTableLiquidTypeId3,
+    FoxyConstMessages.metadataAreaTableLiquidTypeId3,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -184,7 +184,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final double ambientMultiplier;
 
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataReferencePickerLight,
+    FoxyConstMessages.metadataReferencePickerLight,
     table: 'foxy.dbc_light',
     column: 'ID',
   )

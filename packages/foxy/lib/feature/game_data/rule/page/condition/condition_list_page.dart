@@ -18,8 +18,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.condition,
   entity: ConditionEntity,
   filters: (
-    sourceTypeOrReferenceId: FoxyMsg.filtersConditionSourcetypeorreferenceid,
-    sourceEntry: FoxyMsg.filtersConditionSourceentry,
+    sourceTypeOrReferenceId:
+        FoxyConstMessages.filtersConditionSourcetypeorreferenceid,
+    sourceEntry: FoxyConstMessages.filtersConditionSourceentry,
   ),
 );
 

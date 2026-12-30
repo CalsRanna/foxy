@@ -79,24 +79,26 @@ class SpellEntityPickerDelegates {
 
   late final _skillCostsData =
       FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>(
-        title: FoxyMsg.metadataSkillRaceClassInfoSkillCostIndex,
-        errorLabel: FoxyMsg.metadataSpellPickerSkillCostsSearchFailed,
+        title: FoxyConstMessages.metadataSkillRaceClassInfoSkillCostIndex,
+        errorLabel: FoxyConstMessages.metadataSpellPickerSkillCostsSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataCreaturePickerId,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerId,
+            header: FoxyConstMessages.metadataCreaturePickerId,
             width: 120,
             text: (BriefSkillCostsDataEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerCostId,
+            header: FoxyConstMessages.metadataSpellPickerCostId,
             width: 120,
             text: (BriefSkillCostsDataEntity t) => t.skillCostsId.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerSkillCosts,
+            header: FoxyConstMessages.metadataSpellPickerSkillCosts,
             text: (BriefSkillCostsDataEntity t) =>
                 '${t.cost0} / ${t.cost1} / ${t.cost2}',
           ),
@@ -115,25 +117,29 @@ class SpellEntityPickerDelegates {
       );
 
   late final _skillLine = FoxyEntityPickerDelegate<BriefSkillLineEntity>(
-    title: FoxyMsg.metadataMenuSkillLineTitle,
-    errorLabel: FoxyMsg.metadataSpellPickerSkillLinesSearchFailed,
+    title: FoxyConstMessages.metadataMenuSkillLineTitle,
+    errorLabel: FoxyConstMessages.metadataSpellPickerSkillLinesSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerSkillsLineId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataSpellPickerSkillsLineName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataSpellPickerSkillsLineId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyConstMessages.metadataSpellPickerSkillsLineName,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefSkillLineEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         cell: (BriefSkillLineEntity t) =>
             FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerCategory,
+        header: FoxyConstMessages.metadataSpellPickerCategory,
         width: 120,
         text: (BriefSkillLineEntity t) =>
             t.displayCategoryName.isEmpty ? '-' : t.displayCategoryName,
@@ -152,20 +158,25 @@ class SpellEntityPickerDelegates {
 
   late final _skillLineCategory =
       FoxyEntityPickerDelegate<BriefSkillLineCategoryEntity>(
-        title: FoxyMsg.metadataSpellPickerSkillsLineClassification,
-        errorLabel: FoxyMsg.metadataSpellPickerSkillLineCategoriesSearchFailed,
+        title: FoxyConstMessages.metadataSpellPickerSkillsLineClassification,
+        errorLabel: FoxyConstMessages
+            .metadataSpellPickerSkillLineCategoriesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataItemPickerCategoryId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataItemPickerCategoryName),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataItemPickerCategoryId,
+          ),
+          FoxyEntityPickerFilter(
+            FoxyConstMessages.metadataItemPickerCategoryName,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerId,
+            header: FoxyConstMessages.metadataCreaturePickerId,
             width: 120,
             text: (BriefSkillLineCategoryEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerName,
+            header: FoxyConstMessages.metadataCreaturePickerName,
             text: (BriefSkillLineCategoryEntity t) => t.nameLangZhCN,
           ),
         ],
@@ -190,19 +201,21 @@ class SpellEntityPickerDelegates {
       );
 
   late final _skillTiers = FoxyEntityPickerDelegate<BriefSkillTiersEntity>(
-    title: FoxyMsg.metadataSkillRaceClassInfoSkillTierId,
-    errorLabel: FoxyMsg.metadataSpellPickerSkillRanksSearchFailed,
+    title: FoxyConstMessages.metadataSkillRaceClassInfoSkillTierId,
+    errorLabel: FoxyConstMessages.metadataSpellPickerSkillRanksSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataCreaturePickerId,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefSkillTiersEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerValue,
+        header: FoxyConstMessages.metadataSpellPickerValue,
         text: (BriefSkillTiersEntity t) =>
             '${t.value0} / ${t.value1} / ${t.value2} / ${t.value3}',
       ),
@@ -219,31 +232,33 @@ class SpellEntityPickerDelegates {
   );
 
   late final _spell = FoxyEntityPickerDelegate<BriefSpellEntity>(
-    title: FoxyMsg.metadataMenuSpellTitle,
-    errorLabel: FoxyMsg.metadataSpellPickerSpellsSearchFailed,
+    title: FoxyConstMessages.metadataMenuSpellTitle,
+    errorLabel: FoxyConstMessages.metadataSpellPickerSpellsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataCreaturePickerId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataCreaturePickerId,
+      ),
+      FoxyEntityPickerFilter(FoxyConstMessages.metadataCreaturePickerName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefSpellEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         width: 200,
         cell: (BriefSpellEntity t) =>
             FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerSubname,
+        header: FoxyConstMessages.metadataSpellPickerSubname,
         width: 120,
         text: (BriefSpellEntity t) => t.displaySubtext,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerDescription,
+        header: FoxyConstMessages.metadataItemPickerDescription,
         text: (BriefSpellEntity t) => t.displayDescription,
       ),
     ],
@@ -268,29 +283,31 @@ class SpellEntityPickerDelegates {
 
   late final _spellCastTime =
       FoxyEntityPickerDelegate<BriefSpellCastTimeEntity>(
-        title: FoxyMsg.metadataSpellCastingTimeIndex,
-        errorLabel: FoxyMsg.metadataSpellPickerCastTimesSearchFailed,
+        title: FoxyConstMessages.metadataSpellCastingTimeIndex,
+        errorLabel: FoxyConstMessages.metadataSpellPickerCastTimesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerCastTimeId),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataSpellPickerCastTimeId,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerId,
+            header: FoxyConstMessages.metadataCreaturePickerId,
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerBaseTime,
+            header: FoxyConstMessages.metadataSpellPickerBaseTime,
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.base.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerPerLevelTime,
+            header: FoxyConstMessages.metadataSpellPickerPerLevelTime,
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.perLevel.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerMinTime,
+            header: FoxyConstMessages.metadataSpellPickerMinTime,
             text: (BriefSpellCastTimeEntity t) => t.minimum.toString(),
           ),
         ],
@@ -308,29 +325,31 @@ class SpellEntityPickerDelegates {
 
   late final _spellDuration =
       FoxyEntityPickerDelegate<BriefSpellDurationEntity>(
-        title: FoxyMsg.metadataSpellDurationIndex,
-        errorLabel: FoxyMsg.metadataSpellPickerDurationsSearchFailed,
+        title: FoxyConstMessages.metadataSpellDurationIndex,
+        errorLabel: FoxyConstMessages.metadataSpellPickerDurationsSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerDurationId),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataSpellPickerDurationId,
+          ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerId,
+            header: FoxyConstMessages.metadataCreaturePickerId,
             width: 120,
             text: (BriefSpellDurationEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerDuration,
+            header: FoxyConstMessages.metadataSpellPickerDuration,
             width: 120,
             text: (BriefSpellDurationEntity t) => t.duration.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerDurationPerLevel,
+            header: FoxyConstMessages.metadataSpellPickerDurationPerLevel,
             width: 120,
             text: (BriefSpellDurationEntity t) => t.durationPerLevel.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataSpellPickerMaxDuration,
+            header: FoxyConstMessages.metadataSpellPickerMaxDuration,
             text: (BriefSpellDurationEntity t) => t.maxDuration.toString(),
           ),
         ],
@@ -348,11 +367,13 @@ class SpellEntityPickerDelegates {
 
   late final _spellFocusObject =
       FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>(
-        title: FoxyMsg.metadataSpellPickerSpellFocusObject,
-        errorLabel: FoxyMsg.metadataSpellPickerSpellFocusSearchFailed,
+        title: FoxyConstMessages.metadataSpellPickerSpellFocusObject,
+        errorLabel: FoxyConstMessages.metadataSpellPickerSpellFocusSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerFocusId),
-          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
+          FoxyEntityPickerFilter.integer(
+            FoxyConstMessages.metadataSpellPickerFocusId,
+          ),
+          FoxyEntityPickerFilter(FoxyConstMessages.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -361,7 +382,7 @@ class SpellEntityPickerDelegates {
             text: (BriefSpellFocusObjectEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerName,
+            header: FoxyConstMessages.metadataCreaturePickerName,
             text: (BriefSpellFocusObjectEntity row) => row.displayName,
           ),
         ],
@@ -386,20 +407,22 @@ class SpellEntityPickerDelegates {
       );
 
   late final _spellIcon = FoxyEntityPickerDelegate<BriefSpellIconEntity>(
-    title: FoxyMsg.metadataSkillLineSpellIconId,
-    errorLabel: FoxyMsg.metadataSpellPickerIconsSearchFailed,
+    title: FoxyConstMessages.metadataSkillLineSpellIconId,
+    errorLabel: FoxyConstMessages.metadataSpellPickerIconsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerIconId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataSpellPickerFilename),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataSpellPickerIconId,
+      ),
+      FoxyEntityPickerFilter(FoxyConstMessages.metadataSpellPickerFilename),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefSpellIconEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerIconFile,
+        header: FoxyConstMessages.metadataSpellPickerIconFile,
         cell: (entity) => FoxyIconText(
           iconPath: entity.textureFilename,
           name: entity.textureFilename,
@@ -419,11 +442,12 @@ class SpellEntityPickerDelegates {
 
   late final _spellItemEnchantment =
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentEntity>(
-        title: FoxyMsg.metadataMenuSpellItemEnchantmentTitle,
-        errorLabel: FoxyMsg.metadataSpellPickerItemEnchantmentsSearchFailed,
+        title: FoxyConstMessages.metadataMenuSpellItemEnchantmentTitle,
+        errorLabel:
+            FoxyConstMessages.metadataSpellPickerItemEnchantmentsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID')),
-          FoxyEntityPickerFilter(FoxyMsg.metadataCreaturePickerName),
+          FoxyEntityPickerFilter(FoxyConstMessages.metadataCreaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -432,7 +456,7 @@ class SpellEntityPickerDelegates {
             text: (BriefSpellItemEnchantmentEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMsg.metadataCreaturePickerName,
+            header: FoxyConstMessages.metadataCreaturePickerName,
             text: (BriefSpellItemEnchantmentEntity row) => row.nameLangZhCN,
           ),
         ],
@@ -458,9 +482,9 @@ class SpellEntityPickerDelegates {
 
   late final _spellItemEnchantmentCondition =
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>(
-        title: FoxyMsg.metadataSpellItemEnchantmentConditionId,
-        errorLabel:
-            FoxyMsg.metadataSpellPickerEnchantmentConditionsSearchFailed,
+        title: FoxyConstMessages.metadataSpellItemEnchantmentConditionId,
+        errorLabel: FoxyConstMessages
+            .metadataSpellPickerEnchantmentConditionsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(FoxyMessage.literal('ID')),
         ],
@@ -490,29 +514,31 @@ class SpellEntityPickerDelegates {
       );
 
   late final _spellRange = FoxyEntityPickerDelegate<BriefSpellRangeEntity>(
-    title: FoxyMsg.metadataSpellPickerSkillRange,
-    errorLabel: FoxyMsg.metadataSpellPickerRangesSearchFailed,
+    title: FoxyConstMessages.metadataSpellPickerSkillRange,
+    errorLabel: FoxyConstMessages.metadataSpellPickerRangesSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerRangeId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataSpellPickerRangeName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataSpellPickerRangeId,
+      ),
+      FoxyEntityPickerFilter(FoxyConstMessages.metadataSpellPickerRangeName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefSpellRangeEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         text: (BriefSpellRangeEntity t) => t.displayNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerMinimalRange,
+        header: FoxyConstMessages.metadataSpellPickerMinimalRange,
         width: 120,
         text: (BriefSpellRangeEntity t) => t.rangeMin0.toStringAsFixed(1),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerMaximumRange,
+        header: FoxyConstMessages.metadataSpellPickerMaximumRange,
         width: 120,
         text: (BriefSpellRangeEntity t) => t.rangeMax0.toStringAsFixed(1),
       ),
@@ -529,33 +555,37 @@ class SpellEntityPickerDelegates {
   );
 
   late final _talent = FoxyEntityPickerDelegate<BriefTalentEntity>(
-    title: FoxyMsg.metadataMenuTalentTitle,
-    errorLabel: FoxyMsg.metadataSpellPickerTalentsSearchFailed,
+    title: FoxyConstMessages.metadataMenuTalentTitle,
+    errorLabel: FoxyConstMessages.metadataSpellPickerTalentsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerTalentId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataSpellPickerSpellIdOrName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataSpellPickerTalentId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyConstMessages.metadataSpellPickerSpellIdOrName,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefTalentEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataItemPickerMagicName,
+        header: FoxyConstMessages.metadataItemPickerMagicName,
         cell: (BriefTalentEntity row) => FoxyIconText(
           iconPath: row.textureFilename,
           name: row.displaySpellName,
         ),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataTalentTabId,
+        header: FoxyConstMessages.metadataTalentTabId,
         width: 120,
         text: (BriefTalentEntity row) =>
             row.displayTabName.isEmpty ? '-' : row.displayTabName,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerLayerColumn,
+        header: FoxyConstMessages.metadataSpellPickerLayerColumn,
         width: 120,
         text: (BriefTalentEntity row) => '${row.tierId} / ${row.columnIndex}',
       ),
@@ -572,35 +602,39 @@ class SpellEntityPickerDelegates {
   );
 
   late final _talentTab = FoxyEntityPickerDelegate<BriefTalentTabEntity>(
-    title: FoxyMsg.metadataTalentTabId,
-    errorLabel: FoxyMsg.metadataSpellPickerTalentTabsSearchFailed,
+    title: FoxyConstMessages.metadataTalentTabId,
+    errorLabel: FoxyConstMessages.metadataSpellPickerTalentTabsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMsg.metadataSpellPickerTalentPageId),
-      FoxyEntityPickerFilter(FoxyMsg.metadataSpellPickerTalentPageName),
+      FoxyEntityPickerFilter.integer(
+        FoxyConstMessages.metadataSpellPickerTalentPageId,
+      ),
+      FoxyEntityPickerFilter(
+        FoxyConstMessages.metadataSpellPickerTalentPageName,
+      ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerId,
+        header: FoxyConstMessages.metadataCreaturePickerId,
         width: 120,
         text: (BriefTalentTabEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataCreaturePickerName,
+        header: FoxyConstMessages.metadataCreaturePickerName,
         cell: (BriefTalentTabEntity row) =>
             FoxyIconText(iconPath: row.textureFilename, name: row.nameLangZhCN),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSkillLineAbilityClassMask,
+        header: FoxyConstMessages.metadataSkillLineAbilityClassMask,
         width: 120,
         text: (BriefTalentTabEntity row) => row.classMask.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerCategory,
+        header: FoxyConstMessages.metadataSpellPickerCategory,
         width: 120,
         text: (BriefTalentTabEntity row) => row.categoryEnumId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMsg.metadataSpellPickerPageOrder,
+        header: FoxyConstMessages.metadataSpellPickerPageOrder,
         width: 120,
         text: (BriefTalentTabEntity row) => row.orderIndex.toString(),
       ),

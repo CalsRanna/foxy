@@ -11,7 +11,7 @@ class GameEventSeasonalQuestRelationEntity
     with _GameEventSeasonalQuestRelationEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataCreatureQuestEnderQuest,
+    FoxyConstMessages.metadataCreatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )
@@ -20,7 +20,7 @@ class GameEventSeasonalQuestRelationEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuGameEventTitle,
+    FoxyConstMessages.metadataMenuGameEventTitle,
     table: 'game_event',
     column: 'eventEntry',
   )

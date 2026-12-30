@@ -1,17 +1,17 @@
 import 'package:foxy_i18n/src/l10n/foxy_message.dart';
+import 'package:foxy_i18n/src/l10n/foxy_message_accessors.dart';
 import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
-import 'package:foxy_i18n/src/l10n/foxy_terms.dart';
 import 'package:foxy_i18n/src/l10n/foxy_translations_en.dart';
 import 'package:foxy_i18n/src/l10n/foxy_translations_zh.dart';
 
 /// One immutable built-in language selection.
-final class FoxyTexts extends FoxyTerms<String> {
-  static const msg = FoxyTerms.msg;
+final class FoxyTexts extends FoxyMessageAccessors<String> {
+  static const msg = FoxyMessageAccessors.msg;
   static final chinese = FoxyTexts._(
-    const _Table('zh-CN', FoxyCatalogZh.entries),
+    const _Table('zh-CN', FoxyTranslationsZh.entries),
   );
   static final english = FoxyTexts._(
-    const _Table('en-US', FoxyCatalogEn.entries),
+    const _Table('en-US', FoxyTranslationsEn.entries),
   );
 
   final _Table _table;
@@ -33,7 +33,7 @@ final class _Table {
 
   const _Table(this.locale, this.entries);
 
-  String render(FoxyTextId id, [List<Object> args = const []]) {
+  String render(FoxyMessageId id, [List<Object> args = const []]) {
     final entry = entries[id.index];
     final selected = switch (entry) {
       Map<String, Object> forms => _selectPlural(forms, id, args),
@@ -59,7 +59,7 @@ final class _Table {
 
   Object _selectPlural(
     Map<String, Object> forms,
-    FoxyTextId id,
+    FoxyMessageId id,
     List<Object> args,
   ) {
     final category = (args[id.pluralSlot!] as int) == 1 ? 'one' : 'other';

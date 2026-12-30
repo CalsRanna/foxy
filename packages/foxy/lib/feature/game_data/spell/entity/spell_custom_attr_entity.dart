@@ -11,7 +11,7 @@ part 'spell_custom_attr_entity.g.dart';
 class SpellCustomAttrEntity with _SpellCustomAttrEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuSpellTitle,
+    FoxyConstMessages.metadataMenuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -20,7 +20,7 @@ class SpellCustomAttrEntity with _SpellCustomAttrEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMsg.metadataSpellCustomAttrAttributes,
+    FoxyConstMessages.metadataSpellCustomAttrAttributes,
     flags: SpellFlags.spellCustomAttributeOptions,
   )
   @FoxyFullField('attributes')

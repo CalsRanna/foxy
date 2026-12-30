@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.holiday,
   entity: HolidayEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    textureFileName: FoxyMsg.filtersHolidayTexturefilename,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    textureFileName: FoxyConstMessages.filtersHolidayTexturefilename,
   ),
 );
 

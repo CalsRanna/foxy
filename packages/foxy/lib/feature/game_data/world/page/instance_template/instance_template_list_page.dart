@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.instanceTemplate,
   entity: InstanceTemplateEntity,
   filters: (
-    map: FoxyMsg.filtersAreaTriggerMap,
-    script: FoxyMsg.filtersInstanceTemplateScript,
+    map: FoxyConstMessages.filtersAreaTriggerMap,
+    script: FoxyConstMessages.filtersInstanceTemplateScript,
   ),
 );
 

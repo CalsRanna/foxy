@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.mailLootTemplate,
   entity: MailLootTemplateEntity,
   filters: (
-    entry: FoxyMsg.filtersCreatureLootTemplateEntry,
-    subject: FoxyMsg.filtersMailLootTemplateSubjectLangZhCN,
-    name: FoxyMsg.filtersItemExtendedCostName,
+    entry: FoxyConstMessages.filtersCreatureLootTemplateEntry,
+    subject: FoxyConstMessages.filtersMailLootTemplateSubjectLangZhCN,
+    name: FoxyConstMessages.filtersItemExtendedCostName,
   ),
 );
 

@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.trainer,
   entity: TrainerEntity,
   filters: (
-    id: FoxyMsg.filtersTrainerId,
-    greeting: FoxyMsg.filtersTrainerGreeting,
+    id: FoxyConstMessages.filtersTrainerId,
+    greeting: FoxyConstMessages.filtersTrainerGreeting,
   ),
 );
 

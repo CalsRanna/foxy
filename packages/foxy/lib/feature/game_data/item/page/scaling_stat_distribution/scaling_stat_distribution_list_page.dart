@@ -18,7 +18,7 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.scalingStatDistribution,
   entity: ScalingStatDistributionEntity,
-  filters: (id: FoxyMsg.filtersBroadcastTextId),
+  filters: (id: FoxyConstMessages.filtersBroadcastTextId),
 );
 
 @RoutePage()

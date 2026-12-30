@@ -47,15 +47,15 @@ class _AgentPageState extends State<AgentPage> {
   static const _starterPrompts = [
     (
       icon: HugeIcons.strokeRoundedPackage,
-      label: FoxyMsg.metadataAgentPageCountItemsByQuality,
+      label: FoxyConstMessages.metadataAgentPageCountItemsByQuality,
     ),
     (
       icon: HugeIcons.strokeRoundedSwords,
-      label: FoxyMsg.metadataAgentPageFindEliteAbove80,
+      label: FoxyConstMessages.metadataAgentPageFindEliteAbove80,
     ),
     (
       icon: HugeIcons.strokeRoundedSparkles,
-      label: FoxyMsg.metadataAgentPageFindTeleportSpells,
+      label: FoxyConstMessages.metadataAgentPageFindTeleportSpells,
     ),
   ];
   static const _sessionListWidth = 240.0;

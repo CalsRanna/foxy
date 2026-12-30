@@ -73,13 +73,15 @@ abstract final class SmartScriptFieldSemantics {
     final entryColumn = dependsOn[1];
     return [
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataSmartScriptFieldSemanticsCreatureTemplateScript,
+        label: FoxyConstMessages
+            .metadataSmartScriptFieldSemanticsCreatureTemplateScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 0),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataSmartScriptFieldSemanticsCreatureTemplate,
+          label: FoxyConstMessages
+              .metadataSmartScriptFieldSemanticsCreatureTemplate,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -87,14 +89,15 @@ abstract final class SmartScriptFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label:
-            FoxyMsg.metadataSmartScriptFieldSemanticsGameobjectTemplateScript,
+        label: FoxyConstMessages
+            .metadataSmartScriptFieldSemanticsGameobjectTemplateScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 1),
           ColumnSemanticCondition.greaterThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataSmartScriptFieldSemanticsGameObjectTemplate,
+          label: FoxyConstMessages
+              .metadataSmartScriptFieldSemanticsGameObjectTemplate,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',
@@ -102,25 +105,28 @@ abstract final class SmartScriptFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataSmartScriptFieldSemanticsCreatureInstanceScript,
+        label: FoxyConstMessages
+            .metadataSmartScriptFieldSemanticsCreatureInstanceScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 0),
           ColumnSemanticCondition.lessThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataSmartScriptFieldSemanticsCreatureSpawn,
+          label:
+              FoxyConstMessages.metadataSmartScriptFieldSemanticsCreatureSpawn,
           reference: ColumnReference(table: 'creature', column: 'guid'),
         ),
       ),
       ColumnSemanticBranch(
-        label:
-            FoxyMsg.metadataSmartScriptFieldSemanticsGameobjectInstanceScript,
+        label: FoxyConstMessages
+            .metadataSmartScriptFieldSemanticsGameobjectInstanceScript,
         when: [
           ColumnSemanticCondition.equals(sourceTypeColumn, 1),
           ColumnSemanticCondition.lessThan(entryColumn, 0),
         ],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataSmartScriptFieldSemanticsGameObjectSpawn,
+          label: FoxyConstMessages
+              .metadataSmartScriptFieldSemanticsGameObjectSpawn,
           reference: ColumnReference(table: 'gameobject', column: 'guid'),
         ),
       ),

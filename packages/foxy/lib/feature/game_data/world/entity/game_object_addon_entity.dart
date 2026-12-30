@@ -9,7 +9,7 @@ part 'game_object_addon_entity.g.dart';
 class GameObjectAddonEntity with _GameObjectAddonEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuGameObjectTitle,
+    FoxyConstMessages.metadataMenuGameObjectTitle,
     table: 'gameobject',
     column: 'guid',
   )
@@ -30,7 +30,7 @@ class GameObjectAddonEntity with _GameObjectAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataGameObjectAddonInvisibilityType,
+    FoxyConstMessages.metadataGameObjectAddonInvisibilityType,
     values: GameObjectConstants.invisibilityTypeOptions,
   )
   @FoxyFullField('invisibilityType')

@@ -5,13 +5,16 @@ import 'package:test/test.dart';
 
 void main() {
   test('no official label is empty', () {
-    for (final entries in [FoxyCatalogZh.entries, FoxyCatalogEn.entries]) {
+    for (final entries in [
+      FoxyTranslationsZh.entries,
+      FoxyTranslationsEn.entries,
+    ]) {
       for (final (index, entry) in entries.indexed) {
         if (entry is String) {
           expect(
             entry.trim(),
             isNotEmpty,
-            reason: 'Empty entry at ${FoxyTextId.values[index].path}',
+            reason: 'Empty entry at ${FoxyMessageId.values[index].path}',
           );
         }
       }
@@ -33,7 +36,7 @@ void main() {
 
   test('catalog keys differ by more than case', () {
     final seen = <String, String>{};
-    for (final id in FoxyTextId.values) {
+    for (final id in FoxyMessageId.values) {
       final lower = id.path.toLowerCase();
       final previous = seen[lower];
       expect(

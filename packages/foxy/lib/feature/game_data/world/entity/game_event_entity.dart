@@ -15,8 +15,8 @@ class GameEventEntity with _GameEventEntityMixin {
   /// Stored as nullable MySQL `timestamp`; empty string maps to SQL `NULL`.
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyMsg.metadataGameEventStartTime,
-    description: FoxyMsg.metadataGameEventStartTimeDescription,
+    FoxyConstMessages.metadataGameEventStartTime,
+    description: FoxyConstMessages.metadataGameEventStartTimeDescription,
   )
   @FoxyFullField('start_time')
   final String startTime;
@@ -24,31 +24,31 @@ class GameEventEntity with _GameEventEntityMixin {
   /// Stored as nullable MySQL `timestamp`; empty string maps to SQL `NULL`.
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyMsg.metadataGameEventEndTime,
-    description: FoxyMsg.metadataGameEventEndTimeDescription,
+    FoxyConstMessages.metadataGameEventEndTime,
+    description: FoxyConstMessages.metadataGameEventEndTimeDescription,
   )
   @FoxyFullField('end_time')
   final String endTime;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataGameEventOccurence,
-    description: FoxyMsg.metadataGameEventOccurenceDescription,
+    FoxyConstMessages.metadataGameEventOccurence,
+    description: FoxyConstMessages.metadataGameEventOccurenceDescription,
   )
   @FoxyFullField('occurence')
   final int occurence;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataCreatureTextDuration,
-    description: FoxyMsg.metadataGameEventLengthDescription,
+    FoxyConstMessages.metadataCreatureTextDuration,
+    description: FoxyConstMessages.metadataGameEventLengthDescription,
   )
   @FoxyFullField('length')
   final int length;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuHolidayTitle,
+    FoxyConstMessages.metadataMenuHolidayTitle,
     table: 'foxy.dbc_holidays',
     column: 'ID',
   )
@@ -56,8 +56,8 @@ class GameEventEntity with _GameEventEntityMixin {
   final int holiday;
 
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataGameEventHolidayStage,
-    description: FoxyMsg.metadataGameEventHolidayStageDescription,
+    FoxyConstMessages.metadataGameEventHolidayStage,
+    description: FoxyConstMessages.metadataGameEventHolidayStageDescription,
   )
   @FoxyFullField('holidayStage')
   final int holidayStage;
@@ -68,14 +68,14 @@ class GameEventEntity with _GameEventEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSmartScriptEventType,
+    FoxyConstMessages.metadataSmartScriptEventType,
     values: GameEventConstants.worldEventTypes,
   )
   @FoxyFullField('world_event')
   final int worldEvent;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataGameEventAnnounce,
+    FoxyConstMessages.metadataGameEventAnnounce,
     values: GameEventConstants.announceModes,
   )
   @FoxyFullField('announce')

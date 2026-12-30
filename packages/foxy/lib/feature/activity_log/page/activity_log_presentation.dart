@@ -53,8 +53,8 @@ final class ActivityFlagDiffItem {
 abstract final class ActivityLogPresentation {
   static const _fallbackFieldLabels = <String, Map<String, FoxyMessage>>{
     'creature_template': {
-      'minlevel': FoxyMsg.metadataActivityLogPresentationMinLevel,
-      'maxlevel': FoxyMsg.metadataActivityLogPresentationMaxLevel,
+      'minlevel': FoxyConstMessages.metadataActivityLogPresentationMinLevel,
+      'maxlevel': FoxyConstMessages.metadataActivityLogPresentationMaxLevel,
     },
   };
 

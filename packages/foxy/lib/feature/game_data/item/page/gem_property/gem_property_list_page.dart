@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.gemProperty,
   entity: GemPropertyEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    enchantName: FoxyMsg.filtersGemPropertyEnchantId,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    enchantName: FoxyConstMessages.filtersGemPropertyEnchantId,
   ),
 );
 

@@ -20,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.dungeonAccessTemplate,
   entity: DungeonAccessTemplateEntity,
   filters: (
-    id: FoxyMsg.filtersDungeonAccessTemplateId,
-    map: FoxyMsg.filtersDungeonAccessTemplateMapId,
-    comment: FoxyMsg.filtersCreatureTextComment,
+    id: FoxyConstMessages.filtersDungeonAccessTemplateId,
+    map: FoxyConstMessages.filtersDungeonAccessTemplateMapId,
+    comment: FoxyConstMessages.filtersCreatureTextComment,
   ),
 );
 

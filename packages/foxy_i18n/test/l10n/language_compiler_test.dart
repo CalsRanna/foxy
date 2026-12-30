@@ -25,8 +25,8 @@ void main() {
 
       final base = LanguageSchema.parse(files('zh-CN'));
       final schema = base.schema;
-      expect(schema.terms.length, FoxyTextId.values.length);
-      for (final id in FoxyTextId.values) {
+      expect(schema.terms.length, FoxyMessageId.values.length);
+      for (final id in FoxyMessageId.values) {
         final term = schema.terms[id.index];
         expect(term.path, id.path);
         expect(term.pluralSlot, id.pluralSlot);
@@ -34,8 +34,8 @@ void main() {
       final compiler = LanguageCompiler(schema);
       final zh = compiler.compile('zh-CN', base.source);
       final en = compiler.compile('en-US', schema.read(files('en-US')));
-      expect(zh.entries, FoxyCatalogZh.entries);
-      expect(en.entries, FoxyCatalogEn.entries);
+      expect(zh.entries, FoxyTranslationsZh.entries);
+      expect(en.entries, FoxyTranslationsEn.entries);
     },
   );
 

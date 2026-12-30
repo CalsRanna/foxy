@@ -8,11 +8,14 @@ abstract final class TrainerFieldSemantics {
     final [type, requirement] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataTrainerFieldSemanticsNoLearningRequirements,
+        label: FoxyConstMessages
+            .metadataTrainerFieldSemanticsNoLearningRequirements,
         when: [ColumnSemanticCondition.equals(requirement, 0)],
         semantics: const ColumnSemantics.number(
-          label: FoxyMsg.metadataTrainerRequirement,
-          specialValues: {0: FoxyMsg.metadataTrainerFieldSemanticsNone},
+          label: FoxyConstMessages.metadataTrainerRequirement,
+          specialValues: {
+            0: FoxyConstMessages.metadataTrainerFieldSemanticsNone,
+          },
         ),
       ),
       for (final entry in TrainerConstants.trainerTypeOptions.entries)
@@ -24,20 +27,22 @@ abstract final class TrainerFieldSemantics {
           ],
           semantics: switch (entry.key) {
             0 || 3 => const ColumnSemantics.enumValues(
-              label:
-                  FoxyMsg.metadataTrainerFieldSemanticsProfessionalRequirements,
+              label: FoxyConstMessages
+                  .metadataTrainerFieldSemanticsProfessionalRequirements,
               values: TrainerConstants.trainerClassRequirementOptions,
             ),
             1 => const ColumnSemantics.enumValues(
-              label: FoxyMsg.metadataTrainerFieldSemanticsEthnicRequirements,
+              label: FoxyConstMessages
+                  .metadataTrainerFieldSemanticsEthnicRequirements,
               values: TrainerConstants.trainerRaceRequirementOptions,
             ),
             2 => const ColumnSemantics.reference(
-              label: FoxyMsg.metadataTrainerFieldSemanticsPremeditation,
+              label:
+                  FoxyConstMessages.metadataTrainerFieldSemanticsPremeditation,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             _ => const ColumnSemantics.number(
-              label: FoxyMsg.metadataTrainerRequirement,
+              label: FoxyConstMessages.metadataTrainerRequirement,
             ),
           },
         ),

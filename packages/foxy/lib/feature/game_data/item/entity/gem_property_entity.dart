@@ -15,7 +15,7 @@ class GemPropertyEntity with _GemPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataMenuSpellItemEnchantmentTitle,
+    FoxyConstMessages.metadataMenuSpellItemEnchantmentTitle,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -32,7 +32,7 @@ class GemPropertyEntity with _GemPropertyEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataGemPropertyType,
+    FoxyConstMessages.metadataGemPropertyType,
     values: GemPropertyConstants.gemPropertyColorOptions,
   )
   @FoxyFullField('Type')

@@ -14,7 +14,7 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMsg.metadataDungeonAccessTemplateMapId,
+    FoxyConstMessages.metadataDungeonAccessTemplateMapId,
     table: 'instance_template',
     column: 'map',
   )
@@ -23,7 +23,7 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataDungeonAccessTemplateDifficulty,
+    FoxyConstMessages.metadataDungeonAccessTemplateDifficulty,
     values: ConditionValueConfig.conditionDifficultyOptions,
   )
   @FoxyFullField('difficulty')
@@ -31,25 +31,27 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataActivityLogPresentationMinLevel,
-    description: FoxyMsg.metadataDungeonAccessTemplateMinLevelDescription,
+    FoxyConstMessages.metadataActivityLogPresentationMinLevel,
+    description:
+        FoxyConstMessages.metadataDungeonAccessTemplateMinLevelDescription,
   )
   @FoxyFullField('min_level')
   final int? minLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataActivityLogPresentationMaxLevel,
-    description: FoxyMsg.metadataDungeonAccessTemplateMaxLevelDescription,
+    FoxyConstMessages.metadataActivityLogPresentationMaxLevel,
+    description:
+        FoxyConstMessages.metadataDungeonAccessTemplateMaxLevelDescription,
   )
   @FoxyFullField('max_level')
   final int? maxLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMsg.metadataDungeonAccessTemplateMinAvgItemLevel,
-    description:
-        FoxyMsg.metadataDungeonAccessTemplateMinAvgItemLevelDescription,
+    FoxyConstMessages.metadataDungeonAccessTemplateMinAvgItemLevel,
+    description: FoxyConstMessages
+        .metadataDungeonAccessTemplateMinAvgItemLevelDescription,
   )
   @FoxyFullField('min_avg_item_level')
   final int? minAvgItemLevel;

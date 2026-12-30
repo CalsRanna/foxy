@@ -8,152 +8,209 @@ abstract final class ItemFlags {
   /// SocketColor is a bitmask; the server allows any combination of the four
   /// colors.
   static const itemSocketColorFlagOptions = [
-    FlagItem(1, FoxyMsg.gameItemFlagsGemPropertyColorOptionsValue1),
-    FlagItem(2, FoxyMsg.gameItemFlagsGemPropertyColorOptionsValue2),
-    FlagItem(4, FoxyMsg.gameItemFlagsGemPropertyColorOptionsValue4),
-    FlagItem(8, FoxyMsg.gameItemFlagsGemPropertyColorOptionsValue8),
+    FlagItem(1, FoxyConstMessages.gameItemFlagsGemPropertyColorOptionsValue1),
+    FlagItem(2, FoxyConstMessages.gameItemFlagsGemPropertyColorOptionsValue2),
+    FlagItem(4, FoxyConstMessages.gameItemFlagsGemPropertyColorOptionsValue4),
+    FlagItem(8, FoxyConstMessages.gameItemFlagsGemPropertyColorOptionsValue8),
   ];
 
   /// ScalingStatValue scaling-stat-mask options
   static const itemScalingStatValueOptions = [
     FlagItem(
       0x00000001,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue1,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue1,
     ),
     FlagItem(
       0x00000002,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue2,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue2,
     ),
     FlagItem(
       0x00000004,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue4,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue4,
     ),
     FlagItem(
       0x00000008,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue8,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue8,
     ),
     FlagItem(
       0x00000010,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue16,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue16,
     ),
     FlagItem(
       0x00000020,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue32,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue32,
     ),
     FlagItem(
       0x00000040,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue64,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue64,
     ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue128,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue128,
     ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue256,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue256,
     ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue512,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue512,
     ),
     FlagItem(
       0x00000400,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue1024,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue1024,
     ),
     FlagItem(
       0x00000800,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue2048,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue2048,
     ),
     FlagItem(
       0x00001000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue4096,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue4096,
     ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue8192,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue8192,
     ),
     FlagItem(
       0x00004000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue16384,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue16384,
     ),
-    FlagItem(0x00008000, FoxyMsg.gameItemFlagsItemStatTypeOptionsValue45),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameItemFlagsItemStatTypeOptionsValue45,
+    ),
     FlagItem(
       0x00040000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue262144,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue262144,
     ),
     FlagItem(
       0x00080000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue524288,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue524288,
     ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue1048576,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue1048576,
     ),
     FlagItem(
       0x00200000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue2097152,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue4194304,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue4194304,
     ),
     FlagItem(
       0x00800000,
-      FoxyMsg.gameItemFlagsItemScalingStatValueOptionsValue8388608,
+      FoxyConstMessages.gameItemFlagsItemScalingStatValueOptionsValue8388608,
     ),
   ];
 
   /// Item FlagsExtra options
   static const itemFlagsExtraOptions = [
-    FlagItem(1, FoxyMsg.gameItemFlagsAchievementFactionOptionsValue0), // Horde
+    FlagItem(
+      1,
+      FoxyConstMessages.gameItemFlagsAchievementFactionOptionsValue0,
+    ), // Horde
     FlagItem(
       2,
-      FoxyMsg.gameItemFlagsAchievementFactionOptionsValue1,
+      FoxyConstMessages.gameItemFlagsAchievementFactionOptionsValue1,
     ), // Alliance
-    FlagItem(4, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue4),
-    FlagItem(8, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue8),
-    FlagItem(16, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue16),
-    FlagItem(32, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue32),
-    FlagItem(64, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue64),
-    FlagItem(128, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue128),
-    FlagItem(256, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue256),
-    FlagItem(512, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue512),
-    FlagItem(1024, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue1024),
-    FlagItem(2048, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue2048),
-    FlagItem(4096, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue4096),
-    FlagItem(8192, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue8192),
-    FlagItem(16384, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue16384),
-    FlagItem(32768, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue32768),
-    FlagItem(65536, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue65536),
-    FlagItem(131072, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue131072),
-    FlagItem(262144, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue262144),
-    FlagItem(524288, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue524288),
-    FlagItem(1048576, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue1048576),
-    FlagItem(2097152, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue2097152),
-    FlagItem(4194304, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue4194304),
-    FlagItem(8388608, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue8388608),
-    FlagItem(16777216, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue16777216),
-    FlagItem(33554432, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue33554432),
-    FlagItem(67108864, FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue67108864),
+    FlagItem(4, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue4),
+    FlagItem(8, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue8),
+    FlagItem(16, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue16),
+    FlagItem(32, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue32),
+    FlagItem(64, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue64),
+    FlagItem(128, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue128),
+    FlagItem(256, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue256),
+    FlagItem(512, FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue512),
+    FlagItem(
+      1024,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue1024,
+    ),
+    FlagItem(
+      2048,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue2048,
+    ),
+    FlagItem(
+      4096,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue4096,
+    ),
+    FlagItem(
+      8192,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue8192,
+    ),
+    FlagItem(
+      16384,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue16384,
+    ),
+    FlagItem(
+      32768,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue32768,
+    ),
+    FlagItem(
+      65536,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue65536,
+    ),
+    FlagItem(
+      131072,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue131072,
+    ),
+    FlagItem(
+      262144,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue262144,
+    ),
+    FlagItem(
+      524288,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue524288,
+    ),
+    FlagItem(
+      1048576,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue1048576,
+    ),
+    FlagItem(
+      2097152,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue2097152,
+    ),
+    FlagItem(
+      4194304,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue4194304,
+    ),
+    FlagItem(
+      8388608,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue8388608,
+    ),
+    FlagItem(
+      16777216,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue16777216,
+    ),
+    FlagItem(
+      33554432,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue33554432,
+    ),
+    FlagItem(
+      67108864,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue67108864,
+    ),
     FlagItem(
       134217728,
-      FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue134217728,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue134217728,
     ),
     FlagItem(
       268435456,
-      FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue268435456,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue268435456,
     ),
     FlagItem(
       536870912,
-      FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue536870912,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue536870912,
     ),
     FlagItem(
       1073741824,
-      FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue1073741824,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue1073741824,
     ),
     FlagItem(
       2147483648,
-      FoxyMsg.gameItemFlagsItemFlagsExtraOptionsValue2147483648,
+      FoxyConstMessages.gameItemFlagsItemFlagsExtraOptionsValue2147483648,
     ),
   ];
 
@@ -161,170 +218,251 @@ abstract final class ItemFlags {
   static const itemFlagsCustomOptions = [
     FlagItem(
       1,
-      FoxyMsg.gameItemFlagsItemFlagsCustomOptionsValue1,
+      FoxyConstMessages.gameItemFlagsItemFlagsCustomOptionsValue1,
     ), // Duration Real Time
     FlagItem(
       2,
-      FoxyMsg.gameItemFlagsItemFlagsCustomOptionsValue2,
+      FoxyConstMessages.gameItemFlagsItemFlagsCustomOptionsValue2,
     ), // Ignore Quest Status
     FlagItem(
       4,
-      FoxyMsg.gameItemFlagsItemFlagsCustomOptionsValue4,
+      FoxyConstMessages.gameItemFlagsItemFlagsCustomOptionsValue4,
     ), // ITEM_FLAGS_CU_FOLLOW_LOOT_RULES
   ];
 
   /// Item Flags options
   static const itemFlagOptions = [
-    FlagItem(1, FoxyMsg.gameItemFlagsItemFlagOptionsValue1),
-    FlagItem(2, FoxyMsg.gameItemFlagsItemFlagOptionsValue2), // Conjured
-    FlagItem(4, FoxyMsg.gameItemFlagsItemFlagOptionsValue4),
-    FlagItem(8, FoxyMsg.gameItemFlagsItemFlagOptionsValue8),
-    FlagItem(16, FoxyMsg.gameItemFlagsItemFlagOptionsValue16), // Deprecated
-    FlagItem(32, FoxyMsg.gameItemFlagsItemFlagOptionsValue32), // Indestructible
-    FlagItem(64, FoxyMsg.gameItemFlagsItemFlagOptionsValue64),
-    FlagItem(128, FoxyMsg.gameItemFlagsItemFlagOptionsValue128),
-    FlagItem(256, FoxyMsg.gameItemFlagsItemFlagOptionsValue256),
-    FlagItem(512, FoxyMsg.gameItemFlagsItemFlagOptionsValue512), // Wrapper
-    FlagItem(1024, FoxyMsg.gameItemFlagsItemFlagOptionsValue1024),
-    FlagItem(2048, FoxyMsg.gameItemFlagsItemFlagOptionsValue2048),
-    FlagItem(4096, FoxyMsg.gameItemFlagsItemFlagOptionsValue4096),
-    FlagItem(8192, FoxyMsg.gameItemFlagsItemFlagOptionsValue8192),
-    FlagItem(16384, FoxyMsg.gameItemFlagsItemFlagOptionsValue16384),
-    FlagItem(32768, FoxyMsg.gameItemFlagsItemFlagOptionsValue32768),
-    FlagItem(65536, FoxyMsg.gameItemFlagsItemFlagOptionsValue65536),
-    FlagItem(131072, FoxyMsg.gameItemFlagsItemFlagOptionsValue131072),
+    FlagItem(1, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue1),
+    FlagItem(
+      2,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue2,
+    ), // Conjured
+    FlagItem(4, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue4),
+    FlagItem(8, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue8),
+    FlagItem(
+      16,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue16,
+    ), // Deprecated
+    FlagItem(
+      32,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue32,
+    ), // Indestructible
+    FlagItem(64, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue64),
+    FlagItem(128, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue128),
+    FlagItem(256, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue256),
+    FlagItem(
+      512,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue512,
+    ), // Wrapper
+    FlagItem(1024, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue1024),
+    FlagItem(2048, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue2048),
+    FlagItem(4096, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue4096),
+    FlagItem(8192, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue8192),
+    FlagItem(16384, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue16384),
+    FlagItem(32768, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue32768),
+    FlagItem(65536, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue65536),
+    FlagItem(131072, FoxyConstMessages.gameItemFlagsItemFlagOptionsValue131072),
     FlagItem(
       262144,
-      FoxyMsg.gameItemFlagsItemFlagOptionsValue262144,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue262144,
     ), // Prospectable
     FlagItem(
       524288,
-      FoxyMsg.gameItemFlagsItemFlagOptionsValue524288,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue524288,
     ), // Unique Equip
-    FlagItem(1048576, FoxyMsg.gameItemFlagsItemFlagOptionsValue1048576),
+    FlagItem(
+      1048576,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue1048576,
+    ),
     FlagItem(
       2097152,
-      FoxyMsg.gameItemFlagsItemFlagOptionsValue2097152,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue2097152,
     ), // Arena
-    FlagItem(4194304, FoxyMsg.gameItemFlagsItemFlagOptionsValue4194304),
+    FlagItem(
+      4194304,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue4194304,
+    ),
     FlagItem(
       8388608,
-      FoxyMsg.gameItemFlagsItemFlagOptionsValue8388608,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue8388608,
     ), // Shapeshift
-    FlagItem(16777216, FoxyMsg.gameItemFlagsItemFlagOptionsValue16777216),
-    FlagItem(33554432, FoxyMsg.gameItemFlagsItemFlagOptionsValue33554432),
+    FlagItem(
+      16777216,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue16777216,
+    ),
+    FlagItem(
+      33554432,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue33554432,
+    ),
     FlagItem(
       67108864,
-      FoxyMsg.gameItemFlagsItemFlagOptionsValue67108864,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue67108864,
     ), // Not in Arena
     FlagItem(
       134217728,
-      FoxyMsg.gameItemFlagsItemFlagOptionsValue134217728,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue134217728,
     ), // Account Bound
-    FlagItem(268435456, FoxyMsg.gameItemFlagsItemFlagOptionsValue268435456),
+    FlagItem(
+      268435456,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue268435456,
+    ),
     FlagItem(
       536870912,
-      FoxyMsg.gameItemFlagsConditionSourceTypeOptionsValue7,
+      FoxyConstMessages.gameItemFlagsConditionSourceTypeOptionsValue7,
     ), // Millable
-    FlagItem(1073741824, FoxyMsg.gameItemFlagsItemFlagOptionsValue1073741824),
-    FlagItem(2147483648, FoxyMsg.gameItemFlagsItemFlagOptionsValue2147483648),
+    FlagItem(
+      1073741824,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue1073741824,
+    ),
+    FlagItem(
+      2147483648,
+      FoxyConstMessages.gameItemFlagsItemFlagOptionsValue2147483648,
+    ),
   ];
 
   /// BagFamily bag-type-mask options
   static const itemBagFamilyOptions = [
-    FlagItem(1, FoxyMsg.gameItemFlagsQuiver), // Quiver
-    FlagItem(2, FoxyMsg.gameItemFlagsAmmoPouch), // Ammo Pouch
-    FlagItem(4, FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue4), // Soul Shard
+    FlagItem(1, FoxyConstMessages.gameItemFlagsQuiver), // Quiver
+    FlagItem(2, FoxyConstMessages.gameItemFlagsAmmoPouch), // Ammo Pouch
+    FlagItem(
+      4,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue4,
+    ), // Soul Shard
     FlagItem(
       8,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue8,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue8,
     ), // Leatherworking
     FlagItem(
       16,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue16,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue16,
     ), // Inscription
-    FlagItem(32, FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue32), // Herb
+    FlagItem(
+      32,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue32,
+    ), // Herb
     FlagItem(
       64,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue64,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue64,
     ), // Enchanting
     FlagItem(
       128,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue128,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue128,
     ), // Engineering
-    FlagItem(256, FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue256), // Key
+    FlagItem(
+      256,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue256,
+    ), // Key
     FlagItem(
       512,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue512,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue512,
     ), // Jewelcrafting
     FlagItem(
       1024,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue1024,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue1024,
     ), // Mining
     FlagItem(
       2048,
-      FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue2048,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue2048,
     ), // Soulbound
-    FlagItem(4096, FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue4096), // Pet
-    FlagItem(8192, FoxyMsg.gameItemFlagsItemBagFamilyOptionsValue8192), // Money
-    FlagItem(16384, FoxyMsg.gameItemFlagsItemBondingOptionsValue4), // Quest
+    FlagItem(
+      4096,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue4096,
+    ), // Pet
+    FlagItem(
+      8192,
+      FoxyConstMessages.gameItemFlagsItemBagFamilyOptionsValue8192,
+    ), // Money
+    FlagItem(
+      16384,
+      FoxyConstMessages.gameItemFlagsItemBondingOptionsValue4,
+    ), // Quest
   ];
 
   /// AllowableRace race-mask options (`1 << (race - 1)` from SharedDefines.h)
   static const allowableRaceOptions = [
     FlagItem(
       1,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue1,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue1,
     ), // RACE_HUMAN = 1
-    FlagItem(2, FoxyMsg.gameItemFlagsConditionRaceFlagsValue2), // RACE_ORC = 2
+    FlagItem(
+      2,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue2,
+    ), // RACE_ORC = 2
     FlagItem(
       4,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue4,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue4,
     ), // RACE_DWARF = 3
     FlagItem(
       8,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue8,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue8,
     ), // RACE_NIGHTELF = 4
     FlagItem(
       16,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue16,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue16,
     ), // RACE_UNDEAD_PLAYER = 5
     FlagItem(
       32,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue32,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue32,
     ), // RACE_TAUREN = 6
     FlagItem(
       64,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue64,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue64,
     ), // RACE_GNOME = 7
     FlagItem(
       128,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue128,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue128,
     ), // RACE_TROLL = 8
     FlagItem(
       512,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue512,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue512,
     ), // RACE_BLOODELF = 10
     FlagItem(
       1024,
-      FoxyMsg.gameItemFlagsConditionRaceFlagsValue1024,
+      FoxyConstMessages.gameItemFlagsConditionRaceFlagsValue1024,
     ), // RACE_DRAENEI = 11
   ];
 
   /// AllowableClass class-mask options
   static const allowableClassOptions = [
-    FlagItem(1, FoxyMsg.gameItemFlagsConditionClassFlagsValue1), // Warrior
-    FlagItem(2, FoxyMsg.gameItemFlagsConditionClassFlagsValue2), // Paladin
-    FlagItem(4, FoxyMsg.gameItemFlagsConditionClassFlagsValue4), // Hunter
-    FlagItem(8, FoxyMsg.gameItemFlagsConditionClassFlagsValue8), // Rogue
-    FlagItem(16, FoxyMsg.gameItemFlagsConditionClassFlagsValue16), // Priest
+    FlagItem(
+      1,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue1,
+    ), // Warrior
+    FlagItem(
+      2,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue2,
+    ), // Paladin
+    FlagItem(
+      4,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue4,
+    ), // Hunter
+    FlagItem(
+      8,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue8,
+    ), // Rogue
+    FlagItem(
+      16,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue16,
+    ), // Priest
     FlagItem(
       32,
-      FoxyMsg.gameItemFlagsConditionClassFlagsValue32,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue32,
     ), // Death Knight
-    FlagItem(64, FoxyMsg.gameItemFlagsConditionClassFlagsValue64), // Shaman
-    FlagItem(128, FoxyMsg.gameItemFlagsConditionClassFlagsValue128), // Mage
-    FlagItem(256, FoxyMsg.gameItemFlagsConditionClassFlagsValue256), // Warlock
-    FlagItem(1024, FoxyMsg.gameItemFlagsConditionClassFlagsValue1024), // Druid
+    FlagItem(
+      64,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue64,
+    ), // Shaman
+    FlagItem(
+      128,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue128,
+    ), // Mage
+    FlagItem(
+      256,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue256,
+    ), // Warlock
+    FlagItem(
+      1024,
+      FoxyConstMessages.gameItemFlagsConditionClassFlagsValue1024,
+    ), // Druid
   ];
 }

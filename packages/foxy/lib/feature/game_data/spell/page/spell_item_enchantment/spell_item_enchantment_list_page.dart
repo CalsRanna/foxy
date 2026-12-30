@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.spellItemEnchantment,
   entity: SpellItemEnchantmentEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    name: FoxyMsg.filtersItemSetNameLangZhCN,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    name: FoxyConstMessages.filtersItemSetNameLangZhCN,
   ),
 );
 

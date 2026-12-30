@@ -2,7 +2,7 @@
 // dart format off
 part of 'foxy_message_ids.dart';
 
-enum FoxyTextId {
+enum FoxyMessageId {
   activityActivityLogDetailAfter("activity.activityLogDetail.after"),
   activityActivityLogDetailBefore("activity.activityLogDetail.before"),
   activityActivityLogDetailChangeUndone("activity.activityLogDetail.changeUndone"),
@@ -8718,5 +8718,5 @@ enum FoxyTextId {
 
   final String path;
   final int? pluralSlot;
-  const FoxyTextId(this.path, {this.pluralSlot});
+  const FoxyMessageId(this.path, {this.pluralSlot});
 }

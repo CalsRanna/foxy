@@ -172,7 +172,7 @@ class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
     setProgressMessage(
-      FoxyMsg.metadataCombinedExportWorkflowViewModelPrepareToExport,
+      FoxyConstMessages.metadataCombinedExportWorkflowViewModelPrepareToExport,
     );
     progressCount.value = null;
     result.value = null;

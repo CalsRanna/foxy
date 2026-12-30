@@ -105,7 +105,7 @@ void main() {
         const DbcSyncStatus(
           operation: DbcSyncOperation.export,
           stage: DbcSyncStage.committing,
-          statusText: FoxyMsg.assetsPacking,
+          statusText: FoxyConstMessages.assetsPacking,
         ),
       );
       expect(
@@ -121,7 +121,7 @@ void main() {
         const DbcSyncCount(
           operation: DbcSyncOperation.export,
           fileName: '',
-          label: FoxyMsg.metadataDbcImportWorkerScanComplete,
+          label: FoxyConstMessages.metadataDbcImportWorkerScanComplete,
           completedFiles: 1,
           totalFiles: 3,
           processedRows: 25,
@@ -129,11 +129,15 @@ void main() {
       );
       expect(
         vm.progressTitle(FoxyTexts.chinese),
-        FoxyTexts.chinese.resolve(FoxyMsg.metadataDbcImportWorkerScanComplete),
+        FoxyTexts.chinese.resolve(
+          FoxyConstMessages.metadataDbcImportWorkerScanComplete,
+        ),
       );
       expect(
         vm.progressTitle(FoxyTexts.english),
-        FoxyTexts.english.resolve(FoxyMsg.metadataDbcImportWorkerScanComplete),
+        FoxyTexts.english.resolve(
+          FoxyConstMessages.metadataDbcImportWorkerScanComplete,
+        ),
       );
       expect(vm.progressText(FoxyTexts.english), contains('1 / 3'));
       expect(vm.progressText(FoxyTexts.english), contains('25'));

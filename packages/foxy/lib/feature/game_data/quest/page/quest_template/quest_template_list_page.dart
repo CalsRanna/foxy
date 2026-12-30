@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.questTemplate,
   entity: QuestTemplateEntity,
   filters: (
-    id: FoxyMsg.filtersBroadcastTextId,
-    title: FoxyMsg.filtersQuestTemplateLogtitle,
+    id: FoxyConstMessages.filtersBroadcastTextId,
+    title: FoxyConstMessages.filtersQuestTemplateLogtitle,
   ),
 );
 

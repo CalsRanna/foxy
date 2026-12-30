@@ -20,7 +20,7 @@ void main() {
             contains('static const values'),
             contains("'creature_template':"),
             contains('ColumnSemantics.enumValues('),
-            contains("FoxyMessage.of(FoxyTextId.sampleType)"),
+            contains("FoxyMessage.of(FoxyMessageId.sampleType)"),
             contains("1: FoxyMessage.literal('野兽')"),
             contains('ColumnSemantics.flags('),
             contains(
@@ -52,7 +52,7 @@ void main() {
             isNot(contains("'rank':")),
             isNot(contains("'extra_flags':")),
             isNot(contains("'dynamic_value':")),
-            contains('label: FoxyMessage.of(FoxyTextId.sampleType)'),
+            contains('label: FoxyMessage.of(FoxyMessageId.sampleType)'),
             isNot(contains('选择器类型')),
             isNot(contains('只在界面显示')),
           ]),
@@ -289,26 +289,26 @@ void main() {
 }
 
 const _i18nMessageStub = r'''
-enum FoxyTextId {
+enum FoxyMessageId {
   sampleType('sample.type');
 
   final String path;
-  const FoxyTextId(this.path);
+  const FoxyMessageId(this.path);
 }
 
 base class FoxyMessage {
-  final FoxyTextId? id;
+  final FoxyMessageId? id;
   final String? literal;
   final List<Object> args;
 
-  const FoxyMessage.of(FoxyTextId this.id, [this.args = const []])
+  const FoxyMessage.of(FoxyMessageId this.id, [this.args = const []])
     : literal = null;
 
   const FoxyMessage.literal(String this.literal) : id = null, args = const [];
 }
 
-abstract final class FoxyMsg {
-  static const sampleType = FoxyMessage.of(FoxyTextId.sampleType);
+abstract final class FoxyConstMessages {
+  static const sampleType = FoxyMessage.of(FoxyMessageId.sampleType);
 }
 ''';
 
@@ -326,7 +326,7 @@ part 'codegen_meaning_entity.g.dart';
 @FoxyFullEntity(table: 'creature_template')
 class CodegenMeaningEntity with _CodegenMeaningEntityMixin {
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.sampleType,
+    FoxyConstMessages.sampleType,
     values: {1: FoxyMessage.literal('野兽'), 4: FoxyMessage.literal('元素生物')},
   )
   @FoxyFullField('type')

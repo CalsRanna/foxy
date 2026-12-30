@@ -2,7 +2,7 @@
 // dart format off
 part of 'foxy_translations_en.dart';
 
-abstract final class FoxyCatalogEn {
+abstract final class FoxyTranslationsEn {
   static const entries = <Object>[
     "After",
     "Before",

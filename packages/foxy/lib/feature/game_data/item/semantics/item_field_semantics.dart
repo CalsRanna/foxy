@@ -7,18 +7,20 @@ abstract final class ItemFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataItemFieldSemanticsUnlimitedMap,
+        label: FoxyConstMessages.metadataItemFieldSemanticsUnlimitedMap,
         when: [ColumnSemanticCondition.equals(column, 0)],
         semantics: const ColumnSemantics.number(
-          label: FoxyMsg.metadataItemTemplateMapId,
-          specialValues: {0: FoxyMsg.metadataItemFieldSemanticsUnlimitedMap},
+          label: FoxyConstMessages.metadataItemTemplateMapId,
+          specialValues: {
+            0: FoxyConstMessages.metadataItemFieldSemanticsUnlimitedMap,
+          },
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataItemFieldSemanticsSpecifiedMap,
+        label: FoxyConstMessages.metadataItemFieldSemanticsSpecifiedMap,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataItemTemplateMapId,
+          label: FoxyConstMessages.metadataItemTemplateMapId,
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
       ),
@@ -39,28 +41,28 @@ abstract final class ItemFieldSemantics {
       if (first != null)
         for (final spell in ItemEnums.learningSpellIds)
           ColumnSemanticBranch(
-            label: FoxyMsg.metadataItemFieldSemanticsLearningFormat,
+            label: FoxyConstMessages.metadataItemFieldSemanticsLearningFormat,
             when: [ColumnSemanticCondition.equals(first, spell)],
             semantics: const ColumnSemantics.unused(
-              label: FoxyMsg.metadataItemSetItemId10SpecialValues,
+              label: FoxyConstMessages.metadataItemSetItemId10SpecialValues,
             ),
           ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataItemFieldSemanticsNoReference,
+        label: FoxyConstMessages.metadataItemFieldSemanticsNoReference,
         when: [...active, ColumnSemanticCondition.lessThan(id, 1)],
         semantics: const ColumnSemantics.number(
-          label: FoxyMsg.metadataItemFieldSemanticsMagicNumber,
+          label: FoxyConstMessages.metadataItemFieldSemanticsMagicNumber,
           specialValues: {
-            0: FoxyMsg.metadataTrainerFieldSemanticsNone,
-            -1: FoxyMsg.metadataItemFieldSemanticsSkipSpellLookup,
+            0: FoxyConstMessages.metadataTrainerFieldSemanticsNone,
+            -1: FoxyConstMessages.metadataItemFieldSemanticsSkipSpellLookup,
           },
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataItemFieldSemanticsAttachedSpell,
+        label: FoxyConstMessages.metadataItemFieldSemanticsAttachedSpell,
         when: [...active, ColumnSemanticCondition.greaterThan(id, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMsg.metadataMenuSpellTitle,
+          label: FoxyConstMessages.metadataMenuSpellTitle,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
@@ -97,7 +99,7 @@ abstract final class ItemFieldSemantics {
     required bool secondSlot,
   }) {
     ColumnSemantics options(bool learning) => ColumnSemantics.enumValues(
-      label: FoxyMsg.metadataItemFieldSemanticsTriggerType,
+      label: FoxyConstMessages.metadataItemFieldSemanticsTriggerType,
       values: ItemEnums.spellTriggers(
         learning: learning,
         secondSlot: secondSlot,
@@ -105,13 +107,13 @@ abstract final class ItemFieldSemantics {
     );
     return [
       ColumnSemanticBranch(
-        label: FoxyMsg.metadataItemFieldSemanticsNormalFormat,
+        label: FoxyConstMessages.metadataItemFieldSemanticsNormalFormat,
         when: _ordinary(first),
         semantics: options(false),
       ),
       for (final id in ItemEnums.learningSpellIds)
         ColumnSemanticBranch(
-          label: FoxyMsg.metadataItemFieldSemanticsLearningFormat,
+          label: FoxyConstMessages.metadataItemFieldSemanticsLearningFormat,
           when: [ColumnSemanticCondition.equals(first, id)],
           semantics: options(true),
         ),

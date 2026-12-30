@@ -282,7 +282,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
+                failure: FoxyConstMessages.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -352,7 +352,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
+                failure: FoxyConstMessages.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -422,7 +422,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
+                failure: FoxyConstMessages.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -466,7 +466,7 @@ class DbcSyncUtil {
             errors: [
               DbcSyncError.localized(
                 stage: DbcSyncStage.preparing,
-                failure: FoxyMsg.metadataDbcSyncUtilDbcTaskRunning,
+                failure: FoxyConstMessages.metadataDbcSyncUtilDbcTaskRunning,
               ),
             ],
           ),
@@ -699,7 +699,7 @@ class DbcSyncUtil {
               errors: [
                 DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  failure: FoxyMsg
+                  failure: FoxyConstMessages
                       .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
                 ),
               ],
@@ -927,7 +927,7 @@ class DbcSyncUtil {
               errors: [
                 DbcSyncError.localized(
                   stage: DbcSyncStage.writing,
-                  failure: FoxyMsg
+                  failure: FoxyConstMessages
                       .metadataDbcSyncUtilWorkerExitedWithoutReturningTheResult,
                 ),
               ],
@@ -995,7 +995,7 @@ class DbcSyncUtil {
           : _parseStage(record['stage']?.toString() ?? ''),
       failure: switch (message) {
         FoxyMessage failure => failure,
-        null => FoxyMsg.metadataDbcSyncUtilUnknownWriterError,
+        null => FoxyConstMessages.metadataDbcSyncUtilUnknownWriterError,
         _ => FoxyTexts.msg.errors.detail(message.toString()),
       },
     );

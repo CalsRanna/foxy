@@ -14,35 +14,35 @@ class SpellItemEnchantmentConditionEntity
   final int id;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellItemEnchantmentConditionLtOperandType0,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionLtOperandType0,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType0')
   final int ltOperandType0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellItemEnchantmentConditionLtOperandType1,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionLtOperandType1,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType1')
   final int ltOperandType1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellItemEnchantmentConditionLtOperandType2,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionLtOperandType2,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType2')
   final int ltOperandType2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellItemEnchantmentConditionLtOperandType3,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionLtOperandType3,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType3')
   final int ltOperandType3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMsg.metadataSpellItemEnchantmentConditionLtOperandType4,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionLtOperandType4,
     values: SpellItemEnchantmentConstants.leftOperands,
   )
   @FoxyFullField('Lt_operandType4')
@@ -64,7 +64,7 @@ class SpellItemEnchantmentConditionEntity
   final int ltOperand4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionOperator0,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionOperator0,
     dependsOn: ['ltOperandType0'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -72,7 +72,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionOperator1,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionOperator1,
     dependsOn: ['ltOperandType1'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -80,7 +80,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionOperator2,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionOperator2,
     dependsOn: ['ltOperandType2'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -88,7 +88,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionOperator3,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionOperator3,
     dependsOn: ['ltOperandType3'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -96,7 +96,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionOperator4,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionOperator4,
     dependsOn: ['ltOperandType4'],
     branches: SpellItemEnchantmentFieldSemantics.comparator,
   )
@@ -104,7 +104,7 @@ class SpellItemEnchantmentConditionEntity
   final int operator4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperandType0,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperandType0,
     dependsOn: ['ltOperandType0'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -112,7 +112,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperandType1,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperandType1,
     dependsOn: ['ltOperandType1'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -120,7 +120,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperandType2,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperandType2,
     dependsOn: ['ltOperandType2'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -128,7 +128,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperandType3,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperandType3,
     dependsOn: ['ltOperandType3'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -136,7 +136,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperandType4,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperandType4,
     dependsOn: ['ltOperandType4'],
     branches: SpellItemEnchantmentFieldSemantics.rightOperand,
   )
@@ -144,7 +144,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperandType4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperand0,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperand0,
     dependsOn: ['ltOperandType0', 'rtOperandType0'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -152,7 +152,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperand1,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperand1,
     dependsOn: ['ltOperandType1', 'rtOperandType1'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -160,7 +160,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperand2,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperand2,
     dependsOn: ['ltOperandType2', 'rtOperandType2'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -168,7 +168,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperand3,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperand3,
     dependsOn: ['ltOperandType3', 'rtOperandType3'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )
@@ -176,7 +176,7 @@ class SpellItemEnchantmentConditionEntity
   final int rtOperand3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMsg.metadataSpellItemEnchantmentConditionRtOperand4,
+    FoxyConstMessages.metadataSpellItemEnchantmentConditionRtOperand4,
     dependsOn: ['ltOperandType4', 'rtOperandType4'],
     branches: SpellItemEnchantmentFieldSemantics.quantity,
   )

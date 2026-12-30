@@ -10,139 +10,235 @@ abstract final class SpellFlags {
   static const spellSchoolMaskOptions = [
     FlagItem(
       0x01,
-      FoxyMsg.gameSpellFlagsDamageSchoolOptionsValue0,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsDamageSchoolOptionsValue0,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x02,
-      FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue1,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x04,
-      FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue2,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue2,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x08,
-      FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue3,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue3,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x10,
-      FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue4,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue4,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x20,
-      FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue5,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue5,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x40,
-      FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue6,
-      FoxyMsg.gameSpellFlagsSpellSchoolMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue6,
+      FoxyConstMessages.gameSpellFlagsSpellSchoolMaskOptionsValue1,
     ),
   ];
 
   /// Proc flags mask (ProcFlags)
   static const spellProcFlagsOptions = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue2048),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue65536),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue65536,
+    ),
     FlagItem(
       0x00020000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue131072,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue131072,
     ),
     FlagItem(
       0x00040000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue262144,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue262144,
     ),
     FlagItem(
       0x00080000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue524288,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue524288,
     ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue1048576,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue1048576,
     ),
     FlagItem(
       0x00200000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue2097152,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue4194304,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue4194304,
     ),
     FlagItem(
       0x00800000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue8388608,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue8388608,
     ),
     FlagItem(
       0x01000000,
-      FoxyMsg.gameSpellFlagsSpellProcFlagsOptionsValue16777216,
+      FoxyConstMessages.gameSpellFlagsSpellProcFlagsOptionsValue16777216,
     ),
   ];
 
   /// Spell proc spell-type mask (SpellMgr.h ProcFlagsSpellType)
   static const spellProcTypeMaskOptions = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellModOpOptionsValue0),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellEffectOptionsValue10),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellProcTypeMaskOptionsValue4),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellModOpOptionsValue0,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue10,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellProcTypeMaskOptionsValue4,
+    ),
   ];
 
   /// Spell proc phase mask (SpellMgr.h ProcFlagsSpellPhase)
   static const spellProcPhaseMaskOptions = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellProcPhaseMaskOptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellProcPhaseMaskOptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellProcPhaseMaskOptionsValue4),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellProcPhaseMaskOptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellProcPhaseMaskOptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellProcPhaseMaskOptionsValue4,
+    ),
   ];
 
   /// Spell proc hit mask (SpellMgr.h ProcFlagsHit, also used by
   /// spell_enchant_proc_data.procEx)
   static const spellProcHitMaskOptions = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellEffectOptionsValue20),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellEffectOptionsValue22),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellEffectOptionsValue23),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue20,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue22,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue23,
+    ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameSpellFlagsConditionUnitStateFlagsValue4194304,
+      FoxyConstMessages.gameSpellFlagsConditionUnitStateFlagsValue4194304,
     ),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue512),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue512,
+    ),
     FlagItem(
       0x00000400,
-      FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue1024,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue1024,
     ),
     FlagItem(
       0x00000800,
-      FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue2048,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue2048,
     ),
     FlagItem(
       0x00001000,
-      FoxyMsg.gameSpellFlagsMechanicImmuneMaskOptionsValue67108864,
+      FoxyConstMessages.gameSpellFlagsMechanicImmuneMaskOptionsValue67108864,
     ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsSpellProcHitMaskOptionsValue8192,
+      FoxyConstMessages.gameSpellFlagsSpellProcHitMaskOptionsValue8192,
     ),
   ];
 
@@ -150,31 +246,31 @@ abstract final class SpellFlags {
   static const spellProcAttributesMaskOptions = [
     FlagItem(
       0x00000001,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue1,
     ),
     FlagItem(
       0x00000002,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue2,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue2,
     ),
     FlagItem(
       0x00000004,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue4,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue4,
     ),
     FlagItem(
       0x00000008,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue8,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue8,
     ),
     FlagItem(
       0x00000010,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue16,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue16,
     ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue128,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue128,
     ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameSpellFlagsSpellProcAttributesMaskOptionsValue256,
+      FoxyConstMessages.gameSpellFlagsSpellProcAttributesMaskOptionsValue256,
     ),
   ];
 
@@ -182,15 +278,15 @@ abstract final class SpellFlags {
   static const spellProcDisableEffectsMaskOptions = [
     FlagItem(
       0x01,
-      FoxyMsg.gameSpellFlagsSpellProcDisableEffectsMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsSpellProcDisableEffectsMaskOptionsValue1,
     ),
     FlagItem(
       0x02,
-      FoxyMsg.gameSpellFlagsSpellProcDisableEffectsMaskOptionsValue2,
+      FoxyConstMessages.gameSpellFlagsSpellProcDisableEffectsMaskOptionsValue2,
     ),
     FlagItem(
       0x04,
-      FoxyMsg.gameSpellFlagsSpellProcDisableEffectsMaskOptionsValue4,
+      FoxyConstMessages.gameSpellFlagsSpellProcDisableEffectsMaskOptionsValue4,
     ),
   ];
 
@@ -198,30 +294,48 @@ abstract final class SpellFlags {
   static const enchantProcAttributeMaskOptions = [
     FlagItem(
       0x00000001,
-      FoxyMsg.gameSpellFlagsEnchantProcAttributeMaskOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsEnchantProcAttributeMaskOptionsValue1,
     ),
     FlagItem(
       0x00000002,
-      FoxyMsg.gameSpellFlagsEnchantProcAttributeMaskOptionsValue2,
+      FoxyConstMessages.gameSpellFlagsEnchantProcAttributeMaskOptionsValue2,
     ),
   ];
 
   /// Interrupt flags (SpellInterruptFlags)
   static const spellInterruptFlagsOptions = [
-    FlagItem(0x01, FoxyMsg.gameSpellFlagsSpellInterruptFlagsOptionsValue1),
-    FlagItem(0x02, FoxyMsg.gameSpellFlagsSpellInterruptFlagsOptionsValue2),
-    FlagItem(0x04, FoxyMsg.gameSpellFlagsSpellInterruptFlagsOptionsValue4),
+    FlagItem(
+      0x01,
+      FoxyConstMessages.gameSpellFlagsSpellInterruptFlagsOptionsValue1,
+    ),
+    FlagItem(
+      0x02,
+      FoxyConstMessages.gameSpellFlagsSpellInterruptFlagsOptionsValue2,
+    ),
+    FlagItem(
+      0x04,
+      FoxyConstMessages.gameSpellFlagsSpellInterruptFlagsOptionsValue4,
+    ),
     FlagItem(
       0x08,
-      FoxyMsg.gameSpellFlagsMechanicImmuneMaskOptionsValue67108864,
+      FoxyConstMessages.gameSpellFlagsMechanicImmuneMaskOptionsValue67108864,
     ),
-    FlagItem(0x10, FoxyMsg.gameSpellFlagsSpellInterruptFlagsOptionsValue16),
-    FlagItem(0x20, FoxyMsg.gameSpellFlagsSpellInterruptFlagsOptionsValue32),
+    FlagItem(
+      0x10,
+      FoxyConstMessages.gameSpellFlagsSpellInterruptFlagsOptionsValue16,
+    ),
+    FlagItem(
+      0x20,
+      FoxyConstMessages.gameSpellFlagsSpellInterruptFlagsOptionsValue32,
+    ),
   ];
 
   /// Facing flags (SpellFacingFlags)
   static const spellFacingFlagsOptions = [
-    FlagItem(0x0001, FoxyMsg.gameSpellFlagsSpellFacingFlagsOptionsValue1),
+    FlagItem(
+      0x0001,
+      FoxyConstMessages.gameSpellFlagsSpellFacingFlagsOptionsValue1,
+    ),
   ];
 
   /// Individual physical bits of SpellInfo.h SpellCustomAttributes.
@@ -230,176 +344,265 @@ abstract final class SpellFlags {
   static const spellCustomAttributeOptions = [
     FlagItem(
       0x00000001,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue1,
     ),
     FlagItem(
       0x00000002,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue2,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue2,
     ),
     FlagItem(
       0x00000004,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue4,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue4,
     ),
     FlagItem(
       0x00000008,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue8,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue8,
     ),
     FlagItem(
       0x00000010,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue16,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue16,
     ),
     FlagItem(
       0x00000020,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue32,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue32,
     ),
     FlagItem(
       0x00000040,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue64,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue64,
     ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue128,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue128,
     ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue256,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue256,
     ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsConditionUnitStateFlagsValue131072,
+      FoxyConstMessages.gameSpellFlagsConditionUnitStateFlagsValue131072,
     ),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellEffectOptionsValue71),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue71,
+    ),
     FlagItem(
       0x00000800,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue2048,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue2048,
     ),
     FlagItem(
       0x00001000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue4096,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue4096,
     ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue8192,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue8192,
     ),
     FlagItem(
       0x00004000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue16384,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue16384,
     ),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellModOpOptionsValue13),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellModOpOptionsValue13,
+    ),
     FlagItem(
       0x00010000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue65536,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue65536,
     ),
     FlagItem(
       0x00020000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue131072,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue131072,
     ),
     FlagItem(
       0x00040000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue262144,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue262144,
     ),
     FlagItem(
       0x00080000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue524288,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue524288,
     ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue1048576,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue1048576,
     ),
     FlagItem(
       0x00200000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue2097152,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue4194304,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue4194304,
     ),
     FlagItem(
       0x00800000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue8388608,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue8388608,
     ),
     FlagItem(
       0x01000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue16777216,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue16777216,
     ),
     FlagItem(
       0x02000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue33554432,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue33554432,
     ),
     FlagItem(
       0x04000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue67108864,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue67108864,
     ),
     FlagItem(
       0x08000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue134217728,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue134217728,
     ),
     FlagItem(
       0x10000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue268435456,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue268435456,
     ),
     FlagItem(
       0x20000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue536870912,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue536870912,
     ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue1073741824,
+      FoxyConstMessages
+          .gameSpellFlagsSpellCustomAttributeOptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue2147483648,
+      FoxyConstMessages
+          .gameSpellFlagsSpellCustomAttributeOptionsValue2147483648,
     ),
   ];
 
   /// Category-mask bits (each bit maps to one spell within the spell family)
   static const spellClassMaskBits = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue2048),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue2097152),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue67108864),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue67108864,
+    ),
     FlagItem(
       0x08000000,
-      FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue134217728,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue134217728,
     ),
     FlagItem(
       0x10000000,
-      FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue268435456,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue268435456,
     ),
     FlagItem(
       0x20000000,
-      FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue536870912,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue536870912,
     ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellClassMaskBitsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellClassMaskBitsValue2147483648,
     ),
   ];
 
@@ -407,85 +610,88 @@ abstract final class SpellFlags {
   static const spellChannelInterruptFlagsOptions = [
     FlagItem(
       0x0008,
-      FoxyMsg.gameSpellFlagsMechanicImmuneMaskOptionsValue67108864,
+      FoxyConstMessages.gameSpellFlagsMechanicImmuneMaskOptionsValue67108864,
     ),
-    FlagItem(0x4000, FoxyMsg.gameSpellFlagsDelay),
+    FlagItem(0x4000, FoxyConstMessages.gameSpellFlagsDelay),
   ];
 
   /// Target-limit flags (SpellCastTargetFlags)
   static const spellCastTargetFlagsOptions = [
     FlagItem(
       0x00000002,
-      FoxyMsg.gameSpellFlagsConditionObjectTypeMaskFlagsValue8,
+      FoxyConstMessages.gameSpellFlagsConditionObjectTypeMaskFlagsValue8,
     ),
     FlagItem(
       0x00000004,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue4,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue4,
     ),
     FlagItem(
       0x00000008,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue8,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue8,
     ),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsConditionTypeOptionsValue2),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsConditionTypeOptionsValue2,
+    ),
     FlagItem(
       0x00000020,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue32,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue32,
     ),
     FlagItem(
       0x00000040,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue64,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue64,
     ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue128,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue128,
     ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue256,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue256,
     ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue512,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue512,
     ),
     FlagItem(
       0x00000400,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue1024,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue1024,
     ),
     FlagItem(
       0x00000800,
-      FoxyMsg.gameSpellFlagsConditionObjectTypeMaskFlagsValue32,
+      FoxyConstMessages.gameSpellFlagsConditionObjectTypeMaskFlagsValue32,
     ),
     FlagItem(
       0x00001000,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue4096,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue4096,
     ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue8192,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue8192,
     ),
     FlagItem(
       0x00004000,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue16384,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue16384,
     ),
     FlagItem(
       0x00008000,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue32768,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue32768,
     ),
     FlagItem(
       0x00010000,
-      FoxyMsg.gameSpellFlagsSpellImplicitTargetOptionsValue90,
+      FoxyConstMessages.gameSpellFlagsSpellImplicitTargetOptionsValue90,
     ),
     FlagItem(
       0x00020000,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue131072,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue131072,
     ),
     FlagItem(
       0x00040000,
-      FoxyMsg.gameSpellFlagsSpellImplicitTargetOptionsValue87,
+      FoxyConstMessages.gameSpellFlagsSpellImplicitTargetOptionsValue87,
     ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsSpellCastTargetFlagsOptionsValue1048576,
+      FoxyConstMessages.gameSpellFlagsSpellCastTargetFlagsOptionsValue1048576,
     ),
   ];
 
@@ -493,159 +699,252 @@ abstract final class SpellFlags {
   static const spellAuraInterruptFlagsOptions = [
     FlagItem(
       0x00000001,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue1,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue1,
     ),
     FlagItem(
       0x00000002,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue2,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue2,
     ),
     FlagItem(
       0x00000004,
-      FoxyMsg.gameSpellFlagsAchievementCriteriaTimedTypeOptionsValue5,
+      FoxyConstMessages.gameSpellFlagsAchievementCriteriaTimedTypeOptionsValue5,
     ),
     FlagItem(
       0x00000008,
-      FoxyMsg.gameSpellFlagsConditionUnitStateFlagsValue1048576,
+      FoxyConstMessages.gameSpellFlagsConditionUnitStateFlagsValue1048576,
     ),
     FlagItem(
       0x00000010,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue16,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue16,
     ),
     FlagItem(
       0x00000020,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue32,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue32,
     ),
     FlagItem(
       0x00000040,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue64,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue64,
     ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue128,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue128,
     ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue256,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue256,
     ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue512,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue512,
     ),
     FlagItem(
       0x00000400,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue1024,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue1024,
     ),
     FlagItem(
       0x00000800,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue2048,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue2048,
     ),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsConditionUnitStateFlagsValue2),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsConditionUnitStateFlagsValue2,
+    ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue8192,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue8192,
     ),
     FlagItem(
       0x00004000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue16384,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue16384,
     ),
     FlagItem(
       0x00008000,
-      FoxyMsg.gameSpellFlagsMechanicImmuneMaskOptionsValue131072,
+      FoxyConstMessages.gameSpellFlagsMechanicImmuneMaskOptionsValue131072,
     ),
     FlagItem(
       0x00010000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue65536,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue65536,
     ),
     FlagItem(
       0x00020000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue131072,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue131072,
     ),
     FlagItem(
       0x00040000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue262144,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue262144,
     ),
     FlagItem(
       0x00080000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue524288,
+      FoxyConstMessages.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue524288,
     ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue1048576,
+      FoxyConstMessages
+          .gameSpellFlagsSpellAuraInterruptFlagsOptionsValue1048576,
     ),
     FlagItem(
       0x00200000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue2097152,
+      FoxyConstMessages
+          .gameSpellFlagsSpellAuraInterruptFlagsOptionsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue4194304,
+      FoxyConstMessages
+          .gameSpellFlagsSpellAuraInterruptFlagsOptionsValue4194304,
     ),
     FlagItem(
       0x00800000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue8388608,
+      FoxyConstMessages
+          .gameSpellFlagsSpellAuraInterruptFlagsOptionsValue8388608,
     ),
     FlagItem(
       0x01000000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue256,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue256,
     ),
     FlagItem(
       0x02000000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue33554432,
+      FoxyConstMessages
+          .gameSpellFlagsSpellAuraInterruptFlagsOptionsValue33554432,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAuraInterruptFlagsOptionsValue21474836,
+      FoxyConstMessages
+          .gameSpellFlagsSpellAuraInterruptFlagsOptionsValue21474836,
     ),
   ];
 
   /// AttributesExG (SpellAttr7)
   static const spellAttr7Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue2),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue2,
+    ),
     FlagItem(
       0x00000004,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue4,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue4,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue2048),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue2097152),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue134217728),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue134217728,
+    ),
     FlagItem(
       0x10000000,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue268435456,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue268435456,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue536870912),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue536870912,
+    ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue2147483648,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
   ];
 
@@ -653,521 +952,1214 @@ abstract final class SpellFlags {
   static const spellAttr6Options = [
     FlagItem(
       0x00000001,
-      FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue1,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue1,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue32),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue32,
+    ),
     FlagItem(
       0x00000040,
-      FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue64,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue64,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue2048),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellModOpOptionsValue9),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue524288),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellModOpOptionsValue9,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue524288,
+    ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue1048576,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue1048576,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x00200000,
-      FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue2097152,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue2097152,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue134217728),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue268435456),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue536870912),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue134217728,
+    ),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue268435456,
+    ),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue536870912,
+    ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr6OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr6OptionsValue2147483648,
     ),
   ];
 
   /// AttributesExE (SpellAttr5)
   static const spellAttr5Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue1024),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue1024,
+    ),
     FlagItem(
       0x00000800,
-      FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue2048,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue2048,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue2097152),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue67108864),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue67108864,
+    ),
     FlagItem(
       0x08000000,
-      FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue134217728,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue134217728,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x10000000,
-      FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue268435456,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue268435456,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue536870912),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue536870912,
+    ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr5OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr5OptionsValue2147483648,
     ),
   ];
 
   /// AttributesExD (SpellAttr4)
   static const spellAttr4Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue256),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue256,
+    ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue512,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue512,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue2048),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue16384),
-    FlagItem(0x0000_8000, FoxyMsg.gameSpellFlagsNotInTheBookOfMagic),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsItemFlagOptionsValue67108864),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsItemFlagOptionsValue2097152),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue524288),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue16384,
+    ),
+    FlagItem(0x0000_8000, FoxyConstMessages.gameSpellFlagsNotInTheBookOfMagic),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsItemFlagOptionsValue67108864,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsItemFlagOptionsValue2097152,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue524288,
+    ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue1048576,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue1048576,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue2097152),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue134217728),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue268435456),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue536870912),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue134217728,
+    ),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue268435456,
+    ),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue536870912,
+    ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr4OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr4OptionsValue2147483648,
     ),
   ];
 
   /// AttributesExC (SpellAttr3)
   static const spellAttr3Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue2048),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue4096),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue2048,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue4096,
+    ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue8192,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue8192,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue2097152),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue134217728),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue268435456),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue536870912),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue134217728,
+    ),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue268435456,
+    ),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue536870912,
+    ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue1073741824,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr3OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr3OptionsValue2147483648,
     ),
   ];
 
   /// AttributesExB (SpellAttr2)
   static const spellAttr2Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue8),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue8,
+    ),
     FlagItem(
       0x00000010,
-      FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue16,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue16,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue128),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue512),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAuraTypeOptionsValue62),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue4096),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue16384),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue2097152),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue128,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue512,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAuraTypeOptionsValue62,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue4096,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue16384,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue2097152,
+    ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue16,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue16,
     ),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue134217728),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue268435456),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue536870912),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue134217728,
+    ),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue268435456,
+    ),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue536870912,
+    ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr2OptionsValue2147483648,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr2OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
   ];
 
   /// AttributesEx (SpellAttr1) — spell attribute Ex flags
   static const spellAttr1Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue4),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue8),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue16),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue4,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue8,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue16,
+    ),
     FlagItem(
       0x00000020,
-      FoxyMsg.gameSpellFlagsSpellCustomAttributeOptionsValue64,
+      FoxyConstMessages.gameSpellFlagsSpellCustomAttributeOptionsValue64,
     ),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue64),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue128),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue256),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue64,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue128,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue256,
+    ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue512,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue512,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue2048),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue2048,
+    ),
     FlagItem(
       0x00001000,
-      FoxyMsg.gameSpellFlagsSpellEffectOptionsValue71,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue71,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsSpellEffectOptionsValue72,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellEffectOptionsValue72,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue262144),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue2097152),
-    FlagItem(0x00400000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue4194304),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue8388608),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue131072,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue262144,
+    ),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue2097152,
+    ),
+    FlagItem(
+      0x00400000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue4194304,
+    ),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue8388608,
+    ),
     FlagItem(
       0x01000000,
-      FoxyMsg.gameSpellFlagsFishing,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsFishing,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue134217728),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue134217728,
+    ),
     FlagItem(
       0x10000000,
-      FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue268435456,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue268435456,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x20000000,
-      FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue536870912,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue536870912,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr1OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr1OptionsValue2147483648,
     ),
   ];
 
   /// Attributes (SpellAttr0) — spell attribute flags
   static const spellAttr0Options = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue4),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue4,
+    ),
     FlagItem(
       0x00000008,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue8,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue8,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue16),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue32),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue64),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue16,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue32,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue64,
+    ),
     FlagItem(
       0x00000080,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue128,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue128,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue256,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue256,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue512,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue512,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue2048),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue8192),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue16384),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue32768),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue65536),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue131072),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue2048,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue8192,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue16384,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue32768,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue65536,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue131072,
+    ),
     FlagItem(
       0x00040000,
-      FoxyMsg.gameSpellFlagsCreatureTypeFlagOptionsValue268435456,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsCreatureTypeFlagOptionsValue268435456,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue524288),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue1048576),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue2097152),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue524288,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue1048576,
+    ),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue2097152,
+    ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue4194304,
-      FoxyMsg.gameSpellFlagsSpellAttr7OptionsValue42,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue4194304,
+      FoxyConstMessages.gameSpellFlagsSpellAttr7OptionsValue42,
     ),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue8388608),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue16777216),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue33554432),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue67108864),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue134217728),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue268435456),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue536870912),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue8388608,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue16777216,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue33554432,
+    ),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue67108864,
+    ),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue134217728,
+    ),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue268435456,
+    ),
+    FlagItem(
+      0x20000000,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue536870912,
+    ),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue1073741824,
     ),
     FlagItem(
       0x80000000,
-      FoxyMsg.gameSpellFlagsSpellAttr0OptionsValue2147483648,
+      FoxyConstMessages.gameSpellFlagsSpellAttr0OptionsValue2147483648,
     ),
   ];
 
   /// Bitmask of QuestDef.h QuestStatus; spell_area stores 1 << QuestStatus.
   static const spellAreaQuestStatusOptions = [
-    FlagItem(0x01, FoxyMsg.gameSpellFlagsSpellAreaQuestStatusOptionsValue1),
-    FlagItem(0x02, FoxyMsg.gameSpellFlagsConditionQuestStatusFlagsValue2),
-    FlagItem(0x08, FoxyMsg.gameSpellFlagsSpellAreaQuestStatusOptionsValue8),
-    FlagItem(0x20, FoxyMsg.gameSpellFlagsConditionQuestStatusFlagsValue32),
-    FlagItem(0x40, FoxyMsg.gameSpellFlagsConditionQuestStatusFlagsValue64),
+    FlagItem(
+      0x01,
+      FoxyConstMessages.gameSpellFlagsSpellAreaQuestStatusOptionsValue1,
+    ),
+    FlagItem(
+      0x02,
+      FoxyConstMessages.gameSpellFlagsConditionQuestStatusFlagsValue2,
+    ),
+    FlagItem(
+      0x08,
+      FoxyConstMessages.gameSpellFlagsSpellAreaQuestStatusOptionsValue8,
+    ),
+    FlagItem(
+      0x20,
+      FoxyConstMessages.gameSpellFlagsConditionQuestStatusFlagsValue32,
+    ),
+    FlagItem(
+      0x40,
+      FoxyConstMessages.gameSpellFlagsConditionQuestStatusFlagsValue64,
+    ),
   ];
 
   /// Shapeshift mask (ShapeshiftForm)
   static const shapeshiftFormMaskOptions = [
-    FlagItem(0x00000001, FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue1),
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue2),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue3),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue4),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue5),
+    FlagItem(
+      0x00000001,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue1,
+    ),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue2,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue3,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue4,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue5,
+    ),
     FlagItem(
       0x00000020,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue32,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue32,
     ),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsCreatureFamilyOptionsValue40),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue8),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsCreatureFamilyOptionsValue40,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue8,
+    ),
     FlagItem(
       0x00000100,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue256,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue256,
     ),
     FlagItem(
       0x00000200,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue512,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue512,
     ),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue11),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue12),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue11,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue12,
+    ),
     FlagItem(
       0x00001000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue4096,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue4096,
     ),
     FlagItem(
       0x00002000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue8192,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue8192,
     ),
     FlagItem(
       0x00004000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue16384,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue16384,
     ),
     FlagItem(
       0x00008000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue32768,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue32768,
     ),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue17),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue18),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue19),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue17,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue18,
+    ),
+    FlagItem(
+      0x00040000,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue19,
+    ),
     FlagItem(
       0x00080000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue524288,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue524288,
     ),
     FlagItem(
       0x00100000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue1048576,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue1048576,
     ),
-    FlagItem(0x00200000, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue22),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsConditionRaceFlagsValue16),
-    FlagItem(0x02000000, FoxyMsg.gameSpellFlagsShapeshiftFormOptionsValue26),
+    FlagItem(
+      0x00200000,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue22,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsConditionRaceFlagsValue16,
+    ),
+    FlagItem(
+      0x02000000,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormOptionsValue26,
+    ),
     FlagItem(
       0x04000000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue67108864,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue67108864,
     ),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsResistanceSchoolOptionsValue5),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsConditionTypeOptionsValue46),
-    FlagItem(0x20000000, FoxyMsg.gameSpellFlagsDive),
+    FlagItem(
+      0x08000000,
+      FoxyConstMessages.gameSpellFlagsResistanceSchoolOptionsValue5,
+    ),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsConditionTypeOptionsValue46,
+    ),
+    FlagItem(0x20000000, FoxyConstMessages.gameSpellFlagsDive),
     FlagItem(
       0x40000000,
-      FoxyMsg.gameSpellFlagsShapeshiftFormMaskOptionsValue1073741824,
+      FoxyConstMessages.gameSpellFlagsShapeshiftFormMaskOptionsValue1073741824,
     ),
-    FlagItem(0x80000000, FoxyMsg.gameSpellFlagsSpellAuraTypeOptionsValue176),
+    FlagItem(
+      0x80000000,
+      FoxyConstMessages.gameSpellFlagsSpellAuraTypeOptionsValue176,
+    ),
   ];
 
   /// Equipment-slot mask (`1 << InventoryType`, ItemTemplate.h 1..28).
   static const inventoryTypeOptions = [
-    FlagItem(0x00000002, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue1),
-    FlagItem(0x00000004, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue2),
-    FlagItem(0x00000008, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue3),
-    FlagItem(0x00000010, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue4),
-    FlagItem(0x00000020, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue5),
-    FlagItem(0x00000040, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue6),
-    FlagItem(0x00000080, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue7),
-    FlagItem(0x00000100, FoxyMsg.gameSpellFlagsInventoryTypeOptionsValue256),
-    FlagItem(0x00000200, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue9),
-    FlagItem(0x00000400, FoxyMsg.gameSpellFlagsInventoryTypeOptionsValue1024),
-    FlagItem(0x00000800, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue11),
-    FlagItem(0x00001000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue12),
-    FlagItem(0x00002000, FoxyMsg.gameSpellFlagsItemSheathOptionsValue3),
-    FlagItem(0x00004000, FoxyMsg.gameSpellFlagsItemSheathOptionsValue4),
-    FlagItem(0x00008000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue15),
-    FlagItem(0x00010000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue16),
-    FlagItem(0x00020000, FoxyMsg.gameSpellFlagsInventoryTypeOptionsValue131072),
-    FlagItem(0x00040000, FoxyMsg.gameSpellFlagsBag),
-    FlagItem(0x00080000, FoxyMsg.gameSpellFlagsGossipOptionIconsValue8),
-    FlagItem(0x00100000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue20),
+    FlagItem(
+      0x00000002,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue1,
+    ),
+    FlagItem(
+      0x00000004,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue2,
+    ),
+    FlagItem(
+      0x00000008,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue3,
+    ),
+    FlagItem(
+      0x00000010,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue4,
+    ),
+    FlagItem(
+      0x00000020,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue5,
+    ),
+    FlagItem(
+      0x00000040,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue6,
+    ),
+    FlagItem(
+      0x00000080,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue7,
+    ),
+    FlagItem(
+      0x00000100,
+      FoxyConstMessages.gameSpellFlagsInventoryTypeOptionsValue256,
+    ),
+    FlagItem(
+      0x00000200,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue9,
+    ),
+    FlagItem(
+      0x00000400,
+      FoxyConstMessages.gameSpellFlagsInventoryTypeOptionsValue1024,
+    ),
+    FlagItem(
+      0x00000800,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue11,
+    ),
+    FlagItem(
+      0x00001000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue12,
+    ),
+    FlagItem(
+      0x00002000,
+      FoxyConstMessages.gameSpellFlagsItemSheathOptionsValue3,
+    ),
+    FlagItem(
+      0x00004000,
+      FoxyConstMessages.gameSpellFlagsItemSheathOptionsValue4,
+    ),
+    FlagItem(
+      0x00008000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue15,
+    ),
+    FlagItem(
+      0x00010000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue16,
+    ),
+    FlagItem(
+      0x00020000,
+      FoxyConstMessages.gameSpellFlagsInventoryTypeOptionsValue131072,
+    ),
+    FlagItem(0x00040000, FoxyConstMessages.gameSpellFlagsBag),
+    FlagItem(
+      0x00080000,
+      FoxyConstMessages.gameSpellFlagsGossipOptionIconsValue8,
+    ),
+    FlagItem(
+      0x00100000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue20,
+    ),
     FlagItem(
       0x00200000,
-      FoxyMsg.gameSpellFlagsInventoryTypeOptionsValue2097152,
+      FoxyConstMessages.gameSpellFlagsInventoryTypeOptionsValue2097152,
     ),
     FlagItem(
       0x00400000,
-      FoxyMsg.gameSpellFlagsInventoryTypeOptionsValue4194304,
+      FoxyConstMessages.gameSpellFlagsInventoryTypeOptionsValue4194304,
     ),
-    FlagItem(0x00800000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue23),
-    FlagItem(0x01000000, FoxyMsg.gameSpellFlagsItemClassOptionsValue6),
+    FlagItem(
+      0x00800000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue23,
+    ),
+    FlagItem(
+      0x01000000,
+      FoxyConstMessages.gameSpellFlagsItemClassOptionsValue6,
+    ),
     FlagItem(
       0x02000000,
-      FoxyMsg.gameSpellFlagsInventoryTypeOptionsValue33554432,
+      FoxyConstMessages.gameSpellFlagsInventoryTypeOptionsValue33554432,
     ),
-    FlagItem(0x04000000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue26),
-    FlagItem(0x08000000, FoxyMsg.gameSpellFlagsQuiver),
-    FlagItem(0x10000000, FoxyMsg.gameSpellFlagsItemInventoryTypeOptionsValue28),
+    FlagItem(
+      0x04000000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue26,
+    ),
+    FlagItem(0x08000000, FoxyConstMessages.gameSpellFlagsQuiver),
+    FlagItem(
+      0x10000000,
+      FoxyConstMessages.gameSpellFlagsItemInventoryTypeOptionsValue28,
+    ),
   ];
 
   /// TargetCreatureType mask (`1 << (CreatureType - 1)`, SharedDefines.h 1..13).
   static const targetCreatureTypeMaskOptions = [
-    FlagItem(0x0001, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue1),
-    FlagItem(0x0002, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue2),
-    FlagItem(0x0004, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue3),
-    FlagItem(0x0008, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue4),
-    FlagItem(0x0010, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue5),
-    FlagItem(0x0020, FoxyMsg.gameSpellFlagsConditionRaceFlagsValue16),
-    FlagItem(0x0040, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue7),
-    FlagItem(0x0080, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue8),
-    FlagItem(0x0100, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue9),
-    FlagItem(0x0200, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue10),
-    FlagItem(0x0400, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue11),
-    FlagItem(0x0800, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue12),
-    FlagItem(0x1000, FoxyMsg.gameSpellFlagsCreatureTypeOptionsValue13),
+    FlagItem(0x0001, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue1),
+    FlagItem(0x0002, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue2),
+    FlagItem(0x0004, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue3),
+    FlagItem(0x0008, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue4),
+    FlagItem(0x0010, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue5),
+    FlagItem(0x0020, FoxyConstMessages.gameSpellFlagsConditionRaceFlagsValue16),
+    FlagItem(0x0040, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue7),
+    FlagItem(0x0080, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue8),
+    FlagItem(0x0100, FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue9),
+    FlagItem(
+      0x0200,
+      FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue10,
+    ),
+    FlagItem(
+      0x0400,
+      FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue11,
+    ),
+    FlagItem(
+      0x0800,
+      FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue12,
+    ),
+    FlagItem(
+      0x1000,
+      FoxyConstMessages.gameSpellFlagsCreatureTypeOptionsValue13,
+    ),
   ];
 
   /// Item::IsFitToSpellRequirements tests bit (1 << SubClass).
