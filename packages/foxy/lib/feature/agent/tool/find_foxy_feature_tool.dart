@@ -282,6 +282,8 @@ final class FindFoxyFeatureTool extends AgentTool {
       SettingEntry.themePreset =>
         '在「$title」选择内置艾泽拉斯配色主题（如狐橙暖石、暴风城、奥格瑞玛、翡翠梦境或达拉然），点击后立即生效。',
       SettingEntry.fontFamily => '在「$title」搜索并选择本机已安装字体，或恢复系统默认字体。',
+      SettingEntry.interfaceLanguage =>
+        '在「$title」选择「跟随系统」「简体中文」或「English」切换界面语言。',
       SettingEntry.aiModel =>
         '在「$title」点击「$actionLabel」，填写服务商的 Base URL、模型名称和 API Key。',
       SettingEntry.appUpdates => '点击「$actionLabel」查看 Foxy 是否有新版本。',
@@ -329,6 +331,15 @@ final class FindFoxyFeatureTool extends AgentTool {
         '达拉然',
       ],
       SettingEntry.fontFamily => const ['字体', '切换字体', '系统字体', '默认字体', 'font'],
+      SettingEntry.interfaceLanguage => const [
+        '语言',
+        '界面语言',
+        '切换语言',
+        '中文',
+        '英文',
+        'English',
+        'language',
+      ],
       SettingEntry.aiModel => const ['配置模型', '模型服务商', 'API Key'],
       SettingEntry.appUpdates => const ['应用更新'],
       SettingEntry.updateChannel => const ['稳定版', '每日测试版', 'Stable', 'Nightly'],

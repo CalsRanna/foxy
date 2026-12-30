@@ -1,12 +1,14 @@
 import 'dart:io';
 
-import 'package:foxy_i18n/language_source.dart';
 import 'package:foxy_i18n/message.dart';
 import 'package:foxy_i18n/src/l10n/foxy_catalog_en.dart';
 import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
 import 'package:test/test.dart';
 
 import '../../tool/generate_i18n.dart' as generator;
+import '../../tool/src/foxy_catalog_rules.dart';
+import '../../tool/src/language_compiler.dart';
+import '../../tool/src/language_schema.dart';
 
 void main() {
   test(
@@ -28,23 +30,14 @@ void main() {
       for (final id in FoxyTextId.values) {
         final term = schema.terms[id.index];
         expect(term.path, id.path);
-        expect(term.ref, id.ref?.path);
-        expect(term.names, id.names);
         expect(term.pluralSlot, id.pluralSlot);
         expect(FoxyCatalogRules.isFieldLabel(term.path), id.isField);
       }
       final compiler = LanguageCompiler(schema);
       final zh = compiler.compile('zh-CN', base.source);
       final en = compiler.compile('en-US', schema.read(files('en-US')));
-      for (final report in [zh.report, en.report]) {
-        expect(report.missing, isEmpty);
-        expect(report.invalid, isEmpty);
-        expect(report.issues, isEmpty);
-        expect(report.translated, report.total);
-      }
-      expect(en.report.unreachablePluralForms, isEmpty);
-      expect(zh.catalog.entries, FoxyCatalogZh.entries);
-      expect(en.catalog.entries, FoxyCatalogEn.entries);
+      expect(zh.entries, FoxyCatalogZh.entries);
+      expect(en.entries, FoxyCatalogEn.entries);
     },
   );
 
@@ -55,8 +48,6 @@ void main() {
       final output = generator.generate(source, source);
       expect(output.msg, contains('static const gameSampleRank4 ='));
       expect(output.terms, isNot(contains('GameSample')));
-      expect(output.lookups, isNot(contains('FoxyTextId.gameSampleRank4')));
-      expect(output.lookups, contains('"game.sample": "game/sample.yaml"'));
     },
   );
 
@@ -111,21 +102,18 @@ void main() {
     ]);
     expect(schema.terms.last.pluralSlot, 0);
     expect(base.parameters['modules.demo.count'], {'total': 'int'});
-    expect(zh.catalog.entries, [
+    expect(zh.entries, [
       [0, ' 项'],
       '保存',
       [0, ' 项'],
     ]);
-    expect(en.report.missing, isEmpty);
-    expect(en.report.issues, isEmpty);
-    expect(en.report.translated, 3);
-    final forms = en.catalog.entries.first as Map<String, Object>;
+    final forms = en.entries.first as Map<String, Object>;
     expect(forms, {
       'one': [0, ' item'],
       'other': [0, ' items'],
     });
-    expect(en.catalog.entries.last, same(forms));
-    expect(() => en.catalog.entries[1] = 'Other', throwsUnsupportedError);
+    expect(en.entries.last, same(forms));
+    expect(() => en.entries[1] = 'Other', throwsUnsupportedError);
     expect(() => forms.clear(), throwsUnsupportedError);
     expect(
       () => (forms['one'] as List<Object>).clear(),
@@ -137,49 +125,30 @@ void main() {
     );
   });
 
-  test('a rejected override inherits the common term but remains an issue', () {
-    const invalid = {...english, 'modules/demo.yaml': 'count: "{wrong}"'};
-    final result = compiler.compile('en-US', schema.read(invalid));
-    expect(result.report.invalid, ['modules.demo.count']);
-    expect(result.report.issues.single.kind, PackIssueKind.invalidPlaceholder);
-    expect(result.report.missing, isEmpty);
-    expect(result.catalog.entries.last, same(result.catalog.entries.first));
-    expect(() => generator.generate(baseFiles, invalid), throwsFormatException);
-  });
-
-  test('partial or unknown translations are reported and fail generation', () {
-    const partial = {'common.yaml': 'save: Save\nother: Unknown'};
-    final result = compiler.compile('en-US', schema.read(partial));
-    expect(result.report.invalid, ['common.other']);
-    expect(result.report.missing, ['common.count', 'modules.demo.count']);
-    expect(result.report.translated, 1);
-    expect(result.catalog.entries, [null, 'Save', null]);
-    expect(() => generator.generate(baseFiles, partial), throwsFormatException);
-    expect(
-      () => generator.generate(baseFiles, {'common.yaml': 'save: Save'}),
-      throwsFormatException,
-    );
-  });
-
-  test('canonical paths win over aliases regardless of input order', () {
-    final renamed = LanguageSchema(
-      schema.terms,
-      aliases: const {'common.old': 'common.save'},
-    );
-    final loader = LanguageCompiler(renamed);
-    for (final source in [
-      'old: Old\nsave: New',
-      'save: New\nold: Old',
-      'old: New',
-    ]) {
-      final result = loader.compile(
-        'en-US',
-        renamed.read({'common.yaml': source}),
+  test(
+    'invalid override, unknown key, or missing translation fails compilation',
+    () {
+      const invalid = {...english, 'modules/demo.yaml': 'count: "{wrong}"'};
+      expect(
+        () => compiler.compile('en-US', schema.read(invalid)),
+        throwsFormatException,
       );
-      expect(result.report.invalid, isEmpty);
-      expect(result.catalog.entries[1], 'New');
-    }
-  });
+      expect(
+        () => generator.generate(baseFiles, invalid),
+        throwsFormatException,
+      );
+
+      const unknown = {'common.yaml': 'save: Save\nother: Unknown'};
+      expect(
+        () => compiler.compile('en-US', schema.read(unknown)),
+        throwsFormatException,
+      );
+      expect(
+        () => generator.generate(baseFiles, {'common.yaml': 'save: Save'}),
+        throwsFormatException,
+      );
+    },
+  );
 
   test(
     'references cannot chain even when the intermediate path sorts first',

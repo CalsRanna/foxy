@@ -17,17 +17,11 @@ void main() {
     for (final entry in options.entries) {
       final id = entry.value.id!;
       expect(id.path, 'game.item.quality.${entry.key}');
-      expect(id.ref, isNull);
-      expect(id.names, isEmpty);
+      expect(id.pluralSlot, isNull);
+      expect(id.isField, isFalse);
     }
     expect(FoxyTexts.english.resolve(options[4]!), 'Epic');
     expect(FoxyTexts.chinese.resolve(options[4]!), '史诗');
-    final edition = LanguageEdition.community('en', {
-      'game/item.yaml': 'quality:\n  "99": Fake\n  "4": Purple',
-    });
-    expect(edition.report.invalid, ['game.item.quality.99']);
-    expect(edition.report.issues.single.kind, PackIssueKind.unknownKey);
-    expect(edition.texts.resolve(options[4]!), 'Purple');
     expect(options.keys, orderedEquals([0, 1, 2, 3, 4, 5, 6, 7]));
   });
 

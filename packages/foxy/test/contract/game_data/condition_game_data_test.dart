@@ -16,10 +16,7 @@ void main() {
     expect(race.conditionValue1Text(en), 'Human, Orc');
     expect(ref.conditionTypeText(en), 'Reference -8');
     expect(ref.sourceTypeText(en), 'Reference -3');
-    final edition = LanguageEdition.community('en-US', {
-      'game/condition.yaml': 'values:\n  conditionRaceFlagsValue1: Custom',
-    }).texts;
-    expect(race.conditionValue1Text(edition), 'Custom, 兽人');
+    expect(race.conditionValue1Text(FoxyTexts.chinese), '人类, 兽人');
   });
 
   test('Parameter 1 uses a label based on the condition type', () {

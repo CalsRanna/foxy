@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:foxy/app/router/router.dart';
+import 'package:foxy/shared/state/foxy_language_mode.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
-import 'package:foxy/shared/state/language_view_model.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
-import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -14,6 +13,8 @@ class FoxyApp extends StatelessWidget {
   static final _routerConfig = FoxyRouter.router.config(
     placeholder: _buildRouterPlaceholder,
   );
+
+  static const supportedLocales = [Locale('en'), Locale('zh')];
 
   const FoxyApp({super.key});
 
@@ -31,7 +32,7 @@ class FoxyApp extends StatelessWidget {
         FoxyTheme.toThemeMode(stateViewModel.themeMode.value),
         stateViewModel.themePreset.value,
         stateViewModel.fontFamily.value,
-        selected: stateViewModel.language.active,
+        languageMode: stateViewModel.interfaceLanguage.value,
       ),
     );
   }
@@ -41,7 +42,7 @@ class FoxyApp extends StatelessWidget {
     ThemeMode themeMode,
     FoxyThemePreset themePreset,
     String? fontFamily, {
-    FoxyTexts? selected,
+    FoxyLanguageMode languageMode = FoxyLanguageMode.system,
   }) {
     final lightTheme = FoxyTheme.light(
       preset: themePreset,
@@ -59,16 +60,13 @@ class FoxyApp extends StatelessWidget {
       themePreset,
       initialDark ? Brightness.dark : Brightness.light,
     );
-    // A community edition carries its own locale, so the framework widgets
-    // have to follow it instead of staying on the built-in Chinese or English.
-    final packLocale = selected == null ? null : localeOf(selected.locale);
 
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: _routerConfig,
-      locale: packLocale,
+      locale: localeOf(languageMode),
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: supportedLocales(packLocale),
+      supportedLocales: supportedLocales,
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,
@@ -103,11 +101,9 @@ class FoxyApp extends StatelessWidget {
               child: ColoredBox(
                 color: activeColors.background,
                 child: FoxyTextScope(
-                  texts:
-                      selected ??
-                      LanguageViewModel.systemTexts(
-                        Localizations.localeOf(context).languageCode,
-                      ),
+                  texts: languageMode.resolve(
+                    Localizations.localeOf(context).languageCode,
+                  ),
                   child: child ?? const SizedBox.shrink(),
                 ),
               ),
@@ -118,30 +114,12 @@ class FoxyApp extends StatelessWidget {
     );
   }
 
-  /// Parses a pack locale such as `de-DE` or `zh-Hans-CN` into a Flutter locale.
   @visibleForTesting
-  static Locale localeOf(String locale) {
-    final parts = locale.split('-');
-    final language = parts.first;
-    if (parts.length == 1) return Locale(language);
-    final script = parts[1].length == 4 ? parts[1] : null;
-    final country = script == null
-        ? parts[1]
-        : (parts.length > 2 ? parts[2] : null);
-    return Locale.fromSubtags(
-      languageCode: language,
-      scriptCode: script,
-      countryCode: country,
-    );
-  }
-
-  /// The active pack locale comes first so the framework resolves to it.
-  @visibleForTesting
-  static List<Locale> supportedLocales(Locale? packLocale) => [
-    ?packLocale,
-    const Locale('en'),
-    const Locale('zh'),
-  ];
+  static Locale? localeOf(FoxyLanguageMode mode) => switch (mode) {
+    FoxyLanguageMode.system => null,
+    FoxyLanguageMode.zh => const Locale('zh', 'CN'),
+    FoxyLanguageMode.en => const Locale('en', 'US'),
+  };
 
   static Widget _buildRouterPlaceholder(BuildContext context) {
     return ColoredBox(color: FoxyTheme.colorsOf(context).background);

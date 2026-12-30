@@ -51,9 +51,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      edition.value = LanguageEdition.community('en-US', {
-        'game/item.yaml': 'quality:\n  "4": Extraordinary',
-      }).texts;
+      edition.value = FoxyTexts.chinese;
       await tester.pumpAndSettle();
       expect(find.text('无匹配选项'), findsOneWidget);
       expect(controller.collect(), 4);

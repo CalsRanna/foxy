@@ -215,12 +215,7 @@ void main() {
         ),
       ),
     );
-    for (final t in [
-      FoxyTexts.english,
-      LanguageEdition.community('en-US', {
-        'metadata.yaml': 'shortcut:\n  askAgentLabel: Ask about this\n  whereUsedLabel: References',
-      }).texts,
-    ]) {
+    for (final t in [FoxyTexts.english, FoxyTexts.chinese]) {
       language.value = t;
       await tester.pumpAndSettle();
       for (final shortcut in FoxyShortcut.values.where((s) => s.showInGuide)) {
@@ -287,22 +282,9 @@ void main() {
       'Item template details',
       'Spell details',
     ]);
-    language.value = LanguageEdition.community('en-US', {
-      'metadata.yaml':
-          'menu:\n  itemTemplateTitle: Gear\n  dashboardTitle: Home',
-      'navigation.yaml': 'list: "All {title}"\ndetails: "Inspect {title}"',
-    }).texts;
-    await tester.pumpAndSettle();
-    expect(crumbs(), [
-      'Home',
-      original[1],
-      'All Gear',
-      'Inspect Gear',
-      original.last,
-    ]);
     expect(facade.path.value, same(path));
     expect(facade.activeMenu, RouterMenu.more);
-    await tester.tap(find.text('Inspect Gear'));
+    await tester.tap(find.text('Item template details'));
     // The window title bar also recognizes double taps to maximize.
     await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();

@@ -464,27 +464,10 @@ extension type IntegrityWhereUsedSheetTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type LanguageTerms<R>._(_Emit<R> _emit) {
-  R get check => _emit(FoxyTextId.languageCheck);
-  R get delete => _emit(FoxyTextId.languageDelete);
-  R get deleteDescription => _emit(FoxyTextId.languageDeleteDescription);
-  R get deleted => _emit(FoxyTextId.languageDeleted);
   R get description => _emit(FoxyTextId.languageDescription);
-  R get exportPack => _emit(FoxyTextId.languageExportPack);
-  R get exportTemplate => _emit(FoxyTextId.languageExportTemplate);
-  R get exported => _emit(FoxyTextId.languageExported);
   R failed(FoxyMessage reason) => _emit(FoxyTextId.languageFailed, [reason]);
-  R get install => _emit(FoxyTextId.languageInstall);
-  R get invalid => _emit(FoxyTextId.languageInvalid);
-  R get issues => _emit(FoxyTextId.languageIssues);
-  R get manage => _emit(FoxyTextId.languageManage);
-  R get missing => _emit(FoxyTextId.languageMissing);
-  R moreNotShown(int count) => _emit(FoxyTextId.languageMoreNotShown, [count]);
   R get officialEn => _emit(FoxyTextId.languageOfficialEn);
   R get officialZh => _emit(FoxyTextId.languageOfficialZh);
-  R pluralForms(String forms) => _emit(FoxyTextId.languagePluralForms, [forms]);
-  R get pluralFormsTitle => _emit(FoxyTextId.languagePluralFormsTitle);
-  R get replace => _emit(FoxyTextId.languageReplace);
-  R report({required int current, required int invalid, required int total}) => _emit(FoxyTextId.languageReport, [current, invalid, total]);
   R get system => _emit(FoxyTextId.languageSystem);
   R get title => _emit(FoxyTextId.languageTitle);
 }

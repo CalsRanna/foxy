@@ -47,7 +47,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     'app/theme': {'app/theme', 'model', 'shared/platform'},
     'app/router': {'app/router', 'app/catalog', 'entity', 'model', 'page'},
     'app/catalog': {
-      'shared/l10n',
       'app/catalog',
       'app/router',
       'entity',
@@ -55,18 +54,10 @@ class _Visitor extends SimpleAstVisitor<void> {
       'repository',
       'view_model',
     },
-    'shared/form': {'shared/form', 'shared/l10n', 'model'},
-    'shared/l10n': {'shared/l10n'},
+    'shared/form': {'shared/form', 'model'},
     'shared/platform': {'shared/platform', 'app/theme', 'model'},
-    'shared/state': {
-      'shared/state',
-      'shared/l10n',
-      'shared/platform',
-      'app/theme',
-      'model',
-    },
+    'shared/state': {'shared/state', 'shared/platform', 'app/theme', 'model'},
     'shared/ui': {
-      'shared/l10n',
       'shared/ui',
       'shared/form',
       'shared/platform',
@@ -86,7 +77,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     'worker': {'worker', 'definition', 'model'},
     'repository': {'repository', 'entity', 'model', 'definition'},
     'use_case': {
-      'shared/l10n',
       'use_case',
       'repository',
       'entity',
@@ -99,7 +89,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'app/catalog',
     },
     'tool': {
-      'shared/l10n',
       'tool',
       'use_case',
       'repository',
@@ -111,7 +100,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'app/router',
     },
     'view_model': {
-      'shared/l10n',
       'view_model',
       'use_case',
       'tool',
@@ -129,7 +117,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'app/theme',
     },
     'picker': {
-      'shared/l10n',
       'picker',
       'use_case',
       'repository',
@@ -142,7 +129,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'app/theme',
     },
     'page': {
-      'shared/l10n',
       'page',
       'picker',
       'view_model',

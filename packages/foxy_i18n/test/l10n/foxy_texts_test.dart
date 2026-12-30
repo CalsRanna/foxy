@@ -6,7 +6,7 @@ import '../../tool/generate_i18n.dart' as generator;
 void main() {
   const msg = FoxyTexts.msg;
 
-  test('official packs share the same typed API', () {
+  test('official catalogs share the same typed API', () {
     final en = FoxyTexts.english;
     final zh = FoxyTexts.chinese;
     expect(identical(FoxyTerms.msg, FoxyTexts.msg), isTrue);
@@ -41,10 +41,6 @@ void main() {
       expect(msg.common.results(2), msg.common.results(2));
       expect(msg.common.results(2).hashCode, msg.common.results(2).hashCode);
       expect(msg.common.results(1), isNot(msg.common.results(2)));
-
-      final resolved = FoxyTexts.byPath('common.save');
-      expect(resolved, constantSave);
-      expect(FoxyTexts.byPath('unknown.does.not.exist'), isNull);
     },
   );
 
@@ -86,103 +82,13 @@ void main() {
     );
     expect(FoxyTexts.chinese.resolve(message), contains('/games/{folders}'));
     expect(FoxyTexts.english.resolve(message), contains('/games/{folders}'));
-    final pack = LanguageEdition.community('de', {
-      'assets.yaml': 'noLocaleArchives: "{folders} in {clientDir}"',
-    });
-    expect(pack.texts.resolve(message), 'zhCN in /games/{folders}');
-    expect(
-      pack.texts.resolve(FoxyMsg.assetsExtracting),
-      FoxyTexts.chinese.assets.extracting,
-    );
+    expect(FoxyTexts.chinese.resolve(FoxyMsg.assetsExtracting), isNotEmpty);
+    expect(FoxyTexts.english.resolve(FoxyMsg.assetsExtracting), isNotEmpty);
   });
 
-  test('form field labels validate width without rejecting long descriptions', () {
-    const long = '1234567890123';
-    final pack = LanguageEdition.community('en', {
-      'shell.yaml':
-          'directorySettingRow:\n  fields:\n    directoryPath: "$long"\n  pathInputHint: "$long {title}"',
-      'modules/item_display_info.yaml':
-          'fields:\n  subIcon: "$long"\ntitles:\n  iconsAndModels: "$long"',
-      'modules/condition.yaml': 'fields:\n  itemOrReference: "$long"',
-      'modules/disable.yaml': 'fields:\n  fieldId: "$long"',
-      'modules/smart_script.yaml': 'fields:\n  triggerProbability: "$long"',
-      'assistant.yaml':
-          'agentProviderDialog:\n  fields:\n    reasoningSummary: "$long"',
-    });
-    expect(
-      pack.report.invalid,
-      unorderedEquals([
-        'shell.directorySettingRow.fields.directoryPath',
-        'modules.itemDisplayInfo.fields.subIcon',
-        'modules.condition.fields.itemOrReference',
-        'modules.disable.fields.fieldId',
-        'modules.smartScript.fields.triggerProbability',
-        'assistant.agentProviderDialog.fields.reasoningSummary',
-      ]),
-    );
-    expect(
-      pack.report.issues.every(
-        (issue) => issue.kind == PackIssueKind.fieldTooWide,
-      ),
-      isTrue,
-    );
-    expect(pack.texts.shell.directorySettingRow.fields.directoryPath, '目录路径');
-    expect(pack.texts.modules.itemDisplayInfo.titles.iconsAndModels, long);
-    expect(
-      pack.texts.shell.directorySettingRow.pathInputHint('Path'),
-      '$long Path',
-    );
-  });
-
-  test('numbered fields validate placeholders and rendered width', () {
-    final pack = LanguageEdition.community('en', {
-      'modules/item_template.yaml': 'fields:\n  firstType: "12345678901{firstNumber}"\n  firstValue: "123456789012{firstNumber}"',
-    });
-    expect(pack.report.invalid, ['modules.itemTemplate.fields.firstValue']);
-    final fields = pack.texts.modules.itemTemplate.fields;
-    expect(fields.firstType('1'), '123456789011');
-    expect(fields.firstType('10'), '属性类型 10');
-    expect(fields.firstValue('10'), '属性值 10');
-  });
-
-  test('lookup keeps the original id across same-locale switches', () {
-    final name = msg.modules.itemTemplate.fields.name;
-    LanguageEdition pack(String override) =>
-        LanguageEdition.community('de-DE', {
-          'modules/item_template.yaml': 'fields:\n  name: "$override"',
-          'common.yaml': 'fields:\n  name: Name',
-        });
-    final first = pack('Gegenstand');
-    final second = pack('Titel');
-    expect(first.texts.resolve(name), 'Gegenstand');
-    expect(second.texts.resolve(name), 'Titel');
-    expect(first.texts.common.fields.name, 'Name');
-    expect(first.texts.common.cancel, '取消');
-    final invalid = pack('{wrong}');
-    expect(invalid.report.invalid, ['modules.itemTemplate.fields.name']);
-    expect(invalid.report.issues.single.kind, PackIssueKind.invalidPlaceholder);
-    expect(invalid.texts.resolve(name), 'Name');
-  });
-
-  test('only the root message falls back and user text is never reparsed', () {
+  test('nested messages resolve cleanly and user text is never reparsed', () {
     final error = msg.errors.saveFailed(msg.errors.detail('boom'));
-    final partial = LanguageEdition.community('en', {
-      'errors.yaml': 'saveFailed: "Failed: {reason}"',
-    });
-    expect(partial.texts.resolve(error), '保存失败：boom');
-    final englishFallback = LanguageEdition.community('de-DE', {
-      'common.yaml': 'save: Speichern',
-    }, fallback: FoxyTexts.english);
-    expect(englishFallback.texts.fallbackLocale, 'en-US');
-    expect(englishFallback.texts.common.save, 'Speichern');
-    expect(englishFallback.texts.common.cancel, 'Cancel');
-    expect(englishFallback.texts.resolve(error), 'Could not save. boom');
-    expect(
-      () => LanguageEdition.community('de-DE', {
-        'common.yaml': 'save: Speichern',
-      }, fallback: englishFallback.texts),
-      throwsArgumentError,
-    );
+    expect(FoxyTexts.chinese.resolve(error), '保存失败：boom');
     expect(FoxyTexts.english.resolve(error), 'Could not save. boom');
     expect(
       FoxyTexts.english.resolve(msg.errors.detail('{count} @x')),
@@ -190,115 +96,90 @@ void main() {
     );
   });
 
-  test('translations may reorder arguments but cannot introduce keys', () {
-    final edition = LanguageEdition.community('en', {
-      'language.yaml': 'report: "{total} {current} {current} {invalid}"',
-      'common/extra.yaml': 'unknown: Unsupported',
-      'common.yaml': 'results:\n  one: "{count}"\nsave: "@common.cancel"',
-    });
-    final t = edition.texts;
-    expect(t.language.report(total: 6, current: 4, invalid: 2), '6 4 4 2');
-    expect(
-      edition.report.invalid,
-      unorderedEquals([
-        'common.save',
-        'common.results',
-        'common.extra.unknown',
-      ]),
-    );
-    expect(
-      {for (final issue in edition.report.issues) issue.path: issue.kind},
-      equals({
-        'common.save': PackIssueKind.disallowedReference,
-        'common.results': PackIssueKind.invalidPlural,
-        'common.extra.unknown': PackIssueKind.unknownKey,
-      }),
-    );
-    expect(t.common.results(2), '共 2 条');
-  });
+  test(
+    'form field labels validate width without rejecting long descriptions',
+    () {
+      const long = '1234567890123';
+      expect(
+        () => generator.generate(
+          {'modules/demo.yaml': 'fields:\n  name: "$long"'},
+          {'modules/demo.yaml': 'fields:\n  name: "Name"'},
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => generator.generate(
+          {'modules/demo.yaml': 'fields:\n  name: "名称"'},
+          {'modules/demo.yaml': 'fields:\n  name: "$long"'},
+        ),
+        throwsFormatException,
+      );
+      final allowed = generator.generate(
+        {'modules/demo.yaml': 'titles:\n  heading: "$long"'},
+        {'modules/demo.yaml': 'titles:\n  heading: "$long"'},
+      );
+      expect(allowed.en, contains(long));
+    },
+  );
 
-  test('generator supports generic int plurals, explicit plural markers, and aliases', () {
-    final zh = {
-      'common.yaml':
-          'items: "{total:int} 项"\n'
-          'summary: "{done:int,plural}/{all:int}"\n'
-          'save: "保存"',
-    };
-    final en = {
-      'common.yaml':
-          'items:\n  one: "{total} item"\n  other: "{total} items"\n'
-          'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
-          'save: "Save"',
-    };
-    final output = generator.generate(
-      zh,
-      en,
-      aliases: const {'common.legacySave': 'common.save'},
-    );
-    expect(
-      output.id,
-      contains('commonItems("common.items", names: ["total"], pluralSlot: 0)'),
-    );
-    expect(
-      output.id,
-      contains(
-        'commonSummary("common.summary", names: ["all","done"], pluralSlot: 1)',
-      ),
-    );
-    expect(
-      output.lookups,
-      contains('"common.legacySave": FoxyTextId.commonSave'),
-    );
-    expect(
-      output.msg,
-      contains(
-        'static const commonSave = FoxyMessage.of(FoxyTextId.commonSave);',
-      ),
-    );
+  test(
+    'generator supports generic int plurals and explicit plural markers',
+    () {
+      final zh = {
+        'common.yaml':
+            'items: "{total:int} 项"\n'
+            'summary: "{done:int,plural}/{all:int}"\n'
+            'save: "保存"',
+      };
+      final en = {
+        'common.yaml':
+            'items:\n  one: "{total} item"\n  other: "{total} items"\n'
+            'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
+            'save: "Save"',
+      };
+      final output = generator.generate(zh, en);
+      expect(output.id, contains('commonItems("common.items", pluralSlot: 0)'));
+      expect(
+        output.id,
+        contains('commonSummary("common.summary", pluralSlot: 1)'),
+      );
+      expect(
+        output.msg,
+        contains(
+          'static const commonSave = FoxyMessage.of(FoxyTextId.commonSave);',
+        ),
+      );
 
-    // Multiple explicit plural markers or colliding aliases are rejected.
-    expect(
-      () => generator.generate(
-        {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
-        {'common.yaml': 'bad: "{a} {b}"'},
-      ),
-      throwsFormatException,
-    );
-    expect(
-      () => generator.generate(
-        zh,
-        en,
-        aliases: const {'common.save': 'common.items'},
-      ),
-      throwsFormatException,
-    );
-    expect(
-      () => generator.generate(
-        zh,
-        en,
-        aliases: const {'common.old': 'common.missing'},
-      ),
-      throwsFormatException,
-    );
-    expect(
-      () => generator.generate(
-        {'filters.yaml': 'bad: "缺少列名后缀"'},
-        {'filters.yaml': 'bad: "Missing column suffix"'},
-      ),
-      throwsFormatException,
-    );
-  });
+      expect(
+        () => generator.generate(
+          {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
+          {'common.yaml': 'bad: "{a} {b}"'},
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => generator.generate(
+          {'filters.yaml': 'bad: "缺少列名后缀"'},
+          {'filters.yaml': 'bad: "Missing column suffix"'},
+        ),
+        throwsFormatException,
+      );
+    },
+  );
 
   test('ambiguous sources, invalid paths and invalid generation inputs are rejected', () {
     expect(
-      () => LanguageEdition.community('en', {
-        'common.yaml': 'fields:\n  name: X',
-        'common/fields.yaml': 'name: Y',
-      }),
+      () => generator.generate(
+        {'common.yaml': 'fields:\n  name: X', 'common/fields.yaml': 'name: Y'},
+        {'common.yaml': 'fields:\n  name: X'},
+      ),
       throwsFormatException,
     );
     expect(
-      () => LanguageEdition.community('en', {'../outside.yaml': 'text: bad'}),
+      () => generator.generate(
+        {'../outside.yaml': 'text: bad'},
+        {'../outside.yaml': 'text: bad'},
+      ),
       throwsFormatException,
     );
     final files = {
@@ -319,8 +200,6 @@ void main() {
     );
     expect(escaped.zh, contains('"@literal"'));
     expect(escaped.en, contains('"@literal"'));
-    expect(LanguageTemplate.chinese.terms.length, FoxyTextId.values.length);
-    expect(LanguageTemplate.english.terms.length, FoxyTextId.values.length);
     for (final bad in [
       '"@common.missing"',
       '"@common.results"',
@@ -335,6 +214,14 @@ void main() {
     expect(
       () =>
           generator.generate(files, {...en, 'common.yaml': 'results: "{bad}"'}),
+      throwsFormatException,
+    );
+    expect(
+      () => generator.generate(files, {
+        ...en,
+        'common.yaml':
+            'results:\n  one: "{count}"\n  few: "{count}"\n  other: "{count}"',
+      }),
       throwsFormatException,
     );
   });

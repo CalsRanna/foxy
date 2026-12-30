@@ -39,6 +39,7 @@ enum SettingEntry {
     FoxyMsg.metadataSettingEntryThemePreset,
   ),
   fontFamily(SettingSection.appearance, FoxyMsg.metadataSettingEntryFontFamily),
+  interfaceLanguage(SettingSection.appearance, FoxyMsg.languageTitle),
   localeTables(
     SettingSection.preferences,
     FoxyMsg.metadataSettingEntryLocaleTables,

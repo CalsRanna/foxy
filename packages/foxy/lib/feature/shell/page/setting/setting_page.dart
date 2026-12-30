@@ -16,7 +16,7 @@ import 'package:foxy/feature/shell/page/component/directory_setting_row.dart';
 import 'package:foxy/feature/shell/page/component/feedback_dialog.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
-import 'package:foxy/feature/shell/page/setting/language_dialog.dart';
+import 'package:foxy/feature/shell/page/setting/setting_language_mode_selector.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_case.dart';
@@ -25,6 +25,7 @@ import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
+import 'package:foxy/shared/state/foxy_language_mode.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
@@ -69,6 +70,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _savingAutoUpdateCheck = false;
   bool _savingDbcReminder = false;
   bool _savingFontFamily = false;
+  bool _savingInterfaceLanguage = false;
   bool _savingLocale = false;
   bool _savingThemeMode = false;
   bool _savingThemePreset = false;
@@ -232,19 +234,15 @@ class _SettingPageState extends State<SettingPage> {
             );
           },
         ),
-        SettingItem(
-          title: context.t.language.title,
-          description: context.t.language.description,
-          trailing: FoxyButton.outline(
-            size: FoxyButtonSize.sm,
-            onPressed: () => DialogUtil.show<void>(
-              context: context,
-              builder: (_) => LanguageDialog(
-                model: stateViewModel.language,
-                config: GetIt.instance.get<ConfigUtil>(),
-              ),
+        SignalBuilder(
+          builder: (_) => SettingItem(
+            title: context.t.resolve(SettingEntry.interfaceLanguage.title),
+            description: context.t.language.description,
+            trailing: SettingLanguageModeSelector(
+              value: stateViewModel.interfaceLanguage.value,
+              enabled: !_savingInterfaceLanguage,
+              onChanged: _setInterfaceLanguage,
             ),
-            child: Text(context.t.language.manage),
           ),
         ),
       ],
@@ -759,6 +757,26 @@ class _SettingPageState extends State<SettingPage> {
       );
     } finally {
       if (mounted) setState(() => _savingFontFamily = false);
+    }
+  }
+
+  Future<void> _setInterfaceLanguage(FoxyLanguageMode mode) async {
+    final previous = stateViewModel.interfaceLanguage.value;
+    if (mode == previous) return;
+    stateViewModel.setInterfaceLanguage(mode);
+    setState(() => _savingInterfaceLanguage = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.interfaceLanguageConfigKey: mode.configValue,
+      });
+    } catch (error) {
+      stateViewModel.setInterfaceLanguage(previous);
+      if (!mounted) return;
+      DialogUtil.instance.errorMessage(
+        FoxyTexts.msg.language.failed(FoxyExceptions.describe(error)),
+      );
+    } finally {
+      if (mounted) setState(() => _savingInterfaceLanguage = false);
     }
   }
 

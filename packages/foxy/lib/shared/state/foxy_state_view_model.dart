@@ -1,4 +1,4 @@
-import 'package:foxy/shared/state/language_view_model.dart';
+import 'package:foxy/shared/state/foxy_language_mode.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_theme_model.dart';
@@ -9,12 +9,12 @@ class FoxyStateViewModel {
   static const themeModeConfigKey = 'theme_mode';
   static const themePresetConfigKey = 'theme_preset';
   static const fontFamilyConfigKey = 'font_family';
+  static const interfaceLanguageConfigKey = 'interface_language';
   static const sidebarExpandedConfigKey = 'sidebar_expanded';
   static const autoUpdateCheckConfigKey = 'auto_check_update';
   static const updateChannelConfigKey = 'update_channel';
   static const dbcReminderConfigKey = 'dbc_reminder_enabled';
 
-  final language = LanguageViewModel();
   final initialized = signal(false);
   final loading = signal(false);
   final errorMessage = signal<FoxyMessage?>(null);
@@ -23,6 +23,7 @@ class FoxyStateViewModel {
   final themeMode = signal(FoxyThemeMode.system);
   final themePreset = signal(FoxyThemePreset.foxy);
   final fontFamily = signal<String?>(null);
+  final interfaceLanguage = signal(FoxyLanguageMode.system);
   final sidebarExpanded = signal(false);
   final autoUpdateCheckEnabled = signal(true);
   final updateChannel = signal(ReleaseChannel.installed);
@@ -39,7 +40,9 @@ class FoxyStateViewModel {
   Future<void> loadPreferences(ConfigUtil configUtil) async {
     try {
       final config = await configUtil.load();
-      await language.restoreActive(configUtil, config);
+      interfaceLanguage.value = FoxyLanguageMode.fromConfig(
+        config[interfaceLanguageConfigKey],
+      );
       themeMode.value = FoxyThemeMode.fromConfig(config[themeModeConfigKey]);
       themePreset.value = FoxyThemePreset.fromConfig(
         config[themePresetConfigKey],
@@ -80,6 +83,10 @@ class FoxyStateViewModel {
 
   void setFontFamily(String? family) {
     fontFamily.value = parseFontFamily(family);
+  }
+
+  void setInterfaceLanguage(FoxyLanguageMode mode) {
+    interfaceLanguage.value = mode;
   }
 
   void setLocaleSettings({

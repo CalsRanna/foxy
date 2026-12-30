@@ -70,12 +70,10 @@ void main() {
       expect(find.text('Creature template'), findsOneWidget);
       expect(find.text('Game object template'), findsOneWidget);
       expect(find.text('某某生物'), findsOneWidget);
-      edition.value = LanguageEdition.community('en-US', {
-        'metadata.yaml': 'menu:\n  creatureTemplateTitle: NPCs\n  gameObjectTemplateTitle: Objects',
-      }).texts;
+      edition.value = FoxyTexts.chinese;
       await tester.pumpAndSettle();
-      expect(find.text('NPCs'), findsOneWidget);
-      expect(find.text('Objects'), findsOneWidget);
+      expect(find.text('生物模板'), findsOneWidget);
+      expect(find.text('名称选择器'), findsOneWidget);
       expect(find.text('某某生物'), findsOneWidget);
       expect(controller.collect(), 0);
     },

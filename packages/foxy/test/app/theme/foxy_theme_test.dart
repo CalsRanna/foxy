@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/foxy_app.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_presentation.dart';
+import 'package:foxy/shared/state/foxy_language_mode.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -603,6 +604,7 @@ void main() {
         'theme_mode': 'dark',
         'theme_preset': 'emerald',
         'font_family': '  PingFang SC  ',
+        'interface_language': 'en-US',
         'sidebar_expanded': true,
       });
 
@@ -610,16 +612,21 @@ void main() {
       expect(vm.themeMode.value, FoxyThemeMode.dark);
       expect(vm.themePreset.value, FoxyThemePreset.emerald);
       expect(vm.fontFamily.value, 'PingFang SC');
+      expect(vm.interfaceLanguage.value, FoxyLanguageMode.en);
       expect(vm.sidebarExpanded.value, isTrue);
 
       vm.resetSession();
       expect(vm.themeMode.value, FoxyThemeMode.dark);
       expect(vm.themePreset.value, FoxyThemePreset.emerald);
       expect(vm.fontFamily.value, 'PingFang SC');
+      expect(vm.interfaceLanguage.value, FoxyLanguageMode.en);
       expect(vm.sidebarExpanded.value, isTrue);
 
       vm.setThemePreset(FoxyThemePreset.dalaran);
       expect(vm.themePreset.value, FoxyThemePreset.dalaran);
+
+      vm.setInterfaceLanguage(FoxyLanguageMode.zh);
+      expect(vm.interfaceLanguage.value, FoxyLanguageMode.zh);
 
       vm.setFontFamily('   ');
       expect(vm.fontFamily.value, isNull);

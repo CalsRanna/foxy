@@ -2,7 +2,7 @@ import 'package:foxy_i18n/message.dart';
 import 'package:test/test.dart';
 
 /// Verifies that `package:foxy_i18n/message.dart` exposes compile-time message
-/// identities without pulling in the runtime catalog, `intl`, or `yaml`.
+/// identities without pulling in the runtime catalog tables.
 void main() {
   test(
     'typed messages need no catalog, including fields and nested reasons',
@@ -17,9 +17,12 @@ void main() {
       expect(failure.id, FoxyTextId.errorsSaveFailed);
       expect(failure.args, [FoxyMsg.errorsDuplicateKey]);
       expect(() => failure.args.clear(), throwsUnsupportedError);
-      final report = msg.language.report(total: 9, current: 3, invalid: 1);
-      expect(report.id, FoxyTextId.languageReport);
-      expect(report.args, [3, 1, 9]);
+      final archiveError = msg.assets.noLocaleArchives(
+        folders: 'zhCN',
+        clientDir: '/wow',
+      );
+      expect(archiveError.id, FoxyTextId.assetsNoLocaleArchives);
+      expect(archiveError.args, ['/wow', 'zhCN']);
       expect(
         msg.modules.itemTemplate.fields.firstType('3'),
         isA<FoxyFieldLabel>(),

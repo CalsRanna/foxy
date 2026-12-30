@@ -1,26 +1,22 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:foxy_i18n/language_source.dart';
 import 'package:path/path.dart' as p;
-import 'package:yaml/yaml.dart';
+
+import 'src/foxy_catalog_rules.dart';
+import 'src/language_compiler.dart';
+import 'src/language_schema.dart';
 
 void main(List<String> args) {
   final zhFiles = _files('zh-CN');
   final enFiles = _files('en-US');
-  final aliases = _readAliases();
-  final generated = generate(zhFiles, enFiles, aliases: aliases);
+  final generated = generate(zhFiles, enFiles);
   final check = args.contains('--check');
   writeGenerated('lib/src/l10n/foxy_text_id.g.dart', generated.id, check);
   writeGenerated('lib/src/l10n/foxy_msg.g.dart', generated.msg, check);
   writeGenerated(
     'lib/src/l10n/foxy_texts_terms.g.dart',
     generated.terms,
-    check,
-  );
-  writeGenerated(
-    'lib/src/l10n/foxy_texts_lookups.g.dart',
-    generated.lookups,
     check,
   );
   writeGenerated('lib/src/l10n/foxy_catalog_zh.g.dart', generated.zh, check);
@@ -31,14 +27,13 @@ void main(List<String> args) {
 /// and two standalone precompiled data libraries from the same YAML schema.
 GeneratedTexts generate(
   Map<String, String> chinese,
-  Map<String, String> english, {
-  Map<String, String> aliases = const {},
-}) {
+  Map<String, String> english,
+) {
   final base = LanguageSchema.parse(chinese);
   final schema = base.schema;
   final compiler = LanguageCompiler(schema);
-  final compiledZh = _official(compiler, 'zh-CN', base.source);
-  final compiledEn = _official(compiler, 'en-US', schema.read(english));
+  final compiledZh = compiler.compile('zh-CN', base.source);
+  final compiledEn = compiler.compile('en-US', schema.read(english));
   final entryList = schema.terms;
   final entries = {for (final entry in entryList) entry.path: entry};
   final groups = <String, Set<String>>{'': <String>{}};
@@ -63,22 +58,10 @@ GeneratedTexts generate(
     }
   }
 
-  for (final pair in aliases.entries) {
-    if (entries.containsKey(pair.key)) {
-      throw FormatException('Alias collides with active key: ${pair.key}');
-    }
-    if (!entries.containsKey(pair.value)) {
-      throw FormatException('Alias target does not exist: ${pair.value}');
-    }
-  }
-
   final idOut = _partHeader('foxy_text_id.dart')..writeln('enum FoxyTextId {');
   for (final entry in entryList) {
-    final ref = entry.ref;
     final isField = FoxyCatalogRules.isFieldLabel(entry.path);
     final options = [
-      if (ref != null) 'ref: ${_symbol(ref)}',
-      if (entry.names.isNotEmpty) 'names: ${_literal(entry.names)}',
       if (entry.pluralSlot != null) 'pluralSlot: ${entry.pluralSlot}',
       if (isField) 'isField: true',
     ];
@@ -90,12 +73,10 @@ GeneratedTexts generate(
   idOut
     ..writeln()
     ..writeln('  final String path;')
-    ..writeln('  final FoxyTextId? ref;')
-    ..writeln('  final List<String> names;')
     ..writeln('  final int? pluralSlot;')
     ..writeln('  final bool isField;')
     ..writeln(
-      '  const FoxyTextId(this.path, {this.ref, this.names = const [], this.pluralSlot, this.isField = false});',
+      '  const FoxyTextId(this.path, {this.pluralSlot, this.isField = false});',
     )
     ..writeln('}');
 
@@ -144,26 +125,6 @@ GeneratedTexts generate(
     termsOut.writeln('}');
   }
 
-  final lookupsOut = _partHeader('foxy_texts.dart')
-    ..writeln('const _aliases = <String, FoxyTextId>{');
-  for (final alias in aliases.keys.toList()..sort()) {
-    final target = entries[aliases[alias]!]!;
-    lookupsOut.writeln('  ${_literal(alias)}: FoxyTextId.${target.id},');
-  }
-  lookupsOut
-    ..writeln('};')
-    ..writeln()
-    ..writeln('const _filePaths = <String, String>{');
-  final filePrefixes = <String, String>{
-    for (final name in chinese.keys) LanguageSource.prefixOf(name): name,
-  };
-  for (final prefix in filePrefixes.keys.toList()..sort()) {
-    lookupsOut.writeln(
-      '  ${_literal(prefix)}: ${_literal(filePrefixes[prefix]!)},',
-    );
-  }
-  lookupsOut.writeln('};');
-
   final zhOut = _writeCatalog(
     owner: 'foxy_catalog_zh.dart',
     className: 'FoxyCatalogZh',
@@ -179,7 +140,6 @@ GeneratedTexts generate(
     id: idOut.toString(),
     msg: msgOut.toString(),
     terms: termsOut.toString(),
-    lookups: lookupsOut.toString(),
     zh: zhOut,
     en: enOut,
   );
@@ -213,50 +173,11 @@ Map<String, String> _files(String locale) {
 
 String _literal(Object value) => jsonEncode(value).replaceAll(r'$', r'\$');
 
-CompiledCatalog _official(
-  LanguageCompiler compiler,
-  String locale,
-  Map<String, Object?> source,
-) {
-  final result = compiler.compile(locale, source);
-  final report = result.report;
-  if (report.issues.isNotEmpty) {
-    final issue = report.issues.first;
-    throw FormatException('${issue.path}: ${issue.detail}');
-  }
-  if (report.missing.isNotEmpty) {
-    throw FormatException(
-      'Missing $locale translation: ${report.missing.first}',
-    );
-  }
-  return result.catalog;
-}
-
 StringBuffer _partHeader(String owner) => StringBuffer()
   ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
   ..writeln('// dart format off')
   ..writeln("part of '$owner';")
   ..writeln();
-
-Map<String, String> _readAliases() {
-  final file = File('locales/aliases.yaml');
-  if (!file.existsSync()) return const {};
-  final content = loadYaml(file.readAsStringSync(), sourceUrl: file.uri);
-  if (content == null) return const {};
-  if (content is! YamlMap) {
-    throw const FormatException('locales/aliases.yaml must be a YAML map');
-  }
-  final out = <String, String>{};
-  for (final entry in content.entries) {
-    final key = entry.key;
-    final value = entry.value;
-    if (key is! String || value is! String) {
-      throw FormatException('Invalid alias entry: $key -> $value');
-    }
-    out[key] = value;
-  }
-  return out;
-}
 
 String _symbol(String path) {
   final parts = path.split('.');
@@ -274,7 +195,7 @@ String _writeCatalog({
     ..writeln('abstract final class $className {')
     ..writeln('  static const entries = <Object>[');
   for (final value in compiled.entries) {
-    out.writeln('    ${_literal(value!)},');
+    out.writeln('    ${_literal(value)},');
   }
   out
     ..writeln('  ];')
@@ -286,7 +207,6 @@ final class GeneratedTexts {
   final String id;
   final String msg;
   final String terms;
-  final String lookups;
   final String zh;
   final String en;
 
@@ -294,7 +214,6 @@ final class GeneratedTexts {
     required this.id,
     required this.msg,
     required this.terms,
-    required this.lookups,
     required this.zh,
     required this.en,
   });

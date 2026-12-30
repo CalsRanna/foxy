@@ -162,15 +162,6 @@ void main() {
         english.warnings.single,
         contains('The original snapshot is missing.'),
       );
-      final custom = LanguageEdition.community('en-US', {
-        'activity.yaml': 'activitySqlExporter:\n  skippedMissingSnapshot: |\n    {table}\n    {keyDesc}\n    second line',
-      }).texts;
-      final localized = await ActivitySqlExporter.export([
-        log,
-      ], options: ActivitySqlExportOptions(texts: custom));
-      expect(localized.warnings.single, contains('\nsecond line'));
-      expect(localized.sql, contains('second line'));
-      expect(localized.sql, isNot(contains('\nsecond line')));
       expect(result.sql, isNot(contains('DELETE FROM')));
     });
 

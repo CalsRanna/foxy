@@ -1,11 +1,10 @@
 import 'package:yaml/yaml.dart';
 
-/// Shared by the generator and the offline pack importer.
+/// Reads locale YAML files into flat catalog paths during code generation.
 abstract final class LanguageSource {
   static final _field = RegExp(r'^[a-z][a-zA-Z0-9]*$|^-?[0-9]+$');
   static final _file = RegExp(r'^[a-z][a-z0-9]*(_[a-z0-9]+)*$');
 
-  /// The same prefix identifies a file during import and template export.
   static String prefixOf(String name) {
     if (!name.endsWith('.yaml')) throw FormatException('Invalid file: $name');
     final parts = name.substring(0, name.length - 5).split('/');

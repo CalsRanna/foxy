@@ -82,36 +82,13 @@ void main() {
         ),
         'Epic',
       );
-      language.value = LanguageEdition.community('en-US', {
-        'modules/item_template.yaml':
-            'fields:\n  quality: Rarity\n  material: Substance',
-        'common.yaml': 'basicInfo: Overview',
-        'game/item.yaml': 'quality:\n  "4": Extraordinary\n  "99": Unknown',
-      }).texts;
-      await tester.pumpAndSettle();
-      expect(_picker('Substance'), findsOneWidget);
-      expect(find.text('Overview'), findsOneWidget);
       final options = tester
-          .widget<FoxyEnumPicker<int>>(_picker('Rarity'))
+          .widget<FoxyEnumPicker<int>>(_picker('Quality'))
           .options;
       expect(options.keys, orderedEquals(ItemEnums.itemQualityOptions.keys));
-      expect(language.value.resolve(options[4]!), 'Extraordinary');
-      final german = LanguageEdition.community('de-DE', {
-        'common.yaml': 'fields:\n  name: Name',
-        'modules/item_template.yaml':
-            'fields:\n  quality: Gegenstandsqualitätsstufe\n  name: 这个物品的完整名称',
-      });
-      language.value = german.texts;
+      language.value = FoxyTexts.chinese;
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(
-        german.report.invalid,
-        unorderedEquals([
-          'modules.itemTemplate.fields.quality',
-          'modules.itemTemplate.fields.name',
-        ]),
-      );
-      expect(language.value.modules.itemTemplate.fields.name, 'Name');
       expect(_picker('品质'), findsOneWidget);
       expect(vm.qualityController.collect(), 4);
       expect(vm.nameController.collect(), 'Handmade');

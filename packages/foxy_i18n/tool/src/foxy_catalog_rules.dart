@@ -1,14 +1,11 @@
-import 'package:foxy_i18n/src/l10n/language_report.dart';
-import 'package:foxy_i18n/src/l10n/language_schema.dart';
+import 'language_schema.dart';
 
-/// Foxy-specific catalog conventions shared by generation, import and display.
+/// Foxy-specific catalog conventions checked at generation time.
 abstract final class FoxyCatalogRules {
   static const _staticNamespaces = {'metadata', 'filters', 'uiDefaults'};
   static final _filterLabel = RegExp(
     r'^[^\s()\uFF08\uFF09]+(?: [^\s()\uFF08\uFF09]+)*\uFF08[A-Za-z0-9_ /.]+\uFF09$',
   );
-
-  // Match the form label budget before any community text reaches Flutter.
   static final _wide = RegExp(
     r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2fa1f}\u3000-\u303f\uff01-\uff60]',
     unicode: true,
@@ -43,10 +40,7 @@ abstract final class FoxyCatalogRules {
   static void validateTemplate(String path, String text) {
     if (isFieldLabel(path) &&
         !fitsField(text.replaceAll(LanguageSchema.parameter, '0'))) {
-      throw PackFormatException(
-        PackIssueKind.fieldTooWide,
-        'Invalid field label width: $path',
-      );
+      throw FormatException('Invalid field label width: $path');
     }
   }
 }

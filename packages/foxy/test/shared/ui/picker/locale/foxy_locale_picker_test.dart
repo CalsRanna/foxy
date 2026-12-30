@@ -95,12 +95,9 @@ void main() {
           expect(find.text('Name'), findsOneWidget);
         }
         expect(find.text('Edit translations'), findsOneWidget);
-        language.value = LanguageEdition.community('en-US', {
-          'shared.yaml':
-              'localePicker:\n  editTranslations: Translate this field',
-        }).texts;
+        language.value = FoxyTexts.chinese;
         await tester.pumpAndSettle();
-        expect(find.text('Translate this field'), findsOneWidget);
+        expect(find.text('编辑多语言'), findsOneWidget);
         expect(tester.widget<EditableText>(input).controller.text, '未保存');
         expect(loads, 1);
       },

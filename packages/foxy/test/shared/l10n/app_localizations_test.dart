@@ -4,22 +4,45 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/foxy_app.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/shared/state/foxy_language_mode.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
-  test('feedback uses the active edition including placeholders', () {
-    final edition = LanguageEdition.community('en-US', {
-      'feedback.yaml': 'dialogTitle: Report\nerrorLogIncluded: "Logs ({count})"\ncopyFailed: "Error: {wrong}"',
-    });
-    final custom = edition.texts;
-    expect(custom.feedback.dialogTitle, 'Report');
-    expect(custom.feedback.errorLogIncluded(4), 'Logs (4)');
-    expect(custom.feedback.copyFailed('user {input}'), '复制反馈内容失败：user {input}');
-    expect(edition.report.invalid, ['feedback.copyFailed']);
+  test('feedback uses the active built-in language including placeholders', () {
+    expect(FoxyTexts.chinese.feedback.dialogTitle, '问题反馈');
+    expect(
+      FoxyTexts.chinese.feedback.errorLogIncluded(4),
+      '附带本次运行错误日志（data/error.log，共 4 行，已脱敏路径）',
+    );
     expect(FoxyTexts.english.feedback.dialogTitle, 'Feedback');
+    expect(
+      FoxyTexts.english.feedback.errorLogIncluded(4),
+      'Include the error log of this run (data/error.log, 4 lines, paths redacted)',
+    );
+    expect(
+      FoxyTexts.english.feedback.copyFailed('user {input}'),
+      'Failed to copy the report: user {input}',
+    );
   });
+
+  test(
+    'FoxyLanguageMode parses config values and resolves system language',
+    () {
+      expect(FoxyLanguageMode.fromConfig('zh-CN'), FoxyLanguageMode.zh);
+      expect(FoxyLanguageMode.fromConfig('en-US'), FoxyLanguageMode.en);
+      expect(FoxyLanguageMode.fromConfig('system'), FoxyLanguageMode.system);
+      expect(FoxyLanguageMode.fromConfig('unknown'), FoxyLanguageMode.system);
+      expect(FoxyLanguageMode.fromConfig(null), FoxyLanguageMode.system);
+
+      expect(FoxyLanguageMode.zh.resolve('en'), same(FoxyTexts.chinese));
+      expect(FoxyLanguageMode.en.resolve('zh'), same(FoxyTexts.english));
+      expect(FoxyLanguageMode.system.resolve('zh'), same(FoxyTexts.chinese));
+      expect(FoxyLanguageMode.system.resolve('en'), same(FoxyTexts.english));
+      expect(FoxyLanguageMode.system.resolve('ja'), same(FoxyTexts.english));
+    },
+  );
   test(
     'menu and filter labels change without translating database overrides',
     () {
@@ -61,24 +84,20 @@ void main() {
       isNot(FoxyTexts.chinese.resolve(failure)),
     );
   });
-  testWidgets('a community edition drives the framework locale', (
+  testWidgets('built-in language modes drive the framework locale', (
     tester,
   ) async {
-    final packLocale = FoxyApp.localeOf('de-DE');
-    expect(
-      packLocale,
-      const Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
-    );
-    expect(
-      FoxyApp.supportedLocales(packLocale).first,
-      const Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
-    );
+    expect(FoxyApp.localeOf(FoxyLanguageMode.system), isNull);
+    final zhLocale = FoxyApp.localeOf(FoxyLanguageMode.zh);
+    final enLocale = FoxyApp.localeOf(FoxyLanguageMode.en);
+    expect(zhLocale, const Locale('zh', 'CN'));
+    expect(enLocale, const Locale('en', 'US'));
     late Locale resolved;
     late String drawerTooltip;
     await tester.pumpWidget(
       MaterialApp(
-        locale: packLocale,
-        supportedLocales: FoxyApp.supportedLocales(packLocale),
+        locale: zhLocale,
+        supportedLocales: FoxyApp.supportedLocales,
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Builder(
           builder: (context) {
@@ -90,10 +109,7 @@ void main() {
         ),
       ),
     );
-    expect(
-      resolved,
-      const Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
-    );
-    expect(drawerTooltip, 'Navigationsmenü öffnen');
+    expect(resolved.languageCode, 'zh');
+    expect(drawerTooltip, '打开导航菜单');
   });
 }

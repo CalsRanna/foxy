@@ -1,7 +1,7 @@
-import 'package:foxy_i18n/src/l10n/language_source.dart';
+import 'language_source.dart';
 
-/// The catalog layout shared by source generation and installed editions.
-/// Slots follow this list, never the iteration order of a translation file.
+/// Build-time catalog layout parsed from the Chinese base YAML files.
+/// Slots follow sorted path order.
 typedef LanguageTerm = ({
   String path,
   String? ref,
@@ -15,22 +15,17 @@ final class LanguageSchema {
   );
 
   final List<LanguageTerm> terms;
-  final Map<String, String> aliases;
   late final Map<String, int> slots = Map.unmodifiable({
     for (final (index, term) in terms.indexed) term.path: index,
   });
 
-  LanguageSchema(
-    Iterable<LanguageTerm> terms, {
-    Map<String, String> aliases = const {},
-  }) : terms = List.unmodifiable(terms),
-       aliases = Map.unmodifiable(aliases);
+  LanguageSchema(Iterable<LanguageTerm> terms)
+    : terms = List.unmodifiable(terms);
 
   Map<String, Object?> read(Map<String, String> files) =>
-      LanguageSource.read(files, leaves: {...slots.keys, ...aliases.keys});
+      LanguageSource.read(files, leaves: slots.keys.toSet());
 
-  /// Only generation needs Dart parameter types and normalized base text.
-  /// References keep their own slot and inherit the target's signature.
+  /// Extracts parameter types, plural slots, and `@common.*` references.
   static ({
     LanguageSchema schema,
     Map<String, String> source,
@@ -88,7 +83,7 @@ final class LanguageSchema {
     Map<String, String> parameters,
     Set<String> pluralParameters,
   ) {
-    final text = source.replaceAllMapped(parameter, (match) {
+    return source.replaceAllMapped(parameter, (match) {
       final name = match[1]!;
       final kind = match[2] ?? 'String';
       final isPlural = match[3] != null;
@@ -101,7 +96,6 @@ final class LanguageSchema {
       if (isPlural) pluralParameters.add(name);
       return '{$name}';
     });
-    return text;
   }
 
   /// Resolves the plural parameter name for a normalized entry, supporting

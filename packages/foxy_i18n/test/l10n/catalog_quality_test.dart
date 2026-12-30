@@ -1,16 +1,21 @@
 import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/src/l10n/foxy_catalog_en.dart';
+import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
 import 'package:test/test.dart';
 
 void main() {
   test('no official label is empty', () {
-    final empty = LanguageTemplate.english.terms.entries
-        .where(
-          (entry) =>
-              entry.value is String && (entry.value as String).trim().isEmpty,
-        )
-        .map((entry) => entry.key)
-        .toList();
-    expect(empty, isEmpty);
+    for (final entries in [FoxyCatalogZh.entries, FoxyCatalogEn.entries]) {
+      for (final (index, entry) in entries.indexed) {
+        if (entry is String) {
+          expect(
+            entry.trim(),
+            isNotEmpty,
+            reason: 'Empty entry at ${FoxyTextId.values[index].path}',
+          );
+        }
+      }
+    }
     expect(FoxyTexts.english.common.pagination.page, 'Page');
   });
 
@@ -26,61 +31,17 @@ void main() {
     expect(en.feedback.errorLogIncluded(2), contains('2 lines,'));
   });
 
-  test('a locale intl has no rules for still selects a branch', () {
-    final pack = LanguageEdition.community('xx-YY', {
-      'common.yaml':
-          'results:\n  one: "{count} result"\n  other: "{count} results"',
-    });
-    expect(pack.texts.common.results(1), '1 result');
-    expect(pack.texts.common.results(2), '2 results');
-    expect(pack.report.unreachablePluralForms, isEmpty);
-  });
-
-  test('a branch the locale can never select is reported', () {
-    final pack = LanguageEdition.community('en', {
-      'common.yaml': 'results:\n  one: "{count} result"\n  few: "{count} few"\n  other: "{count} results"',
-    });
-    expect(pack.report.unreachablePluralForms, ['few']);
-  });
-
-  test('the export template offers every overridable reference', () {
-    final template = LanguageTemplate.english.terms;
-    expect(template['modules.itemDisplayInfo.fields.id'], 'ID');
-    expect(template['modules.gameTele.fields.name'], 'Name');
-    expect(
-      template['modules.achievement.fields.descriptionLangZhCN'],
-      'Description',
-    );
-  });
-
-  test('catalogFiles groups entries by their exact source yaml paths', () {
-    final files = LanguageTemplate.english.catalogFiles();
-    expect(
-      files.keys,
-      containsAll([
-        'common.yaml',
-        'game/item.yaml',
-        'modules/item_template.yaml',
-      ]),
-    );
-    expect(
-      ((files['modules/item_template.yaml']!['fields']
-          as Map<String, Object>)['name']),
-      'Name',
-    );
-  });
-
   test('catalog keys differ by more than case', () {
     final seen = <String, String>{};
-    for (final key in LanguageTemplate.chinese.terms.keys) {
-      final lower = key.toLowerCase();
+    for (final id in FoxyTextId.values) {
+      final lower = id.path.toLowerCase();
       final previous = seen[lower];
       expect(
         previous,
         isNull,
-        reason: '$previous and $key differ only by case',
+        reason: '$previous and ${id.path} differ only by case',
       );
-      seen[lower] = key;
+      seen[lower] = id.path;
     }
   });
 }

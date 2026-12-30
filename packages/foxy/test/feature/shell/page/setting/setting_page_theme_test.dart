@@ -23,6 +23,7 @@ import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_mod
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
+import 'package:foxy/feature/shell/page/setting/setting_language_mode_selector.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
@@ -30,6 +31,7 @@ import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
+import 'package:foxy/shared/state/foxy_language_mode.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -174,38 +176,49 @@ void main() {
             ),
           )
           .map((text) => text.data ?? '')
-          .where((text) => RegExp(r'[一-鿿]').hasMatch(text));
+          .where(
+            (text) =>
+                text != FoxyTexts.english.language.officialZh &&
+                RegExp(r'[一-鿿]').hasMatch(text),
+          );
       expect(untranslated, isEmpty, reason: title);
       expect(find.text(title), findsNWidgets(2));
     }
     await tester.tap(find.text('Game environment'));
     await tester.pumpAndSettle();
-    language.value = LanguageEdition.community('en-US', {
-      'metadata.yaml': 'directoryConfigTarget:\n  groupLabel: Folders\nsettingSection:\n  environment: Installation',
-    }).texts;
-    await tester.pumpAndSettle();
-    expect(find.text('Folders'), findsOneWidget);
-    expect(find.text('Installation'), findsWidgets);
     language.value = FoxyTexts.chinese;
     await tester.pumpAndSettle();
     expect(find.text('目录设置'), findsOneWidget);
   });
 
   testWidgets(
-    'Appearance allows choosing a translation independently of game locales',
+    'Appearance allows choosing a language independently of game locales',
     (tester) async {
       await pumpAppearance(tester);
-      await tester.ensureVisible(find.text('管理语言包'));
-      await tester.tap(find.text('管理语言包'));
+      final selector = find.byType(SettingLanguageModeSelector);
+      await tester.ensureVisible(selector);
+      await tester.tap(
+        find.descendant(of: selector, matching: find.text('English')),
+      );
       await tester.pumpAndSettle();
-      expect(find.text('选择并校验'), findsOneWidget);
-      expect(find.text('导出翻译模板'), findsOneWidget);
-      await tester.tap(find.text('English'));
-      await tester.pumpAndSettle();
-      expect(config.data['interface_language'], 'official:en-US');
-      expect(stateVm.language.current('zh').common.save, 'Save');
+      expect(stateVm.interfaceLanguage.value, FoxyLanguageMode.en);
+      expect(config.data['interface_language'], 'en-US');
+      expect(stateVm.interfaceLanguage.value.resolve('zh').common.save, 'Save');
       expect(stateVm.localeEnabled.value, isFalse);
-      expect(find.text('导出翻译模板'), findsNothing);
+
+      await tester.tap(
+        find.descendant(of: selector, matching: find.text('简体中文')),
+      );
+      await tester.pumpAndSettle();
+      expect(stateVm.interfaceLanguage.value, FoxyLanguageMode.zh);
+      expect(config.data['interface_language'], 'zh-CN');
+
+      await tester.tap(
+        find.descendant(of: selector, matching: find.text('跟随系统')),
+      );
+      await tester.pumpAndSettle();
+      expect(stateVm.interfaceLanguage.value, FoxyLanguageMode.system);
+      expect(config.data['interface_language'], 'system');
     },
   );
 
@@ -213,17 +226,20 @@ void main() {
     tester,
   ) async {
     await pumpAppearance(tester);
-    await tester.tap(find.text('深色'));
+    final selector = find.byType(SettingThemeModeSelector);
+    await tester.tap(find.descendant(of: selector, matching: find.text('深色')));
     await tester.pumpAndSettle();
     expect(stateVm.themeMode.value, FoxyThemeMode.dark);
     expect(config.data['theme_mode'], 'dark');
 
-    await tester.tap(find.text('浅色'));
+    await tester.tap(find.descendant(of: selector, matching: find.text('浅色')));
     await tester.pumpAndSettle();
     expect(stateVm.themeMode.value, FoxyThemeMode.light);
     expect(config.data['theme_mode'], 'light');
 
-    await tester.tap(find.text('跟随系统'));
+    await tester.tap(
+      find.descendant(of: selector, matching: find.text('跟随系统')),
+    );
     await tester.pumpAndSettle();
     expect(stateVm.themeMode.value, FoxyThemeMode.system);
     expect(config.data['theme_mode'], 'system');
