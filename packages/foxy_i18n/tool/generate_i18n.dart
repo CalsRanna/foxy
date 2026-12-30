@@ -12,15 +12,27 @@ void main(List<String> args) {
   final enFiles = _files('en-US');
   final generated = generate(zhFiles, enFiles);
   final check = args.contains('--check');
-  writeGenerated('lib/src/l10n/foxy_text_id.g.dart', generated.id, check);
-  writeGenerated('lib/src/l10n/foxy_msg.g.dart', generated.msg, check);
+  writeGenerated('lib/src/l10n/foxy_message_ids.g.dart', generated.id, check);
   writeGenerated(
-    'lib/src/l10n/foxy_texts_terms.g.dart',
+    'lib/src/l10n/foxy_const_messages.g.dart',
+    generated.msg,
+    check,
+  );
+  writeGenerated(
+    'lib/src/l10n/foxy_message_accessors.g.dart',
     generated.terms,
     check,
   );
-  writeGenerated('lib/src/l10n/foxy_catalog_zh.g.dart', generated.zh, check);
-  writeGenerated('lib/src/l10n/foxy_catalog_en.g.dart', generated.en, check);
+  writeGenerated(
+    'lib/src/l10n/foxy_translations_zh.g.dart',
+    generated.zh,
+    check,
+  );
+  writeGenerated(
+    'lib/src/l10n/foxy_translations_en.g.dart',
+    generated.en,
+    check,
+  );
 }
 
 /// Produces typed message IDs, const message constants, a fluent accessor tree,
@@ -58,7 +70,8 @@ GeneratedTexts generate(
     }
   }
 
-  final idOut = _partHeader('foxy_text_id.dart')..writeln('enum FoxyTextId {');
+  final idOut = _partHeader('foxy_message_ids.dart')
+    ..writeln('enum FoxyTextId {');
   for (final entry in entryList) {
     final options = [
       if (entry.pluralSlot != null) 'pluralSlot: ${entry.pluralSlot}',
@@ -75,7 +88,7 @@ GeneratedTexts generate(
     ..writeln('  const FoxyTextId(this.path, {this.pluralSlot});')
     ..writeln('}');
 
-  final msgOut = _partHeader('foxy_msg.dart')
+  final msgOut = _partHeader('foxy_const_messages.dart')
     ..writeln(
       '/// Compile-time constant message references for all parameterless entries.',
     )
@@ -118,12 +131,12 @@ GeneratedTexts generate(
   }
 
   final zhOut = _writeCatalog(
-    owner: 'foxy_catalog_zh.dart',
+    owner: 'foxy_translations_zh.dart',
     className: 'FoxyCatalogZh',
     compiled: compiledZh,
   );
   final enOut = _writeCatalog(
-    owner: 'foxy_catalog_en.dart',
+    owner: 'foxy_translations_en.dart',
     className: 'FoxyCatalogEn',
     compiled: compiledEn,
   );

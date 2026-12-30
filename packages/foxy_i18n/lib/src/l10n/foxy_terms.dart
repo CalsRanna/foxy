@@ -1,7 +1,7 @@
 import 'package:foxy_i18n/src/l10n/foxy_message.dart';
-import 'package:foxy_i18n/src/l10n/foxy_text_id.dart';
+import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
-part 'foxy_texts_terms.g.dart';
+part 'foxy_message_accessors.g.dart';
 
 /// The same generated accessors build messages or render strings.
 typedef _Emit<R> = R Function(FoxyTextId id, [List<Object> args]);

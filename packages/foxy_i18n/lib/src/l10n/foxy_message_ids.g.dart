@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
-part of 'foxy_text_id.dart';
+part of 'foxy_message_ids.dart';
 
 enum FoxyTextId {
   activityActivityLogDetailAfter("activity.activityLogDetail.after"),

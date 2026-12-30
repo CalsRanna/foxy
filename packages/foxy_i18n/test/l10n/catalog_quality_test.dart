@@ -1,6 +1,6 @@
 import 'package:foxy_i18n/foxy_i18n.dart';
-import 'package:foxy_i18n/src/l10n/foxy_catalog_en.dart';
-import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
+import 'package:foxy_i18n/src/l10n/foxy_translations_en.dart';
+import 'package:foxy_i18n/src/l10n/foxy_translations_zh.dart';
 import 'package:test/test.dart';
 
 void main() {
