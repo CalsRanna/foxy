@@ -28,11 +28,11 @@ flowchart TB
     LSC["LanguageSchema<br/>解析参数类型 / pluralSlot / 单跳引用"]
     LC["LanguageCompiler<br/>编译模板为字面量+槽位数组 + 缺键/占位符校验"]
     FCR["FoxyCatalogRules<br/>静态命名空间与筛选标签格式约束"]
-    GEN["generate_i18n.dart<br/>产出 5 个 .g.dart (--check 接入 check.sh)"]
+    GEN["generate_i18n.dart<br/>产出 45 个生成文件（--check 与 check_unused_i18n 接入 check.sh）"]
   end
 
   subgraph Runtime["3. foxy_i18n 双公开入口"]
-    MSG["package:foxy_i18n/message.dart (轻量入口)<br/>FoxyMessageId / FoxyMessage<br/>FoxyConstMessages / FoxyMessageAccessors.msg"]
+    MSG["package:foxy_i18n/message.dart (轻量入口)<br/>FoxyMessageId / FoxyMessage<br/>40 个 Foxy*Messages / FoxyMessageAccessors.msg"]
     FULL["package:foxy_i18n/foxy_i18n.dart (完整运行时)<br/>导出 message.dart + FoxyTexts<br/>FoxyTranslationsZh / FoxyTranslationsEn"]
   end
 
@@ -57,25 +57,25 @@ flowchart TB
 | 指标 | 数值 | 说明 |
 | --- | --- | --- |
 | YAML 文件数 | 95 组（中/英各 95 个） | 分布在公共目录、`modules/` 与 `game/` |
-| 总词条数（`FoxyMessageId`） | 8,722 | 无参编译期常量 8,432 + 参数化 290（含复数 10 条） |
+| 总词条数（`FoxyMessageId`） | 8,719 | 无参编译期常量 8,429 + 参数化 290（含复数 10 条） |
 | 命名空间类型数 | 309 | 全部以 Dart 3 `extension type` 生成 |
 | `@common.*` 单跳引用数 | 61 | 中文基准中显式引用的次数 |
-| 生成代码总规模 | 38,773 行 / ~2.5 MB | 5 个 `.g.dart`，其中 `foxy_const_messages.g.dart` 占 1.0 MB |
-| 纯文本去重统计 | 8,432 条中 6,501 条唯一 | 约 1,931 处重复文案（如「编号」41 次、「备注」27 次） |
+| 生成代码总规模 | 39,155 行 / ~2.41 MB | 45 个文件（4 个 `.g.dart` + `foxy_const_messages.dart` + 40 个 `const/*.dart`，后者合计 ~0.96 MB） |
+| 纯文本去重统计 | 8,429 条中 6,500 条唯一 | 约 1,929 处重复文案（如「编号」41 次、「备注」27 次） |
 
 按顶级命名空间分布，**90%+** 为游戏领域定义、表单字段与元数据：
 
 - `game`：3,812 条（43.7%）
-- `modules`：2,115 条（24.2%）
-- `metadata`：1,943 条（22.3%）
-- 应用壳与公共 UI（`shell`、`sync`、`integrity`、`tabs`、`filters`、`assistant`、`activity`、`shared`、`errors`、`common`、`feedback`、`assets` 等）：852 条（9.8%）
+- `modules`：2,115 条（24.3%）
+- `metadata`：1,942 条（22.3%）
+- 应用壳与公共 UI（`shell`、`sync`、`integrity`、`tabs`、`filters`、`assistant`、`activity`、`shared`、`errors`、`common`、`feedback`、`assets` 等）：850 条（9.7%）
 
 ---
 
 ## 2. 现有核心设计亮点
 
 ### 2.1 双入口分层与编译期常量
-- **轻量入口** [message.dart](../packages/foxy_i18n/lib/message.dart)：仅暴露 `FoxyMessageId`、`FoxyMessage`、`FoxyConstMessages` 与 `FoxyMessageAccessors.msg`，不拉入中英文预编译译文表。
+- **轻量入口** [message.dart](../packages/foxy_i18n/lib/message.dart)：仅暴露 `FoxyMessageId`、`FoxyMessage`、分组编译期常量（40 个 `Foxy*Messages` 常量类，由 [foxy_const_messages.dart](../packages/foxy_i18n/lib/src/l10n/foxy_const_messages.dart) 导出）与 `FoxyMessageAccessors.msg`，不拉入中英文预编译译文表。
 - **完整入口** [foxy_i18n.dart](../packages/foxy_i18n/lib/foxy_i18n.dart)：导出 `message.dart` 与 [FoxyTexts](../packages/foxy_i18n/lib/src/l10n/foxy_texts.dart) 渲染运行时。
 - [FoxyMessage](../packages/foxy_i18n/lib/src/l10n/foxy_message.dart) 为不可变值对象，支持 `const` 构造（`FoxyMessage.of`）和值相等性（`==` / `hashCode`），并提供 `FoxyMessage.literal` 容纳不可翻译的内部技术码与测试夹具。
 - 该设计使注解（`@FoxyFieldMeaning`）、游戏静态定义（`foxy_game`）、密封异常映射（[FoxyExceptions.describe](../packages/foxy_core/lib/src/exception/foxy_exceptions.dart)）与后台 Isolate Worker 都能跨层安全传递强类型消息，直至 UI 边界再由 `context.t.resolve(...)` 求值。
@@ -85,7 +85,7 @@ flowchart TB
   - `FoxyTexts extends FoxyMessageAccessors<String>`：绑定 `_table.render`，直接产出 `String`。
   - `FoxyMessageAccessors.msg`（即 `FoxyTexts.msg`）：类型为 `FoxyMessageAccessors<FoxyMessage>`，绑定 `FoxyMessage.create`，产出 `FoxyMessage`。
 - 309 个嵌套命名空间均以 Dart 3 `extension type` 生成，编译擦除后链式调用零中间对象分配。
-- `game.*`、`metadata`、`filters`、`uiDefaults` 通过 [FoxyCatalogRules.constantsOnly](../packages/foxy_i18n/tool/src/foxy_catalog_rules.dart) 跳过访问器树生成，统一走 `FoxyConstMessages` 常量并兼容数字键。
+- `game.*`、`metadata`、`filters`、`uiDefaults` 通过 [FoxyCatalogRules.constantsOnly](../packages/foxy_i18n/tool/src/foxy_catalog_rules.dart) 跳过访问器树生成，统一走分组生成的 `Foxy*Messages` 常量并兼容数字键。
 
 ### 2.3 构建期预编译与 O(1) 扁平查表引擎
 构建期工具（[generate_i18n.dart](../packages/foxy_i18n/tool/generate_i18n.dart)、[language_compiler.dart](../packages/foxy_i18n/tool/src/language_compiler.dart)）将模板预编译为按 `FoxyMessageId.index` 对齐的 `const List<Object>`：
@@ -110,7 +110,7 @@ flowchart TB
 ### 2.6 Lint 与测试立体防线
 - [no_hardcoded_chinese_texts](../packages/foxy_lint/lib/src/rules/no_hardcoded_chinese_texts.dart)：禁止 `page`、`shared/ui`、`view_model`、`entity`、`picker` 直接引用 `FoxyTexts.chinese`，同时保留非 UI 角色（LLM 工具、历史快照）使用规范中文的能力。
 - [form_item_label_use_i18n](../packages/foxy_lint/lib/src/rules/form_item_label_use_i18n.dart)：跨局部变量、形参、返回值与条件/switch 分支追踪 `FoxyFormItem(label:)` 来源。
-- `standard_input_placeholder`：约束列表筛选框按顺序使用 `FoxyConstMessages.filters…`。
+- `standard_input_placeholder`：约束列表筛选框按顺序使用 `FoxyFilterMessages.*`。
 - 自动化测试：[game_localization_test.dart](../packages/foxy_game/test/definition/game_localization_test.dart) 检测英文动态标签残留汉字；[catalog_quality_test.dart](../packages/foxy_i18n/test/l10n/catalog_quality_test.dart) 校验空文案、大小写碰撞与单复数分支。
 
 ---
@@ -122,7 +122,7 @@ flowchart TB
 | 维度 | 演进版自研（推荐） | 域分片去中心化（各包自治词库） | 维持现状 | 迁移主流库（slang / gen-l10n） |
 | --- | --- | --- | --- | --- |
 | 编译期常量与纯 Dart 兼容 | 完整支持 | 完整支持 | 完整支持 | 弱（难无缝接入注解与纯 Dart） |
-| IDE 补全与可读性 | 极佳（按域分层） | 极佳（按包隔离） | 较差（8,432 项平铺） | 中等 |
+| IDE 补全与可读性 | 极佳（按域分层） | 极佳（按包隔离） | 良好（已按 40 个 `Foxy*Messages` 分组） | 中等 |
 | 增量编译影响面 | 中等 | 极小（改模块不伤底层包） | 大（改一字全库重编） | 中等 |
 | 多语种 / 社区语言包扩展 | 易扩展 | 需汇总注册表 | 需改引擎 | 原生支持 CLDR |
 | 改造成本 | 低（平滑演进） | 高（需改多包构建流） | 零 | 极高（需重写跨层消息体系） |
@@ -144,7 +144,7 @@ flowchart TB
 - **现状与已落地改进**：
   - 已实现基于 Dart Analyzer 的语义级扫描器 [unused_i18n_scanner.dart](../packages/foxy_i18n/tool/src/unused_i18n_scanner.dart) 与 CLI 工具 [check_unused_i18n.dart](../packages/foxy_i18n/tool/check_unused_i18n.dart)，并接入根目录 [check.sh](../check.sh)（同时随 CI 自动运行），清理了首次扫描检出的 2 条历史僵尸词条（`assistant.agentComposer.loadingModelConfiguration`、`feedback.unknownVersion`）。
 - **后续可选深化**：
-  - 8,430 条纯文本中仍存在重复文案，可按需将高频通用字段词（`id`、`name`、`comment`、`map`、`spell`、`quest` 等）逐步沉淀入 `common.yaml`，引导新模块优先单跳复用。
+  - 8,429 条纯文本中仍存在 1,929 处重复文案，可按需将高频通用字段词（`id`、`name`、`comment`、`map`、`spell`、`quest` 等）逐步沉淀入 `common.yaml`，引导新模块优先单跳复用。
 
 ### 4.4 渲染引擎抽象为可插拔语言包 + Locale 级 CLDR 复数策略
 - **痛点**：[FoxyTexts](../packages/foxy_i18n/lib/src/l10n/foxy_texts.dart) 构造私有且仅内置中/英两套常量表；`_selectPlural` 写死 `(count == 1) ? 'one' : 'other'`；缺少轻量的 locale-aware 格式化器（数字千分位、列表连接符）。
