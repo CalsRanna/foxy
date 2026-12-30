@@ -9,10 +9,8 @@ mixin DbcExportSelectionMixin {
   final items = signal<List<DbcExportItem>>([]);
   final status = signal(WorkflowStatus.idle);
   final progress = signal<double?>(null);
-  final progressLabel = signal('');
-  final progressDetail = signal('');
-  DbcSyncCount? _lastCount;
-  FoxyMessage? _statusText;
+  final progressMessage = signal<FoxyMessage?>(null);
+  final progressCount = signal<DbcSyncCount?>(null);
   List<DbcExportItem> get selectedExportableItems =>
       items.value.where((item) => item.selected && item.canSelect).toList();
 
@@ -22,36 +20,34 @@ mixin DbcExportSelectionMixin {
     }
     status.value = WorkflowStatus.running;
     switch (event) {
-      case DbcSyncStatus(:final message, :final statusText):
-        _statusText = statusText;
-        progressLabel.value = message;
+      case DbcSyncStatus(:final statusText):
+        progressMessage.value = statusText;
       case final DbcSyncCount count:
-        _statusText = null;
-        _lastCount = count;
+        progressCount.value = count;
         final completedFiles = count.completedFiles;
         final totalFiles = count.totalFiles;
         progress.value = totalFiles > 0 ? completedFiles / totalFiles : null;
-        progressLabel.value = count.fileName;
-        progressDetail.value = _formatCount(count, FoxyTexts.chinese);
+        progressMessage.value =
+            count.label ?? FoxyMessage.literal(count.fileName);
       case DbcSyncResult():
         break;
     }
   }
 
+  void clearProgress() {
+    progressMessage.value = null;
+    progressCount.value = null;
+  }
+
   String progressText(FoxyTexts texts) {
-    final detail = progressDetail.value;
-    final event = _lastCount;
-    if (event == null || detail.isEmpty) return detail;
+    final event = progressCount.value;
+    if (event == null) return '';
     return _formatCount(event, texts);
   }
 
   String progressTitle(FoxyTexts texts) {
-    final current = progressLabel.value;
-    final message = _statusText;
-    if (message != null && current == FoxyTexts.chinese.resolve(message)) {
-      return texts.resolve(message);
-    }
-    return current;
+    final message = progressMessage.value;
+    return message == null ? '' : texts.resolve(message);
   }
 
   /// The query belongs to the dialog. Selection persists across searches.
@@ -63,8 +59,7 @@ mixin DbcExportSelectionMixin {
     FoxyMessage toggleLabel,
     String summary,
   })
-  selectionFor(String query, {FoxyTexts? texts}) {
-    final t = texts ?? FoxyTexts.chinese;
+  selectionFor(String query, {required FoxyTexts texts}) {
     final visible = <DbcExportItem>[];
     var selectedCount = 0;
     var selectableCount = 0;
@@ -83,7 +78,7 @@ mixin DbcExportSelectionMixin {
     }
     final allSelected =
         visibleSelectable > 0 && visibleSelected == visibleSelectable;
-    final summary = t.sync.dbcExportSelectionMixin.selectedList(
+    final summary = texts.sync.dbcExportSelectionMixin.selectedList(
       selectedCount: '$selectedCount',
       selectableCount: '$selectableCount',
     );
@@ -101,7 +96,7 @@ mixin DbcExportSelectionMixin {
                 : FoxyMsg.metadataDbcExportSelectionMixinSelectMatches),
       summary: query.isEmpty
           ? summary
-          : t.sync.dbcExportSelectionMixin.selectionSummaryWithMatches(
+          : texts.sync.dbcExportSelectionMixin.selectionSummaryWithMatches(
               summary: summary,
               value: '${visible.length}',
               visibleSelected: '$visibleSelected',
@@ -130,8 +125,7 @@ mixin DbcExportSelectionMixin {
   }
 
   void setProgressMessage(FoxyMessage message) {
-    _statusText = message;
-    progressLabel.value = FoxyTexts.chinese.resolve(message);
+    progressMessage.value = message;
   }
 
   void setTables(List<DbcExportTable> tables) {

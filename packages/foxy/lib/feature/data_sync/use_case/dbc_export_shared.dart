@@ -25,13 +25,10 @@ abstract final class DbcExportShared {
         !isCancelled() &&
         workerResult.completed > 0) {
       onProgress?.call(
-        DbcSyncStatus(
+        const DbcSyncStatus(
           operation: DbcSyncOperation.export,
           stage: DbcSyncStage.committing,
           statusText: FoxyMsg.metadataDbcExportSharedCopyingToDbcDirectory,
-          message: FoxyTexts.chinese.resolve(
-            FoxyMsg.metadataDbcExportSharedCopyingToDbcDirectory,
-          ),
         ),
       );
       final copy = await DbcFileWriter.copyDbcFiles(

@@ -202,7 +202,7 @@ abstract final class MpqExportWorker {
     required DbcExportRowLoader loadRows,
     required String mpqFilePath,
     required bool Function() isCancelled,
-    void Function(String stage, String message)? onStatus,
+    void Function(String stage, FoxyMessage message)? onStatus,
     void Function(
       String fileName,
       int completedFiles,
@@ -283,7 +283,7 @@ abstract final class MpqExportWorker {
   static void _sendStatus(
     SendPort sendPort,
     String stage,
-    Object message, [
+    FoxyMessage message, [
     String? fileName,
   ]) {
     sendPort.send(('status', stage, message, fileName));

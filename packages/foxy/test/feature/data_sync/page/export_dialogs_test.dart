@@ -369,7 +369,9 @@ void main() {
           onStart: () async {
             vm.status.value = WorkflowStatus.running;
             vm.progress.value = 0.5;
-            vm.progressLabel.value = 'Achievement.dbc';
+            vm.progressMessage.value = const FoxyMessage.literal(
+              'Achievement.dbc',
+            );
             await completer.future;
           },
           onCancel: () async {

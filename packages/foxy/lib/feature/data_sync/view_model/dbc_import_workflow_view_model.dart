@@ -13,10 +13,8 @@ class DbcImportWorkflowViewModel {
   final status = signal(WorkflowStatus.idle);
 
   final progress = signal<double?>(null);
-  final progressLabel = signal('');
-  final progressDetail = signal('');
-  DbcSyncCount? _lastCount;
-  FoxyMessage? _statusText;
+  final progressMessage = signal<FoxyMessage?>(null);
+  final progressCount = signal<DbcSyncCount?>(null);
   final errorMessage = signal<FoxyMessage?>(null);
 
   FoxyMessage? _failure;
@@ -119,19 +117,14 @@ class DbcImportWorkflowViewModel {
   }
 
   String progressText(FoxyTexts texts) {
-    final detail = progressDetail.value;
-    final event = _lastCount;
-    if (event == null || detail.isEmpty) return detail;
+    final event = progressCount.value;
+    if (event == null) return '';
     return _formatCount(event, texts);
   }
 
   String progressTitle(FoxyTexts texts) {
-    final current = progressLabel.value;
-    final message = _statusText;
-    if (message != null && current == FoxyTexts.chinese.resolve(message)) {
-      return texts.resolve(message);
-    }
-    return current;
+    final message = progressMessage.value;
+    return message == null ? '' : texts.resolve(message);
   }
 
   void reset() {
@@ -139,8 +132,8 @@ class DbcImportWorkflowViewModel {
     _attemptToken++;
     status.value = WorkflowStatus.idle;
     progress.value = null;
-    progressLabel.value = '';
-    progressDetail.value = '';
+    progressMessage.value = null;
+    progressCount.value = null;
     _failure = null;
     errorMessage.value = null;
     result.value = null;
@@ -175,7 +168,7 @@ class DbcImportWorkflowViewModel {
     _setProgressMessage(
       FoxyMsg.metadataDbcImportWorkflowViewModelReadyForImport,
     );
-    progressDetail.value = '';
+    progressCount.value = null;
     result.value = null;
     try {
       final nextResult = await _useCase.execute(
@@ -187,8 +180,8 @@ class DbcImportWorkflowViewModel {
       if (token != _attemptToken) return;
       result.value = nextResult;
       progress.value = null;
-      progressLabel.value = '';
-      progressDetail.value = '';
+      progressMessage.value = null;
+      progressCount.value = null;
       if (nextResult.cancelled) {
         status.value = WorkflowStatus.cancelled;
       } else if (nextResult.success) {
@@ -205,8 +198,8 @@ class DbcImportWorkflowViewModel {
     } catch (error) {
       if (token != _attemptToken) return;
       progress.value = null;
-      progressLabel.value = '';
-      progressDetail.value = '';
+      progressMessage.value = null;
+      progressCount.value = null;
       _fail(
         FoxyTexts.msg.sync.dbcImportWorkflow.importError(
           FoxyExceptions.describe(error),
@@ -221,17 +214,15 @@ class DbcImportWorkflowViewModel {
     if (token != _attemptToken) return;
     status.value = WorkflowStatus.running;
     switch (event) {
-      case DbcSyncStatus(:final message, :final statusText):
-        _statusText = statusText;
-        progressLabel.value = message;
+      case DbcSyncStatus(:final statusText):
+        progressMessage.value = statusText;
       case final DbcSyncCount count:
-        _statusText = null;
-        _lastCount = count;
+        progressCount.value = count;
         final completedFiles = count.completedFiles;
         final totalFiles = count.totalFiles;
         progress.value = totalFiles > 0 ? completedFiles / totalFiles : null;
-        progressLabel.value = count.fileName;
-        progressDetail.value = _formatCount(count, FoxyTexts.chinese);
+        progressMessage.value =
+            count.label ?? FoxyMessage.literal(count.fileName);
       case DbcSyncResult():
         break;
     }
@@ -257,8 +248,7 @@ class DbcImportWorkflowViewModel {
   }
 
   void _setProgressMessage(FoxyMessage message) {
-    _statusText = message;
-    progressLabel.value = FoxyTexts.chinese.resolve(message);
+    progressMessage.value = message;
   }
 
   static FoxyMessage blockingFailure(List<DbcTableCheckResult> blocking) {
@@ -291,7 +281,4 @@ class DbcImportWorkflowViewModel {
       value: msg.sync.dbcImportWorkflow.waitTable('${blocking.length}'),
     );
   }
-
-  static String formatBlockingMessage(List<DbcTableCheckResult> blocking) =>
-      FoxyTexts.chinese.resolve(blockingFailure(blocking));
 }

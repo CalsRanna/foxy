@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
 
@@ -124,7 +125,10 @@ void main() {
         hasLength(1),
         reason: '存在行序为 NULL 的行时应提示导出行序可能不正确',
       );
-      expect(result.warnings.single.message, contains(definition.fileName));
+      expect(
+        FoxyTexts.chinese.resolve(result.warnings.single.warningText),
+        contains(definition.fileName),
+      );
 
       final loader = DbcLoader(exportedPath, definition.schema.format);
       final records = loader.records.toList();

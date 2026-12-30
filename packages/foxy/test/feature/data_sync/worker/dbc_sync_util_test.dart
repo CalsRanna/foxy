@@ -131,7 +131,14 @@ void main() {
       expect(result.success, isTrue);
       expect(result.completed, 1);
       expect(result.warnings, hasLength(1));
-      expect(result.warnings.single.message, contains('重新导入'));
+      expect(
+        FoxyTexts.chinese.resolve(result.warnings.single.warningText),
+        contains('重新导入'),
+      );
+      expect(
+        FoxyTexts.english.resolve(result.warnings.single.warningText),
+        contains('Reimport'),
+      );
       expect(util.isRunning, isFalse);
     },
   );

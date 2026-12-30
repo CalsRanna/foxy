@@ -15,8 +15,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
 
   final status = signal(WorkflowStatus.idle);
   final progress = signal<double?>(null);
-  final progressLabel = signal('');
-  final progressDetail = signal('');
+  final progressMessage = signal<FoxyMessage?>(null);
   final errorMessage = signal<FoxyMessage?>(null);
   final result = signal<BootstrapApplicationResult?>(null);
   final version = signal('');
@@ -83,8 +82,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
     _attemptToken++;
     status.value = WorkflowStatus.idle;
     progress.value = null;
-    progressLabel.value = '';
-    progressDetail.value = '';
+    progressMessage.value = null;
     errorMessage.value = null;
     result.value = null;
   }
@@ -109,10 +107,8 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.running;
     progress.value = null;
-    progressLabel.value = FoxyTexts.chinese.resolve(
-      FoxyMsg.metadataBootstrapWorkflowViewModelConnectingToDatabase,
-    );
-    progressDetail.value = '';
+    progressMessage.value =
+        FoxyMsg.metadataBootstrapWorkflowViewModelConnectingToDatabase;
     errorMessage.value = null;
     result.value = null;
     try {
@@ -131,11 +127,11 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
       if (token != _attemptToken) return;
       _session.applyBootstrap(nextResult);
       result.value = nextResult;
-      progressLabel.value = '';
+      progressMessage.value = null;
       status.value = WorkflowStatus.succeeded;
     } catch (error) {
       if (token != _attemptToken) return;
-      progressLabel.value = '';
+      progressMessage.value = null;
       errorMessage.value = FoxyExceptions.describe(error);
       status.value = WorkflowStatus.failed;
       rethrow;

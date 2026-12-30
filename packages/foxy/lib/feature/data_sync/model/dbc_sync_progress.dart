@@ -3,6 +3,7 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 class DbcSyncCount extends DbcSyncProgress {
   final DbcSyncOperation operation;
   final String fileName;
+  final FoxyMessage? label;
   final int completedFiles;
   final int totalFiles;
   final int processedRows;
@@ -11,6 +12,7 @@ class DbcSyncCount extends DbcSyncProgress {
   const DbcSyncCount({
     required this.operation,
     required this.fileName,
+    this.label,
     required this.completedFiles,
     required this.totalFiles,
     this.processedRows = 0,
@@ -84,15 +86,13 @@ enum DbcSyncStage {
 class DbcSyncStatus extends DbcSyncProgress {
   final DbcSyncOperation operation;
   final DbcSyncStage stage;
-  final String message;
   final String? fileName;
+  final FoxyMessage statusText;
 
-  final FoxyMessage? statusText;
   const DbcSyncStatus({
-    this.statusText,
+    required this.statusText,
     required this.operation,
     required this.stage,
-    required this.message,
     this.fileName,
   });
 }
@@ -105,18 +105,16 @@ class DbcSyncStatus extends DbcSyncProgress {
 class DbcSyncWarning {
   final String? tableName;
   final String? fileName;
-  final String message;
+  final FoxyMessage warningText;
 
-  final FoxyMessage? warningText;
   const DbcSyncWarning({
-    this.warningText,
+    required this.warningText,
     this.tableName,
     this.fileName,
-    required this.message,
   });
 
   @override
-  String toString() => message;
+  String toString() => warningText.toString();
 }
 
 class DbcTableCheckResult {

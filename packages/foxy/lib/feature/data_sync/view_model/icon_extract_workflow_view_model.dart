@@ -13,10 +13,8 @@ class IconExtractWorkflowViewModel {
 
   final status = signal(WorkflowStatus.idle);
   final progress = signal<double?>(null);
-  final progressLabel = signal('');
-  final progressDetail = signal('');
-  GameIconExtractCount? _lastCount;
-  FoxyMessage? _statusText;
+  final progressMessage = signal<FoxyMessage?>(null);
+  final progressCount = signal<GameIconExtractCount?>(null);
   final errorMessage = signal<FoxyMessage?>(null);
 
   FoxyMessage? _failure;
@@ -77,19 +75,14 @@ class IconExtractWorkflowViewModel {
   }
 
   String progressText(FoxyTexts texts) {
-    final detail = progressDetail.value;
-    final event = _lastCount;
-    if (event == null || detail.isEmpty) return detail;
+    final event = progressCount.value;
+    if (event == null) return '';
     return _formatCount(event, texts);
   }
 
   String progressTitle(FoxyTexts texts) {
-    final current = progressLabel.value;
-    final message = _statusText;
-    if (message != null && current == FoxyTexts.chinese.resolve(message)) {
-      return texts.resolve(message);
-    }
-    return current;
+    final message = progressMessage.value;
+    return message == null ? '' : texts.resolve(message);
   }
 
   void reset() {
@@ -97,8 +90,8 @@ class IconExtractWorkflowViewModel {
     _attemptToken++;
     status.value = WorkflowStatus.idle;
     progress.value = null;
-    progressLabel.value = '';
-    progressDetail.value = '';
+    progressMessage.value = null;
+    progressCount.value = null;
     _failure = null;
     errorMessage.value = null;
     result.value = null;
@@ -133,7 +126,7 @@ class IconExtractWorkflowViewModel {
     _setProgressMessage(
       FoxyMsg.metadataIconExtractWorkflowViewModelReadyForExtraction,
     );
-    progressDetail.value = '';
+    progressCount.value = null;
     result.value = null;
     try {
       final nextResult = await _useCase.execute(
@@ -145,8 +138,8 @@ class IconExtractWorkflowViewModel {
       if (token != _attemptToken) return;
       result.value = nextResult;
       progress.value = null;
-      progressLabel.value = '';
-      progressDetail.value = '';
+      progressMessage.value = null;
+      progressCount.value = null;
       if (nextResult.cancelled) {
         status.value = WorkflowStatus.cancelled;
       } else if (nextResult.success) {
@@ -166,8 +159,8 @@ class IconExtractWorkflowViewModel {
     } catch (error) {
       if (token != _attemptToken) return;
       progress.value = null;
-      progressLabel.value = '';
-      progressDetail.value = '';
+      progressMessage.value = null;
+      progressCount.value = null;
       _fail(
         FoxyTexts.msg.sync.iconExtractWorkflow.errorExtracting(
           FoxyExceptions.describe(error),
@@ -182,17 +175,14 @@ class IconExtractWorkflowViewModel {
     if (token != _attemptToken) return;
     status.value = WorkflowStatus.running;
     switch (event) {
-      case GameIconExtractStatus(:final message, :final status):
-        _statusText = status;
-        progressLabel.value = message;
+      case GameIconExtractStatus(:final status):
+        progressMessage.value = status;
       case final GameIconExtractCount count:
-        _statusText = null;
-        _lastCount = count;
+        progressCount.value = count;
         final completed = count.completed;
         final total = count.total;
         progress.value = total > 0 ? completed / total : null;
-        progressLabel.value = count.fileName;
-        progressDetail.value = _formatCount(count, FoxyTexts.chinese);
+        progressMessage.value = FoxyMessage.literal(count.fileName);
       case GameIconExtractResult():
         break;
     }
@@ -211,7 +201,6 @@ class IconExtractWorkflowViewModel {
   }
 
   void _setProgressMessage(FoxyMessage message) {
-    _statusText = message;
-    progressLabel.value = FoxyTexts.chinese.resolve(message);
+    progressMessage.value = message;
   }
 }

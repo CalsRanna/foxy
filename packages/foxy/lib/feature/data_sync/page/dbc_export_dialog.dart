@@ -101,11 +101,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                         Expanded(
                           child: FoxyDialog.body(
                             warnings
-                                .map(
-                                  (w) => w.warningText == null
-                                      ? w.message
-                                      : context.t.resolve(w.warningText!),
-                                )
+                                .map((w) => context.t.resolve(w.warningText))
                                 .join('\n\n'),
                           ),
                         ),

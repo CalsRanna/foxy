@@ -5,6 +5,7 @@ import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -51,8 +52,14 @@ void main() {
       false,
       false,
     ]);
-    expect(vm.selectionFor('dbc_spell').visible, hasLength(3));
-    expect(vm.selectionFor('spellduration.dbc').visible, hasLength(1));
+    expect(
+      vm.selectionFor('dbc_spell', texts: FoxyTexts.chinese).visible,
+      hasLength(3),
+    );
+    expect(
+      vm.selectionFor('spellduration.dbc', texts: FoxyTexts.chinese).visible,
+      hasLength(1),
+    );
     vm.setAllSelectableSelected(true, query: 'spell');
     expect(updates, 2);
     expect(vm.items.value.map((row) => row.selected), [
@@ -61,8 +68,14 @@ void main() {
       true,
       false,
     ]);
-    expect(vm.selectionFor('spell').allVisibleSelected, isTrue);
-    expect(vm.selectionFor('spell_icon').canToggle, isFalse);
+    expect(
+      vm.selectionFor('spell', texts: FoxyTexts.chinese).allVisibleSelected,
+      isTrue,
+    );
+    expect(
+      vm.selectionFor('spell_icon', texts: FoxyTexts.chinese).canToggle,
+      isFalse,
+    );
   });
 
   test('Late progress cannot resume an export being cancelled', () {
@@ -79,8 +92,53 @@ void main() {
     );
     expect(vm.status.value, WorkflowStatus.cancelling);
     expect(vm.progress.value, isNull);
-    expect(vm.progressLabel.value, isEmpty);
+    expect(vm.progressMessage.value, isNull);
+    expect(vm.progressTitle(FoxyTexts.english), isEmpty);
   });
+
+  test(
+    'Progress title and detail resolve dynamically in Chinese and English',
+    () {
+      final vm = buildVm();
+      addTearDown(vm.dispose);
+      vm.applyProgress(
+        const DbcSyncStatus(
+          operation: DbcSyncOperation.export,
+          stage: DbcSyncStage.committing,
+          statusText: FoxyMsg.assetsPacking,
+        ),
+      );
+      expect(
+        vm.progressTitle(FoxyTexts.chinese),
+        FoxyTexts.chinese.assets.packing,
+      );
+      expect(
+        vm.progressTitle(FoxyTexts.english),
+        FoxyTexts.english.assets.packing,
+      );
+
+      vm.applyProgress(
+        const DbcSyncCount(
+          operation: DbcSyncOperation.export,
+          fileName: '',
+          label: FoxyMsg.metadataDbcImportWorkerScanComplete,
+          completedFiles: 1,
+          totalFiles: 3,
+          processedRows: 25,
+        ),
+      );
+      expect(
+        vm.progressTitle(FoxyTexts.chinese),
+        FoxyTexts.chinese.resolve(FoxyMsg.metadataDbcImportWorkerScanComplete),
+      );
+      expect(
+        vm.progressTitle(FoxyTexts.english),
+        FoxyTexts.english.resolve(FoxyMsg.metadataDbcImportWorkerScanComplete),
+      );
+      expect(vm.progressText(FoxyTexts.english), contains('1 / 3'));
+      expect(vm.progressText(FoxyTexts.english), contains('25'));
+    },
+  );
 
   test('prepare loads dbc_dir, mpq_dir, and the default file name and populates table counts', () async {
     final dbcDir = r'D:\server\dbc';

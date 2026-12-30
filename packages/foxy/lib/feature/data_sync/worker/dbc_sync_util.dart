@@ -572,7 +572,6 @@ class DbcSyncUtil {
                   operation: DbcSyncOperation.export,
                   stage: _parseStage(stage),
                   statusText: text,
-                  message: FoxyTexts.chinese.resolve(text),
                   fileName: fileName,
                 ),
               );
@@ -583,10 +582,7 @@ class DbcSyncUtil {
                 DbcSyncStatus(
                   operation: DbcSyncOperation.export,
                   stage: _parseStage(stage),
-                  statusText: stage == 'packing'
-                      ? FoxyTexts.msg.assets.packing
-                      : null,
-                  message: text,
+                  statusText: FoxyMessage.literal(text),
                   fileName: fileName,
                 ),
               );
@@ -637,9 +633,6 @@ class DbcSyncUtil {
               DbcSyncWarning(
                 fileName: missingRowOrder.join(', '),
                 warningText: FoxyTexts.msg.sync.dbcSyncUtil.startExportMessage(
-                  missingRowOrder.join('\n'),
-                ),
-                message: FoxyTexts.chinese.sync.dbcSyncUtil.startExportMessage(
                   missingRowOrder.join('\n'),
                 ),
               ),
@@ -793,7 +786,6 @@ class DbcSyncUtil {
                 DbcSyncStatus(
                   operation: DbcSyncOperation.import,
                   stage: _parseStage(stage),
-                  message: FoxyTexts.chinese.resolve(text),
                   statusText: text,
                   fileName: fileName,
                 ),
@@ -805,8 +797,30 @@ class DbcSyncUtil {
                 DbcSyncStatus(
                   operation: DbcSyncOperation.import,
                   stage: _parseStage(stage),
-                  message: text,
+                  statusText: FoxyMessage.literal(text),
                   fileName: fileName,
+                ),
+              );
+            }
+          case (
+            'count',
+            String fileName,
+            int completedFiles,
+            int totalFiles,
+            int processedRows,
+            int? totalRows,
+            FoxyMessage? label,
+          ):
+            if (!controller.isClosed) {
+              controller.add(
+                DbcSyncCount(
+                  operation: DbcSyncOperation.import,
+                  fileName: fileName,
+                  label: label,
+                  completedFiles: completedFiles,
+                  totalFiles: totalFiles,
+                  processedRows: processedRows,
+                  totalRows: totalRows,
                 ),
               );
             }

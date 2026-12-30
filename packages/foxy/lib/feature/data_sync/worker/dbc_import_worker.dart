@@ -60,11 +60,12 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
 
     DbcImportWorker._sendCount(
       sendPort,
-      FoxyTexts.chinese.resolve(FoxyMsg.metadataDbcImportWorkerScanComplete),
+      '',
       0,
       files.length,
       0,
       null,
+      label: FoxyMsg.metadataDbcImportWorkerScanComplete,
     );
     DbcImportWorker._throwIfCancelled(cancelled);
     workerStage = 'preparing';
@@ -514,8 +515,9 @@ abstract final class DbcImportWorker {
     int completedFiles,
     int totalFiles,
     int processedRows,
-    int? totalRows,
-  ) {
+    int? totalRows, {
+    FoxyMessage? label,
+  }) {
     sendPort.send((
       'count',
       fileName,
@@ -523,6 +525,7 @@ abstract final class DbcImportWorker {
       totalFiles,
       processedRows,
       totalRows,
+      label,
     ));
   }
 

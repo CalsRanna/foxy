@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/message.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
 
@@ -19,7 +19,7 @@ abstract final class MpqFilePacker {
     required String directory,
     required String mpqFilePath,
     required bool Function() isCancelled,
-    void Function(String stage, String message)? onStatus,
+    void Function(String stage, FoxyMessage message)? onStatus,
     void Function(
       String fileName,
       int completedFiles,
@@ -43,7 +43,7 @@ abstract final class MpqFilePacker {
       return 0;
     }
 
-    onStatus?.call('packing', FoxyTexts.chinese.assets.packing);
+    onStatus?.call('packing', FoxyMsg.assetsPacking);
     final tmpPath =
         '$mpqFilePath.foxy.${DateTime.now().microsecondsSinceEpoch}.tmp';
     var replaced = false;

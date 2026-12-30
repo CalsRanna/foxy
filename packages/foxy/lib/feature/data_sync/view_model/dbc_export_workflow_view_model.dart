@@ -87,8 +87,7 @@ class DbcExportWorkflowViewModel with DbcExportSelectionMixin {
     _attemptToken++;
     status.value = WorkflowStatus.idle;
     progress.value = null;
-    progressLabel.value = '';
-    progressDetail.value = '';
+    clearProgress();
     _failure = null;
     errorMessage.value = null;
     result.value = null;
@@ -134,7 +133,7 @@ class DbcExportWorkflowViewModel with DbcExportSelectionMixin {
     setProgressMessage(
       FoxyMsg.metadataCombinedExportWorkflowViewModelPrepareToExport,
     );
-    progressDetail.value = '';
+    progressCount.value = null;
     result.value = null;
     try {
       final nextResult = await _useCase.execute(
@@ -149,8 +148,7 @@ class DbcExportWorkflowViewModel with DbcExportSelectionMixin {
       if (token != _attemptToken) return;
       result.value = nextResult;
       progress.value = null;
-      progressLabel.value = '';
-      progressDetail.value = '';
+      clearProgress();
       if (nextResult.cancelled) {
         status.value = WorkflowStatus.cancelled;
       } else if (nextResult.success) {
@@ -167,8 +165,7 @@ class DbcExportWorkflowViewModel with DbcExportSelectionMixin {
     } catch (error) {
       if (token != _attemptToken) return;
       progress.value = null;
-      progressLabel.value = '';
-      progressDetail.value = '';
+      clearProgress();
       _fail(
         FoxyTexts.msg.sync.dbcExportWorkflow.exportError(
           FoxyExceptions.describe(error),

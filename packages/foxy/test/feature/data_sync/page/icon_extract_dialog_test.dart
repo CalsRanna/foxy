@@ -8,6 +8,7 @@ import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/asset.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:path/path.dart' as p;
@@ -53,8 +54,12 @@ void main() {
     // Drive the VM signals manually, simulating worker progress events
     vm.status.value = WorkflowStatus.running;
     vm.progress.value = 0.5;
-    vm.progressLabel.value = 'inv_sword_01';
-    vm.progressDetail.value = '已处理 3000 / 6000 个图标';
+    vm.progressMessage.value = const FoxyMessage.literal('inv_sword_01');
+    vm.progressCount.value = const GameIconExtractCount(
+      fileName: 'inv_sword_01',
+      completed: 3000,
+      total: 6000,
+    );
     await tester.pump();
     // Let the progress bar/counter tween settle at the target ratio.
     await tester.pumpAndSettle();
@@ -73,8 +78,8 @@ void main() {
 
     vm.status.value = WorkflowStatus.running;
     vm.progress.value = null;
-    vm.progressLabel.value = '正在扫描 zhCN 客户端归档';
-    vm.progressDetail.value = '';
+    vm.progressMessage.value = const FoxyMessage.literal('正在扫描 zhCN 客户端归档');
+    vm.progressCount.value = null;
     await tester.pump();
 
     expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
