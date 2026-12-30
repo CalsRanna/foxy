@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/item/entity/scaling_stat_distribution_entity.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 
 void main() {
   test('Empty slots use -1 and stat type zero is displayed', () {
@@ -9,7 +10,8 @@ void main() {
       statId0: 0,
       bonus0: 10000,
     );
-    expect(entity.displayStats, '法力值(10000)');
+    expect(entity.displayStatsFor(FoxyTexts.chinese), '法力值(10000)');
+    expect(entity.displayStatsFor(FoxyTexts.english), 'Mana(10000)');
     expect(const ScalingStatDistributionEntity().statId9, -1);
     expect(const ScalingStatDistributionEntity().maxlevel, 80);
   });
@@ -24,12 +26,17 @@ void main() {
       statId3: 1,
       bonus3: 300,
     );
-    expect(entity.displayStats, '敏捷(300), 生命值(300)');
+    expect(entity.displayStatsFor(FoxyTexts.chinese), '敏捷(300), 生命值(300)');
+    expect(
+      entity.displayStatsFor(FoxyTexts.english),
+      'Agility(300), Health(300)',
+    );
   });
 
   test('An entirely empty distribution displays a dash', () {
     const entity = ScalingStatDistributionEntity(id: 1);
-    expect(entity.displayStats, '-');
+    expect(entity.displayStatsFor(FoxyTexts.chinese), '-');
+    expect(entity.displayStatsFor(FoxyTexts.english), '-');
   });
 
   test('Unknown stats fall back to their numeric values', () {
@@ -38,7 +45,8 @@ void main() {
       statId1: 2, // Legacy Mana ID missing from the current lookup table.
       bonus1: 300,
     );
-    expect(entity.displayStats, '2(300)');
+    expect(entity.displayStatsFor(FoxyTexts.chinese), '2(300)');
+    expect(entity.displayStatsFor(FoxyTexts.english), '2(300)');
   });
 
   test('statEntries returns only valid slots', () {

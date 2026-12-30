@@ -73,7 +73,12 @@ void main() {
 
     final diagnostics = await useCase.execute(localeEnabled: false);
 
-    expect(diagnostics.appVersion, '未知版本');
+    expect(diagnostics.appVersion, isNull);
+    expect(FoxyTexts.chinese.resolve(diagnostics.appVersionLabel), '未知版本');
+    expect(
+      FoxyTexts.english.resolve(diagnostics.appVersionLabel),
+      'Unknown version',
+    );
     expect(FoxyTexts.chinese.resolve(diagnostics.databaseLabel), '未连接');
     expect(diagnostics.dbcStatusLabel, '未检测');
     expect(FoxyTexts.chinese.resolve(diagnostics.localeLabel), '未启用');

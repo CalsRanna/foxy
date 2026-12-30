@@ -41,11 +41,9 @@ activityLogPresentation:
   maxLevel: "最高等级"
   minLevel: "最低等级"
 agentPage:
-  call: "调用 "
   countItemsByQuality: "统计各品质物品数量"
   findEliteAbove80: "查询 80 级以上的精英生物"
   findTeleportSpells: "查找包含传送效果的法术"
-  toolsFailed: "工具失败："
 agentViewModel:
   newSession: "新会话"
 areaTable:
@@ -2064,9 +2062,6 @@ waypointDataPoint:
   smoothTransition: "平滑过渡"
   velocity: "移动速度"
   velocityDescription: "自定义移动速度（单位码/秒）；填 0 表示沿用生物模板默认移动速度。"
-whereUsedQueryUseCase:
-  negative: "负数："
-  positive: "正数："
 worldPicker:
   achievementsId: "成就 ID"
   annotations: "说明"

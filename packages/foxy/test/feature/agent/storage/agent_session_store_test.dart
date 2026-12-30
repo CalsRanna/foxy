@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -142,7 +143,10 @@ void main() {
     await reopened.deleteSession('s1');
     await reopened.saveTitle('s1', '删除后返回的标题');
     await reopened.createSession('s1');
-    expect((await reopened.list()).single.title, '新会话');
+    final unnamed = (await reopened.list()).single;
+    expect(unnamed.title, isEmpty);
+    expect(unnamed.displayTitle(FoxyTexts.chinese), '新会话');
+    expect(unnamed.displayTitle(FoxyTexts.english), 'New Session');
   });
 
   test('ignores a partially written trailing line', () async {

@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:foxy/feature/shell/model/feedback_report.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Collects non-sensitive runtime diagnostics and the sanitized tail of
 /// `data/error.log` for the in-app feedback dialog.
@@ -50,7 +49,7 @@ class CollectFeedbackDiagnosticsUseCase {
       _safeReadErrorLog(config),
     ]);
 
-    final appVersion = results[0] as String;
+    final appVersion = results[0] as String?;
     final databaseVersion = results[1] as String?;
     final dbcSummary = results[2] as (int, int)?;
     final logTail = results[3] as ({String text, int lineCount});
@@ -68,25 +67,14 @@ class CollectFeedbackDiagnosticsUseCase {
     );
   }
 
-  Future<String> _safeLoadAppVersion() async {
+  Future<String?> _safeLoadAppVersion() async {
     final loader = _loadAppVersion;
-    if (loader == null) {
-      return FoxyTexts.chinese.resolve(
-        FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion,
-      );
-    }
+    if (loader == null) return null;
     try {
       final version = (await loader())?.trim();
-      if (version == null || version.isEmpty) {
-        return FoxyTexts.chinese.resolve(
-          FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion,
-        );
-      }
-      return version;
+      return version == null || version.isEmpty ? null : version;
     } catch (_) {
-      return FoxyTexts.chinese.resolve(
-        FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion,
-      );
+      return null;
     }
   }
 

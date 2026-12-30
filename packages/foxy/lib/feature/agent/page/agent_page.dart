@@ -44,12 +44,6 @@ class AgentPage extends StatefulWidget {
 }
 
 class _AgentPageState extends State<AgentPage> {
-  static final _toolCallPrefix = FoxyTexts.chinese.resolve(
-    FoxyMsg.metadataAgentPageCall,
-  );
-  static final _toolFailurePrefix = FoxyTexts.chinese.resolve(
-    FoxyMsg.metadataAgentPageToolsFailed,
-  );
   static const _starterPrompts = [
     (
       icon: HugeIcons.strokeRoundedPackage,
@@ -461,12 +455,7 @@ class _AgentPageState extends State<AgentPage> {
 
     final thinking = group.any(viewModel.isReasoningInProgress);
     final runningTool = tools.any(viewModel.isToolInProgress);
-    final failureCount = tools
-        .where(
-          (message) =>
-              message.toolFailed || message.text.startsWith(_toolFailurePrefix),
-        )
-        .length;
+    final failureCount = tools.where((message) => message.toolFailed).length;
     final totalReasoningMs = group
         .where((message) => message.role == AgentChatRole.reasoning)
         .fold<int>(0, (sum, message) => sum + (message.durationMs ?? 0));
@@ -744,12 +733,13 @@ class _AgentPageState extends State<AgentPage> {
   }) {
     final colors = FoxyTheme.colorsOf(context);
     final foreground = active ? colors.primary : colors.foreground;
+    final title = meta.displayTitle(context.t);
     return Padding(
       key: ValueKey(meta.id),
       padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
       child: _AgentSessionTile(
         key: ValueKey(('tile', meta.id)),
-        label: meta.title,
+        label: title,
         active: active,
         onTap: () => unawaited(viewModel.selectSession(meta.id)),
         onSecondaryTap: (position) =>
@@ -759,7 +749,7 @@ class _AgentPageState extends State<AgentPage> {
           children: [
             Expanded(
               child: Text(
-                meta.title,
+                title,
                 textAlign: TextAlign.start,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -812,7 +802,7 @@ class _AgentPageState extends State<AgentPage> {
     if (!_isToolCall(message)) {
       return _buildStepStatus(
         message.text,
-        isError: message.text.startsWith(_toolFailurePrefix),
+        isError: message.toolFailed,
         maxLines: null,
       );
     }
@@ -880,7 +870,9 @@ class _AgentPageState extends State<AgentPage> {
   Future<void> _confirmDelete(AgentChatSessionMeta meta) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: context.t.assistant.agent.deleteChat,
-      description: context.t.assistant.agent.confirmDeleteChat(meta.title),
+      description: context.t.assistant.agent.confirmDeleteChat(
+        meta.displayTitle(context.t),
+      ),
       confirmText: context.t.common.delete,
       destructive: true,
     );
@@ -957,8 +949,7 @@ class _AgentPageState extends State<AgentPage> {
       message.role == AgentChatRole.reasoning ||
       message.role == AgentChatRole.tool;
 
-  bool _isToolCall(AgentChatMessage message) =>
-      message.toolCallId != null || message.text.startsWith(_toolCallPrefix);
+  bool _isToolCall(AgentChatMessage message) => message.toolCallId != null;
 
   Future<void> _openExternalLink(Uri uri) async {
     try {

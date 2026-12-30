@@ -168,45 +168,49 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
   /// - Empty slots with ID `-1` are omitted.
   /// - Legacy placeholders with both stat ID and bonus set to zero are omitted.
   /// - Unknown stat IDs are shown as numbers.
-  String get displayStats => ScalingStatDistributionEntity.formatStats(
-    [
-      statId0,
-      statId1,
-      statId2,
-      statId3,
-      statId4,
-      statId5,
-      statId6,
-      statId7,
-      statId8,
-      statId9,
-    ],
-    [
-      bonus0,
-      bonus1,
-      bonus2,
-      bonus3,
-      bonus4,
-      bonus5,
-      bonus6,
-      bonus7,
-      bonus8,
-      bonus9,
-    ],
-  );
+  String displayStatsFor(FoxyTexts texts) =>
+      ScalingStatDistributionEntity.formatStats(
+        [
+          statId0,
+          statId1,
+          statId2,
+          statId3,
+          statId4,
+          statId5,
+          statId6,
+          statId7,
+          statId8,
+          statId9,
+        ],
+        [
+          bonus0,
+          bonus1,
+          bonus2,
+          bonus3,
+          bonus4,
+          bonus5,
+          bonus6,
+          bonus7,
+          bonus8,
+          bonus9,
+        ],
+        texts,
+      );
 
   /// Formats stat slots as display text, such as `Agility(300), Health(300)`.
   ///
   /// Unknown stat IDs are shown as numbers.
-  static String formatStats(List<int> statIds, List<int> bonuses) {
+  static String formatStats(
+    List<int> statIds,
+    List<int> bonuses,
+    FoxyTexts texts,
+  ) {
     final result = StringBuffer();
     for (final (statId, bonus) in statEntries(statIds, bonuses)) {
       final name = ScalingStatDistributionConstants
           .scalingStatDistributionStatOptions[statId];
       if (result.isNotEmpty) result.write(', ');
-      result.write(
-        '${name == null ? '$statId' : FoxyTexts.chinese.resolve(name)}($bonus)',
-      );
+      result.write('${name == null ? '$statId' : texts.resolve(name)}($bonus)');
     }
     return result.isEmpty ? '-' : result.toString();
   }
@@ -234,30 +238,32 @@ extension BriefScalingStatDistributionEntityDisplay
   /// - Empty slots with ID `-1` are omitted.
   /// - Legacy placeholders with both stat ID and bonus set to zero are omitted.
   /// - Unknown stat IDs are shown as numbers.
-  String get displayStats => ScalingStatDistributionEntity.formatStats(
-    [
-      statId0,
-      statId1,
-      statId2,
-      statId3,
-      statId4,
-      statId5,
-      statId6,
-      statId7,
-      statId8,
-      statId9,
-    ],
-    [
-      bonus0,
-      bonus1,
-      bonus2,
-      bonus3,
-      bonus4,
-      bonus5,
-      bonus6,
-      bonus7,
-      bonus8,
-      bonus9,
-    ],
-  );
+  String displayStatsFor(FoxyTexts texts) =>
+      ScalingStatDistributionEntity.formatStats(
+        [
+          statId0,
+          statId1,
+          statId2,
+          statId3,
+          statId4,
+          statId5,
+          statId6,
+          statId7,
+          statId8,
+          statId9,
+        ],
+        [
+          bonus0,
+          bonus1,
+          bonus2,
+          bonus3,
+          bonus4,
+          bonus5,
+          bonus6,
+          bonus7,
+          bonus8,
+          bonus9,
+        ],
+        texts,
+      );
 }

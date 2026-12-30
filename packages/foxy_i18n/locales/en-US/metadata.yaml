@@ -41,11 +41,9 @@ activityLogPresentation:
   maxLevel: "Max level"
   minLevel: "Min level"
 agentPage:
-  call: "Call"
   countItemsByQuality: "Count items by quality"
   findEliteAbove80: "Find elite creatures above level 80"
   findTeleportSpells: "Find spells with teleport effects"
-  toolsFailed: "Tools failed:"
 agentViewModel:
   newSession: "New Session"
 areaTable:
@@ -2064,9 +2062,6 @@ waypointDataPoint:
   smoothTransition: "Smooth"
   velocity: "Speed"
   velocityDescription: "Movement speed in yards per second. Use 0 for the creature template default."
-whereUsedQueryUseCase:
-  negative: "Negative:"
-  positive: "Positive:"
 worldPicker:
   achievementsId: "Achievement ID"
   annotations: "Description"

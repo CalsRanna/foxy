@@ -682,7 +682,13 @@ class ItemEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: FoxyMsg.metadataItemPickerPropertiesDistribution,
-            text: (BriefScalingStatDistributionEntity t) => t.displayStats,
+            cell: (BriefScalingStatDistributionEntity t) => Builder(
+              builder: (context) => Text(
+                t.displayStatsFor(context.t),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ),
         ],
         idOf: (BriefScalingStatDistributionEntity t) => t.id,

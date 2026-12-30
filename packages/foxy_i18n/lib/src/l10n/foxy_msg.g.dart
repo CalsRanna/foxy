@@ -4147,11 +4147,9 @@ abstract final class FoxyMsg {
   static const metadataActivityActionTypeUpdate = FoxyMessage.of(FoxyTextId.metadataActivityActionTypeUpdate);
   static const metadataActivityLogPresentationMaxLevel = FoxyMessage.of(FoxyTextId.metadataActivityLogPresentationMaxLevel);
   static const metadataActivityLogPresentationMinLevel = FoxyMessage.of(FoxyTextId.metadataActivityLogPresentationMinLevel);
-  static const metadataAgentPageCall = FoxyMessage.of(FoxyTextId.metadataAgentPageCall);
   static const metadataAgentPageCountItemsByQuality = FoxyMessage.of(FoxyTextId.metadataAgentPageCountItemsByQuality);
   static const metadataAgentPageFindEliteAbove80 = FoxyMessage.of(FoxyTextId.metadataAgentPageFindEliteAbove80);
   static const metadataAgentPageFindTeleportSpells = FoxyMessage.of(FoxyTextId.metadataAgentPageFindTeleportSpells);
-  static const metadataAgentPageToolsFailed = FoxyMessage.of(FoxyTextId.metadataAgentPageToolsFailed);
   static const metadataAgentViewModelNewSession = FoxyMessage.of(FoxyTextId.metadataAgentViewModelNewSession);
   static const metadataAreaTableContinentId = FoxyMessage.of(FoxyTextId.metadataAreaTableContinentId);
   static const metadataAreaTableFactionGroupMask = FoxyMessage.of(FoxyTextId.metadataAreaTableFactionGroupMask);
@@ -6014,8 +6012,6 @@ abstract final class FoxyMsg {
   static const metadataWaypointDataPointSmoothTransition = FoxyMessage.of(FoxyTextId.metadataWaypointDataPointSmoothTransition);
   static const metadataWaypointDataPointVelocity = FoxyMessage.of(FoxyTextId.metadataWaypointDataPointVelocity);
   static const metadataWaypointDataPointVelocityDescription = FoxyMessage.of(FoxyTextId.metadataWaypointDataPointVelocityDescription);
-  static const metadataWhereUsedQueryUseCaseNegative = FoxyMessage.of(FoxyTextId.metadataWhereUsedQueryUseCaseNegative);
-  static const metadataWhereUsedQueryUseCasePositive = FoxyMessage.of(FoxyTextId.metadataWhereUsedQueryUseCasePositive);
   static const metadataWorldPickerAchievementCategoriesSearchFailed = FoxyMessage.of(FoxyTextId.metadataWorldPickerAchievementCategoriesSearchFailed);
   static const metadataWorldPickerAchievementName = FoxyMessage.of(FoxyTextId.metadataWorldPickerAchievementName);
   static const metadataWorldPickerAchievementsId = FoxyMessage.of(FoxyTextId.metadataWorldPickerAchievementsId);

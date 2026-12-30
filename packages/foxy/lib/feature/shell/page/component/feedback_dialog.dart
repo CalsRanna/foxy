@@ -223,7 +223,8 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                 children: [
                   _DiagnosticItem(
                     label: l10n.feedback.appLabel,
-                    value: '${diagnostics.appVersion}（${diagnostics.channel}）',
+                    value:
+                        '${l10n.resolve(diagnostics.appVersionLabel)}（${diagnostics.channel}）',
                   ),
                   _DiagnosticItem(
                     label: l10n.feedback.systemLabel,
@@ -321,7 +322,6 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
   FeedbackDiagnostics _effectiveDiagnostics(FoxyTexts l10n) =>
       _diagnostics ??
       FeedbackDiagnostics(
-        appVersion: l10n.feedback.unknownVersion,
         channel: ReleaseChannel.installed.name,
         operatingSystem: l10n.feedback.unknownSystem,
         localeEnabled: false,

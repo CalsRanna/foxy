@@ -16,6 +16,7 @@ import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
+import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
@@ -1178,6 +1179,54 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await tester.pumpAndSettle();
         expect(routerFacade.pushedRoutes.length, 1);
+      },
+    );
+
+    testWidgets(
+      'header resolves the target table display name in the active language',
+      (tester) async {
+        final useCase = WhereUsedQueryUseCase(
+          graph: ReferenceGraph.fromSemantics(
+            const {},
+            matchModeOverrides: const {},
+          ),
+          routeKeyColumnsFor: (_) => const ['entry'],
+          query: (_, _) async => const [],
+        );
+        final routerFacade = _RecordingRouterFacade();
+
+        await tester.pumpWidget(
+          FoxyTextScope(
+            texts: FoxyTexts.english,
+            child: ShadApp(
+              theme: FoxyTheme.light(),
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => ShadButton(
+                    onPressed: () => WhereUsedSheet.show(
+                      context,
+                      target: const WhereUsedTarget(
+                        table: 'item_template',
+                        column: 'entry',
+                        id: 19019,
+                        recordKey: '#19019',
+                      ),
+                      queryUseCase: useCase,
+                      routeResolver: resolver,
+                      routerFacade: routerFacade,
+                    ),
+                    child: const Text('Open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        expect(find.text('Item template #19019'), findsOneWidget);
+        expect(find.textContaining('物品模板'), findsNothing);
       },
     );
   });

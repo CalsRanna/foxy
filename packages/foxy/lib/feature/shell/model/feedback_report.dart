@@ -5,7 +5,7 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 
 /// Environment snapshot and sanitized error-log excerpt attached to feedback.
 final class FeedbackDiagnostics {
-  final String appVersion;
+  final String? appVersion;
   final String channel;
   final String operatingSystem;
   final String? databaseVersion;
@@ -16,7 +16,7 @@ final class FeedbackDiagnostics {
   final int errorLogLineCount;
 
   const FeedbackDiagnostics({
-    required this.appVersion,
+    this.appVersion,
     required this.channel,
     required this.operatingSystem,
     this.databaseVersion,
@@ -26,6 +26,10 @@ final class FeedbackDiagnostics {
     this.errorLog = '',
     this.errorLogLineCount = 0,
   });
+
+  FoxyMessage get appVersionLabel => appVersion == null
+      ? FoxyMsg.metadataCollectFeedbackDiagnosticsUseCaseUnknownVersion
+      : FoxyMessage.literal(appVersion!);
 
   FoxyMessage get databaseLabel => databaseVersion == null
       ? FoxyMsg.metadataFeedbackReportDisconnected
@@ -228,7 +232,7 @@ final class FeedbackReport {
 
   String _buildEnvironmentSection() {
     return _texts.feedback.report.environmentSection(
-      appVersion: diagnostics.appVersion,
+      appVersion: _texts.resolve(diagnostics.appVersionLabel),
       channel: diagnostics.channel,
       operatingSystem: diagnostics.operatingSystem,
       reportText: _texts.resolve(serverOrigin.reportText),

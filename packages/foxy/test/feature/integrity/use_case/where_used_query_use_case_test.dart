@@ -600,5 +600,151 @@ void main() {
         expect(succeeded.records.single.keyValues['entry'], 54);
       },
     );
+
+    test('omits redundant branch labels for self-column sign dispatch without inspecting copy', () async {
+      final graph = ReferenceGraph.fromSemantics(
+        const {},
+        matchModeOverrides: const {},
+        supplementalEdges: [
+          ReferenceEdge(
+            sourceTable: 'spell_group',
+            sourceColumn: 'spell_id',
+            fieldLabel: FoxyMsg.metadataMenuSpellTitle,
+            targetTable: 'foxy.dbc_spell',
+            targetColumn: 'ID',
+            conditions: [ColumnSemanticCondition.greaterThan('spell_id', 0)],
+            branchLabel: const FoxyMessage.literal('Any non-Chinese label'),
+          ),
+          ReferenceEdge(
+            sourceTable: 'conditions',
+            sourceColumn: 'ConditionValue1',
+            fieldLabel: FoxyMsg.metadataMenuSpellTitle,
+            targetTable: 'foxy.dbc_spell',
+            targetColumn: 'ID',
+            conditions: [
+              ColumnSemanticCondition.equals('ConditionTypeOrReference', 1),
+            ],
+            branchLabel: const FoxyMessage.literal('Aura branch'),
+          ),
+        ],
+      );
+      final useCase = WhereUsedQueryUseCase(
+        graph: graph,
+        routeKeyColumnsFor: resolver.routeKeyColumns,
+        query: (sql, params) async {
+          if (sql.contains('information_schema.columns')) {
+            return const [
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'spell_group',
+                'COLUMN_NAME': 'id',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'spell_group',
+                'COLUMN_NAME': 'spell_id',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'SourceTypeOrReferenceId',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'SourceGroup',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'SourceEntry',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'SourceId',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'ElseGroup',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'ConditionTypeOrReference',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'ConditionTarget',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'ConditionValue1',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'ConditionValue2',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'conditions',
+                'COLUMN_NAME': 'ConditionValue3',
+              },
+            ];
+          }
+          if (sql.startsWith('SELECT COUNT(*)')) {
+            return const [
+              {'total': 1},
+            ];
+          }
+          if (sql.contains('`spell_group`')) {
+            return const [
+              {'id': 7, 'spell_id': 42},
+            ];
+          }
+          return const [
+            {
+              'SourceTypeOrReferenceId': 1,
+              'SourceGroup': 0,
+              'SourceEntry': 0,
+              'SourceId': 0,
+              'ElseGroup': 0,
+              'ConditionTypeOrReference': 1,
+              'ConditionTarget': 0,
+              'ConditionValue1': 42,
+              'ConditionValue2': 0,
+              'ConditionValue3': 0,
+            },
+          ];
+        },
+      );
+
+      final report = await useCase.execute(
+        const WhereUsedTarget(
+          table: 'foxy.dbc_spell',
+          column: 'ID',
+          id: 42,
+          recordKey: '#42',
+        ),
+      );
+
+      final signGroup = report.groups.singleWhere(
+        (g) => g.sourceTable == 'spell_group',
+      );
+      expect(signGroup.records.single.matchedLabelsFor(FoxyTexts.english), [
+        'Spell',
+      ]);
+
+      final condGroup = report.groups.singleWhere(
+        (g) => g.sourceTable == 'conditions',
+      );
+      expect(condGroup.records.single.matchedLabelsFor(FoxyTexts.english), [
+        'Spell (Aura branch)',
+      ]);
+    });
   });
 }

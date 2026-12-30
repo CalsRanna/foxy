@@ -6,7 +6,6 @@ import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 
 /// JSONL-backed persistence for agent chat sessions.
@@ -30,9 +29,6 @@ import 'package:path/path.dart' as p;
 class AgentSessionStore {
   static const _fileExtension = '.jsonl';
   static const _titleExtension = '.title';
-
-  static String get _defaultTitle =>
-      FoxyTexts.chinese.resolve(FoxyMsg.metadataAgentViewModelNewSession);
 
   /// Explicit session directory. When null the directory is derived from the
   /// app directory and the connected world database.
@@ -176,9 +172,7 @@ class AgentSessionStore {
       id: id,
       title:
           await _readSavedTitle(id) ??
-          (firstUser == null
-              ? _defaultTitle
-              : AgentChatSession.titleFrom(firstUser.text)),
+          (firstUser == null ? '' : AgentChatSession.titleFrom(firstUser.text)),
     );
     session.messages.addAll(messages);
     session.session.addItems(_repairInterruptedToolCalls(id, items));
@@ -321,7 +315,7 @@ class AgentSessionStore {
     } catch (error) {
       LoggerUtil.instance.w('read agent session title failed: $error');
     }
-    return _defaultTitle;
+    return '';
   }
 
   List<Map<String, Object?>> _repairInterruptedToolCalls(

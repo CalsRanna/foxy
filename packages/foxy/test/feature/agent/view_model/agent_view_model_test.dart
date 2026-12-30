@@ -43,7 +43,7 @@ void main() {
     await vm.initSignals();
     vm.draftController.init('second');
     final deletion = vm.deleteSession('one');
-    await vm.send();
+    await vm.send(texts: FoxyTexts.chinese);
     await deletion;
     expect(chat.receivedMessages, isEmpty);
     expect(await store.list(), isEmpty);
@@ -179,13 +179,13 @@ void main() {
     await viewModel.initSignals();
 
     viewModel.draftController.init('有哪些 DBC 表？');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     await firstChat.controller.close();
     expect(catalogs.single.find('foxy.dbc_spell'), isNull);
 
     driver.tables.add('dbc_spell');
     viewModel.draftController.init('现在有哪些 DBC 表？');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     await secondChat.controller.close();
 
     expect(catalogs.last.find('foxy.dbc_spell'), isNotNull);
@@ -231,7 +231,7 @@ void main() {
     await viewModel.initSignals();
 
     viewModel.draftController.init('query');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
 
     chat.controller.add(const AgentTextDeltaEvent('我先查一下。'));
     chat.controller.add(
@@ -286,7 +286,7 @@ void main() {
       addTearDown(viewModel.dispose);
       await viewModel.initSignals();
       viewModel.draftController.init('query');
-      await viewModel.send();
+      await viewModel.send(texts: FoxyTexts.chinese);
       final session = viewModel.activeSession!;
       for (final id in ['a', 'b']) {
         chat.controller.add(
@@ -359,7 +359,7 @@ void main() {
       addTearDown(viewModel.dispose);
       await viewModel.initSignals();
       viewModel.draftController.init('查询');
-      await viewModel.send();
+      await viewModel.send(texts: FoxyTexts.chinese);
       await pumpEventQueue();
 
       expect(viewModel.running.value, isFalse);
@@ -421,7 +421,7 @@ void main() {
     addTearDown(viewModel.dispose);
     await viewModel.initSignals();
     viewModel.draftController.init('query');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
 
     chat.controller.add(
       const AgentToolCallEvent(
@@ -490,7 +490,7 @@ void main() {
     expect(resumed.messages.value[1].toolResult?.output, '查询超时');
 
     resumed.draftController.init('接着查');
-    await resumed.send();
+    await resumed.send(texts: FoxyTexts.chinese);
     expect(await requestInput.future, [
       {'role': 'user', 'content': 'query'},
       {'role': 'assistant', 'content': 'Foxy 运行诊断：$failure'},
@@ -511,7 +511,7 @@ void main() {
       addTearDown(viewModel.dispose);
       await viewModel.initSignals();
       viewModel.draftController.init('查询');
-      final send = viewModel.send();
+      final send = viewModel.send(texts: FoxyTexts.chinese);
       catalog.completeError(StateError('catalog failed'));
       await send;
 
@@ -533,7 +533,7 @@ void main() {
       await viewModel.initSignals();
 
       viewModel.draftController.init('查一下法术');
-      await viewModel.send();
+      await viewModel.send(texts: FoxyTexts.chinese);
       chat.controller.add(const AgentReasoningStartedEvent());
       chat.controller.add(const AgentReasoningDeltaEvent('先查表'));
       await pumpEventQueue();
@@ -565,7 +565,7 @@ void main() {
       addTearDown(viewModel.dispose);
       await viewModel.initSignals();
       viewModel.draftController.init('query');
-      await viewModel.send();
+      await viewModel.send(texts: FoxyTexts.chinese);
       final sessionId = viewModel.activeSessionId.value!;
 
       chat.controller.add(const AgentReasoningStartedEvent());
@@ -625,7 +625,7 @@ void main() {
     await viewModel.initSignals();
 
     viewModel.draftController.init('query');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
 
     chat.controller.add(
       const AgentToolCallEvent(
@@ -681,7 +681,7 @@ void main() {
     await viewModel.initSignals();
 
     viewModel.draftController.init('第一问');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     final firstSession = viewModel.activeSession!;
     firstChat.controller.add(const AgentReasoningDeltaEvent('第一段推理'));
     await pumpEventQueue();
@@ -690,7 +690,7 @@ void main() {
     viewModel.startNewSession();
     expect(viewModel.running.value, isFalse);
     viewModel.draftController.init('第二问');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     final secondSession = viewModel.activeSession!;
     expect(secondSession.id, isNot(firstSession.id));
 
@@ -753,11 +753,11 @@ void main() {
     await viewModel.initSignals();
 
     viewModel.draftController.init('要停止的问题');
-    final firstSend = viewModel.send();
+    final firstSend = viewModel.send(texts: FoxyTexts.chinese);
     final firstId = viewModel.activeSessionId.value!;
     viewModel.startNewSession();
     viewModel.draftController.init('继续的问题');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     final secondId = viewModel.activeSessionId.value!;
     expect(secondId, isNot(firstId));
 
@@ -809,7 +809,7 @@ void main() {
       if (interrupt == 'stop') addTearDown(viewModel.dispose);
       await viewModel.initSignals();
       viewModel.draftController.init('query');
-      await viewModel.send();
+      await viewModel.send(texts: FoxyTexts.chinese);
       await tool.started.future;
       final original = viewModel.activeSession!;
 
@@ -848,7 +848,7 @@ void main() {
       );
 
       reopened.draftController.init('retry');
-      await reopened.send();
+      await reopened.send(texts: FoxyTexts.chinese);
       const user = {'role': 'user', 'content': 'query'};
       expect(await requestInput.future, [
         user,
@@ -880,7 +880,7 @@ void main() {
       expect(await store.list(), isEmpty);
 
       viewModel.draftController.init('帮我查询掉落亚麻布的生物');
-      await viewModel.send();
+      await viewModel.send(texts: FoxyTexts.chinese);
       final id = viewModel.activeSessionId.value!;
       expect(
         id,
@@ -996,7 +996,7 @@ void main() {
     });
 
     viewModel.draftController.init('这把武器哪里掉落？');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     firstChat.controller.add(const AgentTextDeltaEvent('由任务获取。'));
     firstChat.controller.add(const AgentCompletedEvent());
     await firstChat.controller.close();
@@ -1020,7 +1020,7 @@ void main() {
 
     // Follow-up turn in the same session does not re-inject the context block.
     viewModel.draftController.init('触发特效是什么？');
-    await viewModel.send();
+    await viewModel.send(texts: FoxyTexts.chinese);
     await secondChat.controller.close();
     await pumpEventQueue();
     expect(secondChat.receivedMessages.single, '触发特效是什么？');

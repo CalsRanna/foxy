@@ -39,8 +39,6 @@ typedef AgentTitleGenerator = Future<String?> Function(
 /// lightweight metadata and content loads lazily when a session is selected.
 class AgentViewModel with FieldControllerMixin {
   static const _summaryWaitTimeout = Duration(milliseconds: 1500);
-  static String get _defaultTitle =>
-      FoxyTexts.chinese.resolve(FoxyMsg.metadataAgentViewModelNewSession);
 
   final AgentProviderStateViewModel _providerState;
 
@@ -211,7 +209,7 @@ class AgentViewModel with FieldControllerMixin {
     _activateSession(loaded);
   }
 
-  Future<void> send({FoxyTexts? texts}) async {
+  Future<void> send({required FoxyTexts texts}) async {
     if (!ready.value ||
         running.value ||
         _deleting.contains(activeSessionId.value)) {
@@ -239,9 +237,7 @@ class AgentViewModel with FieldControllerMixin {
     if (firstMessage) {
       session.title = AgentChatSession.titleFrom(text);
     }
-    final contextLabel = recordContext?.displayLabelFor(
-      texts ?? FoxyTexts.chinese,
-    );
+    final contextLabel = recordContext?.displayLabelFor(texts);
     session.messages.add(
       AgentChatMessage(
         role: AgentChatRole.user,
@@ -249,7 +245,7 @@ class AgentViewModel with FieldControllerMixin {
         contextLabel: contextLabel,
       ),
     );
-    final run = _AgentRun(session, texts ?? FoxyTexts.chinese);
+    final run = _AgentRun(session, texts);
     run.assistant = _appendAssistant(run);
     run.persistedItemCount = session.session.items.length;
     _runs.value = {..._runs.value, session.id: run};
@@ -412,7 +408,7 @@ class AgentViewModel with FieldControllerMixin {
 
   AgentChatSession _createSession() {
     final id = const Uuid().v4();
-    final session = AgentChatSession(id: id, title: _defaultTitle);
+    final session = AgentChatSession(id: id, title: '');
     _loaded[id] = session;
     _activateSession(session);
     _drafts.remove(null);

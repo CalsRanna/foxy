@@ -153,8 +153,7 @@ final class ReferenceGraph {
               continue;
             }
             final reference = branchSemantics.reference!;
-            final label =
-                FoxyTexts.chinese.resolve(branchSemantics.label).isNotEmpty
+            final label = branchSemantics.label != const FoxyMessage.literal('')
                 ? branchSemantics.label
                 : columnSemantics.label;
             final matchMode =

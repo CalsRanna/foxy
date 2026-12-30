@@ -155,7 +155,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   Widget build(BuildContext context) {
     final target = widget.target;
     final tableLabel =
-        target.tableLabel ?? _routeResolver.tableDisplayName(target.table);
+        target.tableLabel ??
+        context.t.resolve(_routeResolver.tableDisplayMessage(target.table));
     final name = target.displayName?.trim();
     final description = name != null && name.isNotEmpty
         ? '$tableLabel ${target.recordKey} · $name'

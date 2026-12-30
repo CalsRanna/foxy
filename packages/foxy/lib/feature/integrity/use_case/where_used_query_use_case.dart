@@ -410,21 +410,8 @@ final class WhereUsedQueryUseCase {
     final branch = edge.branchLabel;
     if (branch == null ||
         branch == edge.fieldLabel ||
-        FoxyTexts.chinese.resolve(branch).isEmpty ||
-        FoxyTexts.chinese
-            .resolve(branch)
-            .startsWith(
-              FoxyTexts.chinese.resolve(
-                FoxyMsg.metadataWhereUsedQueryUseCasePositive,
-              ),
-            ) ||
-        FoxyTexts.chinese
-            .resolve(branch)
-            .startsWith(
-              FoxyTexts.chinese.resolve(
-                FoxyMsg.metadataWhereUsedQueryUseCaseNegative,
-              ),
-            )) {
+        branch == const FoxyMessage.literal('') ||
+        _isSelfSignDispatch(edge)) {
       return null;
     }
     return branch;
@@ -636,6 +623,18 @@ final class WhereUsedQueryUseCase {
       return '${fallbackEntry.key}=${fallbackEntry.value}';
     }
     return '-';
+  }
+
+  static bool _isSelfSignDispatch(ReferenceEdge edge) {
+    if (edge.conditions.isEmpty) return false;
+    final source = edge.sourceColumn.toLowerCase();
+    return edge.conditions.every(
+      (condition) =>
+          condition.column.toLowerCase() == source &&
+          condition.value == 0 &&
+          (condition.operator == FilterOperator.greaterThan ||
+              condition.operator == FilterOperator.lessThan),
+    );
   }
 
   static List<String> _pickPreviewColumns(Map<String, String> actualColumns) {

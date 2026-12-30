@@ -633,6 +633,7 @@ void main() {
 
       final tool = AgentChatMessage(
         role: AgentChatRole.tool,
+        toolCallId: 'call_1',
         text: '调用 query_rows',
         toolResult: (output: '[]', isError: false),
       );
@@ -695,6 +696,7 @@ void main() {
     (tester) async {
       final call = AgentChatMessage(
         role: AgentChatRole.tool,
+        toolCallId: 'call_1',
         text: '调用 query_rows {"table":"${'creature' * 20}"}',
       );
       final viewModel = _TestAgentViewModel(ConfigUtil())..activeTool = call;
@@ -736,6 +738,7 @@ void main() {
       const arguments = '{"query":"creature"}';
       final call = AgentChatMessage(
         role: AgentChatRole.tool,
+        toolCallId: 'call_1',
         text: '调用 list_tables $arguments',
         toolResult: (output: '["creature_template"]', isError: false),
       );
@@ -801,7 +804,11 @@ void main() {
       viewModel.messages.value = [
         ...viewModel.messages.value,
         AgentChatMessage(role: AgentChatRole.assistant, text: '已确认表结构。'),
-        AgentChatMessage(role: AgentChatRole.tool, text: separateCall),
+        AgentChatMessage(
+          role: AgentChatRole.tool,
+          toolCallId: 'call_2',
+          text: separateCall,
+        ),
       ];
       await tester.pumpAndSettle();
       await tester.tap(group);
@@ -820,13 +827,18 @@ void main() {
   testWidgets(
     'Consecutive tool calls can collapse and retain expansion while new calls stream in',
     (tester) async {
-      AgentChatMessage tool(String text) =>
-          AgentChatMessage(role: AgentChatRole.tool, text: text);
+      var nextCallId = 0;
+      AgentChatMessage tool(String text, {bool isCall = true}) =>
+          AgentChatMessage(
+            role: AgentChatRole.tool,
+            toolCallId: isCall ? 'call_${++nextCallId}' : null,
+            text: text,
+          );
 
       final viewModel = _TestAgentViewModel(ConfigUtil());
       viewModel.messages.value = [
         tool('调用 inspect_schema'),
-        tool('工具失败：缺少列'),
+        tool('工具失败：缺少列', isCall: false),
         AgentChatMessage(role: AgentChatRole.assistant, text: '继续检查'),
         tool('调用 list_tables')
           ..toolResult = (output: '{"incomplete":', isError: false),
@@ -883,12 +895,14 @@ void main() {
       viewModel.messages.value = [
         AgentChatMessage(
           role: AgentChatRole.tool,
+          toolCallId: 'call_1',
           text: '调用 query_rows_1 {"id":1}',
           toolResult: (output: output, isError: false),
         ),
         for (var index = 2; index <= 70; index++)
           AgentChatMessage(
             role: AgentChatRole.tool,
+            toolCallId: 'call_$index',
             text: '调用 query_rows_$index',
           ),
         AgentChatMessage(role: AgentChatRole.assistant, text: '查询完成'),
@@ -943,6 +957,7 @@ void main() {
       );
       final call = AgentChatMessage(
         role: AgentChatRole.tool,
+        toolCallId: 'call_1',
         text: '调用 query_sql {"sql":"SELECT 1"}',
       );
       final viewModel = _TestAgentViewModel(ConfigUtil());
@@ -979,7 +994,11 @@ void main() {
         text: '第一次思考',
         durationMs: 2400,
       ),
-      AgentChatMessage(role: AgentChatRole.tool, text: '调用 list_tables {}'),
+      AgentChatMessage(
+        role: AgentChatRole.tool,
+        toolCallId: 'call_1',
+        text: '调用 list_tables {}',
+      ),
       AgentChatMessage(
         role: AgentChatRole.reasoning,
         text: '第二次思考',
@@ -1027,7 +1046,11 @@ void main() {
     viewModel.messages.value = [
       AgentChatMessage(role: AgentChatRole.user, text: '查一下'),
       AgentChatMessage(role: AgentChatRole.assistant, text: '我先查一下表结构。'),
-      AgentChatMessage(role: AgentChatRole.tool, text: '调用 list_tables {}'),
+      AgentChatMessage(
+        role: AgentChatRole.tool,
+        toolCallId: 'call_1',
+        text: '调用 list_tables {}',
+      ),
       AgentChatMessage(role: AgentChatRole.assistant, text: '共找到 42 条记录。'),
     ];
     GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
