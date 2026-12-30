@@ -425,7 +425,6 @@ abstract final class FoxyGameConditionMessages {
   static const typesConditionTypeOptionsValue7 = FoxyMessage.of(FoxyMessageId.gameConditionTypesConditionTypeOptionsValue7);
   static const typesConditionTypeOptionsValue8 = FoxyMessage.of(FoxyMessageId.gameConditionTypesConditionTypeOptionsValue8);
   static const typesConditionTypeOptionsValue9 = FoxyMessage.of(FoxyMessageId.gameConditionTypesConditionTypeOptionsValue9);
-  static const valuesAchievementCriteriaTypeOptionsValue17 = FoxyMessage.of(FoxyMessageId.gameConditionValuesAchievementCriteriaTypeOptionsValue17);
   static const valuesAchievementFactionOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameConditionValuesAchievementFactionOptionsValue0);
   static const valuesAchievementFactionOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameConditionValuesAchievementFactionOptionsValue1);
   static const valuesAnyStandUp = FoxyMessage.of(FoxyMessageId.gameConditionValuesAnyStandUp);
@@ -487,6 +486,7 @@ abstract final class FoxyGameConditionMessages {
   static const valuesConditionTypeOptionsValue14 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionTypeOptionsValue14);
   static const valuesConditionTypeOptionsValue44 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionTypeOptionsValue44);
   static const valuesConditionTypeOptionsValue46 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionTypeOptionsValue46);
+  static const valuesConditionUnitStateFlagsValue1 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionUnitStateFlagsValue1);
   static const valuesConditionUnitStateFlagsValue1024 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionUnitStateFlagsValue1024);
   static const valuesConditionUnitStateFlagsValue1048576 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionUnitStateFlagsValue1048576);
   static const valuesConditionUnitStateFlagsValue128 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionUnitStateFlagsValue128);
@@ -514,6 +514,7 @@ abstract final class FoxyGameConditionMessages {
   static const valuesConditionUnitStateFlagsValue8388608 = FoxyMessage.of(FoxyMessageId.gameConditionValuesConditionUnitStateFlagsValue8388608);
   static const valuesCreatedBy = FoxyMessage.of(FoxyMessageId.gameConditionValuesCreatedBy);
   static const valuesData = FoxyMessage.of(FoxyMessageId.gameConditionValuesData);
+  static const valuesDead = FoxyMessage.of(FoxyMessageId.gameConditionValuesDead);
   static const valuesDoNotCheck = FoxyMessage.of(FoxyMessageId.gameConditionValuesDoNotCheck);
   static const valuesDrunk = FoxyMessage.of(FoxyMessageId.gameConditionValuesDrunk);
   static const valuesEffects0 = FoxyMessage.of(FoxyMessageId.gameConditionValuesEffects0);

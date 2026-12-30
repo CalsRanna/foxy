@@ -154,7 +154,7 @@ abstract final class ItemEnums {
     9: FoxyGameItemMessages.enumsItemClassOptionsValue9,
     10: FoxyGameItemMessages.enumsCurrency,
     11: FoxyGameItemMessages.enumsQuiver,
-    12: FoxyGameItemMessages.enumsNpcFlagOptionsValue2,
+    12: FoxyGameItemMessages.enumsItemClassOptionsValue12,
     13: FoxyGameItemMessages.enumsKey,
     14: FoxyGameItemMessages.enumsPermanent,
     15: FoxyGameItemMessages.enumsMisc,

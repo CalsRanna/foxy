@@ -5,7 +5,7 @@ options:
   mapFlagOptionsValue2: "英雄5人 / 普通25人"
   mapFlagOptionsValue4: "英雄10人"
   mapFlagOptionsValue8: "英雄25人"
-  npcFlagOptionsValue2: "任务"
+  sourceTypesValue1: "任务"
   sourceTypesValue10: "掉落物品"
   sourceTypesValue3: "战场"
   sourceTypesValue4: "成就条件"

@@ -422,7 +422,6 @@ types:
   conditionTypeOptionsValue8: "任务已奖励"
   conditionTypeOptionsValue9: "任务已接取"
 values:
-  achievementCriteriaTypeOptionsValue17: "死亡"
   achievementFactionOptionsValue0: "部落"
   achievementFactionOptionsValue1: "联盟"
   anyStandUp: "任意站立状态"
@@ -487,6 +486,7 @@ values:
   conditionUnitStateFlagsValue1024: "定身"
   conditionUnitStateFlagsValue1048576: "移动"
   conditionUnitStateFlagsValue128: "逃跑"
+  conditionUnitStateFlagsValue1: "死亡"
   conditionUnitStateFlagsValue131072: "冲锋"
   conditionUnitStateFlagsValue134217728: "跟随移动"
   conditionUnitStateFlagsValue16: "漫游"
@@ -512,6 +512,7 @@ values:
   createdBy: "由其创建"
   data: "数据"
   doNotCheck: "不检查"
+  dead: "死亡"
   drunk: "醉酒"
   effects0: "效果 0"
   effects1: "效果 1"

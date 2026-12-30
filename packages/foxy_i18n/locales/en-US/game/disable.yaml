@@ -5,7 +5,7 @@ options:
   mapFlagOptionsValue2: "5-player heroic / 25-player normal"
   mapFlagOptionsValue4: "10-player heroic"
   mapFlagOptionsValue8: "25-player heroic"
-  npcFlagOptionsValue2: "Quest giver"
+  sourceTypesValue1: "Quest"
   sourceTypesValue10: "Loot item"
   sourceTypesValue3: "Battleground"
   sourceTypesValue4: "Achievement criteria"

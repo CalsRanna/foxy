@@ -135,7 +135,7 @@ abstract final class ItemConstants {
       FoxyGameItemMessages.constantsAmmoPouch, // Ammo Pouch
     ],
     // 12: Quest
-    [FoxyGameItemMessages.constantsNpcFlagOptionsValue2], // Quest
+    [FoxyGameItemMessages.constantsQuest], // Quest
     // 13: Key
     [
       FoxyGameItemMessages.constantsKey, // Key
@@ -150,7 +150,7 @@ abstract final class ItemConstants {
       FoxyGameItemMessages.constantsCompanion, // Companion
       FoxyGameItemMessages.constantsHolidays, // Holiday
       FoxyGameItemMessages.constantsOther, // Other
-      FoxyGameItemMessages.constantsUnitFlagOptionsValue134217728, // Mount
+      FoxyGameItemMessages.constantsMount, // Mount
     ],
     // 16: Glyph
     [

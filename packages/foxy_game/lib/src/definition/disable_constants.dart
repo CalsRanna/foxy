@@ -9,7 +9,7 @@ abstract final class DisableConstants {
   /// Target domain of a row in `disables.sourceType`.
   static const sourceTypes = <int, FoxyMessage>{
     0: FoxyGameDisableMessages.optionsConditionSourceTypeOptionsValue17,
-    1: FoxyGameDisableMessages.optionsNpcFlagOptionsValue2,
+    1: FoxyGameDisableMessages.optionsSourceTypesValue1,
     2: FoxyGameDisableMessages.optionsConditionTypeOptionsValue22,
     3: FoxyGameDisableMessages.optionsSourceTypesValue3,
     4: FoxyGameDisableMessages.optionsSourceTypesValue4,

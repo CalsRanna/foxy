@@ -12,7 +12,7 @@ abstract final class FoxyGameDisableMessages {
   static const optionsMapFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue2);
   static const optionsMapFlagOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue4);
   static const optionsMapFlagOptionsValue8 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue8);
-  static const optionsNpcFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsNpcFlagOptionsValue2);
+  static const optionsSourceTypesValue1 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue1);
   static const optionsSourceTypesValue10 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue10);
   static const optionsSourceTypesValue3 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue3);
   static const optionsSourceTypesValue4 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue4);

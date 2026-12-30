@@ -19,7 +19,7 @@ class ConditionValueConfig {
   static const conditionUnitStateFlags = <FlagItem>[
     FlagItem(
       0x00000001,
-      FoxyGameConditionMessages.valuesAchievementCriteriaTypeOptionsValue17,
+      FoxyGameConditionMessages.valuesConditionUnitStateFlagsValue1,
     ),
     FlagItem(
       0x00000002,
@@ -752,8 +752,7 @@ class ConditionValueConfig {
               4: FoxyGameConditionMessages.valuesLowChair,
               5: FoxyGameConditionMessages.valuesTheChair2,
               6: FoxyGameConditionMessages.valuesHighChair,
-              7: FoxyGameConditionMessages
-                  .valuesAchievementCriteriaTypeOptionsValue17,
+              7: FoxyGameConditionMessages.valuesDead,
               8: FoxyGameConditionMessages.valuesOnYourKnees,
               9: FoxyGameConditionMessages.valuesIlluminati,
             }

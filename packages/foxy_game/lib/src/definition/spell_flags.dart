@@ -199,7 +199,7 @@ abstract final class SpellFlags {
     FlagItem(0x00000040, FoxyGameSpellMessages.flagsSpellEffectOptionsValue23),
     FlagItem(
       0x00000080,
-      FoxyGameSpellMessages.flagsConditionUnitStateFlagsValue4194304,
+      FoxyGameSpellMessages.flagsSpellProcHitMaskOptionsValue128,
     ),
     FlagItem(
       0x00000100,
@@ -353,7 +353,7 @@ abstract final class SpellFlags {
     ),
     FlagItem(
       0x00000200,
-      FoxyGameSpellMessages.flagsConditionUnitStateFlagsValue131072,
+      FoxyGameSpellMessages.flagsSpellCustomAttributeOptionsValue512,
     ),
     FlagItem(0x00000400, FoxyGameSpellMessages.flagsSpellEffectOptionsValue71),
     FlagItem(

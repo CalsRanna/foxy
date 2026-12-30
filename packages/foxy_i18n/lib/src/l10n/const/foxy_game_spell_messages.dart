@@ -96,7 +96,6 @@ abstract final class FoxyGameSpellMessages {
   static const enumsConditionClassFlagsValue64 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionClassFlagsValue64);
   static const enumsConditionClassFlagsValue8 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionClassFlagsValue8);
   static const enumsConditionErrorTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionErrorTypeOptionsValue0);
-  static const enumsConditionPetTypeFlagsValue1 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionPetTypeFlagsValue1);
   static const enumsConditionRaceFlagsValue16 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionRaceFlagsValue16);
   static const enumsConditionReputationRankFlagsValue1 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionReputationRankFlagsValue1);
   static const enumsConditionReputationRankFlagsValue128 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionReputationRankFlagsValue128);
@@ -111,9 +110,6 @@ abstract final class FoxyGameSpellMessages {
   static const enumsConditionTypeOptionsValue46 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionTypeOptionsValue46);
   static const enumsConditionTypeOptionsValue7 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionTypeOptionsValue7);
   static const enumsConditionUnitStateFlagsValue1024 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue1024);
-  static const enumsConditionUnitStateFlagsValue131072 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue131072);
-  static const enumsConditionUnitStateFlagsValue262144 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue262144);
-  static const enumsConditionUnitStateFlagsValue4194304 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue4194304);
   static const enumsConditionUnitStateFlagsValue8 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue8);
   static const enumsConsumable = FoxyMessage.of(FoxyMessageId.gameSpellEnumsConsumable);
   static const enumsCreatureFamilyOptionsValue40 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsCreatureFamilyOptionsValue40);
@@ -575,12 +571,14 @@ abstract final class FoxyGameSpellMessages {
   static const enumsSpellEffectOptionsValue19 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue19);
   static const enumsSpellEffectOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue2);
   static const enumsSpellEffectOptionsValue20 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue20);
+  static const enumsSpellEffectOptionsValue21 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue21);
   static const enumsSpellEffectOptionsValue22 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue22);
   static const enumsSpellEffectOptionsValue23 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue23);
   static const enumsSpellEffectOptionsValue24 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue24);
   static const enumsSpellEffectOptionsValue26 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue26);
   static const enumsSpellEffectOptionsValue27 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue27);
   static const enumsSpellEffectOptionsValue28 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue28);
+  static const enumsSpellEffectOptionsValue29 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue29);
   static const enumsSpellEffectOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue3);
   static const enumsSpellEffectOptionsValue30 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue30);
   static const enumsSpellEffectOptionsValue31 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue31);
@@ -607,6 +605,7 @@ abstract final class FoxyGameSpellMessages {
   static const enumsSpellEffectOptionsValue53 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue53);
   static const enumsSpellEffectOptionsValue54 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue54);
   static const enumsSpellEffectOptionsValue55 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue55);
+  static const enumsSpellEffectOptionsValue56 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue56);
   static const enumsSpellEffectOptionsValue57 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue57);
   static const enumsSpellEffectOptionsValue58 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue58);
   static const enumsSpellEffectOptionsValue59 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue59);
@@ -648,6 +647,7 @@ abstract final class FoxyGameSpellMessages {
   static const enumsSpellEffectOptionsValue93 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue93);
   static const enumsSpellEffectOptionsValue94 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue94);
   static const enumsSpellEffectOptionsValue95 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue95);
+  static const enumsSpellEffectOptionsValue96 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue96);
   static const enumsSpellEffectOptionsValue97 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue97);
   static const enumsSpellEffectOptionsValue98 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue98);
   static const enumsSpellEffectOptionsValue99 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue99);
@@ -766,8 +766,14 @@ abstract final class FoxyGameSpellMessages {
   static const enumsSpellItemClassOptionsValue14 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellItemClassOptionsValue14);
   static const enumsSpellLinkedTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellLinkedTypeOptionsValue0);
   static const enumsSpellLinkedTypeOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellLinkedTypeOptionsValue1);
+  static const enumsSpellMechanicOptionsValue12 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue12);
   static const enumsSpellMechanicOptionsValue13 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue13);
+  static const enumsSpellMechanicOptionsValue21 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue21);
+  static const enumsSpellMechanicOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue3);
   static const enumsSpellMechanicOptionsValue32 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue32);
+  static const enumsSpellMechanicOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue5);
+  static const enumsSpellMechanicOptionsValue7 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue7);
+  static const enumsSpellMechanicOptionsValue9 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue9);
   static const enumsSpellModOpOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellModOpOptionsValue0);
   static const enumsSpellModOpOptionsValue10 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellModOpOptionsValue10);
   static const enumsSpellModOpOptionsValue11 = FoxyMessage.of(FoxyMessageId.gameSpellEnumsSpellModOpOptionsValue11);
@@ -845,9 +851,7 @@ abstract final class FoxyGameSpellMessages {
   static const flagsConditionTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsConditionTypeOptionsValue2);
   static const flagsConditionTypeOptionsValue46 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsConditionTypeOptionsValue46);
   static const flagsConditionUnitStateFlagsValue1048576 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue1048576);
-  static const flagsConditionUnitStateFlagsValue131072 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue131072);
   static const flagsConditionUnitStateFlagsValue2 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue2);
-  static const flagsConditionUnitStateFlagsValue4194304 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue4194304);
   static const flagsCreatureFamilyOptionsValue40 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsCreatureFamilyOptionsValue40);
   static const flagsCreatureTypeFlagOptionsValue268435456 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsCreatureTypeFlagOptionsValue268435456);
   static const flagsCreatureTypeOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsCreatureTypeOptionsValue1);
@@ -1265,6 +1269,7 @@ abstract final class FoxyGameSpellMessages {
   static const flagsSpellCustomAttributeOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue4);
   static const flagsSpellCustomAttributeOptionsValue4096 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue4096);
   static const flagsSpellCustomAttributeOptionsValue4194304 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue4194304);
+  static const flagsSpellCustomAttributeOptionsValue512 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue512);
   static const flagsSpellCustomAttributeOptionsValue524288 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue524288);
   static const flagsSpellCustomAttributeOptionsValue536870912 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue536870912);
   static const flagsSpellCustomAttributeOptionsValue64 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue64);
@@ -1327,6 +1332,7 @@ abstract final class FoxyGameSpellMessages {
   static const flagsSpellProcFlagsOptionsValue8388608 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcFlagsOptionsValue8388608);
   static const flagsSpellProcHitMaskOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue1);
   static const flagsSpellProcHitMaskOptionsValue1024 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue1024);
+  static const flagsSpellProcHitMaskOptionsValue128 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue128);
   static const flagsSpellProcHitMaskOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue2);
   static const flagsSpellProcHitMaskOptionsValue2048 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue2048);
   static const flagsSpellProcHitMaskOptionsValue256 = FoxyMessage.of(FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue256);

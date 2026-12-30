@@ -11,5 +11,5 @@ abstract final class FoxyGameDungeonAccessMessages {
   static const optionsAchievementFactionOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsAchievementFactionOptionsValue1);
   static const optionsConditionTypeOptionsValue17 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsConditionTypeOptionsValue17);
   static const optionsConditionTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsConditionTypeOptionsValue2);
-  static const optionsNpcFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsNpcFlagOptionsValue2);
+  static const optionsRequirementTypesValue1 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsRequirementTypesValue1);
 }

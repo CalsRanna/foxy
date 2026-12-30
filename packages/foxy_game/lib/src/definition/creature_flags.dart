@@ -411,7 +411,7 @@ abstract final class CreatureFlags {
     ), // MECHANIC_DISORIENTED = 2
     FlagItem(
       0x0000000008,
-      FoxyGameCreatureMessages.flagsUnitFlagOptionsValue2097152,
+      FoxyGameCreatureMessages.flagsMechanicImmuneMaskOptionsValue8,
     ), // MECHANIC_DISARM = 3
     FlagItem(
       0x0000000010,
@@ -419,7 +419,7 @@ abstract final class CreatureFlags {
     ), // MECHANIC_DISTRACT = 4
     FlagItem(
       0x0000000020,
-      FoxyGameCreatureMessages.flagsUnitFlagOptionsValue8388608,
+      FoxyGameCreatureMessages.flagsMechanicImmuneMaskOptionsValue32,
     ), // MECHANIC_FEAR = 5
     FlagItem(
       0x0000000040,
@@ -427,7 +427,7 @@ abstract final class CreatureFlags {
     ), // MECHANIC_GRIP = 6
     FlagItem(
       0x0000000080,
-      FoxyGameCreatureMessages.flagsConditionUnitStateFlagsValue1024,
+      FoxyGameCreatureMessages.flagsMechanicImmuneMaskOptionsValue128,
     ), // MECHANIC_ROOT = 7
     FlagItem(
       0x0000000100,
@@ -435,7 +435,7 @@ abstract final class CreatureFlags {
     ), // MECHANIC_SLOW_ATTACK = 8
     FlagItem(
       0x0000000200,
-      FoxyGameCreatureMessages.flagsUnitFlagOptionsValue8192,
+      FoxyGameCreatureMessages.flagsMechanicImmuneMaskOptionsValue512,
     ), // MECHANIC_SILENCE = 9
     FlagItem(
       0x0000000400,
@@ -447,7 +447,7 @@ abstract final class CreatureFlags {
     ), // MECHANIC_SNARE = 11
     FlagItem(
       0x0000001000,
-      FoxyGameCreatureMessages.flagsConditionUnitStateFlagsValue8,
+      FoxyGameCreatureMessages.flagsMechanicImmuneMaskOptionsValue4096,
     ), // MECHANIC_STUN = 12
     FlagItem(
       0x0000002000,
@@ -483,7 +483,7 @@ abstract final class CreatureFlags {
     ), // MECHANIC_SHACKLE = 20
     FlagItem(
       0x0000200000,
-      FoxyGameCreatureMessages.flagsUnitFlagOptionsValue134217728,
+      FoxyGameCreatureMessages.flagsMechanicImmuneMaskOptionsValue2097152,
     ), // MECHANIC_MOUNT = 21
     FlagItem(
       0x0000400000,
@@ -736,7 +736,7 @@ abstract final class CreatureFlags {
     ), // Special Info
     FlagItem(
       0x00000020,
-      FoxyGameCreatureMessages.flagsAchievementCriteriaTypeOptionsValue17,
+      FoxyGameCreatureMessages.flagsDynamicFlagOptionsValue32,
     ), // Dead
     FlagItem(
       0x00000040,

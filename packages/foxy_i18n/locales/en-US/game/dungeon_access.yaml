@@ -4,4 +4,4 @@ options:
   achievementFactionOptionsValue1: "Alliance"
   conditionTypeOptionsValue17: "Achievement"
   conditionTypeOptionsValue2: "Item"
-  npcFlagOptionsValue2: "Quest giver"
+  requirementTypesValue1: "Quest"

@@ -4,4 +4,4 @@ options:
   achievementFactionOptionsValue1: "联盟"
   conditionTypeOptionsValue17: "成就"
   conditionTypeOptionsValue2: "物品"
-  npcFlagOptionsValue2: "任务"
+  requirementTypesValue1: "任务"

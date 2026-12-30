@@ -88,7 +88,7 @@ abstract final class FoxyGameItemMessages {
   static const constantsMetalsAndOres = FoxyMessage.of(FoxyMessageId.gameItemConstantsMetalsAndOres);
   static const constantsMiningBag = FoxyMessage.of(FoxyMessageId.gameItemConstantsMiningBag);
   static const constantsMisc = FoxyMessage.of(FoxyMessageId.gameItemConstantsMisc);
-  static const constantsNpcFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameItemConstantsNpcFlagOptionsValue2);
+  static const constantsMount = FoxyMessage.of(FoxyMessageId.gameItemConstantsMount);
   static const constantsObsolete = FoxyMessage.of(FoxyMessageId.gameItemConstantsObsolete);
   static const constantsOrange = FoxyMessage.of(FoxyMessageId.gameItemConstantsOrange);
   static const constantsOther = FoxyMessage.of(FoxyMessageId.gameItemConstantsOther);
@@ -99,6 +99,7 @@ abstract final class FoxyGameItemMessages {
   static const constantsPotion = FoxyMessage.of(FoxyMessageId.gameItemConstantsPotion);
   static const constantsPrismatic = FoxyMessage.of(FoxyMessageId.gameItemConstantsPrismatic);
   static const constantsPurple = FoxyMessage.of(FoxyMessageId.gameItemConstantsPurple);
+  static const constantsQuest = FoxyMessage.of(FoxyMessageId.gameItemConstantsQuest);
   static const constantsQuiver = FoxyMessage.of(FoxyMessageId.gameItemConstantsQuiver);
   static const constantsQuiverObsolete = FoxyMessage.of(FoxyMessageId.gameItemConstantsQuiverObsolete);
   static const constantsReagent = FoxyMessage.of(FoxyMessageId.gameItemConstantsReagent);
@@ -115,7 +116,6 @@ abstract final class FoxyGameItemMessages {
   static const constantsThrown = FoxyMessage.of(FoxyMessageId.gameItemConstantsThrown);
   static const constantsThrown2 = FoxyMessage.of(FoxyMessageId.gameItemConstantsThrown2);
   static const constantsTradeGoods = FoxyMessage.of(FoxyMessageId.gameItemConstantsTradeGoods);
-  static const constantsUnitFlagOptionsValue134217728 = FoxyMessage.of(FoxyMessageId.gameItemConstantsUnitFlagOptionsValue134217728);
   static const constantsWand = FoxyMessage.of(FoxyMessageId.gameItemConstantsWand);
   static const constantsWand2 = FoxyMessage.of(FoxyMessageId.gameItemConstantsWand2);
   static const constantsWeaponEnchant = FoxyMessage.of(FoxyMessageId.gameItemConstantsWeaponEnchant);
@@ -144,6 +144,7 @@ abstract final class FoxyGameItemMessages {
   static const enumsItemBondingOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemBondingOptionsValue4);
   static const enumsItemBondingOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemBondingOptionsValue5);
   static const enumsItemClassOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue1);
+  static const enumsItemClassOptionsValue12 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue12);
   static const enumsItemClassOptionsValue16 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue16);
   static const enumsItemClassOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue2);
   static const enumsItemClassOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue3);
@@ -249,7 +250,6 @@ abstract final class FoxyGameItemMessages {
   static const enumsLeather = FoxyMessage.of(FoxyMessageId.gameItemEnumsLeather);
   static const enumsMail = FoxyMessage.of(FoxyMessageId.gameItemEnumsMail);
   static const enumsMisc = FoxyMessage.of(FoxyMessageId.gameItemEnumsMisc);
-  static const enumsNpcFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameItemEnumsNpcFlagOptionsValue2);
   static const enumsOrdinarySpellTriggersValue0 = FoxyMessage.of(FoxyMessageId.gameItemEnumsOrdinarySpellTriggersValue0);
   static const enumsOrdinarySpellTriggersValue1 = FoxyMessage.of(FoxyMessageId.gameItemEnumsOrdinarySpellTriggersValue1);
   static const enumsOrdinarySpellTriggersValue2 = FoxyMessage.of(FoxyMessageId.gameItemEnumsOrdinarySpellTriggersValue2);

@@ -49,6 +49,69 @@ void main() {
     },
   );
 
+  test('disambiguated game enums use context-accurate English terms', () {
+    final t = FoxyTexts.english;
+    String flagLabel(List<FlagItem> flags, int value) =>
+        t.resolve(flags.firstWhere((item) => item.value == value).label);
+
+    // Quest vs NPC Quest giver
+    expect(t.resolve(DisableConstants.sourceTypes[1]!), 'Quest');
+    expect(t.resolve(DungeonAccessConstants.requirementTypes[1]!), 'Quest');
+    expect(t.resolve(ItemEnums.itemClassOptions[12]!), 'Quest');
+    expect(t.resolve(ItemConstants.itemSubclasses[12][0]), 'Quest');
+    expect(flagLabel(CreatureFlags.npcFlagOptions, 0x00000002), 'Quest giver');
+
+    // Dead state vs achievement Deaths counter
+    expect(
+      flagLabel(ConditionValueConfig.conditionUnitStateFlags, 0x00000001),
+      'Dead',
+    );
+    final standStateOptions =
+        (ConditionValueConfig.forType(42, value1: 0).value2
+                as IntegerEnumFieldSpec<ConditionValueReference>)
+            .options;
+    expect(t.resolve(standStateOptions[7]!), 'Dead');
+    expect(flagLabel(CreatureFlags.dynamicFlagOptions, 0x00000020), 'Dead');
+
+    // Mount item/mechanic vs Mounted status/aura
+    expect(t.resolve(ItemConstants.itemSubclasses[15][5]), 'Mount');
+    expect(flagLabel(CreatureFlags.unitFlagOptions, 0x08000000), 'Mounted');
+    expect(t.resolve(SpellEnums.spellAuraTypeOptions[78]!), 'Mounted');
+
+    // Action/effect verbs vs progressive unit states
+    expect(t.resolve(SpellEnums.spellEffectOptions[21]!), 'Evade');
+    expect(t.resolve(SpellEnums.spellEffectOptions[29]!), 'Jump');
+    expect(t.resolve(SpellEnums.spellEffectOptions[56]!), 'Summon pet');
+    expect(t.resolve(SpellEnums.spellEffectOptions[96]!), 'Charge');
+    expect(flagLabel(SpellFlags.spellProcHitMaskOptions, 0x00000080), 'Evade');
+    expect(
+      flagLabel(SpellFlags.spellCustomAttributeOptions, 0x00000200),
+      'Charge',
+    );
+
+    // Mechanic nouns vs past-participle unit flags
+    for (final (bit, expected) in [
+      (0x0000000008, 'Disarm'),
+      (0x0000000020, 'Fear'),
+      (0x0000000080, 'Root'),
+      (0x0000000200, 'Silence'),
+      (0x0000001000, 'Stun'),
+      (0x0000200000, 'Mount'),
+    ]) {
+      expect(flagLabel(CreatureFlags.mechanicImmuneMaskOptions, bit), expected);
+    }
+    for (final (id, expected) in [
+      (3, 'Disarm'),
+      (5, 'Fear'),
+      (7, 'Root'),
+      (9, 'Silence'),
+      (12, 'Stun'),
+      (21, 'Mount'),
+    ]) {
+      expect(t.resolve(SpellEnums.spellMechanicOptions[id]!), expected);
+    }
+  });
+
   test(
     'English dynamic field labels resolve without falling back to Chinese',
     () {

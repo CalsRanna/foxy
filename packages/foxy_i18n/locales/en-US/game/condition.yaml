@@ -422,7 +422,6 @@ types:
   conditionTypeOptionsValue8: "Quest rewarded"
   conditionTypeOptionsValue9: "Quest accepted"
 values:
-  achievementCriteriaTypeOptionsValue17: "Deaths"
   achievementFactionOptionsValue0: "Horde"
   achievementFactionOptionsValue1: "Alliance"
   anyStandUp: "Any standing"
@@ -487,6 +486,7 @@ values:
   conditionUnitStateFlagsValue1024: "Rooted"
   conditionUnitStateFlagsValue1048576: "Moving"
   conditionUnitStateFlagsValue128: "Fleeing"
+  conditionUnitStateFlagsValue1: "Dead"
   conditionUnitStateFlagsValue131072: "Charging"
   conditionUnitStateFlagsValue134217728: "Moving to follow"
   conditionUnitStateFlagsValue16: "Roaming"
@@ -512,6 +512,7 @@ values:
   createdBy: "Created by"
   data: "Data"
   doNotCheck: "Ignore"
+  dead: "Dead"
   drunk: "Drunk"
   effects0: "Effect 0"
   effects1: "Effect 1"
