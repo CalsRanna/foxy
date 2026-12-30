@@ -88,7 +88,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
               ),
             ),
             FoxyFormItem(
-              label: 'ID',
+              label: context.t.modules.creatureText.fields.id,
               child: FoxyNumberInput<int>(
                 controller: viewModel.idController,
                 placeholder: 'ID',

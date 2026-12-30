@@ -14,6 +14,7 @@ fields:
   templateEntry: "@common.fields.entry"
   lootItemId: "物品 ID"
   "unk1": "未知字段"
+  aiName: "AI 名称"
   castBarCaption: "读条显示文本"
   chance: "掉落几率(%)"
   comment: "备注"

@@ -8,6 +8,7 @@ columns:
 fields:
   animProgress: "动画进度"
   areaId: "子区域"
+  guid: "实例编号"
   id: "游戏对象模板"
   invisibilityType: "隐形类型"
   invisibilityValue: "隐形值"

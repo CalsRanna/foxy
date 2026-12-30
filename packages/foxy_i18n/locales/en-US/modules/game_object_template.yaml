@@ -13,6 +13,7 @@ disabledTabTooltips: "Set the loot template (Data1) under Basic info first."
 fields:
   lootItemId: "Item ID"
   "unk1": "Unknown"
+  aiName: "AI name"
   castBarCaption: "Cast bar text"
   chance: "Chance (%)"
   comment: "Comment"

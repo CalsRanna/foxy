@@ -8,6 +8,7 @@ columns:
 fields:
   animProgress: "Animation"
   areaId: "Area"
+  guid: "Spawn GUID"
   id: "Object ID"
   invisibilityType: "Invis. type"
   invisibilityValue: "Invis. value"

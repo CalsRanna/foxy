@@ -181,6 +181,8 @@ extension type AssistantAgentProviderDialogTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type AssistantAgentProviderDialogFieldsTerms<R>._(_Emit<R> _emit) {
+  R get apiKey => _emit(FoxyMessageId.assistantAgentProviderDialogFieldsApiKey);
+  R get baseUrl => _emit(FoxyMessageId.assistantAgentProviderDialogFieldsBaseUrl);
   R get modelName => _emit(FoxyMessageId.assistantAgentProviderDialogFieldsModelName);
   R get reasoningSummary => _emit(FoxyMessageId.assistantAgentProviderDialogFieldsReasoningSummary);
 }
@@ -765,6 +767,7 @@ extension type ModulesConditionFieldsTerms<R>._(_Emit<R> _emit) {
   R get optionId => _emit(FoxyMessageId.modulesConditionFieldsOptionId);
   R get questId => _emit(FoxyMessageId.modulesConditionFieldsQuestId);
   R get scriptName => _emit(FoxyMessageId.modulesConditionFieldsScriptName);
+  R get smartAiGuid => _emit(FoxyMessageId.modulesConditionFieldsSmartAiGuid);
   R get sourceEntry => _emit(FoxyMessageId.modulesConditionFieldsSourceEntry);
   R get sourceGroup => _emit(FoxyMessageId.modulesConditionFieldsSourceGroup);
   R get sourceId => _emit(FoxyMessageId.modulesConditionFieldsSourceId);
@@ -830,6 +833,7 @@ extension type ModulesCreatureFieldsTerms<R>._(_Emit<R> _emit) {
   R get flight => _emit(FoxyMessageId.modulesCreatureFieldsFlight);
   R get ground => _emit(FoxyMessageId.modulesCreatureFieldsGround);
   R get groupAI => _emit(FoxyMessageId.modulesCreatureFieldsGroupAI);
+  R get guid => _emit(FoxyMessageId.modulesCreatureFieldsGuid);
   R get id => _emit(FoxyMessageId.modulesCreatureFieldsId);
   R get interactionPauseTimer => _emit(FoxyMessageId.modulesCreatureFieldsInteractionPauseTimer);
   R get leaderGuid => _emit(FoxyMessageId.modulesCreatureFieldsLeaderGuid);
@@ -1095,6 +1099,7 @@ extension type ModulesCreatureTextFieldsTerms<R>._(_Emit<R> _emit) {
   R get duration => _emit(FoxyMessageId.modulesCreatureTextFieldsDuration);
   R get emote => _emit(FoxyMessageId.modulesCreatureTextFieldsEmote);
   R get groupId => _emit(FoxyMessageId.modulesCreatureTextFieldsGroupId);
+  R get id => _emit(FoxyMessageId.modulesCreatureTextFieldsId);
   R get language => _emit(FoxyMessageId.modulesCreatureTextFieldsLanguage);
   R get probability => _emit(FoxyMessageId.modulesCreatureTextFieldsProbability);
   R get sound => _emit(FoxyMessageId.modulesCreatureTextFieldsSound);
@@ -1509,6 +1514,7 @@ extension type ModulesGameObjectColumnsTerms<R>._(_Emit<R> _emit) {
 extension type ModulesGameObjectFieldsTerms<R>._(_Emit<R> _emit) {
   R get animProgress => _emit(FoxyMessageId.modulesGameObjectFieldsAnimProgress);
   R get areaId => _emit(FoxyMessageId.modulesGameObjectFieldsAreaId);
+  R get guid => _emit(FoxyMessageId.modulesGameObjectFieldsGuid);
   R get id => _emit(FoxyMessageId.modulesGameObjectFieldsId);
   R get invisibilityType => _emit(FoxyMessageId.modulesGameObjectFieldsInvisibilityType);
   R get invisibilityValue => _emit(FoxyMessageId.modulesGameObjectFieldsInvisibilityValue);
@@ -1567,6 +1573,7 @@ extension type ModulesGameObjectTemplateColumnsTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ModulesGameObjectTemplateFieldsTerms<R>._(_Emit<R> _emit) {
+  R get aiName => _emit(FoxyMessageId.modulesGameObjectTemplateFieldsAiName);
   R get castBarCaption => _emit(FoxyMessageId.modulesGameObjectTemplateFieldsCastBarCaption);
   R get chance => _emit(FoxyMessageId.modulesGameObjectTemplateFieldsChance);
   R get comment => _emit(FoxyMessageId.modulesGameObjectTemplateFieldsComment);
@@ -2582,6 +2589,8 @@ extension type ModulesQuestTemplateFieldsTerms<R>._(_Emit<R> _emit) {
   R get objectiveText4 => _emit(FoxyMessageId.modulesQuestTemplateFieldsObjectiveText4);
   R get pOIContinent => _emit(FoxyMessageId.modulesQuestTemplateFieldsPOIContinent);
   R get pOIPriority => _emit(FoxyMessageId.modulesQuestTemplateFieldsPOIPriority);
+  R get pOIX => _emit(FoxyMessageId.modulesQuestTemplateFieldsPOIX);
+  R get pOIY => _emit(FoxyMessageId.modulesQuestTemplateFieldsPOIY);
   R get prevQuestID => _emit(FoxyMessageId.modulesQuestTemplateFieldsPrevQuestID);
   R get providedItemCount => _emit(FoxyMessageId.modulesQuestTemplateFieldsProvidedItemCount);
   R get quest => _emit(FoxyMessageId.modulesQuestTemplateFieldsQuest);
@@ -2916,6 +2925,7 @@ extension type ModulesSmartScriptFieldsTerms<R>._(_Emit<R> _emit) {
   R get eventFlags => _emit(FoxyMessageId.modulesSmartScriptFieldsEventFlags);
   R get eventPhaseMask => _emit(FoxyMessageId.modulesSmartScriptFieldsEventPhaseMask);
   R get eventType => _emit(FoxyMessageId.modulesSmartScriptFieldsEventType);
+  R get id => _emit(FoxyMessageId.modulesSmartScriptFieldsId);
   R get linkEventId => _emit(FoxyMessageId.modulesSmartScriptFieldsLinkEventId);
   R get orientation => _emit(FoxyMessageId.modulesSmartScriptFieldsOrientation);
   R get sourceType => _emit(FoxyMessageId.modulesSmartScriptFieldsSourceType);

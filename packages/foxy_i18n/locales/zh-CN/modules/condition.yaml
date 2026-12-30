@@ -31,6 +31,7 @@ fields:
   optionId: "选项 ID"
   questId: "任务 ID"
   scriptName: "脚本名称"
+  smartAiGuid: "SmartAI/GUID"
   sourceEntry: "来源条目"
   sourceGroup: "对象类型"
   sourceId: "SmartAI 类型"

@@ -14,6 +14,7 @@ fields:
   eventFlags: "事件标志"
   eventPhaseMask: "阶段掩码"
   eventType: "事件类型"
+  id: "@common.fields.entry"
   linkEventId: "链接事件 ID"
   orientation: "朝向"
   sourceType: "源类型"

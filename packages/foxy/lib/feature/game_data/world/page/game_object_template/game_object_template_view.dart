@@ -234,7 +234,12 @@ class GameObjectTemplateView extends StatelessWidget {
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: 'AI',
+                          label: context
+                              .t
+                              .modules
+                              .gameObjectTemplate
+                              .fields
+                              .aiName,
                           child: FoxyStringInput(
                             controller: viewModel.aiNameController,
                             placeholder: 'AIName',

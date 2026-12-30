@@ -53,5 +53,7 @@ agentProviderDialog:
   reasoningSummary: "请求推理摘要（仅支持的模型）"
   responsesApiHint: "支持任意兼容 Responses 协议的服务商，请求发往 {baseUrl}/responses。"
   fields:
+    apiKey: "API Key"
+    baseUrl: "Base URL"
     modelName: "模型名称"
     reasoningSummary: "推理摘要"

@@ -12,6 +12,7 @@ fields:
   duration: "持续时间(ms)"
   emote: "表情"
   groupId: "组 ID"
+  id: "@common.fields.entry"
   language: "语言"
   probability: "几率(%)"
   sound: "音效"

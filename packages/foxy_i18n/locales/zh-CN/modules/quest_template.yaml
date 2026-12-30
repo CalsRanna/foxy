@@ -45,6 +45,8 @@ fields:
   "objectiveText4": "目标文本 4"
   pOIContinent: "POI大陆"
   pOIPriority: "POI优先级"
+  pOIX: "POI X"
+  pOIY: "POI Y"
   prevQuestID: "前置任务"
   providedItemCount: "提供物品数量"
   quest: "任务编号"

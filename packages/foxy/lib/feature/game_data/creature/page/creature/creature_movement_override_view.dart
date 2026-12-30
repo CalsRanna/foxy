@@ -57,7 +57,7 @@ class _CreatureMovementOverrideViewState
                     FoxyFormRow.detail(
                       children: [
                         FoxyFormItem(
-                          label: 'GUID',
+                          label: context.t.modules.creature.fields.guid,
                           child: FoxyNumberInput<int>(
                             controller: viewModel.spawnIdController,
                             placeholder: 'SpawnId',
