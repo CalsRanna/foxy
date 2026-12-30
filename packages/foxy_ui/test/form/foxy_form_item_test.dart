@@ -1,30 +1,118 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
-  for (final (description, label, valid) in [
-    ('ignore whitespace between six Chinese characters', '一二三 四五六', true),
-    ('reject seven Chinese characters', '一二三四五六七', false),
-    ('allow twelve ASCII characters', '123456789012', true),
-    ('reject thirteen ASCII characters', '1234567890123', false),
-    ('allow full-width punctuation at the limit', '贴图（上臂）', true),
-    ('count full-width punctuation as two units', '贴图 0（上臂）', false),
-  ]) {
-    testWidgets('Form labels $description', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: FoxyFormItem(label: label, child: const SizedBox()),
+  testWidgets('Long inline labels clamp to two lines with an ellipsis', (
+    tester,
+  ) async {
+    const label = '很长的表单字段标签用于验证两行截断行为';
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 400,
+              child: FoxyFormItem(
+                label: label,
+                child: const SizedBox(height: 36),
+              ),
+            ),
           ),
         ),
-      );
+      ),
+    );
 
-      expect(tester.takeException(), valid ? isNull : isA<AssertionError>());
-    });
-  }
+    expect(tester.takeException(), isNull);
+    final text = tester.widget<Text>(find.text(label));
+    expect(text.maxLines, 2);
+    expect(text.overflow, TextOverflow.ellipsis);
+    final paragraph = tester.renderObject<RenderParagraph>(find.text(label));
+    expect(paragraph.didExceedMaxLines, isTrue);
+    expect(tester.getSize(find.text(label)).width, 80);
+    expect(find.byType(Tooltip), findsNothing);
+    expect(find.byType(ShadTooltip), findsNothing);
+  });
+
+  testWidgets('Long stacked labels clamp to two lines with an ellipsis', (
+    tester,
+  ) async {
+    const label = '很长的表单字段标签用于验证窄布局下的两行截断以及溢出省略行为';
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 150,
+              child: FoxyFormItem(
+                label: label,
+                child: const SizedBox(height: 36),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    final text = tester.widget<Text>(find.text(label));
+    expect(text.maxLines, 2);
+    expect(text.overflow, TextOverflow.ellipsis);
+    final paragraph = tester.renderObject<RenderParagraph>(find.text(label));
+    expect(paragraph.didExceedMaxLines, isTrue);
+    expect(find.byType(Tooltip), findsNothing);
+    expect(find.byType(ShadTooltip), findsNothing);
+  });
+
+  testWidgets('Long annotated labels clamp to two lines and keep help', (
+    tester,
+  ) async {
+    const label = '很长的带说明的表单字段标签用于验证两行截断行为';
+    const help = FoxyFormFieldHelp(
+      title: '说明标题',
+      column: 'Long_column',
+      summary: '说明正文',
+      details: [],
+    );
+
+    await tester.pumpWidget(
+      ShadApp(
+        theme: FoxyTheme.light(),
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 400,
+              child: FoxyFormHelpScope(
+                resolve: (_, fieldKey) =>
+                    fieldKey == 'Long_column' ? help : null,
+                child: const FoxyFormItem(
+                  label: label,
+                  fieldKey: 'Long_column',
+                  child: SizedBox(height: 36),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    final text = tester.widget<Text>(find.text(label));
+    expect(text.maxLines, 2);
+    expect(text.overflow, TextOverflow.ellipsis);
+    final paragraph = tester.renderObject<RenderParagraph>(find.text(label));
+    expect(paragraph.didExceedMaxLines, isTrue);
+    expect(find.byType(Tooltip), findsNothing);
+    expect(find.byType(ShadTooltip), findsNothing);
+
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+    expect(find.text('说明正文'), findsOneWidget);
+  });
 
   testWidgets('Fields without semantics render no help popover', (
     tester,

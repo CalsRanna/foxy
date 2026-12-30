@@ -307,11 +307,6 @@ base class FoxyMessage {
   const FoxyMessage.literal(String this.literal) : id = null, args = const [];
 }
 
-final class FoxyFieldLabel extends FoxyMessage {
-  const FoxyFieldLabel.of(super.id, [super.args]) : super.of();
-  const FoxyFieldLabel.literal(super.literal) : super.literal();
-}
-
 abstract final class FoxyMsg {
   static const sampleType = FoxyMessage.of(FoxyTextId.sampleType);
 }

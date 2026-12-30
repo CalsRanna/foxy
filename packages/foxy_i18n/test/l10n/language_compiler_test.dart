@@ -6,7 +6,6 @@ import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
 import 'package:test/test.dart';
 
 import '../../tool/generate_i18n.dart' as generator;
-import '../../tool/src/foxy_catalog_rules.dart';
 import '../../tool/src/language_compiler.dart';
 import '../../tool/src/language_schema.dart';
 
@@ -31,7 +30,6 @@ void main() {
         final term = schema.terms[id.index];
         expect(term.path, id.path);
         expect(term.pluralSlot, id.pluralSlot);
-        expect(FoxyCatalogRules.isFieldLabel(term.path), id.isField);
       }
       final compiler = LanguageCompiler(schema);
       final zh = compiler.compile('zh-CN', base.source);

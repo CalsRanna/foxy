@@ -10,7 +10,9 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// Switches to a compact stacked layout when horizontal space is tight so
 /// inputs never crush in narrow windows.
 ///
-/// Layout only: creates no inputs and holds no Controller. When [help] is
+/// Layout only: creates no inputs and holds no Controller. Labels are shown in
+/// a fixed 80px column inline or the available width stacked, wrap to at most
+/// two lines and truncate with an ellipsis without a tooltip. When [help] is
 /// provided (directly or through an enclosing [FoxyFormHelpScope]), the label
 /// renders a subtle dotted underline and opens a semantic help popover on
 /// hover or click.
@@ -18,7 +20,7 @@ class FoxyFormItem extends StatelessWidget {
   /// Minimum cell width for a label and input to fit side by side.
   static const minInlineWidth = 210.0;
 
-  static const _maxLabelWidth = 12;
+  static const _labelMaxLines = 2;
 
   final String? label;
   final String? fieldKey;
@@ -35,11 +37,6 @@ class FoxyFormItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    assert(
-      _labelWidth(label) <= _maxLabelWidth,
-      'FoxyFormItem label must not exceed the width of 6 Chinese characters: '
-      '$label',
-    );
     final hasLabel = label != null && label!.isNotEmpty;
     if (!hasLabel) return child;
 
@@ -55,7 +52,12 @@ class FoxyFormItem extends StatelessWidget {
       builder: (context, constraints) {
         if (constraints.maxWidth < minInlineWidth) {
           final labelWidget = effectiveHelp == null
-              ? Text(label!, style: labelStyle)
+              ? Text(
+                  label!,
+                  style: labelStyle,
+                  maxLines: _labelMaxLines,
+                  overflow: TextOverflow.ellipsis,
+                )
               : _FoxyFieldHelpLabel(
                   label: label!,
                   style: labelStyle,
@@ -70,7 +72,13 @@ class FoxyFormItem extends StatelessWidget {
           );
         }
         final labelWidget = effectiveHelp == null
-            ? Text(label!, textAlign: TextAlign.end, style: labelStyle)
+            ? Text(
+                label!,
+                textAlign: TextAlign.end,
+                style: labelStyle,
+                maxLines: _labelMaxLines,
+                overflow: TextOverflow.ellipsis,
+              )
             : _FoxyFieldHelpLabel(
                 label: label!,
                 style: labelStyle,
@@ -86,27 +94,6 @@ class FoxyFormItem extends StatelessWidget {
         );
       },
     );
-  }
-
-  static bool _isWhitespace(int rune) {
-    return rune == 0x20 || rune == 0x09 || rune == 0x0A || rune == 0x0D;
-  }
-
-  static bool _isWideCharacter(int rune) {
-    return (rune >= 0x3400 && rune <= 0x4DBF) ||
-        (rune >= 0x4E00 && rune <= 0x9FFF) ||
-        (rune >= 0xF900 && rune <= 0xFAFF) ||
-        (rune >= 0x20000 && rune <= 0x2FA1F) ||
-        (rune >= 0x3000 && rune <= 0x303F) ||
-        (rune >= 0xFF01 && rune <= 0xFF60);
-  }
-
-  static int _labelWidth(String? label) {
-    if (label == null) return 0;
-    return label.runes.fold(0, (width, rune) {
-      if (_isWhitespace(rune)) return width;
-      return width + (_isWideCharacter(rune) ? 2 : 1);
-    });
   }
 }
 
@@ -286,6 +273,8 @@ class _FoxyFieldHelpLabelState extends State<_FoxyFieldHelpLabel> {
             widget.label,
             textAlign: widget.alignEnd ? TextAlign.end : TextAlign.start,
             style: widget.style.copyWith(color: textColor),
+            maxLines: FoxyFormItem._labelMaxLines,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ),

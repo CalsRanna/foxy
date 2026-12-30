@@ -1,26 +1,11 @@
 import 'package:foxy_i18n/src/l10n/foxy_text_id.dart';
 
-/// A message guaranteed at generation and validation time to fit the 12-unit
-/// form field label budget, or a short ASCII technical literal.
-final class FoxyFieldLabel extends FoxyMessage {
-  const FoxyFieldLabel.literal(super.literal) : super.literal();
-
-  const FoxyFieldLabel.of(super.id, [super.args]) : super.of();
-
-  @override
-  String toString() => literal != null
-      ? 'FoxyFieldLabel.literal($literal)'
-      : args.isEmpty
-      ? 'FoxyFieldLabel($key)'
-      : 'FoxyFieldLabel($key, $args)';
-}
-
 /// Immutable, locale-independent message reference with value equality.
 ///
 /// Parameterless entries can be declared as compile-time constants via
-/// [FoxyMessage.of] (and [FoxyFieldLabel.of] for form labels), allowing pure
-/// Dart annotations, enums, flags, and background workers to carry typed
-/// message identities without depending on the catalog runtime.
+/// [FoxyMessage.of], allowing pure Dart annotations, enums, flags, and
+/// background workers to carry typed message identities without depending on
+/// the catalog runtime.
 ///
 /// Internal technical codes (such as `UNK_6` or `TRIGGERED`) and unit-test
 /// fixtures may use [FoxyMessage.literal] so non-translatable literals never
@@ -30,15 +15,12 @@ base class FoxyMessage {
   final String? literal;
   final List<Object> args;
 
-  /// Runtime constructor that freezes [args] and returns a [FoxyFieldLabel]
-  /// when [id] belongs to a form field label namespace.
+  /// Runtime constructor that freezes [args] and returns a [FoxyMessage].
   factory FoxyMessage.create(FoxyTextId id, [List<Object> args = const []]) {
     final frozen = args.isEmpty
         ? const <Object>[]
         : List<Object>.unmodifiable(args);
-    return id.isField
-        ? FoxyFieldLabel.of(id, frozen)
-        : FoxyMessage.of(id, frozen);
+    return FoxyMessage.of(id, frozen);
   }
 
   const FoxyMessage.literal(String this.literal) : id = null, args = const [];

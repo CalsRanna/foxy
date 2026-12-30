@@ -297,20 +297,20 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: context.t.resolveField(misc.label),
+                  label: context.t.resolve(misc.label),
                   fieldKey: 'EffectMiscValue$i',
                   child: _MiscValueInput(
-                    title: '$title · ${context.t.resolveField(misc.label)}',
+                    title: '$title · ${context.t.resolve(misc.label)}',
                     placeholder: 'EffectMiscValue$i',
                     group: miscValueGroup,
                     spec: misc,
                   ),
                 ),
                 FoxyFormItem(
-                  label: context.t.resolveField(miscB.label),
+                  label: context.t.resolve(miscB.label),
                   fieldKey: 'EffectMiscValueB$i',
                   child: _MiscValueInput(
-                    title: '$title · ${context.t.resolveField(miscB.label)}',
+                    title: '$title · ${context.t.resolve(miscB.label)}',
                     placeholder: 'EffectMiscValueB$i',
                     group: miscValueBGroup,
                     spec: miscB,

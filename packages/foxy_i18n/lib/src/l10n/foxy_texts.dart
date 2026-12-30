@@ -23,9 +23,6 @@ final class FoxyTexts extends FoxyTerms<String> {
   String resolve(FoxyMessage message) =>
       message.literal ?? _table.render(message.id!, message.args);
 
-  String resolveField(FoxyFieldLabel label) =>
-      label.literal ?? _table.render(label.id!, label.args);
-
   String resolveOr(FoxyMessage? message, String fallback) =>
       message == null ? fallback : resolve(message);
 }

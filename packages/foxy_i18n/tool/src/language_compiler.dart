@@ -1,4 +1,3 @@
-import 'foxy_catalog_rules.dart';
 import 'language_schema.dart';
 
 /// Compiled official catalog with non-null entries in schema order.
@@ -61,7 +60,6 @@ final class LanguageCompiler {
       throw FormatException('Disallowed reference in $path');
     }
     final source = text.startsWith('@@') ? text.substring(1) : text;
-    FoxyCatalogRules.validateTemplate(path, source);
     final parts = <Object>[];
     final used = <int>{};
     var start = 0;
