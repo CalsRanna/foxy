@@ -1,16 +1,14 @@
-import 'package:foxy_i18n/foxy_i18n.dart';
-
 /// Numeric parsing shared by form field controllers.
 abstract final class FieldParser {
+  static const _defaultFieldLabel = 'Value';
+
   /// Floating-point field parsing; same semantics as [parseIntField].
   static double parseDoubleField(String text, {String field = ''}) {
     final s = text.trim();
     if (s.isEmpty) return 0.0;
     final v = double.tryParse(s);
     if (v == null) {
-      final label = field.isEmpty
-          ? FoxyTexts.english.resolve(FoxyMetadataMessages.fieldParserLabel)
-          : field;
+      final label = field.isEmpty ? _defaultFieldLabel : field;
       throw FormatException('invalid number for "$label": $text');
     }
     return v;
@@ -26,9 +24,7 @@ abstract final class FieldParser {
     if (s.isEmpty) return 0;
     final v = int.tryParse(s);
     if (v == null) {
-      final label = field.isEmpty
-          ? FoxyTexts.english.resolve(FoxyMetadataMessages.fieldParserLabel)
-          : field;
+      final label = field.isEmpty ? _defaultFieldLabel : field;
       throw FormatException('invalid integer for "$label": $text');
     }
     return v;

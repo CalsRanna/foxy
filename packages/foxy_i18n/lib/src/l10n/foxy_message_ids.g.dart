@@ -4780,7 +4780,6 @@ enum FoxyMessageId {
   metadataFeedbackReportQuestionTitlePrefix("metadata.feedbackReport.questionTitlePrefix"),
   metadataFeedbackReportSourceBuildLabel("metadata.feedbackReport.sourceBuildLabel"),
   metadataFeedbackReportSourceBuildReportText("metadata.feedbackReport.sourceBuildReportText"),
-  metadataFieldParserLabel("metadata.fieldParser.label"),
   metadataFontFamilyPickerDialogDefaultFont("metadata.fontFamilyPickerDialog.defaultFont"),
   metadataFontFamilyPickerDialogPreviewSample("metadata.fontFamilyPickerDialog.previewSample"),
   metadataGameEventAnnounce("metadata.gameEvent.announce"),

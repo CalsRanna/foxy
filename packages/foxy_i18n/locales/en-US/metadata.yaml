@@ -625,8 +625,6 @@ feedbackReport:
   questionTitlePrefix: "[Question] "
   sourceBuildLabel: "Built from source"
   sourceBuildReportText: "Azeroth core (AzerothCore)"
-fieldParser:
-  label: "Value"
 fontFamilyPickerDialog:
   defaultFont: "Default font"
   previewSample: "Foxy Preview 0123"

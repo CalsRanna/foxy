@@ -625,8 +625,6 @@ feedbackReport:
   questionTitlePrefix: "[咨询] "
   sourceBuildLabel: "自行编译"
   sourceBuildReportText: "官方源码自行编译（AzerothCore）"
-fieldParser:
-  label: "数值"
 fontFamilyPickerDialog:
   defaultFont: "默认字体"
   previewSample: "Foxy 界面预览 0123"

@@ -4781,7 +4781,6 @@ abstract final class FoxyTranslationsEn {
     "[Question] ",
     "Built from source",
     "Azeroth core (AzerothCore)",
-    "Value",
     "Default font",
     "Foxy Preview 0123",
     "Announcement",

@@ -566,7 +566,6 @@ abstract final class FoxyMetadataMessages {
   static const feedbackReportQuestionTitlePrefix = FoxyMessage.of(FoxyMessageId.metadataFeedbackReportQuestionTitlePrefix);
   static const feedbackReportSourceBuildLabel = FoxyMessage.of(FoxyMessageId.metadataFeedbackReportSourceBuildLabel);
   static const feedbackReportSourceBuildReportText = FoxyMessage.of(FoxyMessageId.metadataFeedbackReportSourceBuildReportText);
-  static const fieldParserLabel = FoxyMessage.of(FoxyMessageId.metadataFieldParserLabel);
   static const fontFamilyPickerDialogDefaultFont = FoxyMessage.of(FoxyMessageId.metadataFontFamilyPickerDialogDefaultFont);
   static const fontFamilyPickerDialogPreviewSample = FoxyMessage.of(FoxyMessageId.metadataFontFamilyPickerDialogPreviewSample);
   static const gameEventAnnounce = FoxyMessage.of(FoxyMessageId.metadataGameEventAnnounce);

@@ -4781,7 +4781,6 @@ abstract final class FoxyTranslationsZh {
     "[咨询] ",
     "自行编译",
     "官方源码自行编译（AzerothCore）",
-    "数值",
     "默认字体",
     "Foxy 界面预览 0123",
     "公告模式",

@@ -14,7 +14,16 @@ void main() {
     });
 
     test('rejects illegal input instead of silent zero', () {
-      expect(() => FieldParser.parseIntField('12a'), throwsFormatException);
+      expect(
+        () => FieldParser.parseIntField('12a'),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            'invalid integer for "Value": 12a',
+          ),
+        ),
+      );
       expect(() => FieldParser.parseIntField('1.5'), throwsFormatException);
       expect(
         () => FieldParser.parseIntField('abc', field: 'entry'),
@@ -34,7 +43,16 @@ void main() {
     });
 
     test('rejects illegal input instead of silent zero', () {
-      expect(() => FieldParser.parseDoubleField('12a'), throwsFormatException);
+      expect(
+        () => FieldParser.parseDoubleField('12a'),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            'invalid number for "Value": 12a',
+          ),
+        ),
+      );
       expect(
         () => FieldParser.parseDoubleField('x', field: 'x'),
         throwsFormatException,
