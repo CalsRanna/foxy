@@ -17,7 +17,7 @@ void main() {
         'lib',
         'src',
         'l10n',
-        'foxy_text_id.g.dart',
+        'foxy_message_ids.g.dart',
       ),
     );
     expect(idFile.existsSync(), isTrue);

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
-part of 'foxy_msg.dart';
+part of 'foxy_const_messages.dart';
 
 /// Compile-time constant message references for all parameterless entries.
 abstract final class FoxyMsg {

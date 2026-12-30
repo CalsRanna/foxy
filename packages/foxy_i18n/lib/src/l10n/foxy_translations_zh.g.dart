@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
-part of 'foxy_catalog_zh.dart';
+part of 'foxy_translations_zh.dart';
 
 abstract final class FoxyCatalogZh {
   static const entries = <Object>[

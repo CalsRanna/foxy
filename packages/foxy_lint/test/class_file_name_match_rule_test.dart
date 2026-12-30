@@ -7,7 +7,28 @@ import 'package:test_reflective_loader/test_reflective_loader.dart';
 void main() {
   defineReflectiveSuite(() {
     defineReflectiveTests(ClassFileNameMatchRuleTest);
+    defineReflectiveTests(ClassFileNameMatchGeneratedFileTest);
   });
+}
+
+@reflectiveTest
+class ClassFileNameMatchGeneratedFileTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'quest_flags.g.dart';
+
+  @override
+  void setUp() {
+    rule = ClassFileNameMatch();
+    super.setUp();
+  }
+
+  void test_generatedFileWrongClassNameDoesNotReport() async {
+    await assertNoDiagnostics(r'''
+abstract final class Flags {
+  static const flagOptions = 1;
+}
+''');
+  }
 }
 
 /// Tests the ClassFileNameMatch rule through the official analyzer_testing

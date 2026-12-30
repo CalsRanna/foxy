@@ -1,4 +1,4 @@
-import 'package:foxy_i18n/src/l10n/foxy_text_id.dart';
+import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Immutable, locale-independent message reference with value equality.
 ///

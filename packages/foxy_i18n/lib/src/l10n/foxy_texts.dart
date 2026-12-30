@@ -1,8 +1,8 @@
-import 'package:foxy_i18n/src/l10n/foxy_catalog_en.dart';
-import 'package:foxy_i18n/src/l10n/foxy_catalog_zh.dart';
 import 'package:foxy_i18n/src/l10n/foxy_message.dart';
+import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 import 'package:foxy_i18n/src/l10n/foxy_terms.dart';
-import 'package:foxy_i18n/src/l10n/foxy_text_id.dart';
+import 'package:foxy_i18n/src/l10n/foxy_translations_en.dart';
+import 'package:foxy_i18n/src/l10n/foxy_translations_zh.dart';
 
 /// One immutable built-in language selection.
 final class FoxyTexts extends FoxyTerms<String> {

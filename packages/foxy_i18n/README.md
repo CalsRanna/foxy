@@ -11,7 +11,7 @@ Foxy 的纯 Dart 国际化包，零运行时第三方依赖，不依赖 Flutter�
 - 强类型访问器 `FoxyTerms<R>` 供即时翻译和延迟消息共用。`FoxyTexts.msg` 与 `FoxyTerms.msg` 是同一实例
 - 独立预编译中英数据 library（`FoxyCatalogZh` / `FoxyCatalogEn`），运行时查表渲染，无回退链与 YAML 解析开销
 - 构建期编译器与校验器（`tool/src/` 下的 `LanguageSource`、`LanguageSchema`、`LanguageCompiler`、`FoxyCatalogRules`），集中检查参数占位符、复数分支、静态命名空间、中文筛选标签格式
-- 生成器 `tool/generate_i18n.dart`，生成本包类型、编译期消息常量与预编译目录（`foxy_text_id.g.dart`、`foxy_msg.g.dart`、`foxy_texts_terms.g.dart`、`foxy_catalog_zh.g.dart`、`foxy_catalog_en.g.dart`）
+- 生成器 `tool/generate_i18n.dart`，生成本包类型、编译期消息常量与预编译目录（`foxy_message_ids.g.dart`、`foxy_const_messages.g.dart`、`foxy_message_accessors.g.dart`、`foxy_translations_zh.g.dart`、`foxy_translations_en.g.dart`）
 
 在本包目录运行 `dart run tool/generate_i18n.dart` 重新生成产物，`--check` 只校验是否同步；根目录的 `./check.sh` 会执行该校验。
 

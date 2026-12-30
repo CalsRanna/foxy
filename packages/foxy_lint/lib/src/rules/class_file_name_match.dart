@@ -4,6 +4,7 @@ import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
+import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:path/path.dart' as p;
 
 /// A namespace class (containing only static members — constants or
@@ -51,7 +52,8 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   @override
   void visitClassDeclaration(ClassDeclaration node) {
-    if (!_isLibPath(context.definingUnit.file.path)) return;
+    final path = currentFilePath(context);
+    if (isGeneratedFile(path) || !_isLibPath(path)) return;
     // A class with a supertype is not a namespace (subclasses inherit
     // instance behavior); only standalone all-static classes apply.
     if (node.extendsClause != null ||
