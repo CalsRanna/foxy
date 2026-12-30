@@ -14,7 +14,7 @@ Foxy 的纯 Dart Agent 核心包：实现 OpenAI Responses 接口协议，提供
 - 事件：`AgentTextDeltaEvent`、`AgentReasoningStartedEvent`、`AgentReasoningDeltaEvent`、`AgentReasoningDoneEvent`、`AgentToolCallEvent`、`AgentToolResultEvent`、`AgentCompletedEvent`、`AgentFailedEvent`。
 - `AgentFailedEvent.error` 保留 `AgentException` 的具体类型。遇到 HTTP 错误时，`Agent.run` 只传递带状态码的 `AgentHttpException`，不传递响应正文。应用通过 `FoxyExceptions.describe(event.error)` 生成界面和会话记录共用的延迟提示。`event.message` 仅供诊断。
 
-本包只依赖 `http`，不依赖 Flutter、数据库或应用状态。内置只读工具通过 `ReadOnlyDataSource` 抽象访问数据，具体实现由 `foxy` 注入；其他自定义工具也可自行实现 `AgentTool`。
+本包只依赖 `http` 与零运行时第三方依赖的 `foxy_i18n`，不依赖 Flutter、数据库或应用状态。内置只读工具通过 `ReadOnlyDataSource` 抽象访问数据，具体实现由 `foxy` 注入；其他自定义工具也可自行实现 `AgentTool`。
 
 ## 协议要点
 

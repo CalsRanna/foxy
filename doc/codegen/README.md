@@ -119,7 +119,7 @@ packages/foxy_generator/
    - 校验分两层:`Reader` 里做「结构校验」(注解用法、命名、文件位置、`part` 声明、mixin 混入与顺序、`factory fromJson` 委托、`_table` 是否手写残留),`EntityValidator` 做「模型校验」(表名非空、列名唯一、Brief 覆盖 key 等);
    - 结构校验基于 analyzer **语法级 AST**(`source_shape.dart` 的 `parseString` 助手),不依赖源码文本格式,与 `.g.dart` 是否已生成无关;跨文件「注解存在性」探测也通过 AST 检查实际类注解,不会把注释或字符串中的注解名当成声明;
    - 生成器无法推导 JOIN 时，**强制覆写**受影响的仓库查询。筛选列和展示列各自需要覆写的方法见[覆写模式](usage.md#覆写模式)。
-   - Reader/Validator 通过 `InvalidGenerationSourceError` 报告错误并附修复提示(英文),`build_runner` 会把错误钉到出错元素;运行期异常同理保持英文,用户文案统一经 `FoxyExceptions.message` 映射;
+   - Reader/Validator 通过 `InvalidGenerationSourceError` 报告错误并附修复提示(英文),`build_runner` 会把错误钉到出错元素;运行期异常同理保持英文,用户文案统一经 `FoxyExceptions.describe` 映射;
    - 生成代码的「运行时不变式」也尽量前移:例如 store 前校验主键 > 0、update 未命中 0 行抛 `RecordNotFoundException`,把数据库静默失败变成显式业务异常。
 
 4. **生成代码贴近手写风格**

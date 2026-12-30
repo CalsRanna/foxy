@@ -65,7 +65,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` 和 `dart analyze` 也会启动**分析服务器**加载插件。本地和 CI 统一通过 `check.sh` 校验 `dart analyze` 的退出码和输出，防止插件解析失败时静默跳过。
 - 每次分析服务器启动时，插件管理器都会在 `~/.dartServer/.plugin_manager/<hash>/` 的合成包里执行 `dart pub upgrade` 解析插件依赖，这需要能访问 pub；解析失败时 CLI 会打印 `An error occurred while executing an analyzer plugin ...` 并跳过插件继续分析。
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
-- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
+- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 9 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
 当前启用的规则如下。
 
@@ -145,7 +145,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 状态用 **signals / signals_flutter**（VM 暴露公开 `signal(...)` 字段，页面用 `SignalBuilder`）；禁止 Provider / Riverpod / Bloc。
   - 新增或修改页面时，`SignalBuilder` 统一从 `package:signals_flutter/signals_flutter.dart` 导入。只用信号的 ViewModel 从 `package:signals/signals.dart` 导入。
   - **UseCase 层不持有响应式状态**：`use_case/` 禁止导入 `signals` / `signals_flutter`（由 lint `layer_dependency_boundary` 守护）；跨页面共享的响应式配置/状态放全局状态 ViewModel（如 `AgentProviderStateViewModel`）。
-  - **本地派生状态**直接从已有数据和输入条件计算。集合筛选、排序或需要缓存的统计用 `computed`，轻量判断用普通 getter。共享数据通过 `ReadonlySignal` 传入，避免复制列表、手动订阅和异步刷新。参考 [MoreReadViewModel](packages/foxy/lib/feature/shell/view_model/more_read_view_model.dart)。
+  - **本地派生状态**直接从已有数据和输入条件计算。集合筛选、排序或需要缓存的统计用 `computed`，轻量判断用普通 getter。共享数据通过 `ReadonlySignal` 传入，避免复制列表、手动订阅和异步刷新。参考 [IntegrityCheckViewModel](packages/foxy/lib/feature/integrity/view_model/integrity_check_view_model.dart)。
   - **异步查询**访问数据库或外部服务时，维护加载和错误状态。请求可能重叠时，用请求版本号防止旧结果覆盖新结果。参考 [DashboardReadViewModel](packages/foxy/lib/feature/shell/view_model/dashboard_read_view_model.dart)。
   - **长任务**按执行阶段维护状态和进度，按需提供取消、重试和重置。参考 [DbcImportWorkflowViewModel](packages/foxy/lib/feature/data_sync/view_model/dbc_import_workflow_view_model.dart)。
 - 组件使用 shadcn_ui，界面图标使用 hugeicons_stroke_font 的 `HugeIcons.strokeRounded…`，界面文案来自 `foxy_i18n` 中文基准目录并同步英文。
@@ -195,7 +195,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - **活动日志**：编辑入口按一次用户操作收集记录变更。在事务中锁定更新前的记录，写入后读回并比较实际变化的列。提交后经 `EventBus` 发布 `EntityWrittenEvent`，由 `ActivityLogListener` 尽力落库。`foxy.activity_log.details` 保存 JSON 文本，包括记录的完整主键与字段旧值、新值。没有实际变化的更新跳过日志。
 - **事务**：跨表用例用 `DatabaseTransaction.execute()`（`packages/foxy_core/lib/src/database/database_transaction.dart`）；嵌套调用经 zone marker **合并**为同一事务（laconic_mysql 每次 `transaction()` 都新开连接，嵌套会独立提交）。Repository 从不协调事务。
 - **本地化**：`RepositoryMixin.localeEnabled` 控制 zhCN JOIN 开关；`@FoxyBriefField.text` 标记 locale 展示名列；DBC 宽表用 `DbcLocaleRepositoryMixin` + `DbcLocaleFields`（16 语言）。页面层 `FoxyLocalePicker` 的委托统一登记在各业务域 `picker/<domain>_locale_picker_delegates.dart`（由 lint `locale_picker_use_central_delegates` 守护）。
-- **游戏语义知识**（flags、enums、动态参数定义）集中在 `foxy_game`（`definition.dart`）；应用的 DBC schema 与数据库表映射、locale 字段注册集中在 `foxy_core` 的 `packages/foxy_core/lib/src/dbc/`（`dbc_definitions.dart`、`dbc_locale_fields.dart`），表中文显示名在 `lib/app/catalog/table_display_names.dart`，不得散落在页面里。
+- **游戏语义知识**（flags、enums、动态参数定义）集中在 `foxy_game`（`definition.dart`）；应用的 DBC schema 与数据库表映射、locale 字段注册集中在 `foxy_core` 的 `packages/foxy_core/lib/src/dbc/`（`dbc_definitions.dart`、`dbc_locale_fields.dart`），表显示名（`FoxyMessage`）在 `lib/app/catalog/table_display_names.dart`，不得散落在页面里。
 
 ## 8. 测试
 

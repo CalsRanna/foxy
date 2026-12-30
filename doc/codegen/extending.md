@@ -19,7 +19,7 @@
 | 注解类(字段/签名) | 所有使用该注解的手写文件(生成器会以校验/报错方式提示) |
 | 生成代码形状(方法名/签名) | 手写端 `@override` 生成方法的类(如覆写 `countCurrencyTypes`)——签名不匹配由编译器报错 |
 | 生成代码引用的基础设施 | `FieldControllerMixin` / `QueryVersionMixin` / `RepositoryMixin` 等基座 |
-| 生成代码抛的异常 | `FoxyException` 家族 + `FoxyExceptions.message` 映射 |
+| 生成代码抛的异常 | `FoxyException` 家族 + `FoxyExceptions.describe` 映射 |
 | 生成代码用的常量 | `kPageSize` 等 |
 
 ## 2. 新增一个生成器
@@ -165,7 +165,7 @@ Builder foxyViewModelBuilder(BuilderOptions options) {
 
 以下取舍是刻意的,扩展前先确认你是否要打破:
 
-1. **共享 part 使用父库的 import**:part 文件是 `part of 父库`,生成代码里的 `FoxyException` / `FoxyExceptions.message` / `RecordNotFoundException` 靠父文件(混入 `FieldControllerMixin` 的类)的 import 作用域解析(见 `field_controller.dart` 顶部注释)。新增生成代码引用的符号时,确保它在父文件 import 链上,或在基座里 `export`。
+1. **共享 part 使用父库的 import**:part 文件是 `part of 父库`,生成代码里的 `FoxyException` / `FoxyExceptions.describe` / `RecordNotFoundException` 靠父文件(混入 `FieldControllerMixin` 的类)的 import 作用域解析(见 `field_controller.dart` 顶部注释)。新增生成代码引用的符号时,确保它在父文件 import 链上,或在基座里 `export`。
 2. **`enums` / `flags` / `groups` / `exclude` 互斥**:一个字段只能属于一个例外集合(FormReader 校验)。这是刻意约束,防止同一个字段被两种控制器语义解释;可空文本由实体 `String?` 类型自动推断,没有 `nullable:` 参数。
 3. **`@FoxyLinkedListViewModel` 只支持单关联键**:复合关联键(如 `player_create_info` 按 `(race, class)`)保持手写。扩展成支持复合键需要动 Reader(linkKey 读取)+ Emitter(`_linkParams` / `_linkWheres`)+ 命名约定,收益是消掉一批手写文件,代价是生成复杂度上升——按需取舍。
 4. **`@FoxyListViewModel` 依赖仓库显式开启 `listQuery`**。列表控制器支持 `@FoxyFilter.text` 和 `@FoxyFilter.integer`。增加筛选类型时需同步检查 `ListReader._readFilterFields`、`ListEmitter` 和仓库的 `_applyFilter`。

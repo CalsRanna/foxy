@@ -34,7 +34,7 @@ Windows 便携版下载 · [稳定版](https://github.com/CalsRanna/foxy/release
 
 ## 仓库结构
 
-本仓库使用 Dart pub workspace，包含八个包。
+本仓库使用 Dart pub workspace，包含九个包。
 
 ```
 foxy/
@@ -104,7 +104,7 @@ packages/foxy/lib/
 
 布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_ui/lib/src/`,应用统一通过 `package:foxy_ui/foxy_ui.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`hugeicons_stroke_font`、`path` 和 `foxy_game`（仅导入 `asset.dart`）,不引用 `foxy` 的实体、仓储、路由或应用状态。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
 
-游戏枚举、标志位、数值范围、Condition/SmartScript/GameObject/Disable 参数定义以及 `FlagItem`、`IntegerFieldSpec` 位于纯 Dart 包 `packages/foxy_game/` 的 `package:foxy_game/definition.dart` 入口（零第三方运行时依赖）;DBC 文件读写与头校验、MPQ 读取与打包、图标提取和路径规则位于同包的 `package:foxy_game/asset.dart` 入口。依赖方向为 `foxy → foxy_core / foxy_i18n / foxy_ui / foxy_game / foxy_agent / foxy_annotation`、`foxy_core → foxy_i18n / foxy_game / foxy_agent`、`foxy_i18n → foxy_game`、`foxy_ui → foxy_game` 与 `foxy_annotation → foxy_game`。组件渲染、引用对象查询、SQL 拼接、暂存表切换与任务编排留在应用与 `foxy_core` 中;提取的 BLP 原始文件由 `foxy_ui` 解码显示。
+游戏枚举、标志位、数值范围、Condition/SmartScript/GameObject/Disable 参数定义以及 `FlagItem`、`IntegerFieldSpec` 位于纯 Dart 包 `packages/foxy_game/` 的 `package:foxy_game/definition.dart` 入口（零第三方运行时依赖）;DBC 文件读写与头校验、MPQ 读取与打包、图标提取和路径规则位于同包的 `package:foxy_game/asset.dart` 入口。依赖方向为 `foxy → foxy_core / foxy_i18n / foxy_ui / foxy_game / foxy_agent / foxy_annotation`、`foxy_core → foxy_i18n / foxy_game / foxy_agent`、`foxy_game / foxy_agent / foxy_annotation / foxy_generator → foxy_i18n`、`foxy_ui → foxy_game` 与 `foxy_annotation → foxy_game`。组件渲染、引用对象查询、SQL 拼接、暂存表切换与任务编排留在应用与 `foxy_core` 中;提取的 BLP 原始文件由 `foxy_ui` 解码显示。
 
 `foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `feature/agent/use_case/` 实现 MySQL 查询与表目录，从 [`GameDataFieldSemantics`](packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 读取游戏数据字段语义（含动态条件分支），在 `feature/agent/semantics/` 补充角色库语义，在 `feature/agent/tool/` 提供 `find_foxy_feature`、`list_foxy_table_coverage`、`search_game_entities`、`list_activity_changes` 等工具，并在 `feature/agent/storage/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
 
@@ -274,6 +274,7 @@ Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择稳定版或
 
 - [CONVENTIONS.md](CONVENTIONS.md) — 项目硬性约定(命名、代码生成铁律、lint、错误处理、UI、数据库、测试)
 - [doc/architecture.md](doc/architecture.md) — 架构图（系统总览、包依赖、应用内分层、代码生成流水线、运行时数据流、模块地图与基础设施）
+- [doc/i18n.md](doc/i18n.md) — 界面语言与国际化开发说明（YAML 词条、生成器、消息模型与静态守卫）
 - [doc/roadmap.md](doc/roadmap.md) — 产品路线图（`v1.5` 至 `v2.0` 交付规划、远期探索方向及关键设计约束）
 - [doc/codegen/README.md](doc/codegen/README.md) — 代码生成系统架构
 - [doc/codegen/usage.md](doc/codegen/usage.md) — 模块开发指南

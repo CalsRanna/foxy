@@ -207,7 +207,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 - `dispose()` → `disposeControllers()`;
 - `initSignals({key})`:无 key → `createXxx()` 预建空白行 + `_applyCandidate`;有 key → `getXxx(key)`,null 抛 `RecordNotFoundException`;错误写 `errorMessage` + `LoggerUtil.e` + rethrow;finally `loading=false`;
-- `persist()`:`submitting` 防重入(`BusyException`)→ `_collectCandidate` → 按 `persistedKey` 区分 store/update → 写回 `persistedKey`(新建时优先使用 store 返回的实际键，其他情况使用 candidate 的键)→ 更新 `entity` → `_logActivity(action, candidate)` → 错误 `FoxyExceptions.message` + rethrow;
+- `persist()`:`submitting` 防重入(`BusyException`)→ `_collectCandidate` → 按 `persistedKey` 区分 store/update → 写回 `persistedKey`(新建时优先使用 store 返回的实际键，其他情况使用 candidate 的键)→ 更新 `entity` → `_logActivity(action, candidate)` → 错误 `FoxyExceptions.describe` + rethrow;
 - `_afterApplyCandidate(entity)` 空钩子;`_applyCandidate(entity)` 逐 controller `init`(bool 转 1/0)+ 末尾调 `_afterApplyCandidate`;`_collectCandidate()` 逐 controller `collect`(bool `== 1` 还原);`String?` 的 `NULL` 显示为空白，保存时保留原有空串，清空非空文本则写入 `NULL`;
 - 单整数主键和复合主键中的序号在重试后可能变化。表单通过 `applyStoredKey` 更新已保存的主键快照。用户在请求期间修改过主键时，保留当前输入。表单销毁后不再更新控件。
 - `_logActivity(action, entity)` 默认通过 EventBus 发布 `EntityWrittenEvent`,由 `ActivityLogListener` 持久化;可手写覆写。
@@ -235,7 +235,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 - `copy(key)` / `destroy(key)`:`submitting` 防重入 → 调仓库 → `_logActivity` → (destroy 额外 `normalizePageAfterDelete`)→ `_refresh`;错误写 `errorMessage` + rethrow。
 - `initSignals()` → `_refresh()`;`paginate(page)` / `reset()` / `search()` 都会 `markQueryVersion()`(表格回顶)。
 - `_collectFilter()` 逐 controller `collect` 构 `XxxFilter`;整数筛选的“空值→defaultValue”由 `IntFilterFieldController` 负责,生成代码不再出现 `int.tryParse`。
-- `_refresh()`:竞态 token(`++_refreshToken`)→ `getBrief<复数名>` 与 `count<复数名>` **并行**(`.wait`)→ token 不匹配直接丢弃;`items` / `total` 写入;`loading` 由 token 守卫;错误 `FoxyExceptions.message`(token 不匹配则静默)。
+- `_refresh()`:竞态 token(`++_refreshToken`)→ `getBrief<复数名>` 与 `count<复数名>` **并行**(`.wait`)→ token 不匹配直接丢弃;`items` / `total` 写入;`loading` 由 token 守卫;错误 `FoxyExceptions.describe`(token 不匹配则静默)。
 
 ---
 
@@ -280,7 +280,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 - `initSignals({linkKey})` → `setLinkKey(linkKey)`;
 - `persist()`:`linkKey` 非空校验;`_collectCandidate`;按 `editingKey` 区分 store/update;守卫后写 `entity` / `editingKey`(用 `candidate.singleKeyFieldName`)→ `_refresh`;
 - `setLinkKey(linkKey)`:已加载同 key 直接 return;**get-or-create 语义**在 `_refresh`:`getXxx(link)` → null 时 `createXxx(link)` 预建默认行 → `_applyCandidate`(编辑键:已有记录为 link,新预建为 null);
-- `_refresh()` 在关联键为空时清空实体，丢弃过期或已释放的请求结果。当前加载失败时清空 `entity`，把 `FoxyExceptions.message(error)` 写入 `errorMessage` 和 `refreshError` 并记录日志，刷新分支不再抛出异常。调用方通过 `refreshError` 判断加载失败，`persist()` 的写入异常仍需单独捕获。
+- `_refresh()` 在关联键为空时清空实体，丢弃过期或已释放的请求结果。当前加载失败时清空 `entity`，把 `FoxyExceptions.describe(error)` 写入 `errorMessage` 和 `refreshError` 并记录日志，刷新分支不再抛出异常。调用方通过 `refreshError` 判断加载失败，`persist()` 的写入异常仍需单独捕获。
 
 ---
 
@@ -302,7 +302,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 每个 `*_list_page.dart` 在顶层声明一个 [FoxyListModule 常量](usage.md#列表页声明)。两个生成器直接读取 `menu` 和 `entity`，按 `XxxListPage` 对应 `XxxDetailPage`。页面获取 ViewModel 或调用导航的方式不影响主表和菜单。
 
-详情页的 `FoxyTab` 用等长的列表字面量或指向这些列表的局部变量传入 `tabs` 和 `contents`。首项之后的标题直接写成 `Text('子表名称')`，内容直接调用持有业务 ViewModel 的子视图构造器。生成器不递归查找包装组件内的子视图。无法识别 ViewModel 时，错误会指出详情页文件、下标和视图名。没有单一实体的多表视图需直接使用 `FoxyTableSection`，参考「关联任务」。
+详情页的 `FoxyTab` 用等长的列表字面量或指向这些列表的局部变量传入 `tabs` 和 `contents`。首项之后的标题统一写成 `Text(context.t.tabs.xxx)`（生成器从 `tabs.yaml` 映射为对应 `FoxyMsg`，亦兼容字面量文本），内容直接调用持有业务 ViewModel 的子视图构造器。生成器不递归查找包装组件内的子视图。无法识别 ViewModel 时，错误会指出详情页文件、下标和视图名。没有单一实体的多表视图需直接使用 `FoxyTableSection`，参考「关联任务」。
 
 子视图优先关联通过 GetIt 获取的 ViewModel，再查找父页面传入的字段。功能目录根据匹配到实体的首个 ViewModel 和 `FoxyTableSection` 判断子 Tab 类型。路由推断父表回退时会检查该视图的全部 ViewModel。筛选框校验仅在功能目录生成时执行。
 
