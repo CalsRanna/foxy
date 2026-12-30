@@ -6,23 +6,11 @@ abstract final class FoxyCatalogRules {
   static final _filterLabel = RegExp(
     r'^[^\s()\uFF08\uFF09]+(?: [^\s()\uFF08\uFF09]+)*\uFF08[A-Za-z0-9_ /.]+\uFF09$',
   );
-  static final _wide = RegExp(
-    r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2fa1f}\u3000-\u303f\uff01-\uff60]',
-    unicode: true,
-  );
 
   /// Static definitions are consumed through FoxyMsg, including numeric keys.
   static bool constantsOnly(String path) =>
       path.startsWith('game.') ||
       _staticNamespaces.contains(path.split('.').first);
-
-  static bool fitsField(String source) {
-    final label = source.replaceAll(RegExp(r'[ \t\r\n]'), '');
-    final width = label.runes.length + _wide.allMatches(label).length;
-    return width > 0 && width <= 12 && !source.contains('\n');
-  }
-
-  static bool isFieldLabel(String path) => path.contains('.fields.');
 
   static void validateBase(LanguageTerm term, String? text) {
     final path = term.path;
@@ -34,13 +22,6 @@ abstract final class FoxyCatalogRules {
     if (term.names.isNotEmpty ||
         (term.ref != null && !path.startsWith('game.'))) {
       throw FormatException('Expected static metadata: $path');
-    }
-  }
-
-  static void validateTemplate(String path, String text) {
-    if (isFieldLabel(path) &&
-        !fitsField(text.replaceAll(LanguageSchema.parameter, '0'))) {
-      throw FormatException('Invalid field label width: $path');
     }
   }
 }

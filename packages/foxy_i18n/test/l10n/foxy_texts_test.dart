@@ -19,30 +19,25 @@ void main() {
     expect(en.resolve(msg.common.results(2)), '2 results');
   });
 
-  test(
-    'FoxyMessage supports const constants, value equality, and field labels',
-    () {
-      const constantSave = FoxyMsg.commonSave;
-      const constantField = FoxyMsg.modulesItemTemplateFieldsName;
-      final runtimeSave = msg.common.save;
-      final runtimeField = msg.modules.itemTemplate.fields.name;
+  test('FoxyMessage supports const constants, value equality, and fields', () {
+    const constantSave = FoxyMsg.commonSave;
+    const constantField = FoxyMsg.modulesItemTemplateFieldsName;
+    final runtimeSave = msg.common.save;
+    final runtimeField = msg.modules.itemTemplate.fields.name;
 
-      expect(constantSave, runtimeSave);
-      expect(constantSave.hashCode, runtimeSave.hashCode);
-      expect(constantSave.key, 'common.save');
-      expect(constantSave.toString(), 'FoxyMessage(common.save)');
+    expect(constantSave, runtimeSave);
+    expect(constantSave.hashCode, runtimeSave.hashCode);
+    expect(constantSave.key, 'common.save');
+    expect(constantSave.toString(), 'FoxyMessage(common.save)');
 
-      expect(constantField, isA<FoxyFieldLabel>());
-      expect(runtimeField, isA<FoxyFieldLabel>());
-      expect(constantField, runtimeField);
-      expect(FoxyTexts.english.resolveField(constantField), 'Name');
-      expect(FoxyTexts.chinese.resolveField(constantField), '名称');
+    expect(constantField, runtimeField);
+    expect(FoxyTexts.english.resolve(constantField), 'Name');
+    expect(FoxyTexts.chinese.resolve(constantField), '名称');
 
-      expect(msg.common.results(2), msg.common.results(2));
-      expect(msg.common.results(2).hashCode, msg.common.results(2).hashCode);
-      expect(msg.common.results(1), isNot(msg.common.results(2)));
-    },
-  );
+    expect(msg.common.results(2), msg.common.results(2));
+    expect(msg.common.results(2).hashCode, msg.common.results(2).hashCode);
+    expect(msg.common.results(1), isNot(msg.common.results(2)));
+  });
 
   test(
     'English filters describe the searchable value and keep column names',
@@ -96,31 +91,22 @@ void main() {
     );
   });
 
-  test(
-    'form field labels validate width without rejecting long descriptions',
-    () {
-      const long = '1234567890123';
-      expect(
-        () => generator.generate(
-          {'modules/demo.yaml': 'fields:\n  name: "$long"'},
-          {'modules/demo.yaml': 'fields:\n  name: "Name"'},
-        ),
-        throwsFormatException,
-      );
-      expect(
-        () => generator.generate(
-          {'modules/demo.yaml': 'fields:\n  name: "名称"'},
-          {'modules/demo.yaml': 'fields:\n  name: "$long"'},
-        ),
-        throwsFormatException,
-      );
-      final allowed = generator.generate(
-        {'modules/demo.yaml': 'titles:\n  heading: "$long"'},
-        {'modules/demo.yaml': 'titles:\n  heading: "$long"'},
-      );
-      expect(allowed.en, contains(long));
-    },
-  );
+  test('long form field labels compile without a width limit', () {
+    const long = '1234567890123';
+    final output = generator.generate(
+      {'modules/demo.yaml': 'fields:\n  name: "$long"'},
+      {'modules/demo.yaml': 'fields:\n  name: "$long"'},
+    );
+    expect(output.zh, contains(long));
+    expect(output.en, contains(long));
+    expect(
+      output.msg,
+      contains(
+        'static const modulesDemoFieldsName = FoxyMessage.of('
+        'FoxyTextId.modulesDemoFieldsName);',
+      ),
+    );
+  });
 
   test(
     'generator supports generic int plurals and explicit plural markers',

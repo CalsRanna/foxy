@@ -26,7 +26,7 @@ enum IntegerFieldEditor { number, enumValue, flags, reference }
 /// This is a pure data class with no Flutter dependency; the View's
 /// exhaustive switch renders it as the corresponding existing component.
 sealed class IntegerFieldSpec<R> {
-  final FoxyFieldLabel label;
+  final FoxyMessage label;
 
   const IntegerFieldSpec(this.label);
 

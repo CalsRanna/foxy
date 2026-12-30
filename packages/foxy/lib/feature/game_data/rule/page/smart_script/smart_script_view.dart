@@ -375,7 +375,7 @@ class SmartScriptView extends StatelessWidget {
         placeholder: column,
       ),
       IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
-        title: context.t.resolveField(spec.label),
+        title: context.t.resolve(spec.label),
         controller: controllers.enumController,
         options: options,
         placeholder: column,
@@ -383,7 +383,7 @@ class SmartScriptView extends StatelessWidget {
       IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
         controller: controllers.flagController,
         flags: flags,
-        title: context.t.resolveField(spec.label),
+        title: context.t.resolve(spec.label),
         placeholder: column,
       ),
       IntegerReferenceFieldSpec(:final reference) => switch (reference) {
@@ -478,7 +478,7 @@ class SmartScriptView extends StatelessWidget {
     IntFieldControllerGroup controllers,
   ) {
     return FoxyFormItem(
-      label: context.t.resolveField(spec.label),
+      label: context.t.resolve(spec.label),
       child: _parameterEditor(context, column, spec, controllers),
     );
   }

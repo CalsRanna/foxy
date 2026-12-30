@@ -18,7 +18,6 @@ void main() {
       final id = entry.value.id!;
       expect(id.path, 'game.item.quality.${entry.key}');
       expect(id.pluralSlot, isNull);
-      expect(id.isField, isFalse);
     }
     expect(FoxyTexts.english.resolve(options[4]!), 'Epic');
     expect(FoxyTexts.chinese.resolve(options[4]!), '史诗');
@@ -50,51 +49,51 @@ void main() {
     },
   );
 
-  test('English dynamic field labels fit without falling back to Chinese', () {
-    final t = FoxyTexts.english;
-    final labels = <FoxyFieldLabel>{
-      for (final type in [...TrainerConstants.trainerTypeOptions.keys, -1])
-        TrainerConstants.requirementLabel(type),
-      for (final schema in GameObjectConstants.gameObjectDataSchemas.values)
-        for (final field in schema.fields.values) field.label,
-      for (final map in [
-        SpellEnums.effectMiscFields,
-        SpellEnums.effectMiscBFields,
-        SpellEnums.auraMiscFields,
-        SpellEnums.auraMiscBFields,
-      ])
-        for (final field in map.values) field.label,
-    };
-    for (final context in ConditionValueConfig.parameterContexts(
-      forValue2: true,
-    )) {
-      final config = ConditionValueConfig.forType(
-        context.type,
-        value1: context.value1 ?? 0,
-      );
-      labels.addAll([
-        config.value1.label,
-        config.value2.label,
-        config.value3.label,
-      ]);
-    }
-    for (final group in [
-      for (final type in SmartScriptConstants.actionTypes.keys)
-        for (final param2 in [0, 1])
-          SmartScriptConstants.actionParameterConfig(type, param2: param2),
-      for (final type in SmartScriptConstants.eventTypes.keys)
-        SmartScriptConstants.eventParameterConfig(type),
-      for (final type in SmartScriptConstants.targetTypes.keys)
-        SmartScriptConstants.targetParameterConfig(type),
-    ]) {
-      for (var i = 1; i <= 6; i++) {
-        labels.add(group.field(i).label);
+  test(
+    'English dynamic field labels resolve without falling back to Chinese',
+    () {
+      final t = FoxyTexts.english;
+      final labels = <FoxyMessage>{
+        for (final type in [...TrainerConstants.trainerTypeOptions.keys, -1])
+          TrainerConstants.requirementLabel(type),
+        for (final schema in GameObjectConstants.gameObjectDataSchemas.values)
+          for (final field in schema.fields.values) field.label,
+        for (final map in [
+          SpellEnums.effectMiscFields,
+          SpellEnums.effectMiscBFields,
+          SpellEnums.auraMiscFields,
+          SpellEnums.auraMiscBFields,
+        ])
+          for (final field in map.values) field.label,
+      };
+      for (final context in ConditionValueConfig.parameterContexts(
+        forValue2: true,
+      )) {
+        final config = ConditionValueConfig.forType(
+          context.type,
+          value1: context.value1 ?? 0,
+        );
+        labels.addAll([
+          config.value1.label,
+          config.value2.label,
+          config.value3.label,
+        ]);
       }
-    }
-    final han = RegExp(r'[一-鿿]');
-    expect(
-      labels.where((label) => han.hasMatch(t.resolveField(label))),
-      isEmpty,
-    );
-  });
+      for (final group in [
+        for (final type in SmartScriptConstants.actionTypes.keys)
+          for (final param2 in [0, 1])
+            SmartScriptConstants.actionParameterConfig(type, param2: param2),
+        for (final type in SmartScriptConstants.eventTypes.keys)
+          SmartScriptConstants.eventParameterConfig(type),
+        for (final type in SmartScriptConstants.targetTypes.keys)
+          SmartScriptConstants.targetParameterConfig(type),
+      ]) {
+        for (var i = 1; i <= 6; i++) {
+          labels.add(group.field(i).label);
+        }
+      }
+      final han = RegExp(r'[一-鿿]');
+      expect(labels.where((label) => han.hasMatch(t.resolve(label))), isEmpty);
+    },
+  );
 }

@@ -60,10 +60,8 @@ GeneratedTexts generate(
 
   final idOut = _partHeader('foxy_text_id.dart')..writeln('enum FoxyTextId {');
   for (final entry in entryList) {
-    final isField = FoxyCatalogRules.isFieldLabel(entry.path);
     final options = [
       if (entry.pluralSlot != null) 'pluralSlot: ${entry.pluralSlot}',
-      if (isField) 'isField: true',
     ];
     final suffix = entry == entryList.last ? ';' : ',';
     idOut.writeln(
@@ -74,10 +72,7 @@ GeneratedTexts generate(
     ..writeln()
     ..writeln('  final String path;')
     ..writeln('  final int? pluralSlot;')
-    ..writeln('  final bool isField;')
-    ..writeln(
-      '  const FoxyTextId(this.path, {this.pluralSlot, this.isField = false});',
-    )
+    ..writeln('  const FoxyTextId(this.path, {this.pluralSlot});')
     ..writeln('}');
 
   final msgOut = _partHeader('foxy_msg.dart')
@@ -87,11 +82,8 @@ GeneratedTexts generate(
     ..writeln('abstract final class FoxyMsg {');
   for (final entry in entryList) {
     if (entry.names.isNotEmpty) continue;
-    final ctor = FoxyCatalogRules.isFieldLabel(entry.path)
-        ? 'FoxyFieldLabel.of'
-        : 'FoxyMessage.of';
     msgOut.writeln(
-      '  static const ${entry.id} = $ctor(FoxyTextId.${entry.id});',
+      '  static const ${entry.id} = FoxyMessage.of(FoxyTextId.${entry.id});',
     );
   }
   msgOut.writeln('}');

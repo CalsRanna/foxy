@@ -24,7 +24,7 @@ abstract final class TrainerConstants {
   };
 
   /// Human-readable label for `trainer.Requirement` given `trainer.Type`.
-  static FoxyFieldLabel requirementLabel(int type) => switch (type) {
+  static FoxyMessage requirementLabel(int type) => switch (type) {
     0 || 3 => FoxyMsg.gameTrainerFieldsProfessionalRequirements,
     1 => FoxyMsg.gameTrainerFieldsEthnicRequirements,
     2 => FoxyMsg.gameTrainerFieldsPremeditation,

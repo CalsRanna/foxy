@@ -646,7 +646,7 @@ abstract final class SmartScriptConstants {
       case 17:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID'),
+            FoxyMessage.literal('Emotes ID'),
             reference: SmartParameterReference.emote,
           ),
         );
@@ -671,31 +671,31 @@ abstract final class SmartScriptConstants {
           ),
         );
       case 8:
-        return _g(IntegerNumberFieldSpec(FoxyFieldLabel.literal('ReactState')));
+        return _g(IntegerNumberFieldSpec(FoxyMessage.literal('ReactState')));
       case 10:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID 1'),
+            FoxyMessage.literal('Emotes ID 1'),
             reference: SmartParameterReference.emote,
           ),
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID 2'),
+            FoxyMessage.literal('Emotes ID 2'),
             reference: SmartParameterReference.emote,
           ),
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID 3'),
+            FoxyMessage.literal('Emotes ID 3'),
             reference: SmartParameterReference.emote,
           ),
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID 4'),
+            FoxyMessage.literal('Emotes ID 4'),
             reference: SmartParameterReference.emote,
           ),
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID 5'),
+            FoxyMessage.literal('Emotes ID 5'),
             reference: SmartParameterReference.emote,
           ),
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Emotes ID 6'),
+            FoxyMessage.literal('Emotes ID 6'),
             reference: SmartParameterReference.emote,
           ),
         );
@@ -754,8 +754,8 @@ abstract final class SmartScriptConstants {
         return _g(
           IntegerFlagsFieldSpec(
             param2 == 0
-                ? const FoxyFieldLabel.literal('UnitFlags')
-                : const FoxyFieldLabel.literal('UnitFlags2'),
+                ? const FoxyMessage.literal('UnitFlags')
+                : const FoxyMessage.literal('UnitFlags2'),
             flags: param2 == 0
                 ? CreatureFlags.unitFlagOptions
                 : CreatureFlags.unitFlag2Options,
@@ -816,7 +816,7 @@ abstract final class SmartScriptConstants {
             FoxyMsg.gameSmartScriptFieldsEndBiologicalId,
             reference: SmartParameterReference.creature,
           ),
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('Credit ID')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('Credit ID')),
           IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsCreditType),
           IntegerEnumFieldSpec(
             FoxyMsg.gameSmartScriptFieldsTargetSurvivalRequirements,
@@ -901,7 +901,7 @@ abstract final class SmartScriptConstants {
           IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsPercentage),
         );
       case 44:
-        return _g(IntegerNumberFieldSpec(FoxyFieldLabel.literal('PhaseMask')));
+        return _g(IntegerNumberFieldSpec(FoxyMessage.literal('PhaseMask')));
       case 45:
       case 242:
         return _g(
@@ -950,7 +950,7 @@ abstract final class SmartScriptConstants {
       case 52:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('TaxiPath ID'),
+            FoxyMessage.literal('TaxiPath ID'),
             reference: SmartParameterReference.taxiPath,
           ),
         );
@@ -971,7 +971,7 @@ abstract final class SmartScriptConstants {
           IntegerNumberFieldSpec(
             FoxyMsg.gameSmartScriptFieldsTimeOfDisappearing,
           ),
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('ReactState')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('ReactState')),
         );
       case 54:
         return _g(
@@ -1076,7 +1076,7 @@ abstract final class SmartScriptConstants {
           IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsChance),
         );
       case 68:
-        return _g(IntegerNumberFieldSpec(FoxyFieldLabel.literal('Movie ID')));
+        return _g(IntegerNumberFieldSpec(FoxyMessage.literal('Movie ID')));
       case 69:
         return _g(
           IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsPointId),
@@ -1146,7 +1146,7 @@ abstract final class SmartScriptConstants {
       case 83:
         return _g(
           IntegerFlagsFieldSpec(
-            FoxyFieldLabel.literal('NPCFlags'),
+            FoxyMessage.literal('NPCFlags'),
             flags: CreatureFlags.npcFlagOptions,
           ),
         );
@@ -1219,7 +1219,7 @@ abstract final class SmartScriptConstants {
       case 96:
         return _g(
           IntegerFlagsFieldSpec(
-            FoxyFieldLabel.literal('DynamicFlags'),
+            FoxyMessage.literal('DynamicFlags'),
             flags: CreatureFlags.dynamicFlagOptions,
           ),
         );
@@ -1235,11 +1235,11 @@ abstract final class SmartScriptConstants {
       case 98:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('GossipMenu ID'),
+            FoxyMessage.literal('GossipMenu ID'),
             reference: SmartParameterReference.gossipMenu,
           ),
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('NpcText ID'),
+            FoxyMessage.literal('NpcText ID'),
             reference: SmartParameterReference.npcText,
           ),
         );
@@ -1248,8 +1248,8 @@ abstract final class SmartScriptConstants {
         return _g(
           IntegerNumberFieldSpec(
             type == 99
-                ? const FoxyFieldLabel.literal('LootState')
-                : const FoxyFieldLabel.literal('GOState'),
+                ? const FoxyMessage.literal('LootState')
+                : const FoxyMessage.literal('GOState'),
           ),
         );
       case 101:
@@ -1354,7 +1354,7 @@ abstract final class SmartScriptConstants {
         );
       case 131:
         return _g(
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('SpawnGroup ID')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('SpawnGroup ID')),
           IntegerEnumFieldSpec(
             FoxyMsg.gameSmartScriptFieldsIgnoreRefresh,
             options: SmartScriptConstants.smartBooleanOptions,
@@ -1366,7 +1366,7 @@ abstract final class SmartScriptConstants {
         );
       case 132:
         return _g(
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('SpawnGroup ID')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('SpawnGroup ID')),
           IntegerEnumFieldSpec(
             FoxyMsg.gameSmartScriptFieldsWhenTheLivelihoodIsRemoved,
             options: SmartScriptConstants.smartBooleanOptions,
@@ -1375,7 +1375,7 @@ abstract final class SmartScriptConstants {
       case 135:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('Cinematic ID'),
+            FoxyMessage.literal('Cinematic ID'),
             reference: SmartParameterReference.cinematicSequence,
           ),
         );
@@ -1456,9 +1456,9 @@ abstract final class SmartScriptConstants {
             FoxyMsg.gameSmartScriptFieldsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('BasePoint 0')),
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('BasePoint 1')),
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('BasePoint 2')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('BasePoint 0')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('BasePoint 1')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('BasePoint 2')),
         );
       case 219:
         return _g(
@@ -1494,7 +1494,7 @@ abstract final class SmartScriptConstants {
         );
       case 223:
         return _g(
-          IntegerNumberFieldSpec(FoxyFieldLabel.literal('Action ID')),
+          IntegerNumberFieldSpec(FoxyMessage.literal('Action ID')),
           IntegerEnumFieldSpec(
             FoxyMsg.gameSmartScriptFieldsNegative,
             options: SmartScriptConstants.smartBooleanOptions,
@@ -1648,7 +1648,7 @@ abstract final class SmartScriptConstants {
       case 240:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyFieldLabel.literal('GossipMenu ID'),
+            FoxyMessage.literal('GossipMenu ID'),
             reference: SmartParameterReference.gossipMenu,
           ),
         );
@@ -1918,7 +1918,7 @@ abstract final class SmartScriptConstants {
           FoxyMsg.gameSmartScriptFieldsMenuId,
           reference: SmartParameterReference.gossipMenu,
         ),
-        IntegerNumberFieldSpec(FoxyFieldLabel.literal('Action ID')),
+        IntegerNumberFieldSpec(FoxyMessage.literal('Action ID')),
       ),
       64 => _g(
         IntegerEnumFieldSpec(
@@ -2011,7 +2011,7 @@ abstract final class SmartScriptConstants {
           FoxyMsg.gameSmartScriptFieldsTypeOfUnit,
           options: SmartScriptConstants.nearUnitTypeOptions,
         ),
-        IntegerNumberFieldSpec(FoxyFieldLabel.literal('Entry')),
+        IntegerNumberFieldSpec(FoxyMessage.literal('Entry')),
         IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsCount),
         IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsRange),
         IntegerNumberFieldSpec(FoxyMsg.gameSmartScriptFieldsTimer),

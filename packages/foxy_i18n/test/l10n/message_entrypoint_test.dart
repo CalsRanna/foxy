@@ -25,24 +25,23 @@ void main() {
       expect(archiveError.args, ['/wow', 'zhCN']);
       expect(
         msg.modules.itemTemplate.fields.firstType('3'),
-        isA<FoxyFieldLabel>(),
+        isA<FoxyMessage>(),
       );
     },
   );
 
-  test('message entrypoint supports const FoxyMessage and FoxyFieldLabel', () {
+  test('message entrypoint supports const FoxyMessage', () {
     const save = FoxyMsg.commonSave;
     const field = FoxyMsg.modulesItemTemplateFieldsName;
     const direct = FoxyMessage.of(FoxyTextId.commonSave);
-    const directField = FoxyFieldLabel.of(
+    const directField = FoxyMessage.of(
       FoxyTextId.modulesItemTemplateFieldsName,
     );
 
     expect(save, direct);
     expect(field, directField);
-    expect(field, isA<FoxyFieldLabel>());
     expect(save.id, FoxyTextId.commonSave);
     expect(save.key, 'common.save');
-    expect(field.id!.isField, isTrue);
+    expect(field.key, 'modules.itemTemplate.fields.name');
   });
 }
