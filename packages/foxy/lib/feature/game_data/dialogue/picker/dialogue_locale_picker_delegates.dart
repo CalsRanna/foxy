@@ -84,12 +84,12 @@ class DialogueLocalePickerDelegates {
 
   late final _broadcastTextFemaleText = _broadcastTextField(
     'femaleText',
-    FoxyConstMessages.metadataBroadcastTextFemaleText,
+    FoxyMetadataMessages.broadcastTextFemaleText,
   );
 
   late final _broadcastTextMaleText = _broadcastTextField(
     'maleText',
-    FoxyConstMessages.metadataBroadcastTextMaleText,
+    FoxyMetadataMessages.broadcastTextMaleText,
   );
 
   late final _dbcEmotesTextDataText =
@@ -104,8 +104,8 @@ class DialogueLocalePickerDelegates {
   late final _gossipMenuOptionBoxText = CompositeKeyLocaleEditorDelegate(
     fields: ['locale', 'boxText'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataDialoguePickerConfirmText,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.dialoguePickerConfirmText,
     ],
     onLoad: (key) =>
         _loadGossipMenuOptionLocaleRows(key as GossipMenuOptionKey),
@@ -119,8 +119,8 @@ class DialogueLocalePickerDelegates {
   late final _gossipMenuOptionOptionText = CompositeKeyLocaleEditorDelegate(
     fields: ['locale', 'optionText'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataGossipMenuOptionOptionText,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.gossipMenuOptionOptionText,
     ],
     onLoad: (key) =>
         _loadGossipMenuOptionLocaleRows(key as GossipMenuOptionKey),
@@ -133,89 +133,89 @@ class DialogueLocalePickerDelegates {
 
   late final _npcTextText00 = _npcTextField(
     'text00',
-    FoxyConstMessages.metadataDialoguePickerText00,
+    FoxyMetadataMessages.dialoguePickerText00,
   );
 
   late final _npcTextText01 = _npcTextField(
     'text01',
-    FoxyConstMessages.metadataDialoguePickerText01,
+    FoxyMetadataMessages.dialoguePickerText01,
   );
 
   late final _npcTextText10 = _npcTextField(
     'text10',
-    FoxyConstMessages.metadataDialoguePickerText10,
+    FoxyMetadataMessages.dialoguePickerText10,
   );
 
   late final _npcTextText11 = _npcTextField(
     'text11',
-    FoxyConstMessages.metadataDialoguePickerText11,
+    FoxyMetadataMessages.dialoguePickerText11,
   );
 
   late final _npcTextText20 = _npcTextField(
     'text20',
-    FoxyConstMessages.metadataDialoguePickerText20,
+    FoxyMetadataMessages.dialoguePickerText20,
   );
 
   late final _npcTextText21 = _npcTextField(
     'text21',
-    FoxyConstMessages.metadataDialoguePickerText21,
+    FoxyMetadataMessages.dialoguePickerText21,
   );
 
   late final _npcTextText30 = _npcTextField(
     'text30',
-    FoxyConstMessages.metadataDialoguePickerText30,
+    FoxyMetadataMessages.dialoguePickerText30,
   );
 
   late final _npcTextText31 = _npcTextField(
     'text31',
-    FoxyConstMessages.metadataDialoguePickerText31,
+    FoxyMetadataMessages.dialoguePickerText31,
   );
 
   late final _npcTextText40 = _npcTextField(
     'text40',
-    FoxyConstMessages.metadataDialoguePickerText40,
+    FoxyMetadataMessages.dialoguePickerText40,
   );
 
   late final _npcTextText41 = _npcTextField(
     'text41',
-    FoxyConstMessages.metadataDialoguePickerText41,
+    FoxyMetadataMessages.dialoguePickerText41,
   );
 
   late final _npcTextText50 = _npcTextField(
     'text50',
-    FoxyConstMessages.metadataDialoguePickerText50,
+    FoxyMetadataMessages.dialoguePickerText50,
   );
 
   late final _npcTextText51 = _npcTextField(
     'text51',
-    FoxyConstMessages.metadataDialoguePickerText51,
+    FoxyMetadataMessages.dialoguePickerText51,
   );
 
   late final _npcTextText60 = _npcTextField(
     'text60',
-    FoxyConstMessages.metadataDialoguePickerText60,
+    FoxyMetadataMessages.dialoguePickerText60,
   );
 
   late final _npcTextText61 = _npcTextField(
     'text61',
-    FoxyConstMessages.metadataDialoguePickerText61,
+    FoxyMetadataMessages.dialoguePickerText61,
   );
 
   late final _npcTextText70 = _npcTextField(
     'text70',
-    FoxyConstMessages.metadataDialoguePickerText70,
+    FoxyMetadataMessages.dialoguePickerText70,
   );
 
   late final _npcTextText71 = _npcTextField(
     'text71',
-    FoxyConstMessages.metadataDialoguePickerText71,
+    FoxyMetadataMessages.dialoguePickerText71,
   );
 
   late final _pageTextText = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'text'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataDialoguePickerDisplayText,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.dialoguePickerDisplayText,
     ],
     onLoad: _loadPageTextLocaleRows,
     onSave: (entry, changes) async {
@@ -269,7 +269,7 @@ class DialogueLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: [FoxyConstMessages.metadataCreatureTextLanguage, label],
+      fieldLabels: [FoxyMetadataMessages.creatureTextLanguage, label],
       onLoad: _loadBroadcastTextLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<BroadcastTextLocaleRepository>();
@@ -465,7 +465,7 @@ class DialogueLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: [FoxyConstMessages.metadataCreatureTextLanguage, label],
+      fieldLabels: [FoxyMetadataMessages.creatureTextLanguage, label],
       onLoad: _loadNpcTextLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<NpcTextLocaleRepository>();

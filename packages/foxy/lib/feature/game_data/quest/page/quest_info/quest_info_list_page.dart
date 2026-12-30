@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.questInfo,
   entity: QuestInfoEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    name: FoxyConstMessages.filtersQuestInfoInfonameLangZhCN,
+    id: FoxyFilterMessages.broadcastTextId,
+    name: FoxyFilterMessages.questInfoInfonameLangZhCN,
   ),
 );
 

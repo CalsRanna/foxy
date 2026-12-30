@@ -13,7 +13,7 @@ part 'gossip_menu_option_entity.g.dart';
 class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataGossipMenuOptionMenuId,
+    FoxyMetadataMessages.gossipMenuOptionMenuId,
     dependsOn: ['menuId'],
     branches: GossipMenuOptionFieldSemantics.menuId,
   )
@@ -26,7 +26,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataGossipMenuOptionOptionIcon,
+    FoxyMetadataMessages.gossipMenuOptionOptionIcon,
     values: GossipMenuOptionConstants.gossipOptionIcons,
   )
   @FoxyFullField('OptionIcon')
@@ -34,15 +34,14 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataGossipMenuOptionOptionText,
-    description:
-        FoxyConstMessages.metadataGossipMenuOptionOptionTextDescription,
+    FoxyMetadataMessages.gossipMenuOptionOptionText,
+    description: FoxyMetadataMessages.gossipMenuOptionOptionTextDescription,
   )
   @FoxyFullField('OptionText')
   final String optionText;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataGossipMenuOptionOptionBroadcastTextId,
+    FoxyMetadataMessages.gossipMenuOptionOptionBroadcastTextId,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -51,7 +50,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreaturePickerType,
+    FoxyMetadataMessages.creaturePickerType,
     values: GossipMenuOptionConstants.gossipOptionTypes,
   )
   @FoxyFullField('OptionType')
@@ -59,36 +58,36 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataGossipMenuOptionOptionNpcFlag,
+    FoxyMetadataMessages.gossipMenuOptionOptionNpcFlag,
     flags: CreatureFlags.npcFlagOptions,
   )
   @FoxyFullField('OptionNpcFlag')
   final int optionNpcFlag;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataGossipMenuOptionBoxCoded,
+    FoxyMetadataMessages.gossipMenuOptionBoxCoded,
     values: GossipMenuOptionConstants.gossipBooleanOptions,
-    description: FoxyConstMessages.metadataGossipMenuOptionBoxCodedDescription,
+    description: FoxyMetadataMessages.gossipMenuOptionBoxCodedDescription,
   )
   @FoxyFullField('BoxCoded')
   final int boxCoded;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataGossipMenuOptionBoxMoney,
-    description: FoxyConstMessages.metadataGossipMenuOptionBoxMoneyDescription,
+    FoxyMetadataMessages.gossipMenuOptionBoxMoney,
+    description: FoxyMetadataMessages.gossipMenuOptionBoxMoneyDescription,
   )
   @FoxyFullField('BoxMoney')
   final int boxMoney;
 
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataGossipMenuOptionBoxText,
-    description: FoxyConstMessages.metadataGossipMenuOptionBoxTextDescription,
+    FoxyMetadataMessages.gossipMenuOptionBoxText,
+    description: FoxyMetadataMessages.gossipMenuOptionBoxTextDescription,
   )
   @FoxyFullField('BoxText')
   final String boxText;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataGossipMenuOptionBoxBroadcastTextId,
+    FoxyMetadataMessages.gossipMenuOptionBoxBroadcastTextId,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -97,7 +96,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataGossipMenuOptionActionMenuId,
+    FoxyMetadataMessages.gossipMenuOptionActionMenuId,
     dependsOn: ['optionType', 'actionMenuId'],
     branches: GossipMenuOptionFieldSemantics.actionMenuId,
   )
@@ -105,7 +104,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int actionMenuId;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataGossipMenuOptionActionPoiId,
+    FoxyMetadataMessages.gossipMenuOptionActionPoiId,
     table: 'points_of_interest',
     column: 'ID',
   )

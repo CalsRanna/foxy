@@ -12,8 +12,8 @@ import 'package:signals/signals.dart';
 
 class ConditionDetailViewModel with FieldControllerMixin {
   static const modeOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.metadataConditionDetailViewModelNormalType,
-    1: FoxyConstMessages.metadataConditionDetailViewModelReferenceTemplates,
+    0: FoxyMetadataMessages.conditionDetailViewModelNormalType,
+    1: FoxyMetadataMessages.conditionDetailViewModelReferenceTemplates,
   };
 
   final _repository = GetIt.instance.get<ConditionRepository>();

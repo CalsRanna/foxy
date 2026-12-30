@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   entity: ConditionEntity,
   filters: (
     sourceTypeOrReferenceId:
-        FoxyConstMessages.filtersConditionSourcetypeorreferenceid,
-    sourceEntry: FoxyConstMessages.filtersConditionSourceentry,
+        FoxyFilterMessages.conditionSourcetypeorreferenceid,
+    sourceEntry: FoxyFilterMessages.conditionSourceentry,
   ),
 );
 

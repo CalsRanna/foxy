@@ -358,8 +358,8 @@ class ConditionView extends StatelessWidget {
           title: context.t.modules.condition.fields.sourceGroup,
           controller: viewModel.sourceGroupController.enumController,
           options: const {
-            0: FoxyConstMessages.modulesConditionCreature,
-            1: FoxyConstMessages.modulesConditionFieldsGameObject,
+            0: FoxyModuleMessages.conditionCreature,
+            1: FoxyModuleMessages.conditionFieldsGameObject,
           },
           placeholder: 'SourceGroup',
         ),
@@ -413,9 +413,9 @@ class ConditionView extends StatelessWidget {
         ? 1
         : ConditionSourceTypes.targetCount(sourceType);
     return {
-      0: FoxyConstMessages.modulesConditionFirstTarget,
-      if (count > 1) 1: FoxyConstMessages.modulesConditionSecondTarget,
-      if (count > 2) 2: FoxyConstMessages.modulesConditionThirdTarget,
+      0: FoxyModuleMessages.conditionFirstTarget,
+      if (count > 1) 1: FoxyModuleMessages.conditionSecondTarget,
+      if (count > 2) 2: FoxyModuleMessages.conditionThirdTarget,
     };
   }
 

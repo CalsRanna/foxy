@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.currencyType,
   entity: CurrencyTypeEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    name: FoxyConstMessages.filtersCurrencyTypeItemid,
+    id: FoxyFilterMessages.broadcastTextId,
+    name: FoxyFilterMessages.currencyTypeItemid,
   ),
 );
 

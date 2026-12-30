@@ -6,41 +6,20 @@ abstract final class QuestFlags {
 
   /// Only the bits included in AzerothCore `QUEST_SPECIAL_FLAGS_DB_ALLOWED`.
   static const questSpecialFlagOptions = [
-    FlagItem(
-      0x0001,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue1,
-    ),
-    FlagItem(
-      0x0002,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue2,
-    ),
-    FlagItem(
-      0x0004,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue4,
-    ),
-    FlagItem(
-      0x0008,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue8,
-    ),
-    FlagItem(
-      0x0010,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue16,
-    ),
-    FlagItem(
-      0x0020,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue32,
-    ),
-    FlagItem(
-      0x0040,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue64,
-    ),
+    FlagItem(0x0001, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue1),
+    FlagItem(0x0002, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue2),
+    FlagItem(0x0004, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue4),
+    FlagItem(0x0008, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue8),
+    FlagItem(0x0010, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue16),
+    FlagItem(0x0020, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue32),
+    FlagItem(0x0040, FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue64),
     FlagItem(
       0x0080,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue128,
+      FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue128,
     ),
     FlagItem(
       0x0100,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue256,
+      FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue256,
     ),
   ];
 
@@ -48,85 +27,34 @@ abstract final class QuestFlags {
 
   /// AzerothCore `QuestFlags` for the 3.3.5a client.
   static const questFlagOptions = [
-    FlagItem(
-      0x00000001,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue1,
-    ),
-    FlagItem(
-      0x00000002,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue2,
-    ),
-    FlagItem(
-      0x00000004,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue4,
-    ),
-    FlagItem(
-      0x00000008,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue8,
-    ),
-    FlagItem(
-      0x00000010,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue16,
-    ),
-    FlagItem(
-      0x00000020,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue32,
-    ),
-    FlagItem(
-      0x00000040,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue64,
-    ),
-    FlagItem(
-      0x00000080,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue128,
-    ),
-    FlagItem(
-      0x00000100,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue256,
-    ),
-    FlagItem(
-      0x00000200,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue512,
-    ),
-    FlagItem(
-      0x00000400,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue1024,
-    ),
-    FlagItem(
-      0x00000800,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue2048,
-    ),
-    FlagItem(
-      0x00001000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue4096,
-    ),
-    FlagItem(
-      0x00002000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue8192,
-    ),
-    FlagItem(
-      0x00004000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue16384,
-    ),
-    FlagItem(
-      0x00008000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue32768,
-    ),
-    FlagItem(
-      0x00010000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue65536,
-    ),
+    FlagItem(0x00000001, FoxyGameQuestMessages.flagsQuestFlagOptionsValue1),
+    FlagItem(0x00000002, FoxyGameQuestMessages.flagsQuestFlagOptionsValue2),
+    FlagItem(0x00000004, FoxyGameQuestMessages.flagsQuestFlagOptionsValue4),
+    FlagItem(0x00000008, FoxyGameQuestMessages.flagsQuestFlagOptionsValue8),
+    FlagItem(0x00000010, FoxyGameQuestMessages.flagsQuestFlagOptionsValue16),
+    FlagItem(0x00000020, FoxyGameQuestMessages.flagsQuestFlagOptionsValue32),
+    FlagItem(0x00000040, FoxyGameQuestMessages.flagsQuestFlagOptionsValue64),
+    FlagItem(0x00000080, FoxyGameQuestMessages.flagsQuestFlagOptionsValue128),
+    FlagItem(0x00000100, FoxyGameQuestMessages.flagsQuestFlagOptionsValue256),
+    FlagItem(0x00000200, FoxyGameQuestMessages.flagsQuestFlagOptionsValue512),
+    FlagItem(0x00000400, FoxyGameQuestMessages.flagsQuestFlagOptionsValue1024),
+    FlagItem(0x00000800, FoxyGameQuestMessages.flagsQuestFlagOptionsValue2048),
+    FlagItem(0x00001000, FoxyGameQuestMessages.flagsQuestFlagOptionsValue4096),
+    FlagItem(0x00002000, FoxyGameQuestMessages.flagsQuestFlagOptionsValue8192),
+    FlagItem(0x00004000, FoxyGameQuestMessages.flagsQuestFlagOptionsValue16384),
+    FlagItem(0x00008000, FoxyGameQuestMessages.flagsQuestFlagOptionsValue32768),
+    FlagItem(0x00010000, FoxyGameQuestMessages.flagsQuestFlagOptionsValue65536),
     FlagItem(
       0x00020000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue131072,
+      FoxyGameQuestMessages.flagsQuestFlagOptionsValue131072,
     ),
     FlagItem(
       0x00040000,
-      FoxyConstMessages.gameQuestFlagsQuestFlagOptionsValue262144,
+      FoxyGameQuestMessages.flagsQuestFlagOptionsValue262144,
     ),
     FlagItem(
       0x00080000,
-      FoxyConstMessages.gameQuestFlagsQuestSpecialFlagOptionsValue4,
+      FoxyGameQuestMessages.flagsQuestSpecialFlagOptionsValue4,
     ),
   ];
 }

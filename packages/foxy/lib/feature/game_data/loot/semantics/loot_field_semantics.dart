@@ -11,18 +11,18 @@ abstract final class LootFieldSemantics {
     final referenceColumn = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyConstMessages.metadataLootFieldSemanticsDirectItemDrop,
+        label: FoxyMetadataMessages.lootFieldSemanticsDirectItemDrop,
         when: [ColumnSemanticCondition.equals(referenceColumn, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataCreatureQuestItemItemId,
+          label: FoxyMetadataMessages.creatureQuestItemItemId,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyConstMessages.metadataLootFieldSemanticsReferenceLootSlot,
+        label: FoxyMetadataMessages.lootFieldSemanticsReferenceLootSlot,
         when: [ColumnSemanticCondition.greaterThan(referenceColumn, 0)],
         semantics: const ColumnSemantics.number(
-          label: FoxyConstMessages.metadataLootFieldSemanticsReferenceLootRow,
+          label: FoxyMetadataMessages.lootFieldSemanticsReferenceLootRow,
         ),
       ),
     ];

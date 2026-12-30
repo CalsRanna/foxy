@@ -27,19 +27,19 @@ class CreatureLocalePickerDelegates {
 
   late final _creatureTemplateName = _creatureTemplateField(
     'name',
-    FoxyConstMessages.metadataCreaturePickerName,
+    FoxyMetadataMessages.creaturePickerName,
   );
 
   late final _creatureTemplateTitle = _creatureTemplateField(
     'title',
-    FoxyConstMessages.metadataCreaturePickerTitle,
+    FoxyMetadataMessages.creaturePickerTitle,
   );
 
   late final _creatureTextText = CompositeKeyLocaleEditorDelegate(
     fields: ['locale', 'text'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataCreaturePickerLineText,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.creaturePickerLineText,
     ],
     onLoad: (key) => _loadCreatureTextLocaleRows(key as CreatureTextKey),
     onSave: (key, changes) =>
@@ -49,8 +49,8 @@ class CreatureLocalePickerDelegates {
   late final _trainerGreeting = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'greetingLang'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataCreaturePickerGreeting,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.creaturePickerGreeting,
     ],
     onLoad: _loadTrainerLocaleRows,
     onSave: (entry, changes) async {
@@ -103,7 +103,7 @@ class CreatureLocalePickerDelegates {
   ) {
     return DatabaseLocaleEditorDelegate(
       fields: ['locale', field],
-      fieldLabels: [FoxyConstMessages.metadataCreatureTextLanguage, label],
+      fieldLabels: [FoxyMetadataMessages.creatureTextLanguage, label],
       onLoad: _loadCreatureTemplateLocaleRows,
       onSave: (entry, changes) async {
         final repo = GetIt.instance.get<CreatureTemplateLocaleRepository>();

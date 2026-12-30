@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.broadcastText,
   entity: BroadcastTextEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    text: FoxyConstMessages.filtersBroadcastTextMaletextFemaletext,
+    id: FoxyFilterMessages.broadcastTextId,
+    text: FoxyFilterMessages.broadcastTextMaletextFemaletext,
   ),
 );
 

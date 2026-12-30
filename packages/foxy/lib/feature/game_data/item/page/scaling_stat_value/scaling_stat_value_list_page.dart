@@ -18,8 +18,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.scalingStatValue,
   entity: ScalingStatValueEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    charlevel: FoxyConstMessages.filtersScalingStatValueCharlevel,
+    id: FoxyFilterMessages.broadcastTextId,
+    charlevel: FoxyFilterMessages.scalingStatValueCharlevel,
   ),
 );
 

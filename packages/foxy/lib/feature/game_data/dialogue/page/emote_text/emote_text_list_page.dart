@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.emoteText,
   entity: EmoteTextEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    name: FoxyConstMessages.filtersEmoteTextName,
+    id: FoxyFilterMessages.broadcastTextId,
+    name: FoxyFilterMessages.emoteTextName,
   ),
 );
 

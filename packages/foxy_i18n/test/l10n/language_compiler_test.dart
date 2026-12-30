@@ -44,7 +44,10 @@ void main() {
     () {
       const source = {'game/sample.yaml': 'rank:\n  "4": Fourth'};
       final output = generator.generate(source, source);
-      expect(output.msg, contains('static const gameSampleRank4 ='));
+      expect(
+        output.constFiles['foxy_game_sample_messages.dart'],
+        contains('static const rank4 ='),
+      );
       expect(output.terms, isNot(contains('GameSample')));
     },
   );

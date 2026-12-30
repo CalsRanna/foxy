@@ -231,14 +231,13 @@ class RollbackActivityLogUseCase {
     final rows = activity.details?.rows ?? const <ActivityRowChange>[];
     if (rows.isEmpty) {
       return const RollbackEligibility.ineligible(
-        FoxyConstMessages
-            .metadataRollbackActivityLogUseCaseMissingChangeDetails,
+        FoxyMetadataMessages.rollbackActivityLogUseCaseMissingChangeDetails,
       );
     }
     if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
       return const RollbackEligibility.ineligible(
-        FoxyConstMessages
-            .metadataRollbackActivityLogUseCaseMissingSourceWorldDatabase,
+        FoxyMetadataMessages
+            .rollbackActivityLogUseCaseMissingSourceWorldDatabase,
       );
     }
     for (final row in rows) {
@@ -248,21 +247,20 @@ class RollbackActivityLogUseCase {
           beforeKey?.isEmpty == true ||
           afterKey?.isEmpty == true) {
         return const RollbackEligibility.ineligible(
-          FoxyConstMessages.metadataRollbackActivityLogUseCaseMissingPrimaryKey,
+          FoxyMetadataMessages.rollbackActivityLogUseCaseMissingPrimaryKey,
         );
       }
       if (beforeKey == null &&
           (row.afterRow == null || row.afterRow!.isEmpty)) {
         return const RollbackEligibility.ineligible(
-          FoxyConstMessages
-              .metadataRollbackActivityLogUseCaseMissingInsertSnapshot,
+          FoxyMetadataMessages.rollbackActivityLogUseCaseMissingInsertSnapshot,
         );
       }
       if (beforeKey != null && afterKey == null) {
         if (row.beforeRow == null || row.beforeRow!.isEmpty) {
           return const RollbackEligibility.ineligible(
-            FoxyConstMessages
-                .metadataRollbackActivityLogUseCaseMissingDeleteSnapshot,
+            FoxyMetadataMessages
+                .rollbackActivityLogUseCaseMissingDeleteSnapshot,
           );
         }
       }
@@ -271,8 +269,7 @@ class RollbackActivityLogUseCase {
           row.changes.isEmpty &&
           _equality.equals(beforeKey, afterKey)) {
         return const RollbackEligibility.ineligible(
-          FoxyConstMessages
-              .metadataRollbackActivityLogUseCaseNoUndoableFieldChanges,
+          FoxyMetadataMessages.rollbackActivityLogUseCaseNoUndoableFieldChanges,
         );
       }
     }

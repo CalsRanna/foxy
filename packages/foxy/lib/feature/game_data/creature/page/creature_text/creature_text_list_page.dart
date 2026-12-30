@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.creatureText,
   entity: CreatureTextEntity,
   filters: (
-    creature: FoxyConstMessages.filtersCreatureTextCreatureidName,
-    text: FoxyConstMessages.filtersCreatureTextText,
-    comment: FoxyConstMessages.filtersCreatureTextComment,
+    creature: FoxyFilterMessages.creatureTextCreatureidName,
+    text: FoxyFilterMessages.creatureTextText,
+    comment: FoxyFilterMessages.creatureTextComment,
   ),
 );
 

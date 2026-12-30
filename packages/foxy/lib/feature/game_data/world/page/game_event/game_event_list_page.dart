@@ -20,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameEvent,
   entity: GameEventEntity,
   filters: (
-    eventEntry: FoxyConstMessages.filtersGameEventEvententry,
-    description: FoxyConstMessages.filtersSpellGroupDescription,
-    holiday: FoxyConstMessages.filtersGameEventHoliday,
+    eventEntry: FoxyFilterMessages.gameEventEvententry,
+    description: FoxyFilterMessages.spellGroupDescription,
+    holiday: FoxyFilterMessages.gameEventHoliday,
   ),
 );
 

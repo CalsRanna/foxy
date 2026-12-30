@@ -14,7 +14,7 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataDungeonAccessTemplateMapId,
+    FoxyMetadataMessages.dungeonAccessTemplateMapId,
     table: 'instance_template',
     column: 'map',
   )
@@ -23,7 +23,7 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataDungeonAccessTemplateDifficulty,
+    FoxyMetadataMessages.dungeonAccessTemplateDifficulty,
     values: ConditionValueConfig.conditionDifficultyOptions,
   )
   @FoxyFullField('difficulty')
@@ -31,27 +31,25 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataActivityLogPresentationMinLevel,
-    description:
-        FoxyConstMessages.metadataDungeonAccessTemplateMinLevelDescription,
+    FoxyMetadataMessages.activityLogPresentationMinLevel,
+    description: FoxyMetadataMessages.dungeonAccessTemplateMinLevelDescription,
   )
   @FoxyFullField('min_level')
   final int? minLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataActivityLogPresentationMaxLevel,
-    description:
-        FoxyConstMessages.metadataDungeonAccessTemplateMaxLevelDescription,
+    FoxyMetadataMessages.activityLogPresentationMaxLevel,
+    description: FoxyMetadataMessages.dungeonAccessTemplateMaxLevelDescription,
   )
   @FoxyFullField('max_level')
   final int? maxLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataDungeonAccessTemplateMinAvgItemLevel,
-    description: FoxyConstMessages
-        .metadataDungeonAccessTemplateMinAvgItemLevelDescription,
+    FoxyMetadataMessages.dungeonAccessTemplateMinAvgItemLevel,
+    description:
+        FoxyMetadataMessages.dungeonAccessTemplateMinAvgItemLevelDescription,
   )
   @FoxyFullField('min_avg_item_level')
   final int? minAvgItemLevel;

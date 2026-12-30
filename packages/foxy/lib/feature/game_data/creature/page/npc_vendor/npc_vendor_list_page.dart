@@ -21,9 +21,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.npcVendor,
   entity: NpcVendorEntity,
   filters: (
-    entry: FoxyConstMessages.filtersNpcVendorEntryName,
-    item: FoxyConstMessages.filtersNpcVendorItemName,
-    extendedCost: FoxyConstMessages.filtersNpcVendorExtendedcost,
+    entry: FoxyFilterMessages.npcVendorEntryName,
+    item: FoxyFilterMessages.npcVendorItemName,
+    extendedCost: FoxyFilterMessages.npcVendorExtendedcost,
   ),
 );
 

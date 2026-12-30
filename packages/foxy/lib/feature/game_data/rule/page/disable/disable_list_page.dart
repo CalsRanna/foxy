@@ -20,9 +20,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.disable,
   entity: DisableEntity,
   filters: (
-    sourceType: FoxyConstMessages.filtersDisableSourcetype,
-    entry: FoxyConstMessages.filtersCreatureTemplateEntry,
-    comment: FoxyConstMessages.filtersDisableCommentOrParams,
+    sourceType: FoxyFilterMessages.disableSourcetype,
+    entry: FoxyFilterMessages.creatureTemplateEntry,
+    comment: FoxyFilterMessages.disableCommentOrParams,
   ),
 );
 

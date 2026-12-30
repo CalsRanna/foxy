@@ -21,8 +21,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.pickpocketingLootTemplate,
   entity: PickpocketingLootTemplateEntity,
   filters: (
-    entry: FoxyConstMessages.filtersCreatureLootTemplateEntry,
-    name: FoxyConstMessages.filtersItemExtendedCostName,
+    entry: FoxyFilterMessages.creatureLootTemplateEntry,
+    name: FoxyFilterMessages.itemExtendedCostName,
   ),
 );
 

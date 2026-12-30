@@ -27,7 +27,7 @@ abstract final class DisableFieldSemantics {
         when: [ColumnSemanticCondition.equals(typeColumn, entry.key)],
         semantics: items.isEmpty
             ? const ColumnSemantics.unused(
-                label: FoxyConstMessages.metadataItemSetItemId10SpecialValues,
+                label: FoxyMetadataMessages.itemSetItemId10SpecialValues,
               )
             : ColumnSemantics.flags(
                 label: FoxyTexts.msg.shared.disableFieldSemantics.disableSign(
@@ -47,47 +47,47 @@ abstract final class DisableFieldSemantics {
   static ColumnSemantics _entrySemantics(int sourceType) =>
       switch (sourceType) {
         0 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataReferencePickerSpellId,
+          label: FoxyMetadataMessages.referencePickerSpellId,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
         1 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsQuestId,
+          label: FoxyMetadataMessages.disableFieldSemanticsQuestId,
           reference: ColumnReference(table: 'quest_template', column: 'ID'),
         ),
         2 || 6 || 8 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsMapId,
+          label: FoxyMetadataMessages.disableFieldSemanticsMapId,
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
         3 => const ColumnSemantics.number(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsFieldId,
+          label: FoxyMetadataMessages.disableFieldSemanticsFieldId,
         ),
         4 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsCriterionId,
+          label: FoxyMetadataMessages.disableFieldSemanticsCriterionId,
           reference: ColumnReference(
             table: 'foxy.dbc_achievement_criteria',
             column: 'ID',
           ),
         ),
         5 => const ColumnSemantics.number(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsOutdoorPvpId,
+          label: FoxyMetadataMessages.disableFieldSemanticsOutdoorPvpId,
         ),
         7 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsPlaylistEntry,
+          label: FoxyMetadataMessages.disableFieldSemanticsPlaylistEntry,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',
           ),
         ),
         9 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsGameEventId,
+          label: FoxyMetadataMessages.disableFieldSemanticsGameEventId,
           reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
         ),
         10 => const ColumnSemantics.reference(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsEntry,
+          label: FoxyMetadataMessages.disableFieldSemanticsEntry,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
         _ => const ColumnSemantics.number(
-          label: FoxyConstMessages.metadataDisableFieldSemanticsObjectiveId,
+          label: FoxyMetadataMessages.disableFieldSemanticsObjectiveId,
         ),
       };
 }

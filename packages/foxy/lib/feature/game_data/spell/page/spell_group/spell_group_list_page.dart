@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.spellGroup,
   entity: SpellGroupStackRuleEntity,
   filters: (
-    groupId: FoxyConstMessages.filtersSpellGroupGroupId,
-    description: FoxyConstMessages.filtersSpellGroupDescription,
+    groupId: FoxyFilterMessages.spellGroupGroupId,
+    description: FoxyFilterMessages.spellGroupDescription,
   ),
 );
 

@@ -9,7 +9,7 @@ part 'achievement_reward_entity.g.dart';
 class AchievementRewardEntity with _AchievementRewardEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuAchievementTitle,
+    FoxyMetadataMessages.menuAchievementTitle,
     table: 'foxy.dbc_achievement',
     column: 'ID',
   )
@@ -17,7 +17,7 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAchievementRewardTitleA,
+    FoxyMetadataMessages.achievementRewardTitleA,
     table: 'foxy.dbc_char_titles',
     column: 'ID',
   )
@@ -25,7 +25,7 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final int titleA;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAchievementRewardTitleH,
+    FoxyMetadataMessages.achievementRewardTitleH,
     table: 'foxy.dbc_char_titles',
     column: 'ID',
   )
@@ -33,7 +33,7 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final int titleH;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureQuestItemItemId,
+    FoxyMetadataMessages.creatureQuestItemItemId,
     table: 'item_template',
     column: 'entry',
   )
@@ -41,7 +41,7 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final int itemId;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAchievementRewardSender,
+    FoxyMetadataMessages.achievementRewardSender,
     table: 'creature_template',
     column: 'entry',
   )
@@ -56,7 +56,7 @@ class AchievementRewardEntity with _AchievementRewardEntityMixin {
   final String body;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMailLootTemplateEntry,
+    FoxyMetadataMessages.mailLootTemplateEntry,
     table: 'foxy.dbc_mail_template',
     column: 'ID',
   )

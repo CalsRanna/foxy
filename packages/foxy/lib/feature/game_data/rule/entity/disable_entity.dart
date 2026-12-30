@@ -10,7 +10,7 @@ part 'disable_entity.g.dart';
 class DisableEntity with _DisableEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataDisableSourceType,
+    FoxyMetadataMessages.disableSourceType,
     values: DisableConstants.sourceTypes,
   )
   @FoxyFullField('sourceType', key: true)
@@ -18,7 +18,7 @@ class DisableEntity with _DisableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataDisableEntry,
+    FoxyMetadataMessages.disableEntry,
     dependsOn: ['sourceType'],
     branches: DisableFieldSemantics.entry,
   )
@@ -27,7 +27,7 @@ class DisableEntity with _DisableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataDisableFlags,
+    FoxyMetadataMessages.disableFlags,
     dependsOn: ['sourceType'],
     branches: DisableFieldSemantics.flags,
   )
@@ -36,16 +36,16 @@ class DisableEntity with _DisableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataDisableParams0,
-    description: FoxyConstMessages.metadataDisableParams0Description,
+    FoxyMetadataMessages.disableParams0,
+    description: FoxyMetadataMessages.disableParams0Description,
   )
   @FoxyFullField('params_0')
   final String params0;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataDisableParams1,
-    description: FoxyConstMessages.metadataDisableParams1Description,
+    FoxyMetadataMessages.disableParams1,
+    description: FoxyMetadataMessages.disableParams1Description,
   )
   @FoxyFullField('params_1')
   final String params1;

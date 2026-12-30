@@ -10,87 +10,87 @@ part 'spell_proc_entity.g.dart';
 class SpellProcEntity with _SpellProcEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuSpellTitle,
-    negativeMeaning: FoxyConstMessages.metadataSpellProcSpellIdNegativeMeaning,
+    FoxyMetadataMessages.menuSpellTitle,
+    negativeMeaning: FoxyMetadataMessages.spellProcSpellIdNegativeMeaning,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: FoxyConstMessages.metadataSpellProcSpellIdDescription,
+    description: FoxyMetadataMessages.spellProcSpellIdDescription,
   )
   @FoxyFullField('SpellId', key: true)
   final int spellId;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataCreatureImmunitySchoolMask,
+    FoxyMetadataMessages.creatureImmunitySchoolMask,
     flags: SpellFlags.spellSchoolMaskOptions,
   )
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellSpellClassSet,
+    FoxyMetadataMessages.spellSpellClassSet,
     values: SpellEnums.spellFamilyNameOptions,
   )
   @FoxyFullField('SpellFamilyName')
   final int spellFamilyName;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcSpellFamilyMask0,
+    FoxyMetadataMessages.spellProcSpellFamilyMask0,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('SpellFamilyMask0')
   final int spellFamilyMask0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcSpellFamilyMask1,
+    FoxyMetadataMessages.spellProcSpellFamilyMask1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('SpellFamilyMask1')
   final int spellFamilyMask1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcSpellFamilyMask2,
+    FoxyMetadataMessages.spellProcSpellFamilyMask2,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('SpellFamilyMask2')
   final int spellFamilyMask2;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcTypeMask,
+    FoxyMetadataMessages.spellProcTypeMask,
     flags: SpellFlags.spellProcFlagsOptions,
   )
   @FoxyFullField('ProcFlags')
   final int procFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcSpellTypeMask,
+    FoxyMetadataMessages.spellProcSpellTypeMask,
     flags: SpellFlags.spellProcTypeMaskOptions,
   )
   @FoxyFullField('SpellTypeMask')
   final int spellTypeMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcSpellPhaseMask,
+    FoxyMetadataMessages.spellProcSpellPhaseMask,
     flags: SpellFlags.spellProcPhaseMaskOptions,
   )
   @FoxyFullField('SpellPhaseMask')
   final int spellPhaseMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEnchantProcDataProcEx,
+    FoxyMetadataMessages.spellEnchantProcDataProcEx,
     flags: SpellFlags.spellProcHitMaskOptions,
   )
   @FoxyFullField('HitMask')
   final int hitMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcAttributesMask,
+    FoxyMetadataMessages.spellProcAttributesMask,
     flags: SpellFlags.spellProcAttributesMaskOptions,
   )
   @FoxyFullField('AttributesMask')
   final int attributesMask;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcDisableEffectsMask,
+    FoxyMetadataMessages.spellProcDisableEffectsMask,
     flags: SpellFlags.spellProcDisableEffectsMaskOptions,
   )
   @FoxyFullField('DisableEffectsMask')
@@ -98,38 +98,34 @@ class SpellProcEntity with _SpellProcEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellProcProcsPerMinute,
-    description: FoxyConstMessages.metadataSpellProcProcsPerMinuteDescription,
+    FoxyMetadataMessages.spellProcProcsPerMinute,
+    description: FoxyMetadataMessages.spellProcProcsPerMinuteDescription,
   )
   @FoxyFullField('ProcsPerMinute')
   final double procsPerMinute;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellProcChance,
-    description: FoxyConstMessages.metadataSpellProcChanceDescription2,
+    FoxyMetadataMessages.spellProcChance,
+    description: FoxyMetadataMessages.spellProcChanceDescription2,
   )
   @FoxyFullField('Chance')
   final double chance;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellProcCooldown,
-    specialValues: {
-      0: FoxyConstMessages.metadataSpellProcCooldownSpecialValues,
-    },
-    description: FoxyConstMessages.metadataSpellProcCooldownDescription,
+    FoxyMetadataMessages.spellProcCooldown,
+    specialValues: {0: FoxyMetadataMessages.spellProcCooldownSpecialValues},
+    description: FoxyMetadataMessages.spellProcCooldownDescription,
   )
   @FoxyFullField('Cooldown')
   final int cooldown;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellProcCharges,
-    specialValues: {
-      0: FoxyConstMessages.metadataSpellProcChargesSpecialValues2,
-    },
-    description: FoxyConstMessages.metadataSpellProcChargesDescription2,
+    FoxyMetadataMessages.spellProcCharges,
+    specialValues: {0: FoxyMetadataMessages.spellProcChargesSpecialValues2},
+    description: FoxyMetadataMessages.spellProcChargesDescription2,
   )
   @FoxyFullField('Charges')
   final int charges;

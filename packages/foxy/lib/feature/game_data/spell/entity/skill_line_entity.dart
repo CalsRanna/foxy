@@ -17,7 +17,7 @@ class SkillLineEntity with _SkillLineEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSkillLineCategoryId,
+    FoxyMetadataMessages.skillLineCategoryId,
     table: 'foxy.dbc_skill_line_category',
     column: 'ID',
   )
@@ -25,7 +25,7 @@ class SkillLineEntity with _SkillLineEntityMixin {
   final int categoryId;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSkillLineSkillCostsId,
+    FoxyMetadataMessages.skillLineSkillCostsId,
     table: 'foxy.dbc_skill_costs_data',
     column: 'ID',
   )
@@ -135,7 +135,7 @@ class SkillLineEntity with _SkillLineEntityMixin {
   final int descriptionLangFlags;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSkillLineSpellIconId,
+    FoxyMetadataMessages.skillLineSpellIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )

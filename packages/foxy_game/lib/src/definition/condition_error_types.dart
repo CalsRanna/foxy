@@ -4,511 +4,265 @@ import 'package:foxy_i18n/message.dart';
 
 abstract final class ConditionErrorTypes {
   static const conditionErrorTypeOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue0,
-    1: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue1,
-    2: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue2,
-    3: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue3,
-    4: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue4,
-    5: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue5,
-    6: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue6,
-    7: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue7,
-    8: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue8,
-    9: FoxyConstMessages.gameConditionErrorTypesConditionErrorTypeOptionsValue9,
-    10: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue10,
-    11: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue11,
-    12: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue12,
-    13: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue13,
-    14: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue14,
-    15: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue15,
-    16: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue16,
-    17: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue17,
-    18: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue18,
-    19: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue19,
-    20: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue20,
-    21: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue21,
-    22: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue22,
-    23: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue23,
-    24: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue24,
-    25: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue25,
-    26: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue26,
-    27: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue27,
-    28: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue28,
-    29: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue29,
-    30: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue30,
-    31: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue31,
-    32: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue32,
-    33: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue33,
-    34: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue34,
-    35: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue35,
-    36: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue36,
-    37: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue37,
-    38: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue38,
-    39: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue39,
-    40: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue40,
-    41: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue41,
-    42: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue42,
-    43: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue43,
-    44: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue44,
-    45: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue45,
-    46: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue46,
-    47: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue47,
-    48: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue48,
-    49: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue49,
-    50: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue50,
-    51: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue51,
-    52: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue52,
-    53: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue53,
-    54: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue54,
-    55: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue55,
-    56: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue56,
-    57: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue57,
-    58: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue58,
-    59: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue59,
-    60: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue60,
-    61: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue61,
-    62: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue62,
-    63: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue63,
-    64: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue64,
-    65: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue65,
-    66: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue66,
-    67: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue67,
-    68: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue68,
-    69: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue69,
-    70: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue70,
-    71: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue71,
-    72: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue72,
-    73: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue73,
-    74: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue74,
-    75: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue75,
-    76: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue76,
-    77: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue77,
-    78: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue78,
-    79: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue79,
-    80: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue80,
-    81: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue81,
-    82: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue82,
-    83: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue83,
-    84: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue84,
-    85: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue85,
-    86: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue86,
-    87: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue87,
-    88: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue88,
-    89: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue89,
-    90: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue90,
-    91: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue91,
-    92: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue92,
-    93: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue93,
-    94: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue94,
-    95: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue95,
-    96: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue96,
-    97: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue97,
-    98: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue98,
-    99: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue99,
-    100: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue100,
-    101: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue101,
-    102: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue102,
-    103: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue103,
-    104: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue104,
-    105: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue105,
-    106: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue106,
-    107: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue107,
-    108: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue108,
-    109: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue109,
-    110: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue110,
-    111: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue111,
-    112: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue112,
-    113: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue113,
-    114: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue114,
-    115: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue115,
-    116: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue116,
-    117: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue117,
-    118: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue118,
-    119: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue119,
-    120: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue120,
-    121: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue121,
-    122: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue122,
-    123: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue123,
-    124: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue124,
-    125: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue125,
-    126: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue126,
-    127: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue127,
-    128: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue128,
-    129: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue129,
-    130: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue130,
-    131: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue131,
-    132: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue132,
-    133: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue133,
-    134: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue134,
-    135: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue135,
-    136: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue136,
-    137: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue137,
-    138: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue138,
-    139: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue139,
-    140: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue140,
-    141: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue141,
-    142: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue142,
-    143: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue143,
-    144: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue144,
-    145: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue145,
-    146: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue146,
-    147: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue147,
-    148: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue148,
-    149: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue149,
-    150: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue150,
-    151: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue151,
-    152: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue152,
-    153: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue153,
-    154: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue154,
-    155: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue155,
-    156: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue156,
-    157: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue157,
-    158: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue158,
-    159: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue159,
-    160: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue160,
-    161: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue161,
-    162: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue162,
-    163: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue163,
-    164: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue164,
-    165: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue165,
-    166: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue166,
-    167: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue167,
-    168: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue168,
-    169: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue169,
-    170: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue170,
-    171: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue171,
-    172: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue172,
-    173: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue173,
-    174: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue174,
-    175: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue175,
-    176: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue176,
-    177: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue177,
-    178: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue178,
-    179: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue179,
-    180: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue180,
-    181: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue181,
-    182: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue182,
-    183: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue183,
-    184: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue184,
-    185: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue185,
-    186: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue186,
-    187: FoxyConstMessages
-        .gameConditionErrorTypesConditionErrorTypeOptionsValue187,
+    0: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue0,
+    1: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue1,
+    2: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue2,
+    3: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue3,
+    4: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue4,
+    5: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue5,
+    6: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue6,
+    7: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue7,
+    8: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue8,
+    9: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue9,
+    10: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue10,
+    11: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue11,
+    12: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue12,
+    13: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue13,
+    14: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue14,
+    15: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue15,
+    16: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue16,
+    17: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue17,
+    18: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue18,
+    19: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue19,
+    20: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue20,
+    21: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue21,
+    22: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue22,
+    23: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue23,
+    24: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue24,
+    25: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue25,
+    26: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue26,
+    27: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue27,
+    28: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue28,
+    29: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue29,
+    30: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue30,
+    31: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue31,
+    32: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue32,
+    33: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue33,
+    34: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue34,
+    35: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue35,
+    36: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue36,
+    37: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue37,
+    38: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue38,
+    39: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue39,
+    40: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue40,
+    41: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue41,
+    42: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue42,
+    43: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue43,
+    44: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue44,
+    45: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue45,
+    46: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue46,
+    47: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue47,
+    48: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue48,
+    49: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue49,
+    50: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue50,
+    51: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue51,
+    52: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue52,
+    53: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue53,
+    54: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue54,
+    55: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue55,
+    56: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue56,
+    57: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue57,
+    58: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue58,
+    59: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue59,
+    60: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue60,
+    61: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue61,
+    62: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue62,
+    63: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue63,
+    64: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue64,
+    65: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue65,
+    66: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue66,
+    67: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue67,
+    68: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue68,
+    69: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue69,
+    70: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue70,
+    71: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue71,
+    72: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue72,
+    73: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue73,
+    74: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue74,
+    75: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue75,
+    76: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue76,
+    77: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue77,
+    78: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue78,
+    79: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue79,
+    80: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue80,
+    81: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue81,
+    82: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue82,
+    83: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue83,
+    84: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue84,
+    85: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue85,
+    86: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue86,
+    87: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue87,
+    88: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue88,
+    89: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue89,
+    90: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue90,
+    91: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue91,
+    92: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue92,
+    93: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue93,
+    94: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue94,
+    95: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue95,
+    96: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue96,
+    97: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue97,
+    98: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue98,
+    99: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue99,
+    100: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue100,
+    101: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue101,
+    102: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue102,
+    103: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue103,
+    104: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue104,
+    105: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue105,
+    106: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue106,
+    107: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue107,
+    108: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue108,
+    109: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue109,
+    110: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue110,
+    111: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue111,
+    112: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue112,
+    113: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue113,
+    114: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue114,
+    115: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue115,
+    116: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue116,
+    117: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue117,
+    118: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue118,
+    119: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue119,
+    120: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue120,
+    121: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue121,
+    122: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue122,
+    123: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue123,
+    124: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue124,
+    125: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue125,
+    126: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue126,
+    127: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue127,
+    128: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue128,
+    129: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue129,
+    130: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue130,
+    131: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue131,
+    132: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue132,
+    133: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue133,
+    134: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue134,
+    135: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue135,
+    136: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue136,
+    137: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue137,
+    138: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue138,
+    139: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue139,
+    140: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue140,
+    141: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue141,
+    142: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue142,
+    143: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue143,
+    144: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue144,
+    145: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue145,
+    146: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue146,
+    147: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue147,
+    148: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue148,
+    149: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue149,
+    150: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue150,
+    151: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue151,
+    152: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue152,
+    153: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue153,
+    154: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue154,
+    155: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue155,
+    156: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue156,
+    157: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue157,
+    158: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue158,
+    159: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue159,
+    160: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue160,
+    161: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue161,
+    162: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue162,
+    163: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue163,
+    164: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue164,
+    165: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue165,
+    166: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue166,
+    167: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue167,
+    168: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue168,
+    169: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue169,
+    170: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue170,
+    171: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue171,
+    172: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue172,
+    173: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue173,
+    174: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue174,
+    175: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue175,
+    176: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue176,
+    177: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue177,
+    178: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue178,
+    179: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue179,
+    180: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue180,
+    181: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue181,
+    182: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue182,
+    183: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue183,
+    184: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue184,
+    185: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue185,
+    186: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue186,
+    187: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue187,
   };
 
   static const conditionCustomErrorOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue0,
-    1: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue1,
-    2: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue2,
-    3: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue3,
-    4: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue4,
-    5: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue5,
-    6: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue6,
-    7: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue7,
-    8: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue8,
-    9: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue9,
-    10: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue10,
-    11: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue11,
-    12: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue12,
-    13: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue13,
-    14: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue14,
-    15: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue15,
-    16: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue16,
-    17: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue17,
-    18: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue18,
-    19: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue19,
-    20: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue20,
-    21: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue21,
-    22: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue22,
-    23: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue23,
-    24: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue24,
-    25: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue25,
-    26: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue26,
-    27: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue27,
-    28: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue28,
-    29: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue29,
-    30: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue30,
-    31: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue31,
-    32: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue32,
-    33: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue33,
-    34: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue34,
-    35: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue35,
-    36: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue36,
-    37: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue37,
-    38: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue38,
-    39: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue39,
-    40: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue40,
-    41: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue41,
-    42: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue42,
-    43: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue43,
-    44: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue44,
-    45: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue45,
-    46: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue46,
-    47: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue47,
-    48: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue48,
-    49: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue49,
-    50: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue50,
-    51: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue51,
-    52: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue52,
-    53: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue53,
-    54: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue54,
-    55: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue55,
-    56: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue56,
-    57: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue57,
-    58: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue58,
-    59: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue59,
-    60: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue60,
-    61: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue61,
-    62: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue62,
-    63: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue63,
-    64: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue64,
-    65: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue65,
-    66: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue66,
-    67: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue67,
+    0: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue0,
+    1: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue1,
+    2: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue2,
+    3: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue3,
+    4: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue4,
+    5: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue5,
+    6: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue6,
+    7: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue7,
+    8: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue8,
+    9: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue9,
+    10: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue10,
+    11: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue11,
+    12: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue12,
+    13: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue13,
+    14: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue14,
+    15: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue15,
+    16: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue16,
+    17: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue17,
+    18: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue18,
+    19: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue19,
+    20: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue20,
+    21: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue21,
+    22: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue22,
+    23: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue23,
+    24: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue24,
+    25: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue25,
+    26: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue26,
+    27: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue27,
+    28: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue28,
+    29: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue29,
+    30: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue30,
+    31: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue31,
+    32: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue32,
+    33: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue33,
+    34: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue34,
+    35: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue35,
+    36: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue36,
+    37: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue37,
+    38: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue38,
+    39: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue39,
+    40: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue40,
+    41: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue41,
+    42: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue42,
+    43: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue43,
+    44: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue44,
+    45: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue45,
+    46: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue46,
+    47: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue47,
+    48: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue48,
+    49: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue49,
+    50: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue50,
+    51: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue51,
+    52: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue52,
+    53: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue53,
+    54: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue54,
+    55: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue55,
+    56: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue56,
+    57: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue57,
+    58: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue58,
+    59: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue59,
+    60: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue60,
+    61: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue61,
+    62: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue62,
+    63: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue63,
+    64: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue64,
+    65: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue65,
+    66: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue66,
+    67: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue67,
     68: FoxyMessage.literal('68'),
     69: FoxyMessage.literal('69'),
     70: FoxyMessage.literal('70'),
@@ -516,47 +270,31 @@ abstract final class ConditionErrorTypes {
     72: FoxyMessage.literal('72'),
     73: FoxyMessage.literal('73'),
     74: FoxyMessage.literal('74'),
-    75: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue75,
-    76: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue76,
-    77: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue77,
-    78: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue78,
-    79: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue79,
+    75: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue75,
+    76: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue76,
+    77: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue77,
+    78: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue78,
+    79: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue79,
     80: FoxyMessage.literal('80'),
     81: FoxyMessage.literal('81'),
     82: FoxyMessage.literal('82'),
-    83: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue83,
-    84: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue84,
-    85: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue85,
-    86: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue86,
-    87: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue87,
-    88: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue88,
+    83: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue83,
+    84: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue84,
+    85: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue85,
+    86: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue86,
+    87: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue87,
+    88: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue88,
     89: FoxyMessage.literal('89'),
-    90: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue90,
+    90: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue90,
     91: FoxyMessage.literal('91'),
     92: FoxyMessage.literal('92'),
     93: FoxyMessage.literal('93'),
     94: FoxyMessage.literal('94'),
     95: FoxyMessage.literal('95'),
-    96: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue96,
-    97: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue97,
-    98: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue98,
-    99: FoxyConstMessages
-        .gameConditionErrorTypesConditionCustomErrorOptionsValue99,
+    96: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue96,
+    97: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue97,
+    98: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue98,
+    99: FoxyGameConditionMessages.errorTypesConditionCustomErrorOptionsValue99,
   };
 }
 

@@ -11,7 +11,7 @@ abstract final class TalentConstants {
 
   /// Talent.dbc `Flags` / AzerothCore `addToSpellBook` values for 3.3.5a.
   static const talentAddToSpellBookOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameTalentOptionsTalentAddToSpellBookOptionsValue0,
-    1: FoxyConstMessages.gameTalentOptionsTalentAddToSpellBookOptionsValue1,
+    0: FoxyGameTalentMessages.optionsTalentAddToSpellBookOptionsValue0,
+    1: FoxyGameTalentMessages.optionsTalentAddToSpellBookOptionsValue1,
   };
 }

@@ -13,7 +13,7 @@ part 'player_create_info_item_entity.g.dart';
 class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataPlayerCreateInfoActionRace,
+    FoxyMetadataMessages.playerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerCreateItemRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -21,7 +21,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataPlayerCreateInfoActionLabelClass,
+    FoxyMetadataMessages.playerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerCreateItemClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -29,7 +29,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureQuestItemItemId,
+    FoxyMetadataMessages.creatureQuestItemItemId,
     table: 'item_template',
     column: 'entry',
   )

@@ -10,17 +10,17 @@ part 'smart_script_entity.g.dart';
 class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEntryOrGuid,
+    FoxyMetadataMessages.smartScriptEntryOrGuid,
     dependsOn: ['sourceType', 'entryOrGuid'],
     branches: SmartScriptFieldSemantics.entryOrGuid,
-    description: FoxyConstMessages.metadataSmartScriptEntryOrGuidDescription,
+    description: FoxyMetadataMessages.smartScriptEntryOrGuidDescription,
   )
   @FoxyFullField('entryorguid', key: true)
   final int entryOrGuid;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSmartScriptSourceType,
+    FoxyMetadataMessages.smartScriptSourceType,
     values: SmartScriptConstants.sourceTypes,
   )
   @FoxyFullField('source_type', key: true)
@@ -32,45 +32,45 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSmartScriptLink,
-    specialValues: {0: FoxyConstMessages.metadataSmartScriptLinkSpecialValues},
-    description: FoxyConstMessages.metadataSmartScriptLinkDescription,
+    FoxyMetadataMessages.smartScriptLink,
+    specialValues: {0: FoxyMetadataMessages.smartScriptLinkSpecialValues},
+    description: FoxyMetadataMessages.smartScriptLinkDescription,
   )
   @FoxyFullField('link', key: true)
   final int link;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSmartScriptEventType,
+    FoxyMetadataMessages.smartScriptEventType,
     values: SmartScriptConstants.eventTypes,
   )
   @FoxyFullField('event_type')
   final int eventType;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSmartScriptEventPhaseMask,
+    FoxyMetadataMessages.smartScriptEventPhaseMask,
     flags: SmartScriptConstants.eventPhaseFlagItems,
-    description: FoxyConstMessages.metadataSmartScriptEventPhaseMaskDescription,
+    description: FoxyMetadataMessages.smartScriptEventPhaseMaskDescription,
   )
   @FoxyFullField('event_phase_mask')
   final int eventPhaseMask;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataCreatureTextProbability,
-    description: FoxyConstMessages.metadataSmartScriptEventChanceDescription,
+    FoxyMetadataMessages.creatureTextProbability,
+    description: FoxyMetadataMessages.smartScriptEventChanceDescription,
   )
   @FoxyFullField('event_chance')
   final int eventChance;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSmartScriptEventFlags,
+    FoxyMetadataMessages.smartScriptEventFlags,
     flags: SmartScriptConstants.eventFlagItems,
   )
   @FoxyFullField('event_flags')
   final int eventFlags;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEventParam1,
+    FoxyMetadataMessages.smartScriptEventParam1,
     dependsOn: ['eventType'],
     branches: SmartScriptFieldSemantics.eventParam1,
   )
@@ -78,7 +78,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int eventParam1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEventParam2,
+    FoxyMetadataMessages.smartScriptEventParam2,
     dependsOn: ['eventType'],
     branches: SmartScriptFieldSemantics.eventParam2,
   )
@@ -86,7 +86,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int eventParam2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEventParam3,
+    FoxyMetadataMessages.smartScriptEventParam3,
     dependsOn: ['eventType'],
     branches: SmartScriptFieldSemantics.eventParam3,
   )
@@ -94,7 +94,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int eventParam3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEventParam4,
+    FoxyMetadataMessages.smartScriptEventParam4,
     dependsOn: ['eventType'],
     branches: SmartScriptFieldSemantics.eventParam4,
   )
@@ -102,7 +102,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int eventParam4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEventParam5,
+    FoxyMetadataMessages.smartScriptEventParam5,
     dependsOn: ['eventType'],
     branches: SmartScriptFieldSemantics.eventParam5,
   )
@@ -110,7 +110,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int eventParam5;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptEventParam6,
+    FoxyMetadataMessages.smartScriptEventParam6,
     dependsOn: ['eventType'],
     branches: SmartScriptFieldSemantics.eventParam6,
   )
@@ -119,14 +119,14 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSmartScriptActionType,
+    FoxyMetadataMessages.smartScriptActionType,
     values: SmartScriptConstants.actionTypes,
   )
   @FoxyFullField('action_type')
   final int actionType;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptActionParam1,
+    FoxyMetadataMessages.smartScriptActionParam1,
     dependsOn: ['actionType', 'actionParam2'],
     branches: SmartScriptFieldSemantics.actionParam1,
   )
@@ -134,7 +134,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int actionParam1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptActionParam2,
+    FoxyMetadataMessages.smartScriptActionParam2,
     dependsOn: ['actionType'],
     branches: SmartScriptFieldSemantics.actionParam2,
   )
@@ -142,7 +142,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int actionParam2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptActionParam3,
+    FoxyMetadataMessages.smartScriptActionParam3,
     dependsOn: ['actionType'],
     branches: SmartScriptFieldSemantics.actionParam3,
   )
@@ -150,7 +150,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int actionParam3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptActionParam4,
+    FoxyMetadataMessages.smartScriptActionParam4,
     dependsOn: ['actionType'],
     branches: SmartScriptFieldSemantics.actionParam4,
   )
@@ -158,7 +158,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int actionParam4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptActionParam5,
+    FoxyMetadataMessages.smartScriptActionParam5,
     dependsOn: ['actionType'],
     branches: SmartScriptFieldSemantics.actionParam5,
   )
@@ -166,7 +166,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int actionParam5;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptActionParam6,
+    FoxyMetadataMessages.smartScriptActionParam6,
     dependsOn: ['actionType'],
     branches: SmartScriptFieldSemantics.actionParam6,
   )
@@ -175,14 +175,14 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSmartScriptTargetType,
+    FoxyMetadataMessages.smartScriptTargetType,
     values: SmartScriptConstants.targetTypes,
   )
   @FoxyFullField('target_type')
   final int targetType;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptTargetParam1,
+    FoxyMetadataMessages.smartScriptTargetParam1,
     dependsOn: ['targetType'],
     branches: SmartScriptFieldSemantics.targetParam1,
   )
@@ -190,7 +190,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int targetParam1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptTargetParam2,
+    FoxyMetadataMessages.smartScriptTargetParam2,
     dependsOn: ['targetType'],
     branches: SmartScriptFieldSemantics.targetParam2,
   )
@@ -198,7 +198,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int targetParam2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptTargetParam3,
+    FoxyMetadataMessages.smartScriptTargetParam3,
     dependsOn: ['targetType'],
     branches: SmartScriptFieldSemantics.targetParam3,
   )
@@ -206,7 +206,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int targetParam3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSmartScriptTargetParam4,
+    FoxyMetadataMessages.smartScriptTargetParam4,
     dependsOn: ['targetType'],
     branches: SmartScriptFieldSemantics.targetParam4,
   )
@@ -223,8 +223,8 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final double targetZ;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSmartScriptTargetO,
-    description: FoxyConstMessages.metadataSmartScriptTargetODescription,
+    FoxyMetadataMessages.smartScriptTargetO,
+    description: FoxyMetadataMessages.smartScriptTargetODescription,
   )
   @FoxyFullField('target_o')
   final double targetO;

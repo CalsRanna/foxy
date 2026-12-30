@@ -115,7 +115,7 @@ class SetupStatusViewModel {
   Future<bool> saveClientDir(String path) async {
     if (!await _validatePath(
       clientDirError,
-      FoxyConstMessages.metadataSetupStatusViewModelClientDirectory,
+      FoxyMetadataMessages.setupStatusViewModelClientDirectory,
       path,
     )) {
       return false;
@@ -123,7 +123,7 @@ class SetupStatusViewModel {
     final mpq = _findMpqDir(path.trim());
     if (mpq == null) {
       clientDirError.value =
-          FoxyConstMessages.metadataSetupStatusViewModelMpqArchiveNotFound;
+          FoxyMetadataMessages.setupStatusViewModelMpqArchiveNotFound;
       return false;
     }
     await _configUtil.update({
@@ -144,7 +144,7 @@ class SetupStatusViewModel {
   Future<bool> saveServerDir(String path) async {
     if (!await _validatePath(
       serverDirError,
-      FoxyConstMessages.metadataSetupStatusViewModelServerDirectory,
+      FoxyMetadataMessages.setupStatusViewModelServerDirectory,
       path,
     )) {
       return false;
@@ -152,7 +152,7 @@ class SetupStatusViewModel {
     final dbc = await _findDbcDir(path.trim());
     if (dbc == null) {
       serverDirError.value =
-          FoxyConstMessages.metadataSetupStatusViewModelDbcFilesNotFound;
+          FoxyMetadataMessages.setupStatusViewModelDbcFilesNotFound;
       return false;
     }
     await _configUtil.update({

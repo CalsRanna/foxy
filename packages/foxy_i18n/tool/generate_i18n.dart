@@ -14,10 +14,11 @@ void main(List<String> args) {
   final check = args.contains('--check');
   writeGenerated('lib/src/l10n/foxy_message_ids.g.dart', generated.id, check);
   writeGenerated(
-    'lib/src/l10n/foxy_const_messages.g.dart',
-    generated.msg,
+    'lib/src/l10n/foxy_const_messages.dart',
+    generated.constBarrel,
     check,
   );
+  writeGeneratedDirectory('lib/src/l10n/const', generated.constFiles, check);
   writeGenerated(
     'lib/src/l10n/foxy_message_accessors.g.dart',
     generated.terms,
@@ -35,8 +36,88 @@ void main(List<String> args) {
   );
 }
 
-/// Produces typed message IDs, const message constants, a fluent accessor tree,
-/// and two standalone precompiled data libraries from the same YAML schema.
+const _constGroupSingular = {
+  'assets': 'Asset',
+  'errors': 'Error',
+  'filters': 'Filter',
+  'modules': 'Module',
+  'tabs': 'Tab',
+  'uiDefaults': 'UiDefault',
+};
+
+const _dartReservedWords = {
+  'abstract',
+  'as',
+  'assert',
+  'async',
+  'await',
+  'base',
+  'break',
+  'case',
+  'catch',
+  'class',
+  'const',
+  'continue',
+  'covariant',
+  'default',
+  'deferred',
+  'do',
+  'dynamic',
+  'else',
+  'enum',
+  'export',
+  'extends',
+  'extension',
+  'external',
+  'factory',
+  'false',
+  'final',
+  'finally',
+  'for',
+  'Function',
+  'get',
+  'hide',
+  'if',
+  'implements',
+  'import',
+  'in',
+  'interface',
+  'is',
+  'late',
+  'library',
+  'mixin',
+  'new',
+  'null',
+  'of',
+  'on',
+  'operator',
+  'part',
+  'required',
+  'rethrow',
+  'return',
+  'sealed',
+  'set',
+  'show',
+  'static',
+  'super',
+  'switch',
+  'sync',
+  'this',
+  'throw',
+  'true',
+  'try',
+  'type',
+  'typedef',
+  'var',
+  'void',
+  'when',
+  'while',
+  'with',
+  'yield',
+};
+
+/// Produces typed message IDs, grouped const message classes, a fluent accessor
+/// tree, and two standalone precompiled data libraries from the same YAML schema.
 GeneratedTexts generate(
   Map<String, String> chinese,
   Map<String, String> english,
@@ -88,18 +169,70 @@ GeneratedTexts generate(
     ..writeln('  const FoxyMessageId(this.path, {this.pluralSlot});')
     ..writeln('}');
 
-  final msgOut = _partHeader('foxy_const_messages.dart')
-    ..writeln(
-      '/// Compile-time constant message references for all parameterless entries.',
-    )
-    ..writeln('abstract final class FoxyConstMessages {');
+  final constGroups =
+      <
+        String,
+        ({String namespace, List<({String member, String id})> items})
+      >{};
+  final constMembersByClass = <String, Set<String>>{};
   for (final entry in entryList) {
     if (entry.names.isNotEmpty) continue;
-    msgOut.writeln(
-      '  static const ${entry.id} = FoxyMessage.of(FoxyMessageId.${entry.id});',
-    );
+    final (:className, :namespace, :member) = _constTarget(entry.path);
+    if (!RegExp(r'^[a-z][a-zA-Z0-9]*$').hasMatch(member) ||
+        _dartReservedWords.contains(member)) {
+      throw FormatException(
+        'Invalid const member "$member" in $className for ${entry.path}',
+      );
+    }
+    final seen = constMembersByClass.putIfAbsent(className, () => <String>{});
+    if (!seen.add(member)) {
+      throw FormatException(
+        'Duplicate const member "$member" in $className for ${entry.path}',
+      );
+    }
+    constGroups
+        .putIfAbsent(
+          className,
+          () => (namespace: namespace, items: <({String member, String id})>[]),
+        )
+        .items
+        .add((member: member, id: entry.id));
   }
-  msgOut.writeln('}');
+
+  final constFiles = <String, String>{};
+  final sortedClasses = constGroups.keys.toList()..sort();
+  final barrelOut = StringBuffer()
+    ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
+    ..writeln('// dart format off')
+    ..writeln();
+  for (final className in sortedClasses) {
+    final fileName = '${_snakeCase(className)}.dart';
+    final group = constGroups[className]!;
+    final items = [...group.items]
+      ..sort((a, b) => a.member.compareTo(b.member));
+    final fileOut = StringBuffer()
+      ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
+      ..writeln('// dart format off')
+      ..writeln()
+      ..writeln("import 'package:foxy_i18n/src/l10n/foxy_message.dart';")
+      ..writeln("import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';")
+      ..writeln()
+      ..writeln(
+        '/// Compile-time constant message references for `${group.namespace}.*`.',
+      )
+      ..writeln('abstract final class $className {');
+    for (final item in items) {
+      fileOut.writeln(
+        '  static const ${item.member} = FoxyMessage.of(FoxyMessageId.${item.id});',
+      );
+    }
+    fileOut.writeln('}');
+    if (constFiles.containsKey(fileName)) {
+      throw FormatException('Duplicate const file: $fileName');
+    }
+    constFiles[fileName] = fileOut.toString();
+    barrelOut.writeln("export 'package:foxy_i18n/src/l10n/const/$fileName';");
+  }
 
   final termsOut = _partHeader('foxy_message_accessors.dart');
   var firstGroup = true;
@@ -143,7 +276,8 @@ GeneratedTexts generate(
 
   return GeneratedTexts(
     id: idOut.toString(),
-    msg: msgOut.toString(),
+    constBarrel: barrelOut.toString(),
+    constFiles: Map.unmodifiable(constFiles),
     terms: termsOut.toString(),
     zh: zhOut,
     en: enOut,
@@ -161,8 +295,74 @@ void writeGenerated(String path, String code, bool check) {
       );
     }
   } else {
+    file.parent.createSync(recursive: true);
     file.writeAsStringSync(normalized);
   }
+}
+
+void writeGeneratedDirectory(
+  String dirPath,
+  Map<String, String> files,
+  bool check,
+) {
+  final dir = Directory(dirPath);
+  if (check) {
+    if (!dir.existsSync()) {
+      throw StateError(
+        'Run dart run tool/generate_i18n.dart in packages/foxy_i18n',
+      );
+    }
+    final existing = dir
+        .listSync(followLinks: false)
+        .whereType<File>()
+        .map((file) => p.basename(file.path))
+        .toSet();
+    if (existing.length != files.length || !existing.containsAll(files.keys)) {
+      throw StateError(
+        'Run dart run tool/generate_i18n.dart in packages/foxy_i18n',
+      );
+    }
+    for (final entry in files.entries) {
+      writeGenerated(p.join(dirPath, entry.key), entry.value, true);
+    }
+    return;
+  }
+
+  dir.createSync(recursive: true);
+  for (final existing in dir.listSync(followLinks: false).whereType<File>()) {
+    final name = p.basename(existing.path);
+    if (!files.containsKey(name)) {
+      existing.deleteSync();
+    }
+  }
+  for (final entry in files.entries) {
+    writeGenerated(p.join(dirPath, entry.key), entry.value, false);
+  }
+}
+
+({String className, String namespace, String member}) _constTarget(
+  String path,
+) {
+  final parts = path.split('.');
+  if (parts.first == 'game') {
+    if (parts.length < 3) {
+      throw FormatException('Expected game.<domain>.<key>: $path');
+    }
+    return (
+      className: 'FoxyGame${_upper(parts[1])}Messages',
+      namespace: 'game.${parts[1]}',
+      member: _symbol(parts.skip(2).join('.')),
+    );
+  }
+  if (parts.length < 2) {
+    throw FormatException('Expected <namespace>.<key>: $path');
+  }
+  final group = _constGroupSingular[parts.first] ?? _upper(parts.first);
+  return (
+    className: 'Foxy${group}Messages',
+    namespace: parts.first,
+    member: _symbol(parts.skip(1).join('.')),
+  );
 }
 
 Map<String, String> _files(String locale) {
@@ -183,6 +383,13 @@ StringBuffer _partHeader(String owner) => StringBuffer()
   ..writeln('// dart format off')
   ..writeln("part of '$owner';")
   ..writeln();
+
+String _snakeCase(String pascalCase) => pascalCase
+    .replaceAllMapped(
+      RegExp('(?<=[a-z0-9])([A-Z])'),
+      (match) => '_${match[1]!}',
+    )
+    .toLowerCase();
 
 String _symbol(String path) {
   final parts = path.split('.');
@@ -210,14 +417,16 @@ String _writeCatalog({
 
 final class GeneratedTexts {
   final String id;
-  final String msg;
+  final String constBarrel;
+  final Map<String, String> constFiles;
   final String terms;
   final String zh;
   final String en;
 
   const GeneratedTexts({
     required this.id,
-    required this.msg,
+    required this.constBarrel,
+    required this.constFiles,
     required this.terms,
     required this.zh,
     required this.en,

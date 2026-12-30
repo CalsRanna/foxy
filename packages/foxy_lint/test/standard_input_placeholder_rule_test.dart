@@ -14,18 +14,17 @@ void main() {
 @reflectiveTest
 class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
   static const _localizedFilters = r"""
-abstract final class FoxyConstMessages {
-  static const filtersEntry = '编号（entry）';
-  static const filtersName = '名称（name）';
-  static const other = '其他';
+abstract final class FoxyFilterMessages {
+  static const entry = '编号（entry）';
+  static const name = '名称（name）';
 }
 class FoxyListModule<T extends Record> {
   final T filters;
   const FoxyListModule({required this.filters});
 }
 const _module = FoxyListModule(filters: (
-  entry: FoxyConstMessages.filtersEntry,
-  name: FoxyConstMessages.filtersName,
+  entry: FoxyFilterMessages.entry,
+  name: FoxyFilterMessages.name,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});
@@ -102,8 +101,10 @@ class SampleListPage {
 
   void test_literalAndOtherFilters_report() async {
     const source = r"""
-class FoxyConstMessages {
-  static const filtersEntry = '编号（entry）';
+abstract final class FoxyFilterMessages {
+  static const entry = '编号（entry）';
+}
+abstract final class FoxyCommonMessages {
   static const other = '其他';
 }
 class FoxyListModule<T extends Record> {
@@ -112,7 +113,7 @@ class FoxyListModule<T extends Record> {
 }
 const _module = FoxyListModule(filters: (
   entry: '编号（entry）',
-  name: FoxyConstMessages.other,
+  name: FoxyCommonMessages.other,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});
@@ -134,8 +135,8 @@ Object build(Context context) => FoxyListPageLayout(
     await assertDiagnostics(source, [
       lint(source.lastIndexOf("'编号（entry）'"), "'编号（entry）'".length),
       lint(
-        source.lastIndexOf('FoxyConstMessages.other'),
-        'FoxyConstMessages.other'.length,
+        source.lastIndexOf('FoxyCommonMessages.other'),
+        'FoxyCommonMessages.other'.length,
       ),
     ]);
   }
@@ -160,17 +161,17 @@ Object build(Context context) => FoxyListPageLayout(
 
   void test_reorderedAndUnusedLabels_report() async {
     const source = r"""
-abstract final class FoxyConstMessages {
-  static const filtersEntry = 1;
-  static const filtersName = 2;
+abstract final class FoxyFilterMessages {
+  static const entry = 1;
+  static const name = 2;
 }
 class FoxyListModule<T extends Record> {
   final T filters;
   const FoxyListModule({required this.filters});
 }
 const _module = FoxyListModule(filters: (
-  entry: FoxyConstMessages.filtersEntry,
-  name: FoxyConstMessages.filtersName,
+  entry: FoxyFilterMessages.entry,
+  name: FoxyFilterMessages.name,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});
@@ -192,8 +193,8 @@ Object build(Context context) => FoxyListPageLayout(
 """;
     await assertDiagnostics(source, [
       lint(
-        source.indexOf('FoxyConstMessages.filtersName'),
-        'FoxyConstMessages.filtersName'.length,
+        source.indexOf('FoxyFilterMessages.name'),
+        'FoxyFilterMessages.name'.length,
       ),
       lint(
         source.indexOf('placeholder: context.t.resolve(_module.filters.name)'),
@@ -204,19 +205,19 @@ Object build(Context context) => FoxyListPageLayout(
 
   void test_standardListPlaceholders_doesNotReport() async {
     await assertNoDiagnostics(r"""
-abstract final class FoxyConstMessages {
-  static const filtersEntry = '编号（entry）';
-  static const filtersName = '名称（name）';
-  static const filtersRank = '法术编号（SpellRank0..8）';
+abstract final class FoxyFilterMessages {
+  static const entry = '编号（entry）';
+  static const name = '名称（name）';
+  static const rank = '法术编号（SpellRank0..8）';
 }
 class FoxyListModule<T extends Record> {
   final T filters;
   const FoxyListModule({required this.filters});
 }
 const _module = FoxyListModule(filters: (
-  entry: FoxyConstMessages.filtersEntry,
-  name: FoxyConstMessages.filtersName,
-  rank: FoxyConstMessages.filtersRank,
+  entry: FoxyFilterMessages.entry,
+  name: FoxyFilterMessages.name,
+  rank: FoxyFilterMessages.rank,
 ));
 class FoxyListPageLayout {
   FoxyListPageLayout({List<Object>? filters});

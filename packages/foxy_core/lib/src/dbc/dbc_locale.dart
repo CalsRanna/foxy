@@ -7,84 +7,84 @@ class DbcLocale {
   static const enUS = DbcLocale(
     index: 0,
     code: 'enUS',
-    label: FoxyConstMessages.metadataDbcLocaleEnUS,
+    label: FoxyMetadataMessages.dbcLocaleEnUS,
   );
   static const koKR = DbcLocale(
     index: 1,
     code: 'koKR',
-    label: FoxyConstMessages.metadataDbcLocaleKoKR,
+    label: FoxyMetadataMessages.dbcLocaleKoKR,
   );
   static const frFR = DbcLocale(
     index: 2,
     code: 'frFR',
-    label: FoxyConstMessages.metadataDbcLocaleFrFR,
+    label: FoxyMetadataMessages.dbcLocaleFrFR,
   );
 
   static const deDE = DbcLocale(
     index: 3,
     code: 'deDE',
-    label: FoxyConstMessages.metadataDbcLocaleDeDE,
+    label: FoxyMetadataMessages.dbcLocaleDeDE,
   );
 
   static const zhCN = DbcLocale(
     index: 4,
     code: 'zhCN',
-    label: FoxyConstMessages.metadataDbcLocaleZhCN,
+    label: FoxyMetadataMessages.dbcLocaleZhCN,
   );
   static const zhTW = DbcLocale(
     index: 5,
     code: 'zhTW',
-    label: FoxyConstMessages.metadataDbcLocaleZhTW,
+    label: FoxyMetadataMessages.dbcLocaleZhTW,
   );
   static const esES = DbcLocale(
     index: 6,
     code: 'esES',
-    label: FoxyConstMessages.metadataDbcLocaleEsES,
+    label: FoxyMetadataMessages.dbcLocaleEsES,
   );
   static const esMX = DbcLocale(
     index: 7,
     code: 'esMX',
-    label: FoxyConstMessages.metadataDbcLocaleEsMX,
+    label: FoxyMetadataMessages.dbcLocaleEsMX,
   );
   static const ruRU = DbcLocale(
     index: 8,
     code: 'ruRU',
-    label: FoxyConstMessages.metadataDbcLocaleRuRU,
+    label: FoxyMetadataMessages.dbcLocaleRuRU,
   );
   static const jaJP = DbcLocale(
     index: 9,
     code: 'jaJP',
-    label: FoxyConstMessages.metadataDbcLocaleJaJP,
+    label: FoxyMetadataMessages.dbcLocaleJaJP,
   );
   static const ptPT = DbcLocale(
     index: 10,
     code: 'ptPT',
-    label: FoxyConstMessages.metadataDbcLocalePtPT,
+    label: FoxyMetadataMessages.dbcLocalePtPT,
   );
   static const ptBR = DbcLocale(
     index: 11,
     code: 'ptBR',
-    label: FoxyConstMessages.metadataDbcLocalePtBR,
+    label: FoxyMetadataMessages.dbcLocalePtBR,
   );
   static const itIT = DbcLocale(
     index: 12,
     code: 'itIT',
-    label: FoxyConstMessages.metadataDbcLocaleItIT,
+    label: FoxyMetadataMessages.dbcLocaleItIT,
   );
   static const unk1 = DbcLocale(
     index: 13,
     code: 'unk1',
-    label: FoxyConstMessages.metadataDbcLocaleUnk1,
+    label: FoxyMetadataMessages.dbcLocaleUnk1,
   );
   static const unk2 = DbcLocale(
     index: 14,
     code: 'unk2',
-    label: FoxyConstMessages.metadataDbcLocaleUnk2,
+    label: FoxyMetadataMessages.dbcLocaleUnk2,
   );
   static const unk3 = DbcLocale(
     index: 15,
     code: 'unk3',
-    label: FoxyConstMessages.metadataDbcLocaleUnk3,
+    label: FoxyMetadataMessages.dbcLocaleUnk3,
   );
 
   /// Fixed 16 language slots; the order is immutable.

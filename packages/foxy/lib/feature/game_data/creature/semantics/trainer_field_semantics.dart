@@ -8,14 +8,11 @@ abstract final class TrainerFieldSemantics {
     final [type, requirement] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label: FoxyConstMessages
-            .metadataTrainerFieldSemanticsNoLearningRequirements,
+        label: FoxyMetadataMessages.trainerFieldSemanticsNoLearningRequirements,
         when: [ColumnSemanticCondition.equals(requirement, 0)],
         semantics: const ColumnSemantics.number(
-          label: FoxyConstMessages.metadataTrainerRequirement,
-          specialValues: {
-            0: FoxyConstMessages.metadataTrainerFieldSemanticsNone,
-          },
+          label: FoxyMetadataMessages.trainerRequirement,
+          specialValues: {0: FoxyMetadataMessages.trainerFieldSemanticsNone},
         ),
       ),
       for (final entry in TrainerConstants.trainerTypeOptions.entries)
@@ -27,22 +24,21 @@ abstract final class TrainerFieldSemantics {
           ],
           semantics: switch (entry.key) {
             0 || 3 => const ColumnSemantics.enumValues(
-              label: FoxyConstMessages
-                  .metadataTrainerFieldSemanticsProfessionalRequirements,
+              label: FoxyMetadataMessages
+                  .trainerFieldSemanticsProfessionalRequirements,
               values: TrainerConstants.trainerClassRequirementOptions,
             ),
             1 => const ColumnSemantics.enumValues(
-              label: FoxyConstMessages
-                  .metadataTrainerFieldSemanticsEthnicRequirements,
+              label:
+                  FoxyMetadataMessages.trainerFieldSemanticsEthnicRequirements,
               values: TrainerConstants.trainerRaceRequirementOptions,
             ),
             2 => const ColumnSemantics.reference(
-              label:
-                  FoxyConstMessages.metadataTrainerFieldSemanticsPremeditation,
+              label: FoxyMetadataMessages.trainerFieldSemanticsPremeditation,
               reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
             ),
             _ => const ColumnSemantics.number(
-              label: FoxyConstMessages.metadataTrainerRequirement,
+              label: FoxyMetadataMessages.trainerRequirement,
             ),
           },
         ),

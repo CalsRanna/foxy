@@ -30,18 +30,16 @@ class ItemEnchantmentTemplateEntity with _ItemEnchantmentTemplateEntityMixin {
   // whether the owning item uses RandomProperty or RandomSuffix.
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemEnchantmentTemplateEnch,
-    description:
-        FoxyConstMessages.metadataItemEnchantmentTemplateEnchDescription,
+    FoxyMetadataMessages.itemEnchantmentTemplateEnch,
+    description: FoxyMetadataMessages.itemEnchantmentTemplateEnchDescription,
   )
   @FoxyFullField('ench', key: true)
   final int ench;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemEnchantmentTemplateChance,
-    description:
-        FoxyConstMessages.metadataItemEnchantmentTemplateChanceDescription,
+    FoxyMetadataMessages.itemEnchantmentTemplateChance,
+    description: FoxyMetadataMessages.itemEnchantmentTemplateChanceDescription,
   )
   @FoxyFullField('chance')
   final double chance;
@@ -78,13 +76,13 @@ extension BriefItemEnchantmentTemplateEntityDisplay
 
   FoxyMessage get referenceKindLabel => switch (referenceKind) {
     ItemEnchantmentReferenceKind.randomProperty =>
-      FoxyConstMessages.metadataMenuItemRandomPropertiesTitle,
+      FoxyMetadataMessages.menuItemRandomPropertiesTitle,
     ItemEnchantmentReferenceKind.randomSuffix =>
-      FoxyConstMessages.metadataMenuItemRandomSuffixTitle,
+      FoxyMetadataMessages.menuItemRandomSuffixTitle,
     ItemEnchantmentReferenceKind.conflict =>
-      FoxyConstMessages.metadataItemEnchantmentTemplateConflict,
+      FoxyMetadataMessages.itemEnchantmentTemplateConflict,
     ItemEnchantmentReferenceKind.unbound =>
-      FoxyConstMessages.metadataItemEnchantmentTemplateUnbound,
+      FoxyMetadataMessages.itemEnchantmentTemplateUnbound,
   };
 
   String get _ambiguousName {

@@ -14,15 +14,14 @@ abstract final class SpellFieldSemantics {
         when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
         semantics: type.key == -1
             ? const ColumnSemantics.unused(
-                label: FoxyConstMessages
-                    .metadataSpellFieldSemanticsAnyEquipmentType,
+                label: FoxyMetadataMessages.spellFieldSemanticsAnyEquipmentType,
               )
             : ColumnSemantics.flags(
                 label: FoxyTexts.msg.shared.spellFieldSemantics.subclassMask(
                   type.value,
                 ),
                 specialValues: const {
-                  0: FoxyConstMessages.metadataSpellFieldSemanticsAnySubclass,
+                  0: FoxyMetadataMessages.spellFieldSemanticsAnySubclass,
                 },
                 flags: [
                   for (final bit in SpellFlags.equippedItemSubclasses(type.key))

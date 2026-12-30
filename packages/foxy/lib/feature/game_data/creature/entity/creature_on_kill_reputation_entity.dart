@@ -9,7 +9,7 @@ part 'creature_on_kill_reputation_entity.g.dart';
 class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureDefaultTrainerCreatureId,
+    FoxyMetadataMessages.creatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -18,7 +18,7 @@ class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureOnKillReputationRewOnKillRepFaction1,
+    FoxyMetadataMessages.creatureOnKillReputationRewOnKillRepFaction1,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -27,7 +27,7 @@ class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureOnKillReputationRewOnKillRepFaction2,
+    FoxyMetadataMessages.creatureOnKillReputationRewOnKillRepFaction2,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -35,37 +35,37 @@ class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
   final int rewOnKillRepFaction2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureOnKillReputationMaxStanding1,
+    FoxyMetadataMessages.creatureOnKillReputationMaxStanding1,
     values: CreatureEnums.maxStandingOptions,
-    description: FoxyConstMessages
-        .metadataCreatureOnKillReputationMaxStanding1Description,
+    description:
+        FoxyMetadataMessages.creatureOnKillReputationMaxStanding1Description,
   )
   @FoxyFullField('MaxStanding1')
   final int maxStanding1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureOnKillReputationMaxStanding2,
+    FoxyMetadataMessages.creatureOnKillReputationMaxStanding2,
     values: CreatureEnums.maxStandingOptions,
-    description: FoxyConstMessages
-        .metadataCreatureOnKillReputationMaxStanding2Description,
+    description:
+        FoxyMetadataMessages.creatureOnKillReputationMaxStanding2Description,
   )
   @FoxyFullField('MaxStanding2')
   final int maxStanding2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureOnKillReputationIsTeamAward1,
+    FoxyMetadataMessages.creatureOnKillReputationIsTeamAward1,
     values: CreatureEnums.booleanOptions,
-    description: FoxyConstMessages
-        .metadataCreatureOnKillReputationIsTeamAward1Description,
+    description:
+        FoxyMetadataMessages.creatureOnKillReputationIsTeamAward1Description,
   )
   @FoxyFullField('IsTeamAward1')
   final bool isTeamAward1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureOnKillReputationIsTeamAward2,
+    FoxyMetadataMessages.creatureOnKillReputationIsTeamAward2,
     values: CreatureEnums.booleanOptions,
-    description: FoxyConstMessages
-        .metadataCreatureOnKillReputationIsTeamAward2Description,
+    description:
+        FoxyMetadataMessages.creatureOnKillReputationIsTeamAward2Description,
   )
   @FoxyFullField('IsTeamAward2')
   final bool isTeamAward2;
@@ -80,10 +80,10 @@ class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureOnKillReputationTeamDependent,
+    FoxyMetadataMessages.creatureOnKillReputationTeamDependent,
     values: CreatureEnums.booleanOptions,
-    description: FoxyConstMessages
-        .metadataCreatureOnKillReputationTeamDependentDescription,
+    description:
+        FoxyMetadataMessages.creatureOnKillReputationTeamDependentDescription,
   )
   @FoxyFullField('TeamDependent')
   final int teamDependent;

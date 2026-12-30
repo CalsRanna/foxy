@@ -55,7 +55,7 @@ enum SmartParameterReference {
 /// target type, event-type filter per source type.
 abstract final class SmartScriptConstants {
   static const _unused = IntegerNumberFieldSpec<SmartParameterReference>(
-    FoxyConstMessages.gameSmartScriptFieldsUnused,
+    FoxyGameSmartScriptMessages.fieldsUnused,
   );
 
   static const _none = SmartParameterGroupConfig(
@@ -193,42 +193,42 @@ abstract final class SmartScriptConstants {
     110,
   };
   static const targetTypes = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue0,
-    1: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue1,
-    2: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue2,
-    3: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue3,
-    4: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue4,
-    5: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue5,
-    6: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue6,
-    7: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue7,
-    8: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue8,
-    9: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue9,
-    10: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue10,
-    11: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue11,
-    12: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue12,
-    13: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue13,
-    14: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue14,
-    15: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue15,
-    16: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue16,
-    17: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue17,
-    18: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue18,
-    19: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue19,
-    20: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue20,
-    21: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue21,
-    22: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue22,
-    23: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue23,
-    24: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue24,
-    25: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue25,
-    26: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue26,
-    28: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue28,
-    29: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue29,
-    201: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue201,
-    202: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue202,
-    203: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue203,
-    204: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue204,
-    205: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue205,
-    206: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue206,
-    207: FoxyConstMessages.gameSmartScriptOptionsTargetTypesValue207,
+    0: FoxyGameSmartScriptMessages.optionsTargetTypesValue0,
+    1: FoxyGameSmartScriptMessages.optionsTargetTypesValue1,
+    2: FoxyGameSmartScriptMessages.optionsTargetTypesValue2,
+    3: FoxyGameSmartScriptMessages.optionsTargetTypesValue3,
+    4: FoxyGameSmartScriptMessages.optionsTargetTypesValue4,
+    5: FoxyGameSmartScriptMessages.optionsTargetTypesValue5,
+    6: FoxyGameSmartScriptMessages.optionsTargetTypesValue6,
+    7: FoxyGameSmartScriptMessages.optionsTargetTypesValue7,
+    8: FoxyGameSmartScriptMessages.optionsTargetTypesValue8,
+    9: FoxyGameSmartScriptMessages.optionsTargetTypesValue9,
+    10: FoxyGameSmartScriptMessages.optionsTargetTypesValue10,
+    11: FoxyGameSmartScriptMessages.optionsTargetTypesValue11,
+    12: FoxyGameSmartScriptMessages.optionsTargetTypesValue12,
+    13: FoxyGameSmartScriptMessages.optionsTargetTypesValue13,
+    14: FoxyGameSmartScriptMessages.optionsTargetTypesValue14,
+    15: FoxyGameSmartScriptMessages.optionsTargetTypesValue15,
+    16: FoxyGameSmartScriptMessages.optionsTargetTypesValue16,
+    17: FoxyGameSmartScriptMessages.optionsTargetTypesValue17,
+    18: FoxyGameSmartScriptMessages.optionsTargetTypesValue18,
+    19: FoxyGameSmartScriptMessages.optionsTargetTypesValue19,
+    20: FoxyGameSmartScriptMessages.optionsTargetTypesValue20,
+    21: FoxyGameSmartScriptMessages.optionsTargetTypesValue21,
+    22: FoxyGameSmartScriptMessages.optionsTargetTypesValue22,
+    23: FoxyGameSmartScriptMessages.optionsTargetTypesValue23,
+    24: FoxyGameSmartScriptMessages.optionsTargetTypesValue24,
+    25: FoxyGameSmartScriptMessages.optionsTargetTypesValue25,
+    26: FoxyGameSmartScriptMessages.optionsTargetTypesValue26,
+    28: FoxyGameSmartScriptMessages.optionsTargetTypesValue28,
+    29: FoxyGameSmartScriptMessages.optionsTargetTypesValue29,
+    201: FoxyGameSmartScriptMessages.optionsTargetTypesValue201,
+    202: FoxyGameSmartScriptMessages.optionsTargetTypesValue202,
+    203: FoxyGameSmartScriptMessages.optionsTargetTypesValue203,
+    204: FoxyGameSmartScriptMessages.optionsTargetTypesValue204,
+    205: FoxyGameSmartScriptMessages.optionsTargetTypesValue205,
+    206: FoxyGameSmartScriptMessages.optionsTargetTypesValue206,
+    207: FoxyGameSmartScriptMessages.optionsTargetTypesValue207,
   };
   static const targetRoleFlagItems = <FlagItem>[
     FlagItem(0x1, FoxyMessage.literal('TANKS')),
@@ -242,10 +242,10 @@ abstract final class SmartScriptConstants {
   // AzerothCore master@a0b6553b, SmartScriptMgr.h / SmartScriptMgr.cpp.
   // Only source types accepted by SmartAIMgr::LoadSmartAIFromDB are exposed.
   static const sourceTypes = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameSmartScriptOptionsSourceTypesValue0,
-    1: FoxyConstMessages.gameSmartScriptOptionsSourceTypesValue1,
-    2: FoxyConstMessages.gameSmartScriptOptionsSourceTypesValue2,
-    9: FoxyConstMessages.gameSmartScriptOptionsSourceTypesValue9,
+    0: FoxyGameSmartScriptMessages.optionsSourceTypesValue0,
+    1: FoxyGameSmartScriptMessages.optionsSourceTypesValue1,
+    2: FoxyGameSmartScriptMessages.optionsSourceTypesValue2,
+    9: FoxyGameSmartScriptMessages.optionsSourceTypesValue9,
   };
   static const smartCastFlagItems = <FlagItem>[
     FlagItem(0x001, FoxyMessage.literal('INTERRUPT_PREVIOUS')),
@@ -258,8 +258,8 @@ abstract final class SmartScriptConstants {
     FlagItem(0x400, FoxyMessage.literal('MAIN_SPELL')),
   ];
   static const smartBooleanOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameSmartScriptOptionsConditionBooleanOptionsValue0,
-    1: FoxyConstMessages.gameSmartScriptOptionsConditionBooleanOptionsValue1,
+    0: FoxyGameSmartScriptMessages.optionsConditionBooleanOptionsValue0,
+    1: FoxyGameSmartScriptMessages.optionsConditionBooleanOptionsValue1,
   };
   static const respawnConditionOptions = <int, FoxyMessage>{
     0: FoxyMessage.literal('NONE'),
@@ -285,9 +285,9 @@ abstract final class SmartScriptConstants {
     2: FoxyMessage.literal('GAMEOBJECT'),
   };
   static const gossipHelloFilterOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameSmartScriptOptionsGossipHelloFilterOptionsValue0,
-    1: FoxyConstMessages.gameSmartScriptOptionsGossipHelloFilterOptionsValue1,
-    2: FoxyConstMessages.gameSmartScriptOptionsGossipHelloFilterOptionsValue2,
+    0: FoxyGameSmartScriptMessages.optionsGossipHelloFilterOptionsValue0,
+    1: FoxyGameSmartScriptMessages.optionsGossipHelloFilterOptionsValue1,
+    2: FoxyGameSmartScriptMessages.optionsGossipHelloFilterOptionsValue2,
   };
   static const formationTargetTypeOptions = <int, FoxyMessage>{
     0: FoxyMessage.literal('MEMBERS'),
@@ -295,95 +295,95 @@ abstract final class SmartScriptConstants {
     2: FoxyMessage.literal('ALL'),
   };
   static const eventTypes = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue0,
-    1: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue1,
-    2: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue2,
-    3: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue3,
-    4: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue4,
-    5: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue5,
-    6: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue6,
-    7: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue7,
-    8: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue8,
-    9: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue9,
-    10: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue10,
-    11: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue11,
-    12: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue12,
-    13: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue13,
-    14: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue14,
-    15: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue15,
-    16: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue16,
-    17: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue17,
-    18: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue18,
-    19: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue19,
-    20: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue20,
-    21: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue21,
-    22: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue22,
-    23: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue23,
-    24: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue24,
-    25: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue25,
-    26: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue26,
-    27: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue27,
-    28: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue28,
-    29: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue29,
-    30: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue30,
-    31: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue31,
-    32: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue32,
-    33: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue33,
-    34: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue34,
-    35: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue35,
-    36: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue36,
-    37: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue37,
-    38: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue38,
-    39: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue39,
-    40: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue40,
-    41: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue41,
-    42: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue42,
-    43: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue43,
-    44: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue44,
-    45: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue45,
-    46: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue46,
-    47: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue47,
-    48: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue48,
-    49: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue49,
-    50: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue50,
-    51: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue51,
-    52: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue52,
-    53: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue53,
-    54: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue54,
-    55: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue55,
-    56: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue56,
-    57: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue57,
-    58: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue58,
-    59: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue59,
-    60: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue60,
-    61: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue61,
-    62: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue62,
-    63: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue63,
-    64: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue64,
-    65: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue65,
-    66: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue66,
-    67: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue67,
-    68: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue68,
-    69: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue69,
-    70: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue70,
-    71: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue71,
-    72: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue72,
-    73: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue73,
-    74: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue74,
-    75: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue75,
-    76: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue76,
-    77: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue77,
-    82: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue82,
-    101: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue101,
-    102: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue102,
-    103: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue103,
-    104: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue104,
-    105: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue105,
-    106: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue106,
-    107: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue107,
-    108: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue108,
-    109: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue109,
-    110: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue110,
+    0: FoxyGameSmartScriptMessages.optionsEventTypesValue0,
+    1: FoxyGameSmartScriptMessages.optionsEventTypesValue1,
+    2: FoxyGameSmartScriptMessages.optionsEventTypesValue2,
+    3: FoxyGameSmartScriptMessages.optionsEventTypesValue3,
+    4: FoxyGameSmartScriptMessages.optionsEventTypesValue4,
+    5: FoxyGameSmartScriptMessages.optionsEventTypesValue5,
+    6: FoxyGameSmartScriptMessages.optionsEventTypesValue6,
+    7: FoxyGameSmartScriptMessages.optionsEventTypesValue7,
+    8: FoxyGameSmartScriptMessages.optionsEventTypesValue8,
+    9: FoxyGameSmartScriptMessages.optionsEventTypesValue9,
+    10: FoxyGameSmartScriptMessages.optionsEventTypesValue10,
+    11: FoxyGameSmartScriptMessages.optionsEventTypesValue11,
+    12: FoxyGameSmartScriptMessages.optionsEventTypesValue12,
+    13: FoxyGameSmartScriptMessages.optionsEventTypesValue13,
+    14: FoxyGameSmartScriptMessages.optionsEventTypesValue14,
+    15: FoxyGameSmartScriptMessages.optionsEventTypesValue15,
+    16: FoxyGameSmartScriptMessages.optionsEventTypesValue16,
+    17: FoxyGameSmartScriptMessages.optionsEventTypesValue17,
+    18: FoxyGameSmartScriptMessages.optionsEventTypesValue18,
+    19: FoxyGameSmartScriptMessages.optionsEventTypesValue19,
+    20: FoxyGameSmartScriptMessages.optionsEventTypesValue20,
+    21: FoxyGameSmartScriptMessages.optionsEventTypesValue21,
+    22: FoxyGameSmartScriptMessages.optionsEventTypesValue22,
+    23: FoxyGameSmartScriptMessages.optionsEventTypesValue23,
+    24: FoxyGameSmartScriptMessages.optionsEventTypesValue24,
+    25: FoxyGameSmartScriptMessages.optionsEventTypesValue25,
+    26: FoxyGameSmartScriptMessages.optionsEventTypesValue26,
+    27: FoxyGameSmartScriptMessages.optionsEventTypesValue27,
+    28: FoxyGameSmartScriptMessages.optionsEventTypesValue28,
+    29: FoxyGameSmartScriptMessages.optionsEventTypesValue29,
+    30: FoxyGameSmartScriptMessages.optionsEventTypesValue30,
+    31: FoxyGameSmartScriptMessages.optionsEventTypesValue31,
+    32: FoxyGameSmartScriptMessages.optionsEventTypesValue32,
+    33: FoxyGameSmartScriptMessages.optionsEventTypesValue33,
+    34: FoxyGameSmartScriptMessages.optionsEventTypesValue34,
+    35: FoxyGameSmartScriptMessages.optionsEventTypesValue35,
+    36: FoxyGameSmartScriptMessages.optionsEventTypesValue36,
+    37: FoxyGameSmartScriptMessages.optionsEventTypesValue37,
+    38: FoxyGameSmartScriptMessages.optionsEventTypesValue38,
+    39: FoxyGameSmartScriptMessages.optionsEventTypesValue39,
+    40: FoxyGameSmartScriptMessages.optionsEventTypesValue40,
+    41: FoxyGameSmartScriptMessages.optionsEventTypesValue41,
+    42: FoxyGameSmartScriptMessages.optionsEventTypesValue42,
+    43: FoxyGameSmartScriptMessages.optionsEventTypesValue43,
+    44: FoxyGameSmartScriptMessages.optionsEventTypesValue44,
+    45: FoxyGameSmartScriptMessages.optionsEventTypesValue45,
+    46: FoxyGameSmartScriptMessages.optionsEventTypesValue46,
+    47: FoxyGameSmartScriptMessages.optionsEventTypesValue47,
+    48: FoxyGameSmartScriptMessages.optionsEventTypesValue48,
+    49: FoxyGameSmartScriptMessages.optionsEventTypesValue49,
+    50: FoxyGameSmartScriptMessages.optionsEventTypesValue50,
+    51: FoxyGameSmartScriptMessages.optionsEventTypesValue51,
+    52: FoxyGameSmartScriptMessages.optionsEventTypesValue52,
+    53: FoxyGameSmartScriptMessages.optionsEventTypesValue53,
+    54: FoxyGameSmartScriptMessages.optionsEventTypesValue54,
+    55: FoxyGameSmartScriptMessages.optionsEventTypesValue55,
+    56: FoxyGameSmartScriptMessages.optionsEventTypesValue56,
+    57: FoxyGameSmartScriptMessages.optionsEventTypesValue57,
+    58: FoxyGameSmartScriptMessages.optionsEventTypesValue58,
+    59: FoxyGameSmartScriptMessages.optionsEventTypesValue59,
+    60: FoxyGameSmartScriptMessages.optionsEventTypesValue60,
+    61: FoxyGameSmartScriptMessages.optionsEventTypesValue61,
+    62: FoxyGameSmartScriptMessages.optionsEventTypesValue62,
+    63: FoxyGameSmartScriptMessages.optionsEventTypesValue63,
+    64: FoxyGameSmartScriptMessages.optionsEventTypesValue64,
+    65: FoxyGameSmartScriptMessages.optionsEventTypesValue65,
+    66: FoxyGameSmartScriptMessages.optionsEventTypesValue66,
+    67: FoxyGameSmartScriptMessages.optionsEventTypesValue67,
+    68: FoxyGameSmartScriptMessages.optionsEventTypesValue68,
+    69: FoxyGameSmartScriptMessages.optionsEventTypesValue69,
+    70: FoxyGameSmartScriptMessages.optionsEventTypesValue70,
+    71: FoxyGameSmartScriptMessages.optionsEventTypesValue71,
+    72: FoxyGameSmartScriptMessages.optionsEventTypesValue72,
+    73: FoxyGameSmartScriptMessages.optionsEventTypesValue73,
+    74: FoxyGameSmartScriptMessages.optionsEventTypesValue74,
+    75: FoxyGameSmartScriptMessages.optionsEventTypesValue75,
+    76: FoxyGameSmartScriptMessages.optionsEventTypesValue76,
+    77: FoxyGameSmartScriptMessages.optionsEventTypesValue77,
+    82: FoxyGameSmartScriptMessages.optionsEventTypesValue82,
+    101: FoxyGameSmartScriptMessages.optionsEventTypesValue101,
+    102: FoxyGameSmartScriptMessages.optionsEventTypesValue102,
+    103: FoxyGameSmartScriptMessages.optionsEventTypesValue103,
+    104: FoxyGameSmartScriptMessages.optionsEventTypesValue104,
+    105: FoxyGameSmartScriptMessages.optionsEventTypesValue105,
+    106: FoxyGameSmartScriptMessages.optionsEventTypesValue106,
+    107: FoxyGameSmartScriptMessages.optionsEventTypesValue107,
+    108: FoxyGameSmartScriptMessages.optionsEventTypesValue108,
+    109: FoxyGameSmartScriptMessages.optionsEventTypesValue109,
+    110: FoxyGameSmartScriptMessages.optionsEventTypesValue110,
   };
   static const eventPhaseMasks = <int, FoxyMessage>{
     1: FoxyMessage.literal('Phase 1'),
@@ -426,176 +426,176 @@ abstract final class SmartScriptConstants {
     FlagItem(0x200, FoxyMessage.literal('WHILE_CHARMED')),
   ];
   static const actionTypes = <int, FoxyMessage>{
-    1: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue1,
-    2: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue2,
-    3: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue3,
-    4: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue4,
-    5: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue5,
-    6: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue6,
-    7: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue7,
-    8: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue8,
-    9: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue9,
-    10: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue10,
-    11: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue11,
-    12: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue12,
-    13: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue13,
-    14: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue14,
-    15: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue15,
-    17: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue17,
-    18: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue18,
-    19: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue19,
-    20: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue20,
-    21: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue21,
-    22: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue22,
-    23: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue23,
-    24: FoxyConstMessages.gameSmartScriptOptionsEventTypesValue7,
-    25: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue25,
-    26: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue26,
-    27: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue27,
-    28: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue28,
-    29: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue29,
-    30: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue30,
-    31: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue31,
-    32: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue32,
-    33: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue33,
-    34: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue34,
-    35: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue35,
-    36: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue36,
-    37: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue37,
-    38: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue38,
-    39: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue39,
-    40: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue40,
-    41: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue41,
-    42: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue42,
-    43: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue43,
-    44: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue44,
-    45: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue45,
-    46: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue46,
-    47: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue47,
-    48: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue48,
-    49: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue49,
-    50: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue50,
-    51: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue51,
-    52: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue52,
-    53: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue53,
-    54: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue54,
-    55: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue55,
-    56: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue56,
-    57: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue57,
-    58: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue58,
-    59: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue59,
-    60: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue60,
-    61: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue61,
-    62: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue62,
-    63: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue63,
-    64: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue64,
-    65: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue65,
-    66: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue66,
-    67: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue67,
-    68: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue68,
-    69: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue69,
-    70: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue70,
-    71: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue71,
-    72: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue72,
-    73: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue73,
-    74: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue74,
-    75: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue75,
-    76: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue76,
-    77: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue77,
-    78: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue78,
-    79: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue79,
-    80: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue80,
-    81: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue81,
-    82: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue82,
-    83: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue83,
-    84: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue84,
-    85: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue85,
-    86: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue86,
-    87: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue87,
-    88: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue88,
-    89: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue89,
-    90: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue90,
-    91: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue91,
-    92: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue92,
-    93: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue93,
-    94: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue94,
-    95: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue95,
-    96: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue96,
-    97: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue97,
-    98: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue98,
-    99: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue99,
-    100: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue100,
-    101: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue101,
-    102: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue102,
-    103: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue103,
-    104: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue104,
-    105: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue105,
-    106: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue106,
-    107: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue107,
-    108: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue108,
-    109: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue109,
-    110: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue110,
-    111: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue111,
-    112: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue112,
-    113: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue113,
-    114: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue114,
-    115: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue115,
-    116: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue116,
-    117: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue117,
-    118: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue118,
-    121: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue121,
-    122: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue122,
-    123: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue123,
-    124: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue124,
-    125: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue125,
-    126: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue126,
-    131: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue131,
-    132: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue132,
-    134: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue134,
-    135: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue135,
-    136: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue136,
-    142: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue142,
-    201: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue201,
-    203: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue203,
-    204: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue204,
-    205: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue205,
-    206: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue206,
-    207: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue207,
-    208: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue208,
-    209: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue209,
-    210: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue210,
-    211: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue211,
-    212: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue212,
-    213: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue213,
-    214: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue214,
-    215: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue215,
-    216: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue216,
-    217: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue217,
-    218: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue218,
-    219: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue219,
-    220: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue220,
-    221: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue221,
-    222: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue222,
-    223: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue223,
-    224: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue224,
-    225: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue225,
-    226: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue226,
-    227: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue227,
-    228: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue228,
-    229: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue229,
-    230: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue230,
-    231: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue231,
-    232: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue232,
-    233: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue233,
-    234: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue234,
-    235: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue235,
-    236: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue236,
-    237: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue237,
-    238: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue238,
-    239: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue239,
-    240: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue240,
-    241: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue241,
-    242: FoxyConstMessages.gameSmartScriptOptionsActionTypesValue242,
+    1: FoxyGameSmartScriptMessages.optionsActionTypesValue1,
+    2: FoxyGameSmartScriptMessages.optionsActionTypesValue2,
+    3: FoxyGameSmartScriptMessages.optionsActionTypesValue3,
+    4: FoxyGameSmartScriptMessages.optionsActionTypesValue4,
+    5: FoxyGameSmartScriptMessages.optionsActionTypesValue5,
+    6: FoxyGameSmartScriptMessages.optionsActionTypesValue6,
+    7: FoxyGameSmartScriptMessages.optionsActionTypesValue7,
+    8: FoxyGameSmartScriptMessages.optionsActionTypesValue8,
+    9: FoxyGameSmartScriptMessages.optionsActionTypesValue9,
+    10: FoxyGameSmartScriptMessages.optionsActionTypesValue10,
+    11: FoxyGameSmartScriptMessages.optionsActionTypesValue11,
+    12: FoxyGameSmartScriptMessages.optionsActionTypesValue12,
+    13: FoxyGameSmartScriptMessages.optionsActionTypesValue13,
+    14: FoxyGameSmartScriptMessages.optionsActionTypesValue14,
+    15: FoxyGameSmartScriptMessages.optionsActionTypesValue15,
+    17: FoxyGameSmartScriptMessages.optionsActionTypesValue17,
+    18: FoxyGameSmartScriptMessages.optionsActionTypesValue18,
+    19: FoxyGameSmartScriptMessages.optionsActionTypesValue19,
+    20: FoxyGameSmartScriptMessages.optionsActionTypesValue20,
+    21: FoxyGameSmartScriptMessages.optionsActionTypesValue21,
+    22: FoxyGameSmartScriptMessages.optionsActionTypesValue22,
+    23: FoxyGameSmartScriptMessages.optionsActionTypesValue23,
+    24: FoxyGameSmartScriptMessages.optionsEventTypesValue7,
+    25: FoxyGameSmartScriptMessages.optionsActionTypesValue25,
+    26: FoxyGameSmartScriptMessages.optionsActionTypesValue26,
+    27: FoxyGameSmartScriptMessages.optionsActionTypesValue27,
+    28: FoxyGameSmartScriptMessages.optionsActionTypesValue28,
+    29: FoxyGameSmartScriptMessages.optionsActionTypesValue29,
+    30: FoxyGameSmartScriptMessages.optionsActionTypesValue30,
+    31: FoxyGameSmartScriptMessages.optionsActionTypesValue31,
+    32: FoxyGameSmartScriptMessages.optionsActionTypesValue32,
+    33: FoxyGameSmartScriptMessages.optionsActionTypesValue33,
+    34: FoxyGameSmartScriptMessages.optionsActionTypesValue34,
+    35: FoxyGameSmartScriptMessages.optionsActionTypesValue35,
+    36: FoxyGameSmartScriptMessages.optionsActionTypesValue36,
+    37: FoxyGameSmartScriptMessages.optionsActionTypesValue37,
+    38: FoxyGameSmartScriptMessages.optionsActionTypesValue38,
+    39: FoxyGameSmartScriptMessages.optionsActionTypesValue39,
+    40: FoxyGameSmartScriptMessages.optionsActionTypesValue40,
+    41: FoxyGameSmartScriptMessages.optionsActionTypesValue41,
+    42: FoxyGameSmartScriptMessages.optionsActionTypesValue42,
+    43: FoxyGameSmartScriptMessages.optionsActionTypesValue43,
+    44: FoxyGameSmartScriptMessages.optionsActionTypesValue44,
+    45: FoxyGameSmartScriptMessages.optionsActionTypesValue45,
+    46: FoxyGameSmartScriptMessages.optionsActionTypesValue46,
+    47: FoxyGameSmartScriptMessages.optionsActionTypesValue47,
+    48: FoxyGameSmartScriptMessages.optionsActionTypesValue48,
+    49: FoxyGameSmartScriptMessages.optionsActionTypesValue49,
+    50: FoxyGameSmartScriptMessages.optionsActionTypesValue50,
+    51: FoxyGameSmartScriptMessages.optionsActionTypesValue51,
+    52: FoxyGameSmartScriptMessages.optionsActionTypesValue52,
+    53: FoxyGameSmartScriptMessages.optionsActionTypesValue53,
+    54: FoxyGameSmartScriptMessages.optionsActionTypesValue54,
+    55: FoxyGameSmartScriptMessages.optionsActionTypesValue55,
+    56: FoxyGameSmartScriptMessages.optionsActionTypesValue56,
+    57: FoxyGameSmartScriptMessages.optionsActionTypesValue57,
+    58: FoxyGameSmartScriptMessages.optionsActionTypesValue58,
+    59: FoxyGameSmartScriptMessages.optionsActionTypesValue59,
+    60: FoxyGameSmartScriptMessages.optionsActionTypesValue60,
+    61: FoxyGameSmartScriptMessages.optionsActionTypesValue61,
+    62: FoxyGameSmartScriptMessages.optionsActionTypesValue62,
+    63: FoxyGameSmartScriptMessages.optionsActionTypesValue63,
+    64: FoxyGameSmartScriptMessages.optionsActionTypesValue64,
+    65: FoxyGameSmartScriptMessages.optionsActionTypesValue65,
+    66: FoxyGameSmartScriptMessages.optionsActionTypesValue66,
+    67: FoxyGameSmartScriptMessages.optionsActionTypesValue67,
+    68: FoxyGameSmartScriptMessages.optionsActionTypesValue68,
+    69: FoxyGameSmartScriptMessages.optionsActionTypesValue69,
+    70: FoxyGameSmartScriptMessages.optionsActionTypesValue70,
+    71: FoxyGameSmartScriptMessages.optionsActionTypesValue71,
+    72: FoxyGameSmartScriptMessages.optionsActionTypesValue72,
+    73: FoxyGameSmartScriptMessages.optionsActionTypesValue73,
+    74: FoxyGameSmartScriptMessages.optionsActionTypesValue74,
+    75: FoxyGameSmartScriptMessages.optionsActionTypesValue75,
+    76: FoxyGameSmartScriptMessages.optionsActionTypesValue76,
+    77: FoxyGameSmartScriptMessages.optionsActionTypesValue77,
+    78: FoxyGameSmartScriptMessages.optionsActionTypesValue78,
+    79: FoxyGameSmartScriptMessages.optionsActionTypesValue79,
+    80: FoxyGameSmartScriptMessages.optionsActionTypesValue80,
+    81: FoxyGameSmartScriptMessages.optionsActionTypesValue81,
+    82: FoxyGameSmartScriptMessages.optionsActionTypesValue82,
+    83: FoxyGameSmartScriptMessages.optionsActionTypesValue83,
+    84: FoxyGameSmartScriptMessages.optionsActionTypesValue84,
+    85: FoxyGameSmartScriptMessages.optionsActionTypesValue85,
+    86: FoxyGameSmartScriptMessages.optionsActionTypesValue86,
+    87: FoxyGameSmartScriptMessages.optionsActionTypesValue87,
+    88: FoxyGameSmartScriptMessages.optionsActionTypesValue88,
+    89: FoxyGameSmartScriptMessages.optionsActionTypesValue89,
+    90: FoxyGameSmartScriptMessages.optionsActionTypesValue90,
+    91: FoxyGameSmartScriptMessages.optionsActionTypesValue91,
+    92: FoxyGameSmartScriptMessages.optionsActionTypesValue92,
+    93: FoxyGameSmartScriptMessages.optionsActionTypesValue93,
+    94: FoxyGameSmartScriptMessages.optionsActionTypesValue94,
+    95: FoxyGameSmartScriptMessages.optionsActionTypesValue95,
+    96: FoxyGameSmartScriptMessages.optionsActionTypesValue96,
+    97: FoxyGameSmartScriptMessages.optionsActionTypesValue97,
+    98: FoxyGameSmartScriptMessages.optionsActionTypesValue98,
+    99: FoxyGameSmartScriptMessages.optionsActionTypesValue99,
+    100: FoxyGameSmartScriptMessages.optionsActionTypesValue100,
+    101: FoxyGameSmartScriptMessages.optionsActionTypesValue101,
+    102: FoxyGameSmartScriptMessages.optionsActionTypesValue102,
+    103: FoxyGameSmartScriptMessages.optionsActionTypesValue103,
+    104: FoxyGameSmartScriptMessages.optionsActionTypesValue104,
+    105: FoxyGameSmartScriptMessages.optionsActionTypesValue105,
+    106: FoxyGameSmartScriptMessages.optionsActionTypesValue106,
+    107: FoxyGameSmartScriptMessages.optionsActionTypesValue107,
+    108: FoxyGameSmartScriptMessages.optionsActionTypesValue108,
+    109: FoxyGameSmartScriptMessages.optionsActionTypesValue109,
+    110: FoxyGameSmartScriptMessages.optionsActionTypesValue110,
+    111: FoxyGameSmartScriptMessages.optionsActionTypesValue111,
+    112: FoxyGameSmartScriptMessages.optionsActionTypesValue112,
+    113: FoxyGameSmartScriptMessages.optionsActionTypesValue113,
+    114: FoxyGameSmartScriptMessages.optionsActionTypesValue114,
+    115: FoxyGameSmartScriptMessages.optionsActionTypesValue115,
+    116: FoxyGameSmartScriptMessages.optionsActionTypesValue116,
+    117: FoxyGameSmartScriptMessages.optionsActionTypesValue117,
+    118: FoxyGameSmartScriptMessages.optionsActionTypesValue118,
+    121: FoxyGameSmartScriptMessages.optionsActionTypesValue121,
+    122: FoxyGameSmartScriptMessages.optionsActionTypesValue122,
+    123: FoxyGameSmartScriptMessages.optionsActionTypesValue123,
+    124: FoxyGameSmartScriptMessages.optionsActionTypesValue124,
+    125: FoxyGameSmartScriptMessages.optionsActionTypesValue125,
+    126: FoxyGameSmartScriptMessages.optionsActionTypesValue126,
+    131: FoxyGameSmartScriptMessages.optionsActionTypesValue131,
+    132: FoxyGameSmartScriptMessages.optionsActionTypesValue132,
+    134: FoxyGameSmartScriptMessages.optionsActionTypesValue134,
+    135: FoxyGameSmartScriptMessages.optionsActionTypesValue135,
+    136: FoxyGameSmartScriptMessages.optionsActionTypesValue136,
+    142: FoxyGameSmartScriptMessages.optionsActionTypesValue142,
+    201: FoxyGameSmartScriptMessages.optionsActionTypesValue201,
+    203: FoxyGameSmartScriptMessages.optionsActionTypesValue203,
+    204: FoxyGameSmartScriptMessages.optionsActionTypesValue204,
+    205: FoxyGameSmartScriptMessages.optionsActionTypesValue205,
+    206: FoxyGameSmartScriptMessages.optionsActionTypesValue206,
+    207: FoxyGameSmartScriptMessages.optionsActionTypesValue207,
+    208: FoxyGameSmartScriptMessages.optionsActionTypesValue208,
+    209: FoxyGameSmartScriptMessages.optionsActionTypesValue209,
+    210: FoxyGameSmartScriptMessages.optionsActionTypesValue210,
+    211: FoxyGameSmartScriptMessages.optionsActionTypesValue211,
+    212: FoxyGameSmartScriptMessages.optionsActionTypesValue212,
+    213: FoxyGameSmartScriptMessages.optionsActionTypesValue213,
+    214: FoxyGameSmartScriptMessages.optionsActionTypesValue214,
+    215: FoxyGameSmartScriptMessages.optionsActionTypesValue215,
+    216: FoxyGameSmartScriptMessages.optionsActionTypesValue216,
+    217: FoxyGameSmartScriptMessages.optionsActionTypesValue217,
+    218: FoxyGameSmartScriptMessages.optionsActionTypesValue218,
+    219: FoxyGameSmartScriptMessages.optionsActionTypesValue219,
+    220: FoxyGameSmartScriptMessages.optionsActionTypesValue220,
+    221: FoxyGameSmartScriptMessages.optionsActionTypesValue221,
+    222: FoxyGameSmartScriptMessages.optionsActionTypesValue222,
+    223: FoxyGameSmartScriptMessages.optionsActionTypesValue223,
+    224: FoxyGameSmartScriptMessages.optionsActionTypesValue224,
+    225: FoxyGameSmartScriptMessages.optionsActionTypesValue225,
+    226: FoxyGameSmartScriptMessages.optionsActionTypesValue226,
+    227: FoxyGameSmartScriptMessages.optionsActionTypesValue227,
+    228: FoxyGameSmartScriptMessages.optionsActionTypesValue228,
+    229: FoxyGameSmartScriptMessages.optionsActionTypesValue229,
+    230: FoxyGameSmartScriptMessages.optionsActionTypesValue230,
+    231: FoxyGameSmartScriptMessages.optionsActionTypesValue231,
+    232: FoxyGameSmartScriptMessages.optionsActionTypesValue232,
+    233: FoxyGameSmartScriptMessages.optionsActionTypesValue233,
+    234: FoxyGameSmartScriptMessages.optionsActionTypesValue234,
+    235: FoxyGameSmartScriptMessages.optionsActionTypesValue235,
+    236: FoxyGameSmartScriptMessages.optionsActionTypesValue236,
+    237: FoxyGameSmartScriptMessages.optionsActionTypesValue237,
+    238: FoxyGameSmartScriptMessages.optionsActionTypesValue238,
+    239: FoxyGameSmartScriptMessages.optionsActionTypesValue239,
+    240: FoxyGameSmartScriptMessages.optionsActionTypesValue240,
+    241: FoxyGameSmartScriptMessages.optionsActionTypesValue241,
+    242: FoxyGameSmartScriptMessages.optionsActionTypesValue242,
   };
   static SmartParameterGroupConfig actionParameterConfig(
     int type, {
@@ -604,22 +604,18 @@ abstract final class SmartScriptConstants {
     switch (type) {
       case 1:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTextGroupId,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDuration,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTextGroupId),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDuration),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsUseActionTarget,
+            FoxyGameSmartScriptMessages.fieldsUseActionTarget,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsDelay),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDelay),
         );
       case 2:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsArrayTemplateId,
+            FoxyGameSmartScriptMessages.fieldsArrayTemplateId,
             reference: SmartParameterReference.factionTemplate,
           ),
         );
@@ -627,25 +623,23 @@ abstract final class SmartScriptConstants {
       case 43:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+            FoxyGameSmartScriptMessages.fieldsCreatureId,
             reference: SmartParameterReference.creature,
           ),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsModelId,
+            FoxyGameSmartScriptMessages.fieldsModelId,
             reference: SmartParameterReference.creatureDisplay,
           ),
         );
       case 4:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsOnlyMyself,
+            FoxyGameSmartScriptMessages.fieldsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
         );
       case 5:
@@ -661,18 +655,18 @@ abstract final class SmartScriptConstants {
       case 26:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsQuestId,
+            FoxyGameSmartScriptMessages.fieldsQuestId,
             reference: SmartParameterReference.quest,
           ),
         );
       case 7:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsQuestId,
+            FoxyGameSmartScriptMessages.fieldsQuestId,
             reference: SmartParameterReference.quest,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAddDirectly,
+            FoxyGameSmartScriptMessages.fieldsAddDirectly,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -710,42 +704,38 @@ abstract final class SmartScriptConstants {
       case 134:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpellId,
+            FoxyGameSmartScriptMessages.fieldsSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerFlagsFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMarksOfLaw,
+            FoxyGameSmartScriptMessages.fieldsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTriggerSign),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTriggerSign,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetNumberLimits,
+            FoxyGameSmartScriptMessages.fieldsTargetNumberLimits,
           ),
         );
       case 12:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+            FoxyGameSmartScriptMessages.fieldsCreatureId,
             reference: SmartParameterReference.creature,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTemporaryCallType,
+            FoxyGameSmartScriptMessages.fieldsTemporaryCallType,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDuration,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDuration),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAttackTrigger,
+            FoxyGameSmartScriptMessages.fieldsAttackTrigger,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAttackTheOwner,
+            FoxyGameSmartScriptMessages.fieldsAttackTheOwner,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerFlagsFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCallSign,
+            FoxyGameSmartScriptMessages.fieldsCallSign,
             flags: SmartScriptConstants.summonCreatureFlagItems,
           ),
         );
@@ -753,10 +743,10 @@ abstract final class SmartScriptConstants {
       case 14:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsIncreasingTheRateOfHatred,
+            FoxyGameSmartScriptMessages.fieldsIncreasingTheRateOfHatred,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsReducingTheRateOfHatred,
+            FoxyGameSmartScriptMessages.fieldsReducingTheRateOfHatred,
           ),
         );
       case 18:
@@ -771,7 +761,7 @@ abstract final class SmartScriptConstants {
                 : CreatureFlags.unitFlag2Options,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMarkFields,
+            FoxyGameSmartScriptMessages.fieldsMarkFields,
             options: const {
               0: FoxyMessage.literal('UNIT_FIELD_FLAGS'),
               1: FoxyMessage.literal('UNIT_FIELD_FLAGS_2'),
@@ -781,172 +771,161 @@ abstract final class SmartScriptConstants {
       case 20:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAllowAutomaticAttack,
+            FoxyGameSmartScriptMessages.fieldsAllowAutomaticAttack,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 21:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAllowBattleToMove,
+            FoxyGameSmartScriptMessages.fieldsAllowBattleToMove,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 22:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsEventsPhase,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEventsPhase),
         );
       case 23:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAdditionPhase,
+            FoxyGameSmartScriptMessages.fieldsAdditionPhase,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsReductionPhase,
+            FoxyGameSmartScriptMessages.fieldsReductionPhase,
           ),
         );
       case 25:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPlayEmoticons,
+            FoxyGameSmartScriptMessages.fieldsPlayEmoticons,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 28:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpellId,
+            FoxyGameSmartScriptMessages.fieldsSpellId,
             reference: SmartParameterReference.spell,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsLayers),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsLayers),
         );
       case 29:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsAngle),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsAngle),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsEndBiologicalId,
+            FoxyGameSmartScriptMessages.fieldsEndBiologicalId,
             reference: SmartParameterReference.creature,
           ),
           IntegerNumberFieldSpec(FoxyMessage.literal('Credit ID')),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCreditType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCreditType),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetSurvivalRequirements,
+            FoxyGameSmartScriptMessages.fieldsTargetSurvivalRequirements,
             options: const {
-              0: FoxyConstMessages.gameSmartScriptOptionsWeHaveToSurvive,
-              1: FoxyConstMessages.gameSmartScriptOptionsAllowDeath,
+              0: FoxyGameSmartScriptMessages.optionsWeHaveToSurvive,
+              1: FoxyGameSmartScriptMessages.optionsAllowDeath,
             },
           ),
         );
       case 30:
         return _g(
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue1),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue2),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue3),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue4),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue5),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue6),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue1),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue2),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue3),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue4),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue5),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue6),
         );
       case 31:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMinimumStage,
+            FoxyGameSmartScriptMessages.fieldsMinimumStage,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMaximumStage,
+            FoxyGameSmartScriptMessages.fieldsMaximumStage,
           ),
         );
       case 33:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+            FoxyGameSmartScriptMessages.fieldsCreatureId,
             reference: SmartParameterReference.creature,
           ),
         );
       case 34:
         return _g(
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsField),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsData),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDataType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsField),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsData),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDataType),
         );
       case 35:
         return _g(
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsField),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsField),
         );
       case 36:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+            FoxyGameSmartScriptMessages.fieldsCreatureId,
             reference: SmartParameterReference.creature,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsUpdateLevel,
+            FoxyGameSmartScriptMessages.fieldsUpdateLevel,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 37:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDelayMilliseconds,
+            FoxyGameSmartScriptMessages.fieldsDelayMilliseconds,
           ),
         );
       case 39:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages
-                .gameSmartScriptFieldsGameObjectDataSchemasValue111,
+            FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPlayEmoticons,
+            FoxyGameSmartScriptMessages.fieldsPlayEmoticons,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 40:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsWeaponsStatus,
+            FoxyGameSmartScriptMessages.fieldsWeaponsStatus,
           ),
         );
       case 41:
         return _g(
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsDelay),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDelay),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsForceRefreshTime,
+            FoxyGameSmartScriptMessages.fieldsForceRefreshTime,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRemoveFromWorld,
+            FoxyGameSmartScriptMessages.fieldsRemoveFromWorld,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 42:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMinimumLifeValue,
+            FoxyGameSmartScriptMessages.fieldsMinimumLifeValue,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPercentage,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPercentage),
         );
       case 44:
         return _g(IntegerNumberFieldSpec(FoxyMessage.literal('PhaseMask')));
       case 45:
       case 242:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDataFields,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDataFields),
           IntegerNumberFieldSpec(
             type == 242
-                ? FoxyConstMessages.gameSmartScriptFieldsIncrement
-                : FoxyConstMessages.gameSmartScriptFieldsDataValue,
+                ? FoxyGameSmartScriptMessages.fieldsIncrement
+                : FoxyGameSmartScriptMessages.fieldsDataValue,
           ),
         );
       case 46:
@@ -954,7 +933,7 @@ abstract final class SmartScriptConstants {
       case 114:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
         );
       case 47:
@@ -968,25 +947,21 @@ abstract final class SmartScriptConstants {
       case 211:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsStatus,
+            FoxyGameSmartScriptMessages.fieldsStatus,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 50:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGameObjectId,
+            FoxyGameSmartScriptMessages.fieldsGameObjectId,
             reference: SmartParameterReference.gameObject,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimeOfDisappearing,
+            FoxyGameSmartScriptMessages.fieldsTimeOfDisappearing,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetCall,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCallType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTargetCall),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCallType),
         );
       case 52:
         return _g(
@@ -998,41 +973,41 @@ abstract final class SmartScriptConstants {
       case 53:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsUnitFlag2OptionsValue64,
+            FoxyGameSmartScriptMessages.fieldsUnitFlag2OptionsValue64,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsEscortPathId,
+            FoxyGameSmartScriptMessages.fieldsEscortPathId,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRepeat,
+            FoxyGameSmartScriptMessages.fieldsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsQuestId,
+            FoxyGameSmartScriptMessages.fieldsQuestId,
             reference: SmartParameterReference.quest,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimeOfDisappearing,
+            FoxyGameSmartScriptMessages.fieldsTimeOfDisappearing,
           ),
           IntegerNumberFieldSpec(FoxyMessage.literal('ReactState')),
         );
       case 54:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue06,
+            FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue06,
           ),
         );
       case 55:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimeOfDisappearing,
+            FoxyGameSmartScriptMessages.fieldsTimeOfDisappearing,
           ),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsQuestId,
+            FoxyGameSmartScriptMessages.fieldsQuestId,
             reference: SmartParameterReference.quest,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMissionFailed,
+            FoxyGameSmartScriptMessages.fieldsMissionFailed,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1040,64 +1015,52 @@ abstract final class SmartScriptConstants {
       case 57:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsEntry,
+            FoxyGameSmartScriptMessages.fieldsEntry,
             reference: SmartParameterReference.item,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsCount),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCount),
         );
       case 58:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAiTemplateId,
+            FoxyGameSmartScriptMessages.fieldsAiTemplateId,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsParameters1,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsParameters2,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsParameters3,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsParameters4,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsParameters5,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsParameters1),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsParameters2),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsParameters3),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsParameters4),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsParameters5),
         );
       case 60:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue46,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue46,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsSpeed),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSpeed),
           IntegerEnumFieldSpec(
-            FoxyConstMessages
-                .gameSmartScriptFieldsCreatureFlightMovementOptionsValue1,
+            FoxyGameSmartScriptMessages
+                .fieldsCreatureFlightMovementOptionsValue1,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 62:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMapId,
+            FoxyGameSmartScriptMessages.fieldsMapId,
             reference: SmartParameterReference.map,
           ),
         );
       case 63:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCounterId,
-          ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCounterId),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsReset,
+            FoxyGameSmartScriptMessages.fieldsReset,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsExecuteSubtraction,
+            FoxyGameSmartScriptMessages.fieldsExecuteSubtraction,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1105,124 +1068,111 @@ abstract final class SmartScriptConstants {
       case 100:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetListId,
+            FoxyGameSmartScriptMessages.fieldsTargetListId,
           ),
         );
       case 66:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTurnRightNow,
+            FoxyGameSmartScriptMessages.fieldsTurnRightNow,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRandomHead,
+            FoxyGameSmartScriptMessages.fieldsRandomHead,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTurnToAnAngle,
+            FoxyGameSmartScriptMessages.fieldsTurnToAnAngle,
           ),
         );
       case 67:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimedEventId,
+            FoxyGameSmartScriptMessages.fieldsTimedEventId,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMinimumTimeForFirstTime,
+            FoxyGameSmartScriptMessages.fieldsMinimumTimeForFirstTime,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsForTheFirstTime,
+            FoxyGameSmartScriptMessages.fieldsForTheFirstTime,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+            FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+            FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsChance),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsChance),
         );
       case 68:
         return _g(IntegerNumberFieldSpec(FoxyMessage.literal('Movie ID')));
       case 69:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPointId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTransportCoordinates,
+            FoxyGameSmartScriptMessages.fieldsTransportCoordinates,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsControlledMovement,
+            FoxyGameSmartScriptMessages.fieldsControlledMovement,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDistanceOfExposure,
+            FoxyGameSmartScriptMessages.fieldsDistanceOfExposure,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCombatDistance,
+            FoxyGameSmartScriptMessages.fieldsCombatDistance,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDisableMandatoryEndpoint,
+            FoxyGameSmartScriptMessages.fieldsDisableMandatoryEndpoint,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 70:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsObjectRefreshTime,
+            FoxyGameSmartScriptMessages.fieldsObjectRefreshTime,
           ),
         );
       case 71:
         return _g(
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEquipmentId),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSlotMask),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMainHandy),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsEquipmentId,
+            FoxyGameSmartScriptMessages.fieldsItemInventoryTypeOptionsValue23,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSlotMask,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMainHandy,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages
-                .gameSmartScriptFieldsItemInventoryTypeOptionsValue23,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRemoteObjects,
+            FoxyGameSmartScriptMessages.fieldsRemoteObjects,
           ),
         );
       case 73:
       case 74:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimedEventId,
+            FoxyGameSmartScriptMessages.fieldsTimedEventId,
           ),
         );
       case 75:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpellId,
+            FoxyGameSmartScriptMessages.fieldsSpellId,
             reference: SmartParameterReference.spell,
           ),
         );
       case 79:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsAngle),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsAngle),
         );
       case 80:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimeListId,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimingType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTimeListId),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTimingType),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAllowOverwrite,
+            FoxyGameSmartScriptMessages.fieldsAllowOverwrite,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1237,96 +1187,70 @@ abstract final class SmartScriptConstants {
         );
       case 84:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTextGroupId,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDuration,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTextGroupId),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDuration),
         );
       case 86:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpellId,
+            FoxyGameSmartScriptMessages.fieldsSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerFlagsFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMarksOfLaw,
+            FoxyGameSmartScriptMessages.fieldsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTypeOfTargetApplied,
+            FoxyGameSmartScriptMessages.fieldsTypeOfTargetApplied,
             options: SmartScriptConstants.targetTypes,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue12,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue22,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue32,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue12),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue22),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue32),
         );
       case 87:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue13,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue23,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue33,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue42,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue52,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValue62,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue13),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue23),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue33),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue42),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue52),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue62),
         );
       case 88:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMinimumActionId,
+            FoxyGameSmartScriptMessages.fieldsMinimumActionId,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMaximumActionId,
+            FoxyGameSmartScriptMessages.fieldsMaximumActionId,
           ),
         );
       case 90:
       case 91:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsByteValues,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsFieldType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsByteValues),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFieldType),
         );
       case 92:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsIncludeLateArts,
+            FoxyGameSmartScriptMessages.fieldsIncludeLateArts,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpellId,
+            FoxyGameSmartScriptMessages.fieldsSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsItIncludesInstantaneousMagic,
+            FoxyGameSmartScriptMessages.fieldsItIncludesInstantaneousMagic,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 93:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCustomAnimationId,
+            FoxyGameSmartScriptMessages.fieldsCustomAnimationId,
           ),
         );
       case 94:
@@ -1341,13 +1265,13 @@ abstract final class SmartScriptConstants {
       case 97:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsHorizontalSpeed,
+            FoxyGameSmartScriptMessages.fieldsHorizontalSpeed,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsVerticalSpeed,
+            FoxyGameSmartScriptMessages.fieldsVerticalSpeed,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsJumpingOnYourOwn,
+            FoxyGameSmartScriptMessages.fieldsJumpingOnYourOwn,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1374,7 +1298,7 @@ abstract final class SmartScriptConstants {
       case 101:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGenerateLocation,
+            FoxyGameSmartScriptMessages.fieldsGenerateLocation,
           ),
         );
       case 104:
@@ -1382,21 +1306,19 @@ abstract final class SmartScriptConstants {
       case 106:
         return _g(
           IntegerFlagsFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsObjectMark,
+            FoxyGameSmartScriptMessages.fieldsObjectMark,
             flags: GameObjectConstants.gameObjectFlagItems,
           ),
         );
       case 107:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsBiogroupId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsBiogroupId),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAttackTrigger,
+            FoxyGameSmartScriptMessages.fieldsAttackTrigger,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAttackTheOwner,
+            FoxyGameSmartScriptMessages.fieldsAttackTheOwner,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1405,117 +1327,103 @@ abstract final class SmartScriptConstants {
       case 110:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTypeOfResources,
+            FoxyGameSmartScriptMessages.fieldsTypeOfResources,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsValueOfResources,
+            FoxyGameSmartScriptMessages.fieldsValueOfResources,
           ),
         );
       case 111:
       case 112:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGameEventId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsGameEventId),
         );
       case 113:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathId1,
+            FoxyGameSmartScriptMessages.fieldsPathId1,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathId2,
+            FoxyGameSmartScriptMessages.fieldsPathId2,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRepeat,
+            FoxyGameSmartScriptMessages.fieldsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsUnitFlag2OptionsValue64,
+            FoxyGameSmartScriptMessages.fieldsUnitFlag2OptionsValue64,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathSource,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPathSource),
         );
       case 115:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId1,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId2,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId3,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId4,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId1),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId2),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId3),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId4),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsOnlyMyself,
+            FoxyGameSmartScriptMessages.fieldsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
         );
       case 116:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTheBodySDelayed,
+            FoxyGameSmartScriptMessages.fieldsTheBodySDelayed,
           ),
         );
       case 121:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsViewDistance,
+            FoxyGameSmartScriptMessages.fieldsViewDistance,
           ),
         );
       case 122:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTimeOfEscape,
+            FoxyGameSmartScriptMessages.fieldsTimeOfEscape,
           ),
         );
       case 123:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsIncreasingHate,
+            FoxyGameSmartScriptMessages.fieldsIncreasingHate,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsReducingHatred,
+            FoxyGameSmartScriptMessages.fieldsReducingHatred,
           ),
         );
       case 124:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsEquipmentId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEquipmentId),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsForceLoad,
+            FoxyGameSmartScriptMessages.fieldsForceLoad,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 125:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMinimumTimingId,
+            FoxyGameSmartScriptMessages.fieldsMinimumTimingId,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMaximumTimedId,
+            FoxyGameSmartScriptMessages.fieldsMaximumTimedId,
           ),
         );
       case 131:
         return _g(
           IntegerNumberFieldSpec(FoxyMessage.literal('SpawnGroup ID')),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsIgnoreRefresh,
+            FoxyGameSmartScriptMessages.fieldsIgnoreRefresh,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsForce,
+            FoxyGameSmartScriptMessages.fieldsForce,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1523,7 +1431,7 @@ abstract final class SmartScriptConstants {
         return _g(
           IntegerNumberFieldSpec(FoxyMessage.literal('SpawnGroup ID')),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsWhenTheLivelihoodIsRemoved,
+            FoxyGameSmartScriptMessages.fieldsWhenTheLivelihoodIsRemoved,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1536,109 +1444,91 @@ abstract final class SmartScriptConstants {
         );
       case 136:
         return _g(
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMoveType),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMoveType,
+            FoxyGameSmartScriptMessages.fieldsSpeedIntegerPart,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpeedIntegerPart,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpeedDecimalPart,
+            FoxyGameSmartScriptMessages.fieldsSpeedDecimalPart,
           ),
         );
       case 142:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPercentageOfLife,
+            FoxyGameSmartScriptMessages.fieldsPercentageOfLife,
           ),
         );
       case 201:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPointId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDisableMandatoryEndpoint,
+            FoxyGameSmartScriptMessages.fieldsDisableMandatoryEndpoint,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 204:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsOrganisation,
+            FoxyGameSmartScriptMessages.fieldsOrganisation,
           ),
         );
       case 205:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCombatDistance,
+            FoxyGameSmartScriptMessages.fieldsCombatDistance,
           ),
         );
       case 208:
       case 209:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTypeOfImmunization,
+            FoxyGameSmartScriptMessages.fieldsTypeOfImmunization,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsIdImmunization,
+            FoxyGameSmartScriptMessages.fieldsIdImmunization,
           ),
-          IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue),
         );
       case 212:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsStopMoving,
+            FoxyGameSmartScriptMessages.fieldsStopMoving,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMoveExpire,
+            FoxyGameSmartScriptMessages.fieldsMoveExpire,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 216:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsOnlyMyself,
+            FoxyGameSmartScriptMessages.fieldsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMusicType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMusicType),
         );
       case 217:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId1,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId2,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId3,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSoundId4,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId1),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId2),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId3),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSoundId4),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsOnlyMyself,
+            FoxyGameSmartScriptMessages.fieldsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMusicType,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMusicType),
         );
       case 218:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpellId,
+            FoxyGameSmartScriptMessages.fieldsSpellId,
             reference: SmartParameterReference.spell,
           ),
           IntegerFlagsFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMarksOfLaw,
+            FoxyGameSmartScriptMessages.fieldsMarksOfLaw,
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
           IntegerNumberFieldSpec(FoxyMessage.literal('BasePoint 0')),
@@ -1648,240 +1538,208 @@ abstract final class SmartScriptConstants {
       case 219:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCallTheLivingId,
+            FoxyGameSmartScriptMessages.fieldsCallTheLivingId,
             reference: SmartParameterReference.creature,
           ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDuration),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRingSpacing),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCallSpacing),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDuration,
+            FoxyGameSmartScriptMessages.fieldsConicalLength,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRingSpacing,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCallSpacing,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConicalLength,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConeAngle,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsConeAngle),
         );
       case 220:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSystemTextId,
+            FoxyGameSmartScriptMessages.fieldsSystemTextId,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSaySomething,
+            FoxyGameSmartScriptMessages.fieldsSaySomething,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 221:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCallTheLivingId,
+            FoxyGameSmartScriptMessages.fieldsCallTheLivingId,
             reference: SmartParameterReference.creature,
           ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDuration),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSpiralA),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsHelixKing),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDuration,
+            FoxyGameSmartScriptMessages.fieldsMaximumRange,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsSpiralA,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsHelixKing,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMaximumRange,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPhiIncrement,
+            FoxyGameSmartScriptMessages.fieldsPhiIncrement,
           ),
         );
       case 223:
         return _g(
           IntegerNumberFieldSpec(FoxyMessage.literal('Action ID')),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsNegative,
+            FoxyGameSmartScriptMessages.fieldsNegative,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCopyTarget,
+            FoxyGameSmartScriptMessages.fieldsCopyTarget,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 225:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsUseTriggerId,
+            FoxyGameSmartScriptMessages.fieldsUseTriggerId,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsLabelIndex,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsLabelIndex),
         );
       case 226:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsStatus,
+            FoxyGameSmartScriptMessages.fieldsStatus,
             options: const {
-              0: FoxyConstMessages.gameSmartScriptOptionsDisableRebirth,
-              1: FoxyConstMessages.gameSmartScriptOptionsRebornImmediately,
-              2: FoxyConstMessages.gameSmartScriptOptionsEnableRebirth,
+              0: FoxyGameSmartScriptMessages.optionsDisableRebirth,
+              1: FoxyGameSmartScriptMessages.optionsRebornImmediately,
+              2: FoxyGameSmartScriptMessages.optionsEnableRebirth,
             },
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGenerateMinimumTime,
+            FoxyGameSmartScriptMessages.fieldsGenerateMinimumTime,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGenerateAsLongAsPossible,
+            FoxyGameSmartScriptMessages.fieldsGenerateAsLongAsPossible,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRefreshDelay,
+            FoxyGameSmartScriptMessages.fieldsRefreshDelay,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTheBodySDelayed,
+            FoxyGameSmartScriptMessages.fieldsTheBodySDelayed,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDonTDisappear,
+            FoxyGameSmartScriptMessages.fieldsDonTDisappear,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 227:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsZoomValue,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsZoomValue),
         );
       case 228:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsCallTheLivingId,
+            FoxyGameSmartScriptMessages.fieldsCallTheLivingId,
             reference: SmartParameterReference.creature,
           ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDuration),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDuration,
+            FoxyGameSmartScriptMessages.fieldsNumberOfRepeats,
           ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsStartAngle),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsStepAngle),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsNumberOfRepeats,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsStartAngle,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsStepAngle,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
         );
       case 229:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsMagicVisualId,
+            FoxyGameSmartScriptMessages.fieldsMagicVisualId,
           ),
         );
       case 230:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsFollow,
+            FoxyGameSmartScriptMessages.fieldsFollow,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFollowType),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsFollowType,
-          ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
           ),
         );
       case 231:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsHeadingMode,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsHeadingMode),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetType,
+            FoxyGameSmartScriptMessages.fieldsTargetType,
             options: SmartScriptConstants.targetTypes,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetParameters1,
+            FoxyGameSmartScriptMessages.fieldsTargetParameters1,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetParameters2,
+            FoxyGameSmartScriptMessages.fieldsTargetParameters2,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetParameters3,
+            FoxyGameSmartScriptMessages.fieldsTargetParameters3,
           ),
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsTargetParameters4,
+            FoxyGameSmartScriptMessages.fieldsTargetParameters4,
           ),
         );
       case 232:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathId,
+            FoxyGameSmartScriptMessages.fieldsPathId,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRepeat,
+            FoxyGameSmartScriptMessages.fieldsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathSource,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPathSource),
         );
       case 233:
         return _g(
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathId1,
+            FoxyGameSmartScriptMessages.fieldsPathId1,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerReferenceFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsPathId2,
+            FoxyGameSmartScriptMessages.fieldsPathId2,
             reference: SmartParameterReference.waypointPath,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsRepeat,
+            FoxyGameSmartScriptMessages.fieldsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 235:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue06,
+            FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue06,
           ),
         );
       case 236:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsOverwriteTimer,
+            FoxyGameSmartScriptMessages.fieldsOverwriteTimer,
           ),
         );
       case 237:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsScriptEventId,
+            FoxyGameSmartScriptMessages.fieldsScriptEventId,
           ),
-          IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsParameters,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsParameters),
         );
       case 238:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDisableReputationalRewards,
+            FoxyGameSmartScriptMessages.fieldsDisableReputationalRewards,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerEnumFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsDisableDropReward,
+            FoxyGameSmartScriptMessages.fieldsDisableDropReward,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
       case 239:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsAnimationLevel,
+            FoxyGameSmartScriptMessages.fieldsAnimationLevel,
           ),
         );
       case 240:
@@ -1894,7 +1752,7 @@ abstract final class SmartScriptConstants {
       case 241:
         return _g(
           IntegerNumberFieldSpec(
-            FoxyConstMessages.gameSmartScriptFieldsGameObjectGroupId,
+            FoxyGameSmartScriptMessages.fieldsGameObjectGroupId,
           ),
         );
       default:
@@ -1910,428 +1768,359 @@ abstract final class SmartScriptConstants {
       return _g(
         IntegerNumberFieldSpec(
           percent
-              ? FoxyConstMessages.gameSmartScriptFieldsMinimumPercentage
-              : FoxyConstMessages.gameSmartScriptFieldsMinimum,
+              ? FoxyGameSmartScriptMessages.fieldsMinimumPercentage
+              : FoxyGameSmartScriptMessages.fieldsMinimum,
         ),
         IntegerNumberFieldSpec(
           percent
-              ? FoxyConstMessages.gameSmartScriptFieldsMaximumPercentage
-              : FoxyConstMessages.gameSmartScriptFieldsMax,
+              ? FoxyGameSmartScriptMessages.fieldsMaximumPercentage
+              : FoxyGameSmartScriptMessages.fieldsMax,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
         hasParam5
             ? IntegerNumberFieldSpec(
                 type == 32
-                    ? FoxyConstMessages
-                          .gameSmartScriptFieldsLifePercentageThreshold
+                    ? FoxyGameSmartScriptMessages.fieldsLifePercentageThreshold
                     : type == 74
-                    ? FoxyConstMessages.gameSmartScriptFieldsPercentageOfLife
+                    ? FoxyGameSmartScriptMessages.fieldsPercentageOfLife
                     : type == 110
-                    ? FoxyConstMessages
-                          .gameSmartScriptFieldsConditionTypeOptionsValue35
-                    : FoxyConstMessages.gameSmartScriptFieldsMinimumRangeValue,
+                    ? FoxyGameSmartScriptMessages
+                          .fieldsConditionTypeOptionsValue35
+                    : FoxyGameSmartScriptMessages.fieldsMinimumRangeValue,
               )
             : _unused,
         hasParam6
             ? type == 110
                   ? IntegerEnumFieldSpec(
-                      FoxyConstMessages.gameSmartScriptFieldsReverse,
+                      FoxyGameSmartScriptMessages.fieldsReverse,
                       options: SmartScriptConstants.smartBooleanOptions,
                     )
                   : IntegerNumberFieldSpec(
                       type == 74
-                          ? FoxyConstMessages
-                                .gameSmartScriptFieldsGameObjectDataSchemasValue111
-                          : FoxyConstMessages.gameSmartScriptFieldsMaxRange,
+                          ? FoxyGameSmartScriptMessages
+                                .fieldsGameObjectDataSchemasValue111
+                          : FoxyGameSmartScriptMessages.fieldsMaxRange,
                     )
             : _unused,
       );
     }
     return switch (type) {
       5 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsPlayersOnly,
+          FoxyGameSmartScriptMessages.fieldsPlayersOnly,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+          FoxyGameSmartScriptMessages.fieldsCreatureId,
           reference: SmartParameterReference.creature,
         ),
       ),
       8 || 31 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsSpellId,
+          FoxyGameSmartScriptMessages.fieldsSpellId,
           reference: SmartParameterReference.spell,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsSchoolMask,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSchoolMask),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       10 || 26 => _g(
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsHostileModel,
+          FoxyGameSmartScriptMessages.fieldsHostileModel,
           options: SmartScriptConstants.losHostilityOptions,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsPlayersOnly,
+          FoxyGameSmartScriptMessages.fieldsPlayersOnly,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
       ),
       11 => _g(
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRebirthConditions,
+          FoxyGameSmartScriptMessages.fieldsRebirthConditions,
           options: SmartScriptConstants.respawnConditionOptions,
         ),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMapId,
+          FoxyGameSmartScriptMessages.fieldsMapId,
           reference: SmartParameterReference.map,
         ),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRegionalId,
+          FoxyGameSmartScriptMessages.fieldsRegionalId,
           reference: SmartParameterReference.area,
         ),
       ),
       13 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsSpellId,
+          FoxyGameSmartScriptMessages.fieldsSpellId,
           reference: SmartParameterReference.spell,
         ),
       ),
       14 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsLifeGap),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsLifeGap),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue111,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
       ),
       15 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue111,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
       ),
       16 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsSpellId,
+          FoxyGameSmartScriptMessages.fieldsSpellId,
           reference: SmartParameterReference.spell,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue111,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsOnlyInBattle,
+          FoxyGameSmartScriptMessages.fieldsOnlyInBattle,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
       ),
       17 || 35 || 82 || 107 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+          FoxyGameSmartScriptMessages.fieldsCreatureId,
           reference: SmartParameterReference.creature,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       19 || 20 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsQuestId,
+          FoxyGameSmartScriptMessages.fieldsQuestId,
           reference: SmartParameterReference.quest,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       22 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsTextEmoticonsId,
+          FoxyGameSmartScriptMessages.fieldsTextEmoticonsId,
           reference: SmartParameterReference.textEmote,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       23 || 24 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsSpellId,
+          FoxyGameSmartScriptMessages.fieldsSpellId,
           reference: SmartParameterReference.spell,
         ),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsLayers),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsLayers),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
       ),
       27 || 28 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       29 => _g(
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsTriggerOnRemove,
+          FoxyGameSmartScriptMessages.fieldsTriggerOnRemove,
           options: SmartScriptConstants.smartBooleanOptions,
         ),
       ),
       34 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsMoveType),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsPointId),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMoveType),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsPathId,
+          FoxyGameSmartScriptMessages.fieldsPathId,
           reference: SmartParameterReference.waypointPath,
         ),
       ),
       38 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsDataId),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDataId),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       39 || 40 || 55 || 56 || 57 || 58 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsPointId),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsEscortPathId,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEscortPathId),
       ),
       108 || 109 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsPointId),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsPathId,
+          FoxyGameSmartScriptMessages.fieldsPathId,
           reference: SmartParameterReference.waypointPath,
         ),
       ),
       42 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+          FoxyGameSmartScriptMessages.fieldsCreatureId,
           reference: SmartParameterReference.creature,
         ),
       ),
       44 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsPointId),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
       ),
       45 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue6,
+          FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue6,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       46 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsAreaTriggerId,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsAreaTriggerId),
       ),
       52 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsTextGroupId,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTextGroupId),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+          FoxyGameSmartScriptMessages.fieldsCreatureId,
           reference: SmartParameterReference.creature,
         ),
       ),
       59 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsTimedEventId,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTimedEventId),
       ),
       62 => _g(
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMenuId,
+          FoxyGameSmartScriptMessages.fieldsMenuId,
           reference: SmartParameterReference.gossipMenu,
         ),
         IntegerNumberFieldSpec(FoxyMessage.literal('Action ID')),
       ),
       64 => _g(
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsFilter,
+          FoxyGameSmartScriptMessages.fieldsFilter,
           options: SmartScriptConstants.gossipHelloFilterOptions,
         ),
       ),
       66 => _g(
         IntegerFlagsFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsEventPhaseMask,
+          FoxyGameSmartScriptMessages.fieldsEventPhaseMask,
           flags: SmartScriptConstants.eventPhaseFlagItems,
         ),
       ),
       68 || 69 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameEventId,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsGameEventId),
       ),
       70 => _g(
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsGoStatus),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsGoStatus),
       ),
       71 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue62,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue62,
         ),
       ),
       72 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue62,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue62,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       75 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsBiologicalGuid,
+          FoxyGameSmartScriptMessages.fieldsBiologicalGuid,
         ),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+          FoxyGameSmartScriptMessages.fieldsCreatureId,
           reference: SmartParameterReference.creature,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+          FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTime,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRepeatTime),
       ),
       76 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectGuid,
+          FoxyGameSmartScriptMessages.fieldsGameObjectGuid,
         ),
         IntegerReferenceFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectId,
+          FoxyGameSmartScriptMessages.fieldsGameObjectId,
           reference: SmartParameterReference.gameObject,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsConditionTypeOptionsValue35,
+          FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
         ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTime,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRepeatTime),
       ),
       77 => _g(
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsCounterId,
-        ),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinCooldown,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaxCooldown,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCounterId),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
       101 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMinimumNumberOfPlayers,
+          FoxyGameSmartScriptMessages.fieldsMinimumNumberOfPlayers,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue111,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFirstTime),
+        IntegerNumberFieldSpec(
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsFirstTime,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
       ),
       102 => _g(
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsMaximumNumberOfPlayers,
+          FoxyGameSmartScriptMessages.fieldsMaximumNumberOfPlayers,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsGameObjectDataSchemasValue111,
+          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
+        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFirstTime),
+        IntegerNumberFieldSpec(
+          FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
         IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsFirstTime,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatTheShortestTime,
-        ),
-        IntegerNumberFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsRepeatForTheLongestTime,
+          FoxyGameSmartScriptMessages.fieldsRepeatForTheLongestTime,
         ),
       ),
       103 || 104 => _g(
         IntegerEnumFieldSpec(
-          FoxyConstMessages.gameSmartScriptFieldsTypeOfUnit,
+          FoxyGameSmartScriptMessages.fieldsTypeOfUnit,
           options: SmartScriptConstants.nearUnitTypeOptions,
         ),
         IntegerNumberFieldSpec(FoxyMessage.literal('Entry')),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsCount),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsRange),
-        IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsTimer),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCount),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRange),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTimer),
       ),
       _ => _none,
     };
@@ -2362,255 +2151,205 @@ abstract final class SmartScriptConstants {
     int type,
   ) => switch (type) {
     3 || 4 || 5 || 6 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsPlayersOnly,
+        FoxyGameSmartScriptMessages.fieldsPlayersOnly,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
-      IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsValue14),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsValue14),
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMissingHalo,
+        FoxyGameSmartScriptMessages.fieldsMissingHalo,
         reference: SmartParameterReference.spell,
       ),
     ),
     9 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+        FoxyGameSmartScriptMessages.fieldsCreatureId,
         reference: SmartParameterReference.creature,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMinimumDistance,
-      ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinimumDistance),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsSurvivingState,
+        FoxyGameSmartScriptMessages.fieldsSurvivingState,
         options: SmartScriptConstants.livingStateOptions,
       ),
     ),
     10 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsBiologicalGuid,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsBiologicalGuid),
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+        FoxyGameSmartScriptMessages.fieldsCreatureId,
         reference: SmartParameterReference.creature,
       ),
     ),
     11 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+        FoxyGameSmartScriptMessages.fieldsCreatureId,
         reference: SmartParameterReference.creature,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsSurvivingState,
+        FoxyGameSmartScriptMessages.fieldsSurvivingState,
         options: SmartScriptConstants.livingStateOptions,
       ),
     ),
     12 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsStoredTargetId,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsStoredTargetId),
     ),
     13 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsGameObjectId,
+        FoxyGameSmartScriptMessages.fieldsGameObjectId,
         reference: SmartParameterReference.gameObject,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMinimumDistance,
-      ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinimumDistance),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
     ),
     14 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsGameObjectGuid,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsGameObjectGuid),
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsGameObjectId,
+        FoxyGameSmartScriptMessages.fieldsGameObjectId,
         reference: SmartParameterReference.gameObject,
       ),
     ),
     15 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsGameObjectId,
+        FoxyGameSmartScriptMessages.fieldsGameObjectId,
         reference: SmartParameterReference.gameObject,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
     ),
     16 => _g(
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsIncludePets,
+        FoxyGameSmartScriptMessages.fieldsIncludePets,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     17 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMinimumDistance,
-      ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
-      IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsMaxCount),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinimumDistance),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCount),
     ),
     18 || 21 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
     ),
     19 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+        FoxyGameSmartScriptMessages.fieldsCreatureId,
         reference: SmartParameterReference.creature,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsDeathTarget,
+        FoxyGameSmartScriptMessages.fieldsDeathTarget,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     20 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsGameObjectId,
+        FoxyGameSmartScriptMessages.fieldsGameObjectId,
         reference: SmartParameterReference.gameObject,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsGeneratedOnly,
+        FoxyGameSmartScriptMessages.fieldsGeneratedOnly,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     23 => _g(
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsControlOwner,
+        FoxyGameSmartScriptMessages.fieldsControlOwner,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     24 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
     ),
     25 || 26 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsPlayersOnly,
+        FoxyGameSmartScriptMessages.fieldsPlayersOnly,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     28 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsPlayersOnly,
+        FoxyGameSmartScriptMessages.fieldsPlayersOnly,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsRequestView,
+        FoxyGameSmartScriptMessages.fieldsRequestView,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMinimumDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinimumDistance),
     ),
     29 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsSeatingNumber,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSeatingNumber),
     ),
     201 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsSpellId,
+        FoxyGameSmartScriptMessages.fieldsSpellId,
         reference: SmartParameterReference.spell,
       ),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsReverse,
+        FoxyGameSmartScriptMessages.fieldsReverse,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMinimumDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinimumDistance),
     ),
     202 => _g(
-      IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsRange),
-      IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsCount),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRange),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsCount),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsItSBasedOnItself,
+        FoxyGameSmartScriptMessages.fieldsItSBasedOnItself,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     203 => _g(
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaximumRange,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaximumRange),
       IntegerFlagsFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsDutyMask,
+        FoxyGameSmartScriptMessages.fieldsDutyMask,
         flags: SmartScriptConstants.targetRoleFlagItems,
       ),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsNumberOfResults,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsNumberOfResults),
     ),
     204 => _g(
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+        FoxyGameSmartScriptMessages.fieldsCreatureId,
         reference: SmartParameterReference.creature,
       ),
     ),
     205 => _g(
-      IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsStoreIndex),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsStoreIndex),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsObjectType,
+        FoxyGameSmartScriptMessages.fieldsObjectType,
         options: SmartScriptConstants.instanceStorageTypeOptions,
       ),
     ),
     206 => _g(
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsFormTheTarget,
+        FoxyGameSmartScriptMessages.fieldsFormTheTarget,
         options: SmartScriptConstants.formationTargetTypeOptions,
       ),
       IntegerReferenceFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsCreatureId,
+        FoxyGameSmartScriptMessages.fieldsCreatureId,
         reference: SmartParameterReference.creature,
       ),
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsExcludeYourself,
+        FoxyGameSmartScriptMessages.fieldsExcludeYourself,
         options: SmartScriptConstants.smartBooleanOptions,
       ),
     ),
     207 => _g(
       IntegerEnumFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsEntityType,
+        FoxyGameSmartScriptMessages.fieldsEntityType,
         options: const {
-          1: FoxyConstMessages.gameSmartScriptOptionsCreature,
-          2: FoxyConstMessages
-              .gameSmartScriptOptionsConditionObjectTypeMaskFlagsValue32,
+          1: FoxyGameSmartScriptMessages.optionsCreature,
+          2: FoxyGameSmartScriptMessages
+              .optionsConditionObjectTypeMaskFlagsValue32,
         },
       ),
-      IntegerNumberFieldSpec(FoxyConstMessages.gameSmartScriptFieldsEntryId),
-      IntegerNumberFieldSpec(
-        FoxyConstMessages.gameSmartScriptFieldsMaxDistance,
-      ),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEntryId),
+      IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxDistance),
     ),
     _ => _none,
   };

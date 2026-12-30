@@ -22,45 +22,43 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataNpcVendorSlot,
-    specialValues: {0: FoxyConstMessages.metadataNpcVendorSlotSpecialValues},
-    description: FoxyConstMessages.metadataNpcVendorSlotDescription,
+    FoxyMetadataMessages.npcVendorSlot,
+    specialValues: {0: FoxyMetadataMessages.npcVendorSlotSpecialValues},
+    description: FoxyMetadataMessages.npcVendorSlotDescription,
   )
   @FoxyFullField('slot')
   final int slot;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataNpcVendorItem,
+    FoxyMetadataMessages.npcVendorItem,
     dependsOn: ['item'],
     branches: NpcVendorFieldSemantics.item,
-    description: FoxyConstMessages.metadataNpcVendorItemDescription,
+    description: FoxyMetadataMessages.npcVendorItemDescription,
   )
   @FoxyFullField('item', key: true)
   final int item;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataNpcVendorMaxcount,
-    specialValues: {
-      0: FoxyConstMessages.metadataNpcVendorMaxcountSpecialValues,
-    },
-    description: FoxyConstMessages.metadataNpcVendorMaxcountDescription,
+    FoxyMetadataMessages.npcVendorMaxcount,
+    specialValues: {0: FoxyMetadataMessages.npcVendorMaxcountSpecialValues},
+    description: FoxyMetadataMessages.npcVendorMaxcountDescription,
   )
   @FoxyFullField('maxcount')
   final int maxcount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataNpcVendorIncrtime,
-    description: FoxyConstMessages.metadataNpcVendorIncrtimeDescription,
+    FoxyMetadataMessages.npcVendorIncrtime,
+    description: FoxyMetadataMessages.npcVendorIncrtimeDescription,
   )
   @FoxyFullField('incrtime')
   final int incrtime;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataNpcVendorExtendedCost,
+    FoxyMetadataMessages.npcVendorExtendedCost,
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

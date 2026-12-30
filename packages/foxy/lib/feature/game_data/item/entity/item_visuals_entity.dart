@@ -12,7 +12,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemVisualsSlot0,
+    FoxyMetadataMessages.itemVisualsSlot0,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -21,7 +21,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemVisualsSlot1,
+    FoxyMetadataMessages.itemVisualsSlot1,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -30,7 +30,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemVisualsSlot2,
+    FoxyMetadataMessages.itemVisualsSlot2,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -39,7 +39,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemVisualsSlot3,
+    FoxyMetadataMessages.itemVisualsSlot3,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )
@@ -48,7 +48,7 @@ class ItemVisualsEntity with _ItemVisualsEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemVisualsSlot4,
+    FoxyMetadataMessages.itemVisualsSlot4,
     table: 'foxy.dbc_item_visual_effects',
     column: 'ID',
   )

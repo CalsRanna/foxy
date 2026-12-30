@@ -18,8 +18,8 @@ abstract final class QuestEnums {
   /// `quest_template.QuestType` maps to AzerothCore `Quest::Method`.
   /// It is not the `QuestTypes` enum used by `QuestInfoID`.
   static const questMethodOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameQuestEnumsQuestMethodOptionsValue0,
+    0: FoxyGameQuestMessages.enumsQuestMethodOptionsValue0,
     1: FoxyMessage.literal('1'),
-    2: FoxyConstMessages.gameQuestEnumsQuestMethodOptionsValue2,
+    2: FoxyGameQuestMessages.enumsQuestMethodOptionsValue2,
   };
 }

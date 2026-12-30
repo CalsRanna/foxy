@@ -89,12 +89,11 @@ mixin DbcExportSelectionMixin {
       allVisibleSelected: allSelected,
       toggleLabel: query.isEmpty
           ? (allSelected
-                ? FoxyConstMessages.metadataDbcExportSelectionMixinCancelAll
-                : FoxyConstMessages.metadataDbcExportSelectionMixinSelectAll)
+                ? FoxyMetadataMessages.dbcExportSelectionMixinCancelAll
+                : FoxyMetadataMessages.dbcExportSelectionMixinSelectAll)
           : (allSelected
-                ? FoxyConstMessages.metadataDbcExportSelectionMixinCancelMatch
-                : FoxyConstMessages
-                      .metadataDbcExportSelectionMixinSelectMatches),
+                ? FoxyMetadataMessages.dbcExportSelectionMixinCancelMatch
+                : FoxyMetadataMessages.dbcExportSelectionMixinSelectMatches),
       summary: query.isEmpty
           ? summary
           : texts.sync.dbcExportSelectionMixin.selectionSummaryWithMatches(

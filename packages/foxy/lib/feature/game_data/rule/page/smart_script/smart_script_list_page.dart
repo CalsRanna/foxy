@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.smartScript,
   entity: SmartScriptEntity,
   filters: (
-    entryOrGuid: FoxyConstMessages.filtersSmartScriptEntryorguid,
-    comment: FoxyConstMessages.filtersCreatureTextComment,
+    entryOrGuid: FoxyFilterMessages.smartScriptEntryorguid,
+    comment: FoxyFilterMessages.creatureTextComment,
   ),
 );
 

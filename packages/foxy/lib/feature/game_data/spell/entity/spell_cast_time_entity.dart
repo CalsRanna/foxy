@@ -12,27 +12,25 @@ class SpellCastTimeEntity with _SpellCastTimeEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellCastTimeBase,
-    specialValues: {
-      0: FoxyConstMessages.metadataSpellCastTimeBaseSpecialValues,
-    },
-    description: FoxyConstMessages.metadataSpellCastTimeBaseDescription,
+    FoxyMetadataMessages.spellCastTimeBase,
+    specialValues: {0: FoxyMetadataMessages.spellCastTimeBaseSpecialValues},
+    description: FoxyMetadataMessages.spellCastTimeBaseDescription,
   )
   @FoxyFullField('Base')
   final int base;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellCastTimePerLevel,
-    description: FoxyConstMessages.metadataSpellCastTimePerLevelDescription,
+    FoxyMetadataMessages.spellCastTimePerLevel,
+    description: FoxyMetadataMessages.spellCastTimePerLevelDescription,
   )
   @FoxyFullField('PerLevel')
   final int perLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellCastTimeMinimum,
-    description: FoxyConstMessages.metadataSpellCastTimeMinimumDescription,
+    FoxyMetadataMessages.spellCastTimeMinimum,
+    description: FoxyMetadataMessages.spellCastTimeMinimumDescription,
   )
   @FoxyFullField('Minimum')
   final int minimum;

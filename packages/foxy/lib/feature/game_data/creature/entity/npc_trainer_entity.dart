@@ -16,7 +16,7 @@ part 'npc_trainer_entity.g.dart';
 class NpcTrainerEntity with _NpcTrainerEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuTrainerTitle,
+    FoxyMetadataMessages.menuTrainerTitle,
     table: 'trainer',
     column: 'Id',
   )
@@ -25,7 +25,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuSpellTitle,
+    FoxyMetadataMessages.menuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -34,15 +34,15 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataNpcTrainerMoneyCost,
-    description: FoxyConstMessages.metadataNpcTrainerMoneyCostDescription,
+    FoxyMetadataMessages.npcTrainerMoneyCost,
+    description: FoxyMetadataMessages.npcTrainerMoneyCostDescription,
   )
   @FoxyFullField('MoneyCost')
   final int moneyCost;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataNpcTrainerReqSkillLine,
+    FoxyMetadataMessages.npcTrainerReqSkillLine,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -53,7 +53,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqSkillRank;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataNpcTrainerReqAbility1,
+    FoxyMetadataMessages.npcTrainerReqAbility1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -61,7 +61,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqAbility1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataNpcTrainerReqAbility2,
+    FoxyMetadataMessages.npcTrainerReqAbility2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -69,7 +69,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqAbility2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataNpcTrainerReqAbility3,
+    FoxyMetadataMessages.npcTrainerReqAbility3,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

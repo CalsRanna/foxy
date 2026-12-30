@@ -66,8 +66,8 @@ class ItemLocalePickerDelegates {
   late final _itemDescription = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'description'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataItemPickerDescription,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.itemPickerDescription,
     ],
     onLoad: (entry) => _loadItemTemplateLocaleRows(
       entry,
@@ -119,8 +119,8 @@ class ItemLocalePickerDelegates {
   late final _itemName = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'name'],
     fieldLabels: [
-      FoxyConstMessages.metadataCreatureTextLanguage,
-      FoxyConstMessages.metadataCreaturePickerName,
+      FoxyMetadataMessages.creatureTextLanguage,
+      FoxyMetadataMessages.creaturePickerName,
     ],
     onLoad: (entry) => _loadItemTemplateLocaleRows(
       entry,

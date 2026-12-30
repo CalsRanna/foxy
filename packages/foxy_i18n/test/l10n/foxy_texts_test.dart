@@ -20,8 +20,8 @@ void main() {
   });
 
   test('FoxyMessage supports const constants, value equality, and fields', () {
-    const constantSave = FoxyConstMessages.commonSave;
-    const constantField = FoxyConstMessages.modulesItemTemplateFieldsName;
+    const constantSave = FoxyCommonMessages.save;
+    const constantField = FoxyModuleMessages.itemTemplateFieldsName;
     final runtimeSave = msg.common.save;
     final runtimeField = msg.modules.itemTemplate.fields.name;
 
@@ -44,27 +44,27 @@ void main() {
     () {
       final texts = FoxyTexts.english;
       expect(
-        texts.resolve(FoxyConstMessages.filtersGemPropertyEnchantId),
+        texts.resolve(FoxyFilterMessages.gemPropertyEnchantId),
         'Enchantment name (Enchant_ID)',
       );
       expect(
-        texts.resolve(FoxyConstMessages.filtersGlyphPropertySpellid),
+        texts.resolve(FoxyFilterMessages.glyphPropertySpellid),
         'Spell name (SpellID)',
       );
       expect(
-        texts.resolve(FoxyConstMessages.filtersTalentSpellRank),
+        texts.resolve(FoxyFilterMessages.talentSpellRank),
         'Spell ID or name (SpellRank0..8)',
       );
       expect(
-        texts.resolve(FoxyConstMessages.filtersDbcFactionTemplateNameLangZhCN),
+        texts.resolve(FoxyFilterMessages.dbcFactionTemplateNameLangZhCN),
         'Faction name (Name_lang_zhCN)',
       );
       expect(
-        texts.resolve(FoxyConstMessages.filtersSmartScriptEntryorguid),
+        texts.resolve(FoxyFilterMessages.smartScriptEntryorguid),
         'Entry or GUID (entryorguid)',
       );
       expect(
-        texts.resolve(FoxyConstMessages.metadataCreatureQuestEnderQuest),
+        texts.resolve(FoxyMetadataMessages.creatureQuestEnderQuest),
         'Quest',
       );
       expect(texts.modules.condition.firstTarget, 'Target 0');
@@ -80,14 +80,8 @@ void main() {
     );
     expect(FoxyTexts.chinese.resolve(message), contains('/games/{folders}'));
     expect(FoxyTexts.english.resolve(message), contains('/games/{folders}'));
-    expect(
-      FoxyTexts.chinese.resolve(FoxyConstMessages.assetsExtracting),
-      isNotEmpty,
-    );
-    expect(
-      FoxyTexts.english.resolve(FoxyConstMessages.assetsExtracting),
-      isNotEmpty,
-    );
+    expect(FoxyTexts.chinese.resolve(FoxyAssetMessages.extracting), isNotEmpty);
+    expect(FoxyTexts.english.resolve(FoxyAssetMessages.extracting), isNotEmpty);
   });
 
   test('nested messages resolve cleanly and user text is never reparsed', () {
@@ -109,58 +103,59 @@ void main() {
     expect(output.zh, contains(long));
     expect(output.en, contains(long));
     expect(
-      output.msg,
+      output.constFiles['foxy_module_messages.dart'],
       contains(
-        'static const modulesDemoFieldsName = FoxyMessage.of('
+        'static const demoFieldsName = FoxyMessage.of('
         'FoxyMessageId.modulesDemoFieldsName);',
       ),
     );
   });
 
-  test(
-    'generator supports generic int plurals and explicit plural markers',
-    () {
-      final zh = {
-        'common.yaml':
-            'items: "{total:int} 项"\n'
-            'summary: "{done:int,plural}/{all:int}"\n'
-            'save: "保存"',
-      };
-      final en = {
-        'common.yaml':
-            'items:\n  one: "{total} item"\n  other: "{total} items"\n'
-            'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
-            'save: "Save"',
-      };
-      final output = generator.generate(zh, en);
-      expect(output.id, contains('commonItems("common.items", pluralSlot: 0)'));
-      expect(
-        output.id,
-        contains('commonSummary("common.summary", pluralSlot: 1)'),
-      );
-      expect(
-        output.msg,
-        contains(
-          'static const commonSave = FoxyMessage.of(FoxyMessageId.commonSave);',
-        ),
-      );
+  test('generator supports generic int plurals and explicit plural markers', () {
+    final zh = {
+      'common.yaml':
+          'items: "{total:int} 项"\n'
+          'summary: "{done:int,plural}/{all:int}"\n'
+          'save: "保存"',
+    };
+    final en = {
+      'common.yaml':
+          'items:\n  one: "{total} item"\n  other: "{total} items"\n'
+          'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
+          'save: "Save"',
+    };
+    final output = generator.generate(zh, en);
+    expect(output.id, contains('commonItems("common.items", pluralSlot: 0)'));
+    expect(
+      output.id,
+      contains('commonSummary("common.summary", pluralSlot: 1)'),
+    );
+    expect(
+      output.constFiles['foxy_common_messages.dart'],
+      contains('static const save = FoxyMessage.of(FoxyMessageId.commonSave);'),
+    );
+    expect(
+      output.constBarrel,
+      contains(
+        "export 'package:foxy_i18n/src/l10n/const/foxy_common_messages.dart';",
+      ),
+    );
 
-      expect(
-        () => generator.generate(
-          {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
-          {'common.yaml': 'bad: "{a} {b}"'},
-        ),
-        throwsFormatException,
-      );
-      expect(
-        () => generator.generate(
-          {'filters.yaml': 'bad: "缺少列名后缀"'},
-          {'filters.yaml': 'bad: "Missing column suffix"'},
-        ),
-        throwsFormatException,
-      );
-    },
-  );
+    expect(
+      () => generator.generate(
+        {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
+        {'common.yaml': 'bad: "{a} {b}"'},
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => generator.generate(
+        {'filters.yaml': 'bad: "缺少列名后缀"'},
+        {'filters.yaml': 'bad: "Missing column suffix"'},
+      ),
+      throwsFormatException,
+    );
+  });
 
   test('ambiguous sources, invalid paths and invalid generation inputs are rejected', () {
     expect(
@@ -182,9 +177,30 @@ void main() {
       'common.yaml': 'results: "Total {count:int}"',
     };
     final en = {...files, 'common.yaml': 'results: "{count}"'};
+    final generated = generator.generate(files, en);
+    expect(generated.terms, contains('R results(int count)'));
     expect(
-      generator.generate(files, en).terms,
-      contains('R results(int count)'),
+      generated.constFiles['foxy_game_sample_messages.dart'],
+      contains(
+        'abstract final class FoxyGameSampleMessages {\n'
+        '  static const options0 = FoxyMessage.of(FoxyMessageId.gameSampleOptions0);\n'
+        '  static const options4 = FoxyMessage.of(FoxyMessageId.gameSampleOptions4);\n'
+        '}',
+      ),
+    );
+    expect(
+      () => generator.generate(
+        {'game/sample.yaml': '"0": Bad'},
+        {'game/sample.yaml': '"0": Bad'},
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => generator.generate(
+        {'common.yaml': 'class: Reserved'},
+        {'common.yaml': 'class: Reserved'},
+      ),
+      throwsFormatException,
     );
     final escaped = generator.generate(
       {

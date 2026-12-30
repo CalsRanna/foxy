@@ -409,16 +409,15 @@ final class CatalogReader {
               when stringValue != null && stringValue.trim().isNotEmpty =>
             'FoxyMessage.literal(${dartStringLiteral(stringValue)})',
           PrefixedIdentifier(
-            prefix: SimpleIdentifier(name: 'FoxyConstMessages'),
+            prefix: SimpleIdentifier(name: 'FoxyFilterMessages'),
             identifier: SimpleIdentifier(name: final name),
-          )
-              when name.startsWith('filters') =>
-            'FoxyConstMessages.$name',
+          ) =>
+            'FoxyFilterMessages.$name',
           _ => null,
         };
         if (field is! RecordLiteralNamedField || label == null) {
           invalid(
-            'Use FoxyConstMessages.filters* constants or non-empty string literals '
+            'Use FoxyFilterMessages.* constants or non-empty string literals '
             'in FoxyListModule.filters',
           );
         }
@@ -490,7 +489,7 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
     if (source != null && source.startsWith('context.t.tabs.')) {
       final key = source.substring('context.t.tabs.'.length);
       if (key.isEmpty) return null;
-      return 'FoxyConstMessages.tabs${key[0].toUpperCase()}${key.substring(1)}';
+      return 'FoxyTabMessages.$key';
     }
     return first is SimpleStringLiteral
         ? 'FoxyMessage.literal(${dartStringLiteral(first.value)})'

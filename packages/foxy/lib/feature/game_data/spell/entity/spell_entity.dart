@@ -27,119 +27,119 @@ class SpellEntity with _SpellEntityMixin {
   final int category;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellDispelType,
+    FoxyMetadataMessages.spellDispelType,
     values: SpellEnums.spellDispelTypeOptions,
   )
   @FoxyFullField('DispelType')
   final int dispelType;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellMechanic,
+    FoxyMetadataMessages.spellMechanic,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('Mechanic')
   final int mechanic;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributes,
+    FoxyMetadataMessages.spellAttributes,
     flags: SpellFlags.spellAttr0Options,
   )
   @FoxyFullField('Attributes')
   final int attributes;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesEx,
+    FoxyMetadataMessages.spellAttributesEx,
     flags: SpellFlags.spellAttr1Options,
   )
   @FoxyFullField('AttributesEx')
   final int attributesEx;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesExB,
+    FoxyMetadataMessages.spellAttributesExB,
     flags: SpellFlags.spellAttr2Options,
   )
   @FoxyFullField('AttributesExB')
   final int attributesExB;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesExC,
+    FoxyMetadataMessages.spellAttributesExC,
     flags: SpellFlags.spellAttr3Options,
   )
   @FoxyFullField('AttributesExC')
   final int attributesExC;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesExD,
+    FoxyMetadataMessages.spellAttributesExD,
     flags: SpellFlags.spellAttr4Options,
   )
   @FoxyFullField('AttributesExD')
   final int attributesExD;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesExE,
+    FoxyMetadataMessages.spellAttributesExE,
     flags: SpellFlags.spellAttr5Options,
   )
   @FoxyFullField('AttributesExE')
   final int attributesExE;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesExF,
+    FoxyMetadataMessages.spellAttributesExF,
     flags: SpellFlags.spellAttr6Options,
   )
   @FoxyFullField('AttributesExF')
   final int attributesExF;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAttributesExG,
+    FoxyMetadataMessages.spellAttributesExG,
     flags: SpellFlags.spellAttr7Options,
   )
   @FoxyFullField('AttributesExG')
   final int attributesExG;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellShapeshiftMask0,
+    FoxyMetadataMessages.spellShapeshiftMask0,
     flags: SpellFlags.shapeshiftFormMaskOptions,
   )
   @FoxyFullField('ShapeshiftMask0')
   final int shapeshiftMask0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellShapeshiftMask1,
+    FoxyMetadataMessages.spellShapeshiftMask1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('ShapeshiftMask1')
   final int shapeshiftMask1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellShapeshiftExclude0,
+    FoxyMetadataMessages.spellShapeshiftExclude0,
     flags: SpellFlags.shapeshiftFormMaskOptions,
   )
   @FoxyFullField('ShapeshiftExclude0')
   final int shapeshiftExclude0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellShapeshiftExclude1,
+    FoxyMetadataMessages.spellShapeshiftExclude1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('ShapeshiftExclude1')
   final int shapeshiftExclude1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellTargets,
+    FoxyMetadataMessages.spellTargets,
     flags: SpellFlags.spellCastTargetFlagsOptions,
   )
   @FoxyFullField('Targets')
   final int targets;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellTargetCreatureType,
+    FoxyMetadataMessages.spellTargetCreatureType,
     flags: SpellFlags.targetCreatureTypeMaskOptions,
   )
   @FoxyFullField('TargetCreatureType')
   final int targetCreatureType;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellRequiresSpellFocus,
+    FoxyMetadataMessages.spellRequiresSpellFocus,
     table: 'foxy.dbc_spell_focus_object',
     column: 'ID',
   )
@@ -147,42 +147,42 @@ class SpellEntity with _SpellEntityMixin {
   final int requiresSpellFocus;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellFacingCasterFlags,
+    FoxyMetadataMessages.spellFacingCasterFlags,
     flags: SpellFlags.spellFacingFlagsOptions,
   )
   @FoxyFullField('FacingCasterFlags')
   final int facingCasterFlags;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellCasterAuraState,
+    FoxyMetadataMessages.spellCasterAuraState,
     values: SpellEnums.auraStateTypeOptions,
   )
   @FoxyFullField('CasterAuraState')
   final int casterAuraState;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellTargetAuraState,
+    FoxyMetadataMessages.spellTargetAuraState,
     values: SpellEnums.auraStateTypeOptions,
   )
   @FoxyFullField('TargetAuraState')
   final int targetAuraState;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellExcludeCasterAuraState,
+    FoxyMetadataMessages.spellExcludeCasterAuraState,
     values: SpellEnums.auraStateTypeOptions,
   )
   @FoxyFullField('ExcludeCasterAuraState')
   final int excludeCasterAuraState;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellExcludeTargetAuraState,
+    FoxyMetadataMessages.spellExcludeTargetAuraState,
     values: SpellEnums.auraStateTypeOptions,
   )
   @FoxyFullField('ExcludeTargetAuraState')
   final int excludeTargetAuraState;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellCasterAuraSpell,
+    FoxyMetadataMessages.spellCasterAuraSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -190,7 +190,7 @@ class SpellEntity with _SpellEntityMixin {
   final int casterAuraSpell;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellTargetAuraSpell,
+    FoxyMetadataMessages.spellTargetAuraSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -198,7 +198,7 @@ class SpellEntity with _SpellEntityMixin {
   final int targetAuraSpell;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellExcludeCasterAuraSpell,
+    FoxyMetadataMessages.spellExcludeCasterAuraSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -206,7 +206,7 @@ class SpellEntity with _SpellEntityMixin {
   final int excludeCasterAuraSpell;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellExcludeTargetAuraSpell,
+    FoxyMetadataMessages.spellExcludeTargetAuraSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -214,7 +214,7 @@ class SpellEntity with _SpellEntityMixin {
   final int excludeTargetAuraSpell;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellCastingTimeIndex,
+    FoxyMetadataMessages.spellCastingTimeIndex,
     table: 'foxy.dbc_spell_cast_times',
     column: 'ID',
   )
@@ -222,93 +222,91 @@ class SpellEntity with _SpellEntityMixin {
   final int castingTimeIndex;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellRecoveryTime,
-    specialValues: {
-      0: FoxyConstMessages.metadataSpellRecoveryTimeSpecialValues,
-    },
-    description: FoxyConstMessages.metadataSpellRecoveryTimeDescription,
+    FoxyMetadataMessages.spellRecoveryTime,
+    specialValues: {0: FoxyMetadataMessages.spellRecoveryTimeSpecialValues},
+    description: FoxyMetadataMessages.spellRecoveryTimeDescription,
   )
   @FoxyFullField('RecoveryTime')
   final int recoveryTime;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellCategoryRecoveryTime,
+    FoxyMetadataMessages.spellCategoryRecoveryTime,
     specialValues: {
-      0: FoxyConstMessages.metadataSpellCategoryRecoveryTimeSpecialValues,
+      0: FoxyMetadataMessages.spellCategoryRecoveryTimeSpecialValues,
     },
-    description: FoxyConstMessages.metadataSpellCategoryRecoveryTimeDescription,
+    description: FoxyMetadataMessages.spellCategoryRecoveryTimeDescription,
   )
   @FoxyFullField('CategoryRecoveryTime')
   final int categoryRecoveryTime;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellInterruptFlags,
+    FoxyMetadataMessages.spellInterruptFlags,
     flags: SpellFlags.spellInterruptFlagsOptions,
   )
   @FoxyFullField('InterruptFlags')
   final int interruptFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellAuraInterruptFlags,
+    FoxyMetadataMessages.spellAuraInterruptFlags,
     flags: SpellFlags.spellAuraInterruptFlagsOptions,
   )
   @FoxyFullField('AuraInterruptFlags')
   final int auraInterruptFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellChannelInterruptFlags,
+    FoxyMetadataMessages.spellChannelInterruptFlags,
     flags: SpellFlags.spellChannelInterruptFlagsOptions,
   )
   @FoxyFullField('ChannelInterruptFlags')
   final int channelInterruptFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellProcTypeMask,
+    FoxyMetadataMessages.spellProcTypeMask,
     flags: SpellFlags.spellProcFlagsOptions,
   )
   @FoxyFullField('ProcTypeMask')
   final int procTypeMask;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellProcChance,
-    description: FoxyConstMessages.metadataSpellProcChanceDescription,
+    FoxyMetadataMessages.spellProcChance,
+    description: FoxyMetadataMessages.spellProcChanceDescription,
   )
   @FoxyFullField('ProcChance')
   final int procChance;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellProcCharges,
-    specialValues: {0: FoxyConstMessages.metadataSpellProcChargesSpecialValues},
-    description: FoxyConstMessages.metadataSpellProcChargesDescription,
+    FoxyMetadataMessages.spellProcCharges,
+    specialValues: {0: FoxyMetadataMessages.spellProcChargesSpecialValues},
+    description: FoxyMetadataMessages.spellProcChargesDescription,
   )
   @FoxyFullField('ProcCharges')
   final int procCharges;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataActivityLogPresentationMaxLevel,
-    specialValues: {0: FoxyConstMessages.metadataSpellMaxLevelSpecialValues},
-    description: FoxyConstMessages.metadataSpellMaxLevelDescription,
+    FoxyMetadataMessages.activityLogPresentationMaxLevel,
+    specialValues: {0: FoxyMetadataMessages.spellMaxLevelSpecialValues},
+    description: FoxyMetadataMessages.spellMaxLevelDescription,
   )
   @FoxyFullField('MaxLevel')
   final int maxLevel;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellBaseLevel,
-    description: FoxyConstMessages.metadataSpellBaseLevelDescription,
+    FoxyMetadataMessages.spellBaseLevel,
+    description: FoxyMetadataMessages.spellBaseLevelDescription,
   )
   @FoxyFullField('BaseLevel')
   final int baseLevel;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellSpellLevel,
-    specialValues: {0: FoxyConstMessages.metadataSpellSpellLevelSpecialValues},
-    description: FoxyConstMessages.metadataSpellSpellLevelDescription,
+    FoxyMetadataMessages.spellSpellLevel,
+    specialValues: {0: FoxyMetadataMessages.spellSpellLevelSpecialValues},
+    description: FoxyMetadataMessages.spellSpellLevelDescription,
   )
   @FoxyFullField('SpellLevel')
   final int spellLevel;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellDurationIndex,
+    FoxyMetadataMessages.spellDurationIndex,
     table: 'foxy.dbc_spell_duration',
     column: 'ID',
   )
@@ -316,15 +314,15 @@ class SpellEntity with _SpellEntityMixin {
   final int durationIndex;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellPowerType,
+    FoxyMetadataMessages.spellPowerType,
     values: SpellEnums.spellPowerTypeOptions,
   )
   @FoxyFullField('PowerType')
   final int powerType;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellManaCost,
-    description: FoxyConstMessages.metadataSpellManaCostDescription,
+    FoxyMetadataMessages.spellManaCost,
+    description: FoxyMetadataMessages.spellManaCostDescription,
   )
   @FoxyFullField('ManaCost')
   final int manaCost;
@@ -339,7 +337,7 @@ class SpellEntity with _SpellEntityMixin {
   final int manaPerSecondPerLevel;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellRangeIndex,
+    FoxyMetadataMessages.spellRangeIndex,
     table: 'foxy.dbc_spell_range',
     column: 'ID',
   )
@@ -347,14 +345,14 @@ class SpellEntity with _SpellEntityMixin {
   final int rangeIndex;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellSpeed,
-    description: FoxyConstMessages.metadataSpellSpeedDescription,
+    FoxyMetadataMessages.spellSpeed,
+    description: FoxyMetadataMessages.spellSpeedDescription,
   )
   @FoxyFullField('Speed')
   final double speed;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellModalNextSpell,
+    FoxyMetadataMessages.spellModalNextSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -362,14 +360,14 @@ class SpellEntity with _SpellEntityMixin {
   final int modalNextSpell;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellCumulativeAura,
-    description: FoxyConstMessages.metadataSpellCumulativeAuraDescription,
+    FoxyMetadataMessages.spellCumulativeAura,
+    description: FoxyMetadataMessages.spellCumulativeAuraDescription,
   )
   @FoxyFullField('CumulativeAura')
   final int cumulativeAura;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellTotem0,
+    FoxyMetadataMessages.spellTotem0,
     table: 'item_template',
     column: 'entry',
   )
@@ -377,7 +375,7 @@ class SpellEntity with _SpellEntityMixin {
   final int totem0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellTotem1,
+    FoxyMetadataMessages.spellTotem1,
     table: 'item_template',
     column: 'entry',
   )
@@ -385,7 +383,7 @@ class SpellEntity with _SpellEntityMixin {
   final int totem1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent0,
+    FoxyMetadataMessages.spellReagent0,
     table: 'item_template',
     column: 'entry',
   )
@@ -393,7 +391,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent1,
+    FoxyMetadataMessages.spellReagent1,
     table: 'item_template',
     column: 'entry',
   )
@@ -401,7 +399,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent2,
+    FoxyMetadataMessages.spellReagent2,
     table: 'item_template',
     column: 'entry',
   )
@@ -409,7 +407,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent3,
+    FoxyMetadataMessages.spellReagent3,
     table: 'item_template',
     column: 'entry',
   )
@@ -417,7 +415,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent3;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent4,
+    FoxyMetadataMessages.spellReagent4,
     table: 'item_template',
     column: 'entry',
   )
@@ -425,7 +423,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent4;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent5,
+    FoxyMetadataMessages.spellReagent5,
     table: 'item_template',
     column: 'entry',
   )
@@ -433,7 +431,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent5;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent6,
+    FoxyMetadataMessages.spellReagent6,
     table: 'item_template',
     column: 'entry',
   )
@@ -441,7 +439,7 @@ class SpellEntity with _SpellEntityMixin {
   final int reagent6;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellReagent7,
+    FoxyMetadataMessages.spellReagent7,
     table: 'item_template',
     column: 'entry',
   )
@@ -473,14 +471,14 @@ class SpellEntity with _SpellEntityMixin {
   final int reagentCount7;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEquippedItemClass,
+    FoxyMetadataMessages.spellEquippedItemClass,
     values: SpellEnums.spellItemClassOptions,
   )
   @FoxyFullField('EquippedItemClass')
   final int equippedItemClass;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEquippedItemSubclass,
+    FoxyMetadataMessages.spellEquippedItemSubclass,
     dependsOn: ['equippedItemClass'],
     branches: SpellFieldSemantics.equippedItemSubclass,
   )
@@ -488,157 +486,154 @@ class SpellEntity with _SpellEntityMixin {
   final int equippedItemSubclass;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEquippedItemInvTypes,
+    FoxyMetadataMessages.spellEquippedItemInvTypes,
     flags: SpellFlags.inventoryTypeOptions,
   )
   @FoxyFullField('EquippedItemInvTypes')
   final int equippedItemInvTypes;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffect0,
+    FoxyMetadataMessages.spellEffect0,
     values: SpellEnums.spellEffectOptions,
   )
   @FoxyFullField('Effect0')
   final int effect0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffect1,
+    FoxyMetadataMessages.spellEffect1,
     values: SpellEnums.spellEffectOptions,
   )
   @FoxyFullField('Effect1')
   final int effect1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffect2,
+    FoxyMetadataMessages.spellEffect2,
     values: SpellEnums.spellEffectOptions,
   )
   @FoxyFullField('Effect2')
   final int effect2;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectDieSides0,
-    description: FoxyConstMessages.metadataSpellEffectDieSides0Description,
+    FoxyMetadataMessages.spellEffectDieSides0,
+    description: FoxyMetadataMessages.spellEffectDieSides0Description,
   )
   @FoxyFullField('EffectDieSides0')
   final int effectDieSides0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectDieSides1,
-    description: FoxyConstMessages.metadataSpellEffectDieSides0Description,
+    FoxyMetadataMessages.spellEffectDieSides1,
+    description: FoxyMetadataMessages.spellEffectDieSides0Description,
   )
   @FoxyFullField('EffectDieSides1')
   final int effectDieSides1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectDieSides2,
-    description: FoxyConstMessages.metadataSpellEffectDieSides0Description,
+    FoxyMetadataMessages.spellEffectDieSides2,
+    description: FoxyMetadataMessages.spellEffectDieSides0Description,
   )
   @FoxyFullField('EffectDieSides2')
   final int effectDieSides2;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectRealPointsPerLevel0,
-    description:
-        FoxyConstMessages.metadataSpellEffectRealPointsPerLevel0Description,
+    FoxyMetadataMessages.spellEffectRealPointsPerLevel0,
+    description: FoxyMetadataMessages.spellEffectRealPointsPerLevel0Description,
   )
   @FoxyFullField('EffectRealPointsPerLevel0')
   final double effectRealPointsPerLevel0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectRealPointsPerLevel1,
-    description:
-        FoxyConstMessages.metadataSpellEffectRealPointsPerLevel0Description,
+    FoxyMetadataMessages.spellEffectRealPointsPerLevel1,
+    description: FoxyMetadataMessages.spellEffectRealPointsPerLevel0Description,
   )
   @FoxyFullField('EffectRealPointsPerLevel1')
   final double effectRealPointsPerLevel1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectRealPointsPerLevel2,
-    description:
-        FoxyConstMessages.metadataSpellEffectRealPointsPerLevel0Description,
+    FoxyMetadataMessages.spellEffectRealPointsPerLevel2,
+    description: FoxyMetadataMessages.spellEffectRealPointsPerLevel0Description,
   )
   @FoxyFullField('EffectRealPointsPerLevel2')
   final double effectRealPointsPerLevel2;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectBasePoints0,
-    description: FoxyConstMessages.metadataSpellEffectBasePoints0Description,
+    FoxyMetadataMessages.spellEffectBasePoints0,
+    description: FoxyMetadataMessages.spellEffectBasePoints0Description,
   )
   @FoxyFullField('EffectBasePoints0')
   final int effectBasePoints0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectBasePoints1,
-    description: FoxyConstMessages.metadataSpellEffectBasePoints0Description,
+    FoxyMetadataMessages.spellEffectBasePoints1,
+    description: FoxyMetadataMessages.spellEffectBasePoints0Description,
   )
   @FoxyFullField('EffectBasePoints1')
   final int effectBasePoints1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectBasePoints2,
-    description: FoxyConstMessages.metadataSpellEffectBasePoints0Description,
+    FoxyMetadataMessages.spellEffectBasePoints2,
+    description: FoxyMetadataMessages.spellEffectBasePoints0Description,
   )
   @FoxyFullField('EffectBasePoints2')
   final int effectBasePoints2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffectMechanic0,
+    FoxyMetadataMessages.spellEffectMechanic0,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('EffectMechanic0')
   final int effectMechanic0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffectMechanic1,
+    FoxyMetadataMessages.spellEffectMechanic1,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('EffectMechanic1')
   final int effectMechanic1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffectMechanic2,
+    FoxyMetadataMessages.spellEffectMechanic2,
     values: SpellEnums.spellMechanicOptions,
   )
   @FoxyFullField('EffectMechanic2')
   final int effectMechanic2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellImplicitTargetA0,
+    FoxyMetadataMessages.spellImplicitTargetA0,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetA0')
   final int implicitTargetA0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellImplicitTargetA1,
+    FoxyMetadataMessages.spellImplicitTargetA1,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetA1')
   final int implicitTargetA1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellImplicitTargetA2,
+    FoxyMetadataMessages.spellImplicitTargetA2,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetA2')
   final int implicitTargetA2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellImplicitTargetB0,
+    FoxyMetadataMessages.spellImplicitTargetB0,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetB0')
   final int implicitTargetB0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellImplicitTargetB1,
+    FoxyMetadataMessages.spellImplicitTargetB1,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetB1')
   final int implicitTargetB1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellImplicitTargetB2,
+    FoxyMetadataMessages.spellImplicitTargetB2,
     values: SpellEnums.spellImplicitTargetOptions,
   )
   @FoxyFullField('ImplicitTargetB2')
@@ -654,43 +649,43 @@ class SpellEntity with _SpellEntityMixin {
   final int effectRadiusIndex2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffectAura0,
+    FoxyMetadataMessages.spellEffectAura0,
     values: SpellEnums.spellAuraTypeOptions,
   )
   @FoxyFullField('EffectAura0')
   final int effectAura0;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffectAura1,
+    FoxyMetadataMessages.spellEffectAura1,
     values: SpellEnums.spellAuraTypeOptions,
   )
   @FoxyFullField('EffectAura1')
   final int effectAura1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellEffectAura2,
+    FoxyMetadataMessages.spellEffectAura2,
     values: SpellEnums.spellAuraTypeOptions,
   )
   @FoxyFullField('EffectAura2')
   final int effectAura2;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectAuraPeriod0,
-    description: FoxyConstMessages.metadataSpellEffectAuraPeriod0Description,
+    FoxyMetadataMessages.spellEffectAuraPeriod0,
+    description: FoxyMetadataMessages.spellEffectAuraPeriod0Description,
   )
   @FoxyFullField('EffectAuraPeriod0')
   final int effectAuraPeriod0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectAuraPeriod1,
-    description: FoxyConstMessages.metadataSpellEffectAuraPeriod0Description,
+    FoxyMetadataMessages.spellEffectAuraPeriod1,
+    description: FoxyMetadataMessages.spellEffectAuraPeriod0Description,
   )
   @FoxyFullField('EffectAuraPeriod1')
   final int effectAuraPeriod1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectAuraPeriod2,
-    description: FoxyConstMessages.metadataSpellEffectAuraPeriod0Description,
+    FoxyMetadataMessages.spellEffectAuraPeriod2,
+    description: FoxyMetadataMessages.spellEffectAuraPeriod0Description,
   )
   @FoxyFullField('EffectAuraPeriod2')
   final int effectAuraPeriod2;
@@ -705,28 +700,28 @@ class SpellEntity with _SpellEntityMixin {
   final double effectAmplitude2;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectChainTargets0,
-    description: FoxyConstMessages.metadataSpellEffectChainTargets0Description,
+    FoxyMetadataMessages.spellEffectChainTargets0,
+    description: FoxyMetadataMessages.spellEffectChainTargets0Description,
   )
   @FoxyFullField('EffectChainTargets0')
   final int effectChainTargets0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectChainTargets1,
-    description: FoxyConstMessages.metadataSpellEffectChainTargets0Description,
+    FoxyMetadataMessages.spellEffectChainTargets1,
+    description: FoxyMetadataMessages.spellEffectChainTargets0Description,
   )
   @FoxyFullField('EffectChainTargets1')
   final int effectChainTargets1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectChainTargets2,
-    description: FoxyConstMessages.metadataSpellEffectChainTargets0Description,
+    FoxyMetadataMessages.spellEffectChainTargets2,
+    description: FoxyMetadataMessages.spellEffectChainTargets0Description,
   )
   @FoxyFullField('EffectChainTargets2')
   final int effectChainTargets2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellEffectItemType0,
+    FoxyMetadataMessages.spellEffectItemType0,
     table: 'item_template',
     column: 'entry',
   )
@@ -734,7 +729,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectItemType0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellEffectItemType1,
+    FoxyMetadataMessages.spellEffectItemType1,
     table: 'item_template',
     column: 'entry',
   )
@@ -742,7 +737,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectItemType1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellEffectItemType2,
+    FoxyMetadataMessages.spellEffectItemType2,
     table: 'item_template',
     column: 'entry',
   )
@@ -750,7 +745,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectItemType2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEffectMiscValue0,
+    FoxyMetadataMessages.spellEffectMiscValue0,
     dependsOn: ['effect0', 'effectAura0'],
     branches: SpellFieldSemantics.miscValue,
   )
@@ -758,7 +753,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValue0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEffectMiscValue1,
+    FoxyMetadataMessages.spellEffectMiscValue1,
     dependsOn: ['effect1', 'effectAura1'],
     branches: SpellFieldSemantics.miscValue,
   )
@@ -766,7 +761,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValue1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEffectMiscValue2,
+    FoxyMetadataMessages.spellEffectMiscValue2,
     dependsOn: ['effect2', 'effectAura2'],
     branches: SpellFieldSemantics.miscValue,
   )
@@ -774,7 +769,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValue2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEffectMiscValueB0,
+    FoxyMetadataMessages.spellEffectMiscValueB0,
     dependsOn: ['effect0', 'effectAura0'],
     branches: SpellFieldSemantics.miscValueB,
   )
@@ -782,7 +777,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValueB0;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEffectMiscValueB1,
+    FoxyMetadataMessages.spellEffectMiscValueB1,
     dependsOn: ['effect1', 'effectAura1'],
     branches: SpellFieldSemantics.miscValueB,
   )
@@ -790,7 +785,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValueB1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataSpellEffectMiscValueB2,
+    FoxyMetadataMessages.spellEffectMiscValueB2,
     dependsOn: ['effect2', 'effectAura2'],
     branches: SpellFieldSemantics.miscValueB,
   )
@@ -798,7 +793,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectMiscValueB2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellEffectTriggerSpell0,
+    FoxyMetadataMessages.spellEffectTriggerSpell0,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -806,7 +801,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectTriggerSpell0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellEffectTriggerSpell1,
+    FoxyMetadataMessages.spellEffectTriggerSpell1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -814,7 +809,7 @@ class SpellEntity with _SpellEntityMixin {
   final int effectTriggerSpell1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellEffectTriggerSpell2,
+    FoxyMetadataMessages.spellEffectTriggerSpell2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -831,63 +826,63 @@ class SpellEntity with _SpellEntityMixin {
   final double effectPointsPerCombo2;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskA0,
+    FoxyMetadataMessages.spellEffectSpellClassMaskA0,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskA0')
   final int effectSpellClassMaskA0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskA1,
+    FoxyMetadataMessages.spellEffectSpellClassMaskA1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskA1')
   final int effectSpellClassMaskA1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskA2,
+    FoxyMetadataMessages.spellEffectSpellClassMaskA2,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskA2')
   final int effectSpellClassMaskA2;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskB0,
+    FoxyMetadataMessages.spellEffectSpellClassMaskB0,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskB0')
   final int effectSpellClassMaskB0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskB1,
+    FoxyMetadataMessages.spellEffectSpellClassMaskB1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskB1')
   final int effectSpellClassMaskB1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskB2,
+    FoxyMetadataMessages.spellEffectSpellClassMaskB2,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskB2')
   final int effectSpellClassMaskB2;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskC0,
+    FoxyMetadataMessages.spellEffectSpellClassMaskC0,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskC0')
   final int effectSpellClassMaskC0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskC1,
+    FoxyMetadataMessages.spellEffectSpellClassMaskC1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskC1')
   final int effectSpellClassMaskC1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellEffectSpellClassMaskC2,
+    FoxyMetadataMessages.spellEffectSpellClassMaskC2,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('EffectSpellClassMaskC2')
@@ -900,7 +895,7 @@ class SpellEntity with _SpellEntityMixin {
   final int spellVisualID1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataGlyphPropertySpellIconId,
+    FoxyMetadataMessages.glyphPropertySpellIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )
@@ -908,7 +903,7 @@ class SpellEntity with _SpellEntityMixin {
   final int spellIconID;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellActiveIconID,
+    FoxyMetadataMessages.spellActiveIconID,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )
@@ -1123,26 +1118,25 @@ class SpellEntity with _SpellEntityMixin {
   final int auraDescriptionLangFlags;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellManaCostPct,
-    description: FoxyConstMessages.metadataSpellManaCostPctDescription,
+    FoxyMetadataMessages.spellManaCostPct,
+    description: FoxyMetadataMessages.spellManaCostPctDescription,
   )
   @FoxyFullField('ManaCostPct')
   final int manaCostPct;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellStartRecoveryCategory,
-    description:
-        FoxyConstMessages.metadataSpellStartRecoveryCategoryDescription,
+    FoxyMetadataMessages.spellStartRecoveryCategory,
+    description: FoxyMetadataMessages.spellStartRecoveryCategoryDescription,
   )
   @FoxyFullField('StartRecoveryCategory')
   final int startRecoveryCategory;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellStartRecoveryTime,
+    FoxyMetadataMessages.spellStartRecoveryTime,
     specialValues: {
-      0: FoxyConstMessages.metadataSpellStartRecoveryTimeSpecialValues,
+      0: FoxyMetadataMessages.spellStartRecoveryTimeSpecialValues,
     },
-    description: FoxyConstMessages.metadataSpellStartRecoveryTimeDescription,
+    description: FoxyMetadataMessages.spellStartRecoveryTimeDescription,
   )
   @FoxyFullField('StartRecoveryTime')
   final int startRecoveryTime;
@@ -1151,50 +1145,50 @@ class SpellEntity with _SpellEntityMixin {
   final int maxTargetLevel;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellSpellClassSet,
+    FoxyMetadataMessages.spellSpellClassSet,
     values: SpellEnums.spellFamilyNameOptions,
   )
   @FoxyFullField('SpellClassSet')
   final int spellClassSet;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellSpellClassMask0,
+    FoxyMetadataMessages.spellSpellClassMask0,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('SpellClassMask0')
   final int spellClassMask0;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellSpellClassMask1,
+    FoxyMetadataMessages.spellSpellClassMask1,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('SpellClassMask1')
   final int spellClassMask1;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSpellSpellClassMask2,
+    FoxyMetadataMessages.spellSpellClassMask2,
     flags: SpellFlags.spellClassMaskBits,
   )
   @FoxyFullField('SpellClassMask2')
   final int spellClassMask2;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellMaxTargets,
-    specialValues: {0: FoxyConstMessages.metadataSpellMaxTargetsSpecialValues},
-    description: FoxyConstMessages.metadataSpellMaxTargetsDescription,
+    FoxyMetadataMessages.spellMaxTargets,
+    specialValues: {0: FoxyMetadataMessages.spellMaxTargetsSpecialValues},
+    description: FoxyMetadataMessages.spellMaxTargetsDescription,
   )
   @FoxyFullField('MaxTargets')
   final int maxTargets;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellDefenseType,
+    FoxyMetadataMessages.spellDefenseType,
     values: SpellEnums.spellDmgClassOptions,
   )
   @FoxyFullField('DefenseType')
   final int defenseType;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellPreventionType,
+    FoxyMetadataMessages.spellPreventionType,
     values: SpellEnums.spellPreventionTypeOptions,
   )
   @FoxyFullField('PreventionType')
@@ -1204,31 +1198,28 @@ class SpellEntity with _SpellEntityMixin {
   final int stanceBarOrder;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectChainAmplitude0,
-    description:
-        FoxyConstMessages.metadataSpellEffectChainAmplitude0Description,
+    FoxyMetadataMessages.spellEffectChainAmplitude0,
+    description: FoxyMetadataMessages.spellEffectChainAmplitude0Description,
   )
   @FoxyFullField('EffectChainAmplitude0')
   final double effectChainAmplitude0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectChainAmplitude1,
-    description:
-        FoxyConstMessages.metadataSpellEffectChainAmplitude0Description,
+    FoxyMetadataMessages.spellEffectChainAmplitude1,
+    description: FoxyMetadataMessages.spellEffectChainAmplitude0Description,
   )
   @FoxyFullField('EffectChainAmplitude1')
   final double effectChainAmplitude1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectChainAmplitude2,
-    description:
-        FoxyConstMessages.metadataSpellEffectChainAmplitude0Description,
+    FoxyMetadataMessages.spellEffectChainAmplitude2,
+    description: FoxyMetadataMessages.spellEffectChainAmplitude0Description,
   )
   @FoxyFullField('EffectChainAmplitude2')
   final double effectChainAmplitude2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataQuestTemplateAddonRequiredMinRepFaction,
+    FoxyMetadataMessages.questTemplateAddonRequiredMinRepFaction,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -1236,7 +1227,7 @@ class SpellEntity with _SpellEntityMixin {
   final int minFactionID;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataSpellMinReputation,
+    FoxyMetadataMessages.spellMinReputation,
     values: SpellEnums.spellReputationRankOptions,
   )
   @FoxyFullField('MinReputation')
@@ -1246,7 +1237,7 @@ class SpellEntity with _SpellEntityMixin {
   final int requiredAuraVision;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellRequiredTotemCategoryID0,
+    FoxyMetadataMessages.spellRequiredTotemCategoryID0,
     table: 'foxy.dbc_totem_category',
     column: 'ID',
   )
@@ -1254,7 +1245,7 @@ class SpellEntity with _SpellEntityMixin {
   final int requiredTotemCategoryID0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSpellRequiredTotemCategoryID1,
+    FoxyMetadataMessages.spellRequiredTotemCategoryID1,
     table: 'foxy.dbc_totem_category',
     column: 'ID',
   )
@@ -1265,7 +1256,7 @@ class SpellEntity with _SpellEntityMixin {
   final int requiredAreasID;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataCreatureImmunitySchoolMask,
+    FoxyMetadataMessages.creatureImmunitySchoolMask,
     flags: SpellFlags.spellSchoolMaskOptions,
   )
   @FoxyFullField('SchoolMask')
@@ -1281,25 +1272,22 @@ class SpellEntity with _SpellEntityMixin {
   final int powerDisplayID;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectBonusCoefficient0,
-    description:
-        FoxyConstMessages.metadataSpellEffectBonusCoefficient0Description,
+    FoxyMetadataMessages.spellEffectBonusCoefficient0,
+    description: FoxyMetadataMessages.spellEffectBonusCoefficient0Description,
   )
   @FoxyFullField('EffectBonusCoefficient0')
   final double effectBonusCoefficient0;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectBonusCoefficient1,
-    description:
-        FoxyConstMessages.metadataSpellEffectBonusCoefficient0Description,
+    FoxyMetadataMessages.spellEffectBonusCoefficient1,
+    description: FoxyMetadataMessages.spellEffectBonusCoefficient0Description,
   )
   @FoxyFullField('EffectBonusCoefficient1')
   final double effectBonusCoefficient1;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellEffectBonusCoefficient2,
-    description:
-        FoxyConstMessages.metadataSpellEffectBonusCoefficient0Description,
+    FoxyMetadataMessages.spellEffectBonusCoefficient2,
+    description: FoxyMetadataMessages.spellEffectBonusCoefficient0Description,
   )
   @FoxyFullField('EffectBonusCoefficient2')
   final double effectBonusCoefficient2;

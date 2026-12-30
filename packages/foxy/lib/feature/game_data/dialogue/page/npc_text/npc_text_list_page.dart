@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.npcText,
   entity: NpcTextEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    text: FoxyConstMessages.filtersGossipMenuText,
+    id: FoxyFilterMessages.broadcastTextId,
+    text: FoxyFilterMessages.gossipMenuText,
   ),
 );
 

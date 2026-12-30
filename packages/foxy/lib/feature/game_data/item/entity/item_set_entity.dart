@@ -64,7 +64,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int nameLangFlags;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID0,
+    FoxyMetadataMessages.itemPurchaseGroupItemID0,
     table: 'item_template',
     column: 'entry',
   )
@@ -72,7 +72,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureEquipTemplateItemID1,
+    FoxyMetadataMessages.creatureEquipTemplateItemID1,
     table: 'item_template',
     column: 'entry',
   )
@@ -80,7 +80,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureEquipTemplateItemID2,
+    FoxyMetadataMessages.creatureEquipTemplateItemID2,
     table: 'item_template',
     column: 'entry',
   )
@@ -88,7 +88,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureEquipTemplateItemID3,
+    FoxyMetadataMessages.creatureEquipTemplateItemID3,
     table: 'item_template',
     column: 'entry',
   )
@@ -96,7 +96,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId3;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID4,
+    FoxyMetadataMessages.itemPurchaseGroupItemID4,
     table: 'item_template',
     column: 'entry',
   )
@@ -104,7 +104,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId4;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID5,
+    FoxyMetadataMessages.itemPurchaseGroupItemID5,
     table: 'item_template',
     column: 'entry',
   )
@@ -112,7 +112,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId5;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID6,
+    FoxyMetadataMessages.itemPurchaseGroupItemID6,
     table: 'item_template',
     column: 'entry',
   )
@@ -120,7 +120,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId6;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID7,
+    FoxyMetadataMessages.itemPurchaseGroupItemID7,
     table: 'item_template',
     column: 'entry',
   )
@@ -128,7 +128,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId7;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetItemId8,
+    FoxyMetadataMessages.itemSetItemId8,
     table: 'item_template',
     column: 'entry',
   )
@@ -136,7 +136,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId8;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetItemId9,
+    FoxyMetadataMessages.itemSetItemId9,
     table: 'item_template',
     column: 'entry',
   )
@@ -144,56 +144,56 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int itemId9;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId10,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId10,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID10')
   final int itemId10;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId11,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId11,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID11')
   final int itemId11;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId12,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId12,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID12')
   final int itemId12;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId13,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId13,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID13')
   final int itemId13;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId14,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId14,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID14')
   final int itemId14;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId15,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId15,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID15')
   final int itemId15;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataItemSetItemId16,
-    specialValues: {0: FoxyConstMessages.metadataItemSetItemId10SpecialValues},
+    FoxyMetadataMessages.itemSetItemId16,
+    specialValues: {0: FoxyMetadataMessages.itemSetItemId10SpecialValues},
   )
   @FoxyFullField('ItemID16')
   final int itemId16;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId0,
+    FoxyMetadataMessages.itemSetSetSpellId0,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -201,7 +201,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId1,
+    FoxyMetadataMessages.itemSetSetSpellId1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -209,7 +209,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId2,
+    FoxyMetadataMessages.itemSetSetSpellId2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -217,7 +217,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId3,
+    FoxyMetadataMessages.itemSetSetSpellId3,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -225,7 +225,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId3;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId4,
+    FoxyMetadataMessages.itemSetSetSpellId4,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -233,7 +233,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId4;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId5,
+    FoxyMetadataMessages.itemSetSetSpellId5,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -241,7 +241,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId5;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId6,
+    FoxyMetadataMessages.itemSetSetSpellId6,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -249,7 +249,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
   final int setSpellId6;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemSetSetSpellId7,
+    FoxyMetadataMessages.itemSetSetSpellId7,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -282,7 +282,7 @@ class ItemSetEntity with _ItemSetEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataNpcTrainerReqSkillLine,
+    FoxyMetadataMessages.npcTrainerReqSkillLine,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )

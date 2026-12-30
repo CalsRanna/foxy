@@ -214,11 +214,10 @@ void main() {
             dependsOn: const ['Reference'],
             branches: (_) => const [
               ColumnSemanticBranch(
-                label:
-                    FoxyConstMessages.metadataLootFieldSemanticsDirectItemDrop,
+                label: FoxyMetadataMessages.lootFieldSemanticsDirectItemDrop,
                 when: [ColumnSemanticCondition.equals('Reference', 0)],
                 semantics: ColumnSemantics.reference(
-                  label: FoxyConstMessages.metadataCreatureQuestItemItemId,
+                  label: FoxyMetadataMessages.creatureQuestItemItemId,
                   reference: ColumnReference(
                     table: 'item_template',
                     column: 'entry',
@@ -610,7 +609,7 @@ void main() {
           ReferenceEdge(
             sourceTable: 'spell_group',
             sourceColumn: 'spell_id',
-            fieldLabel: FoxyConstMessages.metadataMenuSpellTitle,
+            fieldLabel: FoxyMetadataMessages.menuSpellTitle,
             targetTable: 'foxy.dbc_spell',
             targetColumn: 'ID',
             conditions: [ColumnSemanticCondition.greaterThan('spell_id', 0)],
@@ -619,7 +618,7 @@ void main() {
           ReferenceEdge(
             sourceTable: 'conditions',
             sourceColumn: 'ConditionValue1',
-            fieldLabel: FoxyConstMessages.metadataMenuSpellTitle,
+            fieldLabel: FoxyMetadataMessages.menuSpellTitle,
             targetTable: 'foxy.dbc_spell',
             targetColumn: 'ID',
             conditions: [

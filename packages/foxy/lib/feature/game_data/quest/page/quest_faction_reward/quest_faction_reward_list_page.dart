@@ -17,7 +17,7 @@ import 'package:signals/signals_flutter.dart';
 const _module = FoxyListModule(
   menu: RouterMenu.questFactionReward,
   entity: QuestFactionRewardEntity,
-  filters: (id: FoxyConstMessages.filtersBroadcastTextId),
+  filters: (id: FoxyFilterMessages.broadcastTextId),
 );
 
 @RoutePage()

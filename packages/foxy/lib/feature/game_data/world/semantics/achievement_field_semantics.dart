@@ -4,27 +4,27 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 
 abstract final class AchievementFieldSemantics {
   static const _creature = ColumnSemantics.reference(
-    label: FoxyConstMessages.metadataMenuCreatureTemplateTitle,
+    label: FoxyMetadataMessages.menuCreatureTemplateTitle,
     reference: ColumnReference(table: 'creature_template', column: 'entry'),
   );
   static const _map = ColumnSemantics.reference(
-    label: FoxyConstMessages.metadataCreatureMapId,
+    label: FoxyMetadataMessages.creatureMapId,
     reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
   );
   static const _quest = ColumnSemantics.reference(
-    label: FoxyConstMessages.metadataCreatureQuestEnderQuest,
+    label: FoxyMetadataMessages.creatureQuestEnderQuest,
     reference: ColumnReference(table: 'quest_template', column: 'ID'),
   );
   static const _spell = ColumnSemantics.reference(
-    label: FoxyConstMessages.metadataMenuSpellTitle,
+    label: FoxyMetadataMessages.menuSpellTitle,
     reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
   );
   static const _item = ColumnSemantics.reference(
-    label: FoxyConstMessages.metadataCreatureQuestItemItemId,
+    label: FoxyMetadataMessages.creatureQuestItemItemId,
     reference: ColumnReference(table: 'item_template', column: 'entry'),
   );
   static const _unused = ColumnSemantics.unused(
-    label: FoxyConstMessages.metadataItemSetItemId10SpecialValues,
+    label: FoxyMetadataMessages.itemSetItemId10SpecialValues,
   );
 
   /// Asset_ID is the first member of the AchievementCriteriaEntry union.
@@ -60,22 +60,20 @@ abstract final class AchievementFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyConstMessages.metadataItemFieldSemanticsUnlimitedMap,
+        label: FoxyMetadataMessages.itemFieldSemanticsUnlimitedMap,
         when: [ColumnSemanticCondition.equals(column, -1)],
         semantics: const ColumnSemantics.number(
-          label:
-              FoxyConstMessages.metadataAchievementFieldSemanticsRestrictedMap,
+          label: FoxyMetadataMessages.achievementFieldSemanticsRestrictedMap,
           specialValues: {
-            -1: FoxyConstMessages.metadataItemFieldSemanticsUnlimitedMap,
+            -1: FoxyMetadataMessages.itemFieldSemanticsUnlimitedMap,
           },
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyConstMessages.metadataItemFieldSemanticsSpecifiedMap,
+        label: FoxyMetadataMessages.itemFieldSemanticsSpecifiedMap,
         when: [ColumnSemanticCondition.greaterThan(column, -1)],
         semantics: const ColumnSemantics.reference(
-          label:
-              FoxyConstMessages.metadataAchievementFieldSemanticsRestrictedMap,
+          label: FoxyMetadataMessages.achievementFieldSemanticsRestrictedMap,
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
       ),
@@ -86,8 +84,7 @@ abstract final class AchievementFieldSemantics {
     final [event, seconds] = dependsOn;
     return [
       ColumnSemanticBranch(
-        label:
-            FoxyConstMessages.metadataAchievementCriteriaTimerTimeSpecialValues,
+        label: FoxyMetadataMessages.achievementCriteriaTimerTimeSpecialValues,
         when: [ColumnSemanticCondition.equals(seconds, 0)],
         semantics: _unused,
       ),
@@ -101,8 +98,8 @@ abstract final class AchievementFieldSemantics {
           ],
           semantics: switch (type.key) {
             1 => const ColumnSemantics.number(
-              label: FoxyConstMessages
-                  .metadataAchievementFieldSemanticsInternalEventNumber,
+              label: FoxyMetadataMessages
+                  .achievementFieldSemanticsInternalEventNumber,
             ),
             2 => _quest,
             5 || 6 => _spell,
@@ -118,28 +115,26 @@ abstract final class AchievementFieldSemantics {
     0 || 20 => _creature,
     1 || 15 || 16 || 32 || 33 => _map,
     7 || 40 || 75 || 112 => const ColumnSemantics.reference(
-      label:
-          FoxyConstMessages.metadataAchievementFieldSemanticsSkillsDepartment,
+      label: FoxyMetadataMessages.achievementFieldSemanticsSkillsDepartment,
       reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
     ),
     8 => const ColumnSemantics.reference(
-      label:
-          FoxyConstMessages.metadataAchievementFieldSemanticsLinkedAchievements,
+      label: FoxyMetadataMessages.achievementFieldSemanticsLinkedAchievements,
       reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
     ),
     11 || 31 => const ColumnSemantics.reference(
-      label: FoxyConstMessages.metadataMenuAreaTableTitle,
+      label: FoxyMetadataMessages.menuAreaTableTitle,
       reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
     ),
     27 => _quest,
     28 || 29 || 34 || 69 || 110 => _spell,
     36 || 41 || 42 || 57 => _item,
     46 => const ColumnSemantics.reference(
-      label: FoxyConstMessages.metadataMenuDbcFactionTitle,
+      label: FoxyMetadataMessages.menuDbcFactionTitle,
       reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
     ),
     68 || 72 => const ColumnSemantics.reference(
-      label: FoxyConstMessages.metadataMenuGameObjectTemplateTitle,
+      label: FoxyMetadataMessages.menuGameObjectTemplateTitle,
       reference: ColumnReference(table: 'gameobject_template', column: 'entry'),
     ),
     5 ||
@@ -157,22 +152,22 @@ abstract final class AchievementFieldSemantics {
     70 ||
     76 ||
     113 => const ColumnSemantics.unused(
-      label: FoxyConstMessages.metadataItemSetItemId10SpecialValues,
+      label: FoxyMetadataMessages.itemSetItemId10SpecialValues,
     ),
     18 => const ColumnSemantics.number(
-      label: FoxyConstMessages.metadataAchievementFieldSemanticsInstanceLimit,
+      label: FoxyMetadataMessages.achievementFieldSemanticsInstanceLimit,
     ),
     30 => const ColumnSemantics.number(
-      label: FoxyConstMessages.metadataAchievementFieldSemanticsFieldTargetId,
+      label: FoxyMetadataMessages.achievementFieldSemanticsFieldTargetId,
     ),
     38 || 39 => const ColumnSemantics.number(
-      label: FoxyConstMessages.metadataAchievementFieldSemanticsArenaTeamSize,
+      label: FoxyMetadataMessages.achievementFieldSemanticsArenaTeamSize,
     ),
     49 => const ColumnSemantics.number(
-      label: FoxyConstMessages.metadataSpellEquippedItemInvTypes,
+      label: FoxyMetadataMessages.spellEquippedItemInvTypes,
     ),
     50 || 51 => const ColumnSemantics.number(
-      label: FoxyConstMessages.metadataAchievementFieldSemanticsRollValue,
+      label: FoxyMetadataMessages.achievementFieldSemanticsRollValue,
     ),
     _ => null,
   };

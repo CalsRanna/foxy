@@ -11,7 +11,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID0,
+    FoxyMetadataMessages.itemPurchaseGroupItemID0,
     table: 'item_template',
     column: 'entry',
   )
@@ -19,7 +19,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureEquipTemplateItemID1,
+    FoxyMetadataMessages.creatureEquipTemplateItemID1,
     table: 'item_template',
     column: 'entry',
   )
@@ -27,7 +27,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureEquipTemplateItemID2,
+    FoxyMetadataMessages.creatureEquipTemplateItemID2,
     table: 'item_template',
     column: 'entry',
   )
@@ -35,7 +35,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureEquipTemplateItemID3,
+    FoxyMetadataMessages.creatureEquipTemplateItemID3,
     table: 'item_template',
     column: 'entry',
   )
@@ -43,7 +43,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID3;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID4,
+    FoxyMetadataMessages.itemPurchaseGroupItemID4,
     table: 'item_template',
     column: 'entry',
   )
@@ -51,7 +51,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID4;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID5,
+    FoxyMetadataMessages.itemPurchaseGroupItemID5,
     table: 'item_template',
     column: 'entry',
   )
@@ -59,7 +59,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID5;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID6,
+    FoxyMetadataMessages.itemPurchaseGroupItemID6,
     table: 'item_template',
     column: 'entry',
   )
@@ -67,7 +67,7 @@ class ItemPurchaseGroupEntity with _ItemPurchaseGroupEntityMixin {
   final int itemID6;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataItemPurchaseGroupItemID7,
+    FoxyMetadataMessages.itemPurchaseGroupItemID7,
     table: 'item_template',
     column: 'entry',
   )

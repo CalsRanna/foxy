@@ -5,104 +5,97 @@ import 'package:foxy_i18n/message.dart';
 abstract final class ItemEnums {
   /// StatType options
   static const itemStatTypeOptions = {
-    0: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue0, // Mana
-    1: FoxyConstMessages.gameItemEnumsConditionTypeOptionsValue37, // Health
-    2: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue2,
-    3: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue3, // Agility
-    4: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue4, // Strength
-    5: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue5, // Intellect
-    6: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue6, // Spirit
-    7: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue7, // Stamina
-    8: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue2,
-    9: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue2,
-    10: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue2,
-    11: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue2,
-    12: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue12, // Defense Skill Rating
-    13: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue13, // Dodge Rating
-    14: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue14, // Parry Rating
-    15: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue15, // Block Rating
-    16: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue16, // Melee Hit Rating
-    17: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue17, // Ranged Hit Rating
-    18: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue18, // Spell Hit Rating
-    19: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue19, // Melee Crit Rating
-    20: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue20, // Ranged Crit Rating
-    21: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue21, // Spell Crit Rating
-    22: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue22, // Melee Hit Taken Rating
-    23: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue23, // Ranged Hit Taken Rating
-    24: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue24, // Spell Hit Taken Rating
-    25: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue25, // Melee Crit Taken Rating
-    26: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue26, // Ranged Crit Taken Rating
-    27: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue27, // Spell Crit Taken Rating
-    28: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue28, // Melee Haste Rating
-    29: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue29, // Ranged Haste Rating
-    30: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue30, // Spell Haste Rating
-    31: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue31, // Hit Rating
-    32: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue32, // Crit Rating
-    33: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue33, // Hit Taken Rating
-    34: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue34, // Crit Taken Rating
-    35: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue35, // Resilience Rating
-    36: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue36, // Haste Rating
-    37: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue37, // Expertise
-    38: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue38, // Attack Power
-    39: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue39, // Ranged Attack Power
-    40: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue40, // Feral Attack Power, not in 3.3.5a
-    41: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue41, // Spell Healing Done, deprecated
-    42: FoxyConstMessages.gameItemEnumsItemStatTypeOptionsValue42, // Spell Damage Done, deprecated
-    43: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue43, // Mana Regeneration
-    44: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue44, // Armor Penetration
-    45: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue45, // Spell Power
-    46: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue46, // Health Regeneration
-    47: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue47, // Spell Penetration
-    48: FoxyConstMessages
-        .gameItemEnumsItemStatTypeOptionsValue48, // Block Value
+    0: FoxyGameItemMessages.enumsItemStatTypeOptionsValue0, // Mana
+    1: FoxyGameItemMessages.enumsConditionTypeOptionsValue37, // Health
+    2: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
+    3: FoxyGameItemMessages.enumsItemStatTypeOptionsValue3, // Agility
+    4: FoxyGameItemMessages.enumsItemStatTypeOptionsValue4, // Strength
+    5: FoxyGameItemMessages.enumsItemStatTypeOptionsValue5, // Intellect
+    6: FoxyGameItemMessages.enumsItemStatTypeOptionsValue6, // Spirit
+    7: FoxyGameItemMessages.enumsItemStatTypeOptionsValue7, // Stamina
+    8: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
+    9: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
+    10: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
+    11: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
+    12: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue12, // Defense Skill Rating
+    13: FoxyGameItemMessages.enumsItemStatTypeOptionsValue13, // Dodge Rating
+    14: FoxyGameItemMessages.enumsItemStatTypeOptionsValue14, // Parry Rating
+    15: FoxyGameItemMessages.enumsItemStatTypeOptionsValue15, // Block Rating
+    16: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue16, // Melee Hit Rating
+    17: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue17, // Ranged Hit Rating
+    18: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue18, // Spell Hit Rating
+    19: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue19, // Melee Crit Rating
+    20: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue20, // Ranged Crit Rating
+    21: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue21, // Spell Crit Rating
+    22: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue22, // Melee Hit Taken Rating
+    23: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue23, // Ranged Hit Taken Rating
+    24: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue24, // Spell Hit Taken Rating
+    25: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue25, // Melee Crit Taken Rating
+    26: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue26, // Ranged Crit Taken Rating
+    27: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue27, // Spell Crit Taken Rating
+    28: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue28, // Melee Haste Rating
+    29: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue29, // Ranged Haste Rating
+    30: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue30, // Spell Haste Rating
+    31: FoxyGameItemMessages.enumsItemStatTypeOptionsValue31, // Hit Rating
+    32: FoxyGameItemMessages.enumsItemStatTypeOptionsValue32, // Crit Rating
+    33: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue33, // Hit Taken Rating
+    34: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue34, // Crit Taken Rating
+    35: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue35, // Resilience Rating
+    36: FoxyGameItemMessages.enumsItemStatTypeOptionsValue36, // Haste Rating
+    37: FoxyGameItemMessages.enumsItemStatTypeOptionsValue37, // Expertise
+    38: FoxyGameItemMessages.enumsItemStatTypeOptionsValue38, // Attack Power
+    39: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue39, // Ranged Attack Power
+    40: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue40, // Feral Attack Power, not in 3.3.5a
+    41: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue41, // Spell Healing Done, deprecated
+    42: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue42, // Spell Damage Done, deprecated
+    43: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue43, // Mana Regeneration
+    44: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue44, // Armor Penetration
+    45: FoxyGameItemMessages.enumsItemStatTypeOptionsValue45, // Spell Power
+    46: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue46, // Health Regeneration
+    47: FoxyGameItemMessages
+        .enumsItemStatTypeOptionsValue47, // Spell Penetration
+    48: FoxyGameItemMessages.enumsItemStatTypeOptionsValue48, // Block Value
   };
 
   /// ObjectMgr::LoadItemTemplates selects the special learning format by slot one.
   static const learningSpellIds = {483, 55884};
 
   static const _ordinarySpellTriggers = {
-    0: FoxyConstMessages.gameItemEnumsOrdinarySpellTriggersValue0, // Use
-    1: FoxyConstMessages.gameItemEnumsOrdinarySpellTriggersValue1, // Equip
-    2: FoxyConstMessages
-        .gameItemEnumsOrdinarySpellTriggersValue2, // Chance on Hit
-    4: FoxyConstMessages.gameItemEnumsOrdinarySpellTriggersValue4, // Soul Stone
-    5: FoxyConstMessages
-        .gameItemEnumsOrdinarySpellTriggersValue5, // Use No Delay
+    0: FoxyGameItemMessages.enumsOrdinarySpellTriggersValue0, // Use
+    1: FoxyGameItemMessages.enumsOrdinarySpellTriggersValue1, // Equip
+    2: FoxyGameItemMessages.enumsOrdinarySpellTriggersValue2, // Chance on Hit
+    4: FoxyGameItemMessages.enumsOrdinarySpellTriggersValue4, // Soul Stone
+    5: FoxyGameItemMessages.enumsOrdinarySpellTriggersValue5, // Use No Delay
   };
 
   static const _learnSpellTrigger = {
-    6: FoxyConstMessages.gameItemEnumsLearnSpellTriggerValue6,
+    6: FoxyGameItemMessages.enumsLearnSpellTriggerValue6,
   };
   static const itemSpellTriggerOptions = {
     ..._ordinarySpellTriggers,
@@ -111,149 +104,149 @@ abstract final class ItemEnums {
 
   /// Sheath options (SharedDefines.h `MAX_SHEATHETYPE = 8`, 0..7)
   static const itemSheathOptions = {
-    0: FoxyConstMessages.gameItemEnumsConditionErrorTypeOptionsValue0, // None
-    1: FoxyConstMessages.gameItemEnumsItemSheathOptionsValue1, // Two-Hand
-    2: FoxyConstMessages.gameItemEnumsItemSheathOptionsValue2, // Staff
-    3: FoxyConstMessages.gameItemEnumsItemSheathOptionsValue3, // One-Hand
-    4: FoxyConstMessages.gameItemEnumsItemSheathOptionsValue4, // Shield
-    5: FoxyConstMessages.gameItemEnumsItemSheathOptionsValue5, // Enchanting Rod
-    6: FoxyConstMessages
-        .gameItemEnumsItemSheathOptionsValue6, // Deprecated one-hand sheath
-    7: FoxyConstMessages.gameItemEnumsItemSheathOptionsValue7, // Fist weapon / held in off-hand / tools
+    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0, // None
+    1: FoxyGameItemMessages.enumsItemSheathOptionsValue1, // Two-Hand
+    2: FoxyGameItemMessages.enumsItemSheathOptionsValue2, // Staff
+    3: FoxyGameItemMessages.enumsItemSheathOptionsValue3, // One-Hand
+    4: FoxyGameItemMessages.enumsItemSheathOptionsValue4, // Shield
+    5: FoxyGameItemMessages.enumsItemSheathOptionsValue5, // Enchanting Rod
+    6: FoxyGameItemMessages
+        .enumsItemSheathOptionsValue6, // Deprecated one-hand sheath
+    7: FoxyGameItemMessages
+        .enumsItemSheathOptionsValue7, // Fist weapon / held in off-hand / tools
   };
 
   /// AzerothCore reputation rank, where `MAX_REPUTATION_RANK` is 8.
   static const itemReputationRankOptions = {
-    0: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue1,
-    1: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue2,
-    2: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue4,
-    3: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue8,
-    4: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue16,
-    5: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue32,
-    6: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue64,
-    7: FoxyConstMessages.gameItemEnumsConditionReputationRankFlagsValue128,
+    0: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue1,
+    1: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue2,
+    2: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue4,
+    3: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue8,
+    4: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue16,
+    5: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue32,
+    6: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue64,
+    7: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue128,
   };
 
   /// Quality options
   static const itemQualityOptions = {
-    0: FoxyConstMessages.gameItemQuality0, // Poor
-    1: FoxyConstMessages.gameItemQuality1, // Common
-    2: FoxyConstMessages.gameItemQuality2, // Uncommon
-    3: FoxyConstMessages.gameItemQuality3, // Rare
-    4: FoxyConstMessages.gameItemQuality4, // Epic
-    5: FoxyConstMessages.gameItemQuality5, // Legendary
-    6: FoxyConstMessages.gameItemQuality6, // Artifact
-    7: FoxyConstMessages.gameItemQuality7, // Heirloom
+    0: FoxyGameItemMessages.quality0, // Poor
+    1: FoxyGameItemMessages.quality1, // Common
+    2: FoxyGameItemMessages.quality2, // Uncommon
+    3: FoxyGameItemMessages.quality3, // Rare
+    4: FoxyGameItemMessages.quality4, // Epic
+    5: FoxyGameItemMessages.quality5, // Legendary
+    6: FoxyGameItemMessages.quality6, // Artifact
+    7: FoxyGameItemMessages.quality7, // Heirloom
   };
 
   /// Item class options (`item_template.class`)
   static const itemClassOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameItemEnumsConsumable,
-    1: FoxyConstMessages.gameItemEnumsItemClassOptionsValue1,
-    2: FoxyConstMessages.gameItemEnumsItemClassOptionsValue2,
-    3: FoxyConstMessages.gameItemEnumsItemClassOptionsValue3,
-    4: FoxyConstMessages.gameItemEnumsItemClassOptionsValue4,
-    5: FoxyConstMessages.gameItemEnumsReagent,
-    6: FoxyConstMessages.gameItemEnumsItemClassOptionsValue6,
-    7: FoxyConstMessages.gameItemEnumsTradeGoods,
-    8: FoxyConstMessages.gameItemEnumsGeneric,
-    9: FoxyConstMessages.gameItemEnumsItemClassOptionsValue9,
-    10: FoxyConstMessages.gameItemEnumsCurrency,
-    11: FoxyConstMessages.gameItemEnumsQuiver,
-    12: FoxyConstMessages.gameItemEnumsNpcFlagOptionsValue2,
-    13: FoxyConstMessages.gameItemEnumsKey,
-    14: FoxyConstMessages.gameItemEnumsPermanent,
-    15: FoxyConstMessages.gameItemEnumsMisc,
-    16: FoxyConstMessages.gameItemEnumsItemClassOptionsValue16,
+    0: FoxyGameItemMessages.enumsConsumable,
+    1: FoxyGameItemMessages.enumsItemClassOptionsValue1,
+    2: FoxyGameItemMessages.enumsItemClassOptionsValue2,
+    3: FoxyGameItemMessages.enumsItemClassOptionsValue3,
+    4: FoxyGameItemMessages.enumsItemClassOptionsValue4,
+    5: FoxyGameItemMessages.enumsReagent,
+    6: FoxyGameItemMessages.enumsItemClassOptionsValue6,
+    7: FoxyGameItemMessages.enumsTradeGoods,
+    8: FoxyGameItemMessages.enumsGeneric,
+    9: FoxyGameItemMessages.enumsItemClassOptionsValue9,
+    10: FoxyGameItemMessages.enumsCurrency,
+    11: FoxyGameItemMessages.enumsQuiver,
+    12: FoxyGameItemMessages.enumsNpcFlagOptionsValue2,
+    13: FoxyGameItemMessages.enumsKey,
+    14: FoxyGameItemMessages.enumsPermanent,
+    15: FoxyGameItemMessages.enumsMisc,
+    16: FoxyGameItemMessages.enumsItemClassOptionsValue16,
   };
 
   /// Inventory-slot options (`item_template.InventoryType`)
   static const itemInventoryTypeOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameItemEnumsOther,
-    1: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue1,
-    2: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue2,
-    3: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue3,
-    4: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue4,
-    5: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue5,
-    6: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue6,
-    7: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue7,
-    8: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue8,
-    9: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue9,
-    10: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue10,
-    11: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue11,
-    12: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue12,
-    13: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue13,
-    14: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue14,
-    15: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue15,
-    16: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue16,
-    17: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue17,
-    18: FoxyConstMessages.gameItemEnumsBag,
-    19: FoxyConstMessages.gameItemEnumsGossipOptionIconsValue8,
-    20: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue20,
-    21: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue21,
-    22: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue22,
-    23: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue23,
-    24: FoxyConstMessages.gameItemEnumsItemClassOptionsValue6,
-    25: FoxyConstMessages.gameItemEnumsThrown,
-    26: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue26,
-    27: FoxyConstMessages.gameItemEnumsQuiver,
-    28: FoxyConstMessages.gameItemEnumsItemInventoryTypeOptionsValue28,
+    0: FoxyGameItemMessages.enumsOther,
+    1: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue1,
+    2: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue2,
+    3: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue3,
+    4: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue4,
+    5: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue5,
+    6: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue6,
+    7: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue7,
+    8: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue8,
+    9: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue9,
+    10: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue10,
+    11: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue11,
+    12: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue12,
+    13: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue13,
+    14: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue14,
+    15: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue15,
+    16: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue16,
+    17: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue17,
+    18: FoxyGameItemMessages.enumsBag,
+    19: FoxyGameItemMessages.enumsGossipOptionIconsValue8,
+    20: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue20,
+    21: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue21,
+    22: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue22,
+    23: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue23,
+    24: FoxyGameItemMessages.enumsItemClassOptionsValue6,
+    25: FoxyGameItemMessages.enumsThrown,
+    26: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue26,
+    27: FoxyGameItemMessages.enumsQuiver,
+    28: FoxyGameItemMessages.enumsItemInventoryTypeOptionsValue28,
   };
 
   /// Material options
   static const itemMaterialOptions = {
-    -1: FoxyConstMessages.gameItemEnumsConsumable, // Consumable
-    0: FoxyConstMessages.gameItemEnumsItemMaterialOptionsValue0, // None
-    1: FoxyConstMessages.gameItemEnumsItemMaterialOptionsValue1, // Metal
-    2: FoxyConstMessages.gameItemEnumsItemMaterialOptionsValue2, // Wood
-    3: FoxyConstMessages.gameItemEnumsItemMaterialOptionsValue3, // Liquid
-    4: FoxyConstMessages.gameItemEnumsItemMaterialOptionsValue4, // Jewelry
-    5: FoxyConstMessages.gameItemEnumsMail, // Mail
-    6: FoxyConstMessages.gameItemEnumsPlate, // Plate
-    7: FoxyConstMessages.gameItemEnumsCloth, // Cloth
-    8: FoxyConstMessages.gameItemEnumsLeather, // Leather
+    -1: FoxyGameItemMessages.enumsConsumable, // Consumable
+    0: FoxyGameItemMessages.enumsItemMaterialOptionsValue0, // None
+    1: FoxyGameItemMessages.enumsItemMaterialOptionsValue1, // Metal
+    2: FoxyGameItemMessages.enumsItemMaterialOptionsValue2, // Wood
+    3: FoxyGameItemMessages.enumsItemMaterialOptionsValue3, // Liquid
+    4: FoxyGameItemMessages.enumsItemMaterialOptionsValue4, // Jewelry
+    5: FoxyGameItemMessages.enumsMail, // Mail
+    6: FoxyGameItemMessages.enumsPlate, // Plate
+    7: FoxyGameItemMessages.enumsCloth, // Cloth
+    8: FoxyGameItemMessages.enumsLeather, // Leather
   };
 
   static const itemAmmoTypeOptions = {
-    0: FoxyConstMessages.gameItemEnumsConditionErrorTypeOptionsValue0,
-    2: FoxyConstMessages.gameItemEnumsArrow,
-    3: FoxyConstMessages.gameItemEnumsBullet,
+    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0,
+    2: FoxyGameItemMessages.enumsArrow,
+    3: FoxyGameItemMessages.enumsBullet,
   };
 
   /// PageTextMaterial.dbc IDs (`0` = none).
   static const itemPageMaterialOptions = {
-    0: FoxyConstMessages.gameItemEnumsConditionErrorTypeOptionsValue0,
-    1: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue1,
-    2: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue2,
-    3: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue3,
-    4: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue4,
-    5: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue5,
-    6: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue6,
-    7: FoxyConstMessages.gameItemEnumsItemPageMaterialOptionsValue7,
+    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0,
+    1: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue1,
+    2: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue2,
+    3: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue3,
+    4: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue4,
+    5: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue5,
+    6: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue6,
+    7: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue7,
   };
 
   /// FoodType options
   static const itemFoodTypeOptions = {
-    0: FoxyConstMessages.gameItemEnumsConditionErrorTypeOptionsValue0, // None
-    1: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue1, // Meat
-    2: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue2, // Fish
-    3: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue3, // Cheese
-    4: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue4, // Bread
-    5: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue5, // Fungus
-    6: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue6, // Fruit
-    7: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue7, // Raw Meat
-    8: FoxyConstMessages.gameItemEnumsItemFoodTypeOptionsValue8, // Raw Fish
+    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0, // None
+    1: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue1, // Meat
+    2: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue2, // Fish
+    3: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue3, // Cheese
+    4: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue4, // Bread
+    5: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue5, // Fungus
+    6: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue6, // Fruit
+    7: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue7, // Raw Meat
+    8: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue8, // Raw Fish
   };
 
   /// Bonding type options
   static const itemBondingOptions = {
-    0: FoxyConstMessages.gameItemEnumsItemBondingOptionsValue0, // No Bind
-    1: FoxyConstMessages
-        .gameItemEnumsItemBondingOptionsValue1, // Bind on Pickup
-    2: FoxyConstMessages.gameItemEnumsItemBondingOptionsValue2, // Bind on Equip
-    3: FoxyConstMessages.gameItemEnumsItemBondingOptionsValue3, // Bind on Use
-    4: FoxyConstMessages.gameItemEnumsItemBondingOptionsValue4, // Quest Item
-    5: FoxyConstMessages.gameItemEnumsItemBondingOptionsValue5, // Quest Item 1
+    0: FoxyGameItemMessages.enumsItemBondingOptionsValue0, // No Bind
+    1: FoxyGameItemMessages.enumsItemBondingOptionsValue1, // Bind on Pickup
+    2: FoxyGameItemMessages.enumsItemBondingOptionsValue2, // Bind on Equip
+    3: FoxyGameItemMessages.enumsItemBondingOptionsValue3, // Bind on Use
+    4: FoxyGameItemMessages.enumsItemBondingOptionsValue4, // Quest Item
+    5: FoxyGameItemMessages.enumsItemBondingOptionsValue5, // Quest Item 1
   };
 
   static Map<int, FoxyMessage> spellTriggers({

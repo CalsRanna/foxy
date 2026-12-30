@@ -25,8 +25,7 @@ class DbcTableSelectList extends StatelessWidget {
     required this.items,
     required this.onToggle,
     this.totalCount,
-    this.emptyText =
-        FoxyConstMessages.metadataDbcTableSelectListNoTablesToExport,
+    this.emptyText = FoxyMetadataMessages.dbcTableSelectListNoTablesToExport,
   });
 
   @override

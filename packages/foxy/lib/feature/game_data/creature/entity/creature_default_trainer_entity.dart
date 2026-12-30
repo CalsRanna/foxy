@@ -9,7 +9,7 @@ part 'creature_default_trainer_entity.g.dart';
 @FoxyFullEntity()
 class CreatureDefaultTrainerEntity with _CreatureDefaultTrainerEntityMixin {
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureDefaultTrainerCreatureId,
+    FoxyMetadataMessages.creatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -17,7 +17,7 @@ class CreatureDefaultTrainerEntity with _CreatureDefaultTrainerEntityMixin {
   final int creatureId;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuTrainerTitle,
+    FoxyMetadataMessages.menuTrainerTitle,
     table: 'trainer',
     column: 'Id',
   )

@@ -192,7 +192,7 @@ final class IntegrityScanRules {
   Future<bool> _ruleCreatureConfigBroken() async {
     for (final edge in _creatureConfig) {
       final label = edge.sourceColumn == 'lootid'
-          ? FoxyConstMessages.metadataLootPickerLootId
+          ? FoxyMetadataMessages.lootPickerLootId
           : edge.fieldLabel;
       await _references.check(
         edge,
@@ -373,8 +373,8 @@ final class IntegrityScanRules {
       if (edge.sourceColumn == 'guid') {
         if (_reader.columnName(table, parentKey) == null) continue;
         final parent = poolMember
-            ? FoxyConstMessages.metadataMenuPoolTemplateTitle
-            : FoxyConstMessages.metadataIntegrityScanRulesEvents;
+            ? FoxyMetadataMessages.menuPoolTemplateTitle
+            : FoxyMetadataMessages.integrityScanRulesEvents;
         await _references.check(
           edge,
           requiredKey: true,
@@ -424,9 +424,9 @@ final class IntegrityScanRules {
     for (final edge in _questRelationEdges) {
       final noun = switch ((edge.sourceTable, edge.sourceColumn)) {
         ('game_event_creature_quest', 'id') =>
-          FoxyConstMessages.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMetadataMessages.creatureDefaultTrainerCreatureId,
         ('game_event_gameobject_quest', 'id') =>
-          FoxyConstMessages.metadataGameObjectQuestEnderId,
+          FoxyMetadataMessages.gameObjectQuestEnderId,
         _ => edge.fieldLabel,
       };
       await _references.check(

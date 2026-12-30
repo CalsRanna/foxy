@@ -41,23 +41,20 @@ class LootEntityPickerDelegates {
 
   late final _creatureLoot =
       FoxyEntityPickerDelegate<BriefCreatureLootTemplateEntity>(
-        title: FoxyConstMessages.metadataLootPickerKillLoot,
-        errorLabel:
-            FoxyConstMessages.metadataLootPickerLootTemplatesSearchFailed,
+        title: FoxyMetadataMessages.lootPickerKillLoot,
+        errorLabel: FoxyMetadataMessages.lootPickerLootTemplatesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataLootPickerLootId,
-          ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerItemName),
+          FoxyEntityPickerFilter.integer(FoxyMetadataMessages.lootPickerLootId),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerLootId,
+            header: FoxyMetadataMessages.lootPickerLootId,
             width: 120,
             text: (BriefCreatureLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerItemName,
+            header: FoxyMetadataMessages.lootPickerItemName,
             cell: (BriefCreatureLootTemplateEntity t) {
               if (t.reference != 0) {
                 return Builder(
@@ -103,24 +100,24 @@ class LootEntityPickerDelegates {
 
   late final _disenchantLoot =
       FoxyEntityPickerDelegate<BriefDisenchantLootTemplateEntity>(
-        title: FoxyConstMessages.metadataItemTemplateDisenchantId,
+        title: FoxyMetadataMessages.itemTemplateDisenchantId,
         errorLabel:
-            FoxyConstMessages.metadataLootPickerDisenchantingLootSearchFailed,
+            FoxyMetadataMessages.lootPickerDisenchantingLootSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataLootPickerTemplateId,
+            FoxyMetadataMessages.lootPickerTemplateId,
           ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerItemName),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerTemplateId,
+            header: FoxyMetadataMessages.lootPickerTemplateId,
             width: 160,
             text: (BriefDisenchantLootTemplateEntity row) =>
                 row.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerItemName,
+            header: FoxyMetadataMessages.lootPickerItemName,
             cell: (BriefDisenchantLootTemplateEntity row) {
               if (row.reference != 0) {
                 return Builder(
@@ -163,23 +160,20 @@ class LootEntityPickerDelegates {
 
   late final _gameObjectLoot =
       FoxyEntityPickerDelegate<BriefGameObjectLootTemplateEntity>(
-        title: FoxyConstMessages.metadataLootPickerGameObjectDropTemplate,
-        errorLabel:
-            FoxyConstMessages.metadataLootPickerLootTemplatesSearchFailed,
+        title: FoxyMetadataMessages.lootPickerGameObjectDropTemplate,
+        errorLabel: FoxyMetadataMessages.lootPickerLootTemplatesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataLootPickerLootId,
-          ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerItemName),
+          FoxyEntityPickerFilter.integer(FoxyMetadataMessages.lootPickerLootId),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerLootId,
+            header: FoxyMetadataMessages.lootPickerLootId,
             width: 120,
             text: (BriefGameObjectLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerItemName,
+            header: FoxyMetadataMessages.lootPickerItemName,
             cell: (BriefGameObjectLootTemplateEntity t) {
               if (t.reference != 0) {
                 return Builder(
@@ -225,24 +219,21 @@ class LootEntityPickerDelegates {
 
   late final _pickpocketLoot =
       FoxyEntityPickerDelegate<BriefPickpocketingLootTemplateEntity>(
-        title: FoxyConstMessages.metadataMenuPickpocketingLootTemplateTitle,
-        errorLabel:
-            FoxyConstMessages.metadataLootPickerLootTemplatesSearchFailed,
+        title: FoxyMetadataMessages.menuPickpocketingLootTemplateTitle,
+        errorLabel: FoxyMetadataMessages.lootPickerLootTemplatesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataLootPickerLootId,
-          ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerItemName),
+          FoxyEntityPickerFilter.integer(FoxyMetadataMessages.lootPickerLootId),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerLootId,
+            header: FoxyMetadataMessages.lootPickerLootId,
             width: 120,
             text: (BriefPickpocketingLootTemplateEntity t) =>
                 t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerItemName,
+            header: FoxyMetadataMessages.lootPickerItemName,
             cell: (BriefPickpocketingLootTemplateEntity t) {
               if (t.reference != 0) {
                 return Builder(
@@ -288,23 +279,22 @@ class LootEntityPickerDelegates {
 
   late final _referenceLoot =
       FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>(
-        title: FoxyConstMessages.metadataMenuReferenceLootTemplateTitle,
-        errorLabel:
-            FoxyConstMessages.metadataLootPickerReferenceLootSearchFailed,
+        title: FoxyMetadataMessages.menuReferenceLootTemplateTitle,
+        errorLabel: FoxyMetadataMessages.lootPickerReferenceLootSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataLootPickerTemplateId,
+            FoxyMetadataMessages.lootPickerTemplateId,
           ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerItemName),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerTemplateId,
+            header: FoxyMetadataMessages.lootPickerTemplateId,
             width: 160,
             text: (BriefReferenceLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerItemName,
+            header: FoxyMetadataMessages.lootPickerItemName,
             cell: (BriefReferenceLootTemplateEntity t) {
               if (t.reference != 0) {
                 return Builder(
@@ -347,23 +337,20 @@ class LootEntityPickerDelegates {
 
   late final _skinningLoot =
       FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>(
-        title: FoxyConstMessages.metadataMenuSkinningLootTemplateTitle,
-        errorLabel:
-            FoxyConstMessages.metadataLootPickerLootTemplatesSearchFailed,
+        title: FoxyMetadataMessages.menuSkinningLootTemplateTitle,
+        errorLabel: FoxyMetadataMessages.lootPickerLootTemplatesSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataLootPickerLootId,
-          ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataItemPickerItemName),
+          FoxyEntityPickerFilter.integer(FoxyMetadataMessages.lootPickerLootId),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerItemName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerLootId,
+            header: FoxyMetadataMessages.lootPickerLootId,
             width: 120,
             text: (BriefSkinningLootTemplateEntity t) => t.entry.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataLootPickerItemName,
+            header: FoxyMetadataMessages.lootPickerItemName,
             cell: (BriefSkinningLootTemplateEntity t) {
               if (t.reference != 0) {
                 return Builder(

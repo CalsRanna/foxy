@@ -31,33 +31,32 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
   /// Stored as nullable `float` in MySQL; empty string maps to SQL `NULL`
   /// (leaves creature orientation unchanged on arrival).
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataCreatureOrientation,
-    description:
-        FoxyConstMessages.metadataWaypointDataPointOrientationDescription,
+    FoxyMetadataMessages.creatureOrientation,
+    description: FoxyMetadataMessages.waypointDataPointOrientationDescription,
   )
   @FoxyFullField('orientation')
   final String orientation;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataWaypointDataPointVelocity,
-    description: FoxyConstMessages.metadataWaypointDataPointVelocityDescription,
+    FoxyMetadataMessages.waypointDataPointVelocity,
+    description: FoxyMetadataMessages.waypointDataPointVelocityDescription,
   )
   @FoxyFullField('velocity')
   final double velocity;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataWaypointDataPointDelay,
+    FoxyMetadataMessages.waypointDataPointDelay,
     specialValues: {
-      0: FoxyConstMessages.metadataWaypointDataPointDelaySpecialValues,
+      0: FoxyMetadataMessages.waypointDataPointDelaySpecialValues,
     },
-    description: FoxyConstMessages.metadataWaypointDataPointDelayDescription,
+    description: FoxyMetadataMessages.waypointDataPointDelayDescription,
   )
   @FoxyFullField('delay')
   final int delay;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataWaypointDataPointSmoothTransition,
+    FoxyMetadataMessages.waypointDataPointSmoothTransition,
     values: WaypointConstants.smoothTransitionOptions,
   )
   @FoxyFullField('smoothTransition')
@@ -65,7 +64,7 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureMovementType,
+    FoxyMetadataMessages.creatureMovementType,
     values: WaypointConstants.moveTypes,
   )
   @FoxyFullField('move_type')
@@ -76,9 +75,8 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
   final int action;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataWaypointDataPointActionChance,
-    description:
-        FoxyConstMessages.metadataWaypointDataPointActionChanceDescription,
+    FoxyMetadataMessages.waypointDataPointActionChance,
+    description: FoxyMetadataMessages.waypointDataPointActionChanceDescription,
   )
   @FoxyFullField('action_chance')
   final int actionChance;

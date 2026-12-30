@@ -22,9 +22,9 @@ class SignedEntitySources {
   static SignedEntitySource get questSort => instance._questSort;
 
   late final _creature = SignedEntitySource(
-    title: FoxyConstMessages.metadataMenuCreatureTemplateTitle,
+    title: FoxyMetadataMessages.menuCreatureTemplateTitle,
     errorLabel:
-        FoxyConstMessages.metadataCreaturePickerCreatureTemplatesSearchFailed,
+        FoxyMetadataMessages.creaturePickerCreatureTemplatesSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<CreatureTemplateRepository>();
       final items = await repo.getBriefCreatureTemplates(
@@ -42,9 +42,9 @@ class SignedEntitySources {
   );
 
   late final _gameObject = SignedEntitySource(
-    title: FoxyConstMessages.metadataMenuGameObjectTemplateTitle,
+    title: FoxyMetadataMessages.menuGameObjectTemplateTitle,
     errorLabel:
-        FoxyConstMessages.metadataSignedPickerGameObjectTemplatesSearchFailed,
+        FoxyMetadataMessages.signedPickerGameObjectTemplatesSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<GameObjectTemplateRepository>();
       final items = await repo.getBriefGameObjectTemplates(
@@ -63,9 +63,8 @@ class SignedEntitySources {
   );
 
   late final _questSort = SignedEntitySource(
-    title: FoxyConstMessages.metadataMenuQuestSortTitle,
-    errorLabel:
-        FoxyConstMessages.metadataSignedPickerQuestCategoriesSearchFailed,
+    title: FoxyMetadataMessages.menuQuestSortTitle,
+    errorLabel: FoxyMetadataMessages.signedPickerQuestCategoriesSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<QuestSortRepository>();
       final items = await repo.getBriefQuestSorts(
@@ -83,8 +82,8 @@ class SignedEntitySources {
   );
 
   late final _areaTable = SignedEntitySource(
-    title: FoxyConstMessages.metadataMenuAreaTableTitle,
-    errorLabel: FoxyConstMessages.metadataSignedPickerAreasSearchFailed,
+    title: FoxyMetadataMessages.menuAreaTableTitle,
+    errorLabel: FoxyMetadataMessages.signedPickerAreasSearchFailed,
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<AreaTableRepository>();
       final items = await repo.getBriefAreaTables(

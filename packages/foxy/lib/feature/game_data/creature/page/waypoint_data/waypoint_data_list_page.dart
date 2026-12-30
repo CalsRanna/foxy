@@ -23,9 +23,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.waypointData,
   entity: WaypointDataPointEntity,
   filters: (
-    id: FoxyConstMessages.filtersWaypointDataId,
-    point: FoxyConstMessages.filtersWaypointDataPoint,
-    moveType: FoxyConstMessages.filtersWaypointDataMoveType,
+    id: FoxyFilterMessages.waypointDataId,
+    point: FoxyFilterMessages.waypointDataPoint,
+    moveType: FoxyFilterMessages.waypointDataMoveType,
   ),
 );
 

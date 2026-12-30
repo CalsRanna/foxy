@@ -146,47 +146,47 @@ final class IntegrityReport {
 /// Built-in integrity rules, declared in scan order.
 enum IntegrityRuleId {
   lootItemMissing(
-    FoxyConstMessages.metadataIntegrityModelsLootItemMissing,
+    FoxyMetadataMessages.integrityModelsLootItemMissing,
     IntegritySeverity.error,
   ),
   vendorItemMissing(
-    FoxyConstMessages.metadataIntegrityModelsVendorItemMissing,
+    FoxyMetadataMessages.integrityModelsVendorItemMissing,
     IntegritySeverity.error,
   ),
   questRelationMissing(
-    FoxyConstMessages.metadataIntegrityModelsQuestRelationMissing,
+    FoxyMetadataMessages.integrityModelsQuestRelationMissing,
     IntegritySeverity.error,
   ),
   creatureConfigBroken(
-    FoxyConstMessages.metadataIntegrityModelsCreatureConfigBroken,
+    FoxyMetadataMessages.integrityModelsCreatureConfigBroken,
     IntegritySeverity.warning,
   ),
   spawnReferenceBroken(
-    FoxyConstMessages.metadataIntegrityModelsSpawnReferenceBroken,
+    FoxyMetadataMessages.integrityModelsSpawnReferenceBroken,
     IntegritySeverity.error,
   ),
   entranceReferenceBroken(
-    FoxyConstMessages.metadataIntegrityModelsEntranceReferenceBroken,
+    FoxyMetadataMessages.integrityModelsEntranceReferenceBroken,
     IntegritySeverity.error,
   ),
   lootGroupChanceExceeded(
-    FoxyConstMessages.metadataIntegrityModelsLootGroupChanceExceeded,
+    FoxyMetadataMessages.integrityModelsLootGroupChanceExceeded,
     IntegritySeverity.warning,
   ),
   poolEventBroken(
-    FoxyConstMessages.metadataIntegrityModelsPoolEventBroken,
+    FoxyMetadataMessages.integrityModelsPoolEventBroken,
     IntegritySeverity.error,
   ),
   referenceLootBroken(
-    FoxyConstMessages.metadataIntegrityModelsReferenceLootBroken,
+    FoxyMetadataMessages.integrityModelsReferenceLootBroken,
     IntegritySeverity.error,
   ),
   itemNotSyncedDbc(
-    FoxyConstMessages.metadataIntegrityModelsItemNotSyncedDbc,
+    FoxyMetadataMessages.integrityModelsItemNotSyncedDbc,
     IntegritySeverity.warning,
   ),
   worldDbcReferenceMissing(
-    FoxyConstMessages.metadataIntegrityModelsWorldDbcReferenceMissing,
+    FoxyMetadataMessages.integrityModelsWorldDbcReferenceMissing,
     IntegritySeverity.warning,
   );
 
@@ -214,8 +214,8 @@ enum IntegrityScanState { idle, scanning, done }
 
 /// Severity level of an integrity issue.
 enum IntegritySeverity {
-  error(FoxyConstMessages.metadataIntegrityModelsError),
-  warning(FoxyConstMessages.metadataIntegrityModelsWarning);
+  error(FoxyMetadataMessages.integrityModelsError),
+  warning(FoxyMetadataMessages.integrityModelsWarning);
 
   final FoxyMessage label;
 

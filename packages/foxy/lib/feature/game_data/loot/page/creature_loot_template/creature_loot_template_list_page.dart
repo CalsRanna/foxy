@@ -21,8 +21,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.creatureLootTemplate,
   entity: CreatureLootTemplateEntity,
   filters: (
-    entry: FoxyConstMessages.filtersCreatureLootTemplateEntry,
-    name: FoxyConstMessages.filtersItemExtendedCostName,
+    entry: FoxyFilterMessages.creatureLootTemplateEntry,
+    name: FoxyFilterMessages.itemExtendedCostName,
   ),
 );
 

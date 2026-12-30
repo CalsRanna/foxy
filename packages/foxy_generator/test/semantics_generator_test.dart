@@ -307,7 +307,7 @@ base class FoxyMessage {
   const FoxyMessage.literal(String this.literal) : id = null, args = const [];
 }
 
-abstract final class FoxyConstMessages {
+abstract final class FoxyMetadataMessages {
   static const sampleType = FoxyMessage.of(FoxyMessageId.sampleType);
 }
 ''';
@@ -326,7 +326,7 @@ part 'codegen_meaning_entity.g.dart';
 @FoxyFullEntity(table: 'creature_template')
 class CodegenMeaningEntity with _CodegenMeaningEntityMixin {
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.sampleType,
+    FoxyMetadataMessages.sampleType,
     values: {1: FoxyMessage.literal('野兽'), 4: FoxyMessage.literal('元素生物')},
   )
   @FoxyFullField('type')

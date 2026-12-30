@@ -7,7 +7,8 @@ abstract final class FoxyCatalogRules {
     r'^[^\s()\uFF08\uFF09]+(?: [^\s()\uFF08\uFF09]+)*\uFF08[A-Za-z0-9_ /.]+\uFF09$',
   );
 
-  /// Static definitions are consumed through FoxyConstMessages, including numeric keys.
+  /// Static definitions are consumed through grouped `Foxy*Messages` constants,
+  /// including numeric keys.
   static bool constantsOnly(String path) =>
       path.startsWith('game.') ||
       _staticNamespaces.contains(path.split('.').first);

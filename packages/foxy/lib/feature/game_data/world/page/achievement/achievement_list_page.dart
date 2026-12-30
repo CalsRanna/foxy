@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.achievement,
   entity: AchievementEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    title: FoxyConstMessages.filtersAchievementTitleLangZhCN,
+    id: FoxyFilterMessages.broadcastTextId,
+    title: FoxyFilterMessages.achievementTitleLangZhCN,
   ),
 );
 

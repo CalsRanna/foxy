@@ -12,7 +12,7 @@ class PlayerCreateInfoSpellCustomEntity
     with _PlayerCreateInfoSpellCustomEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSkillLineAbilityRaceMask,
+    FoxyMetadataMessages.skillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('racemask', key: true)
@@ -20,7 +20,7 @@ class PlayerCreateInfoSpellCustomEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSkillLineAbilityClassMask,
+    FoxyMetadataMessages.skillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('classmask', key: true)
@@ -28,7 +28,7 @@ class PlayerCreateInfoSpellCustomEntity
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuSpellTitle,
+    FoxyMetadataMessages.menuSpellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

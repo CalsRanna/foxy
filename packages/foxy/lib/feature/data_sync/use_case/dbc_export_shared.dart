@@ -28,8 +28,7 @@ abstract final class DbcExportShared {
         const DbcSyncStatus(
           operation: DbcSyncOperation.export,
           stage: DbcSyncStage.committing,
-          statusText:
-              FoxyConstMessages.metadataDbcExportSharedCopyingToDbcDirectory,
+          statusText: FoxyMetadataMessages.dbcExportSharedCopyingToDbcDirectory,
         ),
       );
       final copy = await DbcFileWriter.copyDbcFiles(

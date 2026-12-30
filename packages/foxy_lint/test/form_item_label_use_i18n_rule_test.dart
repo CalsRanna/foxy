@@ -21,7 +21,7 @@ class FoxyMessage {
   const FoxyMessage.literal(String this.literal);
   const FoxyMessage.of(String id) : literal = null;
 }
-class FoxyConstMessages {
+class FoxyMetadataMessages {
   static const FoxyMessage guid = FoxyMessage.of('guid');
 }
 class CommonTerms<R> {
@@ -96,7 +96,7 @@ String _pickResolved(BuildContext context, FoxyMessage message) =>
 Object build(BuildContext context) {
   return [
     FoxyFormItem(label: _pick(context)),
-    FoxyFormItem(label: _pickResolved(context, FoxyConstMessages.guid)),
+    FoxyFormItem(label: _pickResolved(context, FoxyMetadataMessages.guid)),
     _row(context.t.modules.sample.fields.name),
     _row(context.t.modules.sample.fields.slot('1')),
   ];
@@ -113,9 +113,9 @@ Object build(BuildContext context) => [
   FoxyFormItem(label: context.t.common.save),
   FoxyFormItem(label: context.t.modules.sample.fields.name),
   FoxyFormItem(label: context.t.modules.sample.fields.slot('1')),
-  FoxyFormItem(label: context.t.resolve(FoxyConstMessages.guid)),
+  FoxyFormItem(label: context.t.resolve(FoxyMetadataMessages.guid)),
   FoxyFormItem(label: context.t.resolve(const FoxyMessage.of('guid'))),
-  FoxyFormItem(label: context.t.resolveOr(FoxyConstMessages.guid, '')),
+  FoxyFormItem(label: context.t.resolveOr(FoxyMetadataMessages.guid, '')),
   FoxyFormItem(label: null),
   FoxyFormItem(child: Object()),
 ];

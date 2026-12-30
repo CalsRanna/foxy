@@ -8,14 +8,14 @@ void main() {
     'typed messages need no catalog, including fields and nested reasons',
     () {
       const msg = FoxyMessageAccessors.msg;
-      expect(msg.common.save, FoxyConstMessages.commonSave);
+      expect(msg.common.save, FoxyCommonMessages.save);
       expect(
         msg.common.results(2),
         const FoxyMessage.of(FoxyMessageId.commonResults, [2]),
       );
       final failure = msg.errors.saveFailed(msg.errors.duplicateKey);
       expect(failure.id, FoxyMessageId.errorsSaveFailed);
-      expect(failure.args, [FoxyConstMessages.errorsDuplicateKey]);
+      expect(failure.args, [FoxyErrorMessages.duplicateKey]);
       expect(() => failure.args.clear(), throwsUnsupportedError);
       final archiveError = msg.assets.noLocaleArchives(
         folders: 'zhCN',
@@ -31,8 +31,8 @@ void main() {
   );
 
   test('message entrypoint supports const FoxyMessage', () {
-    const save = FoxyConstMessages.commonSave;
-    const field = FoxyConstMessages.modulesItemTemplateFieldsName;
+    const save = FoxyCommonMessages.save;
+    const field = FoxyModuleMessages.itemTemplateFieldsName;
     const direct = FoxyMessage.of(FoxyMessageId.commonSave);
     const directField = FoxyMessage.of(
       FoxyMessageId.modulesItemTemplateFieldsName,

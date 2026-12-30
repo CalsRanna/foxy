@@ -131,7 +131,7 @@ class DbcExportWorkflowViewModel with DbcExportSelectionMixin {
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
     setProgressMessage(
-      FoxyConstMessages.metadataCombinedExportWorkflowViewModelPrepareToExport,
+      FoxyMetadataMessages.combinedExportWorkflowViewModelPrepareToExport,
     );
     progressCount.value = null;
     result.value = null;
@@ -157,7 +157,7 @@ class DbcExportWorkflowViewModel with DbcExportSelectionMixin {
         _fail(
           DbcSyncSummary.dbcSyncFailureSummary(
             nextResult,
-            FoxyConstMessages.metadataDbcExportWorkflowViewModelExport,
+            FoxyMetadataMessages.dbcExportWorkflowViewModelExport,
           ),
         );
         status.value = WorkflowStatus.failed;

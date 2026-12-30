@@ -124,7 +124,7 @@ class IconExtractWorkflowViewModel {
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
     _setProgressMessage(
-      FoxyConstMessages.metadataIconExtractWorkflowViewModelReadyForExtraction,
+      FoxyMetadataMessages.iconExtractWorkflowViewModelReadyForExtraction,
     );
     progressCount.value = null;
     result.value = null;

@@ -12,31 +12,30 @@ class SpellDurationEntity with _SpellDurationEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellDurationDuration,
+    FoxyMetadataMessages.spellDurationDuration,
     specialValues: {
-      -1: FoxyConstMessages.metadataSpellDurationDurationSpecialValues,
+      -1: FoxyMetadataMessages.spellDurationDurationSpecialValues,
     },
-    description: FoxyConstMessages.metadataSpellDurationDurationDescription,
+    description: FoxyMetadataMessages.spellDurationDurationDescription,
   )
   @FoxyFullField('Duration')
   final int duration;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellDurationDurationPerLevel,
-    description:
-        FoxyConstMessages.metadataSpellDurationDurationPerLevelDescription,
+    FoxyMetadataMessages.spellDurationDurationPerLevel,
+    description: FoxyMetadataMessages.spellDurationDurationPerLevelDescription,
   )
   @FoxyFullField('DurationPerLevel')
   final int durationPerLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataSpellDurationMaxDuration,
+    FoxyMetadataMessages.spellDurationMaxDuration,
     specialValues: {
-      -1: FoxyConstMessages.metadataSpellDurationDurationSpecialValues,
+      -1: FoxyMetadataMessages.spellDurationDurationSpecialValues,
     },
-    description: FoxyConstMessages.metadataSpellDurationMaxDurationDescription,
+    description: FoxyMetadataMessages.spellDurationMaxDurationDescription,
   )
   @FoxyFullField('MaxDuration')
   final int maxDuration;

@@ -5,19 +5,19 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 abstract final class ItemHelpers {
   static FoxyMessage getItemClassName(int classId) =>
       ItemEnums.itemClassOptions[classId] ??
-      FoxyConstMessages.modulesItemTemplateUnknown;
+      FoxyModuleMessages.itemTemplateUnknown;
 
   static FoxyMessage getItemInventoryTypeName(int inventoryType) =>
       ItemEnums.itemInventoryTypeOptions[inventoryType] ??
-      FoxyConstMessages.modulesItemTemplateUnknown;
+      FoxyModuleMessages.itemTemplateUnknown;
 
   static FoxyMessage getItemSubclassName(int classId, int subclass) {
     if (classId < 0 || classId >= ItemConstants.itemSubclasses.length) {
-      return FoxyConstMessages.modulesItemTemplateUnknown;
+      return FoxyModuleMessages.itemTemplateUnknown;
     }
     final subclasses = ItemConstants.itemSubclasses[classId];
     if (subclass < 0 || subclass >= subclasses.length) {
-      return FoxyConstMessages.modulesItemTemplateUnknown;
+      return FoxyModuleMessages.itemTemplateUnknown;
     }
     return subclasses[subclass];
   }

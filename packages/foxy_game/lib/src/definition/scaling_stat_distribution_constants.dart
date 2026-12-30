@@ -8,95 +8,89 @@ abstract final class ScalingStatDistributionConstants {
   /// 40 is not declared in the server's `ItemModType`, but exists in the
   /// 3.3.5a client DBC.
   static const scalingStatDistributionStatOptions = {
-    -1: FoxyConstMessages
-        .gameScalingStatDistributionOptionsScalingStatDistributionStatOptionsMinus1,
-    0: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue0,
-    1: FoxyConstMessages
-        .gameScalingStatDistributionOptionsConditionTypeOptionsValue37,
-    3: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue3,
-    4: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue4,
-    5: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue5,
-    6: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue6,
-    7: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue7,
-    12: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue12,
-    13: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue13,
-    14: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue14,
-    15: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue15,
-    16: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue16,
-    17: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue17,
-    18: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue18,
-    19: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue19,
-    20: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue20,
-    21: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue21,
-    22: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue22,
-    23: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue23,
-    24: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue24,
-    25: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue25,
-    26: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue26,
-    27: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue27,
-    28: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue28,
-    29: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue29,
-    30: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue30,
-    31: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue31,
-    32: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue32,
-    33: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue33,
-    34: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue34,
-    35: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue35,
-    36: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue36,
-    37: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue37,
-    38: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue38,
-    39: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue39,
-    40: FoxyConstMessages
-        .gameScalingStatDistributionOptionsScalingStatDistributionStatOptionsValue40,
-    41: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue41,
-    42: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue42,
-    43: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue43,
-    44: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue44,
-    45: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue45,
-    46: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue46,
-    47: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue47,
-    48: FoxyConstMessages
-        .gameScalingStatDistributionOptionsItemStatTypeOptionsValue48,
+    -1: FoxyGameScalingStatDistributionMessages
+        .optionsScalingStatDistributionStatOptionsMinus1,
+    0: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue0,
+    1: FoxyGameScalingStatDistributionMessages
+        .optionsConditionTypeOptionsValue37,
+    3: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue3,
+    4: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue4,
+    5: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue5,
+    6: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue6,
+    7: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue7,
+    12: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue12,
+    13: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue13,
+    14: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue14,
+    15: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue15,
+    16: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue16,
+    17: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue17,
+    18: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue18,
+    19: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue19,
+    20: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue20,
+    21: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue21,
+    22: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue22,
+    23: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue23,
+    24: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue24,
+    25: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue25,
+    26: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue26,
+    27: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue27,
+    28: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue28,
+    29: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue29,
+    30: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue30,
+    31: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue31,
+    32: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue32,
+    33: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue33,
+    34: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue34,
+    35: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue35,
+    36: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue36,
+    37: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue37,
+    38: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue38,
+    39: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue39,
+    40: FoxyGameScalingStatDistributionMessages
+        .optionsScalingStatDistributionStatOptionsValue40,
+    41: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue41,
+    42: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue42,
+    43: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue43,
+    44: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue44,
+    45: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue45,
+    46: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue46,
+    47: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue47,
+    48: FoxyGameScalingStatDistributionMessages
+        .optionsItemStatTypeOptionsValue48,
   };
 }

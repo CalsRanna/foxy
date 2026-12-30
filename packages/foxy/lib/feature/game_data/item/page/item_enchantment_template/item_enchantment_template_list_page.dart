@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemEnchantmentTemplate,
   entity: ItemEnchantmentTemplateEntity,
   filters: (
-    entry: FoxyConstMessages.filtersCreatureTemplateEntry,
-    ench: FoxyConstMessages.filtersItemEnchantmentTemplateEnch,
+    entry: FoxyFilterMessages.creatureTemplateEntry,
+    ench: FoxyFilterMessages.itemEnchantmentTemplateEnch,
   ),
 );
 

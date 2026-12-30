@@ -39,7 +39,7 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
     MpqExportWorker._sendStatus(
       sendPort,
       workerStage,
-      FoxyConstMessages.metadataMpqExportWorkerPreparingToExportMpq,
+      FoxyMetadataMessages.mpqExportWorkerPreparingToExportMpq,
     );
 
     final definitions = <DbcDefinition>[

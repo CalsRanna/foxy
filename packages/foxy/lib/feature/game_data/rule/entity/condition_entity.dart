@@ -10,17 +10,17 @@ part 'condition_entity.g.dart';
 class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataConditionSourceTypeOrReferenceId,
+    FoxyMetadataMessages.conditionSourceTypeOrReferenceId,
     values: ConditionSourceTypes.conditionSourceTypeOptions,
     description:
-        FoxyConstMessages.metadataConditionSourceTypeOrReferenceIdDescription,
+        FoxyMetadataMessages.conditionSourceTypeOrReferenceIdDescription,
   )
   @FoxyFullField('SourceTypeOrReferenceId', key: true)
   final int sourceTypeOrReferenceId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataConditionSourceGroup,
+    FoxyMetadataMessages.conditionSourceGroup,
     dependsOn: ['sourceTypeOrReferenceId'],
     branches: ConditionFieldSemantics.sourceGroup,
   )
@@ -29,7 +29,7 @@ class ConditionEntity with _ConditionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataConditionSourceEntry,
+    FoxyMetadataMessages.conditionSourceEntry,
     dependsOn: ['sourceTypeOrReferenceId', 'sourceId', 'sourceEntry'],
     branches: ConditionFieldSemantics.sourceEntry,
   )
@@ -42,25 +42,25 @@ class ConditionEntity with _ConditionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataConditionElseGroup,
-    description: FoxyConstMessages.metadataConditionElseGroupDescription,
+    FoxyMetadataMessages.conditionElseGroup,
+    description: FoxyMetadataMessages.conditionElseGroupDescription,
   )
   @FoxyFullField('ElseGroup', key: true)
   final int elseGroup;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataConditionConditionTypeOrReference,
+    FoxyMetadataMessages.conditionConditionTypeOrReference,
     values: ConditionTypes.conditionTypeOptions,
     description:
-        FoxyConstMessages.metadataConditionConditionTypeOrReferenceDescription,
+        FoxyMetadataMessages.conditionConditionTypeOrReferenceDescription,
   )
   @FoxyFullField('ConditionTypeOrReference', key: true)
   final int conditionTypeOrReference;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataConditionConditionTarget,
+    FoxyMetadataMessages.conditionConditionTarget,
     values: ConditionSourceTypes.conditionTargetOptions,
   )
   @FoxyFullField('ConditionTarget', key: true)
@@ -69,7 +69,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFullField('ConditionValue1', key: true)
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataConditionConditionValue1,
+    FoxyMetadataMessages.conditionConditionValue1,
     dependsOn: ['conditionTypeOrReference'],
     branches: ConditionFieldSemantics.value1,
   )
@@ -78,7 +78,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFullField('ConditionValue2', key: true)
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataConditionConditionValue2,
+    FoxyMetadataMessages.conditionConditionValue2,
     dependsOn: ['conditionTypeOrReference', 'conditionValue1'],
     branches: ConditionFieldSemantics.value2,
   )
@@ -87,38 +87,37 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
   @FoxyFullField('ConditionValue3', key: true)
   @FoxyFieldMeaning.conditional(
-    FoxyConstMessages.metadataConditionConditionValue3,
+    FoxyMetadataMessages.conditionConditionValue3,
     dependsOn: ['conditionTypeOrReference'],
     branches: ConditionFieldSemantics.value3,
   )
   final int conditionValue3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataConditionNegativeCondition,
+    FoxyMetadataMessages.conditionNegativeCondition,
     values: ConditionValueConfig.conditionBooleanOptions,
-    description:
-        FoxyConstMessages.metadataConditionNegativeConditionDescription,
+    description: FoxyMetadataMessages.conditionNegativeConditionDescription,
   )
   @FoxyFullField('NegativeCondition')
   final int negativeCondition;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataConditionErrorType,
+    FoxyMetadataMessages.conditionErrorType,
     values: ConditionErrorTypes.conditionErrorTypeOptions,
   )
   @FoxyFullField('ErrorType')
   final int errorType;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataConditionErrorTextId,
+    FoxyMetadataMessages.conditionErrorTextId,
     values: ConditionErrorTypes.conditionCustomErrorOptions,
   )
   @FoxyFullField('ErrorTextId')
   final int errorTextId;
 
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataCreatureTemplateScriptName,
-    description: FoxyConstMessages.metadataConditionScriptNameDescription,
+    FoxyMetadataMessages.creatureTemplateScriptName,
+    description: FoxyMetadataMessages.conditionScriptNameDescription,
   )
   @FoxyFullField('ScriptName')
   final String scriptName;

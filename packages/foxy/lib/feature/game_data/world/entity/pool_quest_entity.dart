@@ -10,7 +10,7 @@ part 'pool_quest_entity.g.dart';
 class PoolQuestEntity with _PoolQuestEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureQuestEnderQuest,
+    FoxyMetadataMessages.creatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )
@@ -19,7 +19,7 @@ class PoolQuestEntity with _PoolQuestEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuPoolTemplateTitle,
+    FoxyMetadataMessages.menuPoolTemplateTitle,
     table: 'pool_template',
     column: 'entry',
   )

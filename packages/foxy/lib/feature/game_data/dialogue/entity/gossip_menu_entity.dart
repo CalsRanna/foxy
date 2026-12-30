@@ -18,7 +18,7 @@ class GossipMenuEntity with _GossipMenuEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuNpcTextTitle,
+    FoxyMetadataMessages.menuNpcTextTitle,
     table: 'npc_text',
     column: 'ID',
   )

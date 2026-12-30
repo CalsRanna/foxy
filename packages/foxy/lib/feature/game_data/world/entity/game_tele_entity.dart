@@ -29,7 +29,7 @@ class GameTeleEntity with _GameTeleEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureMapId,
+    FoxyMetadataMessages.creatureMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )

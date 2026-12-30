@@ -20,8 +20,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.glyphProperty,
   entity: GlyphPropertyEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    spellName: FoxyConstMessages.filtersGlyphPropertySpellid,
+    id: FoxyFilterMessages.broadcastTextId,
+    spellName: FoxyFilterMessages.glyphPropertySpellid,
   ),
 );
 

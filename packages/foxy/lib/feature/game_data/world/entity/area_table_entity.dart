@@ -15,7 +15,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableContinentId,
+    FoxyMetadataMessages.areaTableContinentId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -23,7 +23,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int continentId;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableParentAreaId,
+    FoxyMetadataMessages.areaTableParentAreaId,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -34,14 +34,14 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int areaBit;
 
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataAreaTableFlags,
+    FoxyMetadataMessages.areaTableFlags,
     flags: AreaTableConstants.areaFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableSoundProviderPref,
+    FoxyMetadataMessages.areaTableSoundProviderPref,
     table: 'foxy.dbc_sound_provider_preferences',
     column: 'ID',
   )
@@ -49,7 +49,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPref;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableSoundProviderPrefUnderwater,
+    FoxyMetadataMessages.areaTableSoundProviderPrefUnderwater,
     table: 'foxy.dbc_sound_provider_preferences',
     column: 'ID',
   )
@@ -57,7 +57,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int soundProviderPrefUnderwater;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataReferencePickerAmbientSound,
+    FoxyMetadataMessages.referencePickerAmbientSound,
     table: 'foxy.dbc_sound_ambience',
     column: 'ID',
   )
@@ -66,7 +66,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataReferencePickerRegionalMusic,
+    FoxyMetadataMessages.referencePickerRegionalMusic,
     table: 'foxy.dbc_zone_music',
     column: 'ID',
   )
@@ -74,7 +74,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int zoneMusic;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableIntroSound,
+    FoxyMetadataMessages.areaTableIntroSound,
     table: 'foxy.dbc_zone_intro_music_table',
     column: 'ID',
   )
@@ -138,14 +138,14 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int areaNameLangFlags;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataAreaTableFactionGroupMask,
+    FoxyMetadataMessages.areaTableFactionGroupMask,
     values: AreaTableConstants.areaTeamOptions,
   )
   @FoxyFullField('FactionGroupMask')
   final int factionGroupMask;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableLiquidTypeId0,
+    FoxyMetadataMessages.areaTableLiquidTypeId0,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -153,7 +153,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId0;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableLiquidTypeId1,
+    FoxyMetadataMessages.areaTableLiquidTypeId1,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -161,7 +161,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableLiquidTypeId2,
+    FoxyMetadataMessages.areaTableLiquidTypeId2,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -169,7 +169,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int liquidTypeId2;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTableLiquidTypeId3,
+    FoxyMetadataMessages.areaTableLiquidTypeId3,
     table: 'foxy.dbc_liquid_type',
     column: 'ID',
   )
@@ -184,7 +184,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final double ambientMultiplier;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataReferencePickerLight,
+    FoxyMetadataMessages.referencePickerLight,
     table: 'foxy.dbc_light',
     column: 'ID',
   )

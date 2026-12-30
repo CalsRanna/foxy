@@ -5,30 +5,30 @@ import 'package:foxy_i18n/message.dart';
 abstract final class TrainerConstants {
   /// `trainer.Type` enum values (`enum TrainerType` in AzerothCore).
   static const trainerTypeOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameTrainerOptionsTrainerTypeOptionsValue0,
-    1: FoxyConstMessages.gameTrainerOptionsTrainerTypeOptionsValue1,
-    2: FoxyConstMessages.gameTrainerOptionsTrainerTypeOptionsValue2,
-    3: FoxyConstMessages.gameTrainerOptionsTrainerTypeOptionsValue3,
+    0: FoxyGameTrainerMessages.optionsTrainerTypeOptionsValue0,
+    1: FoxyGameTrainerMessages.optionsTrainerTypeOptionsValue1,
+    2: FoxyGameTrainerMessages.optionsTrainerTypeOptionsValue2,
+    3: FoxyGameTrainerMessages.optionsTrainerTypeOptionsValue3,
   };
 
   /// Options for `trainer.Requirement` when `Type` requires a player class.
   static const trainerClassRequirementOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameTrainerOptionsConditionErrorTypeOptionsValue0,
+    0: FoxyGameTrainerMessages.optionsConditionErrorTypeOptionsValue0,
     ...PlayerCreateInfoConstants.playerClassOptions,
   };
 
   /// Options for `trainer.Requirement` when `Type` requires a player race.
   static const trainerRaceRequirementOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages.gameTrainerOptionsConditionErrorTypeOptionsValue0,
+    0: FoxyGameTrainerMessages.optionsConditionErrorTypeOptionsValue0,
     ...PlayerCreateInfoConstants.playerRaceOptions,
   };
 
   /// Human-readable label for `trainer.Requirement` given `trainer.Type`.
   static FoxyMessage requirementLabel(int type) => switch (type) {
-    0 || 3 => FoxyConstMessages.gameTrainerFieldsProfessionalRequirements,
-    1 => FoxyConstMessages.gameTrainerFieldsEthnicRequirements,
-    2 => FoxyConstMessages.gameTrainerFieldsPremeditation,
-    _ => FoxyConstMessages.gameTrainerFieldsLearningRequirements,
+    0 || 3 => FoxyGameTrainerMessages.fieldsProfessionalRequirements,
+    1 => FoxyGameTrainerMessages.fieldsEthnicRequirements,
+    2 => FoxyGameTrainerMessages.fieldsPremeditation,
+    _ => FoxyGameTrainerMessages.fieldsLearningRequirements,
   };
 
   /// Formats `trainer.Requirement` when it maps to a known enum value.

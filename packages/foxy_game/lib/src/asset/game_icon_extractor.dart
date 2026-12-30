@@ -128,9 +128,7 @@ class GameIconExtractor {
       }
     }
 
-    onProgress?.call(
-      const GameIconExtractStatus(FoxyConstMessages.assetsExtracting),
-    );
+    onProgress?.call(const GameIconExtractStatus(FoxyAssetMessages.extracting));
     Directory(outputDir).createSync(recursive: true);
     final byArchive = <String, List<MapEntry<String, String>>>{};
     for (final entry in index.entries) {
@@ -402,7 +400,7 @@ class GameIconExtractor {
     if (errors.length < _maxRecordedErrors) {
       errors.add(message);
     } else if (errors.length == _maxRecordedErrors) {
-      errors.add(FoxyConstMessages.assetsOmitted);
+      errors.add(FoxyAssetMessages.omitted);
     }
   }
 }

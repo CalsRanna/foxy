@@ -14,7 +14,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuSkillLineTitle,
+    FoxyMetadataMessages.menuSkillLineTitle,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -23,7 +23,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSkillLineAbilityRaceMask,
+    FoxyMetadataMessages.skillLineAbilityRaceMask,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('RaceMask')
@@ -31,7 +31,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyConstMessages.metadataSkillLineAbilityClassMask,
+    FoxyMetadataMessages.skillLineAbilityClassMask,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ClassMask')
@@ -47,7 +47,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSkillRaceClassInfoSkillTierId,
+    FoxyMetadataMessages.skillRaceClassInfoSkillTierId,
     table: 'foxy.dbc_skill_tiers',
     column: 'ID',
   )
@@ -56,7 +56,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataSkillRaceClassInfoSkillCostIndex,
+    FoxyMetadataMessages.skillRaceClassInfoSkillCostIndex,
     table: 'foxy.dbc_skill_costs_data',
     column: 'ID',
   )

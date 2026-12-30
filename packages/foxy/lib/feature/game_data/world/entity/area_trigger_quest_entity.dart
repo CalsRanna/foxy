@@ -8,7 +8,7 @@ part 'area_trigger_quest_entity.g.dart';
 class AreaTriggerQuestEntity with _AreaTriggerQuestEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTriggerQuestId,
+    FoxyMetadataMessages.areaTriggerQuestId,
     table: 'areatrigger',
     column: 'entry',
   )
@@ -16,7 +16,7 @@ class AreaTriggerQuestEntity with _AreaTriggerQuestEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataAreaTriggerQuestQuest,
+    FoxyMetadataMessages.areaTriggerQuestQuest,
     table: 'quest_template',
     column: 'ID',
   )

@@ -4,87 +4,87 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 enum SettingEntry {
   combinedExport(
     SettingSection.data,
-    FoxyConstMessages.metadataSettingEntryCombinedExport,
-    FoxyConstMessages.metadataSettingEntryCombinedExportAction,
+    FoxyMetadataMessages.settingEntryCombinedExport,
+    FoxyMetadataMessages.settingEntryCombinedExportAction,
   ),
   dbcImport(
     SettingSection.data,
-    FoxyConstMessages.metadataSettingEntryDbcImport,
-    FoxyConstMessages.metadataSettingEntryDbcImportAction,
+    FoxyMetadataMessages.settingEntryDbcImport,
+    FoxyMetadataMessages.settingEntryDbcImportAction,
   ),
   dbcExport(
     SettingSection.data,
-    FoxyConstMessages.metadataSettingEntryDbcExport,
-    FoxyConstMessages.metadataSettingEntryDbcExportAction,
+    FoxyMetadataMessages.settingEntryDbcExport,
+    FoxyMetadataMessages.settingEntryDbcExportAction,
   ),
   mpqExport(
     SettingSection.data,
-    FoxyConstMessages.metadataSettingEntryMpqExport,
-    FoxyConstMessages.metadataSettingEntryMpqExportAction,
+    FoxyMetadataMessages.settingEntryMpqExport,
+    FoxyMetadataMessages.settingEntryMpqExportAction,
   ),
   iconExtract(
     SettingSection.data,
-    FoxyConstMessages.metadataSettingEntryIconExtract,
-    FoxyConstMessages.metadataSettingEntryIconExtractAction,
+    FoxyMetadataMessages.settingEntryIconExtract,
+    FoxyMetadataMessages.settingEntryIconExtractAction,
   ),
   dbcReminder(
     SettingSection.data,
-    FoxyConstMessages.metadataSettingEntryDbcReminder,
+    FoxyMetadataMessages.settingEntryDbcReminder,
   ),
   databaseConnection(
     SettingSection.environment,
-    FoxyConstMessages.metadataSettingEntryDatabaseConnection,
-    FoxyConstMessages.metadataSettingEntryDatabaseConnectionAction,
+    FoxyMetadataMessages.settingEntryDatabaseConnection,
+    FoxyMetadataMessages.settingEntryDatabaseConnectionAction,
   ),
   themeMode(
     SettingSection.appearance,
-    FoxyConstMessages.metadataSettingEntryThemeMode,
+    FoxyMetadataMessages.settingEntryThemeMode,
   ),
   themePreset(
     SettingSection.appearance,
-    FoxyConstMessages.metadataSettingEntryThemePreset,
+    FoxyMetadataMessages.settingEntryThemePreset,
   ),
   fontFamily(
     SettingSection.appearance,
-    FoxyConstMessages.metadataSettingEntryFontFamily,
+    FoxyMetadataMessages.settingEntryFontFamily,
   ),
-  interfaceLanguage(SettingSection.appearance, FoxyConstMessages.languageTitle),
+  interfaceLanguage(SettingSection.appearance, FoxyLanguageMessages.title),
   localeTables(
     SettingSection.preferences,
-    FoxyConstMessages.metadataSettingEntryLocaleTables,
+    FoxyMetadataMessages.settingEntryLocaleTables,
   ),
   aiModel(
     SettingSection.preferences,
-    FoxyConstMessages.metadataSettingEntryAiModel,
-    FoxyConstMessages.metadataSettingEntryAiModelAction,
+    FoxyMetadataMessages.settingEntryAiModel,
+    FoxyMetadataMessages.settingEntryAiModelAction,
   ),
   appUpdates(
     SettingSection.about,
     FoxyMessage.literal('Foxy'),
-    FoxyConstMessages.metadataSettingEntryAppUpdates,
+    FoxyMetadataMessages.settingEntryAppUpdates,
   ),
   updateChannel(
     SettingSection.about,
-    FoxyConstMessages.metadataSettingEntryUpdateChannel,
+    FoxyMetadataMessages.settingEntryUpdateChannel,
   ),
   autoUpdateCheck(
     SettingSection.about,
-    FoxyConstMessages.metadataSettingEntryAutoUpdateCheck,
+    FoxyMetadataMessages.settingEntryAutoUpdateCheck,
   ),
   feedback(
     SettingSection.about,
-    FoxyConstMessages.metadataSettingEntryFeedback,
-    FoxyConstMessages.metadataSettingEntryFeedbackAction,
+    FoxyMetadataMessages.settingEntryFeedback,
+    FoxyMetadataMessages.settingEntryFeedbackAction,
   ),
   changelog(
     SettingSection.about,
-    FoxyConstMessages.metadataSettingEntryChangelog,
-    FoxyConstMessages.metadataSettingEntryChangelogAction,
+    FoxyMetadataMessages.settingEntryChangelog,
+    FoxyMetadataMessages.settingEntryChangelogAction,
   ),
   projectPage(
     SettingSection.about,
-    FoxyConstMessages.metadataSettingEntryProjectPage,
-    FoxyConstMessages.metadataSettingEntryProjectPageAction,
+    FoxyMetadataMessages.settingEntryProjectPage,
+    FoxyMetadataMessages.settingEntryProjectPageAction,
   );
 
   final SettingSection section;

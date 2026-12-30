@@ -8,10 +8,8 @@ abstract final class GlyphPropertyConstants {
   /// 0 = major glyph, 1 = minor glyph. The glyph frame also renders a socket
   /// as major when TypeFlags + 1 == 1 (GLYPHTYPE_MAJOR), minor when == 2.
   static const glyphPropertySlotTypeOptions = <int, FoxyMessage>{
-    0: FoxyConstMessages
-        .gameGlyphPropertyOptionsGlyphPropertySlotTypeOptionsValue0,
-    1: FoxyConstMessages
-        .gameGlyphPropertyOptionsGlyphPropertySlotTypeOptionsValue1,
+    0: FoxyGameGlyphPropertyMessages.optionsGlyphPropertySlotTypeOptionsValue0,
+    1: FoxyGameGlyphPropertyMessages.optionsGlyphPropertySlotTypeOptionsValue1,
   };
 
   static const applyGlyphSpellEffect = 74;

@@ -19,8 +19,8 @@ const _module = FoxyListModule(
   menu: RouterMenu.itemRandomProperties,
   entity: ItemRandomPropertiesEntity,
   filters: (
-    id: FoxyConstMessages.filtersBroadcastTextId,
-    name: FoxyConstMessages.filtersItemRandomPropertiesNameLangZhCNName,
+    id: FoxyFilterMessages.broadcastTextId,
+    name: FoxyFilterMessages.itemRandomPropertiesNameLangZhCNName,
   ),
 );
 

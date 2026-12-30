@@ -13,7 +13,7 @@ class LightEntity with _LightEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureMapId,
+    FoxyMetadataMessages.creatureMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )

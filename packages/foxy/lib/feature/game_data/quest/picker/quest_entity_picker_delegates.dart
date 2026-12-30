@@ -17,24 +17,22 @@ class QuestEntityPickerDelegates {
       instance._questTemplate;
 
   late final _questInfo = FoxyEntityPickerDelegate<BriefQuestInfoEntity>(
-    title: FoxyConstMessages.metadataMenuQuestInfoTitle,
-    errorLabel: FoxyConstMessages.metadataQuestPickerQuestTypeSearchFailed,
+    title: FoxyMetadataMessages.menuQuestInfoTitle,
+    errorLabel: FoxyMetadataMessages.questPickerQuestTypeSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyConstMessages.metadataQuestPickerTaskTypeId,
+        FoxyMetadataMessages.questPickerTaskTypeId,
       ),
-      FoxyEntityPickerFilter(
-        FoxyConstMessages.metadataQuestPickerQuestTypeName,
-      ),
+      FoxyEntityPickerFilter(FoxyMetadataMessages.questPickerQuestTypeName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyConstMessages.metadataCreaturePickerId,
+        header: FoxyMetadataMessages.creaturePickerId,
         width: 120,
         text: (BriefQuestInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyConstMessages.metadataCreaturePickerName,
+        header: FoxyMetadataMessages.creaturePickerName,
         text: (BriefQuestInfoEntity t) => t.infoNameLangZhCN,
       ),
     ],
@@ -51,22 +49,20 @@ class QuestEntityPickerDelegates {
 
   late final _questTemplate =
       FoxyEntityPickerDelegate<BriefQuestTemplateEntity>(
-        title: FoxyConstMessages.metadataCreatureQuestEnderQuest,
-        errorLabel: FoxyConstMessages.metadataQuestPickerQuestSearchFailed,
+        title: FoxyMetadataMessages.creatureQuestEnderQuest,
+        errorLabel: FoxyMetadataMessages.questPickerQuestSearchFailed,
         filters: const [
-          FoxyEntityPickerFilter.integer(
-            FoxyConstMessages.metadataCreaturePickerId,
-          ),
-          FoxyEntityPickerFilter(FoxyConstMessages.metadataCreaturePickerName),
+          FoxyEntityPickerFilter.integer(FoxyMetadataMessages.creaturePickerId),
+          FoxyEntityPickerFilter(FoxyMetadataMessages.creaturePickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataCreaturePickerId,
+            header: FoxyMetadataMessages.creaturePickerId,
             width: 120,
             text: (BriefQuestTemplateEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyConstMessages.metadataCreaturePickerName,
+            header: FoxyMetadataMessages.creaturePickerName,
             text: (BriefQuestTemplateEntity t) => t.displayTitle,
           ),
         ],

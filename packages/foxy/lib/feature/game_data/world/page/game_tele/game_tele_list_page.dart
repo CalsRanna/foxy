@@ -19,9 +19,9 @@ const _module = FoxyListModule(
   menu: RouterMenu.gameTele,
   entity: GameTeleEntity,
   filters: (
-    id: FoxyConstMessages.filtersDungeonAccessTemplateId,
-    name: FoxyConstMessages.filtersCreatureTemplateName,
-    map: FoxyConstMessages.filtersGameTeleMapMapnameLangZhCN,
+    id: FoxyFilterMessages.dungeonAccessTemplateId,
+    name: FoxyFilterMessages.creatureTemplateName,
+    map: FoxyFilterMessages.gameTeleMapMapnameLangZhCN,
   ),
 );
 

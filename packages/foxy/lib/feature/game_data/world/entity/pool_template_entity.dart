@@ -13,11 +13,9 @@ class PoolTemplateEntity with _PoolTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataPoolTemplateMaxLimit,
-    specialValues: {
-      0: FoxyConstMessages.metadataPoolTemplateMaxLimitSpecialValues,
-    },
-    description: FoxyConstMessages.metadataPoolTemplateMaxLimitDescription,
+    FoxyMetadataMessages.poolTemplateMaxLimit,
+    specialValues: {0: FoxyMetadataMessages.poolTemplateMaxLimitSpecialValues},
+    description: FoxyMetadataMessages.poolTemplateMaxLimitDescription,
   )
   @FoxyFullField('max_limit')
   final int maxLimit;

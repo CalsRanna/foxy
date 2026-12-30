@@ -12,7 +12,7 @@ part 'creature_text_entity.g.dart';
 class CreatureTextEntity with _CreatureTextEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureDefaultTrainerCreatureId,
+    FoxyMetadataMessages.creatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -29,15 +29,15 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyConstMessages.metadataCreatureTextText,
-    description: FoxyConstMessages.metadataCreatureTextTextDescription,
+    FoxyMetadataMessages.creatureTextText,
+    description: FoxyMetadataMessages.creatureTextTextDescription,
   )
   @FoxyFullField('Text')
   final String text;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureTextType,
+    FoxyMetadataMessages.creatureTextType,
     values: CreatureTextConstants.chatTypes,
   )
   @FoxyFullField('Type')
@@ -45,7 +45,7 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureTextLanguage,
+    FoxyMetadataMessages.creatureTextLanguage,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('Language')
@@ -53,14 +53,14 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataCreatureTextProbability,
-    description: FoxyConstMessages.metadataCreatureTextProbabilityDescription,
+    FoxyMetadataMessages.creatureTextProbability,
+    description: FoxyMetadataMessages.creatureTextProbabilityDescription,
   )
   @FoxyFullField('Probability')
   final double probability;
 
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataCreatureAddonEmote,
+    FoxyMetadataMessages.creatureAddonEmote,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -68,8 +68,8 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
   final int emote;
 
   @FoxyFieldMeaning.number(
-    FoxyConstMessages.metadataCreatureTextDuration,
-    description: FoxyConstMessages.metadataCreatureTextDurationDescription,
+    FoxyMetadataMessages.creatureTextDuration,
+    description: FoxyMetadataMessages.creatureTextDurationDescription,
   )
   @FoxyFullField('Duration')
   final int duration;
@@ -79,7 +79,7 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyConstMessages.metadataMenuBroadcastTextTitle,
+    FoxyMetadataMessages.menuBroadcastTextTitle,
     table: 'broadcast_text',
     column: 'ID',
   )
@@ -87,7 +87,7 @@ class CreatureTextEntity with _CreatureTextEntityMixin {
   final int broadcastTextId;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyConstMessages.metadataCreatureTextTextRange,
+    FoxyMetadataMessages.creatureTextTextRange,
     values: CreatureTextConstants.textRanges,
   )
   @FoxyFullField('TextRange')
