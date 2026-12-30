@@ -1750,8 +1750,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 32,
             label: FoxyMessage.of(
-              FoxyMessageId
-                  .gameCreatureFlagsAchievementCriteriaTypeOptionsValue17,
+              FoxyMessageId.gameCreatureFlagsDynamicFlagOptionsValue32,
             ),
           ),
           ColumnFlag(
@@ -3453,7 +3452,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue20,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue4194304,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue22,
@@ -3477,7 +3476,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue28,
           ),
           29: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue262144,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue29,
           ),
           30: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue30,
@@ -3554,7 +3553,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue55,
           ),
           56: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionPetTypeFlagsValue1,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue56,
           ),
           57: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue57,
@@ -3674,7 +3673,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue95,
           ),
           96: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue131072,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue96,
           ),
           97: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue97,
@@ -3898,7 +3897,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 8,
             label: FoxyMessage.of(
-              FoxyMessageId.gameCreatureFlagsUnitFlagOptionsValue2097152,
+              FoxyMessageId.gameCreatureFlagsMechanicImmuneMaskOptionsValue8,
             ),
           ),
           ColumnFlag(
@@ -3910,7 +3909,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 32,
             label: FoxyMessage.of(
-              FoxyMessageId.gameCreatureFlagsUnitFlagOptionsValue8388608,
+              FoxyMessageId.gameCreatureFlagsMechanicImmuneMaskOptionsValue32,
             ),
           ),
           ColumnFlag(
@@ -3922,7 +3921,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 128,
             label: FoxyMessage.of(
-              FoxyMessageId.gameCreatureFlagsConditionUnitStateFlagsValue1024,
+              FoxyMessageId.gameCreatureFlagsMechanicImmuneMaskOptionsValue128,
             ),
           ),
           ColumnFlag(
@@ -3934,7 +3933,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 512,
             label: FoxyMessage.of(
-              FoxyMessageId.gameCreatureFlagsUnitFlagOptionsValue8192,
+              FoxyMessageId.gameCreatureFlagsMechanicImmuneMaskOptionsValue512,
             ),
           ),
           ColumnFlag(
@@ -3950,7 +3949,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 4096,
             label: FoxyMessage.of(
-              FoxyMessageId.gameCreatureFlagsConditionUnitStateFlagsValue8,
+              FoxyMessageId.gameCreatureFlagsMechanicImmuneMaskOptionsValue4096,
             ),
           ),
           ColumnFlag(
@@ -4011,7 +4010,8 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 2097152,
             label: FoxyMessage.of(
-              FoxyMessageId.gameCreatureFlagsUnitFlagOptionsValue134217728,
+              FoxyMessageId
+                  .gameCreatureFlagsMechanicImmuneMaskOptionsValue2097152,
             ),
           ),
           ColumnFlag(
@@ -4873,8 +4873,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 32,
             label: FoxyMessage.of(
-              FoxyMessageId
-                  .gameCreatureFlagsAchievementCriteriaTypeOptionsValue17,
+              FoxyMessageId.gameCreatureFlagsDynamicFlagOptionsValue32,
             ),
           ),
           ColumnFlag(
@@ -6393,9 +6392,7 @@ abstract final class GameDataFieldSemantics {
           0: FoxyMessage.of(
             FoxyMessageId.gameDisableOptionsConditionSourceTypeOptionsValue17,
           ),
-          1: FoxyMessage.of(
-            FoxyMessageId.gameDisableOptionsNpcFlagOptionsValue2,
-          ),
+          1: FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue1),
           2: FoxyMessage.of(
             FoxyMessageId.gameDisableOptionsConditionTypeOptionsValue22,
           ),
@@ -6606,7 +6603,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameDungeonAccessOptionsConditionTypeOptionsValue17,
           ),
           1: FoxyMessage.of(
-            FoxyMessageId.gameDungeonAccessOptionsNpcFlagOptionsValue2,
+            FoxyMessageId.gameDungeonAccessOptionsRequirementTypesValue1,
           ),
           2: FoxyMessage.of(
             FoxyMessageId.gameDungeonAccessOptionsConditionTypeOptionsValue2,
@@ -9070,7 +9067,9 @@ abstract final class GameDataFieldSemantics {
           9: FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue9),
           10: FoxyMessage.of(FoxyMessageId.gameItemEnumsCurrency),
           11: FoxyMessage.of(FoxyMessageId.gameItemEnumsQuiver),
-          12: FoxyMessage.of(FoxyMessageId.gameItemEnumsNpcFlagOptionsValue2),
+          12: FoxyMessage.of(
+            FoxyMessageId.gameItemEnumsItemClassOptionsValue12,
+          ),
           13: FoxyMessage.of(FoxyMessageId.gameItemEnumsKey),
           14: FoxyMessage.of(FoxyMessageId.gameItemEnumsPermanent),
           15: FoxyMessage.of(FoxyMessageId.gameItemEnumsMisc),
@@ -14097,7 +14096,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue20,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue4194304,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue22,
@@ -14121,7 +14120,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue28,
           ),
           29: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue262144,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue29,
           ),
           30: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue30,
@@ -14198,7 +14197,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue55,
           ),
           56: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionPetTypeFlagsValue1,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue56,
           ),
           57: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue57,
@@ -14318,7 +14317,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue95,
           ),
           96: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue131072,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue96,
           ),
           97: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue97,
@@ -14589,7 +14588,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue20,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue4194304,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue22,
@@ -14613,7 +14612,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue28,
           ),
           29: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue262144,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue29,
           ),
           30: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue30,
@@ -14690,7 +14689,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue55,
           ),
           56: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionPetTypeFlagsValue1,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue56,
           ),
           57: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue57,
@@ -14810,7 +14809,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue95,
           ),
           96: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue131072,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue96,
           ),
           97: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue97,
@@ -15081,7 +15080,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue20,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue4194304,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue22,
@@ -15105,7 +15104,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue28,
           ),
           29: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue262144,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue29,
           ),
           30: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue30,
@@ -15182,7 +15181,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue55,
           ),
           56: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionPetTypeFlagsValue1,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue56,
           ),
           57: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue57,
@@ -15302,7 +15301,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue95,
           ),
           96: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue131072,
+            FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue96,
           ),
           97: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellEffectOptionsValue97,
@@ -18498,32 +18497,32 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4,
           ),
           3: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue2097152,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue3,
           ),
           4: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue16,
           ),
           5: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8388608,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue5,
           ),
           6: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue64,
           ),
           7: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue1024,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue7,
           ),
           8: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue256,
           ),
           9: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8192,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue9,
           ),
           10: FoxyMessage.of(FoxyMessageId.gameSpellEnumsSleep),
           11: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue2048,
           ),
           12: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue8,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue12,
           ),
           13: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue13,
@@ -18550,7 +18549,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue1048576,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue134217728,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4194304,
@@ -18615,32 +18614,32 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4,
           ),
           3: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue2097152,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue3,
           ),
           4: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue16,
           ),
           5: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8388608,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue5,
           ),
           6: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue64,
           ),
           7: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue1024,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue7,
           ),
           8: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue256,
           ),
           9: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8192,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue9,
           ),
           10: FoxyMessage.of(FoxyMessageId.gameSpellEnumsSleep),
           11: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue2048,
           ),
           12: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue8,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue12,
           ),
           13: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue13,
@@ -18667,7 +18666,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue1048576,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue134217728,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4194304,
@@ -18732,32 +18731,32 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4,
           ),
           3: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue2097152,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue3,
           ),
           4: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue16,
           ),
           5: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8388608,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue5,
           ),
           6: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue64,
           ),
           7: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue1024,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue7,
           ),
           8: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue256,
           ),
           9: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8192,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue9,
           ),
           10: FoxyMessage.of(FoxyMessageId.gameSpellEnumsSleep),
           11: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue2048,
           ),
           12: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue8,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue12,
           ),
           13: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue13,
@@ -18784,7 +18783,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue1048576,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue134217728,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4194304,
@@ -23054,32 +23053,32 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4,
           ),
           3: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue2097152,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue3,
           ),
           4: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue16,
           ),
           5: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8388608,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue5,
           ),
           6: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue64,
           ),
           7: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue1024,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue7,
           ),
           8: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue256,
           ),
           9: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue8192,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue9,
           ),
           10: FoxyMessage.of(FoxyMessageId.gameSpellEnumsSleep),
           11: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue2048,
           ),
           12: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsConditionUnitStateFlagsValue8,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue12,
           ),
           13: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue13,
@@ -23106,7 +23105,7 @@ abstract final class GameDataFieldSemantics {
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue1048576,
           ),
           21: FoxyMessage.of(
-            FoxyMessageId.gameSpellEnumsUnitFlagOptionsValue134217728,
+            FoxyMessageId.gameSpellEnumsSpellMechanicOptionsValue21,
           ),
           22: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsMechanicImmuneMaskOptionsValue4194304,
@@ -28457,7 +28456,9 @@ abstract final class GameDataFieldSemantics {
           9: FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue9),
           10: FoxyMessage.of(FoxyMessageId.gameItemEnumsCurrency),
           11: FoxyMessage.of(FoxyMessageId.gameItemEnumsQuiver),
-          12: FoxyMessage.of(FoxyMessageId.gameItemEnumsNpcFlagOptionsValue2),
+          12: FoxyMessage.of(
+            FoxyMessageId.gameItemEnumsItemClassOptionsValue12,
+          ),
           13: FoxyMessage.of(FoxyMessageId.gameItemEnumsKey),
           14: FoxyMessage.of(FoxyMessageId.gameItemEnumsPermanent),
           15: FoxyMessage.of(FoxyMessageId.gameItemEnumsMisc),
@@ -35297,7 +35298,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 512,
             label: FoxyMessage.of(
-              FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue131072,
+              FoxyMessageId.gameSpellFlagsSpellCustomAttributeOptionsValue512,
             ),
           ),
           ColumnFlag(
@@ -35552,7 +35553,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 128,
             label: FoxyMessage.of(
-              FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue4194304,
+              FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue128,
             ),
           ),
           ColumnFlag(
@@ -35956,7 +35957,7 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(
             value: 128,
             label: FoxyMessage.of(
-              FoxyMessageId.gameSpellFlagsConditionUnitStateFlagsValue4194304,
+              FoxyMessageId.gameSpellFlagsSpellProcHitMaskOptionsValue128,
             ),
           ),
           ColumnFlag(
