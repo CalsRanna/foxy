@@ -13,6 +13,6 @@ Foxy 的纯 Dart 国际化包，零运行时第三方依赖，不依赖 Flutter�
 - 构建期编译器与校验器（`tool/src/` 下的 `LanguageSource`、`LanguageSchema`、`LanguageCompiler`、`FoxyCatalogRules`），集中检查参数占位符、复数分支、静态命名空间、中文筛选标签格式
 - 生成器 `tool/generate_i18n.dart`，生成本包类型、分组编译期消息常量与预编译目录（`foxy_message_ids.g.dart`、`const/foxy_*_messages.dart` + `foxy_const_messages.dart`、`foxy_message_accessors.g.dart`、`foxy_translations_zh.g.dart`、`foxy_translations_en.g.dart`）
 
-在本包目录运行 `dart run tool/generate_i18n.dart` 重新生成产物，`--check` 只校验是否同步；根目录的 `./check.sh` 会执行该校验。
+在本包目录运行 `dart run tool/generate_i18n.dart` 重新生成产物，`--check` 只校验是否同步；运行 `dart run tool/check_unused_i18n.dart` 扫描工作区 `lib/` 中的未引用死词条；根目录的 `./check.sh` 会自动执行这两项校验。
 
 详见 [国际化说明](../../doc/i18n.md)。

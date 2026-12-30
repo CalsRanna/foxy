@@ -29,7 +29,6 @@ submitButton: "Submit on GitHub"
 systemLabel: "System"
 titleRequired: "Enter a title first"
 unknownSystem: "Unknown system"
-unknownVersion: "Unknown version"
 fields:
   descriptionLabel: "Details"
   environmentSection: "Environment"

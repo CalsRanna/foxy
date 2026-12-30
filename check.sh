@@ -4,6 +4,7 @@ set -e
 cd "$(dirname "$0")"
 
 (cd packages/foxy_i18n && dart run tool/generate_i18n.dart --check)
+(cd packages/foxy_i18n && dart run tool/check_unused_i18n.dart)
 dart run sort_members --check
 dart format --output=none --set-exit-if-changed packages
 analyze_status=0

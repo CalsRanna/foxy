@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
 
@@ -216,8 +217,9 @@ void main() {
 
     expect(result.success, isFalse);
     final error = result.errors.single;
-    expect(error.stage, DbcSyncStage.validating, reason: error.message);
-    expect(error.message, contains('duplicate IDs'));
+    final message = error.messageFor(FoxyTexts.english);
+    expect(error.stage, DbcSyncStage.validating, reason: message);
+    expect(message, contains('duplicate IDs'));
     await expectRejectedImport(leftRows: 1);
   });
 

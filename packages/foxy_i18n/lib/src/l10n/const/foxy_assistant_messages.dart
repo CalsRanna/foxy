@@ -11,7 +11,6 @@ abstract final class FoxyAssistantMessages {
   static const agentComposerConfigureModelProvider = FoxyMessage.of(FoxyMessageId.assistantAgentComposerConfigureModelProvider);
   static const agentComposerCurrentRecord = FoxyMessage.of(FoxyMessageId.assistantAgentComposerCurrentRecord);
   static const agentComposerGeneratingCanContinueAsking = FoxyMessage.of(FoxyMessageId.assistantAgentComposerGeneratingCanContinueAsking);
-  static const agentComposerLoadingModelConfiguration = FoxyMessage.of(FoxyMessageId.assistantAgentComposerLoadingModelConfiguration);
   static const agentComposerLoadingModelConfigurationEllipsis = FoxyMessage.of(FoxyMessageId.assistantAgentComposerLoadingModelConfigurationEllipsis);
   static const agentComposerQuestionExamples = FoxyMessage.of(FoxyMessageId.assistantAgentComposerQuestionExamples);
   static const agentComposerSendEnter = FoxyMessage.of(FoxyMessageId.assistantAgentComposerSendEnter);

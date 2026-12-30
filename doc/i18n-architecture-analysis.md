@@ -140,11 +140,11 @@ flowchart TB
 - **痛点**：`foxy_i18n` 位于依赖最底层却集中承载所有 95 组业务 YAML，[FoxyCatalogRules](../packages/foxy_i18n/tool/src/foxy_catalog_rules.dart) 反向耦合上层业务命名规范；全局单一 `FoxyMessageId` 枚举导致修改任意业务模块文案即触发几乎全 Workspace 重编。
 - **改进设计**：将「i18n 引擎与编译器」和「各域词库」解耦，`FoxyMessage` 标识升级为 `(domain, slot)` 或接口化的 `FoxyMessageKey`，使 `foxy_game`、`foxy_core`、`foxy` 各自维护本包 YAML 与编译产物，由应用层统一组合注册。
 
-### 4.3 补齐死词条（Dead Key）扫描与重复文案治理
-- **痛点**：8,432 条纯文本中有近 2,000 条重复，容易出现同一术语在不同模块翻译漂移（如「区域」在不同处翻成 `Zone` / `Area`）；同时缺乏未引用词条检测，长期迭代易积累僵尸词条。
-- **改进设计**：
-  - 在校验流程中增加死词条扫描（统计全库对 `FoxyMessageId` / `FoxyConstMessages` / `FoxyMessageAccessors` 成员的引用，豁免动态游戏枚举，拦截孤立键）；
-  - 将高频通用字段词（`id`、`name`、`comment`、`map`、`spell`、`quest` 等）沉淀入 `common.yaml`，引导新模块优先单跳复用。
+### 4.3 补齐死词条（Dead Key）扫描与重复文案治理（死词条检查已落地）
+- **现状与已落地改进**：
+  - 已实现基于 Dart Analyzer 的语义级扫描器 [unused_i18n_scanner.dart](../packages/foxy_i18n/tool/src/unused_i18n_scanner.dart) 与 CLI 工具 [check_unused_i18n.dart](../packages/foxy_i18n/tool/check_unused_i18n.dart)，并接入根目录 [check.sh](../check.sh)（同时随 CI 自动运行），清理了首次扫描检出的 2 条历史僵尸词条（`assistant.agentComposer.loadingModelConfiguration`、`feedback.unknownVersion`）。
+- **后续可选深化**：
+  - 8,430 条纯文本中仍存在重复文案，可按需将高频通用字段词（`id`、`name`、`comment`、`map`、`spell`、`quest` 等）逐步沉淀入 `common.yaml`，引导新模块优先单跳复用。
 
 ### 4.4 渲染引擎抽象为可插拔语言包 + Locale 级 CLDR 复数策略
 - **痛点**：[FoxyTexts](../packages/foxy_i18n/lib/src/l10n/foxy_texts.dart) 构造私有且仅内置中/英两套常量表；`_selectPlural` 写死 `(count == 1) ? 'one' : 'other'`；缺少轻量的 locale-aware 格式化器（数字千分位、列表连接符）。
@@ -167,7 +167,7 @@ flowchart TB
 1. **近期高性价比（随时可做，风险低、体感收益直接）**
    - **4.1 分层常量命名空间**（已完成）：拆分 `FoxyConstMessages` 为 40 个 `Foxy*Messages` 常量类，改善日常编码与阅读体验。
    - **4.5 收敛 `FoxyUiLabels` / `FoxyUiDefaults`**（已完成）：合并为 `FoxyUiStrings` + `FoxyUiLabels.of(context)`，并在 `FoxyTextScope` 中按 `FoxyTexts` 缓存实例修复误重建缺陷。
-   - **4.3 死词条静态检查**：接入检查脚本，防止 8,700+ 词条持续腐化。
+   - **4.3 死词条静态检查**（已完成）：已实现语义级 `tool/check_unused_i18n.dart` 并接入 `./check.sh`，同时清理了 2 条历史僵尸词条。
 2. **远期按需触发（出现真实业务诉求时再开启）**
    - **4.4 可插拔社区语言包与 CLDR 复数**：待计划支持第三语种或社区翻译包时再实施（当前 `FoxyMessage.key` 已预留兼容锚点）。
    - **4.2 跨包域分片**：待词库规模继续翻倍、增量构建耗时显著上升，或 `foxy_game` 等底层包需要独立发布时再拆分；在此之前单包集中维护心智成本更低。

@@ -27,7 +27,6 @@ submitButton: "在 GitHub 提交"
 systemLabel: "系统"
 titleRequired: "请先填写问题标题"
 unknownSystem: "未知系统"
-unknownVersion: "未知版本"
 fields:
   descriptionLabel: "详细描述"
   environmentSection: "环境信息"

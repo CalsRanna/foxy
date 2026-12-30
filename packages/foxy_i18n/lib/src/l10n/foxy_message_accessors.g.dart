@@ -155,7 +155,6 @@ extension type AssistantAgentComposerTerms<R>._(_Emit<R> _emit) {
   R get configureModelProvider => _emit(FoxyMessageId.assistantAgentComposerConfigureModelProvider);
   R get currentRecord => _emit(FoxyMessageId.assistantAgentComposerCurrentRecord);
   R get generatingCanContinueAsking => _emit(FoxyMessageId.assistantAgentComposerGeneratingCanContinueAsking);
-  R get loadingModelConfiguration => _emit(FoxyMessageId.assistantAgentComposerLoadingModelConfiguration);
   R get loadingModelConfigurationEllipsis => _emit(FoxyMessageId.assistantAgentComposerLoadingModelConfigurationEllipsis);
   R get questionExamples => _emit(FoxyMessageId.assistantAgentComposerQuestionExamples);
   R get sendEnter => _emit(FoxyMessageId.assistantAgentComposerSendEnter);
@@ -317,7 +316,6 @@ extension type FeedbackTerms<R>._(_Emit<R> _emit) {
   R get systemLabel => _emit(FoxyMessageId.feedbackSystemLabel);
   R get titleRequired => _emit(FoxyMessageId.feedbackTitleRequired);
   R get unknownSystem => _emit(FoxyMessageId.feedbackUnknownSystem);
-  R get unknownVersion => _emit(FoxyMessageId.feedbackUnknownVersion);
 }
 
 extension type FeedbackFieldsTerms<R>._(_Emit<R> _emit) {

@@ -36,7 +36,6 @@ agentComposer:
   currentRecord: "当前记录"
   generatingCanContinueAsking: "正在生成回复，完成后可继续提问"
   loadingModelConfigurationEllipsis: "正在加载模型配置…"
-  loadingModelConfiguration: "正在加载模型配置"
   configureModelProvider: "尚未配置模型服务商"
   questionExamples: "向博学者提问，如查询生物、物品、法术、任务或 Foxy 用法"
   sendEnter: "发送（Enter）"

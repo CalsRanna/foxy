@@ -30,5 +30,4 @@ abstract final class FoxyFeedbackMessages {
   static const systemLabel = FoxyMessage.of(FoxyMessageId.feedbackSystemLabel);
   static const titleRequired = FoxyMessage.of(FoxyMessageId.feedbackTitleRequired);
   static const unknownSystem = FoxyMessage.of(FoxyMessageId.feedbackUnknownSystem);
-  static const unknownVersion = FoxyMessage.of(FoxyMessageId.feedbackUnknownVersion);
 }

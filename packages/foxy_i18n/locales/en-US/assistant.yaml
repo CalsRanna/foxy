@@ -36,7 +36,6 @@ agentComposer:
   currentRecord: "Current record"
   generatingCanContinueAsking: "Wait for the response to finish before asking another question."
   loadingModelConfigurationEllipsis: "Loading model configuration"
-  loadingModelConfiguration: "Loading model configuration"
   configureModelProvider: "No model provider configured"
   questionExamples: "Ask about creatures, items, spells, quests or using Foxy"
   sendEnter: "Send (Enter)"
