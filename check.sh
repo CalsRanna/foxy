@@ -62,9 +62,11 @@ run_logged() {
   local label="$1"
   shift
   local log="$tmp_dir/$label.log"
+  local started=$SECONDS
   set +e
   ( set -e; "$@" ) >"$log" 2>&1
   local status=$?
+  echo "$label finished in $((SECONDS - started))s"
   if [ "$status" -ne 0 ]; then
     echo
     echo "=== $label failed ==="
