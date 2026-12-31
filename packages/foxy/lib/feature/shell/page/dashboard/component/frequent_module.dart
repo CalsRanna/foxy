@@ -74,7 +74,22 @@ class FrequentModuleComponent extends StatelessWidget {
       for (var colIndex = 0; colIndex < _totalColumns; colIndex++) {
         final index = rowIndex * _totalColumns + colIndex;
         if (index >= features.length) {
-          rowChildren.add(const Expanded(child: SizedBox(height: _tileHeight)));
+          rowChildren.add(
+            Expanded(
+              child: SizedBox(
+                height: _tileHeight,
+                child: colIndex < _totalColumns - 1
+                    ? DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            right: BorderSide(color: colors.border),
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+            ),
+          );
           continue;
         }
         final feature = features[index];
