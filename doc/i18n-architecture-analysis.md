@@ -142,7 +142,7 @@ flowchart TB
 
 ### 4.3 补齐死词条（Dead Key）扫描与重复文案治理（死词条检查已落地）
 - **现状与已落地改进**：
-  - 已实现基于 Dart Analyzer 的语义级扫描器 [unused_i18n_scanner.dart](../packages/foxy_i18n/tool/src/unused_i18n_scanner.dart) 与 CLI 工具 [check_unused_i18n.dart](../packages/foxy_i18n/tool/check_unused_i18n.dart)，并接入根目录 [check.sh](../check.sh)（同时随 CI 自动运行），清理了首次扫描检出的 2 条历史僵尸词条（`assistant.agentComposer.loadingModelConfiguration`、`feedback.unknownVersion`）。
+  - 已实现 [unused_i18n_scanner.dart](../packages/foxy_i18n/tool/src/unused_i18n_scanner.dart) 与 CLI 工具 [check_unused_i18n.dart](../packages/foxy_i18n/tool/check_unused_i18n.dart) 并接入根目录 [check.sh](../check.sh)（同时随 CI 自动运行），清理了首次扫描检出的 2 条历史僵尸词条（`assistant.agentComposer.loadingModelConfiguration`、`feedback.unknownVersion`）；随后抽离共享 [catalog_symbols.dart](../packages/foxy_i18n/tool/src/catalog_symbols.dart) 消除对生成文件的正则依赖，并升级为「严格 AST 极速扫描 + 按需语义兜底」两阶段引擎，全仓扫描核心耗时由 ~35 秒降至 ~1.3 秒。
 - **后续可选深化**：
   - 8,429 条纯文本中仍存在 1,929 处重复文案，可按需将高频通用字段词（`id`、`name`、`comment`、`map`、`spell`、`quest` 等）逐步沉淀入 `common.yaml`，引导新模块优先单跳复用。
 

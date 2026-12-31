@@ -3,13 +3,14 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'src/catalog_symbols.dart';
 import 'src/foxy_catalog_rules.dart';
 import 'src/language_compiler.dart';
 import 'src/language_schema.dart';
 
 void main(List<String> args) {
-  final zhFiles = _files('zh-CN');
-  final enFiles = _files('en-US');
+  final zhFiles = CatalogSymbols.readLocaleFiles('locales/zh-CN');
+  final enFiles = CatalogSymbols.readLocaleFiles('locales/en-US');
   final generated = generate(zhFiles, enFiles);
   final check = args.contains('--check');
   writeGenerated('lib/src/l10n/foxy_message_ids.g.dart', generated.id, check);
@@ -35,13 +36,6 @@ void main(List<String> args) {
     check,
   );
 }
-
-const _constGroupSingular = {
-  'assets': 'Asset',
-  'filters': 'Filter',
-  'tabs': 'Tab',
-  'uiDefaults': 'UiDefault',
-};
 
 const _dartReservedWords = {
   ..._dartStrictReservedWords,
@@ -180,7 +174,9 @@ GeneratedTexts generate(
   for (final entry in entryList) {
     if (entry.names.isNotEmpty) continue;
     if (!FoxyCatalogRules.emitsConstMessage(entry.path)) continue;
-    final (:className, :namespace, :member) = _constTarget(entry.path);
+    final (:className, :namespace, :member) = CatalogSymbols.constTargetOf(
+      entry.path,
+    );
     if (!RegExp(r'^[a-z][a-zA-Z0-9]*$').hasMatch(member) ||
         _dartReservedWords.contains(member)) {
       throw FormatException(
@@ -209,7 +205,7 @@ GeneratedTexts generate(
     ..writeln('// dart format off')
     ..writeln();
   for (final className in sortedClasses) {
-    final fileName = '${_snakeCase(className)}.dart';
+    final fileName = '${CatalogSymbols.snakeCase(className)}.dart';
     final group = constGroups[className]!;
     final items = [...group.items]
       ..sort((a, b) => a.member.compareTo(b.member));
@@ -252,12 +248,12 @@ GeneratedTexts generate(
         ..writeln('  const FoxyMessageAccessors.forRenderer(this._emit);');
     } else {
       termsOut.writeln(
-        'extension type ${_upper(_symbol(group.key))}Terms<R>._(_Emit<R> _emit) {',
+        'extension type ${CatalogSymbols.accessorTypeOf(group.key)}<R>._(_Emit<R> _emit) {',
       );
     }
     for (final member in group.value) {
       final path = group.key.isEmpty ? member : '${group.key}.$member';
-      final type = '${_upper(_symbol(path))}Terms';
+      final type = CatalogSymbols.accessorTypeOf(path);
       final line =
           entries[path]?.accessor(member, base.parameters[path]!) ??
           '$type<R> get $member => $type._(_emit);';
@@ -343,42 +339,6 @@ void writeGeneratedDirectory(
   }
 }
 
-({String className, String namespace, String member}) _constTarget(
-  String path,
-) {
-  final parts = path.split('.');
-  if (parts.first == 'game') {
-    if (parts.length < 3) {
-      throw FormatException('Expected game.<domain>.<key>: $path');
-    }
-    return (
-      className: 'FoxyGame${_upper(parts[1])}Messages',
-      namespace: 'game.${parts[1]}',
-      member: _symbol(parts.skip(2).join('.')),
-    );
-  }
-  if (parts.length < 2) {
-    throw FormatException('Expected <namespace>.<key>: $path');
-  }
-  final group = _constGroupSingular[parts.first] ?? _upper(parts.first);
-  return (
-    className: 'Foxy${group}Messages',
-    namespace: parts.first,
-    member: _symbol(parts.skip(1).join('.')),
-  );
-}
-
-Map<String, String> _files(String locale) {
-  final root = Directory('locales/$locale');
-  return {
-    for (final file
-        in root.listSync(recursive: true, followLinks: false).whereType<File>())
-      if (file.path.endsWith('.yaml'))
-        p.relative(file.path, from: root.path).split(p.separator).join('/'):
-            file.readAsStringSync(),
-  };
-}
-
 String _literal(Object value) => jsonEncode(value).replaceAll(r'$', r'\$');
 
 StringBuffer _partHeader(String owner) => StringBuffer()
@@ -386,20 +346,6 @@ StringBuffer _partHeader(String owner) => StringBuffer()
   ..writeln('// dart format off')
   ..writeln("part of '$owner';")
   ..writeln();
-
-String _snakeCase(String pascalCase) => pascalCase
-    .replaceAllMapped(
-      RegExp('(?<=[a-z0-9])([A-Z])'),
-      (match) => '_${match[1]!}',
-    )
-    .toLowerCase();
-
-String _symbol(String path) {
-  final parts = path.split('.');
-  return parts.first + parts.skip(1).map(_upper).join();
-}
-
-String _upper(String value) => value[0].toUpperCase() + value.substring(1);
 
 String _writeCatalog({
   required String owner,
@@ -437,7 +383,7 @@ final class GeneratedTexts {
 }
 
 extension _DartTerm on LanguageTerm {
-  String get id => _symbol(path);
+  String get id => CatalogSymbols.symbolOf(path);
 
   String accessor(String name, Map<String, String> parameters) {
     if (parameters.isEmpty) return 'R get $name => _emit(FoxyMessageId.$id);';

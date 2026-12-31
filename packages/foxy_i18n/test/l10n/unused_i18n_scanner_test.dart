@@ -74,14 +74,82 @@ List<Object> useMessages(FoxyTexts t) {
       'modules.demo.fields.unusedField',
     ]);
   });
+
+  test('ignores unrelated same-named members and falls back to semantic resolution for cross-file types', () async {
+    final tempRoot = Directory.systemTemp.createTempSync(
+      'foxy_unused_i18n_semantic_',
+    );
+    addTearDown(() => tempRoot.deleteSync(recursive: true));
+
+    final zhFiles = {
+      'common.yaml':
+          'activeShared: "共享活跃"\n'
+          'unusedDirect: "未直接引用"\n',
+      'modules/demo.yaml':
+          'crossFileUsed: "跨文件使用"\n'
+          'unrelatedCollision: "同名干扰"\n',
+    };
+    final enFiles = {
+      'common.yaml':
+          'activeShared: "Shared active"\n'
+          'unusedDirect: "Unused direct"\n',
+      'modules/demo.yaml':
+          'crossFileUsed: "Cross file used"\n'
+          'unrelatedCollision: "Unrelated collision"\n',
+    };
+
+    _writeSyntheticWorkspace(
+      tempRoot.path,
+      zhFiles,
+      enFiles,
+      '''
+import 'package:consumer/holder.dart';
+
+class _Unrelated {
+  String get unrelatedCollision => '';
+  String get unusedDirect => '';
+}
+
+List<String> run(TextsHolder holder) {
+  final fake = _Unrelated();
+  return [
+    holder.texts.common.activeShared,
+    holder.texts.modules.demo.crossFileUsed,
+    fake.unrelatedCollision,
+    fake.unusedDirect,
+  ];
+}
+''',
+      extraConsumerFiles: {
+        'lib/holder.dart': '''
+import 'package:foxy_i18n/foxy_i18n.dart';
+
+final class TextsHolder {
+  final FoxyTexts texts;
+  const TextsHolder(this.texts);
+}
+''',
+      },
+    );
+
+    final report = await UnusedI18nScanner.scanWorkspace(tempRoot.path);
+    expect(report.scannedFiles, 2);
+    expect(report.totalEntries, 4);
+    expect(report.usedEntries, 2);
+    expect(report.unusedPaths, [
+      'common.unusedDirect',
+      'modules.demo.unrelatedCollision',
+    ]);
+  });
 }
 
 void _writeSyntheticWorkspace(
   String rootPath,
   Map<String, String> zhFiles,
   Map<String, String> enFiles,
-  String consumerCode,
-) {
+  String consumerCode, {
+  Map<String, String> extraConsumerFiles = const {},
+}) {
   final generated = generator.generate(zhFiles, enFiles);
   final i18nRoot = p.join(rootPath, 'packages', 'foxy_i18n');
   final consumerRoot = p.join(rootPath, 'packages', 'consumer');
@@ -127,6 +195,9 @@ void _writeSyntheticWorkspace(
   writeFile(p.join(l10nDir, 'foxy_translations_en.g.dart'), generated.en);
 
   writeFile(p.join(consumerRoot, 'lib', 'consumer.dart'), consumerCode);
+  for (final entry in extraConsumerFiles.entries) {
+    writeFile(p.join(consumerRoot, entry.key), entry.value);
+  }
 
   final packageConfig = {
     'configVersion': 2,
