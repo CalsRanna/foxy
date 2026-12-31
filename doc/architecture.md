@@ -122,7 +122,6 @@ flowchart LR
   F --> I18N
   F --> AN
   C --> G
-  C --> AG
   C -->|message.dart| I18N
   W -->|asset.dart| G
   G -->|message.dart| I18N
@@ -139,7 +138,7 @@ flowchart LR
 | 包 | 工作区直接依赖 | SDK 和第三方依赖 | 边界 |
 | --- | --- | --- | --- |
 | `foxy` | `foxy_core`、`foxy_ui`、`foxy_game`、`foxy_agent`、`foxy_i18n`、`foxy_annotation` | Flutter、桌面插件等，见 [pubspec.yaml](../packages/foxy/pubspec.yaml) | 应用入口，开发时使用 `foxy_generator` 与 `foxy_lint` |
-| `foxy_core` | `foxy_game`、`foxy_agent`、`foxy_i18n`（`message.dart`） | `collection`、`get_it`、`laconic`、`laconic_mysql`、`logger`、`meta`、`path`、`warcrafty`、`yaml`、`yaml_edit` | 不依赖 Flutter、桌面插件或业务表实体，且 `lib/` 仅使用 `message.dart` 轻量入口 |
+| `foxy_core` | `foxy_game`、`foxy_i18n`（`message.dart`） | `collection`、`get_it`、`laconic`、`laconic_mysql`、`logger`、`meta`、`path`、`warcrafty`、`yaml`、`yaml_edit` | 不依赖 Flutter、桌面插件或业务表实体，且 `lib/` 仅使用 `message.dart` 轻量入口 |
 | `foxy_ui` | `foxy_game`（`asset.dart`） | Flutter、`hugeicons_stroke_font`、`path`、`shadcn_ui` | 不依赖 `foxy_i18n`，不引用应用实体、仓储、路由、桌面插件或全局状态 |
 | `foxy_game` | `foxy_i18n`（`message.dart`） | `warcrafty`、`path`、`meta` | `definition.dart` 零第三方运行时依赖，整个包不依赖 Flutter、数据库或应用配置 |
 | `foxy_agent` | `foxy_i18n` | `http` | 不依赖 Flutter、数据库或应用状态 |

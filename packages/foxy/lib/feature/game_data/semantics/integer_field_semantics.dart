@@ -2,9 +2,9 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_i18n/message.dart';
 
-/// Shared converter from `IntegerFieldSpec<R>` UI definitions to agent
-/// [ColumnSemantics], keeping dynamic editors and `describe_field_values`
-/// aligned from a single source of truth.
+/// Shared converter from `IntegerFieldSpec<R>` UI definitions to
+/// [ColumnSemantics], keeping dynamic editors, reference graph, activity log
+/// and `describe_field_values` aligned from a single source of truth.
 abstract final class IntegerFieldSemantics {
   static ColumnSemantics fromSpec<R>(
     IntegerFieldSpec<R> spec, {

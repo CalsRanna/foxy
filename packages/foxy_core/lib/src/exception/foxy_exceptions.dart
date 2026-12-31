@@ -11,7 +11,6 @@ library;
 import 'dart:async';
 import 'dart:io';
 
-import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:foxy_i18n/message.dart';
 import 'package:laconic/laconic.dart';
@@ -79,9 +78,11 @@ sealed class FoxyException implements Exception {
 /// error display.
 ///
 /// Adding a [FoxyException] subclass requires a matching mapping entry;
-/// unknown/driver exceptions display `$error` verbatim (matching legacy
-/// behavior). Diagnostic info destined only for logs should use
-/// `error.toString()` (English) directly, not this function.
+/// exceptions owned by a protocol package without a core dependency are
+/// mapped by their owning layer before falling back here. Unknown/driver
+/// exceptions display `$error` verbatim (matching legacy behavior).
+/// Diagnostic info destined only for logs should use `error.toString()`
+/// (English) directly, not this function.
 abstract final class FoxyExceptions {
   static final _errors = FoxyMessageAccessors.msg.errors;
 
@@ -115,14 +116,6 @@ abstract final class FoxyExceptions {
       UpdateErrorKind.fileSystem => _errors.updateFile,
       UpdateErrorKind.canceled => _errors.updateCanceled,
     },
-    AgentHttpException(:final statusCode) => switch (statusCode) {
-      401 || 403 => _errors.agentAuth,
-      404 => _errors.agentEndpoint,
-      429 => _errors.agentLimit,
-      >= 500 => _errors.agentUnavailable(statusCode),
-      _ => _errors.agentRequest(statusCode),
-    },
-    AgentException() => _errors.agentFailed,
     DbcFileException() => _errors.dbcInvalid,
     LaconicException(:final driver, :final code) when driver == 'mysql' =>
       switch (code) {

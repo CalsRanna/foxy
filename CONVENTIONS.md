@@ -36,7 +36,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - `foxy_game` 是纯 Dart 游戏领域包，按双公开入口划分为 `package:foxy_game/definition.dart`（枚举、标志位、数值范围、动态参数元数据、`FlagItem`、`IntegerFieldSpec`，零第三方运行时依赖）与 `package:foxy_game/asset.dart`（DBC 文件读写与头校验、MPQ 读取与打包、图标提取及路径规则）；不设合并总入口，禁止跨包导入 `src/`。
 - `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。
 - `foxy_i18n` 是零运行时第三方依赖的纯 Dart 国际化包（零 Flutter 依赖），完整运行时入口为 `package:foxy_i18n/foxy_i18n.dart`，底层包可只导入 `package:foxy_i18n/message.dart` 获取 `FoxyMessageId`、`FoxyMessage`、分组编译期消息常量（`Foxy*Messages`）和 `FoxyMessageAccessors.msg` 而不拉入预编译数据表，禁止跨包导入 `src/`。集中放置文案目录（`locales/`，业务模块在 `modules/*.yaml`，游戏静态定义按领域在 `game/*.yaml`）、类型化词条访问器（`FoxyTexts` / `FoxyTexts.msg`）、分组编译期消息常量（`Foxy*Messages`）以及构建期编译器与生成器（`tool/`）。`foxy_core` 与应用层从本包取文案，不经 `foxy_core` 转出。
-- `foxy_core` 是纯 Dart 运行时底座包（零 Flutter/桌面插件依赖），统一入口为 `package:foxy_core/foxy_core.dart`，禁止跨包导入 `src/`。集中放置数据库连接、事务、Schema 迁移（`src/database/migration/`）、`RepositoryMixin` / `DbcLocaleRepositoryMixin`、活动日志核心记录与事件（`ActivityLogEntity` / `ActivityActionType` / `ActivityLogDetails` / `ActivityLogRepository` / `ActivityLogService` / `ActivityLogListener` / `EventBus` / `EntityWrittenEvent`）、业务异常（`FoxyException`）、配置与目录解析（`ConfigUtil` / `ServerDirResolver` / `CoverSelector`）、技术日志（`LoggerUtil`）、纯 Dart 表单解析/格式化、DBC schema 与多语言字段注册表（`DbcDefinitions` / `DbcLocaleFields` / `DbcLocale`）、数据库多语言事务用例（`ApplyDatabaseLocaleChangesUseCase`）及字段语义转换器（`IntegerFieldSemantics`）。
+- `foxy_core` 是纯 Dart 运行时底座包（零 Flutter/桌面插件依赖），统一入口为 `package:foxy_core/foxy_core.dart`，禁止跨包导入 `src/`。集中放置数据库连接、事务、Schema 迁移（`src/database/migration/`）、`RepositoryMixin` / `DbcLocaleRepositoryMixin`、活动日志核心记录与事件（`ActivityLogEntity` / `ActivityActionType` / `ActivityLogDetails` / `ActivityLogRepository` / `ActivityLogService` / `ActivityLogListener` / `EventBus` / `EntityWrittenEvent`）、业务异常（`FoxyException`）、配置与目录解析（`ConfigUtil` / `ServerDirResolver` / `CoverSelector`）、技术日志（`LoggerUtil`）、纯 Dart 表单解析/格式化、DBC schema 与多语言字段注册表（`DbcDefinitions` / `DbcLocaleFields` / `DbcLocale`）、数据库多语言事务用例（`ApplyDatabaseLocaleChangesUseCase`）。
 - `foxy_ui` 放项目共用的无业务依赖视觉主题与 UI 组件（统一入口 `FoxyTheme`、`FoxyThemeData`、`FoxyColorScheme`、`FoxyThemeTransition`、布局含 `FoxyDetailPageLayout` 与 `FoxyListPageLayout`、表格含 `FoxyTableLayoutUtil`、分页、表单布局、上下文菜单与游戏图标显示），UI 层通过 `package:foxy_ui/foxy_ui.dart` 使用，非 UI 配置/状态层通过纯 Dart 入口 `package:foxy_ui/foxy_theme_model.dart` 导入 `FoxyThemeMode` / `FoxyThemePreset`，禁止跨包导入其 `src/`。文件名以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头。
 - `foxy_annotation` / `foxy_generator` / `foxy_lint` 为纯 Dart 注解、代码生成与静态分析插件包（`foxy_generator/lib/src/` 按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组）。
 - 主应用 `packages/foxy/lib/` 分为 `main.dart` 与 3 个顶层分区：
@@ -48,7 +48,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - `feature/integrity/` 负责反向引用查询与数据完整性检查（`model/`、`repository/`、`use_case/`、`view_model/`、`page/`）。
     - `feature/data_sync/`：DBC/MPQ/图标同步工具完整闭环（`repository/dbc_export_repository.dart`、`model/`、`worker/`、`use_case/`、`view_model/`、`page/`）。
     - `feature/activity_log/`：活动日志展示、SQL 导出与回滚用例（`use_case/`、`page/`）。
-    - `feature/game_data/semantics/` 维护各业务域共用的字段语义注册表 `GameDataFieldSemantics`。引用图、活动日志和博学者共用这份数据。条件分支放在所属域的 `semantics/`，博学者专用的角色库语义留在 `feature/agent/semantics/`。
+    - `feature/game_data/semantics/` 维护各业务域共用的字段语义注册表 `GameDataFieldSemantics` 与 `IntegerFieldSpec` 到 `ColumnSemantics` 的共享转换器 `IntegerFieldSemantics`。引用图、活动日志和博学者共用这份数据。条件分支放在所属域的 `semantics/`，博学者专用的角色库语义留在 `feature/agent/semantics/`。
     - `feature/game_data/<domain>/`：全部游戏表按 9 个业务域归仓（`creature`、`item`、`quest`、`spell`、`loot`、`world`、`dialogue`、`rule`、`reference`），每域内部按 `<domain>_di.dart`、`entity/`、`repository/`、`view_model/`、`use_case/`（按需）、`semantics/`（按需）、`picker/`（`<domain>_entity_picker_delegates.dart` 与 `<domain>_locale_picker_delegates.dart`）、`page/` 统一组织。
 - Linux 与 Windows 的原生启动代码统一放各自的 `runner/`，平台根目录的 CMake 配置通过 `add_subdirectory("runner")` 引入；`flutter/` 保留 Flutter 管理的构建与插件注册文件。
 
@@ -137,7 +137,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - 业务错误继承密封类 [`FoxyException`](packages/foxy_core/lib/src/exception/foxy_exceptions.dart)，由 `package:foxy_core/foxy_core.dart` 导出。常见错误包括 `RecordNotFoundException`、`DuplicateKeyException`、`ValidationException` 和 `UpdateException`（带 `UpdateErrorKind`）。活动日志另有 `ActivityConflictException` 和 `ActivityDatabaseException`，副本准入和编队成员冲突分别使用 `DungeonAccessConflictException` 和 `FormationMemberConflictException`。完整清单见密封类定义。
 - 异常 `implements Exception`（无 `Exception:` 前缀），消息一律英文，仅供日志。
-- 异常到用户提示的映射统一放在 `FoxyExceptions.describe(error)`。界面通过 `DialogUtil.instance.errorMessage(...)` 展示延迟消息。
+- 异常到用户提示的映射统一放在 `FoxyExceptions.describe(error)`；`foxy_agent` 等协议包异常由应用侧所属模块（如 `feature/agent/model/agent_error_message.dart` 的 `AgentErrorMessage.describe`）先行映射后回退到 `FoxyExceptions.describe`。界面通过 `DialogUtil.instance.errorMessage(...)` 展示延迟消息。
 - 驱动边界的重复键判定统一走 `MysqlErrorUtil.isDuplicateEntry`：`LaconicException.driver == 'mysql' && code == '1062'`（不遍历 cause 链，不解析消息）。
 
 ## 6. 状态管理与 UI

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy/feature/agent/model/agent_error_message.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
 import 'package:foxy/feature/agent/use_case/agent_chat_use_case.dart';
@@ -384,7 +385,7 @@ void main() {
           await checkFailure(
             MockClient((_) async => http.Response('private response', code)),
             FoxyTexts.chinese.resolve(
-              FoxyExceptions.describe(
+              AgentErrorMessage.describe(
                 AgentHttpException(statusCode: code, body: ''),
               ),
             ),

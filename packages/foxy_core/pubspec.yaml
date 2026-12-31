@@ -9,8 +9,6 @@ resolution: workspace
 
 dependencies:
   collection: ^1.19.1
-  foxy_agent:
-    path: ../foxy_agent
   foxy_game:
     path: ../foxy_game
   foxy_i18n:

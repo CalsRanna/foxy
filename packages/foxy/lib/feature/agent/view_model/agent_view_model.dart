@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy/feature/agent/model/agent_error_message.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
 import 'package:foxy/feature/agent/use_case/agent_chat_use_case.dart';
@@ -421,7 +422,7 @@ class AgentViewModel with FieldControllerMixin {
     _persistNewItems(run);
 
     final label = FoxyTexts.msg.assistant.agent.roundNotCompleted(
-      FoxyExceptions.describe(error),
+      AgentErrorMessage.describe(error),
     );
     final text = run.texts.resolve(label);
     final item = AgentSessionStore.diagnosticInputItem(label);
