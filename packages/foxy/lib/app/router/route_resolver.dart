@@ -5,7 +5,7 @@ import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/route_resolver.routes.g.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy_i18n/foxy_i18n.dart';
+import 'package:foxy_i18n/message.dart';
 
 /// Result of resolving a physical table (and optional key values) to a Foxy
 /// route and menu.
@@ -19,8 +19,8 @@ final class ResolvedRoute {
   /// Normalized physical table name that was resolved.
   final String table;
 
-  /// Human-readable Chinese label for [table].
-  final String tableLabel;
+  /// Localized display label for [table].
+  final FoxyMessage tableLabel;
 
   /// Whether [route] opens a record detail page rather than a module list page.
   final bool isDetailRoute;
@@ -107,7 +107,10 @@ final class RouteResolver {
         route: singleSpec.buildRoute(id),
         menu: singleSpec.menu,
         table: normalized,
-        tableLabel: tableDisplayName(normalized, fallbackMenu: singleSpec.menu),
+        tableLabel: tableDisplayMessage(
+          normalized,
+          fallbackMenu: singleSpec.menu,
+        ),
       );
     }
 
@@ -119,7 +122,10 @@ final class RouteResolver {
         route: resolved.route,
         menu: resolved.menu,
         table: normalized,
-        tableLabel: tableDisplayName(normalized, fallbackMenu: resolved.menu),
+        tableLabel: tableDisplayMessage(
+          normalized,
+          fallbackMenu: resolved.menu,
+        ),
         isParentFallback: true,
       );
     }
@@ -133,7 +139,7 @@ final class RouteResolver {
         route: parentResolved.route,
         menu: parentResolved.menu,
         table: normalized,
-        tableLabel: tableDisplayName(
+        tableLabel: tableDisplayMessage(
           normalized,
           fallbackMenu: parentResolved.menu,
         ),
@@ -162,7 +168,10 @@ final class RouteResolver {
         route: singleSpec.buildRoute(id),
         menu: singleSpec.menu,
         table: normalized,
-        tableLabel: tableDisplayName(normalized, fallbackMenu: singleSpec.menu),
+        tableLabel: tableDisplayMessage(
+          normalized,
+          fallbackMenu: singleSpec.menu,
+        ),
       );
     }
 
@@ -174,7 +183,7 @@ final class RouteResolver {
         route: route,
         menu: compositeSpec.menu,
         table: normalized,
-        tableLabel: tableDisplayName(
+        tableLabel: tableDisplayMessage(
           normalized,
           fallbackMenu: compositeSpec.menu,
         ),
@@ -190,7 +199,7 @@ final class RouteResolver {
         route: baseResolved.route,
         menu: baseResolved.menu,
         table: normalized,
-        tableLabel: tableDisplayName(
+        tableLabel: tableDisplayMessage(
           normalized,
           fallbackMenu: baseResolved.menu,
         ),
@@ -225,7 +234,7 @@ final class RouteResolver {
         route: parentResolved.route,
         menu: parentResolved.menu,
         table: normalized,
-        tableLabel: tableDisplayName(
+        tableLabel: tableDisplayMessage(
           normalized,
           fallbackMenu: parentResolved.menu,
         ),
@@ -271,7 +280,7 @@ final class RouteResolver {
           route: SettingRoute(),
           menu: RouterMenu.setting,
           table: 'setting',
-          tableLabel: RouterMenu.setting.listTitle(FoxyTexts.chinese),
+          tableLabel: RouterMenu.setting.title,
           isDetailRoute: false,
         );
       }
@@ -281,7 +290,7 @@ final class RouteResolver {
         route: SettingRoute(initialSection: section),
         menu: RouterMenu.setting,
         table: 'setting',
-        tableLabel: FoxyTexts.chinese.resolve(section.label),
+        tableLabel: section.label,
         isDetailRoute: false,
       );
     }
@@ -337,7 +346,7 @@ final class RouteResolver {
       route: menu.route,
       menu: menu,
       table: normalized,
-      tableLabel: tableDisplayName(normalized, fallbackMenu: menu),
+      tableLabel: tableDisplayMessage(normalized, fallbackMenu: menu),
       isDetailRoute: false,
     );
   }
@@ -417,12 +426,6 @@ final class RouteResolver {
         FoxyMessage.literal(normalized);
   }
 
-  /// Returns the Chinese display label for [table], falling back to
-  /// [fallbackMenu]'s title or the normalized table name.
-  String tableDisplayName(String table, {RouterMenu? fallbackMenu}) => FoxyTexts
-      .chinese
-      .resolve(tableDisplayMessage(table, fallbackMenu: fallbackMenu));
-
   /// Resolves a detail route's AutoRoute [routeName] to its owning physical
   /// table and primary key columns from generated [RouteRegistry].
   GeneratedRouteTarget? targetForRouteName(String routeName) =>
@@ -442,7 +445,7 @@ final class RouteResolver {
       route: resolved.route,
       menu: resolved.menu,
       table: table,
-      tableLabel: tableDisplayName(table, fallbackMenu: resolved.menu),
+      tableLabel: tableDisplayMessage(table, fallbackMenu: resolved.menu),
       isParentFallback: true,
     );
   }

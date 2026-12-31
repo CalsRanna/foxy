@@ -192,6 +192,7 @@ enums:
 extendedCost:
   arenaSlotOptionsValue0: "0 - 2v2 and up"
   arenaSlotOptionsValue1: "1 - 3v3 and up"
+  arenaSlotOptionsValue2: "2 - 5v5"
 flags:
   ammoPouch: "Ammo Pouch"
   itemBagFamilyOptionsValue1024: "Mining bag"

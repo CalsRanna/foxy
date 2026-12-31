@@ -24,6 +24,7 @@ import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
 import 'package:foxy/feature/game_data/rule/entity/disable_entity.dart';
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
@@ -119,7 +120,8 @@ void main() {
         final item = resolver.resolveById('item_template', 19019);
         expect(item, isNotNull);
         expect(item!.menu, RouterMenu.itemTemplate);
-        expect(item.tableLabel, '物品模板');
+        expect(FoxyTexts.chinese.resolve(item.tableLabel), '物品模板');
+        expect(FoxyTexts.english.resolve(item.tableLabel), 'Item template');
         expect(item.isDetailRoute, isTrue);
         expect(item.isParentFallback, isFalse);
         expect(item.route, ItemTemplateDetailRoute(itemTemplateKey: 19019));
@@ -128,7 +130,8 @@ void main() {
         expect(spell, isNotNull);
         expect(spell!.menu, RouterMenu.spell);
         expect(spell.table, 'foxy.dbc_spell');
-        expect(spell.tableLabel, '法术');
+        expect(FoxyTexts.chinese.resolve(spell.tableLabel), '法术');
+        expect(FoxyTexts.english.resolve(spell.tableLabel), 'Spell');
         expect(spell.route, SpellDetailRoute(spellKey: 116));
 
         final gameEvent = resolver.resolveDetail('game_event', {
@@ -404,7 +407,7 @@ void main() {
         CreatureTemplateDetailRoute(creatureTemplateKey: 1234),
       );
       expect(creatureSpell.isParentFallback, isTrue);
-      expect(creatureSpell.tableLabel, '生物法术');
+      expect(FoxyTexts.chinese.resolve(creatureSpell.tableLabel), '生物法术');
 
       // Signed foreign key absolute value handling.
       final eventCreature = resolver.resolveDetail('game_event_creature', {
@@ -460,7 +463,7 @@ void main() {
       expect(itemLocale!.menu, RouterMenu.itemTemplate);
       expect(itemLocale.route, ItemTemplateDetailRoute(itemTemplateKey: 19019));
       expect(itemLocale.isParentFallback, isTrue);
-      expect(itemLocale.tableLabel, '物品模板本地化');
+      expect(FoxyTexts.chinese.resolve(itemLocale.tableLabel), '物品模板本地化');
 
       final creatureLocale = resolver.resolveDetail(
         'creature_template_locale',

@@ -197,6 +197,7 @@ abstract final class FoxyGameItemMessages {
   static const enumsTradeGoods = FoxyMessage.of(FoxyMessageId.gameItemEnumsTradeGoods);
   static const extendedCostArenaSlotOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameItemExtendedCostArenaSlotOptionsValue0);
   static const extendedCostArenaSlotOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameItemExtendedCostArenaSlotOptionsValue1);
+  static const extendedCostArenaSlotOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameItemExtendedCostArenaSlotOptionsValue2);
   static const flagsAmmoPouch = FoxyMessage.of(FoxyMessageId.gameItemFlagsAmmoPouch);
   static const flagsItemBagFamilyOptionsValue1024 = FoxyMessage.of(FoxyMessageId.gameItemFlagsItemBagFamilyOptionsValue1024);
   static const flagsItemBagFamilyOptionsValue128 = FoxyMessage.of(FoxyMessageId.gameItemFlagsItemBagFamilyOptionsValue128);

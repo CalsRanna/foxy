@@ -5,6 +5,6 @@ abstract final class ItemExtendedCostConstants {
   static const arenaSlotOptions = {
     0: FoxyGameItemMessages.extendedCostArenaSlotOptionsValue0,
     1: FoxyGameItemMessages.extendedCostArenaSlotOptionsValue1,
-    2: FoxyMessage.literal('2 - 5v5'),
+    2: FoxyGameItemMessages.extendedCostArenaSlotOptionsValue2,
   };
 }

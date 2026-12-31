@@ -154,9 +154,9 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   @override
   Widget build(BuildContext context) {
     final target = widget.target;
-    final tableLabel =
-        target.tableLabel ??
-        context.t.resolve(_routeResolver.tableDisplayMessage(target.table));
+    final tableLabel = context.t.resolve(
+      target.tableLabel ?? _routeResolver.tableDisplayMessage(target.table),
+    );
     final name = target.displayName?.trim();
     final description = name != null && name.isNotEmpty
         ? '$tableLabel ${target.recordKey} · $name'

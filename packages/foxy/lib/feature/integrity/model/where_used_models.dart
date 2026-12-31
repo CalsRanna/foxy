@@ -173,8 +173,8 @@ final class WhereUsedTarget {
   /// Optional human-readable record title shown in the dialog header.
   final String? displayName;
 
-  /// Optional human-readable Chinese label of [table].
-  final String? tableLabel;
+  /// Optional localized label of [table].
+  final FoxyMessage? tableLabel;
 
   const WhereUsedTarget({
     required this.table,

@@ -1139,7 +1139,9 @@ void main() {
 
         // Focus group header and toggle collapse/expand once via Space.
         final groupHeaderText = find.text(
-          resolver.tableDisplayName('quest_template'),
+          FoxyTexts.chinese.resolve(
+            resolver.tableDisplayMessage('quest_template'),
+          ),
         );
         expect(find.text('#8786'), findsOneWidget);
         Focus.of(tester.element(groupHeaderText)).requestFocus();
