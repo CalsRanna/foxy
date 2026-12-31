@@ -123,14 +123,13 @@ flowchart LR
   F --> AN
   C --> G
   C --> AG
-  C --> I18N
+  C -->|message.dart| I18N
   W -->|asset.dart| G
   G -->|message.dart| I18N
   AG --> I18N
   AN -->|definition.dart| G
   AN -->|message.dart| I18N
   GEN --> AN
-  GEN -->|message.dart| I18N
   F -.->|build_runner| GEN
   LINT -.->|分析服务器| F
   LINT -.->|分析服务器| C
@@ -140,13 +139,13 @@ flowchart LR
 | 包 | 工作区直接依赖 | SDK 和第三方依赖 | 边界 |
 | --- | --- | --- | --- |
 | `foxy` | `foxy_core`、`foxy_ui`、`foxy_game`、`foxy_agent`、`foxy_i18n`、`foxy_annotation` | Flutter、桌面插件等，见 [pubspec.yaml](../packages/foxy/pubspec.yaml) | 应用入口，开发时使用 `foxy_generator` 与 `foxy_lint` |
-| `foxy_core` | `foxy_game`、`foxy_agent`、`foxy_i18n` | `collection`、`get_it`、`laconic`、`laconic_mysql`、`logger`、`meta`、`path`、`warcrafty`、`yaml`、`yaml_edit` | 不依赖 Flutter、桌面插件或业务表实体 |
+| `foxy_core` | `foxy_game`、`foxy_agent`、`foxy_i18n`（`message.dart`） | `collection`、`get_it`、`laconic`、`laconic_mysql`、`logger`、`meta`、`path`、`warcrafty`、`yaml`、`yaml_edit` | 不依赖 Flutter、桌面插件或业务表实体，且 `lib/` 仅使用 `message.dart` 轻量入口 |
 | `foxy_ui` | `foxy_game`（`asset.dart`） | Flutter、`hugeicons_stroke_font`、`path`、`shadcn_ui` | 不依赖 `foxy_i18n`，不引用应用实体、仓储、路由、桌面插件或全局状态 |
 | `foxy_game` | `foxy_i18n`（`message.dart`） | `warcrafty`、`path`、`meta` | `definition.dart` 零第三方运行时依赖，整个包不依赖 Flutter、数据库或应用配置 |
 | `foxy_agent` | `foxy_i18n` | `http` | 不依赖 Flutter、数据库或应用状态 |
 | `foxy_i18n` | — | 无运行时第三方依赖（开发/构建期使用 `yaml`、`path`） | 纯 Dart 国际化包，提供 `message.dart` 轻量入口与 `foxy_i18n.dart` 完整运行时 |
 | `foxy_annotation` | `foxy_game`（`definition.dart`）、`foxy_i18n`（`message.dart`） | `meta` | 只放注解定义，不依赖 Flutter 或数据库 |
-| `foxy_generator` | `foxy_annotation`、`foxy_i18n` | `build`、`source_gen`、`analyzer`、`glob` | 仅构建时使用，不依赖 Flutter |
+| `foxy_generator` | `foxy_annotation` | `build`、`source_gen`、`analyzer`、`glob` | 仅构建时使用，不依赖 Flutter 或 `foxy_i18n` |
 | `foxy_lint` | — | `analysis_server_plugin`、`analyzer`、`path` | 由分析服务器加载的独立插件 |
 
 跨包只允许使用各包 `lib/` 下的公开入口，禁止导入其他包的 `src/`。`foxy_game` 分别通过 `definition.dart` 和 `asset.dart` 提供游戏定义和资源读写；`foxy_i18n` 通过 `message.dart` 提供零第三方依赖消息标识，通过 `foxy_i18n.dart` 提供完整运行时；`foxy_ui` 通过 `foxy_ui.dart` 提供组件，非 UI 层通过纯 Dart 入口 `foxy_theme_model.dart` 引用主题枚举。

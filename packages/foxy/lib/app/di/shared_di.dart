@@ -7,6 +7,7 @@ import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_field_help_resolver.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:get_it/get_it.dart';
 
 abstract final class SharedDi {
@@ -47,6 +48,7 @@ abstract final class SharedDi {
       () => ApplyDatabaseLocaleChangesUseCase(
         transaction: getIt.get<DatabaseTransaction>(),
         eventBus: getIt.get<EventBus>(),
+        resolveMessage: FoxyTexts.chinese.resolve,
       ),
     );
   }

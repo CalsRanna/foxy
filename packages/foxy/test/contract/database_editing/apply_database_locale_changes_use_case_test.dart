@@ -1,4 +1,5 @@
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_i18n/foxy_i18n.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -66,6 +67,7 @@ void main() {
       final loggedUseCase = ApplyDatabaseLocaleChangesUseCase(
         transaction: _RecordingTransaction(operations),
         eventBus: eventBus,
+        resolveMessage: FoxyTexts.chinese.resolve,
       );
 
       await loggedUseCase.execute(
@@ -86,7 +88,7 @@ void main() {
       await loggedUseCase.saveDbcLocale(
         tableName: 'foxy.dbc_spell',
         id: 100,
-        fieldLabel: '名称',
+        fieldLabel: DbcLocaleFields.spellName.label,
         save: () async {
           ActivityLogCapture.current?.record(
             table: 'foxy.dbc_spell',
@@ -104,9 +106,36 @@ void main() {
       expect(events.first.log.actionType, ActivityActionType.create);
       expect(events.last.log.module, 'dbc_spell');
       expect(events.last.log.actionType, ActivityActionType.update);
-      expect(events.last.log.entityName, '#100 (名称)');
+      expect(
+        events.last.log.entityName,
+        '#100 (${FoxyTexts.chinese.resolve(DbcLocaleFields.spellName.label)})',
+      );
     },
   );
+
+  test('saveDbcLocale falls back to FoxyMessage.key when resolveMessage is omitted', () async {
+    final eventBus = EventBus(sync: true);
+    addTearDown(eventBus.destroy);
+    final events = <EntityWrittenEvent>[];
+    eventBus.on<EntityWrittenEvent>().listen(events.add);
+    final fallbackUseCase = ApplyDatabaseLocaleChangesUseCase(
+      transaction: _RecordingTransaction(operations),
+      eventBus: eventBus,
+    );
+
+    await fallbackUseCase.saveDbcLocale(
+      tableName: 'foxy.dbc_spell',
+      id: 200,
+      fieldLabel: DbcLocaleFields.spellName.label,
+      save: () async {},
+    );
+
+    expect(events, hasLength(1));
+    expect(
+      events.single.log.entityName,
+      '#200 (${DbcLocaleFields.spellName.label.key})',
+    );
+  });
 }
 
 final class _RecordingTransaction extends DatabaseTransaction {

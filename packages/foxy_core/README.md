@@ -12,4 +12,4 @@ Foxy 的纯 Dart 运行时底座包，不依赖 Flutter、桌面插件或业务�
 - 纯 Dart 表单解析/格式化、DBC 多语言编解码与数据库多语言变更协议
 - 技术日志输出（`LoggerUtil`）与通用工作流状态定义
 
-界面文案不在本包：词条目录、类型化访问器与生成器位于 `package:foxy_i18n/foxy_i18n.dart`，本包只通过它把业务异常映射为 `FoxyMessage`。
+界面文案不在本包：词条目录、类型化访问器与生成器位于 `foxy_i18n`，本包 `lib/` 仅依赖轻量入口 `package:foxy_i18n/message.dart` 传递 `FoxyMessage`（不拉入预编译中英文译文表）。

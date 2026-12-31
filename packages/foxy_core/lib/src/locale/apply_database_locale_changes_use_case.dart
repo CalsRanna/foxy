@@ -4,14 +4,17 @@ import 'package:foxy_core/src/activity/activity_log_entity.dart';
 import 'package:foxy_core/src/database/database_transaction.dart';
 import 'package:foxy_core/src/event/entity_written_event.dart';
 import 'package:foxy_core/src/event/event_bus.dart';
+import 'package:foxy_i18n/message.dart';
 
 final class ApplyDatabaseLocaleChangesUseCase {
   final DatabaseTransaction _transaction;
   final EventBus? _eventBus;
+  final String Function(FoxyMessage message)? _resolveMessage;
 
   const ApplyDatabaseLocaleChangesUseCase({
     required this._transaction,
     this._eventBus,
+    this._resolveMessage,
   });
 
   Future<void> execute<K, E>({
@@ -64,19 +67,20 @@ final class ApplyDatabaseLocaleChangesUseCase {
   Future<void> saveDbcLocale({
     required String tableName,
     required int id,
-    required String fieldLabel,
+    required FoxyMessage fieldLabel,
     required Future<void> Function() save,
   }) => EntityWrittenEvent.capture(
     () => _transaction.execute(() async {
       await save();
       final eventBus = _eventBus;
       if (eventBus == null) return;
+      final label = _resolveMessage?.call(fieldLabel) ?? fieldLabel.key;
       EntityWrittenEvent.publish(
         eventBus,
         ActivityLogEntity(
           module: _stripFoxyPrefix(tableName),
           actionType: ActivityActionType.update,
-          entityName: '#$id ($fieldLabel)',
+          entityName: '#$id ($label)',
           createdAt: DateTime.now(),
         ),
       );

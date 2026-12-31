@@ -14,8 +14,6 @@ dependencies:
   build: ^4.0.7
   foxy_annotation:
     path: ../foxy_annotation
-  foxy_i18n:
-    path: ../foxy_i18n
   glob: ^2.2.0
   source_gen: ^4.2.4
 
