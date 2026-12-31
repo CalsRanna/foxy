@@ -42,6 +42,13 @@ if [[ $GITHUB_ACTIONS == true ]]; then
   flutter_args=(--no-pub)
 fi
 
+# `dart test` and `flutter test` default to half the CPUs (2 on the 4-vCPU
+# Windows CI runner). Let Windows suites use all of them.
+test_jobs=()
+if [ "$is_windows" = true ]; then
+  test_jobs=(-j 4)
+fi
+
 generator_args=(dart test)
 if [ "$is_windows" = true ]; then
   # build_test suites rebuild .dart_tool/build_resolvers/sdk.sum per test file;
@@ -81,10 +88,10 @@ spawn() {
 # Static checks and package suites are independent; run them concurrently.
 spawn static check_static
 for package in foxy foxy_ui; do
-  spawn "$package" test_package "$package" flutter test "${flutter_args[@]}"
+  spawn "$package" test_package "$package" flutter test "${flutter_args[@]}" "${test_jobs[@]}"
 done
 for package in foxy_agent foxy_core foxy_game foxy_i18n foxy_lint; do
-  spawn "$package" test_package "$package" dart test
+  spawn "$package" test_package "$package" dart test "${test_jobs[@]}"
 done
 spawn foxy_generator test_package foxy_generator "${generator_args[@]}"
 
