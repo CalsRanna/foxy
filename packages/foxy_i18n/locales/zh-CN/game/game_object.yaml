@@ -127,8 +127,6 @@ options:
   areaFlagOptionsValue2: "未知 1"
   areaFlagOptionsValue4: "未知 2"
   areaFlagOptionsValue524288: "未知 4"
-  conditionBooleanOptionsValue0: "否"
-  conditionBooleanOptionsValue1: "是"
   drunk: "醉酒"
   gameObjectChairHeightOptionsValue0: "低"
   gameObjectChairHeightOptionsValue1: "中"

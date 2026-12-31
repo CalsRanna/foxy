@@ -4,7 +4,6 @@ fields:
   premeditation: "前置法术"
   professionalRequirements: "职业要求"
 options:
-  conditionErrorTypeOptionsValue0: "无"
   trainerTypeOptionsValue0: "职业训练师"
   trainerTypeOptionsValue1: "坐骑训练师"
   trainerTypeOptionsValue2: "专业技能训练师"

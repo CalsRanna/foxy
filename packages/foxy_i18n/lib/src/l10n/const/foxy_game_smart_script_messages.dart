@@ -436,8 +436,6 @@ abstract final class FoxyGameSmartScriptMessages {
   static const optionsActionTypesValue98 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsActionTypesValue98);
   static const optionsActionTypesValue99 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsActionTypesValue99);
   static const optionsAllowDeath = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsAllowDeath);
-  static const optionsConditionBooleanOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsConditionBooleanOptionsValue0);
-  static const optionsConditionBooleanOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsConditionBooleanOptionsValue1);
   static const optionsConditionObjectTypeMaskFlagsValue32 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsConditionObjectTypeMaskFlagsValue32);
   static const optionsCreature = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsCreature);
   static const optionsDisableRebirth = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsDisableRebirth);

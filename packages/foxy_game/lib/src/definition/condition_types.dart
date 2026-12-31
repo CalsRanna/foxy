@@ -79,8 +79,7 @@ abstract final class ConditionTypes {
         .typesConditionTypeOptionsValue35, // CONDITION_DISTANCE_TO
     36: FoxyGameConditionMessages
         .typesConditionTypeOptionsValue36, // CONDITION_ALIVE
-    37: FoxyGameConditionMessages
-        .typesConditionTypeOptionsValue37, // CONDITION_HP_VAL
+    37: FoxyGameGlossaryMessages.statsHealth, // CONDITION_HP_VAL
     38: FoxyGameConditionMessages
         .typesConditionTypeOptionsValue38, // CONDITION_HP_PCT
     39: FoxyGameConditionMessages

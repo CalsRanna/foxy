@@ -6,9 +6,6 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.areaTable.*`.
 abstract final class FoxyGameAreaTableMessages {
-  static const optionsAchievementFactionOptionsMinus1 = FoxyMessage.of(FoxyMessageId.gameAreaTableOptionsAchievementFactionOptionsMinus1);
-  static const optionsAchievementFactionOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameAreaTableOptionsAchievementFactionOptionsValue0);
-  static const optionsAchievementFactionOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameAreaTableOptionsAchievementFactionOptionsValue1);
   static const optionsAreaFlagOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameAreaTableOptionsAreaFlagOptionsValue1);
   static const optionsAreaFlagOptionsValue1024 = FoxyMessage.of(FoxyMessageId.gameAreaTableOptionsAreaFlagOptionsValue1024);
   static const optionsAreaFlagOptionsValue1048576 = FoxyMessage.of(FoxyMessageId.gameAreaTableOptionsAreaFlagOptionsValue1048576);

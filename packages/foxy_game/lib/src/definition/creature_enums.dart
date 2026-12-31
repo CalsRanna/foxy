@@ -15,10 +15,10 @@ abstract final class CreatureEnums {
 
   /// unit_class options (AzerothCore CLASSMASK_ALL_CREATURES)
   static const unitClassOptions = {
-    1: FoxyGameCreatureMessages.enumsConditionClassFlagsValue1, // Warrior
-    2: FoxyGameCreatureMessages.enumsConditionClassFlagsValue2, // Paladin
-    4: FoxyGameCreatureMessages.enumsConditionClassFlagsValue8, // Rogue
-    8: FoxyGameCreatureMessages.enumsConditionClassFlagsValue128, // Mage
+    1: FoxyGameGlossaryMessages.classesWarrior, // Warrior
+    2: FoxyGameGlossaryMessages.classesPaladin, // Paladin
+    4: FoxyGameGlossaryMessages.classesRogue, // Rogue
+    8: FoxyGameGlossaryMessages.classesMage, // Mage
   };
 
   /// trainer_type options
@@ -32,43 +32,43 @@ abstract final class CreatureEnums {
 
   /// trainer_race options
   static const trainerRaceOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionErrorTypeOptionsValue0, // None
-    1: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue1, // Human
-    2: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue2, // Orc
-    3: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue4, // Dwarf
-    4: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue8, // Night Elf
-    5: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue16, // Undead
-    6: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue32, // Tauren
-    7: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue64, // Gnome
-    8: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue128, // Troll
-    10: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue512, // Blood Elf
-    11: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue1024, // Draenei
+    0: FoxyGameGlossaryMessages.commonNone, // None
+    1: FoxyGameGlossaryMessages.racesHuman, // Human
+    2: FoxyGameGlossaryMessages.racesOrc, // Orc
+    3: FoxyGameGlossaryMessages.racesDwarf, // Dwarf
+    4: FoxyGameGlossaryMessages.racesNightElf, // Night Elf
+    5: FoxyGameGlossaryMessages.racesUndead, // Undead
+    6: FoxyGameGlossaryMessages.racesTauren, // Tauren
+    7: FoxyGameGlossaryMessages.racesGnome, // Gnome
+    8: FoxyGameGlossaryMessages.racesTroll, // Troll
+    10: FoxyGameGlossaryMessages.racesBloodElf, // Blood Elf
+    11: FoxyGameGlossaryMessages.racesDraenei, // Draenei
   };
 
   /// trainer_class options
   static const trainerClassOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionErrorTypeOptionsValue0, // None
-    1: FoxyGameCreatureMessages.enumsConditionClassFlagsValue1, // Warrior
-    2: FoxyGameCreatureMessages.enumsConditionClassFlagsValue2, // Paladin
-    3: FoxyGameCreatureMessages.enumsConditionClassFlagsValue4, // Hunter
-    4: FoxyGameCreatureMessages.enumsConditionClassFlagsValue8, // Rogue
-    5: FoxyGameCreatureMessages.enumsConditionClassFlagsValue16, // Priest
-    6: FoxyGameCreatureMessages.enumsConditionClassFlagsValue32, // Death Knight
-    7: FoxyGameCreatureMessages.enumsConditionClassFlagsValue64, // Shaman
-    8: FoxyGameCreatureMessages.enumsConditionClassFlagsValue128, // Mage
-    9: FoxyGameCreatureMessages.enumsConditionClassFlagsValue256, // Warlock
-    11: FoxyGameCreatureMessages.enumsConditionClassFlagsValue1024, // Druid
+    0: FoxyGameGlossaryMessages.commonNone, // None
+    1: FoxyGameGlossaryMessages.classesWarrior, // Warrior
+    2: FoxyGameGlossaryMessages.classesPaladin, // Paladin
+    3: FoxyGameGlossaryMessages.classesHunter, // Hunter
+    4: FoxyGameGlossaryMessages.classesRogue, // Rogue
+    5: FoxyGameGlossaryMessages.classesPriest, // Priest
+    6: FoxyGameGlossaryMessages.classesDeathKnight, // Death Knight
+    7: FoxyGameGlossaryMessages.classesShaman, // Shaman
+    8: FoxyGameGlossaryMessages.classesMage, // Mage
+    9: FoxyGameGlossaryMessages.classesWarlock, // Warlock
+    11: FoxyGameGlossaryMessages.classesDruid, // Druid
   };
 
   /// Resistance school options for `creature_template_resistance.School`
   /// (ObjectMgr.cpp rejects `SPELL_SCHOOL_NORMAL = 0`; valid range is 1..6).
   static const resistanceSchoolOptions = {
-    1: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue1, // Holy
-    2: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue2, // Fire
-    3: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue3, // Nature
-    4: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue4, // Frost
-    5: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue5, // Shadow
-    6: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue6, // Arcane
+    1: FoxyGameGlossaryMessages.schoolsHoly, // Holy
+    2: FoxyGameGlossaryMessages.schoolsFire, // Fire
+    3: FoxyGameGlossaryMessages.schoolsNature, // Nature
+    4: FoxyGameGlossaryMessages.schoolsFrost, // Frost
+    5: FoxyGameGlossaryMessages.schoolsShadow, // Shadow
+    6: FoxyGameGlossaryMessages.schoolsArcane, // Arcane
   };
 
   /// rank options
@@ -90,22 +90,14 @@ abstract final class CreatureEnums {
 
   /// MaxStanding options
   static const maxStandingOptions = {
-    0: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue1, // Hated
-    1: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue2, // Hostile
-    2: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue4, // Unfriendly
-    3: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue8, // Neutral
-    4: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue16, // Friendly
-    5: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue32, // Honored
-    6: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue64, // Revered
-    7: FoxyGameCreatureMessages
-        .enumsConditionReputationRankFlagsValue128, // Exalted
+    0: FoxyGameGlossaryMessages.reputationRanksHated, // Hated
+    1: FoxyGameGlossaryMessages.reputationRanksHostile, // Hostile
+    2: FoxyGameGlossaryMessages.reputationRanksUnfriendly, // Unfriendly
+    3: FoxyGameGlossaryMessages.reputationRanksNeutral, // Neutral
+    4: FoxyGameGlossaryMessages.reputationRanksFriendly, // Friendly
+    5: FoxyGameGlossaryMessages.reputationRanksHonored, // Honored
+    6: FoxyGameGlossaryMessages.reputationRanksRevered, // Revered
+    7: FoxyGameGlossaryMessages.reputationRanksExalted, // Exalted
   };
 
   /// exp attribute-expansion options (expansions)
@@ -117,24 +109,24 @@ abstract final class CreatureEnums {
 
   /// dmgschool options
   static const damageSchoolOptions = {
-    0: FoxyGameCreatureMessages.enumsDamageSchoolOptionsValue0, // Physical
-    1: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue1, // Holy
-    2: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue2, // Fire
-    3: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue3, // Nature
-    4: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue4, // Frost
-    5: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue5, // Shadow
-    6: FoxyGameCreatureMessages.enumsResistanceSchoolOptionsValue6, // Arcane
+    0: FoxyGameGlossaryMessages.schoolsPhysical, // Physical
+    1: FoxyGameGlossaryMessages.schoolsHoly, // Holy
+    2: FoxyGameGlossaryMessages.schoolsFire, // Fire
+    3: FoxyGameGlossaryMessages.schoolsNature, // Nature
+    4: FoxyGameGlossaryMessages.schoolsFrost, // Frost
+    5: FoxyGameGlossaryMessages.schoolsShadow, // Shadow
+    6: FoxyGameGlossaryMessages.schoolsArcane, // Arcane
   };
 
   /// type options
   static const creatureTypeOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionErrorTypeOptionsValue0, // None
+    0: FoxyGameGlossaryMessages.commonNone, // None
     1: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue1, // Beast
     2: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue2, // Dragonkin
     3: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue3, // Demon
     4: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue4, // Elemental
     5: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue5, // Giant
-    6: FoxyGameCreatureMessages.enumsConditionRaceFlagsValue16, // Undead
+    6: FoxyGameGlossaryMessages.racesUndead, // Undead
     7: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue7, // Humanoid
     8: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue8, // Critter
     9: FoxyGameCreatureMessages.enumsCreatureTypeOptionsValue9, // Mechanical
@@ -148,7 +140,7 @@ abstract final class CreatureEnums {
 
   /// family options (e.g. for hunter pets)
   static const creatureFamilyOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionErrorTypeOptionsValue0, // None
+    0: FoxyGameGlossaryMessages.commonNone, // None
     1: FoxyGameCreatureMessages.enumsCreatureFamilyOptionsValue1, // Wolf
     2: FoxyGameCreatureMessages.enumsCreatureFamilyOptionsValue2, // Cat
     3: FoxyGameCreatureMessages.enumsCreatureFamilyOptionsValue3, // Spider
@@ -205,20 +197,20 @@ abstract final class CreatureEnums {
 
   /// RacialLeader / RegenHealth boolean options
   static const booleanOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionBooleanOptionsValue0,
-    1: FoxyGameCreatureMessages.enumsConditionBooleanOptionsValue1,
+    0: FoxyGameGlossaryMessages.commonNo,
+    1: FoxyGameGlossaryMessages.commonYes,
   };
 
   /// creature_template_movement.Ground options (CreatureGroundMovementType)
   static const creatureGroundMovementOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameCreatureMessages.enumsCreatureGroundMovementOptionsValue1,
     2: FoxyGameCreatureMessages.enumsCreatureGroundMovementOptionsValue2,
   };
 
   /// creature_template_movement.Flight options (CreatureFlightMovementType)
   static const creatureFlightMovementOptions = {
-    0: FoxyGameCreatureMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameCreatureMessages.enumsCreatureFlightMovementOptionsValue1,
     2: FoxyGameCreatureMessages.enumsCreatureFlightMovementOptionsValue2,
   };

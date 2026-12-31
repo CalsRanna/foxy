@@ -8,8 +8,8 @@ abstract final class DungeonAccessConstants {
     2: FoxyGameDungeonAccessMessages.optionsConditionTypeOptionsValue2,
   };
   static const factions = {
-    0: FoxyGameDungeonAccessMessages.optionsAchievementFactionOptionsValue1,
-    1: FoxyGameDungeonAccessMessages.optionsAchievementFactionOptionsValue0,
-    2: FoxyGameDungeonAccessMessages.optionsAchievementFactionOptionsMinus1,
+    0: FoxyGameGlossaryMessages.factionsAlliance,
+    1: FoxyGameGlossaryMessages.factionsHorde,
+    2: FoxyGameGlossaryMessages.factionsBoth,
   };
 }

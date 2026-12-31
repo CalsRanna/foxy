@@ -15,7 +15,7 @@ abstract final class WaypointConstants {
 
   /// Smooth transition toggle for `waypoint_data.smoothTransition`.
   static const smoothTransitionOptions = <int, FoxyMessage>{
-    0: FoxyGameWaypointMessages.optionsConditionBooleanOptionsValue0,
-    1: FoxyGameWaypointMessages.optionsConditionBooleanOptionsValue1,
+    0: FoxyGameGlossaryMessages.commonNo,
+    1: FoxyGameGlossaryMessages.commonYes,
   };
 }

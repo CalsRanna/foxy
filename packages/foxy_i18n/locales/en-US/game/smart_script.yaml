@@ -430,8 +430,6 @@ options:
   actionTypesValue98: "Send gossip menu (SEND_GOSSIP_MENU)"
   actionTypesValue99: "Set game object loot state (GO_SET_LOOT_STATE)"
   allowDeath: "Allow death"
-  conditionBooleanOptionsValue0: "No"
-  conditionBooleanOptionsValue1: "Yes"
   conditionObjectTypeMaskFlagsValue32: "Game object"
   creature: "Creature"
   disableRebirth: "No respawn"

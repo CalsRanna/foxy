@@ -258,8 +258,8 @@ abstract final class SmartScriptConstants {
     FlagItem(0x400, FoxyMessage.literal('MAIN_SPELL')),
   ];
   static const smartBooleanOptions = <int, FoxyMessage>{
-    0: FoxyGameSmartScriptMessages.optionsConditionBooleanOptionsValue0,
-    1: FoxyGameSmartScriptMessages.optionsConditionBooleanOptionsValue1,
+    0: FoxyGameGlossaryMessages.commonNo,
+    1: FoxyGameGlossaryMessages.commonYes,
   };
   static const respawnConditionOptions = <int, FoxyMessage>{
     0: FoxyMessage.literal('NONE'),

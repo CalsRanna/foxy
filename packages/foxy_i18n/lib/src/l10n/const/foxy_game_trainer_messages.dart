@@ -10,7 +10,6 @@ abstract final class FoxyGameTrainerMessages {
   static const fieldsLearningRequirements = FoxyMessage.of(FoxyMessageId.gameTrainerFieldsLearningRequirements);
   static const fieldsPremeditation = FoxyMessage.of(FoxyMessageId.gameTrainerFieldsPremeditation);
   static const fieldsProfessionalRequirements = FoxyMessage.of(FoxyMessageId.gameTrainerFieldsProfessionalRequirements);
-  static const optionsConditionErrorTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameTrainerOptionsConditionErrorTypeOptionsValue0);
   static const optionsTrainerTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameTrainerOptionsTrainerTypeOptionsValue0);
   static const optionsTrainerTypeOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameTrainerOptionsTrainerTypeOptionsValue1);
   static const optionsTrainerTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameTrainerOptionsTrainerTypeOptionsValue2);

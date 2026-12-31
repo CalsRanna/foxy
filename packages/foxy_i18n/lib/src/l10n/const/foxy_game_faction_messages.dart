@@ -6,8 +6,6 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.faction.*`.
 abstract final class FoxyGameFactionMessages {
-  static const optionsAchievementFactionOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameFactionOptionsAchievementFactionOptionsValue0);
-  static const optionsAchievementFactionOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameFactionOptionsAchievementFactionOptionsValue1);
   static const optionsAchievementFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameFactionOptionsAchievementFlagOptionsValue2);
   static const optionsConditionObjectTypeMaskFlagsValue16 = FoxyMessage.of(FoxyMessageId.gameFactionOptionsConditionObjectTypeMaskFlagsValue16);
   static const optionsFactionMasksValue8 = FoxyMessage.of(FoxyMessageId.gameFactionOptionsFactionMasksValue8);

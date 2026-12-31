@@ -18,61 +18,31 @@ abstract final class PlayerCreateInfoConstants {
 
   /// `playercreateinfo.race` uses ChrRaces.dbc IDs accepted by ObjectMgr.
   static const playerRaceOptions = {
-    1: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue1,
-    2: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue2,
-    3: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue4,
-    4: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue8,
-    5: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue16,
-    6: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue32,
-    7: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue64,
-    8: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue128,
-    10: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue512,
-    11: FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue1024,
+    1: FoxyGameGlossaryMessages.racesHuman,
+    2: FoxyGameGlossaryMessages.racesOrc,
+    3: FoxyGameGlossaryMessages.racesDwarf,
+    4: FoxyGameGlossaryMessages.racesNightElf,
+    5: FoxyGameGlossaryMessages.racesUndead,
+    6: FoxyGameGlossaryMessages.racesTauren,
+    7: FoxyGameGlossaryMessages.racesGnome,
+    8: FoxyGameGlossaryMessages.racesTroll,
+    10: FoxyGameGlossaryMessages.racesBloodElf,
+    11: FoxyGameGlossaryMessages.racesDraenei,
   };
 
   /// Race masks shared by the three mask-based player-create tables and
   /// SkillLineAbility.dbc.
   static const playerCreateRaceMaskFlags = [
-    FlagItem(
-      1,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue1,
-    ),
-    FlagItem(
-      2,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue2,
-    ),
-    FlagItem(
-      4,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue4,
-    ),
-    FlagItem(
-      8,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue8,
-    ),
-    FlagItem(
-      16,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue16,
-    ),
-    FlagItem(
-      32,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue32,
-    ),
-    FlagItem(
-      64,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue64,
-    ),
-    FlagItem(
-      128,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue128,
-    ),
-    FlagItem(
-      512,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue512,
-    ),
-    FlagItem(
-      1024,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionRaceFlagsValue1024,
-    ),
+    FlagItem(1, FoxyGameGlossaryMessages.racesHuman),
+    FlagItem(2, FoxyGameGlossaryMessages.racesOrc),
+    FlagItem(4, FoxyGameGlossaryMessages.racesDwarf),
+    FlagItem(8, FoxyGameGlossaryMessages.racesNightElf),
+    FlagItem(16, FoxyGameGlossaryMessages.racesUndead),
+    FlagItem(32, FoxyGameGlossaryMessages.racesTauren),
+    FlagItem(64, FoxyGameGlossaryMessages.racesGnome),
+    FlagItem(128, FoxyGameGlossaryMessages.racesTroll),
+    FlagItem(512, FoxyGameGlossaryMessages.racesBloodElf),
+    FlagItem(1024, FoxyGameGlossaryMessages.racesDraenei),
   ];
   static const playerCreatePlayableRaceMask = 1791;
   static const playerCreatePlayableClassMask = 1535;
@@ -80,60 +50,30 @@ abstract final class PlayerCreateInfoConstants {
   /// Class masks shared by the three mask-based player-create tables and
   /// SkillLineAbility.dbc.
   static const playerCreateClassMaskFlags = [
-    FlagItem(
-      1,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue1,
-    ),
-    FlagItem(
-      2,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue2,
-    ),
-    FlagItem(
-      4,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue4,
-    ),
-    FlagItem(
-      8,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue8,
-    ),
-    FlagItem(
-      16,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue16,
-    ),
-    FlagItem(
-      32,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue32,
-    ),
-    FlagItem(
-      64,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue64,
-    ),
-    FlagItem(
-      128,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue128,
-    ),
-    FlagItem(
-      256,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue256,
-    ),
-    FlagItem(
-      1024,
-      FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue1024,
-    ),
+    FlagItem(1, FoxyGameGlossaryMessages.classesWarrior),
+    FlagItem(2, FoxyGameGlossaryMessages.classesPaladin),
+    FlagItem(4, FoxyGameGlossaryMessages.classesHunter),
+    FlagItem(8, FoxyGameGlossaryMessages.classesRogue),
+    FlagItem(16, FoxyGameGlossaryMessages.classesPriest),
+    FlagItem(32, FoxyGameGlossaryMessages.classesDeathKnight),
+    FlagItem(64, FoxyGameGlossaryMessages.classesShaman),
+    FlagItem(128, FoxyGameGlossaryMessages.classesMage),
+    FlagItem(256, FoxyGameGlossaryMessages.classesWarlock),
+    FlagItem(1024, FoxyGameGlossaryMessages.classesDruid),
   ];
 
   /// `playercreateinfo.class` uses ChrClasses.dbc IDs accepted by ObjectMgr.
   static const playerClassOptions = {
-    1: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue1,
-    2: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue2,
-    3: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue4,
-    4: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue8,
-    5: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue16,
-    6: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue32,
-    7: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue64,
-    8: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue128,
-    9: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue256,
-    11: FoxyGamePlayerCreateInfoMessages.optionsConditionClassFlagsValue1024,
+    1: FoxyGameGlossaryMessages.classesWarrior,
+    2: FoxyGameGlossaryMessages.classesPaladin,
+    3: FoxyGameGlossaryMessages.classesHunter,
+    4: FoxyGameGlossaryMessages.classesRogue,
+    5: FoxyGameGlossaryMessages.classesPriest,
+    6: FoxyGameGlossaryMessages.classesDeathKnight,
+    7: FoxyGameGlossaryMessages.classesShaman,
+    8: FoxyGameGlossaryMessages.classesMage,
+    9: FoxyGameGlossaryMessages.classesWarlock,
+    11: FoxyGameGlossaryMessages.classesDruid,
   };
 
   /// Player.h::ActionButtonType. This is not the pet ActiveStates enum.

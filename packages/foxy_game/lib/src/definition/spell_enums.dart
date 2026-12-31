@@ -14,39 +14,39 @@ abstract final class SpellEnums {
   /// HandleModPercentStat and HandleModTotalPercentStat accept -1..4.
   static const statTypeOptions = {
     -1: FoxyGameSpellMessages.enumsStatTypeOptionsMinus1,
-    0: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue4,
-    1: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue3,
-    2: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue7,
-    3: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue5,
-    4: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue6,
+    0: FoxyGameGlossaryMessages.statsStrength,
+    1: FoxyGameGlossaryMessages.statsAgility,
+    2: FoxyGameGlossaryMessages.statsStamina,
+    3: FoxyGameGlossaryMessages.statsIntellect,
+    4: FoxyGameGlossaryMessages.statsSpirit,
   };
 
   /// Stats enum (SharedDefines.h `enum Stats`).
   /// Used by Aura 174/182/220 (MiscValueB) and 175/212/219/268 (MiscValue).
   static const statsEnumOptions = {
-    0: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue4,
-    1: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue3,
-    2: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue7,
-    3: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue5,
-    4: FoxyGameSpellMessages.enumsItemStatTypeOptionsValue6,
+    0: FoxyGameGlossaryMessages.statsStrength,
+    1: FoxyGameGlossaryMessages.statsAgility,
+    2: FoxyGameGlossaryMessages.statsStamina,
+    3: FoxyGameGlossaryMessages.statsIntellect,
+    4: FoxyGameGlossaryMessages.statsSpirit,
   };
 
   /// ReputationRank options (source: SharedDefines.h ReputationRank)
   static const spellReputationRankOptions = {
-    0: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue1,
-    1: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue2,
-    2: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue4,
-    3: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue8,
-    4: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue16,
-    5: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue32,
-    6: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue64,
-    7: FoxyGameSpellMessages.enumsConditionReputationRankFlagsValue128,
+    0: FoxyGameGlossaryMessages.reputationRanksHated,
+    1: FoxyGameGlossaryMessages.reputationRanksHostile,
+    2: FoxyGameGlossaryMessages.reputationRanksUnfriendly,
+    3: FoxyGameGlossaryMessages.reputationRanksNeutral,
+    4: FoxyGameGlossaryMessages.reputationRanksFriendly,
+    5: FoxyGameGlossaryMessages.reputationRanksHonored,
+    6: FoxyGameGlossaryMessages.reputationRanksRevered,
+    7: FoxyGameGlossaryMessages.reputationRanksExalted,
   };
 
   /// SpellPreventionType options (source: SharedDefines.h enum
   /// SpellPreventionType)
   static const spellPreventionTypeOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsUnitFlagOptionsValue8192,
     2: FoxyGameSpellMessages.enumsSpellPreventionTypeOptionsValue2,
   };
@@ -70,7 +70,7 @@ abstract final class SpellEnums {
     5: FoxyGameSpellMessages.enumsSpellPowerTypeOptionsValue5,
     6: FoxyGameSpellMessages.enumsSpellPowerTypeOptionsValue6,
     127: FoxyGameSpellMessages.enumsSpellPowerTypeOptionsValue127,
-    -2: FoxyGameSpellMessages.enumsConditionTypeOptionsValue37,
+    -2: FoxyGameGlossaryMessages.statsHealth,
   };
 
   /// Spell modifier operation in `MiscValue` for effect 6 and aura 107 or 108.
@@ -109,7 +109,7 @@ abstract final class SpellEnums {
 
   /// Mechanics options (source: SharedDefines.h enum Mechanics)
   static const spellMechanicOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsMechanicImmuneMaskOptionsValue2,
     2: FoxyGameSpellMessages.enumsMechanicImmuneMaskOptionsValue4,
     3: FoxyGameSpellMessages.enumsSpellMechanicOptionsValue3,
@@ -181,7 +181,7 @@ abstract final class SpellEnums {
   /// Targets implicit-target options (source: SharedDefines.h enum Targets,
   /// 0-110)
   static const spellImplicitTargetOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsSpellImplicitTargetOptionsValue1,
     2: FoxyGameSpellMessages.enumsSpellImplicitTargetOptionsValue2,
     3: FoxyGameSpellMessages.enumsSpellImplicitTargetOptionsValue3,
@@ -292,24 +292,24 @@ abstract final class SpellEnums {
   static const spellFamilyNameOptions = {
     0: FoxyGameSpellMessages.enumsInvisibilityTypeOptionsValue0,
     1: FoxyGameSpellMessages.enumsSpellFamilyNameOptionsValue1,
-    3: FoxyGameSpellMessages.enumsConditionClassFlagsValue128,
-    4: FoxyGameSpellMessages.enumsConditionClassFlagsValue1,
-    5: FoxyGameSpellMessages.enumsConditionClassFlagsValue256,
-    6: FoxyGameSpellMessages.enumsConditionClassFlagsValue16,
-    7: FoxyGameSpellMessages.enumsConditionClassFlagsValue1024,
-    8: FoxyGameSpellMessages.enumsConditionClassFlagsValue8,
-    9: FoxyGameSpellMessages.enumsConditionClassFlagsValue4,
-    10: FoxyGameSpellMessages.enumsConditionClassFlagsValue2,
-    11: FoxyGameSpellMessages.enumsConditionClassFlagsValue64,
+    3: FoxyGameGlossaryMessages.classesMage,
+    4: FoxyGameGlossaryMessages.classesWarrior,
+    5: FoxyGameGlossaryMessages.classesWarlock,
+    6: FoxyGameGlossaryMessages.classesPriest,
+    7: FoxyGameGlossaryMessages.classesDruid,
+    8: FoxyGameGlossaryMessages.classesRogue,
+    9: FoxyGameGlossaryMessages.classesHunter,
+    10: FoxyGameGlossaryMessages.classesPaladin,
+    11: FoxyGameGlossaryMessages.classesShaman,
     12: FoxyGameSpellMessages.enumsSpellFamilyNameOptionsValue12,
     13: FoxyGameSpellMessages.enumsPotion,
-    15: FoxyGameSpellMessages.enumsConditionClassFlagsValue32,
+    15: FoxyGameGlossaryMessages.classesDeathKnight,
     17: FoxyGameSpellMessages.enumsSpellImplicitTargetOptionsValue5,
   };
 
   /// SpellEffects options (source: SharedDefines.h enum SpellEffects, 1-164)
   static const spellEffectOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsSpellEffectOptionsValue1,
     2: FoxyGameSpellMessages.enumsSpellEffectOptionsValue2,
     3: FoxyGameSpellMessages.enumsSpellEffectOptionsValue3,
@@ -478,7 +478,7 @@ abstract final class SpellEnums {
 
   /// SpellDmgClass options (source: SharedDefines.h enum SpellDmgClass)
   static const spellDmgClassOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsMagic,
     2: FoxyGameSpellMessages.enumsSpellDmgClassOptionsValue2,
     3: FoxyGameSpellMessages.enumsItemInventoryTypeOptionsValue15,
@@ -486,7 +486,7 @@ abstract final class SpellEnums {
 
   /// DispelType options (source: SharedDefines.h enum DispelType)
   static const spellDispelTypeOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsMagic,
     2: FoxyGameSpellMessages.enumsCurse,
     3: FoxyGameSpellMessages.enumsDiseases,
@@ -501,7 +501,7 @@ abstract final class SpellEnums {
 
   /// AuraType options (source: SpellAuraDefines.h enum AuraType, 0-316)
   static const spellAuraTypeOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsSpellEffectOptionsValue82,
     2: FoxyGameSpellMessages.enumsSpellAuraTypeOptionsValue2,
     3: FoxyGameSpellMessages.enumsSpellAuraTypeOptionsValue3,
@@ -853,7 +853,7 @@ abstract final class SpellEnums {
     20: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue20,
     21: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue21,
     22: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue22,
-    25: FoxyGameSpellMessages.enumsConditionRaceFlagsValue16,
+    25: FoxyGameGlossaryMessages.racesUndead,
     26: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue26,
     27: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue27,
     28: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue28,
@@ -877,7 +877,7 @@ abstract final class SpellEnums {
 
   /// AuraStateType (caster/target state)
   static const auraStateTypeOptions = {
-    0: FoxyGameSpellMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameSpellMessages.enumsShapeshiftFormOptionsValue18,
     2: FoxyGameSpellMessages.enumsAuraStateTypeOptionsValue2,
     3: FoxyGameSpellMessages.enumsAuraStateTypeOptionsValue3,

@@ -1,6 +1,4 @@
 options:
-  conditionBooleanOptionsValue0: "No"
-  conditionBooleanOptionsValue1: "Yes"
   creatureGroundMovementOptionsValue1: "Run"
   moveTypesValue0: "Walk"
   moveTypesValue2: "Land"

@@ -1,7 +1,4 @@
 options:
-  achievementFactionOptionsMinus1: "Both"
-  achievementFactionOptionsValue0: "Horde"
-  achievementFactionOptionsValue1: "Alliance"
   areaFlagOptionsValue1: "Unknown 0"
   areaFlagOptionsValue1024: "Outland"
   areaFlagOptionsValue1048576: "Low-level area"

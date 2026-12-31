@@ -430,8 +430,6 @@ options:
   actionTypesValue98: "发送对话菜单（SEND_GOSSIP_MENU）"
   actionTypesValue99: "设置游戏对象拾取状态（GO_SET_LOOT_STATE）"
   allowDeath: "允许死亡"
-  conditionBooleanOptionsValue0: "否"
-  conditionBooleanOptionsValue1: "是"
   conditionObjectTypeMaskFlagsValue32: "游戏对象"
   creature: "生物"
   disableRebirth: "禁用重生"

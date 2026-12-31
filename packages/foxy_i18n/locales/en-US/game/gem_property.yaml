@@ -1,9 +1,5 @@
 options:
-  gemPropertyColorOptionsValue1: "Meta"
   gemPropertyColorOptionsValue10: "Purple (Red + Blue)"
   gemPropertyColorOptionsValue12: "Green (Yellow + Blue)"
   gemPropertyColorOptionsValue14: "Prism (Red + Yellow + Blue)"
-  gemPropertyColorOptionsValue2: "Red"
-  gemPropertyColorOptionsValue4: "Yellow"
   gemPropertyColorOptionsValue6: "Orange (Red + Yellow)"
-  gemPropertyColorOptionsValue8: "Blue"

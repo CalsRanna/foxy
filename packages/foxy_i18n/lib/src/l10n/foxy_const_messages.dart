@@ -13,6 +13,7 @@ export 'package:foxy_i18n/src/l10n/const/foxy_game_faction_messages.dart';
 export 'package:foxy_i18n/src/l10n/const/foxy_game_game_event_messages.dart';
 export 'package:foxy_i18n/src/l10n/const/foxy_game_game_object_messages.dart';
 export 'package:foxy_i18n/src/l10n/const/foxy_game_gem_property_messages.dart';
+export 'package:foxy_i18n/src/l10n/const/foxy_game_glossary_messages.dart';
 export 'package:foxy_i18n/src/l10n/const/foxy_game_glyph_property_messages.dart';
 export 'package:foxy_i18n/src/l10n/const/foxy_game_gossip_menu_option_messages.dart';
 export 'package:foxy_i18n/src/l10n/const/foxy_game_item_messages.dart';

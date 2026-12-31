@@ -25,14 +25,8 @@ abstract final class FactionConstants {
       0x01,
       FoxyGameFactionMessages.optionsConditionObjectTypeMaskFlagsValue16,
     ),
-    FlagItem(
-      0x02,
-      FoxyGameFactionMessages.optionsAchievementFactionOptionsValue1,
-    ),
-    FlagItem(
-      0x04,
-      FoxyGameFactionMessages.optionsAchievementFactionOptionsValue0,
-    ),
+    FlagItem(0x02, FoxyGameGlossaryMessages.factionsAlliance),
+    FlagItem(0x04, FoxyGameGlossaryMessages.factionsHorde),
     FlagItem(0x08, FoxyGameFactionMessages.optionsFactionMasksValue8),
   ];
 

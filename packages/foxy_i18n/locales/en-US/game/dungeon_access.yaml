@@ -1,7 +1,4 @@
 options:
-  achievementFactionOptionsMinus1: "Both"
-  achievementFactionOptionsValue0: "Horde"
-  achievementFactionOptionsValue1: "Alliance"
   conditionTypeOptionsValue17: "Achievement"
   conditionTypeOptionsValue2: "Item"
   requirementTypesValue1: "Quest"

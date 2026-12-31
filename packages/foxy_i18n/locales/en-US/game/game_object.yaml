@@ -127,8 +127,6 @@ options:
   areaFlagOptionsValue2: "Unknown 1"
   areaFlagOptionsValue4: "Unknown 2"
   areaFlagOptionsValue524288: "Unknown 4"
-  conditionBooleanOptionsValue0: "No"
-  conditionBooleanOptionsValue1: "Yes"
   drunk: "Drunk"
   gameObjectChairHeightOptionsValue0: "Low"
   gameObjectChairHeightOptionsValue1: "Medium"

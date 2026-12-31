@@ -6,9 +6,6 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.gossipMenuOption.*`.
 abstract final class FoxyGameGossipMenuOptionMessages {
-  static const optionsConditionBooleanOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGossipMenuOptionOptionsConditionBooleanOptionsValue0);
-  static const optionsConditionBooleanOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameGossipMenuOptionOptionsConditionBooleanOptionsValue1);
-  static const optionsConditionErrorTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGossipMenuOptionOptionsConditionErrorTypeOptionsValue0);
   static const optionsConditionTypeOptionsValue46 = FoxyMessage.of(FoxyMessageId.gameGossipMenuOptionOptionsConditionTypeOptionsValue46);
   static const optionsGossipOptionIconsValue0 = FoxyMessage.of(FoxyMessageId.gameGossipMenuOptionOptionsGossipOptionIconsValue0);
   static const optionsGossipOptionIconsValue1 = FoxyMessage.of(FoxyMessageId.gameGossipMenuOptionOptionsGossipOptionIconsValue1);

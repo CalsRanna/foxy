@@ -10,37 +10,37 @@ abstract final class SpellFlags {
   static const spellSchoolMaskOptions = [
     FlagItem(
       0x01,
-      FoxyGameSpellMessages.flagsDamageSchoolOptionsValue0,
+      FoxyGameGlossaryMessages.schoolsPhysical,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x02,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue1,
+      FoxyGameGlossaryMessages.schoolsHoly,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x04,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue2,
+      FoxyGameGlossaryMessages.schoolsFire,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x08,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue3,
+      FoxyGameGlossaryMessages.schoolsNature,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x10,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue4,
+      FoxyGameGlossaryMessages.schoolsFrost,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x20,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue5,
+      FoxyGameGlossaryMessages.schoolsShadow,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
     FlagItem(
       0x40,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue6,
+      FoxyGameGlossaryMessages.schoolsArcane,
       FoxyGameSpellMessages.flagsSpellSchoolMaskOptionsValue1,
     ),
   ];
@@ -1624,7 +1624,7 @@ abstract final class SpellFlags {
       0x00200000,
       FoxyGameSpellMessages.flagsShapeshiftFormOptionsValue22,
     ),
-    FlagItem(0x01000000, FoxyGameSpellMessages.flagsConditionRaceFlagsValue16),
+    FlagItem(0x01000000, FoxyGameGlossaryMessages.racesUndead),
     FlagItem(
       0x02000000,
       FoxyGameSpellMessages.flagsShapeshiftFormOptionsValue26,
@@ -1633,10 +1633,7 @@ abstract final class SpellFlags {
       0x04000000,
       FoxyGameSpellMessages.flagsShapeshiftFormMaskOptionsValue67108864,
     ),
-    FlagItem(
-      0x08000000,
-      FoxyGameSpellMessages.flagsResistanceSchoolOptionsValue5,
-    ),
+    FlagItem(0x08000000, FoxyGameGlossaryMessages.schoolsShadow),
     FlagItem(
       0x10000000,
       FoxyGameSpellMessages.flagsConditionTypeOptionsValue46,
@@ -1757,7 +1754,7 @@ abstract final class SpellFlags {
     FlagItem(0x0004, FoxyGameSpellMessages.flagsCreatureTypeOptionsValue3),
     FlagItem(0x0008, FoxyGameSpellMessages.flagsCreatureTypeOptionsValue4),
     FlagItem(0x0010, FoxyGameSpellMessages.flagsCreatureTypeOptionsValue5),
-    FlagItem(0x0020, FoxyGameSpellMessages.flagsConditionRaceFlagsValue16),
+    FlagItem(0x0020, FoxyGameGlossaryMessages.racesUndead),
     FlagItem(0x0040, FoxyGameSpellMessages.flagsCreatureTypeOptionsValue7),
     FlagItem(0x0080, FoxyGameSpellMessages.flagsCreatureTypeOptionsValue8),
     FlagItem(0x0100, FoxyGameSpellMessages.flagsCreatureTypeOptionsValue9),

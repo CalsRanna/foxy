@@ -8,10 +8,10 @@ abstract final class ItemFlags {
   /// SocketColor is a bitmask; the server allows any combination of the four
   /// colors.
   static const itemSocketColorFlagOptions = [
-    FlagItem(1, FoxyGameItemMessages.flagsGemPropertyColorOptionsValue1),
-    FlagItem(2, FoxyGameItemMessages.flagsGemPropertyColorOptionsValue2),
-    FlagItem(4, FoxyGameItemMessages.flagsGemPropertyColorOptionsValue4),
-    FlagItem(8, FoxyGameItemMessages.flagsGemPropertyColorOptionsValue8),
+    FlagItem(1, FoxyGameGlossaryMessages.gemColorsMeta),
+    FlagItem(2, FoxyGameGlossaryMessages.gemColorsRed),
+    FlagItem(4, FoxyGameGlossaryMessages.gemColorsYellow),
+    FlagItem(8, FoxyGameGlossaryMessages.gemColorsBlue),
   ];
 
   /// ScalingStatValue scaling-stat-mask options
@@ -76,7 +76,7 @@ abstract final class ItemFlags {
       0x00004000,
       FoxyGameItemMessages.flagsItemScalingStatValueOptionsValue16384,
     ),
-    FlagItem(0x00008000, FoxyGameItemMessages.flagsItemStatTypeOptionsValue45),
+    FlagItem(0x00008000, FoxyGameGlossaryMessages.statsSpellPower),
     FlagItem(
       0x00040000,
       FoxyGameItemMessages.flagsItemScalingStatValueOptionsValue262144,
@@ -105,14 +105,8 @@ abstract final class ItemFlags {
 
   /// Item FlagsExtra options
   static const itemFlagsExtraOptions = [
-    FlagItem(
-      1,
-      FoxyGameItemMessages.flagsAchievementFactionOptionsValue0,
-    ), // Horde
-    FlagItem(
-      2,
-      FoxyGameItemMessages.flagsAchievementFactionOptionsValue1,
-    ), // Alliance
+    FlagItem(1, FoxyGameGlossaryMessages.factionsHorde), // Horde
+    FlagItem(2, FoxyGameGlossaryMessages.factionsAlliance), // Alliance
     FlagItem(4, FoxyGameItemMessages.flagsItemFlagsExtraOptionsValue4),
     FlagItem(8, FoxyGameItemMessages.flagsItemFlagsExtraOptionsValue8),
     FlagItem(16, FoxyGameItemMessages.flagsItemFlagsExtraOptionsValue16),
@@ -335,77 +329,32 @@ abstract final class ItemFlags {
 
   /// AllowableRace race-mask options (`1 << (race - 1)` from SharedDefines.h)
   static const allowableRaceOptions = [
-    FlagItem(
-      1,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue1,
-    ), // RACE_HUMAN = 1
-    FlagItem(
-      2,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue2,
-    ), // RACE_ORC = 2
-    FlagItem(
-      4,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue4,
-    ), // RACE_DWARF = 3
-    FlagItem(
-      8,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue8,
-    ), // RACE_NIGHTELF = 4
+    FlagItem(1, FoxyGameGlossaryMessages.racesHuman), // RACE_HUMAN = 1
+    FlagItem(2, FoxyGameGlossaryMessages.racesOrc), // RACE_ORC = 2
+    FlagItem(4, FoxyGameGlossaryMessages.racesDwarf), // RACE_DWARF = 3
+    FlagItem(8, FoxyGameGlossaryMessages.racesNightElf), // RACE_NIGHTELF = 4
     FlagItem(
       16,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue16,
+      FoxyGameGlossaryMessages.racesUndead,
     ), // RACE_UNDEAD_PLAYER = 5
-    FlagItem(
-      32,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue32,
-    ), // RACE_TAUREN = 6
-    FlagItem(
-      64,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue64,
-    ), // RACE_GNOME = 7
-    FlagItem(
-      128,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue128,
-    ), // RACE_TROLL = 8
-    FlagItem(
-      512,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue512,
-    ), // RACE_BLOODELF = 10
-    FlagItem(
-      1024,
-      FoxyGameItemMessages.flagsConditionRaceFlagsValue1024,
-    ), // RACE_DRAENEI = 11
+    FlagItem(32, FoxyGameGlossaryMessages.racesTauren), // RACE_TAUREN = 6
+    FlagItem(64, FoxyGameGlossaryMessages.racesGnome), // RACE_GNOME = 7
+    FlagItem(128, FoxyGameGlossaryMessages.racesTroll), // RACE_TROLL = 8
+    FlagItem(512, FoxyGameGlossaryMessages.racesBloodElf), // RACE_BLOODELF = 10
+    FlagItem(1024, FoxyGameGlossaryMessages.racesDraenei), // RACE_DRAENEI = 11
   ];
 
   /// AllowableClass class-mask options
   static const allowableClassOptions = [
-    FlagItem(1, FoxyGameItemMessages.flagsConditionClassFlagsValue1), // Warrior
-    FlagItem(2, FoxyGameItemMessages.flagsConditionClassFlagsValue2), // Paladin
-    FlagItem(4, FoxyGameItemMessages.flagsConditionClassFlagsValue4), // Hunter
-    FlagItem(8, FoxyGameItemMessages.flagsConditionClassFlagsValue8), // Rogue
-    FlagItem(
-      16,
-      FoxyGameItemMessages.flagsConditionClassFlagsValue16,
-    ), // Priest
-    FlagItem(
-      32,
-      FoxyGameItemMessages.flagsConditionClassFlagsValue32,
-    ), // Death Knight
-    FlagItem(
-      64,
-      FoxyGameItemMessages.flagsConditionClassFlagsValue64,
-    ), // Shaman
-    FlagItem(
-      128,
-      FoxyGameItemMessages.flagsConditionClassFlagsValue128,
-    ), // Mage
-    FlagItem(
-      256,
-      FoxyGameItemMessages.flagsConditionClassFlagsValue256,
-    ), // Warlock
-    FlagItem(
-      1024,
-      FoxyGameItemMessages.flagsConditionClassFlagsValue1024,
-    ), // Druid
+    FlagItem(1, FoxyGameGlossaryMessages.classesWarrior), // Warrior
+    FlagItem(2, FoxyGameGlossaryMessages.classesPaladin), // Paladin
+    FlagItem(4, FoxyGameGlossaryMessages.classesHunter), // Hunter
+    FlagItem(8, FoxyGameGlossaryMessages.classesRogue), // Rogue
+    FlagItem(16, FoxyGameGlossaryMessages.classesPriest), // Priest
+    FlagItem(32, FoxyGameGlossaryMessages.classesDeathKnight), // Death Knight
+    FlagItem(64, FoxyGameGlossaryMessages.classesShaman), // Shaman
+    FlagItem(128, FoxyGameGlossaryMessages.classesMage), // Mage
+    FlagItem(256, FoxyGameGlossaryMessages.classesWarlock), // Warlock
+    FlagItem(1024, FoxyGameGlossaryMessages.classesDruid), // Druid
   ];
 }

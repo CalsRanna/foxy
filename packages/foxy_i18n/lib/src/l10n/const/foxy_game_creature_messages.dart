@@ -6,37 +6,6 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.creature.*`.
 abstract final class FoxyGameCreatureMessages {
-  static const enumsConditionBooleanOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionBooleanOptionsValue0);
-  static const enumsConditionBooleanOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionBooleanOptionsValue1);
-  static const enumsConditionClassFlagsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue1);
-  static const enumsConditionClassFlagsValue1024 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue1024);
-  static const enumsConditionClassFlagsValue128 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue128);
-  static const enumsConditionClassFlagsValue16 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue16);
-  static const enumsConditionClassFlagsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue2);
-  static const enumsConditionClassFlagsValue256 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue256);
-  static const enumsConditionClassFlagsValue32 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue32);
-  static const enumsConditionClassFlagsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue4);
-  static const enumsConditionClassFlagsValue64 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue64);
-  static const enumsConditionClassFlagsValue8 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionClassFlagsValue8);
-  static const enumsConditionErrorTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionErrorTypeOptionsValue0);
-  static const enumsConditionRaceFlagsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue1);
-  static const enumsConditionRaceFlagsValue1024 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue1024);
-  static const enumsConditionRaceFlagsValue128 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue128);
-  static const enumsConditionRaceFlagsValue16 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue16);
-  static const enumsConditionRaceFlagsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue2);
-  static const enumsConditionRaceFlagsValue32 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue32);
-  static const enumsConditionRaceFlagsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue4);
-  static const enumsConditionRaceFlagsValue512 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue512);
-  static const enumsConditionRaceFlagsValue64 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue64);
-  static const enumsConditionRaceFlagsValue8 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionRaceFlagsValue8);
-  static const enumsConditionReputationRankFlagsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue1);
-  static const enumsConditionReputationRankFlagsValue128 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue128);
-  static const enumsConditionReputationRankFlagsValue16 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue16);
-  static const enumsConditionReputationRankFlagsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue2);
-  static const enumsConditionReputationRankFlagsValue32 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue32);
-  static const enumsConditionReputationRankFlagsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue4);
-  static const enumsConditionReputationRankFlagsValue64 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue64);
-  static const enumsConditionReputationRankFlagsValue8 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsConditionReputationRankFlagsValue8);
   static const enumsCreatureChaseMovementOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsCreatureChaseMovementOptionsValue1);
   static const enumsCreatureChaseMovementOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsCreatureChaseMovementOptionsValue2);
   static const enumsCreatureFamilyOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsCreatureFamilyOptionsValue1);
@@ -98,7 +67,6 @@ abstract final class FoxyGameCreatureMessages {
   static const enumsCreatureTypeOptionsValue7 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsCreatureTypeOptionsValue7);
   static const enumsCreatureTypeOptionsValue8 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsCreatureTypeOptionsValue8);
   static const enumsCreatureTypeOptionsValue9 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsCreatureTypeOptionsValue9);
-  static const enumsDamageSchoolOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsDamageSchoolOptionsValue0);
   static const enumsExpansionOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsExpansionOptionsValue0);
   static const enumsExpansionOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsExpansionOptionsValue1);
   static const enumsExpansionOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsExpansionOptionsValue2);
@@ -111,12 +79,6 @@ abstract final class FoxyGameCreatureMessages {
   static const enumsRankOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsRankOptionsValue3);
   static const enumsRankOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsRankOptionsValue4);
   static const enumsRankOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsRankOptionsValue5);
-  static const enumsResistanceSchoolOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsResistanceSchoolOptionsValue1);
-  static const enumsResistanceSchoolOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsResistanceSchoolOptionsValue2);
-  static const enumsResistanceSchoolOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsResistanceSchoolOptionsValue3);
-  static const enumsResistanceSchoolOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsResistanceSchoolOptionsValue4);
-  static const enumsResistanceSchoolOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsResistanceSchoolOptionsValue5);
-  static const enumsResistanceSchoolOptionsValue6 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsResistanceSchoolOptionsValue6);
   static const enumsTrainerTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsTrainerTypeOptionsValue0);
   static const enumsTrainerTypeOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsTrainerTypeOptionsValue1);
   static const enumsTrainerTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsTrainerTypeOptionsValue2);
@@ -128,7 +90,6 @@ abstract final class FoxyGameCreatureMessages {
   static const enumsVisibilityDistanceTypeOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsVisibilityDistanceTypeOptionsValue4);
   static const enumsVisibilityDistanceTypeOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameCreatureEnumsVisibilityDistanceTypeOptionsValue5);
   static const flagsAll = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsAll);
-  static const flagsConditionErrorTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsConditionErrorTypeOptionsValue0);
   static const flagsConditionSourceTypeOptionsValue18 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsConditionSourceTypeOptionsValue18);
   static const flagsConditionTypeOptionsValue46 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsConditionTypeOptionsValue46);
   static const flagsConditionUnitStateFlagsValue1024 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsConditionUnitStateFlagsValue1024);
@@ -167,7 +128,6 @@ abstract final class FoxyGameCreatureMessages {
   static const flagsCreatureTypeFlagOptionsValue8192 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsCreatureTypeFlagOptionsValue8192);
   static const flagsCreatureTypeFlagOptionsValue8388608 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsCreatureTypeFlagOptionsValue8388608);
   static const flagsCurse = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsCurse);
-  static const flagsDamageSchoolOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsDamageSchoolOptionsValue0);
   static const flagsDiseases = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsDiseases);
   static const flagsDive = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsDive);
   static const flagsDynamicFlagOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsDynamicFlagOptionsValue1);
@@ -290,12 +250,6 @@ abstract final class FoxyGameCreatureMessages {
   static const flagsNpcFlagOptionsValue8388608 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsNpcFlagOptionsValue8388608);
   static const flagsOldVersionNotUsed = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsOldVersionNotUsed);
   static const flagsPoison = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsPoison);
-  static const flagsResistanceSchoolOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsResistanceSchoolOptionsValue1);
-  static const flagsResistanceSchoolOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsResistanceSchoolOptionsValue2);
-  static const flagsResistanceSchoolOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsResistanceSchoolOptionsValue3);
-  static const flagsResistanceSchoolOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsResistanceSchoolOptionsValue4);
-  static const flagsResistanceSchoolOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsResistanceSchoolOptionsValue5);
-  static const flagsResistanceSchoolOptionsValue6 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsResistanceSchoolOptionsValue6);
   static const flagsSleep = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsSleep);
   static const flagsSpecialNpc = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsSpecialNpc);
   static const flagsTrainerTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameCreatureFlagsTrainerTypeOptionsValue0);

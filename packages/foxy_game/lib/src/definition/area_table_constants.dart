@@ -5,9 +5,9 @@ abstract final class AreaTableConstants {
   /// AzerothCore DBCEnums.h::AreaTeams used by AreaTableEntry::team.
   static const areaTeamOptions = {
     0: FoxyGameAreaTableMessages.optionsAreaTeamOptionsValue0,
-    2: FoxyGameAreaTableMessages.optionsAchievementFactionOptionsValue1,
-    4: FoxyGameAreaTableMessages.optionsAchievementFactionOptionsValue0,
-    6: FoxyGameAreaTableMessages.optionsAchievementFactionOptionsMinus1,
+    2: FoxyGameGlossaryMessages.factionsAlliance,
+    4: FoxyGameGlossaryMessages.factionsHorde,
+    6: FoxyGameGlossaryMessages.factionsBoth,
   };
 
   static const areaTableMaxAreaBit = 4095;

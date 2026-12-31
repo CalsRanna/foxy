@@ -50,9 +50,9 @@ abstract final class AchievementConstants {
 
   /// AzerothCore DBCEnums.h::AchievementFaction.
   static const achievementFactionOptions = {
-    -1: FoxyGameAchievementMessages.optionsAchievementFactionOptionsMinus1,
-    0: FoxyGameAchievementMessages.optionsAchievementFactionOptionsValue0,
-    1: FoxyGameAchievementMessages.optionsAchievementFactionOptionsValue1,
+    -1: FoxyGameGlossaryMessages.factionsBoth,
+    0: FoxyGameGlossaryMessages.factionsHorde,
+    1: FoxyGameGlossaryMessages.factionsAlliance,
   };
 
   /// AchievementCriteriaTimedTypes; zero means no timer.

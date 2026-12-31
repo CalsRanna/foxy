@@ -154,53 +154,26 @@ class ConditionValueConfig {
     ),
   ];
   static const conditionReputationRankFlags = <FlagItem>[
-    FlagItem(
-      0x01,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue1,
-    ),
-    FlagItem(
-      0x02,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue2,
-    ),
-    FlagItem(
-      0x04,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue4,
-    ),
-    FlagItem(
-      0x08,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue8,
-    ),
-    FlagItem(
-      0x10,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue16,
-    ),
-    FlagItem(
-      0x20,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue32,
-    ),
-    FlagItem(
-      0x40,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue64,
-    ),
-    FlagItem(
-      0x80,
-      FoxyGameConditionMessages.valuesConditionReputationRankFlagsValue128,
-    ),
+    FlagItem(0x01, FoxyGameGlossaryMessages.reputationRanksHated),
+    FlagItem(0x02, FoxyGameGlossaryMessages.reputationRanksHostile),
+    FlagItem(0x04, FoxyGameGlossaryMessages.reputationRanksUnfriendly),
+    FlagItem(0x08, FoxyGameGlossaryMessages.reputationRanksNeutral),
+    FlagItem(0x10, FoxyGameGlossaryMessages.reputationRanksFriendly),
+    FlagItem(0x20, FoxyGameGlossaryMessages.reputationRanksHonored),
+    FlagItem(0x40, FoxyGameGlossaryMessages.reputationRanksRevered),
+    FlagItem(0x80, FoxyGameGlossaryMessages.reputationRanksExalted),
   ];
   static const conditionRaceFlags = <FlagItem>[
-    FlagItem(0x001, FoxyGameConditionMessages.valuesConditionRaceFlagsValue1),
-    FlagItem(0x002, FoxyGameConditionMessages.valuesConditionRaceFlagsValue2),
-    FlagItem(0x004, FoxyGameConditionMessages.valuesConditionRaceFlagsValue4),
-    FlagItem(0x008, FoxyGameConditionMessages.valuesConditionRaceFlagsValue8),
-    FlagItem(0x010, FoxyGameConditionMessages.valuesConditionRaceFlagsValue16),
-    FlagItem(0x020, FoxyGameConditionMessages.valuesConditionRaceFlagsValue32),
-    FlagItem(0x040, FoxyGameConditionMessages.valuesConditionRaceFlagsValue64),
-    FlagItem(0x080, FoxyGameConditionMessages.valuesConditionRaceFlagsValue128),
-    FlagItem(0x200, FoxyGameConditionMessages.valuesConditionRaceFlagsValue512),
-    FlagItem(
-      0x400,
-      FoxyGameConditionMessages.valuesConditionRaceFlagsValue1024,
-    ),
+    FlagItem(0x001, FoxyGameGlossaryMessages.racesHuman),
+    FlagItem(0x002, FoxyGameGlossaryMessages.racesOrc),
+    FlagItem(0x004, FoxyGameGlossaryMessages.racesDwarf),
+    FlagItem(0x008, FoxyGameGlossaryMessages.racesNightElf),
+    FlagItem(0x010, FoxyGameGlossaryMessages.racesUndead),
+    FlagItem(0x020, FoxyGameGlossaryMessages.racesTauren),
+    FlagItem(0x040, FoxyGameGlossaryMessages.racesGnome),
+    FlagItem(0x080, FoxyGameGlossaryMessages.racesTroll),
+    FlagItem(0x200, FoxyGameGlossaryMessages.racesBloodElf),
+    FlagItem(0x400, FoxyGameGlossaryMessages.racesDraenei),
   ];
   static const conditionQuestStatusFlags = <FlagItem>[
     FlagItem(0x01, FoxyGameConditionMessages.valuesConditionTypeOptionsValue14),
@@ -257,29 +230,20 @@ class ConditionValueConfig {
     4: FoxyGameConditionMessages.valuesConditionComparisonOptionsValue4,
   };
   static const conditionClassFlags = <FlagItem>[
-    FlagItem(0x001, FoxyGameConditionMessages.valuesConditionClassFlagsValue1),
-    FlagItem(0x002, FoxyGameConditionMessages.valuesConditionClassFlagsValue2),
-    FlagItem(0x004, FoxyGameConditionMessages.valuesConditionClassFlagsValue4),
-    FlagItem(0x008, FoxyGameConditionMessages.valuesConditionClassFlagsValue8),
-    FlagItem(0x010, FoxyGameConditionMessages.valuesConditionClassFlagsValue16),
-    FlagItem(0x020, FoxyGameConditionMessages.valuesConditionClassFlagsValue32),
-    FlagItem(0x040, FoxyGameConditionMessages.valuesConditionClassFlagsValue64),
-    FlagItem(
-      0x080,
-      FoxyGameConditionMessages.valuesConditionClassFlagsValue128,
-    ),
-    FlagItem(
-      0x100,
-      FoxyGameConditionMessages.valuesConditionClassFlagsValue256,
-    ),
-    FlagItem(
-      0x400,
-      FoxyGameConditionMessages.valuesConditionClassFlagsValue1024,
-    ),
+    FlagItem(0x001, FoxyGameGlossaryMessages.classesWarrior),
+    FlagItem(0x002, FoxyGameGlossaryMessages.classesPaladin),
+    FlagItem(0x004, FoxyGameGlossaryMessages.classesHunter),
+    FlagItem(0x008, FoxyGameGlossaryMessages.classesRogue),
+    FlagItem(0x010, FoxyGameGlossaryMessages.classesPriest),
+    FlagItem(0x020, FoxyGameGlossaryMessages.classesDeathKnight),
+    FlagItem(0x040, FoxyGameGlossaryMessages.classesShaman),
+    FlagItem(0x080, FoxyGameGlossaryMessages.classesMage),
+    FlagItem(0x100, FoxyGameGlossaryMessages.classesWarlock),
+    FlagItem(0x400, FoxyGameGlossaryMessages.classesDruid),
   ];
   static const conditionBooleanOptions = <int, FoxyMessage>{
-    0: FoxyGameConditionMessages.valuesConditionBooleanOptionsValue0,
-    1: FoxyGameConditionMessages.valuesConditionBooleanOptionsValue1,
+    0: FoxyGameGlossaryMessages.commonNo,
+    1: FoxyGameGlossaryMessages.commonYes,
   };
 
   final IntegerFieldSpec<ConditionValueReference> value1;
@@ -347,9 +311,8 @@ class ConditionValueConfig {
         const IntegerEnumFieldSpec<ConditionValueReference>(
           FoxyGameConditionMessages.fieldsConditionTypeOptionsValue6,
           options: {
-            469:
-                FoxyGameConditionMessages.valuesAchievementFactionOptionsValue1,
-            67: FoxyGameConditionMessages.valuesAchievementFactionOptionsValue0,
+            469: FoxyGameGlossaryMessages.factionsAlliance,
+            67: FoxyGameGlossaryMessages.factionsHorde,
           },
         ),
       ),
@@ -578,7 +541,7 @@ class ConditionValueConfig {
       106 => const ConditionValueConfig(_unused, _unused, _unused),
       37 => _config(
         const IntegerNumberFieldSpec<ConditionValueReference>(
-          FoxyGameConditionMessages.fieldsConditionTypeOptionsValue37,
+          FoxyGameGlossaryMessages.statsHealth,
         ),
         const IntegerEnumFieldSpec<ConditionValueReference>(
           FoxyGameConditionMessages.fieldsComparisonType,

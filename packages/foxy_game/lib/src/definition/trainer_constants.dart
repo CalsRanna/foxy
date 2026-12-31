@@ -13,13 +13,13 @@ abstract final class TrainerConstants {
 
   /// Options for `trainer.Requirement` when `Type` requires a player class.
   static const trainerClassRequirementOptions = <int, FoxyMessage>{
-    0: FoxyGameTrainerMessages.optionsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     ...PlayerCreateInfoConstants.playerClassOptions,
   };
 
   /// Options for `trainer.Requirement` when `Type` requires a player race.
   static const trainerRaceRequirementOptions = <int, FoxyMessage>{
-    0: FoxyGameTrainerMessages.optionsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     ...PlayerCreateInfoConstants.playerRaceOptions,
   };
 

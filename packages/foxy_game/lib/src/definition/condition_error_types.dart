@@ -4,7 +4,7 @@ import 'package:foxy_i18n/message.dart';
 
 abstract final class ConditionErrorTypes {
   static const conditionErrorTypeOptions = <int, FoxyMessage>{
-    0: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue1,
     2: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue2,
     3: FoxyGameConditionMessages.errorTypesConditionErrorTypeOptionsValue3,

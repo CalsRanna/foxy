@@ -7,10 +7,7 @@ import 'package:foxy_i18n/message.dart';
 abstract final class CreatureFlags {
   /// Creature::LoadTemplateImmunities uses bit i for DispelType i.
   static const dispelTypeMaskOptions = [
-    FlagItem(
-      1 << 0,
-      FoxyGameCreatureMessages.flagsConditionErrorTypeOptionsValue0,
-    ),
+    FlagItem(1 << 0, FoxyGameGlossaryMessages.commonNone),
     FlagItem(1 << 1, FoxyGameCreatureMessages.flagsMagic),
     FlagItem(1 << 2, FoxyGameCreatureMessages.flagsCurse),
     FlagItem(1 << 3, FoxyGameCreatureMessages.flagsDiseases),
@@ -237,34 +234,13 @@ abstract final class CreatureFlags {
 
   /// Immunity-spell-type options
   static const spellSchoolImmuneMaskOptions = [
-    FlagItem(
-      0x01,
-      FoxyGameCreatureMessages.flagsDamageSchoolOptionsValue0,
-    ), // Physical
-    FlagItem(
-      0x02,
-      FoxyGameCreatureMessages.flagsResistanceSchoolOptionsValue1,
-    ), // Holy
-    FlagItem(
-      0x04,
-      FoxyGameCreatureMessages.flagsResistanceSchoolOptionsValue2,
-    ), // Fire
-    FlagItem(
-      0x08,
-      FoxyGameCreatureMessages.flagsResistanceSchoolOptionsValue3,
-    ), // Nature
-    FlagItem(
-      0x10,
-      FoxyGameCreatureMessages.flagsResistanceSchoolOptionsValue4,
-    ), // Frost
-    FlagItem(
-      0x20,
-      FoxyGameCreatureMessages.flagsResistanceSchoolOptionsValue5,
-    ), // Shadow
-    FlagItem(
-      0x40,
-      FoxyGameCreatureMessages.flagsResistanceSchoolOptionsValue6,
-    ), // Arcane
+    FlagItem(0x01, FoxyGameGlossaryMessages.schoolsPhysical), // Physical
+    FlagItem(0x02, FoxyGameGlossaryMessages.schoolsHoly), // Holy
+    FlagItem(0x04, FoxyGameGlossaryMessages.schoolsFire), // Fire
+    FlagItem(0x08, FoxyGameGlossaryMessages.schoolsNature), // Nature
+    FlagItem(0x10, FoxyGameGlossaryMessages.schoolsFrost), // Frost
+    FlagItem(0x20, FoxyGameGlossaryMessages.schoolsShadow), // Shadow
+    FlagItem(0x40, FoxyGameGlossaryMessages.schoolsArcane), // Arcane
   ];
 
   /// NPC-flag options

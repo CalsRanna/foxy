@@ -1,7 +1,4 @@
 options:
-  achievementFactionOptionsMinus1: "双方"
-  achievementFactionOptionsValue0: "部落"
-  achievementFactionOptionsValue1: "联盟"
   conditionTypeOptionsValue17: "成就"
   conditionTypeOptionsValue2: "物品"
   requirementTypesValue1: "任务"

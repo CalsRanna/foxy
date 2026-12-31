@@ -41,8 +41,7 @@ abstract final class GossipMenuOptionConstants {
   /// GossipMenuOption type names (OptionType value → name)
   /// Source: AzerothCore Gossip_Option enum
   static const gossipOptionTypes = {
-    0: FoxyGameGossipMenuOptionMessages
-        .optionsConditionErrorTypeOptionsValue0, // None
+    0: FoxyGameGlossaryMessages.commonNone, // None
     1: FoxyGameGossipMenuOptionMessages.optionsNpcFlagOptionsValue1, // Gossip
     2: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue2, // Questgiver
@@ -115,8 +114,8 @@ abstract final class GossipMenuOptionConstants {
   };
 
   static const gossipBooleanOptions = <int, FoxyMessage>{
-    0: FoxyGameGossipMenuOptionMessages.optionsConditionBooleanOptionsValue0,
-    1: FoxyGameGossipMenuOptionMessages.optionsConditionBooleanOptionsValue1,
+    0: FoxyGameGlossaryMessages.commonNo,
+    1: FoxyGameGlossaryMessages.commonYes,
   };
 }
 

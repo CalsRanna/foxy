@@ -56,13 +56,13 @@ abstract final class ItemConstants {
     ],
     // 3: Jewelry
     [
-      FoxyGameItemMessages.constantsGemPropertyColorOptionsValue2, // Red
-      FoxyGameItemMessages.constantsGemPropertyColorOptionsValue8, // Blue
-      FoxyGameItemMessages.constantsGemPropertyColorOptionsValue4, // Yellow
+      FoxyGameGlossaryMessages.gemColorsRed, // Red
+      FoxyGameGlossaryMessages.gemColorsBlue, // Blue
+      FoxyGameGlossaryMessages.gemColorsYellow, // Yellow
       FoxyGameItemMessages.constantsPurple, // Purple
       FoxyGameItemMessages.constantsGreen, // Green
       FoxyGameItemMessages.constantsOrange, // Orange
-      FoxyGameItemMessages.constantsGemPropertyColorOptionsValue1, // Meta
+      FoxyGameGlossaryMessages.gemColorsMeta, // Meta
       FoxyGameItemMessages.constantsSimple, // Simple
       FoxyGameItemMessages.constantsPrismatic, // Prismatic
     ],
@@ -154,18 +154,18 @@ abstract final class ItemConstants {
     ],
     // 16: Glyph
     [
-      FoxyGameItemMessages.constantsConditionErrorTypeOptionsValue0, // None
-      FoxyGameItemMessages.constantsConditionClassFlagsValue1, // Warrior
-      FoxyGameItemMessages.constantsConditionClassFlagsValue2, // Paladin
-      FoxyGameItemMessages.constantsConditionClassFlagsValue4, // Hunter
-      FoxyGameItemMessages.constantsConditionClassFlagsValue8, // Rogue
-      FoxyGameItemMessages.constantsConditionClassFlagsValue16, // Priest
-      FoxyGameItemMessages.constantsConditionClassFlagsValue32, // Death Knight
-      FoxyGameItemMessages.constantsConditionClassFlagsValue64, // Shaman
-      FoxyGameItemMessages.constantsConditionClassFlagsValue128, // Mage
-      FoxyGameItemMessages.constantsConditionClassFlagsValue256, // Warlock
-      FoxyGameItemMessages.constantsConditionErrorTypeOptionsValue0, // None
-      FoxyGameItemMessages.constantsConditionClassFlagsValue1024, // Druid
+      FoxyGameGlossaryMessages.commonNone, // None
+      FoxyGameGlossaryMessages.classesWarrior, // Warrior
+      FoxyGameGlossaryMessages.classesPaladin, // Paladin
+      FoxyGameGlossaryMessages.classesHunter, // Hunter
+      FoxyGameGlossaryMessages.classesRogue, // Rogue
+      FoxyGameGlossaryMessages.classesPriest, // Priest
+      FoxyGameGlossaryMessages.classesDeathKnight, // Death Knight
+      FoxyGameGlossaryMessages.classesShaman, // Shaman
+      FoxyGameGlossaryMessages.classesMage, // Mage
+      FoxyGameGlossaryMessages.classesWarlock, // Warlock
+      FoxyGameGlossaryMessages.commonNone, // None
+      FoxyGameGlossaryMessages.classesDruid, // Druid
     ],
   ];
 

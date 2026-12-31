@@ -1,6 +1,4 @@
 options:
-  achievementFactionOptionsValue0: "Horde"
-  achievementFactionOptionsValue1: "Alliance"
   achievementFlagOptionsValue2: "Hidden"
   conditionObjectTypeMaskFlagsValue16: "Player"
   factionMasksValue8: "Monster"

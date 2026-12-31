@@ -133,8 +133,6 @@ abstract final class FoxyGameGameObjectMessages {
   static const optionsAreaFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsAreaFlagOptionsValue2);
   static const optionsAreaFlagOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsAreaFlagOptionsValue4);
   static const optionsAreaFlagOptionsValue524288 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsAreaFlagOptionsValue524288);
-  static const optionsConditionBooleanOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsConditionBooleanOptionsValue0);
-  static const optionsConditionBooleanOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsConditionBooleanOptionsValue1);
   static const optionsDrunk = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsDrunk);
   static const optionsGameObjectChairHeightOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectChairHeightOptionsValue0);
   static const optionsGameObjectChairHeightOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectChairHeightOptionsValue1);

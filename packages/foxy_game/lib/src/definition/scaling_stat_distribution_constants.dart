@@ -10,87 +10,50 @@ abstract final class ScalingStatDistributionConstants {
   static const scalingStatDistributionStatOptions = {
     -1: FoxyGameScalingStatDistributionMessages
         .optionsScalingStatDistributionStatOptionsMinus1,
-    0: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue0,
-    1: FoxyGameScalingStatDistributionMessages
-        .optionsConditionTypeOptionsValue37,
-    3: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue3,
-    4: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue4,
-    5: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue5,
-    6: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue6,
-    7: FoxyGameScalingStatDistributionMessages.optionsItemStatTypeOptionsValue7,
-    12: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue12,
-    13: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue13,
-    14: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue14,
-    15: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue15,
-    16: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue16,
-    17: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue17,
-    18: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue18,
-    19: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue19,
-    20: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue20,
-    21: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue21,
-    22: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue22,
-    23: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue23,
-    24: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue24,
-    25: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue25,
-    26: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue26,
-    27: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue27,
-    28: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue28,
-    29: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue29,
-    30: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue30,
-    31: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue31,
-    32: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue32,
-    33: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue33,
-    34: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue34,
-    35: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue35,
-    36: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue36,
-    37: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue37,
-    38: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue38,
-    39: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue39,
+    0: FoxyGameGlossaryMessages.statsMana,
+    1: FoxyGameGlossaryMessages.statsHealth,
+    3: FoxyGameGlossaryMessages.statsAgility,
+    4: FoxyGameGlossaryMessages.statsStrength,
+    5: FoxyGameGlossaryMessages.statsIntellect,
+    6: FoxyGameGlossaryMessages.statsSpirit,
+    7: FoxyGameGlossaryMessages.statsStamina,
+    12: FoxyGameGlossaryMessages.statsDefenseSkillRating,
+    13: FoxyGameGlossaryMessages.statsDodgeRating,
+    14: FoxyGameGlossaryMessages.statsParryRating,
+    15: FoxyGameGlossaryMessages.statsBlockRating,
+    16: FoxyGameGlossaryMessages.statsMeleeHitRating,
+    17: FoxyGameGlossaryMessages.statsRangedHitRating,
+    18: FoxyGameGlossaryMessages.statsSpellHitRating,
+    19: FoxyGameGlossaryMessages.statsMeleeCritRating,
+    20: FoxyGameGlossaryMessages.statsRangedCritRating,
+    21: FoxyGameGlossaryMessages.statsSpellCritRating,
+    22: FoxyGameGlossaryMessages.statsMeleeHitTakenRating,
+    23: FoxyGameGlossaryMessages.statsRangedHitTakenRating,
+    24: FoxyGameGlossaryMessages.statsSpellHitTakenRating,
+    25: FoxyGameGlossaryMessages.statsMeleeCritTakenRating,
+    26: FoxyGameGlossaryMessages.statsRangedCritTakenRating,
+    27: FoxyGameGlossaryMessages.statsSpellCritTakenRating,
+    28: FoxyGameGlossaryMessages.statsMeleeHasteRating,
+    29: FoxyGameGlossaryMessages.statsRangedHasteRating,
+    30: FoxyGameGlossaryMessages.statsSpellHasteRating,
+    31: FoxyGameGlossaryMessages.statsHitRating,
+    32: FoxyGameGlossaryMessages.statsCritRating,
+    33: FoxyGameGlossaryMessages.statsHitTakenRating,
+    34: FoxyGameGlossaryMessages.statsCritTakenRating,
+    35: FoxyGameGlossaryMessages.statsResilienceRating,
+    36: FoxyGameGlossaryMessages.statsHasteRating,
+    37: FoxyGameGlossaryMessages.statsExpertise,
+    38: FoxyGameGlossaryMessages.statsAttackPower,
+    39: FoxyGameGlossaryMessages.statsRangedAttackPower,
     40: FoxyGameScalingStatDistributionMessages
         .optionsScalingStatDistributionStatOptionsValue40,
-    41: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue41,
-    42: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue42,
-    43: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue43,
-    44: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue44,
-    45: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue45,
-    46: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue46,
-    47: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue47,
-    48: FoxyGameScalingStatDistributionMessages
-        .optionsItemStatTypeOptionsValue48,
+    41: FoxyGameGlossaryMessages.statsBonusHealingDeprecated,
+    42: FoxyGameGlossaryMessages.statsBonusSpellDamageDeprecated,
+    43: FoxyGameGlossaryMessages.statsManaRegeneration,
+    44: FoxyGameGlossaryMessages.statsArmorPenetration,
+    45: FoxyGameGlossaryMessages.statsSpellPower,
+    46: FoxyGameGlossaryMessages.statsHealthRegeneration,
+    47: FoxyGameGlossaryMessages.statsSpellPenetration,
+    48: FoxyGameGlossaryMessages.statsBlockValue,
   };
 }

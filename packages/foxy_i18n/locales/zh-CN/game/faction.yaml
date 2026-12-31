@@ -1,6 +1,4 @@
 options:
-  achievementFactionOptionsValue0: "部落"
-  achievementFactionOptionsValue1: "联盟"
   achievementFlagOptionsValue2: "隐藏"
   conditionObjectTypeMaskFlagsValue16: "玩家"
   factionMasksValue8: "怪物"

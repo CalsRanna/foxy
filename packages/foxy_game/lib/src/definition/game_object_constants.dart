@@ -969,8 +969,8 @@ abstract final class GameObjectConstants {
     2: FoxyGameGameObjectMessages.optionsGameObjectChairHeightOptionsValue2,
   };
   static const gameObjectBooleanOptions = <int, FoxyMessage>{
-    0: FoxyGameGameObjectMessages.optionsConditionBooleanOptionsValue0,
-    1: FoxyGameGameObjectMessages.optionsConditionBooleanOptionsValue1,
+    0: FoxyGameGlossaryMessages.commonNo,
+    1: FoxyGameGlossaryMessages.commonYes,
   };
 
   /// Looks up the edit spec for a Data slot of a GameObject type.

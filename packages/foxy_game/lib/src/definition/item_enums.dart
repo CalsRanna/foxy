@@ -5,82 +5,65 @@ import 'package:foxy_i18n/message.dart';
 abstract final class ItemEnums {
   /// StatType options
   static const itemStatTypeOptions = {
-    0: FoxyGameItemMessages.enumsItemStatTypeOptionsValue0, // Mana
-    1: FoxyGameItemMessages.enumsConditionTypeOptionsValue37, // Health
+    0: FoxyGameGlossaryMessages.statsMana, // Mana
+    1: FoxyGameGlossaryMessages.statsHealth, // Health
     2: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
-    3: FoxyGameItemMessages.enumsItemStatTypeOptionsValue3, // Agility
-    4: FoxyGameItemMessages.enumsItemStatTypeOptionsValue4, // Strength
-    5: FoxyGameItemMessages.enumsItemStatTypeOptionsValue5, // Intellect
-    6: FoxyGameItemMessages.enumsItemStatTypeOptionsValue6, // Spirit
-    7: FoxyGameItemMessages.enumsItemStatTypeOptionsValue7, // Stamina
+    3: FoxyGameGlossaryMessages.statsAgility, // Agility
+    4: FoxyGameGlossaryMessages.statsStrength, // Strength
+    5: FoxyGameGlossaryMessages.statsIntellect, // Intellect
+    6: FoxyGameGlossaryMessages.statsSpirit, // Spirit
+    7: FoxyGameGlossaryMessages.statsStamina, // Stamina
     8: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
     9: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
     10: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
     11: FoxyGameItemMessages.enumsItemStatTypeOptionsValue2,
-    12: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue12, // Defense Skill Rating
-    13: FoxyGameItemMessages.enumsItemStatTypeOptionsValue13, // Dodge Rating
-    14: FoxyGameItemMessages.enumsItemStatTypeOptionsValue14, // Parry Rating
-    15: FoxyGameItemMessages.enumsItemStatTypeOptionsValue15, // Block Rating
-    16: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue16, // Melee Hit Rating
-    17: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue17, // Ranged Hit Rating
-    18: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue18, // Spell Hit Rating
-    19: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue19, // Melee Crit Rating
-    20: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue20, // Ranged Crit Rating
-    21: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue21, // Spell Crit Rating
-    22: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue22, // Melee Hit Taken Rating
-    23: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue23, // Ranged Hit Taken Rating
-    24: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue24, // Spell Hit Taken Rating
-    25: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue25, // Melee Crit Taken Rating
-    26: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue26, // Ranged Crit Taken Rating
-    27: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue27, // Spell Crit Taken Rating
-    28: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue28, // Melee Haste Rating
-    29: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue29, // Ranged Haste Rating
-    30: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue30, // Spell Haste Rating
-    31: FoxyGameItemMessages.enumsItemStatTypeOptionsValue31, // Hit Rating
-    32: FoxyGameItemMessages.enumsItemStatTypeOptionsValue32, // Crit Rating
-    33: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue33, // Hit Taken Rating
-    34: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue34, // Crit Taken Rating
-    35: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue35, // Resilience Rating
-    36: FoxyGameItemMessages.enumsItemStatTypeOptionsValue36, // Haste Rating
-    37: FoxyGameItemMessages.enumsItemStatTypeOptionsValue37, // Expertise
-    38: FoxyGameItemMessages.enumsItemStatTypeOptionsValue38, // Attack Power
-    39: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue39, // Ranged Attack Power
+    12: FoxyGameGlossaryMessages
+        .statsDefenseSkillRating, // Defense Skill Rating
+    13: FoxyGameGlossaryMessages.statsDodgeRating, // Dodge Rating
+    14: FoxyGameGlossaryMessages.statsParryRating, // Parry Rating
+    15: FoxyGameGlossaryMessages.statsBlockRating, // Block Rating
+    16: FoxyGameGlossaryMessages.statsMeleeHitRating, // Melee Hit Rating
+    17: FoxyGameGlossaryMessages.statsRangedHitRating, // Ranged Hit Rating
+    18: FoxyGameGlossaryMessages.statsSpellHitRating, // Spell Hit Rating
+    19: FoxyGameGlossaryMessages.statsMeleeCritRating, // Melee Crit Rating
+    20: FoxyGameGlossaryMessages.statsRangedCritRating, // Ranged Crit Rating
+    21: FoxyGameGlossaryMessages.statsSpellCritRating, // Spell Crit Rating
+    22: FoxyGameGlossaryMessages
+        .statsMeleeHitTakenRating, // Melee Hit Taken Rating
+    23: FoxyGameGlossaryMessages
+        .statsRangedHitTakenRating, // Ranged Hit Taken Rating
+    24: FoxyGameGlossaryMessages
+        .statsSpellHitTakenRating, // Spell Hit Taken Rating
+    25: FoxyGameGlossaryMessages
+        .statsMeleeCritTakenRating, // Melee Crit Taken Rating
+    26: FoxyGameGlossaryMessages
+        .statsRangedCritTakenRating, // Ranged Crit Taken Rating
+    27: FoxyGameGlossaryMessages
+        .statsSpellCritTakenRating, // Spell Crit Taken Rating
+    28: FoxyGameGlossaryMessages.statsMeleeHasteRating, // Melee Haste Rating
+    29: FoxyGameGlossaryMessages.statsRangedHasteRating, // Ranged Haste Rating
+    30: FoxyGameGlossaryMessages.statsSpellHasteRating, // Spell Haste Rating
+    31: FoxyGameGlossaryMessages.statsHitRating, // Hit Rating
+    32: FoxyGameGlossaryMessages.statsCritRating, // Crit Rating
+    33: FoxyGameGlossaryMessages.statsHitTakenRating, // Hit Taken Rating
+    34: FoxyGameGlossaryMessages.statsCritTakenRating, // Crit Taken Rating
+    35: FoxyGameGlossaryMessages.statsResilienceRating, // Resilience Rating
+    36: FoxyGameGlossaryMessages.statsHasteRating, // Haste Rating
+    37: FoxyGameGlossaryMessages.statsExpertise, // Expertise
+    38: FoxyGameGlossaryMessages.statsAttackPower, // Attack Power
+    39: FoxyGameGlossaryMessages.statsRangedAttackPower, // Ranged Attack Power
     40: FoxyGameItemMessages
         .enumsItemStatTypeOptionsValue40, // Feral Attack Power, not in 3.3.5a
-    41: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue41, // Spell Healing Done, deprecated
-    42: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue42, // Spell Damage Done, deprecated
-    43: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue43, // Mana Regeneration
-    44: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue44, // Armor Penetration
-    45: FoxyGameItemMessages.enumsItemStatTypeOptionsValue45, // Spell Power
-    46: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue46, // Health Regeneration
-    47: FoxyGameItemMessages
-        .enumsItemStatTypeOptionsValue47, // Spell Penetration
-    48: FoxyGameItemMessages.enumsItemStatTypeOptionsValue48, // Block Value
+    41: FoxyGameGlossaryMessages
+        .statsBonusHealingDeprecated, // Spell Healing Done, deprecated
+    42: FoxyGameGlossaryMessages
+        .statsBonusSpellDamageDeprecated, // Spell Damage Done, deprecated
+    43: FoxyGameGlossaryMessages.statsManaRegeneration, // Mana Regeneration
+    44: FoxyGameGlossaryMessages.statsArmorPenetration, // Armor Penetration
+    45: FoxyGameGlossaryMessages.statsSpellPower, // Spell Power
+    46: FoxyGameGlossaryMessages.statsHealthRegeneration, // Health Regeneration
+    47: FoxyGameGlossaryMessages.statsSpellPenetration, // Spell Penetration
+    48: FoxyGameGlossaryMessages.statsBlockValue, // Block Value
   };
 
   /// ObjectMgr::LoadItemTemplates selects the special learning format by slot one.
@@ -104,7 +87,7 @@ abstract final class ItemEnums {
 
   /// Sheath options (SharedDefines.h `MAX_SHEATHETYPE = 8`, 0..7)
   static const itemSheathOptions = {
-    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0, // None
+    0: FoxyGameGlossaryMessages.commonNone, // None
     1: FoxyGameItemMessages.enumsItemSheathOptionsValue1, // Two-Hand
     2: FoxyGameItemMessages.enumsItemSheathOptionsValue2, // Staff
     3: FoxyGameItemMessages.enumsItemSheathOptionsValue3, // One-Hand
@@ -118,14 +101,14 @@ abstract final class ItemEnums {
 
   /// AzerothCore reputation rank, where `MAX_REPUTATION_RANK` is 8.
   static const itemReputationRankOptions = {
-    0: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue1,
-    1: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue2,
-    2: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue4,
-    3: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue8,
-    4: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue16,
-    5: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue32,
-    6: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue64,
-    7: FoxyGameItemMessages.enumsConditionReputationRankFlagsValue128,
+    0: FoxyGameGlossaryMessages.reputationRanksHated,
+    1: FoxyGameGlossaryMessages.reputationRanksHostile,
+    2: FoxyGameGlossaryMessages.reputationRanksUnfriendly,
+    3: FoxyGameGlossaryMessages.reputationRanksNeutral,
+    4: FoxyGameGlossaryMessages.reputationRanksFriendly,
+    5: FoxyGameGlossaryMessages.reputationRanksHonored,
+    6: FoxyGameGlossaryMessages.reputationRanksRevered,
+    7: FoxyGameGlossaryMessages.reputationRanksExalted,
   };
 
   /// Quality options
@@ -209,14 +192,14 @@ abstract final class ItemEnums {
   };
 
   static const itemAmmoTypeOptions = {
-    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     2: FoxyGameItemMessages.enumsArrow,
     3: FoxyGameItemMessages.enumsBullet,
   };
 
   /// PageTextMaterial.dbc IDs (`0` = none).
   static const itemPageMaterialOptions = {
-    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0,
+    0: FoxyGameGlossaryMessages.commonNone,
     1: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue1,
     2: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue2,
     3: FoxyGameItemMessages.enumsItemPageMaterialOptionsValue3,
@@ -228,7 +211,7 @@ abstract final class ItemEnums {
 
   /// FoodType options
   static const itemFoodTypeOptions = {
-    0: FoxyGameItemMessages.enumsConditionErrorTypeOptionsValue0, // None
+    0: FoxyGameGlossaryMessages.commonNone, // None
     1: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue1, // Meat
     2: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue2, // Fish
     3: FoxyGameItemMessages.enumsItemFoodTypeOptionsValue3, // Cheese

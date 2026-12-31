@@ -123,9 +123,6 @@ abstract final class FoxyGameAchievementMessages {
   static const optionsAchievementCriteriaTypeOptionsValue97 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementCriteriaTypeOptionsValue97);
   static const optionsAchievementCriteriaTypeOptionsValue98 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementCriteriaTypeOptionsValue98);
   static const optionsAchievementCriteriaTypeOptionsValue99 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementCriteriaTypeOptionsValue99);
-  static const optionsAchievementFactionOptionsMinus1 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementFactionOptionsMinus1);
-  static const optionsAchievementFactionOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementFactionOptionsValue0);
-  static const optionsAchievementFactionOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementFactionOptionsValue1);
   static const optionsAchievementFlagOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementFlagOptionsValue1);
   static const optionsAchievementFlagOptionsValue128 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementFlagOptionsValue128);
   static const optionsAchievementFlagOptionsValue16 = FoxyMessage.of(FoxyMessageId.gameAchievementOptionsAchievementFlagOptionsValue16);
