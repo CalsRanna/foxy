@@ -38,82 +38,83 @@ void main(List<String> args) {
 
 const _constGroupSingular = {
   'assets': 'Asset',
-  'errors': 'Error',
   'filters': 'Filter',
-  'modules': 'Module',
   'tabs': 'Tab',
   'uiDefaults': 'UiDefault',
 };
 
 const _dartReservedWords = {
+  ..._dartStrictReservedWords,
   'abstract',
   'as',
-  'assert',
   'async',
   'await',
   'base',
+  'covariant',
+  'deferred',
+  'dynamic',
+  'export',
+  'extension',
+  'external',
+  'factory',
+  'Function',
+  'get',
+  'hide',
+  'implements',
+  'import',
+  'interface',
+  'late',
+  'library',
+  'mixin',
+  'of',
+  'on',
+  'operator',
+  'part',
+  'required',
+  'sealed',
+  'set',
+  'show',
+  'static',
+  'sync',
+  'typedef',
+  'when',
+  'yield',
+};
+
+const _dartStrictReservedWords = {
+  'assert',
   'break',
   'case',
   'catch',
   'class',
   'const',
   'continue',
-  'covariant',
   'default',
-  'deferred',
   'do',
-  'dynamic',
   'else',
   'enum',
-  'export',
   'extends',
-  'extension',
-  'external',
-  'factory',
   'false',
   'final',
   'finally',
   'for',
-  'Function',
-  'get',
-  'hide',
   'if',
-  'implements',
-  'import',
   'in',
-  'interface',
   'is',
-  'late',
-  'library',
-  'mixin',
   'new',
   'null',
-  'of',
-  'on',
-  'operator',
-  'part',
-  'required',
   'rethrow',
   'return',
-  'sealed',
-  'set',
-  'show',
-  'static',
   'super',
   'switch',
-  'sync',
   'this',
   'throw',
   'true',
   'try',
-  'type',
-  'typedef',
   'var',
   'void',
-  'when',
   'while',
   'with',
-  'yield',
 };
 
 /// Produces typed message IDs, grouped const message classes, a fluent accessor
@@ -140,7 +141,8 @@ GeneratedTexts generate(
     if (FoxyCatalogRules.constantsOnly(path)) continue;
     var group = '';
     for (final part in path.split('.')) {
-      if (!RegExp(r'^[a-z]').hasMatch(part)) {
+      if (!RegExp(r'^[a-z]').hasMatch(part) ||
+          _dartStrictReservedWords.contains(part)) {
         throw FormatException('Invalid member: $path');
       }
       groups.putIfAbsent(group, () => {}).add(part);
@@ -177,6 +179,7 @@ GeneratedTexts generate(
   final constMembersByClass = <String, Set<String>>{};
   for (final entry in entryList) {
     if (entry.names.isNotEmpty) continue;
+    if (!FoxyCatalogRules.emitsConstMessage(entry.path)) continue;
     final (:className, :namespace, :member) = _constTarget(entry.path);
     if (!RegExp(r'^[a-z][a-zA-Z0-9]*$').hasMatch(member) ||
         _dartReservedWords.contains(member)) {

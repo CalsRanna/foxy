@@ -20,19 +20,19 @@ void main() {
   });
 
   test('FoxyMessage supports const constants, value equality, and fields', () {
-    const constantSave = FoxyCommonMessages.save;
-    const constantField = FoxyModuleMessages.itemTemplateFieldsName;
-    final runtimeSave = msg.common.save;
-    final runtimeField = msg.modules.itemTemplate.fields.name;
+    const constantAsset = FoxyAssetMessages.extracting;
+    const constantTab = FoxyTabMessages.addon;
+    final runtimeAsset = msg.assets.extracting;
+    final runtimeTab = msg.tabs.addon;
 
-    expect(constantSave, runtimeSave);
-    expect(constantSave.hashCode, runtimeSave.hashCode);
-    expect(constantSave.key, 'common.save');
-    expect(constantSave.toString(), 'FoxyMessage(common.save)');
+    expect(constantAsset, runtimeAsset);
+    expect(constantAsset.hashCode, runtimeAsset.hashCode);
+    expect(constantAsset.key, 'assets.extracting');
+    expect(constantAsset.toString(), 'FoxyMessage(assets.extracting)');
 
-    expect(constantField, runtimeField);
-    expect(FoxyTexts.english.resolve(constantField), 'Name');
-    expect(FoxyTexts.chinese.resolve(constantField), '名称');
+    expect(constantTab, runtimeTab);
+    expect(FoxyTexts.english.resolve(constantTab), 'Additional attributes');
+    expect(FoxyTexts.chinese.resolve(constantTab), '附加属性');
 
     expect(msg.common.results(2), msg.common.results(2));
     expect(msg.common.results(2).hashCode, msg.common.results(2).hashCode);
@@ -102,60 +102,69 @@ void main() {
     );
     expect(output.zh, contains(long));
     expect(output.en, contains(long));
+    expect(output.constFiles, isEmpty);
     expect(
-      output.constFiles['foxy_module_messages.dart'],
-      contains(
-        'static const demoFieldsName = FoxyMessage.of('
-        'FoxyMessageId.modulesDemoFieldsName);',
-      ),
+      output.terms,
+      contains('R get name => _emit(FoxyMessageId.modulesDemoFieldsName);'),
     );
   });
 
-  test('generator supports generic int plurals and explicit plural markers', () {
-    final zh = {
-      'common.yaml':
-          'items: "{total:int} 项"\n'
-          'summary: "{done:int,plural}/{all:int}"\n'
-          'save: "保存"',
-    };
-    final en = {
-      'common.yaml':
-          'items:\n  one: "{total} item"\n  other: "{total} items"\n'
-          'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
-          'save: "Save"',
-    };
-    final output = generator.generate(zh, en);
-    expect(output.id, contains('commonItems("common.items", pluralSlot: 0)'));
-    expect(
-      output.id,
-      contains('commonSummary("common.summary", pluralSlot: 1)'),
-    );
-    expect(
-      output.constFiles['foxy_common_messages.dart'],
-      contains('static const save = FoxyMessage.of(FoxyMessageId.commonSave);'),
-    );
-    expect(
-      output.constBarrel,
-      contains(
-        "export 'package:foxy_i18n/src/l10n/const/foxy_common_messages.dart';",
-      ),
-    );
+  test(
+    'generator supports generic int plurals and explicit plural markers',
+    () {
+      final zh = {
+        'common.yaml':
+            'items: "{total:int} 项"\n'
+            'summary: "{done:int,plural}/{all:int}"\n'
+            'save: "保存"',
+        'tabs.yaml': 'addon: "附加信息"',
+      };
+      final en = {
+        'common.yaml':
+            'items:\n  one: "{total} item"\n  other: "{total} items"\n'
+            'summary:\n  one: "{done} of {all} item"\n  other: "{done} of {all} items"\n'
+            'save: "Save"',
+        'tabs.yaml': 'addon: "Addon"',
+      };
+      final output = generator.generate(zh, en);
+      expect(output.id, contains('commonItems("common.items", pluralSlot: 0)'));
+      expect(
+        output.id,
+        contains('commonSummary("common.summary", pluralSlot: 1)'),
+      );
+      expect(
+        output.constFiles.containsKey('foxy_common_messages.dart'),
+        isFalse,
+      );
+      expect(
+        output.constFiles['foxy_tab_messages.dart'],
+        contains(
+          'static const addon = FoxyMessage.of(FoxyMessageId.tabsAddon);',
+        ),
+      );
+      expect(
+        output.constBarrel,
+        contains(
+          "export 'package:foxy_i18n/src/l10n/const/foxy_tab_messages.dart';",
+        ),
+      );
 
-    expect(
-      () => generator.generate(
-        {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
-        {'common.yaml': 'bad: "{a} {b}"'},
-      ),
-      throwsFormatException,
-    );
-    expect(
-      () => generator.generate(
-        {'filters.yaml': 'bad: "缺少列名后缀"'},
-        {'filters.yaml': 'bad: "Missing column suffix"'},
-      ),
-      throwsFormatException,
-    );
-  });
+      expect(
+        () => generator.generate(
+          {'common.yaml': 'bad: "{a:int,plural} {b:int,plural}"'},
+          {'common.yaml': 'bad: "{a} {b}"'},
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => generator.generate(
+          {'filters.yaml': 'bad: "缺少列名后缀"'},
+          {'filters.yaml': 'bad: "Missing column suffix"'},
+        ),
+        throwsFormatException,
+      );
+    },
+  );
 
   test('ambiguous sources, invalid paths and invalid generation inputs are rejected', () {
     expect(

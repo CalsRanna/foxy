@@ -28,11 +28,11 @@ flowchart TB
     LSC["LanguageSchema<br/>解析参数类型 / pluralSlot / 单跳引用"]
     LC["LanguageCompiler<br/>编译模板为字面量+槽位数组 + 缺键/占位符校验"]
     FCR["FoxyCatalogRules<br/>静态命名空间与筛选标签格式约束"]
-    GEN["generate_i18n.dart<br/>产出 45 个生成文件（--check 与 check_unused_i18n 接入 check.sh）"]
+    GEN["generate_i18n.dart<br/>产出 34 个生成文件（--check 与 check_unused_i18n 接入 check.sh）"]
   end
 
   subgraph Runtime["3. foxy_i18n 双公开入口"]
-    MSG["package:foxy_i18n/message.dart (轻量入口)<br/>FoxyMessageId / FoxyMessage<br/>40 个 Foxy*Messages / FoxyMessageAccessors.msg"]
+    MSG["package:foxy_i18n/message.dart (轻量入口)<br/>FoxyMessageId / FoxyMessage<br/>29 个 Foxy*Messages / FoxyMessageAccessors.msg"]
     FULL["package:foxy_i18n/foxy_i18n.dart (完整运行时)<br/>导出 message.dart + FoxyTexts<br/>FoxyTranslationsZh / FoxyTranslationsEn"]
   end
 
@@ -57,11 +57,11 @@ flowchart TB
 | 指标 | 数值 | 说明 |
 | --- | --- | --- |
 | YAML 文件数 | 95 组（中/英各 95 个） | 分布在公共目录、`modules/` 与 `game/` |
-| 总词条数（`FoxyMessageId`） | 8,719 | 无参编译期常量 8,429 + 参数化 290（含复数 10 条） |
+| 总词条数（`FoxyMessageId`） | 8,733 | 静态文案 8,442（其中编译期常量 5,913）+ 参数化 291（含复数 10 条） |
 | 命名空间类型数 | 309 | 全部以 Dart 3 `extension type` 生成 |
 | `@common.*` 单跳引用数 | 61 | 中文基准中显式引用的次数 |
-| 生成代码总规模 | 39,155 行 / ~2.41 MB | 45 个文件（4 个 `.g.dart` + `foxy_const_messages.dart` + 40 个 `const/*.dart`，后者合计 ~0.96 MB） |
-| 纯文本去重统计 | 8,429 条中 6,500 条唯一 | 约 1,929 处重复文案（如「编号」41 次、「备注」27 次） |
+| 生成代码总规模 | 36,572 行 / ~2.14 MB | 34 个文件（4 个 `.g.dart` + `foxy_const_messages.dart` + 29 个 `const/*.dart`，后者合计 ~0.68 MB） |
+| 纯文本去重统计 | 8,442 条中 6,500 条唯一 | 约 1,942 处重复文案（如「编号」39 次、「备注」26 次） |
 
 按顶级命名空间分布，**90%+** 为游戏领域定义、表单字段与元数据：
 
@@ -75,7 +75,7 @@ flowchart TB
 ## 2. 现有核心设计亮点
 
 ### 2.1 双入口分层与编译期常量
-- **轻量入口** [message.dart](../packages/foxy_i18n/lib/message.dart)：仅暴露 `FoxyMessageId`、`FoxyMessage`、分组编译期常量（40 个 `Foxy*Messages` 常量类，由 [foxy_const_messages.dart](../packages/foxy_i18n/lib/src/l10n/foxy_const_messages.dart) 导出）与 `FoxyMessageAccessors.msg`，不拉入中英文预编译译文表。
+- **轻量入口** [message.dart](../packages/foxy_i18n/lib/message.dart)：仅暴露 `FoxyMessageId`、`FoxyMessage`、分组编译期常量（29 个 `Foxy*Messages` 常量类，覆盖 `game.*`、`metadata`、`filters`、`tabs`、`uiDefaults`、`assets`、`language`，由 [foxy_const_messages.dart](../packages/foxy_i18n/lib/src/l10n/foxy_const_messages.dart) 导出）与 `FoxyMessageAccessors.msg`，不拉入中英文预编译译文表。
 - **完整入口** [foxy_i18n.dart](../packages/foxy_i18n/lib/foxy_i18n.dart)：导出 `message.dart` 与 [FoxyTexts](../packages/foxy_i18n/lib/src/l10n/foxy_texts.dart) 渲染运行时。
 - [FoxyMessage](../packages/foxy_i18n/lib/src/l10n/foxy_message.dart) 为不可变值对象，支持 `const` 构造（`FoxyMessage.of`）和值相等性（`==` / `hashCode`），并提供 `FoxyMessage.literal` 容纳不可翻译的内部技术码与测试夹具。
 - 该设计使注解（`@FoxyFieldMeaning`）、游戏静态定义（`foxy_game`）、密封异常映射（[FoxyExceptions.describe](../packages/foxy_core/lib/src/exception/foxy_exceptions.dart)）与后台 Isolate Worker 都能跨层安全传递强类型消息，直至 UI 边界再由 `context.t.resolve(...)` 求值。
@@ -122,7 +122,7 @@ flowchart TB
 | 维度 | 演进版自研（推荐） | 域分片去中心化（各包自治词库） | 维持现状 | 迁移主流库（slang / gen-l10n） |
 | --- | --- | --- | --- | --- |
 | 编译期常量与纯 Dart 兼容 | 完整支持 | 完整支持 | 完整支持 | 弱（难无缝接入注解与纯 Dart） |
-| IDE 补全与可读性 | 极佳（按域分层） | 极佳（按包隔离） | 良好（已按 40 个 `Foxy*Messages` 分组） | 中等 |
+| IDE 补全与可读性 | 极佳（按域分层） | 极佳（按包隔离） | 良好（已收敛为 29 个 `Foxy*Messages` 分组） | 中等 |
 | 增量编译影响面 | 中等 | 极小（改模块不伤底层包） | 大（改一字全库重编） | 中等 |
 | 多语种 / 社区语言包扩展 | 易扩展 | 需汇总注册表 | 需改引擎 | 原生支持 CLDR |
 | 改造成本 | 低（平滑演进） | 高（需改多包构建流） | 零 | 极高（需重写跨层消息体系） |
@@ -132,9 +132,9 @@ flowchart TB
 ## 4. 五大可演进方向与痛点分析
 
 ### 4.1 拆分平铺的 `FoxyConstMessages`，消除超长常量与“跨表借词”（已落地分组拆分）
-- **原痛点**：旧 `foxy_const_messages.g.dart` 单文件 1.0 MB / 8,439 行，全部常量平铺在同一类中。最长标识符达 75 字符；[item_enums.dart](../packages/foxy_game/lib/src/definition/item_enums.dart#L8-L10) 中仍存在跨表借用无关常量（如借用 `ConditionTypeOptionsValue37` 表示 “Health”）的情况。
-- **已落地改进**：按顶层命名空间 + `game/*` 23 个子域拆分生成 40 个 `Foxy*Messages` 常量类（位于 `packages/foxy_i18n/lib/src/l10n/const/`，由 `foxy_const_messages.dart` 统一导出），并同步迁移全库调用点、生成器与 `standard_input_placeholder` 规则。
-- **后续可选深化**：对游戏术语引入共享术语表（如 `@glossary.health`）与语义键名，彻底消除跨枚举借词。
+- **原痛点**：旧 `foxy_const_messages.g.dart` 单文件 1.0 MB / 8,439 行，全部常量平铺在同一类中且把仅在运行时访问的命名空间（`modules`、`common`、`shell` 等）也无差别生成了 2,500+ 个无用常量；早期游戏枚举中还存在跨表借词。
+- **已落地改进**：按 `game/*` 23 个子域及 `metadata`/`filters`/`tabs`/`uiDefaults`/`assets`/`language` 收敛生成 29 个 `Foxy*Messages` 常量类（位于 `packages/foxy_i18n/lib/src/l10n/const/`，由 `foxy_const_messages.dart` 统一导出），移除 11 个纯运行时命名空间的 2,529 个冗余常量，并同步迁移全库调用点、生成器与 `standard_input_placeholder` 规则。
+- **后续可选深化**：清理 `game/*.yaml` 中残留的历史跨概念污染键名（如 `spell.yaml`/`item.yaml` 内的 `condition*` 键），并引入共享游戏术语表（如 `@game.glossary.*`）。
 
 ### 4.2 解耦中心化单仓库词典，按需演进为域分片（Domain-Sharded Catalog）
 - **痛点**：`foxy_i18n` 位于依赖最底层却集中承载所有 95 组业务 YAML，[FoxyCatalogRules](../packages/foxy_i18n/tool/src/foxy_catalog_rules.dart) 反向耦合上层业务命名规范；全局单一 `FoxyMessageId` 枚举导致修改任意业务模块文案即触发几乎全 Workspace 重编。
@@ -165,7 +165,7 @@ flowchart TB
 结合项目「存在更简单的做法时优先采用，不为假设的需求增加抽象」的原则，建议分两档推进：
 
 1. **近期高性价比（随时可做，风险低、体感收益直接）**
-   - **4.1 分层常量命名空间**（已完成）：拆分 `FoxyConstMessages` 为 40 个 `Foxy*Messages` 常量类，改善日常编码与阅读体验。
+   - **4.1 分层常量命名空间**（已完成）：拆分并收敛 `FoxyConstMessages` 为 29 个 `Foxy*Messages` 常量类，移除 11 个纯运行时命名空间的冗余常量，改善日常编码与阅读体验。
    - **4.5 收敛 `FoxyUiLabels` / `FoxyUiDefaults`**（已完成）：合并为 `FoxyUiStrings` + `FoxyUiLabels.of(context)`，并在 `FoxyTextScope` 中按 `FoxyTexts` 缓存实例修复误重建缺陷。
    - **4.3 死词条静态检查**（已完成）：已实现语义级 `tool/check_unused_i18n.dart` 并接入 `./check.sh`，同时清理了 2 条历史僵尸词条。
 2. **远期按需触发（出现真实业务诉求时再开启）**

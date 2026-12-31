@@ -8,14 +8,14 @@ void main() {
     'typed messages need no catalog, including fields and nested reasons',
     () {
       const msg = FoxyMessageAccessors.msg;
-      expect(msg.common.save, FoxyCommonMessages.save);
+      expect(msg.assets.extracting, FoxyAssetMessages.extracting);
       expect(
         msg.common.results(2),
         const FoxyMessage.of(FoxyMessageId.commonResults, [2]),
       );
       final failure = msg.errors.saveFailed(msg.errors.duplicateKey);
       expect(failure.id, FoxyMessageId.errorsSaveFailed);
-      expect(failure.args, [FoxyErrorMessages.duplicateKey]);
+      expect(failure.args, [msg.errors.duplicateKey]);
       expect(() => failure.args.clear(), throwsUnsupportedError);
       final archiveError = msg.assets.noLocaleArchives(
         folders: 'zhCN',
@@ -31,17 +31,15 @@ void main() {
   );
 
   test('message entrypoint supports const FoxyMessage', () {
-    const save = FoxyCommonMessages.save;
-    const field = FoxyModuleMessages.itemTemplateFieldsName;
-    const direct = FoxyMessage.of(FoxyMessageId.commonSave);
-    const directField = FoxyMessage.of(
-      FoxyMessageId.modulesItemTemplateFieldsName,
-    );
+    const extracting = FoxyAssetMessages.extracting;
+    const addon = FoxyTabMessages.addon;
+    const directExtracting = FoxyMessage.of(FoxyMessageId.assetsExtracting);
+    const directAddon = FoxyMessage.of(FoxyMessageId.tabsAddon);
 
-    expect(save, direct);
-    expect(field, directField);
-    expect(save.id, FoxyMessageId.commonSave);
-    expect(save.key, 'common.save');
-    expect(field.key, 'modules.itemTemplate.fields.name');
+    expect(extracting, directExtracting);
+    expect(addon, directAddon);
+    expect(extracting.id, FoxyMessageId.assetsExtracting);
+    expect(extracting.key, 'assets.extracting');
+    expect(addon.key, 'tabs.addon');
   });
 }
