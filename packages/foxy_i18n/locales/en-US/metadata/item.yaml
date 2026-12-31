@@ -19,7 +19,7 @@ itemEnchantmentTemplate:
   chance: "Chance"
   chanceDescription: "Selection weight for a random property or suffix under the same entry. The weights typically total 100."
   conflict: "Conflict"
-  ench: "Ench"
+  ench: "Random enchantment ID"
   enchDescription: "ID from ItemRandomProperties.dbc or ItemRandomSuffix.dbc, depending on which the item uses."
   unbound: "Unbound"
 itemExtendedCost:
@@ -169,7 +169,7 @@ itemTemplate:
   "spellTrigger5": "Spell trigger 5"
   stackable: "Stack size"
   stackableDescription: "Maximum items per bag slot. Equipment usually stacks to 1."
-  startquest: "Startquest"
+  startquest: "Start quest"
   "statType1": "Stat type 1"
   "statType10": "Stat type 10"
   "statType2": "Stat type 2"

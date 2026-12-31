@@ -184,7 +184,7 @@ npcTrainer:
   reqSkillLine: "Required skill"
 npcVendor:
   extendedCost: "Ext. cost ID"
-  incrtime: "Incrtime"
+  incrtime: "Restock interval"
   incrtimeDescription: "Seconds before a limited-stock item is restocked by one purchase quantity."
   item: "Item or vendor list"
   itemDescription: "A positive ID sells an item from item_template.entry. A negative ID references a shared vendor list."

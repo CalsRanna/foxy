@@ -101,7 +101,7 @@ gameEvent:
   holidayStage: "Phase"
   holidayStageDescription: "Phase index in Holidays.dbc for multi-phase holidays. Use 0 for a single phase."
   lengthDescription: "Duration of each occurrence in minutes."
-  occurence: "Occurence"
+  occurence: "Occurrence"
   occurenceDescription: "Interval in minutes between event start times."
   startTime: "Start time"
   startTimeDescription: "First event start time (YYYY-MM-DD HH:MM:SS)."
