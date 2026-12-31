@@ -4,7 +4,7 @@ import 'package:foxy_generator/src/catalog/route_registry_generator.dart';
 import 'package:foxy_generator/src/entity/entity_generator.dart';
 import 'package:foxy_generator/src/repository/repository_filter_generator.dart';
 import 'package:foxy_generator/src/repository/repository_generator.dart';
-import 'package:foxy_generator/src/semantics/semantics_generator.dart';
+import 'package:foxy_generator/src/semantics/semantics_builder.dart';
 import 'package:foxy_generator/src/view_model/detail_view_model_generator.dart';
 import 'package:foxy_generator/src/view_model/linked_detail_generator.dart';
 import 'package:foxy_generator/src/view_model/linked_list_generator.dart';
@@ -48,14 +48,10 @@ Builder foxyRoutesBuilder(BuilderOptions options) {
   );
 }
 
-/// Aggregates `@FoxyFieldMeaning` annotations across entity files into the
-/// shared game data field registry.
+/// Aggregates `@FoxyFieldMeaning` annotations across entity files into one
+/// generated part per game data domain next to the shared field registry.
 Builder foxySemanticsBuilder(BuilderOptions options) {
-  return SharedPartBuilder(
-    [const FoxySemanticsGenerator()],
-    'foxy_semantics',
-    writeDescriptions: false,
-  );
+  return const FoxySemanticsBuilder();
 }
 
 // Generators are ordered by name (FoxyDetailViewModelGenerator <

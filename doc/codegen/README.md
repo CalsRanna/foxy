@@ -35,7 +35,7 @@ packages/foxy_annotation/lib/
 packages/foxy_generator/
 ├── build.yaml                         # 6 个 Builder 声明（auto_apply: dependents）
 └── lib/
-    ├── builder.dart                   # build_runner Builder 入口（5 个 SharedPartBuilder + 1 个 LibraryBuilder）
+    ├── builder.dart                   # build_runner Builder 入口（4 个 SharedPartBuilder + 1 个 LibraryBuilder + 1 个自定义 Builder）
     └── src/
         ├── catalog/                   # 跨文件聚合目录（feature_catalog_generator / route_registry_generator）
         ├── entity/                    # Entity（reader / validator / model / emitter / generator）
@@ -49,7 +49,7 @@ packages/foxy_generator/
 
 ### 六组 Builder，一条流水线
 
-`builder.dart` 注册 6 组 Builder，由 `build.yaml` 限定输入范围。5 组 `SharedPartBuilder` 先在构建缓存中写入 `.g.part` 片段，再由 `combining_builder` 合并到源文件旁的 `.g.dart`。路由用 `LibraryBuilder` 直接生成独立的 `.routes.g.dart` 库。
+`builder.dart` 注册 6 组 Builder，由 `build.yaml` 限定输入范围。4 组 `SharedPartBuilder` 先在构建缓存中写入 `.g.part` 片段，再由 `combining_builder` 合并到源文件旁的 `.g.dart`。路由用 `LibraryBuilder` 直接生成独立的 `.routes.g.dart` 库；字段语义用自定义 `Builder` 按业务域直接写出 9 个 `.g.dart` part 文件。
 
 | Builder | 生成器（按名排序） | 输入范围 | 输出 |
 | --- | --- | --- | --- |
@@ -57,14 +57,14 @@ packages/foxy_generator/
 | `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
 | `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
 | `foxy_routes` | `FoxyRouteRegistryGenerator` | `lib/app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（独立库，`RouteRegistry` 表/主键 → 路由注册表） |
-| `foxy_semantics` | `FoxySemanticsGenerator` | `lib/feature/game_data/semantics/game_data_field_semantics.dart` | `game_data_field_semantics.g.dart`（全量表字段语义注册表） |
+| `foxy_semantics` | `FoxySemanticsBuilder` | `lib/feature/game_data/semantics/game_data_field_semantics.dart` | `game_data_field_semantics.<domain>.g.dart` ×9（按业务域拆分的字段语义 part，由宿主 `GameDataFieldSemantics.values` 合并） |
 | `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
 
 要点:
 
 - 同一个 `SharedPartBuilder` 中的生成器按类名排序写入同一 part，遵守 Dart 顶层成员的排序约定（`FoxyDetail...` < `FoxyLinkedDetail...` < `FoxyLinkedList...` < `FoxyList...`）。
 - **Repository 生成器拆两个**:`FoxyRepositoryFilterGenerator` 生成公开 `Filter` 类(顶层,在前),`FoxyRepositoryGenerator` 生成私有 mixin(在后)——同样是「Sort Members」约定。
-- 5 组 `SharedPartBuilder` 均设置 `writeDescriptions: false`，省略各生成器的说明。路由库保留 `FoxyRouteRegistryGenerator` 说明，通过 `import` 引用。
+- 4 组 `SharedPartBuilder` 均设置 `writeDescriptions: false`，省略各生成器的说明。路由库保留 `FoxyRouteRegistryGenerator` 说明，通过 `import` 引用；字段语义由 `FoxySemanticsBuilder` 直接写出并格式化。
 
 ### 注解 → 生成器 → part 的完整数据流
 

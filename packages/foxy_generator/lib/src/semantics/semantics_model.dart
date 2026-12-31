@@ -1,3 +1,24 @@
+/// Game data domains under `lib/feature/game_data/` that own field meanings.
+///
+/// Each domain emits its own `<host>.<domain>.g.dart` part next to the shared
+/// registry host. Keep this list in sync with the `foxy_semantics` build
+/// extensions in `packages/foxy_generator/build.yaml` and
+/// `packages/foxy/build.yaml`.
+const semanticsDomains = <String>[
+  'creature',
+  'dialogue',
+  'item',
+  'loot',
+  'quest',
+  'reference',
+  'rule',
+  'spell',
+  'world',
+];
+
+/// Game data domain directory name -> table meanings declared by that domain.
+typedef DomainMeanings = Map<String, TableMeanings>;
+
 /// Physical table name -> physical column name -> resolved meaning.
 typedef TableMeanings = Map<String, Map<String, ColumnMeaning>>;
 

@@ -47,7 +47,15 @@ builders:
     import: "package:foxy_generator/builder.dart"
     builder_factories: ["foxySemanticsBuilder"]
     build_extensions:
-      ".dart": [".foxy_semantics.g.part"]
+      ".dart":
+        - ".creature.g.dart"
+        - ".dialogue.g.dart"
+        - ".item.g.dart"
+        - ".loot.g.dart"
+        - ".quest.g.dart"
+        - ".reference.g.dart"
+        - ".rule.g.dart"
+        - ".spell.g.dart"
+        - ".world.g.dart"
     auto_apply: dependents
-    build_to: cache
-    applies_builders: ["source_gen:combining_builder"]
+    build_to: source

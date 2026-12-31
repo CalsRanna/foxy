@@ -4,28 +4,27 @@ import 'package:foxy_generator/src/shared/dart_literal.dart';
 final class SemanticsEmitter {
   const SemanticsEmitter();
 
-  String emit(TableMeanings tables) {
+  /// Emits the part body for one game data [domain] as a private constant
+  /// table map, composed into `GameDataFieldSemantics.values` by the host.
+  String emitDomain(String domain, TableMeanings tables) {
     final buffer = StringBuffer()
-      ..writeln('abstract final class GameDataFieldSemantics {')
       ..writeln(
-        '  static const values = '
+        'const _${domain}Semantics = '
         '<String, Map<String, ColumnSemantics>>{',
       );
     final tableNames = tables.keys.toList()..sort();
     for (final table in tableNames) {
-      buffer.writeln('    ${dartStringLiteral(table)}: {');
+      buffer.writeln('  ${dartStringLiteral(table)}: {');
       final columns = tables[table]!;
       final columnNames = columns.keys.toList()..sort();
       for (final column in columnNames) {
         buffer.writeln(
-          '      ${dartStringLiteral(column)}: ${_emitMeaning(columns[column]!)},',
+          '    ${dartStringLiteral(column)}: ${_emitMeaning(columns[column]!)},',
         );
       }
-      buffer.writeln('    },');
+      buffer.writeln('  },');
     }
-    buffer
-      ..writeln('  };')
-      ..writeln('}');
+    buffer.writeln('};');
     return buffer.toString();
   }
 

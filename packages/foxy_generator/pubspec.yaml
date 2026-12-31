@@ -12,6 +12,7 @@ dependencies:
   # Version 13.3.0 is the latest analyzer release within that constraint.
   analyzer: ^13.3.0
   build: ^4.0.7
+  dart_style: ^3.1.14
   foxy_annotation:
     path: ../foxy_annotation
   glob: ^2.2.0

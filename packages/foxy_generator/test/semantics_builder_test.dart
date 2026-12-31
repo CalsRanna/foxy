@@ -3,21 +3,26 @@ import 'dart:io';
 import 'package:build/build.dart';
 import 'package:build_test/build_test.dart';
 import 'package:foxy_generator/builder.dart';
+import 'package:foxy_generator/src/semantics/semantics_model.dart';
 import 'package:test/test.dart';
 
 import 'generator_test_support.dart';
 
 void main() {
-  test('aggregates @FoxyFieldMeaning declarations into the registry', () async {
-    await testBuilder(
-      foxySemanticsBuilder(BuilderOptions.empty),
-      _assets(_meaningEntitySource),
-      isInput: (assetId) => assetId == _semanticsInputAsset,
-      outputs: {
-        _semanticsOutputAsset: decodedMatches(
-          allOf(<Matcher>[
-            contains('abstract final class GameDataFieldSemantics'),
-            contains('static const values'),
+  test(
+    'aggregates @FoxyFieldMeaning declarations into the creature domain part',
+    () async {
+      await testBuilder(
+        foxySemanticsBuilder(BuilderOptions.empty),
+        _assets(_meaningEntitySource),
+        isInput: (assetId) => assetId == _semanticsInputAsset,
+        outputs: _semanticsOutputs(
+          creature: allOf(<Matcher>[
+            contains("part of 'game_data_field_semantics.dart';"),
+            contains(
+              'const _creatureSemantics = '
+              '<String, Map<String, ColumnSemantics>>{',
+            ),
             contains("'creature_template':"),
             contains('ColumnSemantics.enumValues('),
             contains("FoxyMessage.of(FoxyMessageId.sampleType)"),
@@ -34,7 +39,30 @@ void main() {
             contains('branches: CodegenBranches.payload'),
           ]),
         ),
-      },
+      );
+    },
+  );
+
+  test('writes one part per game data domain', () async {
+    final assets = _assets(_meaningEntitySource)
+      ..[_dialogueEntityAsset] = _dialogueEntitySource;
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: _semanticsOutputs(
+        creature: allOf(
+          contains("'creature_template':"),
+          isNot(contains("'gossip_menu_option':")),
+        ),
+        dialogue: allOf(
+          contains("'gossip_menu_option':"),
+          isNot(contains("'creature_template':")),
+        ),
+        others: contains(
+          'Semantics = <String, Map<String, ColumnSemantics>>{}',
+        ),
+      ),
     );
   });
 
@@ -46,18 +74,16 @@ void main() {
       foxySemanticsBuilder(BuilderOptions.empty),
       assets,
       isInput: (assetId) => assetId == _semanticsInputAsset,
-      outputs: {
-        _semanticsOutputAsset: decodedMatches(
-          allOf(<Matcher>[
-            isNot(contains("'rank':")),
-            isNot(contains("'extra_flags':")),
-            isNot(contains("'dynamic_value':")),
-            contains('label: FoxyMessage.of(FoxyMessageId.sampleType)'),
-            isNot(contains('选择器类型')),
-            isNot(contains('只在界面显示')),
-          ]),
-        ),
-      },
+      outputs: _semanticsOutputs(
+        creature: allOf(<Matcher>[
+          isNot(contains("'rank':")),
+          isNot(contains("'extra_flags':")),
+          isNot(contains("'dynamic_value':")),
+          contains('label: FoxyMessage.of(FoxyMessageId.sampleType)'),
+          isNot(contains('选择器类型')),
+          isNot(contains('只在界面显示')),
+        ]),
+      ),
     );
   });
 
@@ -98,16 +124,14 @@ void main() {
       foxySemanticsBuilder(BuilderOptions.empty),
       _assets(source),
       isInput: (assetId) => assetId == _semanticsInputAsset,
-      outputs: {
-        _semanticsOutputAsset: decodedMatches(
-          allOf(
-            contains('ColumnSemantics.enumList('),
-            contains('ColumnSemantics.number('),
-            contains('specialValues:'),
-            contains("FoxyMessage.literal('None')"),
-          ),
+      outputs: _semanticsOutputs(
+        creature: allOf(
+          contains('ColumnSemantics.enumList('),
+          contains('ColumnSemantics.number('),
+          contains('specialValues:'),
+          contains("FoxyMessage.literal('None')"),
         ),
-      },
+      ),
     );
   });
 
@@ -217,17 +241,15 @@ void main() {
         foxySemanticsBuilder(BuilderOptions.empty),
         _assets(source),
         isInput: (assetId) => assetId == _semanticsInputAsset,
-        outputs: {
-          _semanticsOutputAsset: decodedMatches(
-            allOf(
-              contains("'modifier': ColumnSemantics.number("),
-              contains("description: FoxyMessage.literal('基础数值乘算倍率')"),
-              contains("'ScriptName': ColumnSemantics.text("),
-              contains("description: FoxyMessage.literal('绑定服务端 C++ 脚本名称')"),
-              contains("description: FoxyMessage.literal('关联掉落表编号')"),
-            ),
+        outputs: _semanticsOutputs(
+          creature: allOf(
+            contains("'modifier': ColumnSemantics.number("),
+            contains("description: FoxyMessage.literal('基础数值乘算倍率')"),
+            contains("'ScriptName': ColumnSemantics.text("),
+            contains("description: FoxyMessage.literal('绑定服务端 C++ 脚本名称')"),
+            contains("description: FoxyMessage.literal('关联掉落表编号')"),
           ),
-        },
+        ),
       );
     },
   );
@@ -286,7 +308,89 @@ void main() {
     );
     expect(logContains(textLogs, 'requires a String field'), isTrue);
   });
+
+  test('rejects meanings outside a game data domain', () async {
+    final assets = _assets(_meaningEntitySource)
+      ..remove(_meaningEntityAsset)
+      ..[_shellEntityAsset] = _meaningEntitySource;
+    final logs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(
+      logContains(
+        logs,
+        'requires the entity to live under lib/feature/game_data/<domain>/entity/',
+      ),
+      isTrue,
+    );
+  });
+
+  test('rejects unsupported game data domains', () async {
+    final assets = _assets(_meaningEntitySource)
+      ..remove(_meaningEntityAsset)
+      ..[_legacyEntityAsset] = _meaningEntitySource;
+    final logs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(logContains(logs, 'Unsupported game data domain "legacy"'), isTrue);
+  });
+
+  test('rejects a physical table declared in two domains', () async {
+    final assets = _assets(_meaningEntitySource)
+      ..[_dialogueEntityAsset] = _meaningEntitySource.replaceAll(
+        'CodegenMeaningEntity',
+        'CodegenDialogueEntity',
+      );
+    final logs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(
+      logContains(
+        logs,
+        'Table "creature_template" declares @FoxyFieldMeaning in both '
+        '"creature" and "dialogue"',
+      ),
+      isTrue,
+    );
+  });
 }
+
+const _dialogueEntityAsset =
+    'foxy|lib/feature/game_data/dialogue/entity/codegen_dialogue_entity.dart';
+
+const _dialogueEntitySource = r'''
+import 'package:foxy_annotation/src/entity_annotations.dart';
+import 'package:foxy_annotation/src/semantic_annotations.dart';
+import 'package:foxy_i18n/message.dart';
+
+@FoxyFullEntity(table: 'gossip_menu_option')
+class CodegenDialogueEntity {
+  @FoxyFieldMeaning.reference(
+    FoxyMessage.literal('菜单'),
+    table: 'gossip_menu',
+    column: 'entry',
+  )
+  @FoxyFullField('menu_id')
+  final int menuId;
+
+  const CodegenDialogueEntity({this.menuId = 0});
+}
+''';
 
 const _i18nMessageStub = r'''
 enum FoxyMessageId {
@@ -311,6 +415,9 @@ abstract final class FoxyMetadataMessages {
   static const sampleType = FoxyMessage.of(FoxyMessageId.sampleType);
 }
 ''';
+
+const _legacyEntityAsset =
+    'foxy|lib/feature/game_data/legacy/entity/codegen_legacy_entity.dart';
 
 const _meaningEntityAsset =
     'foxy|lib/feature/game_data/creature/entity/codegen_meaning_entity.dart';
@@ -379,11 +486,33 @@ const _semanticsInputSource = '''
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_i18n/message.dart';
 
-part 'game_data_field_semantics.g.dart';
+part 'game_data_field_semantics.creature.g.dart';
+part 'game_data_field_semantics.dialogue.g.dart';
+part 'game_data_field_semantics.item.g.dart';
+part 'game_data_field_semantics.loot.g.dart';
+part 'game_data_field_semantics.quest.g.dart';
+part 'game_data_field_semantics.reference.g.dart';
+part 'game_data_field_semantics.rule.g.dart';
+part 'game_data_field_semantics.spell.g.dart';
+part 'game_data_field_semantics.world.g.dart';
+
+abstract final class GameDataFieldSemantics {
+  static const values = <String, Map<String, ColumnSemantics>>{
+    ..._creatureSemantics,
+    ..._dialogueSemantics,
+    ..._itemSemantics,
+    ..._lootSemantics,
+    ..._questSemantics,
+    ..._referenceSemantics,
+    ..._ruleSemantics,
+    ..._spellSemantics,
+    ..._worldSemantics,
+  };
+}
 ''';
 
-const _semanticsOutputAsset =
-    'foxy|lib/feature/game_data/semantics/game_data_field_semantics.foxy_semantics.g.part';
+const _shellEntityAsset =
+    'foxy|lib/feature/shell/entity/codegen_shell_entity.dart';
 
 const _viewAsset =
     'foxy|lib/feature/game_data/creature/page/codegen/codegen_view.dart';
@@ -482,4 +611,21 @@ Map<String, String> _assets(String entitySource) => {
   'foxy_game|lib/src/definition/flag_item.dart': File(
     '../foxy_game/lib/src/definition/flag_item.dart',
   ).readAsStringSync(),
+};
+
+String _semanticsOutputAsset(String domain) =>
+    'foxy|lib/feature/game_data/semantics/'
+    'game_data_field_semantics.$domain.g.dart';
+
+Map<String, Object> _semanticsOutputs({
+  Matcher? creature,
+  Matcher? dialogue,
+  Matcher? others,
+}) => {
+  for (final domain in semanticsDomains)
+    _semanticsOutputAsset(domain): decodedMatches(switch (domain) {
+      'creature' => creature ?? anything,
+      'dialogue' => dialogue ?? anything,
+      _ => others ?? anything,
+    }),
 };

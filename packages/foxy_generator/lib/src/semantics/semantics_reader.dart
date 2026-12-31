@@ -59,26 +59,37 @@ MessageRef? _readMessage(DartObject? object) {
   return null;
 }
 
-/// Collects physical column meanings directly from annotated entities.
+/// Collects physical column meanings directly from annotated entities and
+/// groups them by game data domain.
 final class SemanticsReader {
+  static final _domainPath = RegExp(
+    r'^lib/feature/game_data/([^/]+)/entity/.+_entity\.dart$',
+  );
+
   final BuildStep _buildStep;
 
   const SemanticsReader(this._buildStep);
 
-  Future<TableMeanings> read() async {
-    final tables = <String, Map<String, ColumnMeaning>>{};
+  Future<DomainMeanings> read() async {
+    final domains = <String, TableMeanings>{};
+    final tableDomains = <String, String>{};
     await for (final asset in _buildStep.findAssets(
       Glob('lib/**_entity.dart'),
     )) {
       final element = await _buildStep.resolver.libraryFor(asset);
       for (final classElement in LibraryReader(element).classes) {
-        _collectClass(classElement, tables);
+        _collectClass(asset, classElement, domains, tableDomains);
       }
     }
-    return tables;
+    return domains;
   }
 
-  void _collectClass(ClassElement classElement, TableMeanings tables) {
+  void _collectClass(
+    AssetId asset,
+    ClassElement classElement,
+    DomainMeanings domains,
+    Map<String, String> tableDomains,
+  ) {
     final entity = _fullEntityChecker.firstAnnotationOfExact(classElement);
     if (entity == null) return;
     final className = classElement.name ?? '';
@@ -92,6 +103,7 @@ final class SemanticsReader {
         element: classElement,
       );
     }
+    String? domain;
     for (final field in classElement.fields.where(
       (field) => !field.isStatic && field.isOriginDeclaration,
     )) {
@@ -109,7 +121,20 @@ final class SemanticsReader {
           element: field,
         );
       }
-      final tableMeanings = tables.putIfAbsent(table, () => {});
+      final currentDomain = domain ??= _domainOf(asset, classElement);
+      final previousDomain = tableDomains[table];
+      if (previousDomain != null && previousDomain != currentDomain) {
+        throw InvalidGenerationSourceError(
+          'Table "$table" declares @FoxyFieldMeaning in both '
+          '"$previousDomain" and "$currentDomain".',
+          todo: 'Fix: keep every meaning of a physical table in one domain.',
+          element: classElement,
+        );
+      }
+      tableDomains[table] = currentDomain;
+      final tableMeanings = domains
+          .putIfAbsent(currentDomain, () => {})
+          .putIfAbsent(table, () => {});
       if (tableMeanings.containsKey(column)) {
         throw InvalidGenerationSourceError(
           'Column "$column" of table "$table" declares @FoxyFieldMeaning '
@@ -120,6 +145,30 @@ final class SemanticsReader {
       }
       tableMeanings[column] = _readMeaning(meaning, field);
     }
+  }
+
+  String _domainOf(AssetId asset, ClassElement classElement) {
+    final domain = _domainPath.firstMatch(asset.path)?.group(1);
+    if (domain == null) {
+      throw InvalidGenerationSourceError(
+        '@FoxyFieldMeaning on ${classElement.name} requires the entity to '
+        'live under lib/feature/game_data/<domain>/entity/.',
+        todo:
+            'Fix: move the entity into its game data domain or remove the '
+            'meaning annotation.',
+        element: classElement,
+      );
+    }
+    if (!semanticsDomains.contains(domain)) {
+      throw InvalidGenerationSourceError(
+        'Unsupported game data domain "$domain" for ${classElement.name}.',
+        todo:
+            'Fix: add the domain to semanticsDomains and to the build '
+            'extensions of foxy_semantics.',
+        element: classElement,
+      );
+    }
+    return domain;
   }
 
   ColumnMeaning _readMeaning(DartObject annotation, FieldElement field) {

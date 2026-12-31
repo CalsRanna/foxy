@@ -136,7 +136,7 @@ flowchart TB
 - **已落地改进**：
   - 按 `game/*` 24 个子域（含新增共享术语表 `game/glossary.yaml`）、`metadata/*` 13 个职责/业务域分组（并将 34 条纯运行时状态文案迁回 `sync`/`shell`/`assistant`/`integrity`/`feedback` YAML）及 `filters`/`tabs`/`uiDefaults`/`assets`/`language` 收敛生成 42 个 `Foxy*Messages` 常量类（位于 `packages/foxy_i18n/lib/src/l10n/const/`，由 `foxy_const_messages.dart` 统一导出），消除 212 KB 单体 `FoxyMetadataMessages` 与 2,500+ 个纯运行时冗余常量；
   - 将职业、种族、阵营、声望等级、法术派系、基础宝石色、角色属性与 `none`/`yes`/`no` 共 8 组 88 条无歧义游戏基础术语沉淀入 `game/glossary.yaml`（`FoxyGameGlossaryMessages`），清理 337 条跨域重复键；
-  - 将剩余 151 条跨表借壳键名重命名为 161 条语义隔离的本域枚举/字段键，并同步更新 `foxy_game` 定义与 `game_data_field_semantics.g.dart`。
+  - 将剩余 151 条跨表借壳键名重命名为 161 条语义隔离的本域枚举/字段键，并同步更新 `foxy_game` 定义与语义生成产物。
 
 ### 4.2 解耦中心化单仓库词典，按需演进为域分片（Domain-Sharded Catalog）
 - **痛点**：`foxy_i18n` 位于依赖最底层却集中承载所有 95 组业务 YAML，[FoxyCatalogRules](../packages/foxy_i18n/tool/src/foxy_catalog_rules.dart) 反向耦合上层业务命名规范；全局单一 `FoxyMessageId` 枚举导致修改任意业务模块文案即触发几乎全 Workspace 重编。

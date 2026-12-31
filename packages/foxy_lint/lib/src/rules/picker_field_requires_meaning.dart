@@ -15,9 +15,7 @@ class PickerFieldRequiresMeaning extends AnalysisRule {
   static const LintCode code = LintCode(
     'picker_field_requires_meaning',
     'Entity field {0}.{1} needs a matching @FoxyFieldMeaning for {2}.',
-    correctionMessage:
-        'Check the picker and @FoxyFieldMeaning on {0}.{1}, then regenerate '
-        'game_data_field_semantics.g.dart.',
+    correctionMessage: 'Check the picker and @FoxyFieldMeaning on {0}.{1}, then rerun build_runner.',
     severity: DiagnosticSeverity.WARNING,
   );
 

@@ -228,7 +228,7 @@ flowchart TB
 
 ## 4. 代码生成流水线
 
-5 组 `SharedPartBuilder` 在构建缓存中写入 `.g.part` 片段，由 `combining_builder` 合并为与源文件同目录的 `.g.dart`。路由用 `LibraryBuilder` 单独生成 `.routes.g.dart` 库。
+4 组 `SharedPartBuilder` 在构建缓存中写入 `.g.part` 片段，由 `combining_builder` 合并为与源文件同目录的 `.g.dart`。路由用 `LibraryBuilder` 单独生成 `.routes.g.dart` 库；字段语义由自定义 `Builder` 按 9 个业务域直接写出 `game_data_field_semantics.<domain>.g.dart` part，再由宿主 `GameDataFieldSemantics.values` 合并。
 
 ```mermaid
 flowchart LR
@@ -254,7 +254,7 @@ flowchart LR
     O1["*_entity.g.dart<br/>Brief 类 · 复合 Key 类 · Full mixin"]
     O2["*_repository.g.dart<br/>Filter 类 + Repository mixin"]
     O3["*_view_model.g.dart<br/>信号 · 控制器 · CRUD"]
-    O4["game_data_field_semantics.g.dart"]
+    O4["game_data_field_semantics.<domain>.g.dart ×9"]
     O5["foxy_feature_catalog.g.dart"]
     O6["route_resolver.routes.g.dart<br/>RouteRegistry"]
   end
