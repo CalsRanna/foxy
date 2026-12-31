@@ -8,15 +8,15 @@ import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:foxy_lint/src/table_layout.dart';
 
 /// Sub-table views (`*_view.dart` containing `FoxyDataTable`) must use
-/// `FoxyTableSection(card: false, ...)` with `loading:` and `queryVersion:`.
+/// `FoxyTableSection` with `loading:` and `queryVersion:`.
 class SubtableUseStandardSection extends AnalysisRule {
   static const LintCode code = LintCode(
     'subtable_use_standard_section',
-    'Sub-table views must use FoxyTableSection(card: false) with '
-        'loading and queryVersion.',
+    'Sub-table views must use FoxyTableSection with loading and '
+        'queryVersion.',
     correctionMessage:
-        'Wrap FoxyDataTable in FoxyTableSection(card: false, ...) and pass '
-        'loading and queryVersion.',
+        'Wrap FoxyDataTable in FoxyTableSection(...) and pass loading and '
+        'queryVersion.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -25,8 +25,7 @@ class SubtableUseStandardSection extends AnalysisRule {
         name: 'subtable_use_standard_section',
         description:
             'Requires sub-table views to pin toolbars and headers using '
-            'FoxyTableSection(card: false), loading and '
-            'queryVersion.',
+            'FoxyTableSection, loading and queryVersion.',
       );
 
   @override
@@ -72,22 +71,8 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     node.accept(collector);
     if (collector.dataTables.isEmpty) return;
 
-    final hasFlatSection = collector.tableSections.any((section) {
-      return section.argumentList.arguments.any(
-        (arg) =>
-            arg is NamedArgument &&
-            arg.name.lexeme == 'card' &&
-            arg.argumentExpression is BooleanLiteral &&
-            !(arg.argumentExpression as BooleanLiteral).value,
-      );
-    });
-
-    if (!hasFlatSection) {
-      if (collector.tableSections.isNotEmpty) {
-        rule.reportAtNode(collector.tableSections.first.constructorName);
-      } else {
-        rule.reportAtNode(collector.dataTables.first.constructorName);
-      }
+    if (collector.tableSections.isEmpty) {
+      rule.reportAtNode(collector.dataTables.first.constructorName);
     }
 
     for (final table in collector.dataTables) {

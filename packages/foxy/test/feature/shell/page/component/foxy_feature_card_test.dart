@@ -112,6 +112,20 @@ void main() {
       Duration.zero,
     );
 
+    // The idle seamless tile stays transparent so the parent card surface
+    // shows through without a mid-grey fade.
+    final colors = FoxyTheme.colorsOf(
+      tester.element(find.byType(FoxyFeatureCard)),
+    );
+    final hoverSurface = colors.muted.withValues(alpha: FoxyTheme.alphaStrong);
+    final idleContainer = tester.widget<AnimatedContainer>(
+      find.byType(AnimatedContainer),
+    );
+    expect(
+      (idleContainer.decoration as BoxDecoration).color,
+      hoverSurface.withValues(alpha: 0),
+    );
+
     // Keyboard focus shows a focus ring in seamless mode too.
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();

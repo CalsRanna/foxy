@@ -38,7 +38,7 @@ void main() {
   );
 
   testWidgets(
-    'FoxyTableSection supports card and tab modes with create and pagination',
+    'FoxyTableSection renders no card and adds vertical padding only inside a tab style',
     (tester) async {
       var created = 0;
       int? jumpedPage;
@@ -57,7 +57,11 @@ void main() {
         ),
       );
 
-      expect(find.byType(ShadCard), findsOneWidget);
+      expect(find.byType(ShadCard), findsNothing);
+      final listRect = tester.getRect(find.byType(Column).first);
+      expect(listRect.top, 0);
+      expect(listRect.bottom, tester.getSize(find.byType(Scaffold)).height);
+
       await tester.tap(find.widgetWithText(ShadButton, '新增'));
       await tester.tap(find.text('2'));
       expect(created, 1);
@@ -66,21 +70,31 @@ void main() {
       await tester.pumpWidget(
         ShadApp(
           home: Scaffold(
-            body: FoxyTableSection(
-              card: false,
-              createLabel: '开始体检',
-              createEnabled: false,
-              onCreate: () => created++,
-              page: 1,
-              total: 0,
-              onPageChange: (_) {},
-              table: const SizedBox.expand(child: Text('sub table')),
+            body: FoxyTabStyle(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingLg,
+              ),
+              child: FoxyTableSection(
+                createLabel: '开始体检',
+                createEnabled: false,
+                onCreate: () => created++,
+                page: 1,
+                total: 0,
+                onPageChange: (_) {},
+                table: const SizedBox.expand(child: Text('sub table')),
+              ),
             ),
           ),
         ),
       );
 
       expect(find.byType(ShadCard), findsNothing);
+      final subRect = tester.getRect(find.byType(Column).first);
+      expect(subRect.top, FoxyTheme.spacingLg);
+      expect(
+        subRect.bottom,
+        tester.getSize(find.byType(Scaffold)).height - FoxyTheme.spacingLg,
+      );
       expect(
         tester
             .widget<ShadButton>(find.widgetWithText(ShadButton, '开始体检'))

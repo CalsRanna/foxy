@@ -210,7 +210,6 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
 
   Widget _buildTable() {
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,

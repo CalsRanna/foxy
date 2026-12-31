@@ -22,27 +22,10 @@ class SubtableUseStandardSectionRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_missingFlatSection_reports() async {
-    const source = r'''
-class FoxyTableSection {
-  const FoxyTableSection({bool card = true, Object? child});
-}
-class FoxyDataTable<T> {
-  const FoxyDataTable({required bool loading, required int queryVersion});
-}
-Object build() => const FoxyTableSection(
-  child: FoxyDataTable<int>(loading: false, queryVersion: 0),
-);
-''';
-    await assertDiagnostics(source, [
-      lint(source.lastIndexOf('FoxyTableSection('), 16),
-    ]);
-  }
-
   void test_missingLoadingOrQueryVersion_reports() async {
     const source = r'''
 class FoxyTableSection {
-  const FoxyTableSection({bool card = true, Object? child});
+  const FoxyTableSection({Object? child});
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
@@ -51,7 +34,6 @@ class FoxyDataTable<T> {
   });
 }
 Object build() => const FoxyTableSection(
-  card: false,
   child: FoxyDataTable<int>(),
 );
 ''';
@@ -60,10 +42,25 @@ Object build() => const FoxyTableSection(
     ]);
   }
 
-  void test_standardFlatSection_doesNotReport() async {
+  void test_missingSection_reports() async {
+    const source = r'''
+class FoxyTableSection {
+  const FoxyTableSection({Object? child});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({required bool loading, required int queryVersion});
+}
+Object build() => FoxyDataTable<int>(loading: false, queryVersion: 0);
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('FoxyDataTable<int>('), 18),
+    ]);
+  }
+
+  void test_standardSection_doesNotReport() async {
     await assertNoDiagnostics(r'''
 class FoxyTableSection {
-  const FoxyTableSection({bool card = true, Object? child});
+  const FoxyTableSection({Object? child});
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
@@ -72,7 +69,6 @@ class FoxyDataTable<T> {
   });
 }
 Object build() => const FoxyTableSection(
-  card: false,
   child: FoxyDataTable<int>(
     loading: false,
     queryVersion: 0,

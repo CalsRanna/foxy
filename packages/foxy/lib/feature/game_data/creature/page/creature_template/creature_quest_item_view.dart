@@ -113,7 +113,6 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,

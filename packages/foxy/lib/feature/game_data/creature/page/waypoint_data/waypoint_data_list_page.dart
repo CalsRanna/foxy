@@ -111,7 +111,6 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
-      card: widget.pathId == null,
       onCreate: _openEditor,
       createEnabled: widget.pathId == null || widget.pathId! > 0,
       page: viewModel.page.value,

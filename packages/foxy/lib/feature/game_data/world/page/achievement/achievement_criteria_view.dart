@@ -229,7 +229,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
 
   Widget _buildTable() {
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,

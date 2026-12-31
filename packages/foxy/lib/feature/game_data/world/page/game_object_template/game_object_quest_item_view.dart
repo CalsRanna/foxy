@@ -63,7 +63,6 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
     final items = viewModel.items.value;
 
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,

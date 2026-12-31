@@ -93,7 +93,6 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,

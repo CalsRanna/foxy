@@ -47,7 +47,6 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
     return SignalBuilder(
       builder: (_) {
         return FoxyTableSection(
-          card: false,
           onCreate: _showCreateDialog,
           createEnabled: widget.entityId > 0,
           page: viewModel.page.value,

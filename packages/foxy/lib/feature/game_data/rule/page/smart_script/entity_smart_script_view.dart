@@ -45,7 +45,6 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
-        card: false,
         onCreate: () => _openDetail(),
         createEnabled: widget.entryOrGuid != 0,
         page: viewModel.page.value,
