@@ -27,9 +27,6 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsCallType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCallType);
   static const fieldsChance = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsChance);
   static const fieldsCombatDistance = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCombatDistance);
-  static const fieldsConditionTypeOptionsValue35 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsConditionTypeOptionsValue35);
-  static const fieldsConditionTypeOptionsValue46 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsConditionTypeOptionsValue46);
-  static const fieldsConditionTypeOptionsValue6 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsConditionTypeOptionsValue6);
   static const fieldsConeAngle = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsConeAngle);
   static const fieldsConicalLength = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsConicalLength);
   static const fieldsControlOwner = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsControlOwner);
@@ -37,7 +34,6 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsCopyTarget = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCopyTarget);
   static const fieldsCount = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCount);
   static const fieldsCounterId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCounterId);
-  static const fieldsCreatureFlightMovementOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCreatureFlightMovementOptionsValue1);
   static const fieldsCreatureId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCreatureId);
   static const fieldsCreditType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCreditType);
   static const fieldsCustomAnimationId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsCustomAnimationId);
@@ -52,6 +48,7 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsDisableDropReward = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDisableDropReward);
   static const fieldsDisableMandatoryEndpoint = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDisableMandatoryEndpoint);
   static const fieldsDisableReputationalRewards = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDisableReputationalRewards);
+  static const fieldsDistance = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDistance);
   static const fieldsDistanceOfExposure = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDistanceOfExposure);
   static const fieldsDonTDisappear = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDonTDisappear);
   static const fieldsDuration = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsDuration);
@@ -62,6 +59,7 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsEntryId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsEntryId);
   static const fieldsEquipmentId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsEquipmentId);
   static const fieldsEscortPathId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsEscortPathId);
+  static const fieldsEventId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsEventId);
   static const fieldsEventPhaseMask = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsEventPhaseMask);
   static const fieldsEventsPhase = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsEventsPhase);
   static const fieldsExcludeYourself = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsExcludeYourself);
@@ -70,17 +68,16 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsFieldType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFieldType);
   static const fieldsFilter = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFilter);
   static const fieldsFirstTime = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFirstTime);
+  static const fieldsFlying = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFlying);
   static const fieldsFollow = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFollow);
   static const fieldsFollowType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFollowType);
   static const fieldsForTheFirstTime = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsForTheFirstTime);
   static const fieldsForce = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsForce);
   static const fieldsForceLoad = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsForceLoad);
+  static const fieldsForceMove = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsForceMove);
   static const fieldsForceRefreshTime = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsForceRefreshTime);
   static const fieldsFormTheTarget = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsFormTheTarget);
   static const fieldsGameEventId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameEventId);
-  static const fieldsGameObjectDataSchemasValue06 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameObjectDataSchemasValue06);
-  static const fieldsGameObjectDataSchemasValue111 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameObjectDataSchemasValue111);
-  static const fieldsGameObjectDataSchemasValue62 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameObjectDataSchemasValue62);
   static const fieldsGameObjectGroupId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameObjectGroupId);
   static const fieldsGameObjectGuid = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameObjectGuid);
   static const fieldsGameObjectId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsGameObjectId);
@@ -102,7 +99,6 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsIncrement = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsIncrement);
   static const fieldsItIncludesInstantaneousMagic = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsItIncludesInstantaneousMagic);
   static const fieldsItSBasedOnItself = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsItSBasedOnItself);
-  static const fieldsItemInventoryTypeOptionsValue23 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsItemInventoryTypeOptionsValue23);
   static const fieldsJumpingOnYourOwn = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsJumpingOnYourOwn);
   static const fieldsLabelIndex = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsLabelIndex);
   static const fieldsLayers = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsLayers);
@@ -143,11 +139,13 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsMoveType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsMoveType);
   static const fieldsMusicType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsMusicType);
   static const fieldsNegative = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsNegative);
+  static const fieldsNoGravity = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsNoGravity);
   static const fieldsNumberOfRepeats = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsNumberOfRepeats);
   static const fieldsNumberOfResults = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsNumberOfResults);
   static const fieldsObjectMark = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsObjectMark);
   static const fieldsObjectRefreshTime = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsObjectRefreshTime);
   static const fieldsObjectType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsObjectType);
+  static const fieldsOffHandItem = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsOffHandItem);
   static const fieldsOnlyInBattle = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsOnlyInBattle);
   static const fieldsOnlyMyself = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsOnlyMyself);
   static const fieldsOrganisation = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsOrganisation);
@@ -162,6 +160,7 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsPathId1 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPathId1);
   static const fieldsPathId2 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPathId2);
   static const fieldsPathSource = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPathSource);
+  static const fieldsPauseTime = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPauseTime);
   static const fieldsPercentage = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPercentage);
   static const fieldsPercentageOfLife = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPercentageOfLife);
   static const fieldsPhiIncrement = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPhiIncrement);
@@ -169,6 +168,7 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsPlayersOnly = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPlayersOnly);
   static const fieldsPointId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsPointId);
   static const fieldsQuestId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsQuestId);
+  static const fieldsRadius = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsRadius);
   static const fieldsRandomHead = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsRandomHead);
   static const fieldsRange = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsRange);
   static const fieldsRebirthConditions = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsRebirthConditions);
@@ -219,6 +219,7 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsTargetParameters4 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTargetParameters4);
   static const fieldsTargetSurvivalRequirements = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTargetSurvivalRequirements);
   static const fieldsTargetType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTargetType);
+  static const fieldsTeam = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTeam);
   static const fieldsTemporaryCallType = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTemporaryCallType);
   static const fieldsTextEmoticonsId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTextEmoticonsId);
   static const fieldsTextGroupId = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTextGroupId);
@@ -238,7 +239,6 @@ abstract final class FoxyGameSmartScriptMessages {
   static const fieldsTypeOfResources = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTypeOfResources);
   static const fieldsTypeOfTargetApplied = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTypeOfTargetApplied);
   static const fieldsTypeOfUnit = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsTypeOfUnit);
-  static const fieldsUnitFlag2OptionsValue64 = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsUnitFlag2OptionsValue64);
   static const fieldsUnused = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsUnused);
   static const fieldsUpdateLevel = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsUpdateLevel);
   static const fieldsUseActionTarget = FoxyMessage.of(FoxyMessageId.gameSmartScriptFieldsUseActionTarget);
@@ -436,7 +436,6 @@ abstract final class FoxyGameSmartScriptMessages {
   static const optionsActionTypesValue98 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsActionTypesValue98);
   static const optionsActionTypesValue99 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsActionTypesValue99);
   static const optionsAllowDeath = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsAllowDeath);
-  static const optionsConditionObjectTypeMaskFlagsValue32 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsConditionObjectTypeMaskFlagsValue32);
   static const optionsCreature = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsCreature);
   static const optionsDisableRebirth = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsDisableRebirth);
   static const optionsEnableRebirth = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsEnableRebirth);
@@ -529,6 +528,7 @@ abstract final class FoxyGameSmartScriptMessages {
   static const optionsEventTypesValue8 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsEventTypesValue8);
   static const optionsEventTypesValue82 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsEventTypesValue82);
   static const optionsEventTypesValue9 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsEventTypesValue9);
+  static const optionsGameObject = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsGameObject);
   static const optionsGossipHelloFilterOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsGossipHelloFilterOptionsValue0);
   static const optionsGossipHelloFilterOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsGossipHelloFilterOptionsValue1);
   static const optionsGossipHelloFilterOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsGossipHelloFilterOptionsValue2);

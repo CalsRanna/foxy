@@ -638,9 +638,7 @@ abstract final class SmartScriptConstants {
             FoxyGameSmartScriptMessages.fieldsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         );
       case 5:
       case 17:
@@ -812,9 +810,7 @@ abstract final class SmartScriptConstants {
         );
       case 29:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsAngle),
           IntegerReferenceFieldSpec(
             FoxyGameSmartScriptMessages.fieldsEndBiologicalId,
@@ -884,9 +880,7 @@ abstract final class SmartScriptConstants {
         );
       case 39:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRadius),
           IntegerEnumFieldSpec(
             FoxyGameSmartScriptMessages.fieldsPlayEmoticons,
             options: SmartScriptConstants.smartBooleanOptions,
@@ -932,9 +926,7 @@ abstract final class SmartScriptConstants {
       case 89:
       case 114:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         );
       case 47:
       case 48:
@@ -972,9 +964,7 @@ abstract final class SmartScriptConstants {
         );
       case 53:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsUnitFlag2OptionsValue64,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsForceMove),
           IntegerNumberFieldSpec(
             FoxyGameSmartScriptMessages.fieldsEscortPathId,
           ),
@@ -993,9 +983,7 @@ abstract final class SmartScriptConstants {
         );
       case 54:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue06,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPauseTime),
         );
       case 55:
         return _g(
@@ -1034,13 +1022,12 @@ abstract final class SmartScriptConstants {
       case 60:
         return _g(
           IntegerEnumFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue46,
+            FoxyGameSmartScriptMessages.fieldsFlying,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSpeed),
           IntegerEnumFieldSpec(
-            FoxyGameSmartScriptMessages
-                .fieldsCreatureFlightMovementOptionsValue1,
+            FoxyGameSmartScriptMessages.fieldsNoGravity,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1139,9 +1126,7 @@ abstract final class SmartScriptConstants {
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEquipmentId),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsSlotMask),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMainHandy),
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsItemInventoryTypeOptionsValue23,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsOffHandItem),
           IntegerNumberFieldSpec(
             FoxyGameSmartScriptMessages.fieldsRemoteObjects,
           ),
@@ -1162,9 +1147,7 @@ abstract final class SmartScriptConstants {
         );
       case 79:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsAngle),
         );
       case 80:
@@ -1352,9 +1335,7 @@ abstract final class SmartScriptConstants {
             FoxyGameSmartScriptMessages.fieldsRepeat,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsUnitFlag2OptionsValue64,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsForceMove),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPathSource),
         );
       case 115:
@@ -1367,9 +1348,7 @@ abstract final class SmartScriptConstants {
             FoxyGameSmartScriptMessages.fieldsOnlyMyself,
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         );
       case 116:
         return _g(
@@ -1638,9 +1617,7 @@ abstract final class SmartScriptConstants {
           ),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsStartAngle),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsStepAngle),
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         );
       case 229:
         return _g(
@@ -1655,9 +1632,7 @@ abstract final class SmartScriptConstants {
             options: SmartScriptConstants.smartBooleanOptions,
           ),
           IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFollowType),
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         );
       case 231:
         return _g(
@@ -1708,9 +1683,7 @@ abstract final class SmartScriptConstants {
         );
       case 235:
         return _g(
-          IntegerNumberFieldSpec(
-            FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue06,
-          ),
+          IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPauseTime),
         );
       case 236:
         return _g(
@@ -1789,8 +1762,7 @@ abstract final class SmartScriptConstants {
                     : type == 74
                     ? FoxyGameSmartScriptMessages.fieldsPercentageOfLife
                     : type == 110
-                    ? FoxyGameSmartScriptMessages
-                          .fieldsConditionTypeOptionsValue35
+                    ? FoxyGameSmartScriptMessages.fieldsDistance
                     : FoxyGameSmartScriptMessages.fieldsMinimumRangeValue,
               )
             : _unused,
@@ -1802,8 +1774,7 @@ abstract final class SmartScriptConstants {
                     )
                   : IntegerNumberFieldSpec(
                       type == 74
-                          ? FoxyGameSmartScriptMessages
-                                .fieldsGameObjectDataSchemasValue111
+                          ? FoxyGameSmartScriptMessages.fieldsRadius
                           : FoxyGameSmartScriptMessages.fieldsMaxRange,
                     )
             : _unused,
@@ -1872,9 +1843,7 @@ abstract final class SmartScriptConstants {
       ),
       14 => _g(
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsLifeGap),
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRadius),
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
@@ -1883,9 +1852,7 @@ abstract final class SmartScriptConstants {
         ),
       ),
       15 => _g(
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRadius),
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
@@ -1898,9 +1865,7 @@ abstract final class SmartScriptConstants {
           FoxyGameSmartScriptMessages.fieldsSpellId,
           reference: SmartParameterReference.spell,
         ),
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRadius),
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
         ),
@@ -1994,9 +1959,7 @@ abstract final class SmartScriptConstants {
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsPointId),
       ),
       45 => _g(
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue6,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsTeam),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
@@ -2039,14 +2002,10 @@ abstract final class SmartScriptConstants {
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsGoStatus),
       ),
       71 => _g(
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue62,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEventId),
       ),
       72 => _g(
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue62,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEventId),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMinCooldown),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsMaxCooldown),
       ),
@@ -2058,9 +2017,7 @@ abstract final class SmartScriptConstants {
           FoxyGameSmartScriptMessages.fieldsCreatureId,
           reference: SmartParameterReference.creature,
         ),
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRepeatTime),
       ),
       76 => _g(
@@ -2071,9 +2028,7 @@ abstract final class SmartScriptConstants {
           FoxyGameSmartScriptMessages.fieldsGameObjectId,
           reference: SmartParameterReference.gameObject,
         ),
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsConditionTypeOptionsValue35,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsDistance),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRepeatTime),
       ),
       77 => _g(
@@ -2086,9 +2041,7 @@ abstract final class SmartScriptConstants {
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsMinimumNumberOfPlayers,
         ),
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRadius),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFirstTime),
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
@@ -2101,9 +2054,7 @@ abstract final class SmartScriptConstants {
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsMaximumNumberOfPlayers,
         ),
-        IntegerNumberFieldSpec(
-          FoxyGameSmartScriptMessages.fieldsGameObjectDataSchemasValue111,
-        ),
+        IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsRadius),
         IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsFirstTime),
         IntegerNumberFieldSpec(
           FoxyGameSmartScriptMessages.fieldsRepeatTheShortestTime,
@@ -2344,8 +2295,7 @@ abstract final class SmartScriptConstants {
         FoxyGameSmartScriptMessages.fieldsEntityType,
         options: const {
           1: FoxyGameSmartScriptMessages.optionsCreature,
-          2: FoxyGameSmartScriptMessages
-              .optionsConditionObjectTypeMaskFlagsValue32,
+          2: FoxyGameSmartScriptMessages.optionsGameObject,
         },
       ),
       IntegerNumberFieldSpec(FoxyGameSmartScriptMessages.fieldsEntryId),

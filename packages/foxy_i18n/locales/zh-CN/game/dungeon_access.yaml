@@ -1,4 +1,4 @@
 options:
-  conditionTypeOptionsValue17: "成就"
-  conditionTypeOptionsValue2: "物品"
+  requirementTypesValue0: "成就"
   requirementTypesValue1: "任务"
+  requirementTypesValue2: "物品"

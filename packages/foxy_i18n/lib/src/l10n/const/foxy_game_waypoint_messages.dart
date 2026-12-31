@@ -6,8 +6,8 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.waypoint.*`.
 abstract final class FoxyGameWaypointMessages {
-  static const optionsCreatureGroundMovementOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameWaypointOptionsCreatureGroundMovementOptionsValue1);
   static const optionsMoveTypesValue0 = FoxyMessage.of(FoxyMessageId.gameWaypointOptionsMoveTypesValue0);
+  static const optionsMoveTypesValue1 = FoxyMessage.of(FoxyMessageId.gameWaypointOptionsMoveTypesValue1);
   static const optionsMoveTypesValue2 = FoxyMessage.of(FoxyMessageId.gameWaypointOptionsMoveTypesValue2);
   static const optionsMoveTypesValue3 = FoxyMessage.of(FoxyMessageId.gameWaypointOptionsMoveTypesValue3);
 }

@@ -12,8 +12,7 @@ abstract final class GameEventConstants {
     2: FoxyGameGameEventMessages.optionsWorldEventTypesValue2,
     3: FoxyGameGameEventMessages.optionsWorldEventTypesValue3,
     4: FoxyGameGameEventMessages.optionsWorldEventTypesValue4,
-    5: FoxyGameGameEventMessages
-        .optionsAchievementCriteriaTimedTypeOptionsValue1,
+    5: FoxyGameGameEventMessages.optionsWorldEventTypesValue5,
   };
 
   /// Broadcast announcement setting in `game_event.announce`.

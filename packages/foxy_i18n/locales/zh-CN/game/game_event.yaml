@@ -1,5 +1,4 @@
 options:
-  achievementCriteriaTimedTypeOptionsValue1: "内部事件"
   announceModesValue0: "不公告"
   announceModesValue1: "启用公告"
   announceModesValue2: "跟随服务端配置"
@@ -8,3 +7,4 @@ options:
   worldEventTypesValue2: "世界事件（条件进行中）"
   worldEventTypesValue3: "世界事件（下一阶段）"
   worldEventTypesValue4: "世界事件（已完成）"
+  worldEventTypesValue5: "内部事件"

@@ -6,8 +6,6 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.gameObject.*`.
 abstract final class FoxyGameGameObjectMessages {
-  static const fieldsConditionSourceTypeOptionsValue14 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsConditionSourceTypeOptionsValue14);
-  static const fieldsConditionTypeOptionsValue27 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsConditionTypeOptionsValue27);
   static const fieldsDive = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsDive);
   static const fieldsGameObjectDataSchemasValue0 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsGameObjectDataSchemasValue0);
   static const fieldsGameObjectDataSchemasValue010 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsGameObjectDataSchemasValue010);
@@ -124,15 +122,14 @@ abstract final class FoxyGameGameObjectMessages {
   static const fieldsGameObjectDataSchemasValue84 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsGameObjectDataSchemasValue84);
   static const fieldsGameObjectDataSchemasValue9 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsGameObjectDataSchemasValue9);
   static const fieldsGameObjectDataSchemasValue92 = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsGameObjectDataSchemasValue92);
+  static const fieldsGossipMenu = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsGossipMenu);
+  static const fieldsLevel = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsLevel);
   static const fieldsMapId = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsMapId);
   static const fieldsQuestId = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsQuestId);
   static const fieldsRegionalId = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsRegionalId);
   static const fieldsSpellId = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsSpellId);
   static const fieldsStateOfTheWorldId = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsStateOfTheWorldId);
   static const fieldsUnused = FoxyMessage.of(FoxyMessageId.gameGameObjectFieldsUnused);
-  static const optionsAreaFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsAreaFlagOptionsValue2);
-  static const optionsAreaFlagOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsAreaFlagOptionsValue4);
-  static const optionsAreaFlagOptionsValue524288 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsAreaFlagOptionsValue524288);
   static const optionsDrunk = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsDrunk);
   static const optionsGameObjectChairHeightOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectChairHeightOptionsValue0);
   static const optionsGameObjectChairHeightOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectChairHeightOptionsValue1);
@@ -162,6 +159,7 @@ abstract final class FoxyGameGameObjectMessages {
   static const optionsGameObjectTypeOptionsValue16 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue16);
   static const optionsGameObjectTypeOptionsValue17 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue17);
   static const optionsGameObjectTypeOptionsValue18 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue18);
+  static const optionsGameObjectTypeOptionsValue19 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue19);
   static const optionsGameObjectTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue2);
   static const optionsGameObjectTypeOptionsValue20 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue20);
   static const optionsGameObjectTypeOptionsValue21 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue21);
@@ -178,21 +176,23 @@ abstract final class FoxyGameGameObjectMessages {
   static const optionsGameObjectTypeOptionsValue31 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue31);
   static const optionsGameObjectTypeOptionsValue32 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue32);
   static const optionsGameObjectTypeOptionsValue33 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue33);
+  static const optionsGameObjectTypeOptionsValue34 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue34);
   static const optionsGameObjectTypeOptionsValue35 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue35);
   static const optionsGameObjectTypeOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue4);
   static const optionsGameObjectTypeOptionsValue7 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue7);
   static const optionsGameObjectTypeOptionsValue8 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue8);
   static const optionsGameObjectTypeOptionsValue9 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsGameObjectTypeOptionsValue9);
   static const optionsInvisibilityTypeOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue0);
+  static const optionsInvisibilityTypeOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue1);
   static const optionsInvisibilityTypeOptionsValue10 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue10);
   static const optionsInvisibilityTypeOptionsValue11 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue11);
+  static const optionsInvisibilityTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue2);
   static const optionsInvisibilityTypeOptionsValue3 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue3);
+  static const optionsInvisibilityTypeOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue4);
   static const optionsInvisibilityTypeOptionsValue5 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue5);
   static const optionsInvisibilityTypeOptionsValue7 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue7);
   static const optionsInvisibilityTypeOptionsValue8 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue8);
   static const optionsInvisibilityTypeOptionsValue9 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsInvisibilityTypeOptionsValue9);
-  static const optionsNpcFlagOptionsValue67108864 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsNpcFlagOptionsValue67108864);
-  static const optionsNpcFlagOptionsValue8388608 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsNpcFlagOptionsValue8388608);
   static const optionsReady = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsReady);
   static const optionsStateOptionsValue0 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsStateOptionsValue0);
   static const optionsStateOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameGameObjectOptionsStateOptionsValue2);

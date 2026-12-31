@@ -1,5 +1,4 @@
 options:
-  achievementCriteriaTimedTypeOptionsValue1: "Internal event"
   announceModesValue0: "Do not announce"
   announceModesValue1: "Announce"
   announceModesValue2: "Use server setting"
@@ -8,3 +7,4 @@ options:
   worldEventTypesValue2: "World event (conditions in progress)"
   worldEventTypesValue3: "World event (next phase)"
   worldEventTypesValue4: "World event (complete)"
+  worldEventTypesValue5: "Internal event"

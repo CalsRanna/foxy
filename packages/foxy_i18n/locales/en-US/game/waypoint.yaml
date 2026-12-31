@@ -1,5 +1,5 @@
 options:
-  creatureGroundMovementOptionsValue1: "Run"
   moveTypesValue0: "Walk"
+  moveTypesValue1: "Run"
   moveTypesValue2: "Land"
   moveTypesValue3: "Take off"

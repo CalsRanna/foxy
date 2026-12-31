@@ -1,4 +1,4 @@
 options:
-  conditionTypeOptionsValue17: "Achievement"
-  conditionTypeOptionsValue2: "Item"
+  requirementTypesValue0: "Achievement"
   requirementTypesValue1: "Quest"
+  requirementTypesValue2: "Item"

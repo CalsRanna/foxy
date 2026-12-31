@@ -14,8 +14,7 @@ abstract final class ItemConstants {
       FoxyGameItemMessages.constantsScroll, // Scroll
       FoxyGameItemMessages.constantsFoodAndDrinks, // Food & Drink
       FoxyGameItemMessages.constantsItemEnhancement, // Item Enhancement
-      FoxyGameItemMessages
-          .constantsMechanicImmuneMaskOptionsValue65536, // Bandage
+      FoxyGameItemMessages.constantsBandage, // Bandage
       FoxyGameItemMessages.constantsOther, // Other
     ],
     // 1: Container
@@ -77,7 +76,7 @@ abstract final class ItemConstants {
       FoxyGameItemMessages.constantsShield, // Shield
       FoxyGameItemMessages.constantsLibram, // Libram
       FoxyGameItemMessages.constantsIdol, // Idol
-      FoxyGameItemMessages.constantsCreatureTypeOptionsValue11, // Totem
+      FoxyGameItemMessages.constantsTotem, // Totem
       FoxyGameItemMessages.constantsSigil, // Sigil
     ],
     // 5: Reagent
@@ -102,7 +101,7 @@ abstract final class ItemConstants {
       FoxyGameItemMessages.constantsMetalsAndOres, // Metal & Stone
       FoxyGameItemMessages.constantsMeat, // Meat
       FoxyGameItemMessages.constantsHerb, // Herb
-      FoxyGameItemMessages.constantsCreatureTypeOptionsValue4, // Elemental
+      FoxyGameItemMessages.constantsElemental, // Elemental
       FoxyGameItemMessages.constantsOther, // Other
       FoxyGameItemMessages.constantsEnchanting, // Enchanting
       FoxyGameItemMessages.constantsMaterials, // Materials

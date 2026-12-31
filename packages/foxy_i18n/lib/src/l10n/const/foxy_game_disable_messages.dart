@@ -6,14 +6,14 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.disable.*`.
 abstract final class FoxyGameDisableMessages {
-  static const optionsConditionSourceTypeOptionsValue17 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsConditionSourceTypeOptionsValue17);
-  static const optionsConditionTypeOptionsValue22 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsConditionTypeOptionsValue22);
   static const optionsMapFlagOptionsValue1 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue1);
   static const optionsMapFlagOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue2);
   static const optionsMapFlagOptionsValue4 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue4);
   static const optionsMapFlagOptionsValue8 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsMapFlagOptionsValue8);
+  static const optionsSourceTypesValue0 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue0);
   static const optionsSourceTypesValue1 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue1);
   static const optionsSourceTypesValue10 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue10);
+  static const optionsSourceTypesValue2 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue2);
   static const optionsSourceTypesValue3 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue3);
   static const optionsSourceTypesValue4 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue4);
   static const optionsSourceTypesValue5 = FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue5);

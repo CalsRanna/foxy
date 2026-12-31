@@ -79,7 +79,7 @@ abstract final class PlayerCreateInfoConstants {
   /// Player.h::ActionButtonType. This is not the pet ActiveStates enum.
   static const playerActionButtonTypeOptions = {
     0x00: FoxyGamePlayerCreateInfoMessages
-        .optionsConditionSourceTypeOptionsValue17,
+        .optionsPlayerActionButtonTypeOptionsValue0,
     0x01: FoxyGamePlayerCreateInfoMessages
         .optionsPlayerActionButtonTypeOptionsValue1,
     0x20: FoxyGamePlayerCreateInfoMessages
@@ -88,7 +88,8 @@ abstract final class PlayerCreateInfoConstants {
         .optionsPlayerActionButtonTypeOptionsValue64,
     0x41: FoxyGamePlayerCreateInfoMessages
         .optionsPlayerActionButtonTypeOptionsValue65,
-    0x80: FoxyGamePlayerCreateInfoMessages.optionsConditionTypeOptionsValue2,
+    0x80: FoxyGamePlayerCreateInfoMessages
+        .optionsPlayerActionButtonTypeOptionsValue128,
   };
 
   static int classBit(int playerClass) => 1 << (playerClass - 1);

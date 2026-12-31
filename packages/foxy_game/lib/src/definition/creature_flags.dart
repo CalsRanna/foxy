@@ -102,7 +102,7 @@ abstract final class CreatureFlags {
     ), // Pacified
     FlagItem(
       0x00040000,
-      FoxyGameCreatureMessages.flagsConditionUnitStateFlagsValue8,
+      FoxyGameCreatureMessages.flagsUnitFlagOptionsValue262144,
     ), // Stunned
     FlagItem(
       0x00080000,
@@ -264,7 +264,7 @@ abstract final class CreatureFlags {
     ), // Trainer
     FlagItem(
       0x00000020,
-      FoxyGameCreatureMessages.flagsTrainerTypeOptionsValue0,
+      FoxyGameCreatureMessages.flagsNpcFlagOptionsValue32,
       FoxyGameCreatureMessages.flagsNpcFlagOptionsValue16,
     ), // Class Trainer
     FlagItem(
@@ -359,7 +359,7 @@ abstract final class CreatureFlags {
     ), // Guild Banker
     FlagItem(
       0x01000000,
-      FoxyGameCreatureMessages.flagsConditionSourceTypeOptionsValue18,
+      FoxyGameCreatureMessages.flagsNpcFlagSpellClick,
       FoxyGameCreatureMessages.flagsNpcFlagOptionsValue16777216,
     ), // Spellclick
     FlagItem(
@@ -550,11 +550,11 @@ abstract final class CreatureFlags {
     ), // Water
     FlagItem(
       0x04,
-      FoxyGameCreatureMessages.flagsConditionTypeOptionsValue46,
+      FoxyGameCreatureMessages.flagsInhabitTypeOptionsValue4,
     ), // Flying
     FlagItem(
       0x08,
-      FoxyGameCreatureMessages.flagsConditionUnitStateFlagsValue1024,
+      FoxyGameCreatureMessages.flagsInhabitTypeOptionsValue8,
     ), // Root
   ];
 
@@ -676,7 +676,7 @@ abstract final class CreatureFlags {
     // database.
     FlagItem(
       0x20000000,
-      FoxyGameCreatureMessages.flagsConditionUnitStateFlagsValue268435456,
+      FoxyGameCreatureMessages.flagsFlagsExtraOptionsValue536870912,
     ), // Ignore Pathfinding
     FlagItem(
       0x40000000,

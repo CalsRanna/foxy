@@ -8,9 +8,9 @@ import 'package:foxy_i18n/message.dart';
 abstract final class DisableConstants {
   /// Target domain of a row in `disables.sourceType`.
   static const sourceTypes = <int, FoxyMessage>{
-    0: FoxyGameDisableMessages.optionsConditionSourceTypeOptionsValue17,
+    0: FoxyGameDisableMessages.optionsSourceTypesValue0,
     1: FoxyGameDisableMessages.optionsSourceTypesValue1,
-    2: FoxyGameDisableMessages.optionsConditionTypeOptionsValue22,
+    2: FoxyGameDisableMessages.optionsSourceTypesValue2,
     3: FoxyGameDisableMessages.optionsSourceTypesValue3,
     4: FoxyGameDisableMessages.optionsSourceTypesValue4,
     5: FoxyGameDisableMessages.optionsSourceTypesValue5,

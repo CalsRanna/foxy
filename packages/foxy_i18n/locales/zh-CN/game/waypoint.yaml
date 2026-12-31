@@ -1,5 +1,5 @@
 options:
-  creatureGroundMovementOptionsValue1: "奔跑"
   moveTypesValue0: "行走"
+  moveTypesValue1: "奔跑"
   moveTypesValue2: "降落"
   moveTypesValue3: "起飞"

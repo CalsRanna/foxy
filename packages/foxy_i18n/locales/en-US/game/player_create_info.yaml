@@ -1,7 +1,7 @@
 options:
-  conditionSourceTypeOptionsValue17: "Spell"
-  conditionTypeOptionsValue2: "Item"
+  playerActionButtonTypeOptionsValue0: "Spell"
   playerActionButtonTypeOptionsValue1: "Click action"
+  playerActionButtonTypeOptionsValue128: "Item"
   playerActionButtonTypeOptionsValue32: "Equipment set"
   playerActionButtonTypeOptionsValue64: "Macro"
   playerActionButtonTypeOptionsValue65: "Character macro"

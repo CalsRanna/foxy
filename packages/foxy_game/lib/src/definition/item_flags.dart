@@ -260,7 +260,7 @@ abstract final class ItemFlags {
     ),
     FlagItem(
       536870912,
-      FoxyGameItemMessages.flagsConditionSourceTypeOptionsValue7,
+      FoxyGameItemMessages.flagsItemFlagOptionsValue536870912,
     ), // Millable
     FlagItem(
       1073741824,

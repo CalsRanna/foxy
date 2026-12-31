@@ -6,7 +6,7 @@ import 'package:foxy_i18n/src/l10n/foxy_message_ids.dart';
 
 /// Compile-time constant message references for `game.dungeonAccess.*`.
 abstract final class FoxyGameDungeonAccessMessages {
-  static const optionsConditionTypeOptionsValue17 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsConditionTypeOptionsValue17);
-  static const optionsConditionTypeOptionsValue2 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsConditionTypeOptionsValue2);
+  static const optionsRequirementTypesValue0 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsRequirementTypesValue0);
   static const optionsRequirementTypesValue1 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsRequirementTypesValue1);
+  static const optionsRequirementTypesValue2 = FoxyMessage.of(FoxyMessageId.gameDungeonAccessOptionsRequirementTypesValue2);
 }

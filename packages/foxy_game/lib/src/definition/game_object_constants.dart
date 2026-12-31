@@ -17,10 +17,10 @@ abstract final class GameObjectConstants {
 
   static const invisibilityTypeOptions = <int, FoxyMessage>{
     0: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue0,
-    1: FoxyGameGameObjectMessages.optionsAreaFlagOptionsValue2,
-    2: FoxyGameGameObjectMessages.optionsAreaFlagOptionsValue4,
+    1: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue1,
+    2: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue2,
     3: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue3,
-    4: FoxyGameGameObjectMessages.optionsAreaFlagOptionsValue524288,
+    4: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue4,
     5: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue5,
     6: FoxyGameGameObjectMessages.optionsDrunk,
     7: FoxyGameGameObjectMessages.optionsInvisibilityTypeOptionsValue7,
@@ -51,7 +51,7 @@ abstract final class GameObjectConstants {
     16: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue16,
     17: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue17,
     18: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue18,
-    19: FoxyGameGameObjectMessages.optionsNpcFlagOptionsValue67108864,
+    19: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue19,
     20: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue20,
     21: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue21,
     22: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue22,
@@ -66,7 +66,7 @@ abstract final class GameObjectConstants {
     31: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue31,
     32: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue32,
     33: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue33,
-    34: FoxyGameGameObjectMessages.optionsNpcFlagOptionsValue8388608,
+    34: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue34,
     35: FoxyGameGameObjectMessages.optionsGameObjectTypeOptionsValue35,
   };
   static const gameObjectTrapTypeOptions = <int, FoxyMessage>{
@@ -198,7 +198,7 @@ abstract final class GameObjectConstants {
         FoxyGameGameObjectMessages.fieldsGameObjectDataSchemasValue22,
       ),
       3: IntegerReferenceFieldSpec(
-        FoxyGameGameObjectMessages.fieldsConditionSourceTypeOptionsValue14,
+        FoxyGameGameObjectMessages.fieldsGossipMenu,
         reference: GameObjectDataReference.gossipMenu,
       ),
       4: IntegerNumberFieldSpec(
@@ -261,9 +261,7 @@ abstract final class GameObjectConstants {
         FoxyGameGameObjectMessages.fieldsQuestId,
         reference: GameObjectDataReference.questTemplate,
       ),
-      9: IntegerNumberFieldSpec(
-        FoxyGameGameObjectMessages.fieldsConditionTypeOptionsValue27,
-      ),
+      9: IntegerNumberFieldSpec(FoxyGameGameObjectMessages.fieldsLevel),
       10: IntegerEnumFieldSpec(
         FoxyGameGameObjectMessages.fieldsGameObjectDataSchemasValue8,
         options: {
@@ -328,9 +326,7 @@ abstract final class GameObjectConstants {
         FoxyGameGameObjectMessages.fieldsGameObjectDataSchemasValue1,
         reference: GameObjectDataReference.lock,
       ),
-      1: IntegerNumberFieldSpec(
-        FoxyGameGameObjectMessages.fieldsConditionTypeOptionsValue27,
-      ),
+      1: IntegerNumberFieldSpec(FoxyGameGameObjectMessages.fieldsLevel),
       2: IntegerNumberFieldSpec(
         FoxyGameGameObjectMessages.fieldsGameObjectDataSchemasValue25,
       ),
@@ -516,7 +512,7 @@ abstract final class GameObjectConstants {
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       19: IntegerReferenceFieldSpec(
-        FoxyGameGameObjectMessages.fieldsConditionSourceTypeOptionsValue14,
+        FoxyGameGameObjectMessages.fieldsGossipMenu,
         reference: GameObjectDataReference.gossipMenu,
       ),
       20: IntegerEnumFieldSpec(

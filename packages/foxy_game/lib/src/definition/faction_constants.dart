@@ -10,21 +10,18 @@ abstract final class FactionConstants {
   static const reputationFlags = <FlagItem>[
     FlagItem(0x01, FoxyGameFactionMessages.optionsReputationFlagsValue1),
     FlagItem(0x02, FoxyGameFactionMessages.optionsReputationFlagsValue2),
-    FlagItem(0x04, FoxyGameFactionMessages.optionsAchievementFlagOptionsValue2),
+    FlagItem(0x04, FoxyGameFactionMessages.optionsReputationFlagsValue4),
     FlagItem(0x08, FoxyGameFactionMessages.optionsReputationFlagsValue8),
     FlagItem(0x10, FoxyGameFactionMessages.optionsReputationFlagsValue16),
     FlagItem(0x20, FoxyGameFactionMessages.optionsReputationFlagsValue32),
     FlagItem(0x40, FoxyGameFactionMessages.optionsReputationFlagsValue64),
-    FlagItem(0x80, FoxyGameFactionMessages.optionsNpcFlagOptionsValue16777216),
+    FlagItem(0x80, FoxyGameFactionMessages.optionsReputationFlagsValue128),
   ];
 
   /// Group bitmask for `FactionTemplate.dbc` (`FactionGroup`, `FriendGroup`,
   /// `EnemyGroup`).
   static const factionMasks = <FlagItem>[
-    FlagItem(
-      0x01,
-      FoxyGameFactionMessages.optionsConditionObjectTypeMaskFlagsValue16,
-    ),
+    FlagItem(0x01, FoxyGameFactionMessages.optionsFactionMasksValue1),
     FlagItem(0x02, FoxyGameGlossaryMessages.factionsAlliance),
     FlagItem(0x04, FoxyGameGlossaryMessages.factionsHorde),
     FlagItem(0x08, FoxyGameFactionMessages.optionsFactionMasksValue8),

@@ -42,19 +42,22 @@ abstract final class GossipMenuOptionConstants {
   /// Source: AzerothCore Gossip_Option enum
   static const gossipOptionTypes = {
     0: FoxyGameGlossaryMessages.commonNone, // None
-    1: FoxyGameGossipMenuOptionMessages.optionsNpcFlagOptionsValue1, // Gossip
+    1: FoxyGameGossipMenuOptionMessages
+        .optionsGossipOptionTypesValue1, // Gossip
     2: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue2, // Questgiver
-    3: FoxyGameGossipMenuOptionMessages.optionsNpcFlagOptionsValue128, // Vendor
+    3: FoxyGameGossipMenuOptionMessages
+        .optionsGossipOptionTypesValue3, // Vendor
     4: FoxyGameGossipMenuOptionMessages
-        .optionsNpcFlagOptionsValue8192, // Taxivendor
-    5: FoxyGameGossipMenuOptionMessages.optionsNpcFlagOptionsValue16, // Trainer
+        .optionsGossipOptionTypesValue4, // Taxivendor
+    5: FoxyGameGossipMenuOptionMessages
+        .optionsGossipOptionTypesValue5, // Trainer
     6: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue6, // Spirithealer
     7: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue7, // Spiritguide
     8: FoxyGameGossipMenuOptionMessages
-        .optionsNpcFlagOptionsValue65536, // Innkeeper
+        .optionsGossipOptionTypesValue8, // Innkeeper
     9: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue9, // Banker
     10: FoxyGameGossipMenuOptionMessages
@@ -62,9 +65,9 @@ abstract final class GossipMenuOptionConstants {
     11: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue11, // Tabarddesigner
     12: FoxyGameGossipMenuOptionMessages
-        .optionsNpcFlagOptionsValue1048576, // Battlefield
+        .optionsGossipOptionTypesValue12, // Battlefield
     13: FoxyGameGossipMenuOptionMessages
-        .optionsNpcFlagOptionsValue2097152, // Auctioneer
+        .optionsGossipOptionTypesValue13, // Auctioneer
     14: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionTypesValue14, // Stablepet
     15: FoxyGameGossipMenuOptionMessages
@@ -87,8 +90,7 @@ abstract final class GossipMenuOptionConstants {
     0: FoxyGameGossipMenuOptionMessages.optionsGossipOptionIconsValue0, // Chat
     1: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionIconsValue1, // Vendor
-    2: FoxyGameGossipMenuOptionMessages
-        .optionsConditionTypeOptionsValue46, // Taxi
+    2: FoxyGameGossipMenuOptionMessages.optionsGossipOptionIconsValue2, // Taxi
     3: FoxyGameGossipMenuOptionMessages
         .optionsGossipOptionIconsValue3, // Trainer
     4: FoxyGameGossipMenuOptionMessages

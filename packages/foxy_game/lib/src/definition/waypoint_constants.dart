@@ -8,7 +8,7 @@ abstract final class WaypointConstants {
   /// Movement types for `waypoint_data.move_type`.
   static const moveTypes = <int, FoxyMessage>{
     0: FoxyGameWaypointMessages.optionsMoveTypesValue0,
-    1: FoxyGameWaypointMessages.optionsCreatureGroundMovementOptionsValue1,
+    1: FoxyGameWaypointMessages.optionsMoveTypesValue1,
     2: FoxyGameWaypointMessages.optionsMoveTypesValue2,
     3: FoxyGameWaypointMessages.optionsMoveTypesValue3,
   };

@@ -1,7 +1,7 @@
 options:
-  conditionSourceTypeOptionsValue17: "法术"
-  conditionTypeOptionsValue2: "物品"
+  playerActionButtonTypeOptionsValue0: "法术"
   playerActionButtonTypeOptionsValue1: "点击动作"
+  playerActionButtonTypeOptionsValue128: "物品"
   playerActionButtonTypeOptionsValue32: "装备方案"
   playerActionButtonTypeOptionsValue64: "宏"
   playerActionButtonTypeOptionsValue65: "角色宏"

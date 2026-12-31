@@ -19,9 +19,9 @@ abstract final class SpellItemEnchantmentConstants {
     ...gemColors,
   };
   static const gemComparators = {
-    2: FoxyGameSpellMessages.enchantmentConditionComparisonOptionsValue2,
-    3: FoxyGameSpellMessages.enchantmentConditionComparisonOptionsValue1,
-    5: FoxyGameSpellMessages.enchantmentConditionComparisonOptionsValue3,
+    2: FoxyGameSpellMessages.enchantmentGemComparatorsValue2,
+    3: FoxyGameSpellMessages.enchantmentGemComparatorsValue3,
+    5: FoxyGameSpellMessages.enchantmentGemComparatorsValue5,
   };
 
   /// `ItemModType` values handled by Player::ApplyEnchantment for type 5.
