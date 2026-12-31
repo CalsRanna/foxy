@@ -9074,7 +9074,9 @@ abstract final class GameDataFieldSemantics {
           1: FoxyMessage.of(
             FoxyMessageId.gameItemExtendedCostArenaSlotOptionsValue1,
           ),
-          2: FoxyMessage.literal('2 - 5v5'),
+          2: FoxyMessage.of(
+            FoxyMessageId.gameItemExtendedCostArenaSlotOptionsValue2,
+          ),
         },
       ),
       'ItemID0': ColumnSemantics.reference(
@@ -32274,18 +32276,54 @@ abstract final class GameDataFieldSemantics {
           FoxyMessageId.metadataRuleSmartScriptEventPhaseMask,
         ),
         flags: [
-          ColumnFlag(value: 1, label: FoxyMessage.literal('Phase 1')),
-          ColumnFlag(value: 2, label: FoxyMessage.literal('Phase 2')),
-          ColumnFlag(value: 4, label: FoxyMessage.literal('Phase 3')),
-          ColumnFlag(value: 8, label: FoxyMessage.literal('Phase 4')),
-          ColumnFlag(value: 16, label: FoxyMessage.literal('Phase 5')),
-          ColumnFlag(value: 32, label: FoxyMessage.literal('Phase 6')),
-          ColumnFlag(value: 64, label: FoxyMessage.literal('Phase 7')),
-          ColumnFlag(value: 128, label: FoxyMessage.literal('Phase 8')),
-          ColumnFlag(value: 256, label: FoxyMessage.literal('Phase 9')),
-          ColumnFlag(value: 512, label: FoxyMessage.literal('Phase 10')),
-          ColumnFlag(value: 1024, label: FoxyMessage.literal('Phase 11')),
-          ColumnFlag(value: 2048, label: FoxyMessage.literal('Phase 12')),
+          ColumnFlag(
+            value: 1,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase1),
+          ),
+          ColumnFlag(
+            value: 2,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase2),
+          ),
+          ColumnFlag(
+            value: 4,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase3),
+          ),
+          ColumnFlag(
+            value: 8,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase4),
+          ),
+          ColumnFlag(
+            value: 16,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase5),
+          ),
+          ColumnFlag(
+            value: 32,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase6),
+          ),
+          ColumnFlag(
+            value: 64,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase7),
+          ),
+          ColumnFlag(
+            value: 128,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase8),
+          ),
+          ColumnFlag(
+            value: 256,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase9),
+          ),
+          ColumnFlag(
+            value: 512,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase10),
+          ),
+          ColumnFlag(
+            value: 1024,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase11),
+          ),
+          ColumnFlag(
+            value: 2048,
+            label: FoxyMessage.of(FoxyMessageId.gameSmartScriptOptionsPhase12),
+          ),
         ],
         description: FoxyMessage.of(
           FoxyMessageId.metadataRuleSmartScriptEventPhaseMaskDescription,
