@@ -42,21 +42,12 @@ if [[ $GITHUB_ACTIONS == true ]]; then
   flutter_args=(--no-pub)
 fi
 
-run_serial() {
-  check_static
-
-  test_package foxy flutter test "${flutter_args[@]}"
-  test_package foxy_ui flutter test "${flutter_args[@]}"
-
-  for package in foxy_agent foxy_core foxy_game foxy_i18n; do
-    test_package "$package" dart test
-  done
-
+generator_args=(dart test)
+if [ "$is_windows" = true ]; then
   # build_test suites rebuild .dart_tool/build_resolvers/sdk.sum per test file;
   # parallel files hit a file-lock race on Windows (PathAccessException).
-  test_package foxy_generator dart test -j 1
-  test_package foxy_lint dart test
-}
+  generator_args+=(-j 1)
+fi
 
 pids=()
 
@@ -87,25 +78,18 @@ spawn() {
   pids+=("$!")
 }
 
-run_parallel() {
-  spawn static check_static
-  spawn foxy test_package foxy flutter test "${flutter_args[@]}"
-  spawn foxy_ui test_package foxy_ui flutter test "${flutter_args[@]}"
-  for package in foxy_agent foxy_core foxy_game foxy_i18n foxy_generator foxy_lint; do
-    spawn "$package" test_package "$package" dart test
-  done
+# Static checks and package suites are independent; run them concurrently.
+spawn static check_static
+for package in foxy foxy_ui; do
+  spawn "$package" test_package "$package" flutter test "${flutter_args[@]}"
+done
+for package in foxy_agent foxy_core foxy_game foxy_i18n foxy_lint; do
+  spawn "$package" test_package "$package" dart test
+done
+spawn foxy_generator test_package foxy_generator "${generator_args[@]}"
 
-  local failed=0
-  for pid in "${pids[@]}"; do
-    wait "$pid" || failed=1
-  done
-  return "$failed"
-}
-
-if [ "$is_windows" = true ]; then
-  run_serial
-else
-  # Static checks and package suites are independent; keep them off each other's
-  # critical path. Windows keeps the serial order above to avoid lock races.
-  run_parallel
-fi
+failed=0
+for pid in "${pids[@]}"; do
+  wait "$pid" || failed=1
+done
+exit "$failed"
