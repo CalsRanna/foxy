@@ -70,6 +70,7 @@ integrityScanRules:
   missingVendorItemList: "引用的商品列表 {abs} 在 npc_vendor 中不存在"
   missingVendorItem: "出售物品 {value} 在 {targetTable} 中不存在"
   missingWorldDbcReference: "{fieldLabel:message} {value} 在 {targetFile} 中不存在"
+  events: "事件"
 whereUsedSheet:
   fieldWithBranch: "{field:message}（{branch:message}）"
   safeToModify: "已扫描 {scannedTableCount} 张关联表，当前记录可安全修改或评估删除。"

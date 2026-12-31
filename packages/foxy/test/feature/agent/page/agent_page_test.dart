@@ -1180,7 +1180,7 @@ void main() {
               body: AgentPage(
                 initialRecordContext: AgentRecordContext(
                   table: 'item_template',
-                  tableLabel: FoxyMetadataMessages.menuItemTemplateTitle,
+                  tableLabel: FoxyMetadataMenuMessages.itemTemplateTitle,
                   recordKey: '#19019',
                   recordName: '力量',
                 ),

@@ -10,19 +10,21 @@ abstract final class SpellGroupFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.spellGroupFieldSemanticsPositiveSpellId,
+        label:
+            FoxyMetadataSpellMessages.spellGroupFieldSemanticsPositiveSpellId,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.menuSpellTitle,
+          label: FoxyMetadataMenuMessages.spellTitle,
           reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         ),
       ),
       ColumnSemanticBranch(
-        label:
-            FoxyMetadataMessages.spellGroupFieldSemanticsNegativeNestedGroupId,
+        label: FoxyMetadataSpellMessages
+            .spellGroupFieldSemanticsNegativeNestedGroupId,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.spellGroupFieldSemanticsNestedSpellGroup,
+          label: FoxyMetadataSpellMessages
+              .spellGroupFieldSemanticsNestedSpellGroup,
           reference: ColumnReference(table: 'spell_group', column: 'id'),
         ),
       ),

@@ -64,7 +64,7 @@ void main() {
         'Entry or GUID (entryorguid)',
       );
       expect(
-        texts.resolve(FoxyMetadataMessages.creatureQuestEnderQuest),
+        texts.resolve(FoxyMetadataQuestMessages.creatureQuestEnderQuest),
         'Quest',
       );
       expect(texts.modules.condition.firstTarget, 'Target 0');

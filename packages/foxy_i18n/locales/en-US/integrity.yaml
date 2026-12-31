@@ -70,6 +70,7 @@ integrityScanRules:
   missingVendorItemList: "Vendor list {abs} does not exist in npc_vendor."
   missingVendorItem: "Item {value} does not exist in {targetTable}."
   missingWorldDbcReference: "{fieldLabel} {value} does not exist in {targetFile}."
+  events: "Event"
 whereUsedSheet:
   fieldWithBranch: "{field} ({branch})"
   safeToModify: "Related tables checked ({scannedTableCount}). You can now edit the record or review it for deletion."

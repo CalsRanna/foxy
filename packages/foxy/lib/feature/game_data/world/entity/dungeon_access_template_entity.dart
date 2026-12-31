@@ -14,7 +14,7 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dungeonAccessTemplateMapId,
+    FoxyMetadataWorldMessages.dungeonAccessTemplateMapId,
     table: 'instance_template',
     column: 'map',
   )
@@ -23,7 +23,7 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.dungeonAccessTemplateDifficulty,
+    FoxyMetadataWorldMessages.dungeonAccessTemplateDifficulty,
     values: ConditionValueConfig.conditionDifficultyOptions,
   )
   @FoxyFullField('difficulty')
@@ -31,25 +31,27 @@ class DungeonAccessTemplateEntity with _DungeonAccessTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.activityLogPresentationMinLevel,
-    description: FoxyMetadataMessages.dungeonAccessTemplateMinLevelDescription,
+    FoxyMetadataAppMessages.activityLogPresentationMinLevel,
+    description:
+        FoxyMetadataWorldMessages.dungeonAccessTemplateMinLevelDescription,
   )
   @FoxyFullField('min_level')
   final int? minLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.activityLogPresentationMaxLevel,
-    description: FoxyMetadataMessages.dungeonAccessTemplateMaxLevelDescription,
+    FoxyMetadataAppMessages.activityLogPresentationMaxLevel,
+    description:
+        FoxyMetadataWorldMessages.dungeonAccessTemplateMaxLevelDescription,
   )
   @FoxyFullField('max_level')
   final int? maxLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.dungeonAccessTemplateMinAvgItemLevel,
-    description:
-        FoxyMetadataMessages.dungeonAccessTemplateMinAvgItemLevelDescription,
+    FoxyMetadataWorldMessages.dungeonAccessTemplateMinAvgItemLevel,
+    description: FoxyMetadataWorldMessages
+        .dungeonAccessTemplateMinAvgItemLevelDescription,
   )
   @FoxyFullField('min_avg_item_level')
   final int? minAvgItemLevel;

@@ -19,6 +19,7 @@ bootstrapSimulatorForm:
   worldDatabase: "World database"
 bootstrapWorkflow:
   connectionSettingsLoadFailed: "Could not load connection settings. {reason}"
+  connectingToDatabase: "Connecting to database"
 dashboard:
   dashboard: "Dashboard"
   dashboardDataLoadFailed: "Could not load dashboard data. {reason}"
@@ -164,6 +165,8 @@ setting:
 setupStatus:
   directoryNotFound: "Directory not found: {trimmed}"
   fieldRequired: "{label} is required."
+  dbcFilesNotFound: "No DBC files found. Check the server directory and its data/dbc folder."
+  mpqArchiveNotFound: "No MPQ archives found. Choose the client root containing a folder such as Data/zhCN."
 setupWizardDialog:
   back: "Back"
   dbcStepDescription: "Foxy will check the DBC data and import it if needed. This will overwrite the corresponding tables in the Foxy database."
@@ -214,6 +217,8 @@ updateDialog:
   updateReady: "Update ready"
   switchToStableHint: "After restarting, Foxy will use the foxy database. Some experimental features may be unavailable."
   switchToNightlyHint: "After restarting, Foxy will use the foxy_nightly database. Import DBC again on first use."
+  updateProgramFileMissing: "Update program file missing, please download the full version again"
+  updateProgramStartFailed: "Failed to start update program, please try again"
 version:
   coreRevision: "Core revision"
   coreVersion: "Core version"

@@ -67,7 +67,7 @@ class ItemRandomSuffixEntity with _ItemRandomSuffixEntityMixin {
   final String internalName;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemRandomPropertiesEnchantment0,
+    FoxyMetadataItemMessages.itemRandomPropertiesEnchantment0,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -75,7 +75,7 @@ class ItemRandomSuffixEntity with _ItemRandomSuffixEntityMixin {
   final int enchantment0;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemRandomPropertiesEnchantment1,
+    FoxyMetadataItemMessages.itemRandomPropertiesEnchantment1,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -83,7 +83,7 @@ class ItemRandomSuffixEntity with _ItemRandomSuffixEntityMixin {
   final int enchantment1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemRandomPropertiesEnchantment2,
+    FoxyMetadataItemMessages.itemRandomPropertiesEnchantment2,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -91,7 +91,7 @@ class ItemRandomSuffixEntity with _ItemRandomSuffixEntityMixin {
   final int enchantment2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemRandomPropertiesEnchantment3,
+    FoxyMetadataItemMessages.itemRandomPropertiesEnchantment3,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -99,7 +99,7 @@ class ItemRandomSuffixEntity with _ItemRandomSuffixEntityMixin {
   final int enchantment3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemRandomPropertiesEnchantment4,
+    FoxyMetadataItemMessages.itemRandomPropertiesEnchantment4,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )

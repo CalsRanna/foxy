@@ -57,7 +57,7 @@ void main() {
     () {
       for (final file in [
         'game/sample.yaml',
-        'metadata.yaml',
+        'metadata/sample.yaml',
         'ui_defaults.yaml',
       ]) {
         expect(
@@ -71,12 +71,37 @@ void main() {
       expect(
         () => generator.generate(
           {
-            'metadata.yaml': 'value: "@common.save"',
+            'metadata/sample.yaml': 'value: "@common.save"',
             'common.yaml': 'save: Save',
           },
           {'common.yaml': 'save: Save'},
         ),
         throwsFormatException,
+      );
+      final grouped = generator.generate(
+        {
+          'metadata/tables.yaml': 'itemTemplate: "物品模板"',
+          'metadata/item.yaml': 'picker:\n  name: "名称"',
+        },
+        {
+          'metadata/tables.yaml': 'itemTemplate: "Item Template"',
+          'metadata/item.yaml': 'picker:\n  name: "Name"',
+        },
+      );
+      expect(
+        grouped.constFiles.keys,
+        containsAll([
+          'foxy_metadata_table_messages.dart',
+          'foxy_metadata_item_messages.dart',
+        ]),
+      );
+      expect(
+        grouped.constFiles['foxy_metadata_table_messages.dart'],
+        contains('abstract final class FoxyMetadataTableMessages'),
+      );
+      expect(
+        grouped.constFiles['foxy_metadata_item_messages.dart'],
+        contains('static const pickerName ='),
       );
     },
   );

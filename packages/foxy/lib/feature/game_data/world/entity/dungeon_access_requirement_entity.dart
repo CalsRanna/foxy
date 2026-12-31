@@ -10,7 +10,7 @@ part 'dungeon_access_requirement_entity.g.dart';
 class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dungeonAccessRequirementDungeonAccessId,
+    FoxyMetadataWorldMessages.dungeonAccessRequirementDungeonAccessId,
     table: 'dungeon_access_template',
     column: 'id',
   )
@@ -19,7 +19,7 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.achievementCriteriaType,
+    FoxyMetadataWorldMessages.achievementCriteriaType,
     values: DungeonAccessConstants.requirementTypes,
   )
   @FoxyFullField('requirement_type', key: true)
@@ -27,7 +27,7 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.conditionConditionTarget,
+    FoxyMetadataRuleMessages.conditionConditionTarget,
     dependsOn: ['requirementType'],
     branches: DungeonAccessFieldSemantics.requirementId,
   )
@@ -35,16 +35,16 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
   final int requirementId;
 
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.dungeonAccessRequirementRequirementNote,
-    description:
-        FoxyMetadataMessages.dungeonAccessRequirementRequirementNoteDescription,
+    FoxyMetadataWorldMessages.dungeonAccessRequirementRequirementNote,
+    description: FoxyMetadataWorldMessages
+        .dungeonAccessRequirementRequirementNoteDescription,
   )
   @FoxyFullField('requirement_note')
   final String? requirementNote;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.areaTriggerTavernFaction,
+    FoxyMetadataWorldMessages.areaTriggerTavernFaction,
     values: DungeonAccessConstants.factions,
   )
   @FoxyFullField('faction')
@@ -52,19 +52,19 @@ class DungeonAccessRequirementEntity with _DungeonAccessRequirementEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.dungeonAccessRequirementPriority,
+    FoxyMetadataWorldMessages.dungeonAccessRequirementPriority,
     description:
-        FoxyMetadataMessages.dungeonAccessRequirementPriorityDescription,
+        FoxyMetadataWorldMessages.dungeonAccessRequirementPriorityDescription,
   )
   @FoxyFullField('priority')
   final int? priority;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.dungeonAccessRequirementLeaderOnly,
+    FoxyMetadataWorldMessages.dungeonAccessRequirementLeaderOnly,
     values: CreatureEnums.booleanOptions,
     description:
-        FoxyMetadataMessages.dungeonAccessRequirementLeaderOnlyDescription,
+        FoxyMetadataWorldMessages.dungeonAccessRequirementLeaderOnlyDescription,
   )
   @FoxyFullField('leader_only')
   final int leaderOnly;

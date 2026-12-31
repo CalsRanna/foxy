@@ -4,14 +4,16 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 /// between UI documentation and the agent feature-discovery tool via
 /// exhaustive switches.
 enum DashboardFeature {
-  frequentModules(FoxyMetadataMessages.dashboardFeatureFrequentModules),
-  activityLog(FoxyMetadataMessages.dashboardFeatureActivityLog),
-  activityLogRollback(FoxyMetadataMessages.dashboardFeatureActivityLogRollback),
-  activityLogSqlExport(
-    FoxyMetadataMessages.dashboardFeatureActivityLogSqlExport,
+  frequentModules(FoxyMetadataAppMessages.dashboardFeatureFrequentModules),
+  activityLog(FoxyMetadataAppMessages.dashboardFeatureActivityLog),
+  activityLogRollback(
+    FoxyMetadataAppMessages.dashboardFeatureActivityLogRollback,
   ),
-  versionInfo(FoxyMetadataMessages.dashboardFeatureVersionInfo),
-  shortcutGuide(FoxyMetadataMessages.dashboardFeatureShortcutGuide);
+  activityLogSqlExport(
+    FoxyMetadataAppMessages.dashboardFeatureActivityLogSqlExport,
+  ),
+  versionInfo(FoxyMetadataAppMessages.dashboardFeatureVersionInfo),
+  shortcutGuide(FoxyMetadataAppMessages.dashboardFeatureShortcutGuide);
 
   final FoxyMessage label;
 

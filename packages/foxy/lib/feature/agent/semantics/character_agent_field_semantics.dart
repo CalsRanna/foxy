@@ -8,14 +8,14 @@ abstract final class CharacterAgentFieldSemantics {
   ) => {
     '$database.character_inventory': {
       'guid': ColumnSemantics.reference(
-        label: FoxyMetadataMessages.characterAgentFieldSemanticsRole,
+        label: FoxyMetadataAppMessages.characterAgentFieldSemanticsRole,
         reference: ColumnReference(
           table: '$database.characters',
           column: 'guid',
         ),
       ),
       'bag': ColumnSemantics.reference(
-        label: FoxyMetadataMessages
+        label: FoxyMetadataAppMessages
             .characterAgentFieldSemanticsContainerItemInstance,
         reference: ColumnReference(
           table: '$database.item_instance',
@@ -23,7 +23,7 @@ abstract final class CharacterAgentFieldSemantics {
         ),
       ),
       'item': ColumnSemantics.reference(
-        label: FoxyMetadataMessages.characterAgentFieldSemanticsItemInstance,
+        label: FoxyMetadataAppMessages.characterAgentFieldSemanticsItemInstance,
         reference: ColumnReference(
           table: '$database.item_instance',
           column: 'guid',
@@ -32,11 +32,11 @@ abstract final class CharacterAgentFieldSemantics {
     },
     '$database.item_instance': {
       'itemEntry': const ColumnSemantics.reference(
-        label: FoxyMetadataMessages.menuItemTemplateTitle,
+        label: FoxyMetadataMenuMessages.itemTemplateTitle,
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'owner_guid': ColumnSemantics.reference(
-        label: FoxyMetadataMessages.characterAgentFieldSemanticsItemOwner,
+        label: FoxyMetadataAppMessages.characterAgentFieldSemanticsItemOwner,
         reference: ColumnReference(
           table: '$database.characters',
           column: 'guid',

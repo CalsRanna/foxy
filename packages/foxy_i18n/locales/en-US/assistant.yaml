@@ -27,6 +27,7 @@ agent:
   toolsCallNumbers: "Tool calls ({callCount}{failureSummary})"
   toolsUnderImplementation: "Running tools"
   welcomePrompt: "What would you like to know, adventurer?"
+  newSession: "New Session"
 agentComposer:
   askAboutCurrentRecord: "Ask about “{displayLabel}”"
   sendHint: "Enter to send · Shift+Enter for a new line"

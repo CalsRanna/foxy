@@ -48,8 +48,8 @@ void main() {
             : DatabaseLocaleEditorDelegate(
                 fields: ['locale', 'name'],
                 fieldLabels: [
-                  FoxyMetadataMessages.creatureTextLanguage,
-                  FoxyMetadataMessages.creaturePickerName,
+                  FoxyMetadataCreatureMessages.creatureTextLanguage,
+                  FoxyMetadataCreatureMessages.pickerName,
                 ],
                 onLoad: (_) async {
                   loads++;

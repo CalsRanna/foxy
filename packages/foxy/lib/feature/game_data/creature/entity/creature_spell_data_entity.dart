@@ -22,7 +22,7 @@ class CreatureSpellDataEntity with _CreatureSpellDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureSpellDataSpells0,
+    FoxyMetadataCreatureMessages.creatureSpellDataSpells0,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -31,7 +31,7 @@ class CreatureSpellDataEntity with _CreatureSpellDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureSpellDataSpells1,
+    FoxyMetadataCreatureMessages.creatureSpellDataSpells1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -40,7 +40,7 @@ class CreatureSpellDataEntity with _CreatureSpellDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureSpellDataSpells2,
+    FoxyMetadataCreatureMessages.creatureSpellDataSpells2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -49,7 +49,7 @@ class CreatureSpellDataEntity with _CreatureSpellDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureSpellDataSpells3,
+    FoxyMetadataCreatureMessages.creatureSpellDataSpells3,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

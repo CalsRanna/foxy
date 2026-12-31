@@ -58,7 +58,7 @@ void main() {
       final result = events.whereType<DbcSyncResult>().single;
       final failure = DbcSyncSummary.dbcSyncFailureSummary(
         result,
-        FoxyMetadataMessages.dbcImportWorkflowViewModelImport,
+        FoxyTexts.msg.sync.dbcImportWorkflow.import,
       );
       expect(FoxyTexts.chinese.resolve(failure), contains('未在目录中找到'));
       expect(
@@ -88,7 +88,7 @@ void main() {
     );
     final failure = DbcSyncSummary.dbcSyncFailureSummary(
       secondResult,
-      FoxyMetadataMessages.dbcImportWorkflowViewModelImport,
+      FoxyTexts.msg.sync.dbcImportWorkflow.import,
     );
     expect(
       FoxyTexts.english.resolve(failure),

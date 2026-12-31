@@ -21,7 +21,7 @@ class TalentEntity with _TalentEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentTabId,
+    FoxyMetadataSpellMessages.talentTabId,
     table: 'foxy.dbc_talent_tab',
     column: 'ID',
   )
@@ -38,7 +38,7 @@ class TalentEntity with _TalentEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank0,
+    FoxyMetadataSpellMessages.talentSpellRank0,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -46,7 +46,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank0;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank1,
+    FoxyMetadataSpellMessages.talentSpellRank1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -54,7 +54,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank2,
+    FoxyMetadataSpellMessages.talentSpellRank2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -62,7 +62,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank3,
+    FoxyMetadataSpellMessages.talentSpellRank3,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -70,7 +70,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank4,
+    FoxyMetadataSpellMessages.talentSpellRank4,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -78,7 +78,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank5,
+    FoxyMetadataSpellMessages.talentSpellRank5,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -86,7 +86,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank5;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank6,
+    FoxyMetadataSpellMessages.talentSpellRank6,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -94,7 +94,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank6;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank7,
+    FoxyMetadataSpellMessages.talentSpellRank7,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -102,7 +102,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank7;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentSpellRank8,
+    FoxyMetadataSpellMessages.talentSpellRank8,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -110,7 +110,7 @@ class TalentEntity with _TalentEntityMixin {
   final int spellRank8;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentPrereqTalent0,
+    FoxyMetadataSpellMessages.talentPrereqTalent0,
     table: 'foxy.dbc_talent',
     column: 'ID',
   )
@@ -118,7 +118,7 @@ class TalentEntity with _TalentEntityMixin {
   final int prereqTalent0;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentPrereqTalent1,
+    FoxyMetadataSpellMessages.talentPrereqTalent1,
     table: 'foxy.dbc_talent',
     column: 'ID',
   )
@@ -126,7 +126,7 @@ class TalentEntity with _TalentEntityMixin {
   final int prereqTalent1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentPrereqTalent2,
+    FoxyMetadataSpellMessages.talentPrereqTalent2,
     table: 'foxy.dbc_talent',
     column: 'ID',
   )
@@ -143,14 +143,14 @@ class TalentEntity with _TalentEntityMixin {
   final int prereqRank2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.talentFlags,
+    FoxyMetadataSpellMessages.talentFlags,
     values: TalentConstants.talentAddToSpellBookOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.talentRequiredSpellId,
+    FoxyMetadataSpellMessages.talentRequiredSpellId,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

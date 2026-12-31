@@ -36,7 +36,7 @@ abstract final class DbcSyncSummary {
     required bool combined,
   }) {
     return _lines([
-      FoxyMetadataMessages.dbcSyncSummaryNoMpqPatchesGenerated,
+      FoxyTexts.msg.sync.dbcSyncSummary.noMpqPatchesGenerated,
       if (combined && result.completed > 0)
         _terms.mpqExportFailureSummary('${result.completed}'),
       if (result.skipped > 0) _terms.emptyTablesSkipped('${result.skipped}'),

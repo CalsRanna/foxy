@@ -78,7 +78,7 @@ class MapInfoEntity with _MapInfoEntityMixin {
   final int mapNameLangFlags;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuAreaTableTitle,
+    FoxyMetadataMenuMessages.areaTableTitle,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -194,7 +194,7 @@ class MapInfoEntity with _MapInfoEntityMixin {
   final double minimapIconScale;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.mapInfoCorpseMapId,
+    FoxyMetadataReferenceMessages.mapInfoCorpseMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -211,7 +211,7 @@ class MapInfoEntity with _MapInfoEntityMixin {
   final int timeOfDayOverride;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.mapInfoExpansionId,
+    FoxyMetadataReferenceMessages.mapInfoExpansionId,
     values: CreatureEnums.expansionOptions,
   )
   @FoxyFullField('ExpansionID')

@@ -1,0 +1,37 @@
+creatureLootTemplate:
+  chance: "Chance"
+  chanceDescription: "Drop chance (0–100%). When GroupId is positive, entries with a chance of 0 share the remaining probability equally."
+  groupId: "Group ID"
+  groupIdDescription: "Use 0 to roll independently. A positive ID groups mutually exclusive entries, so at most one entry drops."
+  groupIdSpecialValues: "Independent loot roll"
+  item: "Item or reference slot"
+  lootMode: "Loot mode"
+  lootModeDescription: "Loot mode bitmask (default 1). Use separate pools for different difficulties or special conditions."
+  maxCount: "Max count"
+  maxCountDescription: "Maximum stack size per drop. When Reference > 0, this is the number of rolls on the referenced template."
+  minCount: "Min count"
+  minCountDescription: "Minimum stack size per drop. Normally 1 when Reference > 0."
+  questRequired: "Quest needed"
+  questRequiredDescription: "Only players on a quest that requires this item can see and loot it."
+  referenceDescription: "A nonzero value rolls on a reference loot template. Item identifies the row and MaxCount controls how many times the group is rolled."
+itemLootTemplate:
+  entry: "Entry"
+lootFieldSemantics:
+  directItemDrop: "Direct item drop (Reference = 0)"
+  referenceLootRow: "Reference loot row ID. The referenced template supplies the actual items."
+  referenceLootSlot: "Reference loot slot (Reference > 0)"
+mailLootTemplate:
+  entry: "Mail template"
+millingLootTemplate:
+  entry: "Entry"
+picker:
+  disenchantingLootSearchFailed: "Could not search disenchanting loot templates"
+  gameObjectDropTemplate: "Game object loot template"
+  itemName: "Item name"
+  killLoot: "Kill loot"
+  lootId: "Loot ID"
+  lootTemplatesSearchFailed: "Could not search loot templates"
+  referenceLootSearchFailed: "Could not search reference loot templates"
+  templateId: "Template ID"
+prospectingLootTemplate:
+  entry: "Entry"

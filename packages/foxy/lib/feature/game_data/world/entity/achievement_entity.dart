@@ -14,14 +14,14 @@ class AchievementEntity with _AchievementEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.menuDbcFactionTitle,
+    FoxyMetadataMenuMessages.dbcFactionTitle,
     values: AchievementConstants.achievementFactionOptions,
   )
   @FoxyFullField('Faction')
   final int faction;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.achievementInstanceId,
+    FoxyMetadataWorldMessages.achievementInstanceId,
     dependsOn: ['instanceId'],
     branches: AchievementFieldSemantics.instanceId,
   )
@@ -29,7 +29,7 @@ class AchievementEntity with _AchievementEntityMixin {
   final int instanceId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.achievementSupercedes,
+    FoxyMetadataWorldMessages.achievementSupercedes,
     table: 'foxy.dbc_achievement',
     column: 'ID',
   )
@@ -141,7 +141,7 @@ class AchievementEntity with _AchievementEntityMixin {
   final int descriptionLangFlags;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.achievementCategory,
+    FoxyMetadataWorldMessages.achievementCategory,
     table: 'foxy.dbc_achievement_category',
     column: 'ID',
   )
@@ -155,14 +155,14 @@ class AchievementEntity with _AchievementEntityMixin {
   final int uiOrder;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.achievementFlags,
+    FoxyMetadataWorldMessages.achievementFlags,
     flags: AchievementConstants.achievementFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.achievementIconId,
+    FoxyMetadataWorldMessages.achievementIconId,
     table: 'foxy.dbc_spell_icon',
     column: 'ID',
   )
@@ -225,7 +225,7 @@ class AchievementEntity with _AchievementEntityMixin {
   final int minimumCriteria;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.achievementSharesCriteria,
+    FoxyMetadataWorldMessages.achievementSharesCriteria,
     table: 'foxy.dbc_achievement',
     column: 'ID',
   )

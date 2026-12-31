@@ -11,19 +11,19 @@ abstract final class LockFieldSemantics {
         when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
         semantics: switch (type.key) {
           1 => const ColumnSemantics.reference(
-            label: FoxyMetadataMessages.lockFieldSemanticsKeys,
+            label: FoxyMetadataReferenceMessages.lockFieldSemanticsKeys,
             reference: ColumnReference(table: 'item_template', column: 'entry'),
           ),
           2 => const ColumnSemantics.enumValues(
-            label: FoxyMetadataMessages.lockFieldSemanticsLockType,
+            label: FoxyMetadataReferenceMessages.lockFieldSemanticsLockType,
             values: LockConstants.lockTypes,
           ),
           3 => const ColumnSemantics.reference(
-            label: FoxyMetadataMessages.lockFieldSemanticsUnlockSpell,
+            label: FoxyMetadataReferenceMessages.lockFieldSemanticsUnlockSpell,
             reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
           ),
           _ => const ColumnSemantics.unused(
-            label: FoxyMetadataMessages.itemSetItemId10SpecialValues,
+            label: FoxyMetadataItemMessages.itemSetItemId10SpecialValues,
           ),
         },
       ),
@@ -38,7 +38,7 @@ abstract final class LockFieldSemantics {
             label: key.value,
             when: [ColumnSemanticCondition.equals(type, key.key)],
             semantics: const ColumnSemantics.unused(
-              label: FoxyMetadataMessages.itemSetItemId10SpecialValues,
+              label: FoxyMetadataItemMessages.itemSetItemId10SpecialValues,
             ),
           ),
       for (final method in LockConstants.lockTypes.entries)
@@ -50,10 +50,10 @@ abstract final class LockFieldSemantics {
           ],
           semantics: LockConstants.skillLockTypes.contains(method.key)
               ? const ColumnSemantics.number(
-                  label: FoxyMetadataMessages.referencePickerSkillRank,
+                  label: FoxyMetadataReferenceMessages.pickerSkillRank,
                 )
               : const ColumnSemantics.unused(
-                  label: FoxyMetadataMessages.itemSetItemId10SpecialValues,
+                  label: FoxyMetadataItemMessages.itemSetItemId10SpecialValues,
                 ),
         ),
     ];

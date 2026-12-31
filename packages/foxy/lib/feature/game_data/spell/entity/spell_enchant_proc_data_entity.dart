@@ -10,7 +10,7 @@ part 'spell_enchant_proc_data_entity.g.dart';
 class SpellEnchantProcDataEntity with _SpellEnchantProcDataEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuSpellItemEnchantmentTitle,
+    FoxyMetadataMenuMessages.spellItemEnchantmentTitle,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -19,33 +19,35 @@ class SpellEnchantProcDataEntity with _SpellEnchantProcDataEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.spellEnchantProcDataCustomChance,
+    FoxyMetadataSpellMessages.spellEnchantProcDataCustomChance,
     specialValues: {
-      0: FoxyMetadataMessages.spellEnchantProcDataCustomChanceSpecialValues,
+      0: FoxyMetadataSpellMessages
+          .spellEnchantProcDataCustomChanceSpecialValues,
     },
     description:
-        FoxyMetadataMessages.spellEnchantProcDataCustomChanceDescription,
+        FoxyMetadataSpellMessages.spellEnchantProcDataCustomChanceDescription,
   )
   @FoxyFullField('customChance')
   final int customChance;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.spellEnchantProcDataPpmChance,
-    description: FoxyMetadataMessages.spellEnchantProcDataPpmChanceDescription,
+    FoxyMetadataSpellMessages.spellEnchantProcDataPpmChance,
+    description:
+        FoxyMetadataSpellMessages.spellEnchantProcDataPpmChanceDescription,
   )
   @FoxyFullField('PPMChance')
   final double ppmChance;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.spellEnchantProcDataProcEx,
+    FoxyMetadataSpellMessages.spellEnchantProcDataProcEx,
     flags: SpellFlags.spellProcHitMaskOptions,
   )
   @FoxyFullField('procEx')
   final int procEx;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.spellEnchantProcDataAttributeMask,
+    FoxyMetadataSpellMessages.spellEnchantProcDataAttributeMask,
     flags: SpellFlags.enchantProcAttributeMaskOptions,
   )
   @FoxyFullField('attributeMask')

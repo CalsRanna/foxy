@@ -16,11 +16,11 @@ final class EntityQuestRelation {
 
   FoxyMessage get roleLabel {
     if (isStarter && isEnder) {
-      return FoxyMetadataMessages.entityQuestRelationQuestStarterOrTurnIn;
+      return FoxyMetadataQuestMessages.entityQuestRelationQuestStarterOrTurnIn;
     }
     if (isStarter) {
-      return FoxyMetadataMessages.entityQuestRelationQuestStarter;
+      return FoxyMetadataQuestMessages.entityQuestRelationQuestStarter;
     }
-    return FoxyMetadataMessages.entityQuestRelationQuestTurnIn;
+    return FoxyMetadataQuestMessages.entityQuestRelationQuestTurnIn;
   }
 }

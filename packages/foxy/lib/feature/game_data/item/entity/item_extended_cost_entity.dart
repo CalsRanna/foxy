@@ -31,7 +31,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemExtendedCostArenaBracket,
+    FoxyMetadataItemMessages.itemExtendedCostArenaBracket,
     values: ItemExtendedCostConstants.arenaSlotOptions,
   )
   @FoxyFullField('ArenaBracket')
@@ -39,7 +39,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemExtendedCostItemID0,
+    FoxyMetadataItemMessages.itemExtendedCostItemID0,
     table: 'item_template',
     column: 'entry',
   )
@@ -48,7 +48,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemExtendedCostItemID1,
+    FoxyMetadataItemMessages.itemExtendedCostItemID1,
     table: 'item_template',
     column: 'entry',
   )
@@ -57,7 +57,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemExtendedCostItemID2,
+    FoxyMetadataItemMessages.itemExtendedCostItemID2,
     table: 'item_template',
     column: 'entry',
   )
@@ -66,7 +66,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemExtendedCostItemID3,
+    FoxyMetadataItemMessages.itemExtendedCostItemID3,
     table: 'item_template',
     column: 'entry',
   )
@@ -75,7 +75,7 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemExtendedCostItemID4,
+    FoxyMetadataItemMessages.itemExtendedCostItemID4,
     table: 'item_template',
     column: 'entry',
   )
@@ -103,18 +103,19 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
   final int itemCount4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemExtendedCostRequiredArenaRating,
+    FoxyMetadataItemMessages.itemExtendedCostRequiredArenaRating,
     specialValues: {
-      0: FoxyMetadataMessages.itemExtendedCostRequiredArenaRatingSpecialValues,
+      0: FoxyMetadataItemMessages
+          .itemExtendedCostRequiredArenaRatingSpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemExtendedCostRequiredArenaRatingDescription,
+        FoxyMetadataItemMessages.itemExtendedCostRequiredArenaRatingDescription,
   )
   @FoxyFullField('RequiredArenaRating')
   final int requiredArenaRating;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemExtendedCostItemPurchaseGroup,
+    FoxyMetadataItemMessages.itemExtendedCostItemPurchaseGroup,
     table: 'foxy.dbc_item_purchase_group',
     column: 'ID',
   )

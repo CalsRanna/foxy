@@ -73,12 +73,12 @@
 
 ## 5. 完成注册
 
-- [ ] 独立模块的主表直接使用菜单标题。仅对没有独立入口的新表，在 [TableDisplayNames](../packages/foxy/lib/app/catalog/table_display_names.dart) 用不含 schema 的表名登记 `FoxyMetadataMessages.tableDisplayNames…` 显示名（词条写入 `metadata.yaml` 并重新生成）。
+- [ ] 独立模块的主表直接使用菜单标题。仅对没有独立入口的新表，在 [TableDisplayNames](../packages/foxy/lib/app/catalog/table_display_names.dart) 用不含 schema 的表名登记 `FoxyMetadataTableMessages.…` 显示名（词条写入 `metadata/tables.yaml` 并重新生成）。
 - [ ] 在所属业务域 `<domain>_di.dart` 中，页面和子表 ViewModel 用 `registerFactory`，仓库和 UseCase 用 `registerLazySingleton`。已有域由 [game_data_di.dart](../packages/foxy/lib/app/di/game_data_di.dart) 汇总。参考 [dialogue_di.dart](../packages/foxy/lib/feature/game_data/dialogue/dialogue_di.dart)。
 
 **仅新增独立入口时**，再核对以下三项。纯子表直接进入第 6 节。
 
-- [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表标题和说明（`FoxyMetadataMessages.menu…` 常量）、未占用的图标 `icon` 和「更多」分组 `domain`。
+- [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表标题和说明（`FoxyMetadataMenuMessages.…` 常量，词条写入 `metadata/menu.yaml`）、未占用的图标 `icon` 和「更多」分组 `domain`。
 - [ ] 列表页和详情页标题分别使用 `_module.menu.listTitle(context.t)`、`RouterMenu.xxx.detailTitle(context.t)`。生成的主表名决定分类，`foxy.dbc_*` 归为 `dbc`，其余归为 `database`。
 - [ ] 验证模块在没有偏好记录时也能显示。新增入口无需向 `foxy.features` 插入记录。修改旧模块的默认文案时，将历史迁移最终写入的原文分别保留为 `legacyTitle` 或 `legacyDescription`，验证自定义文案仍然生效。
 

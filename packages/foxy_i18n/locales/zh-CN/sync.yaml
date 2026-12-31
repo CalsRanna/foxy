@@ -22,6 +22,7 @@ combinedExportDialog:
 combinedExportWorkflow:
   exportError: "导出出错：{reason:message}"
   prepare: "读取 DBC 表统计失败：{reason:message}"
+  prepareToExport: "准备导出"
 dbcExportDialog:
   copiedFiles: "已拷贝 {copied} 个 DBC 文件。"
   dbcExportCancelled: "DBC 导出已取消。"
@@ -40,16 +41,24 @@ dbcExportDialog:
   table: "表名"
 dbcExportItem:
   rule: "{count} 条"
+  countingFailed: "计数失败"
+  emptyTable: "空表"
 dbcExportSelectionMixin:
   applyProgress: "已处理 {completedFiles} / {totalFiles} 个文件{rowText}"
   okay: "，{processedRows} 行"
   selectedList: "已选 {selectedCount} / {selectableCount} 张表"
   selectionSummaryWithMatches: "{summary} · 匹配 {value} 张（已选 {visibleSelected}）"
+  cancelAll: "取消全选"
+  cancelMatch: "取消匹配项"
+  selectAll: "全选"
+  selectMatches: "全选匹配项"
 dbcExportWorker:
   error: "Worker 错误: {error}"
+  preparingForExport: "正在准备导出"
 dbcExportWorkflow:
   exportError: "导出出错：{reason:message}"
   prepare: "读取 DBC 表统计失败：{reason:message}"
+  export: "导出"
 dbcImportDialog:
   importFailed: "DBC 导入失败。"
   dbcImportCancelled: "DBC 导入已取消。"
@@ -66,6 +75,8 @@ dbcImportWorker:
   runDbcImportWorker: "正在准备 {name}.dbc 导入表"
   runDbcImportWorkerMessage: "未在目录中找到需要的 DBC 文件。\n目录：{directory}"
   verifyingDbc: "正在验证 {name}.dbc"
+  scanComplete: "扫描完成"
+  scanningDbcDirectory: "正在扫描 DBC 目录"
 dbcImportWorkflow:
   applyProgress: "已处理 {completedFiles} / {totalFiles} 个文件，{rowText}"
   checkTables: "检查 DBC 导入状态失败：{reason:message}"
@@ -74,6 +85,10 @@ dbcImportWorkflow:
   line: "{processedRows} / {totalRows} 行"
   okay: "{processedRows} 行"
   waitTable: "\n等 {value} 张表"
+  dbcTableCheckFailed: "DBC 表检查失败"
+  dbcTableStructureIsIncompatible: "DBC 表结构不兼容"
+  import: "导入"
+  readyForImport: "准备导入"
 dbcSyncSummary:
   sourceError: "{source}: {failure:message}"
   join: "{first:message}\n{second:message}"
@@ -83,11 +98,15 @@ dbcSyncSummary:
   mpqExportFailureSummary: "已拷贝 {completed} 个 DBC 文件。"
   emptyTablesSkipped: "跳过 {skipped} 个空表。"
   errorCount: "\n等 {value} 个错误"
+  noMpqPatchesGenerated: "本次未生成 MPQ 补丁，已有补丁保持不变。"
 dbcSyncUtil:
   missingFields: "缺少字段: {value}"
   startExportMessage: "以下 DBC 表缺少行顺序数据（未在更新后重新导入），导出的行序可能不正确：\n{n}"
   workerExitedUnexpectedly: "Worker 异常退出: {text}"
   startImportMessage: "Worker 异常退出: {text}"
+  dbcTaskRunning: "已有 DBC 任务正在运行"
+  unknownWriterError: "未知 Worker 错误"
+  workerExitedWithoutReturningTheResult: "Worker 未返回结果就已退出"
 dbcTableSelectList:
   file: "文件"
   records: "记录数"
@@ -105,6 +124,7 @@ iconExtractWorkflow:
   applyProgress: "已处理 {completed} / {total} 个图标"
   errorExtracting: "提取出错：{reason:message}"
   clientSettingsLoadFailed: "加载客户端配置失败：{reason:message}"
+  readyForExtraction: "准备提取"
 mpqExportDialog:
   configureClient: "请先在「设置 → 游戏环境」中配置客户端目录"
   export: "导出"
@@ -127,6 +147,7 @@ mpqExportDialog:
     mpqFilename: "MPQ 文件名"
 mpqExportWorker:
   error: "Worker 错误: {error}"
+  preparingToExportMpq: "正在准备导出 MPQ"
 mpqExportWorkflow:
   exportError: "导出出错：{reason:message}"
   prepare: "读取 DBC 表统计失败：{reason:message}"
@@ -134,3 +155,5 @@ skipped:
   emptyTables: "，跳过 {count:int} 个空表"
   files: "，跳过 {count:int} 个"
   existing: "，跳过已存在 {count:int} 个"
+dbcExportShared:
+  copyingToDbcDirectory: "正在拷贝到 DBC 目录"

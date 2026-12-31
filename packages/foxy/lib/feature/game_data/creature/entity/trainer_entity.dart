@@ -16,7 +16,7 @@ class TrainerEntity with _TrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.trainerType,
+    FoxyMetadataCreatureMessages.trainerType,
     values: TrainerConstants.trainerTypeOptions,
   )
   @FoxyFullField('Type')
@@ -24,7 +24,7 @@ class TrainerEntity with _TrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.trainerRequirement,
+    FoxyMetadataCreatureMessages.trainerRequirement,
     dependsOn: ['type', 'requirement'],
     branches: TrainerFieldSemantics.requirement,
   )

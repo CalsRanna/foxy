@@ -1,0 +1,37 @@
+creatureLootTemplate:
+  chance: "掉落几率"
+  chanceDescription: "掉落几率百分比（0–100）；当 GroupId > 0 且填 0 时，与同组其他 0 几率项平分剩余概率。"
+  groupId: "分组编号"
+  groupIdDescription: "掉落分组编号；0 表示按自身几率独立判定，大于 0 时同组内所有项互斥（最多掉落 1 件）。"
+  groupIdSpecialValues: "独立判定掉落"
+  item: "掉落物品或引用槽位"
+  lootMode: "掉落模式"
+  lootModeDescription: "掉落模式位掩码（默认 1）；用于区分不同副本难度或特殊条件下的独立掉落池。"
+  maxCount: "最大数量"
+  maxCountDescription: "单次掉落的最大堆叠数量；若 Reference > 0，则表示从引用模板中重复抽取的次数。"
+  minCount: "最小数量"
+  minCountDescription: "单次掉落的最小堆叠数量；若 Reference > 0 则此字段通常填 1。"
+  questRequired: "需要任务"
+  questRequiredDescription: "勾选后仅已接取需要该物品任务的玩家可见并可拾取。"
+  referenceDescription: "非 0 时改从引用掉落模板抽选；此时 Item 仅作占位编号，MaxCount 变为整组抽取次数。"
+itemLootTemplate:
+  entry: "开启物品"
+lootFieldSemantics:
+  directItemDrop: "直接掉落物品（Reference = 0）"
+  referenceLootRow: "引用掉落槽位标识（实际物品来自 reference_loot_template）"
+  referenceLootSlot: "引用掉落槽位（Reference > 0，非物品 ID）"
+mailLootTemplate:
+  entry: "邮件模板"
+millingLootTemplate:
+  entry: "研磨物品"
+picker:
+  disenchantingLootSearchFailed: "搜索分解掉落模板失败"
+  gameObjectDropTemplate: "游戏对象掉落模板"
+  itemName: "物品名"
+  killLoot: "击杀掉落"
+  lootId: "掉落编号"
+  lootTemplatesSearchFailed: "搜索掉落模板失败"
+  referenceLootSearchFailed: "搜索引用掉落模板失败"
+  templateId: "模板 ID"
+prospectingLootTemplate:
+  entry: "选矿物品"

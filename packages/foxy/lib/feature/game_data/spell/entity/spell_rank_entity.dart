@@ -16,7 +16,7 @@ part 'spell_rank_entity.g.dart';
 class SpellRankEntity with _SpellRankEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.spellRankFirstSpellId,
+    FoxyMetadataSpellMessages.spellRankFirstSpellId,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -25,7 +25,7 @@ class SpellRankEntity with _SpellRankEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.spellRankSpellId,
+    FoxyMetadataSpellMessages.spellRankSpellId,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

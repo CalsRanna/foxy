@@ -10,7 +10,7 @@ part 'creature_quest_ender_entity.g.dart';
 class CreatureQuestEnderEntity with _CreatureQuestEnderEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureDefaultTrainerCreatureId,
+    FoxyMetadataCreatureMessages.creatureDefaultTrainerCreatureId,
     table: 'creature_template',
     column: 'entry',
   )
@@ -19,7 +19,7 @@ class CreatureQuestEnderEntity with _CreatureQuestEnderEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureQuestEnderQuest,
+    FoxyMetadataQuestMessages.creatureQuestEnderQuest,
     table: 'quest_template',
     column: 'ID',
   )

@@ -24,14 +24,14 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateQuality,
+    FoxyMetadataItemMessages.itemTemplateQuality,
     values: ItemEnums.itemQualityOptions,
   )
   @FoxyFullField('Quality')
   final int quality;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.dbcItemClassId,
+    FoxyMetadataItemMessages.dbcItemClassId,
     values: ItemEnums.itemClassOptions,
   )
   @FoxyFullField('class')
@@ -39,7 +39,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.dbcItemSubclassId,
+    FoxyMetadataItemMessages.dbcItemSubclassId,
     dependsOn: ['className'],
     branches: ItemFieldSemantics.subclass,
   )
@@ -47,25 +47,26 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int subclass;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSoundOverrideSubclass,
+    FoxyMetadataItemMessages.itemTemplateSoundOverrideSubclass,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSoundOverrideSubclassSpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateSoundOverrideSubclassSpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateSoundOverrideSubclassDescription,
+        FoxyMetadataItemMessages.itemTemplateSoundOverrideSubclassDescription,
   )
   @FoxyFullField('SoundOverrideSubclass')
   final int soundOverrideSubclass;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.dbcItemMaterial,
+    FoxyMetadataItemMessages.dbcItemMaterial,
     values: ItemEnums.itemMaterialOptions,
   )
   @FoxyFullField('Material')
   final int material;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuItemDisplayInfoTitle,
+    FoxyMetadataMenuMessages.itemDisplayInfoTitle,
     table: 'foxy.dbc_item_display_info',
     column: 'ID',
   )
@@ -74,28 +75,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateInventoryType,
+    FoxyMetadataItemMessages.itemTemplateInventoryType,
     values: ItemEnums.itemInventoryTypeOptions,
   )
   @FoxyFullField('InventoryType')
   final int inventoryType;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.dbcItemSheatheType,
+    FoxyMetadataItemMessages.dbcItemSheatheType,
     values: ItemEnums.itemSheathOptions,
   )
   @FoxyFullField('sheath')
   final int sheath;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateBonding,
+    FoxyMetadataItemMessages.itemTemplateBonding,
     values: ItemEnums.itemBondingOptions,
   )
   @FoxyFullField('bonding')
   final int bonding;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuItemSetTitle,
+    FoxyMetadataMenuMessages.itemSetTitle,
     table: 'foxy.dbc_item_set',
     column: 'ID',
   )
@@ -103,7 +104,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int itemset;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuItemRandomPropertiesTitle,
+    FoxyMetadataMenuMessages.itemRandomPropertiesTitle,
     table: 'item_enchantment_template',
     column: 'entry',
   )
@@ -111,7 +112,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int randomProperty;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuItemRandomSuffixTitle,
+    FoxyMetadataMenuMessages.itemRandomSuffixTitle,
     table: 'item_enchantment_template',
     column: 'entry',
   )
@@ -122,44 +123,48 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int maxDurability;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateBuyPrice,
-    description: FoxyMetadataMessages.itemTemplateBuyPriceDescription,
+    FoxyMetadataItemMessages.itemTemplateBuyPrice,
+    description: FoxyMetadataItemMessages.itemTemplateBuyPriceDescription,
   )
   @FoxyFullField('BuyPrice')
   final int buyPrice;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSellPrice,
-    specialValues: {0: FoxyMetadataMessages.itemTemplateSellPriceSpecialValues},
-    description: FoxyMetadataMessages.itemTemplateSellPriceDescription,
+    FoxyMetadataItemMessages.itemTemplateSellPrice,
+    specialValues: {
+      0: FoxyMetadataItemMessages.itemTemplateSellPriceSpecialValues,
+    },
+    description: FoxyMetadataItemMessages.itemTemplateSellPriceDescription,
   )
   @FoxyFullField('SellPrice')
   final int sellPrice;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateBuyCount,
-    description: FoxyMetadataMessages.itemTemplateBuyCountDescription,
+    FoxyMetadataItemMessages.itemTemplateBuyCount,
+    description: FoxyMetadataItemMessages.itemTemplateBuyCountDescription,
   )
   @FoxyFullField('BuyCount')
   final int buyCount;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateMaxcount,
-    specialValues: {0: FoxyMetadataMessages.itemTemplateMaxcountSpecialValues},
-    description: FoxyMetadataMessages.itemTemplateMaxcountDescription,
+    FoxyMetadataItemMessages.itemTemplateMaxcount,
+    specialValues: {
+      0: FoxyMetadataItemMessages.itemTemplateMaxcountSpecialValues,
+    },
+    description: FoxyMetadataItemMessages.itemTemplateMaxcountDescription,
   )
   @FoxyFullField('maxcount')
   final int maxcount;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateStackable,
-    description: FoxyMetadataMessages.itemTemplateStackableDescription,
+    FoxyMetadataItemMessages.itemTemplateStackable,
+    description: FoxyMetadataItemMessages.itemTemplateStackableDescription,
   )
   @FoxyFullField('stackable')
   final int stackable;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateTotemCategory,
+    FoxyMetadataItemMessages.itemTemplateTotemCategory,
     table: 'foxy.dbc_totem_category',
     column: 'ID',
   )
@@ -167,14 +172,14 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int totemCategory;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateFoodType,
+    FoxyMetadataItemMessages.itemTemplateFoodType,
     values: ItemEnums.itemFoodTypeOptions,
   )
   @FoxyFullField('FoodType')
   final int foodType;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateBagFamily,
+    FoxyMetadataItemMessages.itemTemplateBagFamily,
     flags: ItemFlags.itemBagFamilyOptions,
   )
   @FoxyFullField('BagFamily')
@@ -184,7 +189,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int containerSlots;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateItemLimitCategory,
+    FoxyMetadataItemMessages.itemTemplateItemLimitCategory,
     table: 'foxy.dbc_item_limit_category',
     column: 'ID',
   )
@@ -192,7 +197,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int itemLimitCategory;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateStartquest,
+    FoxyMetadataItemMessages.itemTemplateStartquest,
     table: 'quest_template',
     column: 'ID',
   )
@@ -200,18 +205,20 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int startquest;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateDuration,
-    specialValues: {0: FoxyMetadataMessages.itemTemplateDurationSpecialValues},
-    description: FoxyMetadataMessages.itemTemplateDurationDescription,
+    FoxyMetadataItemMessages.itemTemplateDuration,
+    specialValues: {
+      0: FoxyMetadataItemMessages.itemTemplateDurationSpecialValues,
+    },
+    description: FoxyMetadataItemMessages.itemTemplateDurationDescription,
   )
   @FoxyFullField('duration')
   final int duration;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateDisenchantId,
+    FoxyMetadataItemMessages.itemTemplateDisenchantId,
     table: 'disenchant_loot_template',
     column: 'Entry',
-    description: FoxyMetadataMessages.itemTemplateDisenchantIdDescription,
+    description: FoxyMetadataItemMessages.itemTemplateDisenchantIdDescription,
   )
   @FoxyFullField('DisenchantID')
   final int disenchantId;
@@ -223,50 +230,50 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int maxMoneyLoot;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateFlags,
+    FoxyMetadataItemMessages.itemTemplateFlags,
     flags: ItemFlags.itemFlagOptions,
   )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureTemplateFlagsExtra,
+    FoxyMetadataCreatureMessages.creatureTemplateFlagsExtra,
     flags: ItemFlags.itemFlagsExtraOptions,
   )
   @FoxyFullField('FlagsExtra')
   final int flagsExtra;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateFlagsCustom,
+    FoxyMetadataItemMessages.itemTemplateFlagsCustom,
     flags: ItemFlags.itemFlagsCustomOptions,
   )
   @FoxyFullField('flagsCustom')
   final int flagsCustom;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateDelay,
-    description: FoxyMetadataMessages.itemTemplateDelayDescription,
+    FoxyMetadataItemMessages.itemTemplateDelay,
+    description: FoxyMetadataItemMessages.itemTemplateDelayDescription,
   )
   @FoxyFullField('delay')
   final int delay;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateRangedModRange,
-    description: FoxyMetadataMessages.itemTemplateRangedModRangeDescription,
+    FoxyMetadataItemMessages.itemTemplateRangedModRange,
+    description: FoxyMetadataItemMessages.itemTemplateRangedModRangeDescription,
   )
   @FoxyFullField('RangedModRange')
   final double rangedModRange;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateArmorDamageModifier,
+    FoxyMetadataItemMessages.itemTemplateArmorDamageModifier,
     description:
-        FoxyMetadataMessages.itemTemplateArmorDamageModifierDescription,
+        FoxyMetadataItemMessages.itemTemplateArmorDamageModifierDescription,
   )
   @FoxyFullField('ArmorDamageModifier')
   final double armorDamageModifier;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateDmgType1,
+    FoxyMetadataItemMessages.itemTemplateDmgType1,
     values: CreatureEnums.damageSchoolOptions,
   )
   @FoxyFullField('dmg_type1')
@@ -279,7 +286,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final double dmgMax1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateDmgType2,
+    FoxyMetadataItemMessages.itemTemplateDmgType2,
     values: CreatureEnums.damageSchoolOptions,
   )
   @FoxyFullField('dmg_type2')
@@ -292,7 +299,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final double dmgMax2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateAmmoType,
+    FoxyMetadataItemMessages.itemTemplateAmmoType,
     values: ItemEnums.itemAmmoTypeOptions,
   )
   @FoxyFullField('ammo_type')
@@ -305,7 +312,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int block;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuScalingStatDistributionTitle,
+    FoxyMetadataMenuMessages.scalingStatDistributionTitle,
     table: 'foxy.dbc_scaling_stat_distribution',
     column: 'ID',
   )
@@ -313,14 +320,14 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int scalingStatDistribution;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateScalingStatValue,
+    FoxyMetadataItemMessages.itemTemplateScalingStatValue,
     flags: ItemFlags.itemScalingStatValueOptions,
   )
   @FoxyFullField('ScalingStatValue')
   final int scalingStatValue;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType1,
+    FoxyMetadataItemMessages.itemTemplateStatType1,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type1')
@@ -330,7 +337,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue1;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType2,
+    FoxyMetadataItemMessages.itemTemplateStatType2,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type2')
@@ -340,7 +347,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue2;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType3,
+    FoxyMetadataItemMessages.itemTemplateStatType3,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type3')
@@ -350,7 +357,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType4,
+    FoxyMetadataItemMessages.itemTemplateStatType4,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type4')
@@ -360,7 +367,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue4;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType5,
+    FoxyMetadataItemMessages.itemTemplateStatType5,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type5')
@@ -370,7 +377,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue5;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType6,
+    FoxyMetadataItemMessages.itemTemplateStatType6,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type6')
@@ -380,7 +387,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue6;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType7,
+    FoxyMetadataItemMessages.itemTemplateStatType7,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type7')
@@ -390,7 +397,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue7;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType8,
+    FoxyMetadataItemMessages.itemTemplateStatType8,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type8')
@@ -400,7 +407,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue8;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType9,
+    FoxyMetadataItemMessages.itemTemplateStatType9,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type9')
@@ -410,7 +417,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int statValue9;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateStatType10,
+    FoxyMetadataItemMessages.itemTemplateStatType10,
     values: ItemEnums.itemStatTypeOptions,
   )
   @FoxyFullField('stat_type10')
@@ -438,7 +445,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int arcaneRes;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellId1,
+    FoxyMetadataItemMessages.itemTemplateSpellId1,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.spell,
   )
@@ -446,7 +453,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellTrigger1,
+    FoxyMetadataItemMessages.itemTemplateSpellTrigger1,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -454,28 +461,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCharges1,
+    FoxyMetadataItemMessages.itemTemplateSpellCharges1,
     specialValues: {
-      0: FoxyMetadataMessages.itemTemplateSpellCharges1SpecialValues,
+      0: FoxyMetadataItemMessages.itemTemplateSpellCharges1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCharges1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_1')
   final int spellCharges1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellPpmRate1,
-    description: FoxyMetadataMessages.itemTemplateSpellPpmRate1Description,
+    FoxyMetadataItemMessages.itemTemplateSpellPpmRate1,
+    description: FoxyMetadataItemMessages.itemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_1')
   final double spellPpmRate1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCooldown1,
+    FoxyMetadataItemMessages.itemTemplateSpellCooldown1,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages.itemTemplateSpellCooldown1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCooldown1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_1')
   final int spellCooldown1;
@@ -484,18 +491,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1,
+    FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown1,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateSpellCategoryCooldown1SpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1Description,
+        FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_1')
   final int spellCategoryCooldown1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellId2,
+    FoxyMetadataItemMessages.itemTemplateSpellId2,
     dependsOn: ['spellId2'],
     branches: ItemFieldSemantics.spell,
   )
@@ -503,7 +511,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellTrigger2,
+    FoxyMetadataItemMessages.itemTemplateSpellTrigger2,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.secondTrigger,
   )
@@ -511,28 +519,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCharges2,
+    FoxyMetadataItemMessages.itemTemplateSpellCharges2,
     specialValues: {
-      0: FoxyMetadataMessages.itemTemplateSpellCharges1SpecialValues,
+      0: FoxyMetadataItemMessages.itemTemplateSpellCharges1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCharges1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_2')
   final int spellCharges2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellPpmRate2,
-    description: FoxyMetadataMessages.itemTemplateSpellPpmRate1Description,
+    FoxyMetadataItemMessages.itemTemplateSpellPpmRate2,
+    description: FoxyMetadataItemMessages.itemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_2')
   final double spellPpmRate2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCooldown2,
+    FoxyMetadataItemMessages.itemTemplateSpellCooldown2,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages.itemTemplateSpellCooldown1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCooldown1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_2')
   final int spellCooldown2;
@@ -541,18 +549,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCategoryCooldown2,
+    FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown2,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateSpellCategoryCooldown1SpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1Description,
+        FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_2')
   final int spellCategoryCooldown2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellId3,
+    FoxyMetadataItemMessages.itemTemplateSpellId3,
     dependsOn: ['spellId1', 'spellId3'],
     branches: ItemFieldSemantics.spell,
   )
@@ -560,7 +569,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellTrigger3,
+    FoxyMetadataItemMessages.itemTemplateSpellTrigger3,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -568,28 +577,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCharges3,
+    FoxyMetadataItemMessages.itemTemplateSpellCharges3,
     specialValues: {
-      0: FoxyMetadataMessages.itemTemplateSpellCharges1SpecialValues,
+      0: FoxyMetadataItemMessages.itemTemplateSpellCharges1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCharges1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_3')
   final int spellCharges3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellPpmRate3,
-    description: FoxyMetadataMessages.itemTemplateSpellPpmRate1Description,
+    FoxyMetadataItemMessages.itemTemplateSpellPpmRate3,
+    description: FoxyMetadataItemMessages.itemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_3')
   final double spellPpmRate3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCooldown3,
+    FoxyMetadataItemMessages.itemTemplateSpellCooldown3,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages.itemTemplateSpellCooldown1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCooldown1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_3')
   final int spellCooldown3;
@@ -598,18 +607,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCategoryCooldown3,
+    FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown3,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateSpellCategoryCooldown1SpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1Description,
+        FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_3')
   final int spellCategoryCooldown3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellId4,
+    FoxyMetadataItemMessages.itemTemplateSpellId4,
     dependsOn: ['spellId1', 'spellId4'],
     branches: ItemFieldSemantics.spell,
   )
@@ -617,7 +627,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellTrigger4,
+    FoxyMetadataItemMessages.itemTemplateSpellTrigger4,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -625,28 +635,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCharges4,
+    FoxyMetadataItemMessages.itemTemplateSpellCharges4,
     specialValues: {
-      0: FoxyMetadataMessages.itemTemplateSpellCharges1SpecialValues,
+      0: FoxyMetadataItemMessages.itemTemplateSpellCharges1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCharges1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_4')
   final int spellCharges4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellPpmRate4,
-    description: FoxyMetadataMessages.itemTemplateSpellPpmRate1Description,
+    FoxyMetadataItemMessages.itemTemplateSpellPpmRate4,
+    description: FoxyMetadataItemMessages.itemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_4')
   final double spellPpmRate4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCooldown4,
+    FoxyMetadataItemMessages.itemTemplateSpellCooldown4,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages.itemTemplateSpellCooldown1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCooldown1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_4')
   final int spellCooldown4;
@@ -655,18 +665,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCategoryCooldown4,
+    FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown4,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateSpellCategoryCooldown1SpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1Description,
+        FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_4')
   final int spellCategoryCooldown4;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellId5,
+    FoxyMetadataItemMessages.itemTemplateSpellId5,
     dependsOn: ['spellId1', 'spellId5'],
     branches: ItemFieldSemantics.spell,
   )
@@ -674,7 +685,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellId5;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateSpellTrigger5,
+    FoxyMetadataItemMessages.itemTemplateSpellTrigger5,
     dependsOn: ['spellId1'],
     branches: ItemFieldSemantics.trigger,
   )
@@ -682,28 +693,28 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellTrigger5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCharges5,
+    FoxyMetadataItemMessages.itemTemplateSpellCharges5,
     specialValues: {
-      0: FoxyMetadataMessages.itemTemplateSpellCharges1SpecialValues,
+      0: FoxyMetadataItemMessages.itemTemplateSpellCharges1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCharges1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCharges1Description,
   )
   @FoxyFullField('spellcharges_5')
   final int spellCharges5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellPpmRate5,
-    description: FoxyMetadataMessages.itemTemplateSpellPpmRate1Description,
+    FoxyMetadataItemMessages.itemTemplateSpellPpmRate5,
+    description: FoxyMetadataItemMessages.itemTemplateSpellPpmRate1Description,
   )
   @FoxyFullField('spellppmRate_5')
   final double spellPpmRate5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCooldown5,
+    FoxyMetadataItemMessages.itemTemplateSpellCooldown5,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages.itemTemplateSpellCooldown1SpecialValues,
     },
-    description: FoxyMetadataMessages.itemTemplateSpellCooldown1Description,
+    description: FoxyMetadataItemMessages.itemTemplateSpellCooldown1Description,
   )
   @FoxyFullField('spellcooldown_5')
   final int spellCooldown5;
@@ -712,25 +723,26 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int spellCategory5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateSpellCategoryCooldown5,
+    FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown5,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1SpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateSpellCategoryCooldown1SpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateSpellCategoryCooldown1Description,
+        FoxyMetadataItemMessages.itemTemplateSpellCategoryCooldown1Description,
   )
   @FoxyFullField('spellcategorycooldown_5')
   final int spellCategoryCooldown5;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateAllowableClass,
+    FoxyMetadataItemMessages.itemTemplateAllowableClass,
     flags: ItemFlags.allowableClassOptions,
   )
   @FoxyFullField('AllowableClass')
   final int allowableClass;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateAllowableRace,
+    FoxyMetadataItemMessages.itemTemplateAllowableRace,
     flags: ItemFlags.allowableRaceOptions,
   )
   @FoxyFullField('AllowableRace')
@@ -745,7 +757,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int requiredLevel;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateRequiredSkill,
+    FoxyMetadataItemMessages.itemTemplateRequiredSkill,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -756,7 +768,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int requiredSkillRank;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateRequiredSpell,
+    FoxyMetadataItemMessages.itemTemplateRequiredSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -770,7 +782,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int requiredCityRank;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateRequiredReputationFaction,
+    FoxyMetadataItemMessages.itemTemplateRequiredReputationFaction,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -778,25 +790,26 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int requiredReputationFaction;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplateRequiredReputationRank,
+    FoxyMetadataItemMessages.itemTemplateRequiredReputationRank,
     values: ItemEnums.itemReputationRankOptions,
   )
   @FoxyFullField('RequiredReputationRank')
   final int requiredReputationRank;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.itemTemplateRequiredDisenchantSkill,
+    FoxyMetadataItemMessages.itemTemplateRequiredDisenchantSkill,
     specialValues: {
-      -1: FoxyMetadataMessages.itemTemplateRequiredDisenchantSkillSpecialValues,
+      -1: FoxyMetadataItemMessages
+          .itemTemplateRequiredDisenchantSkillSpecialValues,
     },
     description:
-        FoxyMetadataMessages.itemTemplateRequiredDisenchantSkillDescription,
+        FoxyMetadataItemMessages.itemTemplateRequiredDisenchantSkillDescription,
   )
   @FoxyFullField('RequiredDisenchantSkill')
   final int requiredDisenchantSkill;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.itemTemplateMapId,
+    FoxyMetadataItemMessages.itemTemplateMapId,
     dependsOn: ['mapId'],
     branches: ItemFieldSemantics.mapId,
   )
@@ -804,7 +817,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int mapId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateArea,
+    FoxyMetadataItemMessages.itemTemplateArea,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -812,7 +825,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int area;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateHolidayId,
+    FoxyMetadataItemMessages.itemTemplateHolidayId,
     table: 'foxy.dbc_holidays',
     column: 'ID',
   )
@@ -820,7 +833,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int holidayId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateLockid,
+    FoxyMetadataItemMessages.itemTemplateLockid,
     table: 'foxy.dbc_lock',
     column: 'ID',
   )
@@ -828,7 +841,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int lockid;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuGemPropertyTitle,
+    FoxyMetadataMenuMessages.gemPropertyTitle,
     table: 'foxy.dbc_gem_properties',
     column: 'ID',
   )
@@ -836,7 +849,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int gemProperties;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemTemplateSocketBonus,
+    FoxyMetadataItemMessages.itemTemplateSocketBonus,
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )
@@ -844,7 +857,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int socketBonus;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateSocketColor1,
+    FoxyMetadataItemMessages.itemTemplateSocketColor1,
     flags: ItemFlags.itemSocketColorFlagOptions,
   )
   @FoxyFullField('socketColor_1')
@@ -854,7 +867,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int socketContent1;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateSocketColor2,
+    FoxyMetadataItemMessages.itemTemplateSocketColor2,
     flags: ItemFlags.itemSocketColorFlagOptions,
   )
   @FoxyFullField('socketColor_2')
@@ -864,7 +877,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int socketContent2;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateSocketColor3,
+    FoxyMetadataItemMessages.itemTemplateSocketColor3,
     flags: ItemFlags.itemSocketColorFlagOptions,
   )
   @FoxyFullField('socketColor_3')
@@ -874,7 +887,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int socketContent3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuPageTextTitle,
+    FoxyMetadataMenuMessages.pageTextTitle,
     table: 'page_text',
     column: 'ID',
   )
@@ -882,29 +895,30 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int pageText;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.itemTemplatePageMaterial,
+    FoxyMetadataItemMessages.itemTemplatePageMaterial,
     values: ItemEnums.itemPageMaterialOptions,
   )
   @FoxyFullField('PageMaterial')
   final int pageMaterial;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTextLanguage,
+    FoxyMetadataCreatureMessages.creatureTextLanguage,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('LanguageID')
   final int languageId;
 
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.creatureTemplateScriptName,
-    description: FoxyMetadataMessages.itemTemplateScriptNameDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateScriptName,
+    description: FoxyMetadataItemMessages.itemTemplateScriptNameDescription,
   )
   @FoxyFullField('ScriptName')
   final String scriptName;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateVerifiedBuild,
-    description: FoxyMetadataMessages.creatureTemplateVerifiedBuildDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateVerifiedBuild,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;

@@ -17,56 +17,56 @@ class DbcFactionEntity with _DbcFactionEntityMixin {
   final int reputationIndex;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationRaceMask0,
+    FoxyMetadataWorldMessages.dbcFactionReputationRaceMask0,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask0')
   final int reputationRaceMask0;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationRaceMask1,
+    FoxyMetadataWorldMessages.dbcFactionReputationRaceMask1,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask1')
   final int reputationRaceMask1;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationRaceMask2,
+    FoxyMetadataWorldMessages.dbcFactionReputationRaceMask2,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask2')
   final int reputationRaceMask2;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationRaceMask3,
+    FoxyMetadataWorldMessages.dbcFactionReputationRaceMask3,
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
   )
   @FoxyFullField('ReputationRaceMask3')
   final int reputationRaceMask3;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationClassMask0,
+    FoxyMetadataWorldMessages.dbcFactionReputationClassMask0,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask0')
   final int reputationClassMask0;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationClassMask1,
+    FoxyMetadataWorldMessages.dbcFactionReputationClassMask1,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask1')
   final int reputationClassMask1;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationClassMask2,
+    FoxyMetadataWorldMessages.dbcFactionReputationClassMask2,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask2')
   final int reputationClassMask2;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationClassMask3,
+    FoxyMetadataWorldMessages.dbcFactionReputationClassMask3,
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
   )
   @FoxyFullField('ReputationClassMask3')
@@ -85,35 +85,35 @@ class DbcFactionEntity with _DbcFactionEntityMixin {
   final int reputationBase3;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationFlags0,
+    FoxyMetadataWorldMessages.dbcFactionReputationFlags0,
     flags: FactionConstants.reputationFlags,
   )
   @FoxyFullField('ReputationFlags0')
   final int reputationFlags0;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationFlags1,
+    FoxyMetadataWorldMessages.dbcFactionReputationFlags1,
     flags: FactionConstants.reputationFlags,
   )
   @FoxyFullField('ReputationFlags1')
   final int reputationFlags1;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationFlags2,
+    FoxyMetadataWorldMessages.dbcFactionReputationFlags2,
     flags: FactionConstants.reputationFlags,
   )
   @FoxyFullField('ReputationFlags2')
   final int reputationFlags2;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionReputationFlags3,
+    FoxyMetadataWorldMessages.dbcFactionReputationFlags3,
     flags: FactionConstants.reputationFlags,
   )
   @FoxyFullField('ReputationFlags3')
   final int reputationFlags3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionParentFactionId,
+    FoxyMetadataWorldMessages.dbcFactionParentFactionId,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )

@@ -16,7 +16,7 @@ part 'npc_trainer_entity.g.dart';
 class NpcTrainerEntity with _NpcTrainerEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuTrainerTitle,
+    FoxyMetadataMenuMessages.trainerTitle,
     table: 'trainer',
     column: 'Id',
   )
@@ -25,7 +25,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuSpellTitle,
+    FoxyMetadataMenuMessages.spellTitle,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -34,15 +34,15 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.npcTrainerMoneyCost,
-    description: FoxyMetadataMessages.npcTrainerMoneyCostDescription,
+    FoxyMetadataCreatureMessages.npcTrainerMoneyCost,
+    description: FoxyMetadataCreatureMessages.npcTrainerMoneyCostDescription,
   )
   @FoxyFullField('MoneyCost')
   final int moneyCost;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.npcTrainerReqSkillLine,
+    FoxyMetadataCreatureMessages.npcTrainerReqSkillLine,
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )
@@ -53,7 +53,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqSkillRank;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.npcTrainerReqAbility1,
+    FoxyMetadataCreatureMessages.npcTrainerReqAbility1,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -61,7 +61,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqAbility1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.npcTrainerReqAbility2,
+    FoxyMetadataCreatureMessages.npcTrainerReqAbility2,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -69,7 +69,7 @@ class NpcTrainerEntity with _NpcTrainerEntityMixin {
   final int reqAbility2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.npcTrainerReqAbility3,
+    FoxyMetadataCreatureMessages.npcTrainerReqAbility3,
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

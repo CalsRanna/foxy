@@ -113,6 +113,6 @@ class AgentChatSessionMeta {
 
   /// Returns the persisted title or the localized default for unnamed chats.
   String displayTitle(FoxyTexts texts) => title.isEmpty
-      ? texts.resolve(FoxyMetadataMessages.agentViewModelNewSession)
+      ? texts.resolve(FoxyTexts.msg.assistant.agent.newSession)
       : title;
 }

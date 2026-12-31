@@ -4,87 +4,87 @@ import 'package:foxy_i18n/foxy_i18n.dart';
 enum SettingEntry {
   combinedExport(
     SettingSection.data,
-    FoxyMetadataMessages.settingEntryCombinedExport,
-    FoxyMetadataMessages.settingEntryCombinedExportAction,
+    FoxyMetadataAppMessages.settingEntryCombinedExport,
+    FoxyMetadataAppMessages.settingEntryCombinedExportAction,
   ),
   dbcImport(
     SettingSection.data,
-    FoxyMetadataMessages.settingEntryDbcImport,
-    FoxyMetadataMessages.settingEntryDbcImportAction,
+    FoxyMetadataAppMessages.settingEntryDbcImport,
+    FoxyMetadataAppMessages.settingEntryDbcImportAction,
   ),
   dbcExport(
     SettingSection.data,
-    FoxyMetadataMessages.settingEntryDbcExport,
-    FoxyMetadataMessages.settingEntryDbcExportAction,
+    FoxyMetadataAppMessages.settingEntryDbcExport,
+    FoxyMetadataAppMessages.settingEntryDbcExportAction,
   ),
   mpqExport(
     SettingSection.data,
-    FoxyMetadataMessages.settingEntryMpqExport,
-    FoxyMetadataMessages.settingEntryMpqExportAction,
+    FoxyMetadataAppMessages.settingEntryMpqExport,
+    FoxyMetadataAppMessages.settingEntryMpqExportAction,
   ),
   iconExtract(
     SettingSection.data,
-    FoxyMetadataMessages.settingEntryIconExtract,
-    FoxyMetadataMessages.settingEntryIconExtractAction,
+    FoxyMetadataAppMessages.settingEntryIconExtract,
+    FoxyMetadataAppMessages.settingEntryIconExtractAction,
   ),
   dbcReminder(
     SettingSection.data,
-    FoxyMetadataMessages.settingEntryDbcReminder,
+    FoxyMetadataAppMessages.settingEntryDbcReminder,
   ),
   databaseConnection(
     SettingSection.environment,
-    FoxyMetadataMessages.settingEntryDatabaseConnection,
-    FoxyMetadataMessages.settingEntryDatabaseConnectionAction,
+    FoxyMetadataAppMessages.settingEntryDatabaseConnection,
+    FoxyMetadataAppMessages.settingEntryDatabaseConnectionAction,
   ),
   themeMode(
     SettingSection.appearance,
-    FoxyMetadataMessages.settingEntryThemeMode,
+    FoxyMetadataAppMessages.settingEntryThemeMode,
   ),
   themePreset(
     SettingSection.appearance,
-    FoxyMetadataMessages.settingEntryThemePreset,
+    FoxyMetadataAppMessages.settingEntryThemePreset,
   ),
   fontFamily(
     SettingSection.appearance,
-    FoxyMetadataMessages.settingEntryFontFamily,
+    FoxyMetadataAppMessages.settingEntryFontFamily,
   ),
   interfaceLanguage(SettingSection.appearance, FoxyLanguageMessages.title),
   localeTables(
     SettingSection.preferences,
-    FoxyMetadataMessages.settingEntryLocaleTables,
+    FoxyMetadataAppMessages.settingEntryLocaleTables,
   ),
   aiModel(
     SettingSection.preferences,
-    FoxyMetadataMessages.settingEntryAiModel,
-    FoxyMetadataMessages.settingEntryAiModelAction,
+    FoxyMetadataAppMessages.settingEntryAiModel,
+    FoxyMetadataAppMessages.settingEntryAiModelAction,
   ),
   appUpdates(
     SettingSection.about,
     FoxyMessage.literal('Foxy'),
-    FoxyMetadataMessages.settingEntryAppUpdates,
+    FoxyMetadataAppMessages.settingEntryAppUpdates,
   ),
   updateChannel(
     SettingSection.about,
-    FoxyMetadataMessages.settingEntryUpdateChannel,
+    FoxyMetadataAppMessages.settingEntryUpdateChannel,
   ),
   autoUpdateCheck(
     SettingSection.about,
-    FoxyMetadataMessages.settingEntryAutoUpdateCheck,
+    FoxyMetadataAppMessages.settingEntryAutoUpdateCheck,
   ),
   feedback(
     SettingSection.about,
-    FoxyMetadataMessages.settingEntryFeedback,
-    FoxyMetadataMessages.settingEntryFeedbackAction,
+    FoxyMetadataAppMessages.settingEntryFeedback,
+    FoxyMetadataAppMessages.settingEntryFeedbackAction,
   ),
   changelog(
     SettingSection.about,
-    FoxyMetadataMessages.settingEntryChangelog,
-    FoxyMetadataMessages.settingEntryChangelogAction,
+    FoxyMetadataAppMessages.settingEntryChangelog,
+    FoxyMetadataAppMessages.settingEntryChangelogAction,
   ),
   projectPage(
     SettingSection.about,
-    FoxyMetadataMessages.settingEntryProjectPage,
-    FoxyMetadataMessages.settingEntryProjectPageAction,
+    FoxyMetadataAppMessages.settingEntryProjectPage,
+    FoxyMetadataAppMessages.settingEntryProjectPageAction,
   );
 
   final SettingSection section;

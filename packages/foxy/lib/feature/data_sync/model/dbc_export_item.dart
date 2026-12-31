@@ -37,11 +37,11 @@ class DbcExportItem {
 
   String countLabel(FoxyTexts texts) {
     if (countFailed) {
-      return texts.resolve(FoxyMetadataMessages.dbcExportItemCountingFailed);
+      return texts.resolve(FoxyTexts.msg.sync.dbcExportItem.countingFailed);
     }
     final count = recordCount ?? 0;
     if (count == 0) {
-      return texts.resolve(FoxyMetadataMessages.dbcExportItemEmptyTable);
+      return texts.resolve(FoxyTexts.msg.sync.dbcExportItem.emptyTable);
     }
     return texts.sync.dbcExportItem.rule('$count');
   }

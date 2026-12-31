@@ -108,7 +108,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
     status.value = WorkflowStatus.running;
     progress.value = null;
     progressMessage.value =
-        FoxyMetadataMessages.bootstrapWorkflowViewModelConnectingToDatabase;
+        FoxyTexts.msg.shell.bootstrapWorkflow.connectingToDatabase;
     errorMessage.value = null;
     result.value = null;
     try {

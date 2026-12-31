@@ -17,7 +17,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuDbcFactionTitle,
+    FoxyMetadataMenuMessages.dbcFactionTitle,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -26,7 +26,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionTemplateFlags,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFlags,
     flags: FactionConstants.factionTemplateFlags,
   )
   @FoxyFullField('Flags')
@@ -34,7 +34,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionTemplateFactionGroup,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFactionGroup,
     flags: FactionConstants.factionMasks,
   )
   @FoxyFullField('FactionGroup')
@@ -42,7 +42,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionTemplateFriendGroup,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFriendGroup,
     flags: FactionConstants.factionMasks,
   )
   @FoxyFullField('FriendGroup')
@@ -50,14 +50,14 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.dbcFactionTemplateEnemyGroup,
+    FoxyMetadataWorldMessages.dbcFactionTemplateEnemyGroup,
     flags: FactionConstants.factionMasks,
   )
   @FoxyFullField('EnemyGroup')
   final int enemyGroup;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateEnemies0,
+    FoxyMetadataWorldMessages.dbcFactionTemplateEnemies0,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -65,7 +65,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int enemies0;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateEnemies1,
+    FoxyMetadataWorldMessages.dbcFactionTemplateEnemies1,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -73,7 +73,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int enemies1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateEnemies2,
+    FoxyMetadataWorldMessages.dbcFactionTemplateEnemies2,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -81,7 +81,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int enemies2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateEnemies3,
+    FoxyMetadataWorldMessages.dbcFactionTemplateEnemies3,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -89,7 +89,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int enemies3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateFriend0,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFriend0,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -97,7 +97,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int friend0;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateFriend1,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFriend1,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -105,7 +105,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int friend1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateFriend2,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFriend2,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -113,7 +113,7 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int friend2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.dbcFactionTemplateFriend3,
+    FoxyMetadataWorldMessages.dbcFactionTemplateFriend3,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )

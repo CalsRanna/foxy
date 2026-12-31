@@ -42,7 +42,7 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
     DbcExportWorker._sendStatus(
       sendPort,
       workerStage,
-      FoxyMetadataMessages.dbcExportWorkerPreparingForExport,
+      FoxyTexts.msg.sync.dbcExportWorker.preparingForExport,
     );
 
     final definitions = <DbcDefinition>[

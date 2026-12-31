@@ -81,22 +81,22 @@ class ReferenceEntityPickerDelegates {
       instance._zoneMusic;
 
   late final _charTitle = FoxyEntityPickerDelegate<BriefCharTitleEntity>(
-    title: FoxyMetadataMessages.creaturePickerTitle,
-    errorLabel: FoxyMetadataMessages.referencePickerTitlesSearchFailed,
+    title: FoxyMetadataCreatureMessages.pickerTitle,
+    errorLabel: FoxyMetadataReferenceMessages.pickerTitlesSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerDesignationId,
+        FoxyMetadataReferenceMessages.pickerDesignationId,
       ),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.referencePickerTitle),
+      FoxyEntityPickerFilter(FoxyMetadataReferenceMessages.pickerTitle),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefCharTitleEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerName,
+        header: FoxyMetadataCreatureMessages.pickerName,
         text: (BriefCharTitleEntity t) => t.nameLangZhCN,
       ),
     ],
@@ -113,11 +113,11 @@ class ReferenceEntityPickerDelegates {
 
   late final _cinematicSequence =
       FoxyEntityPickerDelegate<BriefCinematicSequenceEntity>(
-        title: FoxyMetadataMessages.referencePickerAnimatedSequences,
-        errorLabel: FoxyMetadataMessages.referencePickerCinematicsSearchFailed,
+        title: FoxyMetadataReferenceMessages.pickerAnimatedSequences,
+        errorLabel: FoxyMetadataReferenceMessages.pickerCinematicsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMetadataMessages.referencePickerSerialId,
+            FoxyMetadataReferenceMessages.pickerSerialId,
           ),
         ],
         columns: [
@@ -127,12 +127,12 @@ class ReferenceEntityPickerDelegates {
             text: (BriefCinematicSequenceEntity row) => row.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.referencePickerSoundId,
+            header: FoxyMetadataReferenceMessages.pickerSoundId,
             width: 160,
             text: (BriefCinematicSequenceEntity row) => row.soundId.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.referencePickerFirstId,
+            header: FoxyMetadataReferenceMessages.pickerFirstId,
             text: (BriefCinematicSequenceEntity row) => row.camera0.toString(),
           ),
         ],
@@ -151,36 +151,36 @@ class ReferenceEntityPickerDelegates {
       );
 
   late final _light = FoxyEntityPickerDelegate<BriefLightEntity>(
-    title: FoxyMetadataMessages.referencePickerLight,
-    errorLabel: FoxyMetadataMessages.referencePickerLightingSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerLight,
+    errorLabel: FoxyMetadataReferenceMessages.pickerLightingSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerLightId,
+        FoxyMetadataReferenceMessages.pickerLightId,
       ),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.referencePickerMapNameOrId),
+      FoxyEntityPickerFilter(FoxyMetadataReferenceMessages.pickerMapNameOrId),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefLightEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creatureMapId,
+        header: FoxyMetadataCreatureMessages.creatureMapId,
         width: 160,
         text: (BriefLightEntity value) =>
             value.mapName.isEmpty ? '-' : value.mapName,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerCoordinateX,
+        header: FoxyMetadataReferenceMessages.pickerCoordinateX,
         text: (BriefLightEntity value) => value.gameCoords0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerCoordinateY,
+        header: FoxyMetadataReferenceMessages.pickerCoordinateY,
         text: (BriefLightEntity value) => value.gameCoords1.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerCoordinateZ,
+        header: FoxyMetadataReferenceMessages.pickerCoordinateZ,
         text: (BriefLightEntity value) => value.gameCoords2.toString(),
       ),
     ],
@@ -196,31 +196,31 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _liquidType = FoxyEntityPickerDelegate<BriefLiquidTypeEntity>(
-    title: FoxyMetadataMessages.referencePickerLiquidType,
-    errorLabel: FoxyMetadataMessages.referencePickerLiquidTypesSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerLiquidType,
+    errorLabel: FoxyMetadataReferenceMessages.pickerLiquidTypesSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerLiquidTypeId,
+        FoxyMetadataReferenceMessages.pickerLiquidTypeId,
       ),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.creaturePickerName),
+      FoxyEntityPickerFilter(FoxyMetadataCreatureMessages.pickerName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefLiquidTypeEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerName,
+        header: FoxyMetadataCreatureMessages.pickerName,
         text: (BriefLiquidTypeEntity value) => value.name,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerLabelClass,
+        header: FoxyMetadataReferenceMessages.pickerLabelClass,
         width: 120,
         text: (BriefLiquidTypeEntity value) => value.soundBank.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerSpellId,
+        header: FoxyMetadataReferenceMessages.pickerSpellId,
         width: 120,
         text: (BriefLiquidTypeEntity value) => value.spellId.toString(),
       ),
@@ -238,21 +238,21 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _lock = FoxyEntityPickerDelegate<BriefLockEntity>(
-    title: FoxyMetadataMessages.referencePickerLock,
-    errorLabel: FoxyMetadataMessages.referencePickerLocksSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerLock,
+    errorLabel: FoxyMetadataReferenceMessages.pickerLocksSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerLockId,
+        FoxyMetadataReferenceMessages.pickerLockId,
       ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefLockEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerType,
+        header: FoxyMetadataCreatureMessages.pickerType,
         width: 120,
         cell: (BriefLockEntity t) => Builder(
           builder: (context) => Text(
@@ -266,7 +266,7 @@ class ReferenceEntityPickerDelegates {
         ),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerLabelIndex,
+        header: FoxyMetadataReferenceMessages.pickerLabelIndex,
         width: 120,
         cell: (BriefLockEntity t) => Builder(
           builder: (context) => Text(
@@ -282,7 +282,7 @@ class ReferenceEntityPickerDelegates {
         ),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerSkillRank,
+        header: FoxyMetadataReferenceMessages.pickerSkillRank,
         text: (BriefLockEntity t) => t.skill0.toString(),
       ),
     ],
@@ -297,26 +297,26 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _mailTemplate = FoxyEntityPickerDelegate<BriefMailTemplateEntity>(
-    title: FoxyMetadataMessages.mailLootTemplateEntry,
-    errorLabel: FoxyMetadataMessages.referencePickerMailTemplatesSearchFailed,
+    title: FoxyMetadataLootMessages.mailLootTemplateEntry,
+    errorLabel: FoxyMetadataReferenceMessages.pickerMailTemplatesSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerMailTemplateId,
+        FoxyMetadataReferenceMessages.pickerMailTemplateId,
       ),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.referencePickerMailTheme),
+      FoxyEntityPickerFilter(FoxyMetadataReferenceMessages.pickerMailTheme),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefMailTemplateEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerTheme,
+        header: FoxyMetadataReferenceMessages.pickerTheme,
         text: (BriefMailTemplateEntity t) => t.subjectLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerText,
+        header: FoxyMetadataReferenceMessages.pickerText,
         text: (BriefMailTemplateEntity t) => t.bodyLangZhCN,
       ),
     ],
@@ -333,24 +333,24 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _map = FoxyEntityPickerDelegate<BriefMapInfoEntity>(
-    title: FoxyMetadataMessages.creatureMapId,
-    errorLabel: FoxyMetadataMessages.referencePickerMapsSearchFailed,
+    title: FoxyMetadataCreatureMessages.creatureMapId,
+    errorLabel: FoxyMetadataReferenceMessages.pickerMapsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMetadataMessages.referencePickerMapId),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.referencePickerMapName),
+      FoxyEntityPickerFilter.integer(FoxyMetadataReferenceMessages.pickerMapId),
+      FoxyEntityPickerFilter(FoxyMetadataReferenceMessages.pickerMapName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefMapInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerName,
+        header: FoxyMetadataCreatureMessages.pickerName,
         text: (BriefMapInfoEntity t) => t.mapNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerType,
+        header: FoxyMetadataCreatureMessages.pickerType,
         width: 120,
         text: (BriefMapInfoEntity t) => t.instanceType.toString(),
       ),
@@ -372,24 +372,24 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _playerCreateMap = FoxyEntityPickerDelegate<BriefMapInfoEntity>(
-    title: FoxyMetadataMessages.referencePickerStartingMap,
-    errorLabel: FoxyMetadataMessages.referencePickerStartingMapsSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerStartingMap,
+    errorLabel: FoxyMetadataReferenceMessages.pickerStartingMapsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMetadataMessages.referencePickerMapId),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.referencePickerMapName),
+      FoxyEntityPickerFilter.integer(FoxyMetadataReferenceMessages.pickerMapId),
+      FoxyEntityPickerFilter(FoxyMetadataReferenceMessages.pickerMapName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefMapInfoEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerName,
+        header: FoxyMetadataCreatureMessages.pickerName,
         text: (BriefMapInfoEntity t) => t.mapNameLangZhCN,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerType,
+        header: FoxyMetadataCreatureMessages.pickerType,
         width: 120,
         text: (BriefMapInfoEntity t) => t.instanceType.toString(),
       ),
@@ -409,14 +409,14 @@ class ReferenceEntityPickerDelegates {
 
   late final _pointOfInterest =
       FoxyEntityPickerDelegate<BriefPointOfInterestEntity>(
-        title: FoxyMetadataMessages.gossipMenuOptionActionPoiId,
+        title: FoxyMetadataDialogueMessages.gossipMenuOptionActionPoiId,
         errorLabel:
-            FoxyMetadataMessages.referencePickerPointsOfInterestSearchFailed,
+            FoxyMetadataReferenceMessages.pickerPointsOfInterestSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMetadataMessages.referencePickerInterestId,
+            FoxyMetadataReferenceMessages.pickerInterestId,
           ),
-          FoxyEntityPickerFilter(FoxyMetadataMessages.creaturePickerName),
+          FoxyEntityPickerFilter(FoxyMetadataCreatureMessages.pickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -425,7 +425,7 @@ class ReferenceEntityPickerDelegates {
             text: (BriefPointOfInterestEntity entity) => entity.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.creaturePickerName,
+            header: FoxyMetadataCreatureMessages.pickerName,
             text: (BriefPointOfInterestEntity entity) => entity.displayName,
           ),
         ],
@@ -451,27 +451,27 @@ class ReferenceEntityPickerDelegates {
 
   late final _soundAmbience =
       FoxyEntityPickerDelegate<BriefSoundAmbienceEntity>(
-        title: FoxyMetadataMessages.referencePickerAmbientSound,
+        title: FoxyMetadataReferenceMessages.pickerAmbientSound,
         errorLabel:
-            FoxyMetadataMessages.referencePickerAmbientSoundsSearchFailed,
+            FoxyMetadataReferenceMessages.pickerAmbientSoundsSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMetadataMessages.referencePickerEnvironmentalSoundId,
+            FoxyMetadataReferenceMessages.pickerEnvironmentalSoundId,
           ),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.creaturePickerId,
+            header: FoxyMetadataCreatureMessages.pickerId,
             width: 120,
             text: (BriefSoundAmbienceEntity value) => value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.referencePickerDaytimeSounds,
+            header: FoxyMetadataReferenceMessages.pickerDaytimeSounds,
             text: (BriefSoundAmbienceEntity value) =>
                 value.ambienceId0.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.referencePickerNightSounds,
+            header: FoxyMetadataReferenceMessages.pickerNightSounds,
             text: (BriefSoundAmbienceEntity value) =>
                 value.ambienceId1.toString(),
           ),
@@ -491,29 +491,29 @@ class ReferenceEntityPickerDelegates {
 
   late final _soundProviderPreferences =
       FoxyEntityPickerDelegate<BriefSoundProviderPreferencesEntity>(
-        title: FoxyMetadataMessages.referencePickerSoundProviderPreferences,
-        errorLabel: FoxyMetadataMessages
-            .referencePickerSoundProviderPreferencesSearchFailed,
+        title: FoxyMetadataReferenceMessages.pickerSoundProviderPreferences,
+        errorLabel: FoxyMetadataReferenceMessages
+            .pickerSoundProviderPreferencesSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMetadataMessages.referencePickerPreferredId,
+            FoxyMetadataReferenceMessages.pickerPreferredId,
           ),
-          FoxyEntityPickerFilter(FoxyMetadataMessages.itemPickerDescription),
+          FoxyEntityPickerFilter(FoxyMetadataItemMessages.pickerDescription),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.creaturePickerId,
+            header: FoxyMetadataCreatureMessages.pickerId,
             width: 120,
             text: (BriefSoundProviderPreferencesEntity value) =>
                 value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.itemPickerDescription,
+            header: FoxyMetadataItemMessages.pickerDescription,
             text: (BriefSoundProviderPreferencesEntity value) =>
                 value.description,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.itemPickerFlags,
+            header: FoxyMetadataItemMessages.pickerFlags,
             width: 120,
             text: (BriefSoundProviderPreferencesEntity value) =>
                 value.flags.toString(),
@@ -540,10 +540,10 @@ class ReferenceEntityPickerDelegates {
       );
 
   late final _taxiPath = FoxyEntityPickerDelegate<BriefTaxiPathEntity>(
-    title: FoxyMetadataMessages.referencePickerFlightPath,
-    errorLabel: FoxyMetadataMessages.referencePickerFlightPathsSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerFlightPath,
+    errorLabel: FoxyMetadataReferenceMessages.pickerFlightPathsSearchFailed,
     filters: const [
-      FoxyEntityPickerFilter.integer(FoxyMetadataMessages.creaturePickerPathId),
+      FoxyEntityPickerFilter.integer(FoxyMetadataCreatureMessages.pickerPathId),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -552,15 +552,15 @@ class ReferenceEntityPickerDelegates {
         text: (BriefTaxiPathEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerStartingPoint,
+        header: FoxyMetadataReferenceMessages.pickerStartingPoint,
         text: (BriefTaxiPathEntity row) => row.fromTaxiNode.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerEndpoint,
+        header: FoxyMetadataReferenceMessages.pickerEndpoint,
         text: (BriefTaxiPathEntity row) => row.toTaxiNode.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerCosts,
+        header: FoxyMetadataReferenceMessages.pickerCosts,
         text: (BriefTaxiPathEntity row) => row.cost.toString(),
       ),
     ],
@@ -576,26 +576,26 @@ class ReferenceEntityPickerDelegates {
   );
 
   late final _vehicle = FoxyEntityPickerDelegate<BriefVehicleEntity>(
-    title: FoxyMetadataMessages.referencePickerVehicle,
-    errorLabel: FoxyMetadataMessages.referencePickerVehiclesSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerVehicle,
+    errorLabel: FoxyMetadataReferenceMessages.pickerVehiclesSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerVehicleId,
+        FoxyMetadataReferenceMessages.pickerVehicleId,
       ),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefVehicleEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.itemPickerFlags,
+        header: FoxyMetadataItemMessages.pickerFlags,
         width: 120,
         text: (BriefVehicleEntity t) => t.flags.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerTurnSpeed,
+        header: FoxyMetadataReferenceMessages.pickerTurnSpeed,
         text: (BriefVehicleEntity t) => t.turnSpeed.toString(),
       ),
     ],
@@ -612,27 +612,27 @@ class ReferenceEntityPickerDelegates {
 
   late final _zoneIntroMusic =
       FoxyEntityPickerDelegate<BriefZoneIntroMusicEntity>(
-        title: FoxyMetadataMessages.referencePickerZoneIntroMusic,
+        title: FoxyMetadataReferenceMessages.pickerZoneIntroMusic,
         errorLabel:
-            FoxyMetadataMessages.referencePickerZoneIntroMusicSearchFailed,
+            FoxyMetadataReferenceMessages.pickerZoneIntroMusicSearchFailed,
         filters: const [
           FoxyEntityPickerFilter.integer(
-            FoxyMetadataMessages.referencePickerEnterMusicId,
+            FoxyMetadataReferenceMessages.pickerEnterMusicId,
           ),
-          FoxyEntityPickerFilter(FoxyMetadataMessages.creaturePickerName),
+          FoxyEntityPickerFilter(FoxyMetadataCreatureMessages.pickerName),
         ],
         columns: [
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.creaturePickerId,
+            header: FoxyMetadataCreatureMessages.pickerId,
             width: 120,
             text: (BriefZoneIntroMusicEntity value) => value.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.creaturePickerName,
+            header: FoxyMetadataCreatureMessages.pickerName,
             text: (BriefZoneIntroMusicEntity value) => value.name,
           ),
           FoxyEntityPickerColumn(
-            header: FoxyMetadataMessages.referencePickerSoundId,
+            header: FoxyMetadataReferenceMessages.pickerSoundId,
             width: 120,
             text: (BriefZoneIntroMusicEntity value) => value.soundId.toString(),
           ),
@@ -657,31 +657,31 @@ class ReferenceEntityPickerDelegates {
       );
 
   late final _zoneMusic = FoxyEntityPickerDelegate<BriefZoneMusicEntity>(
-    title: FoxyMetadataMessages.referencePickerRegionalMusic,
-    errorLabel: FoxyMetadataMessages.referencePickerZoneMusicSearchFailed,
+    title: FoxyMetadataReferenceMessages.pickerRegionalMusic,
+    errorLabel: FoxyMetadataReferenceMessages.pickerZoneMusicSearchFailed,
     filters: const [
       FoxyEntityPickerFilter.integer(
-        FoxyMetadataMessages.referencePickerMusicId,
+        FoxyMetadataReferenceMessages.pickerMusicId,
       ),
-      FoxyEntityPickerFilter(FoxyMetadataMessages.referencePickerPoolName),
+      FoxyEntityPickerFilter(FoxyMetadataReferenceMessages.pickerPoolName),
     ],
     columns: [
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerId,
+        header: FoxyMetadataCreatureMessages.pickerId,
         width: 120,
         text: (BriefZoneMusicEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.creaturePickerName,
+        header: FoxyMetadataCreatureMessages.pickerName,
         text: (BriefZoneMusicEntity value) => value.setName,
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerDaytimeSounds,
+        header: FoxyMetadataReferenceMessages.pickerDaytimeSounds,
         width: 120,
         text: (BriefZoneMusicEntity value) => value.sounds0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: FoxyMetadataMessages.referencePickerNightSounds,
+        header: FoxyMetadataReferenceMessages.pickerNightSounds,
         width: 120,
         text: (BriefZoneMusicEntity value) => value.sounds1.toString(),
       ),

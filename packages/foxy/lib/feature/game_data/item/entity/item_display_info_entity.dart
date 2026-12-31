@@ -79,7 +79,7 @@ class ItemDisplayInfoEntity with _ItemDisplayInfoEntityMixin {
   final String texture7;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemDisplayInfoItemVisual,
+    FoxyMetadataItemMessages.itemDisplayInfoItemVisual,
     table: 'foxy.dbc_item_visuals',
     column: 'ID',
   )

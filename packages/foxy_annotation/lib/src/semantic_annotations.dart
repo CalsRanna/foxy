@@ -10,7 +10,7 @@ import 'package:meta/meta_meta.dart';
 /// `foxy_game` (`definition.dart`) and `foxy_i18n` (`message.dart`).
 @Target({TargetKind.field})
 final class FoxyFieldMeaning {
-  /// Typed localized label, such as `FoxyMetadataMessages.creatureMapId`.
+  /// Typed localized label, such as `FoxyMetadataCreatureMessages.creatureMapId`.
   final FoxyMessage label;
 
   /// Optional concise explanation of units, formulas, special values, or rules.

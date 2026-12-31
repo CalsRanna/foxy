@@ -10,86 +10,91 @@ part 'creature_template_entity.g.dart';
 @FoxyFullEntity()
 class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.creatureTemplateAiName,
-    description: FoxyMetadataMessages.creatureTemplateAiNameDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateAiName,
+    description: FoxyMetadataCreatureMessages.creatureTemplateAiNameDescription,
   )
   @FoxyFullField('AIName')
   final String aiName;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateArmorModifier,
-    description: FoxyMetadataMessages.creatureTemplateArmorModifierDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateArmorModifier,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateArmorModifierDescription,
   )
   @FoxyFullField('ArmorModifier')
   final double armorModifier;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateBaseAttackTime,
-    description: FoxyMetadataMessages.creatureTemplateBaseAttackTimeDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateBaseAttackTime,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateBaseAttackTimeDescription,
   )
   @FoxyFullField('BaseAttackTime')
   final int baseAttackTime;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateBaseVariance,
-    description: FoxyMetadataMessages.creatureTemplateBaseVarianceDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateBaseVariance,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateBaseVarianceDescription,
   )
   @FoxyFullField('BaseVariance')
   final double baseVariance;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateDamageModifier,
-    description: FoxyMetadataMessages.creatureTemplateDamageModifierDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateDamageModifier,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateDamageModifierDescription,
   )
   @FoxyFullField('DamageModifier')
   final double damageModifier;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateDifficultyEntry1,
+    FoxyMetadataCreatureMessages.creatureTemplateDifficultyEntry1,
     table: 'creature_template',
     column: 'entry',
-    description:
-        FoxyMetadataMessages.creatureTemplateDifficultyEntry1Description,
+    description: FoxyMetadataCreatureMessages
+        .creatureTemplateDifficultyEntry1Description,
   )
   @FoxyFullField('difficulty_entry_1')
   final int difficultyEntry1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateDifficultyEntry2,
+    FoxyMetadataCreatureMessages.creatureTemplateDifficultyEntry2,
     table: 'creature_template',
     column: 'entry',
-    description:
-        FoxyMetadataMessages.creatureTemplateDifficultyEntry2Description,
+    description: FoxyMetadataCreatureMessages
+        .creatureTemplateDifficultyEntry2Description,
   )
   @FoxyFullField('difficulty_entry_2')
   final int difficultyEntry2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateDifficultyEntry3,
+    FoxyMetadataCreatureMessages.creatureTemplateDifficultyEntry3,
     table: 'creature_template',
     column: 'entry',
-    description:
-        FoxyMetadataMessages.creatureTemplateDifficultyEntry3Description,
+    description: FoxyMetadataCreatureMessages
+        .creatureTemplateDifficultyEntry3Description,
   )
   @FoxyFullField('difficulty_entry_3')
   final int difficultyEntry3;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateDamageSchool,
+    FoxyMetadataCreatureMessages.creatureTemplateDamageSchool,
     values: CreatureEnums.damageSchoolOptions,
   )
   @FoxyFullField('dmgschool')
   final int damageSchool;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateDetectionRange,
-    description: FoxyMetadataMessages.creatureTemplateDetectionRangeDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateDetectionRange,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateDetectionRangeDescription,
   )
   @FoxyFullField('detection_range')
   final double detectionRange;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureDynamicFlags,
+    FoxyMetadataCreatureMessages.creatureDynamicFlags,
     flags: CreatureFlags.dynamicFlagOptions,
   )
   @FoxyFullField('dynamicflags')
@@ -100,22 +105,22 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int entry;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateExp,
+    FoxyMetadataCreatureMessages.creatureTemplateExp,
     values: CreatureEnums.expansionOptions,
   )
   @FoxyFullField('exp')
   final int exp;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateExperienceModifier,
-    description:
-        FoxyMetadataMessages.creatureTemplateExperienceModifierDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateExperienceModifier,
+    description: FoxyMetadataCreatureMessages
+        .creatureTemplateExperienceModifierDescription,
   )
   @FoxyFullField('ExperienceModifier')
   final double experienceModifier;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuDbcFactionTemplateTitle,
+    FoxyMetadataMenuMessages.dbcFactionTemplateTitle,
     table: 'foxy.dbc_faction_template',
     column: 'ID',
   )
@@ -123,21 +128,21 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int faction;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateFamily,
+    FoxyMetadataCreatureMessages.creatureTemplateFamily,
     values: CreatureEnums.creatureFamilyOptions,
   )
   @FoxyFullField('family')
   final int family;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureTemplateFlagsExtra,
+    FoxyMetadataCreatureMessages.creatureTemplateFlagsExtra,
     flags: CreatureFlags.flagsExtraOptions,
   )
   @FoxyFullField('flags_extra')
   final int flagsExtra;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuGossipMenuTitle,
+    FoxyMetadataMenuMessages.gossipMenuTitle,
     table: 'gossip_menu',
     column: 'MenuID',
   )
@@ -145,46 +150,51 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int gossipMenuId;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateHealthModifier,
-    description: FoxyMetadataMessages.creatureTemplateHealthModifierDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateHealthModifier,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateHealthModifierDescription,
   )
   @FoxyFullField('HealthModifier')
   final double healthModifier;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateHoverHeight,
-    description: FoxyMetadataMessages.creatureTemplateHoverHeightDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateHoverHeight,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateHoverHeightDescription,
   )
   @FoxyFullField('HoverHeight')
   final double hoverHeight;
 
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.creatureTemplateIconName,
-    description: FoxyMetadataMessages.creatureTemplateIconNameDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateIconName,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateIconNameDescription,
   )
   @FoxyFullField('IconName')
   final String iconName;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateKillCredit1,
+    FoxyMetadataCreatureMessages.creatureTemplateKillCredit1,
     table: 'creature_template',
     column: 'entry',
-    description: FoxyMetadataMessages.creatureTemplateKillCredit1Description,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateKillCredit1Description,
   )
   @FoxyFullField('KillCredit1')
   final int killCredit1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateKillCredit1,
+    FoxyMetadataCreatureMessages.creatureTemplateKillCredit1,
     table: 'creature_template',
     column: 'entry',
-    description: FoxyMetadataMessages.creatureTemplateKillCredit1Description,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateKillCredit1Description,
   )
   @FoxyFullField('KillCredit2')
   final int killCredit2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateLootId,
+    FoxyMetadataCreatureMessages.creatureTemplateLootId,
     table: 'creature_loot_template',
     column: 'Entry',
   )
@@ -192,8 +202,9 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int lootId;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateMaxGold,
-    description: FoxyMetadataMessages.creatureTemplateMaxGoldDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateMaxGold,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateMaxGoldDescription,
   )
   @FoxyFullField('maxgold')
   final int maxGold;
@@ -203,8 +214,9 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int maxLevel;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateManaModifier,
-    description: FoxyMetadataMessages.creatureTemplateManaModifierDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateManaModifier,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateManaModifierDescription,
   )
   @FoxyFullField('ManaModifier')
   final double manaModifier;
@@ -214,14 +226,15 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int minLevel;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateMinGold,
-    description: FoxyMetadataMessages.creatureTemplateMinGoldDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateMinGold,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateMinGoldDescription,
   )
   @FoxyFullField('mingold')
   final int minGold;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateMovementId,
+    FoxyMetadataCreatureMessages.creatureTemplateMovementId,
     table: 'foxy.dbc_creature_movement_info',
     column: 'ID',
   )
@@ -229,7 +242,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int movementId;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateMovementType,
+    FoxyMetadataCreatureMessages.creatureTemplateMovementType,
     values: CreatureEnums.movementTypeOptions,
   )
   @FoxyFullField('MovementType')
@@ -240,14 +253,14 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final String name;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureNpcFlag,
+    FoxyMetadataCreatureMessages.creatureNpcFlag,
     flags: CreatureFlags.npcFlagOptions,
   )
   @FoxyFullField('npcflag')
   final int npcFlag;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplatePetSpellDataId,
+    FoxyMetadataCreatureMessages.creatureTemplatePetSpellDataId,
     table: 'foxy.dbc_creature_spell_data',
     column: 'ID',
   )
@@ -255,7 +268,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int petSpellDataId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplatePickpocketLoot,
+    FoxyMetadataCreatureMessages.creatureTemplatePickpocketLoot,
     table: 'pickpocketing_loot_template',
     column: 'Entry',
   )
@@ -263,50 +276,52 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int pickpocketLoot;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateRacialLeader,
+    FoxyMetadataCreatureMessages.creatureTemplateRacialLeader,
     values: CreatureEnums.booleanOptions,
   )
   @FoxyFullField('RacialLeader')
   final int racialLeader;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateRangeAttackTime,
+    FoxyMetadataCreatureMessages.creatureTemplateRangeAttackTime,
     description:
-        FoxyMetadataMessages.creatureTemplateRangeAttackTimeDescription,
+        FoxyMetadataCreatureMessages.creatureTemplateRangeAttackTimeDescription,
   )
   @FoxyFullField('RangeAttackTime')
   final int rangeAttackTime;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateRangeVariance,
-    description: FoxyMetadataMessages.creatureTemplateRangeVarianceDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateRangeVariance,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateRangeVarianceDescription,
   )
   @FoxyFullField('RangeVariance')
   final double rangeVariance;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateRank,
+    FoxyMetadataCreatureMessages.creatureTemplateRank,
     values: CreatureEnums.rankOptions,
   )
   @FoxyFullField('rank')
   final int rank;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateRegenHealth,
+    FoxyMetadataCreatureMessages.creatureTemplateRegenHealth,
     values: CreatureEnums.booleanOptions,
   )
   @FoxyFullField('RegenHealth')
   final int regenHealth;
 
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.creatureTemplateScriptName,
-    description: FoxyMetadataMessages.creatureTemplateScriptNameDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateScriptName,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateScriptNameDescription,
   )
   @FoxyFullField('ScriptName')
   final String scriptName;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateSkinLoot,
+    FoxyMetadataCreatureMessages.creatureTemplateSkinLoot,
     table: 'skinning_loot_template',
     column: 'Entry',
   )
@@ -314,29 +329,33 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int skinLoot;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateSpeedFlight,
-    description: FoxyMetadataMessages.creatureTemplateSpeedFlightDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateSpeedFlight,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateSpeedFlightDescription,
   )
   @FoxyFullField('speed_flight')
   final double speedFlight;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateSpeedRun,
-    description: FoxyMetadataMessages.creatureTemplateSpeedRunDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateSpeedRun,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateSpeedRunDescription,
   )
   @FoxyFullField('speed_run')
   final double speedRun;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateSpeedSwim,
-    description: FoxyMetadataMessages.creatureTemplateSpeedSwimDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateSpeedSwim,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateSpeedSwimDescription,
   )
   @FoxyFullField('speed_swim')
   final double speedSwim;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateSpeedWalk,
-    description: FoxyMetadataMessages.creatureTemplateSpeedWalkDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateSpeedWalk,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateSpeedWalkDescription,
   )
   @FoxyFullField('speed_walk')
   final double speedWalk;
@@ -346,42 +365,42 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final String subName;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateType,
+    FoxyMetadataCreatureMessages.creatureTemplateType,
     values: CreatureEnums.creatureTypeOptions,
   )
   @FoxyFullField('type')
   final int type;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureTemplateTypeFlags,
+    FoxyMetadataCreatureMessages.creatureTemplateTypeFlags,
     flags: CreatureFlags.creatureTypeFlagOptions,
   )
   @FoxyFullField('type_flags')
   final int typeFlags;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTemplateUnitClass,
+    FoxyMetadataCreatureMessages.creatureTemplateUnitClass,
     values: CreatureEnums.unitClassOptions,
   )
   @FoxyFullField('unit_class')
   final int unitClass;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureUnitFlags,
+    FoxyMetadataCreatureMessages.creatureUnitFlags,
     flags: CreatureFlags.unitFlagOptions,
   )
   @FoxyFullField('unit_flags')
   final int unitFlags;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureTemplateUnitFlags2,
+    FoxyMetadataCreatureMessages.creatureTemplateUnitFlags2,
     flags: CreatureFlags.unitFlag2Options,
   )
   @FoxyFullField('unit_flags2')
   final int unitFlags2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateVehicleId,
+    FoxyMetadataCreatureMessages.creatureTemplateVehicleId,
     table: 'foxy.dbc_vehicle',
     column: 'ID',
   )
@@ -389,14 +408,15 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   final int vehicleId;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateVerifiedBuild,
-    description: FoxyMetadataMessages.creatureTemplateVerifiedBuildDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateVerifiedBuild,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureTemplateCreatureImmunitiesId,
+    FoxyMetadataCreatureMessages.creatureTemplateCreatureImmunitiesId,
     table: 'creature_immunities',
     column: 'ID',
   )

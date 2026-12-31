@@ -19,6 +19,7 @@ bootstrapSimulatorForm:
   worldDatabase: "世界数据库"
 bootstrapWorkflow:
   connectionSettingsLoadFailed: "加载连接配置失败：{reason:message}"
+  connectingToDatabase: "正在连接数据库"
 dashboard:
   dashboard: "工作台"
   dashboardDataLoadFailed: "加载仪表板数据失败：{reason:message}"
@@ -164,6 +165,8 @@ setting:
 setupStatus:
   directoryNotFound: "目录不存在：{trimmed}"
   fieldRequired: "请选择{label:message}。"
+  dbcFilesNotFound: "在服务端目录中未找到 DBC 文件(如 data/dbc),请确认 DBC 数据已放置"
+  mpqArchiveNotFound: "在客户端目录中未找到 MPQ 归档(如 Data/zhCN),请确认选择的是客户端根目录"
 setupWizardDialog:
   back: "上一步"
   dbcStepDescription: "将检查并按需导入 DBC 数据。导入会覆盖 Foxy 数据库中的对应表。"
@@ -214,6 +217,8 @@ updateDialog:
   updateReady: "更新已就绪"
   switchToStableHint: "重启后使用 foxy 库，部分测试功能可能不可用。"
   switchToNightlyHint: "重启后使用 foxy_nightly 库，首次使用需重新导入 DBC。"
+  updateProgramFileMissing: "更新程序文件缺失，请重新下载完整版本"
+  updateProgramStartFailed: "启动更新程序失败，请重试"
 version:
   coreRevision: "核心修订"
   coreVersion: "核心版本"

@@ -3,7 +3,7 @@
 Foxy 的纯 Dart 国际化包，零运行时第三方依赖，不依赖 Flutter、桌面插件或业务表实体。
 
 公开入口（禁止跨包导入 `src/`）：
-- `package:foxy_i18n/message.dart`：轻量消息入口。底层包用分组生成的 `Foxy*Messages`（如 `FoxyMetadataMessages`、`FoxyFilterMessages`、`FoxyTabMessages`、`FoxyGameItemMessages`）引用编译期常量，用 `FoxyMessageAccessors.msg` 构造带参数的 `FoxyMessage`，无需拉入预编译中英文数据表。
+- `package:foxy_i18n/message.dart`：轻量消息入口。底层包用分组生成的 `Foxy*Messages`（如 `FoxyMetadataMenuMessages`、`FoxyMetadataTableMessages`、`FoxyMetadataItemMessages`、`FoxyFilterMessages`、`FoxyTabMessages`、`FoxyGameItemMessages`）引用编译期常量，用 `FoxyMessageAccessors.msg` 构造带参数的 `FoxyMessage`，无需拉入预编译中英文数据表。
 - `package:foxy_i18n/foxy_i18n.dart`：完整运行时，导出 `message.dart` 与 `FoxyTexts`（内置 `FoxyTexts.chinese` / `FoxyTexts.english`）。
 
 包含能力：

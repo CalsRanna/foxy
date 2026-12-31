@@ -7,18 +7,19 @@ abstract final class NpcVendorFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.npcVendorFieldSemanticsVendorItem,
+        label: FoxyMetadataCreatureMessages.npcVendorFieldSemanticsVendorItem,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.creatureQuestItemItemId,
+          label: FoxyMetadataCreatureMessages.creatureQuestItemItemId,
           reference: ColumnReference(table: 'item_template', column: 'entry'),
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.npcVendorFieldSemanticsReferencedVendorList,
+        label: FoxyMetadataCreatureMessages
+            .npcVendorFieldSemanticsReferencedVendorList,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.creaturePickerVendorList,
+          label: FoxyMetadataCreatureMessages.pickerVendorList,
           reference: ColumnReference(table: 'npc_vendor', column: 'entry'),
         ),
       ),

@@ -8,120 +8,87 @@ abstract final class TableDisplayNames {
     for (final menu in RouterMenu.modules)
       _stripSchema(menu.primaryTable): menu.title,
     'achievement': RouterMenu.achievement.title,
-    'achievement_reward':
-        FoxyMetadataMessages.tableDisplayNamesAchievementReward,
+    'achievement_reward': FoxyMetadataTableMessages.achievementReward,
     'area_table': RouterMenu.areaTable.title,
     'areatrigger_involvedrelation':
-        FoxyMetadataMessages.tableDisplayNamesAreaTriggerInvolvedRelation,
-    'areatrigger_tavern':
-        FoxyMetadataMessages.tableDisplayNamesAreaTriggerTavern,
-    'areatrigger_teleport':
-        FoxyMetadataMessages.tableDisplayNamesAreaTriggerTeleport,
+        FoxyMetadataTableMessages.areaTriggerInvolvedRelation,
+    'areatrigger_tavern': FoxyMetadataTableMessages.areaTriggerTavern,
+    'areatrigger_teleport': FoxyMetadataTableMessages.areaTriggerTeleport,
     'creature_default_trainer':
-        FoxyMetadataMessages.tableDisplayNamesCreatureDefaultTrainer,
-    'creature_equip_template':
-        FoxyMetadataMessages.tableDisplayNamesCreatureEquipTemplate,
-    'creature_formations':
-        FoxyMetadataMessages.tableDisplayNamesCreatureFormation,
+        FoxyMetadataTableMessages.creatureDefaultTrainer,
+    'creature_equip_template': FoxyMetadataTableMessages.creatureEquipTemplate,
+    'creature_formations': FoxyMetadataTableMessages.creatureFormation,
     'creature_onkill_reputation':
-        FoxyMetadataMessages.tableDisplayNamesCreatureOnKillReputation,
-    'creature_questender':
-        FoxyMetadataMessages.tableDisplayNamesCreatureQuestEnder,
-    'creature_questitem':
-        FoxyMetadataMessages.tableDisplayNamesCreatureQuestItem,
-    'creature_queststarter':
-        FoxyMetadataMessages.tableDisplayNamesCreatureQuestStarter,
-    'creature_addon': FoxyMetadataMessages.tableDisplayNamesCreatureAddon,
+        FoxyMetadataTableMessages.creatureOnKillReputation,
+    'creature_questender': FoxyMetadataTableMessages.creatureQuestEnder,
+    'creature_questitem': FoxyMetadataTableMessages.creatureQuestItem,
+    'creature_queststarter': FoxyMetadataTableMessages.creatureQuestStarter,
+    'creature_addon': FoxyMetadataTableMessages.creatureAddon,
     'creature_movement_override':
-        FoxyMetadataMessages.tableDisplayNamesCreatureMovementOverride,
-    'creature_template_addon':
-        FoxyMetadataMessages.tableDisplayNamesCreatureTemplateAddon,
-    'creature_template_model':
-        FoxyMetadataMessages.tableDisplayNamesCreatureModelInfo,
-    'creature_template_movement':
-        FoxyMetadataMessages.tableDisplayNamesCreatureMovement,
+        FoxyMetadataTableMessages.creatureMovementOverride,
+    'creature_template_addon': FoxyMetadataTableMessages.creatureTemplateAddon,
+    'creature_template_model': FoxyMetadataTableMessages.creatureModelInfo,
+    'creature_template_movement': FoxyMetadataTableMessages.creatureMovement,
     'creature_template_resistance':
-        FoxyMetadataMessages.tableDisplayNamesCreatureResistance,
-    'creature_template_spell':
-        FoxyMetadataMessages.tableDisplayNamesCreatureTemplateSpell,
-    'dbc_achievement_criteria':
-        FoxyMetadataMessages.tableDisplayNamesAchievementCriteria,
-    'dbc_emotes_text_data': FoxyMetadataMessages.tableDisplayNamesEmoteTextData,
-    'dbc_skill_line_ability':
-        FoxyMetadataMessages.tableDisplayNamesSkillLineAbility,
-    'dbc_skill_race_class_info':
-        FoxyMetadataMessages.tableDisplayNamesSkillRaceClassInfo,
+        FoxyMetadataTableMessages.creatureResistance,
+    'creature_template_spell': FoxyMetadataTableMessages.creatureTemplateSpell,
+    'dbc_achievement_criteria': FoxyMetadataTableMessages.achievementCriteria,
+    'dbc_emotes_text_data': FoxyMetadataTableMessages.emoteTextData,
+    'dbc_skill_line_ability': FoxyMetadataTableMessages.skillLineAbility,
+    'dbc_skill_race_class_info': FoxyMetadataTableMessages.skillRaceClassInfo,
     'dungeon_access_requirements':
-        FoxyMetadataMessages.tableDisplayNamesDungeonAccessRequirements,
-    'game_event_creature':
-        FoxyMetadataMessages.tableDisplayNamesGameEventCreature,
+        FoxyMetadataTableMessages.dungeonAccessRequirements,
+    'game_event_creature': FoxyMetadataTableMessages.gameEventCreature,
     'game_event_creature_quest':
-        FoxyMetadataMessages.tableDisplayNamesGameEventCreatureQuest,
-    'game_event_gameobject':
-        FoxyMetadataMessages.tableDisplayNamesGameEventGameObject,
+        FoxyMetadataTableMessages.gameEventCreatureQuest,
+    'game_event_gameobject': FoxyMetadataTableMessages.gameEventGameObject,
     'game_event_gameobject_quest':
-        FoxyMetadataMessages.tableDisplayNamesGameEventGameObjectQuest,
-    'game_event_npc_vendor':
-        FoxyMetadataMessages.tableDisplayNamesGameEventVendorItem,
-    'game_event_pool': FoxyMetadataMessages.tableDisplayNamesGameEventPool,
-    'game_event_prerequisite':
-        FoxyMetadataMessages.tableDisplayNamesGameEventPrerequisite,
+        FoxyMetadataTableMessages.gameEventGameObjectQuest,
+    'game_event_npc_vendor': FoxyMetadataTableMessages.gameEventVendorItem,
+    'game_event_pool': FoxyMetadataTableMessages.gameEventPool,
+    'game_event_prerequisite': FoxyMetadataTableMessages.gameEventPrerequisite,
     'game_event_seasonal_questrelation':
-        FoxyMetadataMessages.tableDisplayNamesGameEventSeasonalQuest,
-    'gameobject_questender':
-        FoxyMetadataMessages.tableDisplayNamesGameObjectQuestEnder,
-    'gameobject_questitem':
-        FoxyMetadataMessages.tableDisplayNamesGameObjectQuestItem,
-    'gameobject_queststarter':
-        FoxyMetadataMessages.tableDisplayNamesGameObjectQuestStarter,
-    'gameobject_addon': FoxyMetadataMessages.tableDisplayNamesGameObjectAddon,
+        FoxyMetadataTableMessages.gameEventSeasonalQuest,
+    'gameobject_questender': FoxyMetadataTableMessages.gameObjectQuestEnder,
+    'gameobject_questitem': FoxyMetadataTableMessages.gameObjectQuestItem,
+    'gameobject_queststarter': FoxyMetadataTableMessages.gameObjectQuestStarter,
+    'gameobject_addon': FoxyMetadataTableMessages.gameObjectAddon,
     'gameobject_template_addon':
-        FoxyMetadataMessages.tableDisplayNamesGameObjectTemplateAddon,
-    'item_loot_template':
-        FoxyMetadataMessages.tableDisplayNamesItemLootTemplate,
-    'milling_loot_template':
-        FoxyMetadataMessages.tableDisplayNamesMillingLootTemplate,
-    'playercreateinfo_action':
-        FoxyMetadataMessages.tableDisplayNamesPlayerCreateInfoAction,
+        FoxyMetadataTableMessages.gameObjectTemplateAddon,
+    'item_loot_template': FoxyMetadataTableMessages.itemLootTemplate,
+    'milling_loot_template': FoxyMetadataTableMessages.millingLootTemplate,
+    'playercreateinfo_action': FoxyMetadataTableMessages.playerCreateInfoAction,
     'playercreateinfo_cast_spell':
-        FoxyMetadataMessages.tableDisplayNamesPlayerCreateInfoSpellCast,
-    'playercreateinfo_item':
-        FoxyMetadataMessages.tableDisplayNamesPlayerCreateInfoItem,
-    'playercreateinfo_skills':
-        FoxyMetadataMessages.tableDisplayNamesPlayerCreateInfoSkill,
+        FoxyMetadataTableMessages.playerCreateInfoSpellCast,
+    'playercreateinfo_item': FoxyMetadataTableMessages.playerCreateInfoItem,
+    'playercreateinfo_skills': FoxyMetadataTableMessages.playerCreateInfoSkill,
     'playercreateinfo_spell_custom':
-        FoxyMetadataMessages.tableDisplayNamesPlayerCreateInfoSpell,
-    'pool_creature': FoxyMetadataMessages.tableDisplayNamesPoolCreature,
-    'pool_gameobject': FoxyMetadataMessages.tableDisplayNamesPoolGameObject,
-    'pool_pool': FoxyMetadataMessages.tableDisplayNamesPoolSubpool,
-    'pool_quest': FoxyMetadataMessages.tableDisplayNamesPoolQuest,
+        FoxyMetadataTableMessages.playerCreateInfoSpell,
+    'pool_creature': FoxyMetadataTableMessages.poolCreature,
+    'pool_gameobject': FoxyMetadataTableMessages.poolGameObject,
+    'pool_pool': FoxyMetadataTableMessages.poolSubpool,
+    'pool_quest': FoxyMetadataTableMessages.poolQuest,
     'prospecting_loot_template':
-        FoxyMetadataMessages.tableDisplayNamesProspectingLootTemplate,
-    'quest_details': FoxyMetadataMessages.tableDisplayNamesQuestDetails,
+        FoxyMetadataTableMessages.prospectingLootTemplate,
+    'quest_details': FoxyMetadataTableMessages.questDetails,
     'quest_info': RouterMenu.questInfo.title,
-    'quest_offer_reward':
-        FoxyMetadataMessages.tableDisplayNamesQuestRewardTexts,
-    'quest_request_items':
-        FoxyMetadataMessages.tableDisplayNamesQuestOfferReward,
+    'quest_offer_reward': FoxyMetadataTableMessages.questRewardTexts,
+    'quest_request_items': FoxyMetadataTableMessages.questOfferReward,
     'quest_sort': RouterMenu.questSort.title,
-    'quest_template_addon':
-        FoxyMetadataMessages.tableDisplayNamesQuestTemplateAddon,
+    'quest_template_addon': FoxyMetadataTableMessages.questTemplateAddon,
     'skill_line': RouterMenu.skillLine.title,
     'spell': RouterMenu.spell.title,
-    'spell_area': FoxyMetadataMessages.tableDisplayNamesSpellAreaRequirements,
-    'spell_bonus_data': FoxyMetadataMessages.tableDisplayNamesSpellBonusData,
-    'spell_custom_attr': FoxyMetadataMessages.tableDisplayNamesSpellCustomAttr,
-    'spell_enchant_proc_data':
-        FoxyMetadataMessages.tableDisplayNamesEnchantmentProcData,
-    'spell_group': FoxyMetadataMessages.tableDisplayNamesSpellGroup,
+    'spell_area': FoxyMetadataTableMessages.spellAreaRequirements,
+    'spell_bonus_data': FoxyMetadataTableMessages.spellBonusData,
+    'spell_custom_attr': FoxyMetadataTableMessages.spellCustomAttr,
+    'spell_enchant_proc_data': FoxyMetadataTableMessages.enchantmentProcData,
+    'spell_group': FoxyMetadataTableMessages.spellGroup,
     'spell_item_enchantment': RouterMenu.spellItemEnchantment.title,
-    'spell_linked_spell':
-        FoxyMetadataMessages.tableDisplayNamesSpellLinkedSpell,
-    'spell_loot_template':
-        FoxyMetadataMessages.tableDisplayNamesSpellLootTemplate,
-    'spell_proc': FoxyMetadataMessages.tableDisplayNamesSpellProc,
-    'spell_ranks': FoxyMetadataMessages.tableDisplayNamesSpellRank,
-    'trainer_spell': FoxyMetadataMessages.tableDisplayNamesNpcTrainer,
+    'spell_linked_spell': FoxyMetadataTableMessages.spellLinkedSpell,
+    'spell_loot_template': FoxyMetadataTableMessages.spellLootTemplate,
+    'spell_proc': FoxyMetadataTableMessages.spellProc,
+    'spell_ranks': FoxyMetadataTableMessages.spellRank,
+    'trainer_spell': FoxyMetadataTableMessages.npcTrainer,
   };
 
   /// Message for a table or module identifier, stripping any leading schema

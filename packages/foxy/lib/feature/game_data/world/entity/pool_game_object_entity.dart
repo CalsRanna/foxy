@@ -11,7 +11,7 @@ part 'pool_game_object_entity.g.dart';
 class PoolGameObjectEntity with _PoolGameObjectEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuGameObjectTitle,
+    FoxyMetadataMenuMessages.gameObjectTitle,
     table: 'gameobject',
     column: 'guid',
   )
@@ -20,7 +20,7 @@ class PoolGameObjectEntity with _PoolGameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuPoolTemplateTitle,
+    FoxyMetadataMenuMessages.poolTemplateTitle,
     table: 'pool_template',
     column: 'entry',
   )
@@ -29,8 +29,8 @@ class PoolGameObjectEntity with _PoolGameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.poolCreatureChance,
-    description: FoxyMetadataMessages.poolGameObjectChanceDescription,
+    FoxyMetadataWorldMessages.poolCreatureChance,
+    description: FoxyMetadataWorldMessages.poolGameObjectChanceDescription,
   )
   @FoxyFullField('chance')
   final double chance;

@@ -13,7 +13,7 @@ class AreaTriggerEntity with _AreaTriggerEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureMapId,
+    FoxyMetadataCreatureMessages.creatureMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )

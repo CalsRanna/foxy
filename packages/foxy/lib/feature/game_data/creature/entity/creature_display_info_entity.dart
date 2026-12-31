@@ -15,7 +15,7 @@ class CreatureDisplayInfoEntity with _CreatureDisplayInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureDisplayInfoModelId,
+    FoxyMetadataCreatureMessages.creatureDisplayInfoModelId,
     table: 'foxy.dbc_creature_model_data',
     column: 'ID',
   )

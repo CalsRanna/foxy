@@ -12,7 +12,7 @@ part 'player_create_info_action_entity.g.dart';
 class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.playerCreateInfoActionRace,
+    FoxyMetadataWorldMessages.playerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -20,7 +20,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.playerCreateInfoActionLabelClass,
+    FoxyMetadataWorldMessages.playerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -32,7 +32,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.playerCreateInfoActionAction,
+    FoxyMetadataWorldMessages.playerCreateInfoActionAction,
     dependsOn: ['type'],
     branches: PlayerCreateInfoActionFieldSemantics.action,
   )
@@ -41,7 +41,7 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creaturePickerType,
+    FoxyMetadataCreatureMessages.pickerType,
     values: PlayerCreateInfoConstants.playerActionButtonTypeOptions,
   )
   @FoxyFullField('type')

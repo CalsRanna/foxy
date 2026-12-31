@@ -15,7 +15,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int id;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.questTemplateQuestType,
+    FoxyMetadataQuestMessages.questTemplateQuestType,
     values: QuestEnums.questMethodOptions,
   )
   @FoxyFullField('QuestType')
@@ -23,25 +23,25 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateQuestLevel,
+    FoxyMetadataQuestMessages.questTemplateQuestLevel,
     specialValues: {
-      -1: FoxyMetadataMessages.questTemplateQuestLevelSpecialValues,
+      -1: FoxyMetadataQuestMessages.questTemplateQuestLevelSpecialValues,
     },
-    description: FoxyMetadataMessages.questTemplateQuestLevelDescription,
+    description: FoxyMetadataQuestMessages.questTemplateQuestLevelDescription,
   )
   @FoxyFullField('QuestLevel')
   final int questLevel;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.activityLogPresentationMinLevel,
-    description: FoxyMetadataMessages.questTemplateMinLevelDescription,
+    FoxyMetadataAppMessages.activityLogPresentationMinLevel,
+    description: FoxyMetadataQuestMessages.questTemplateMinLevelDescription,
   )
   @FoxyFullField('MinLevel')
   final int minLevel;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.questTemplateQuestSortId,
+    FoxyMetadataQuestMessages.questTemplateQuestSortId,
     dependsOn: ['questSortId'],
     branches: QuestFieldSemantics.questSortId,
   )
@@ -49,7 +49,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int questSortId;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuQuestInfoTitle,
+    FoxyMetadataMenuMessages.questInfoTitle,
     table: 'foxy.dbc_quest_info',
     column: 'ID',
   )
@@ -57,17 +57,18 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int questInfoId;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateSuggestedGroupNum,
+    FoxyMetadataQuestMessages.questTemplateSuggestedGroupNum,
     specialValues: {
-      0: FoxyMetadataMessages.questTemplateSuggestedGroupNumSpecialValues,
+      0: FoxyMetadataQuestMessages.questTemplateSuggestedGroupNumSpecialValues,
     },
-    description: FoxyMetadataMessages.questTemplateSuggestedGroupNumDescription,
+    description:
+        FoxyMetadataQuestMessages.questTemplateSuggestedGroupNumDescription,
   )
   @FoxyFullField('SuggestedGroupNum')
   final int suggestedGroupNum;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredFactionId1,
+    FoxyMetadataQuestMessages.questTemplateRequiredFactionId1,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -75,7 +76,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredFactionId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredFactionId2,
+    FoxyMetadataQuestMessages.questTemplateRequiredFactionId2,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -83,23 +84,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredFactionId2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRequiredFactionValue1,
-    description:
-        FoxyMetadataMessages.questTemplateAddonRequiredMinRepValueDescription,
+    FoxyMetadataQuestMessages.questTemplateRequiredFactionValue1,
+    description: FoxyMetadataQuestMessages
+        .questTemplateAddonRequiredMinRepValueDescription,
   )
   @FoxyFullField('RequiredFactionValue1')
   final int requiredFactionValue1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRequiredFactionValue2,
-    description:
-        FoxyMetadataMessages.questTemplateAddonRequiredMinRepValueDescription,
+    FoxyMetadataQuestMessages.questTemplateRequiredFactionValue2,
+    description: FoxyMetadataQuestMessages
+        .questTemplateAddonRequiredMinRepValueDescription,
   )
   @FoxyFullField('RequiredFactionValue2')
   final int requiredFactionValue2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateAddonNextQuestId,
+    FoxyMetadataQuestMessages.questTemplateAddonNextQuestId,
     table: 'quest_template',
     column: 'ID',
   )
@@ -107,41 +108,41 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardNextQuest;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.questTemplateRewardXpDifficulty,
+    FoxyMetadataQuestMessages.questTemplateRewardXpDifficulty,
     values: QuestEnums.questRewardDifficultyOptions,
   )
   @FoxyFullField('RewardXPDifficulty')
   final int rewardXpDifficulty;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardMoney,
-    description: FoxyMetadataMessages.questTemplateRewardMoneyDescription,
+    FoxyMetadataQuestMessages.questTemplateRewardMoney,
+    description: FoxyMetadataQuestMessages.questTemplateRewardMoneyDescription,
   )
   @FoxyFullField('RewardMoney')
   final int rewardMoney;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.questTemplateRewardMoneyDifficulty,
+    FoxyMetadataQuestMessages.questTemplateRewardMoneyDifficulty,
     values: QuestEnums.questRewardDifficultyOptions,
   )
   @FoxyFullField('RewardMoneyDifficulty')
   final int rewardMoneyDifficulty;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardDisplaySpell,
+    FoxyMetadataQuestMessages.questTemplateRewardDisplaySpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
     description:
-        FoxyMetadataMessages.questTemplateRewardDisplaySpellDescription,
+        FoxyMetadataQuestMessages.questTemplateRewardDisplaySpellDescription,
   )
   @FoxyFullField('RewardDisplaySpell')
   final int rewardDisplaySpell;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardSpell,
+    FoxyMetadataQuestMessages.questTemplateRewardSpell,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: FoxyMetadataMessages.questTemplateRewardSpellDescription,
+    description: FoxyMetadataQuestMessages.questTemplateRewardSpellDescription,
   )
   @FoxyFullField('RewardSpell')
   final int rewardSpell;
@@ -153,7 +154,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final double rewardKillHonor;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateStartItem,
+    FoxyMetadataQuestMessages.questTemplateStartItem,
     table: 'item_template',
     column: 'entry',
   )
@@ -161,7 +162,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int startItem;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.questTemplateFlags,
+    FoxyMetadataQuestMessages.questTemplateFlags,
     flags: QuestFlags.questFlagOptions,
   )
   @FoxyFullField('Flags')
@@ -171,7 +172,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredPlayerKills;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardItem1,
+    FoxyMetadataQuestMessages.questTemplateRewardItem1,
     table: 'item_template',
     column: 'entry',
   )
@@ -182,7 +183,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardAmount1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardItem2,
+    FoxyMetadataQuestMessages.questTemplateRewardItem2,
     table: 'item_template',
     column: 'entry',
   )
@@ -193,7 +194,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardAmount2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardItem3,
+    FoxyMetadataQuestMessages.questTemplateRewardItem3,
     table: 'item_template',
     column: 'entry',
   )
@@ -204,7 +205,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardAmount3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardItem4,
+    FoxyMetadataQuestMessages.questTemplateRewardItem4,
     table: 'item_template',
     column: 'entry',
   )
@@ -215,7 +216,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardAmount4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateItemDrop1,
+    FoxyMetadataQuestMessages.questTemplateItemDrop1,
     table: 'item_template',
     column: 'entry',
   )
@@ -226,7 +227,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateItemDrop2,
+    FoxyMetadataQuestMessages.questTemplateItemDrop2,
     table: 'item_template',
     column: 'entry',
   )
@@ -237,7 +238,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateItemDrop3,
+    FoxyMetadataQuestMessages.questTemplateItemDrop3,
     table: 'item_template',
     column: 'entry',
   )
@@ -248,7 +249,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateItemDrop4,
+    FoxyMetadataQuestMessages.questTemplateItemDrop4,
     table: 'item_template',
     column: 'entry',
   )
@@ -259,7 +260,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int itemDropQuantity4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardChoiceItemId1,
+    FoxyMetadataQuestMessages.questTemplateRewardChoiceItemId1,
     table: 'item_template',
     column: 'entry',
   )
@@ -270,7 +271,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardChoiceItemId2,
+    FoxyMetadataQuestMessages.questTemplateRewardChoiceItemId2,
     table: 'item_template',
     column: 'entry',
   )
@@ -281,7 +282,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardChoiceItemId3,
+    FoxyMetadataQuestMessages.questTemplateRewardChoiceItemId3,
     table: 'item_template',
     column: 'entry',
   )
@@ -292,7 +293,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardChoiceItemId4,
+    FoxyMetadataQuestMessages.questTemplateRewardChoiceItemId4,
     table: 'item_template',
     column: 'entry',
   )
@@ -303,7 +304,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardChoiceItemId5,
+    FoxyMetadataQuestMessages.questTemplateRewardChoiceItemId5,
     table: 'item_template',
     column: 'entry',
   )
@@ -314,7 +315,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity5;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardChoiceItemId6,
+    FoxyMetadataQuestMessages.questTemplateRewardChoiceItemId6,
     table: 'item_template',
     column: 'entry',
   )
@@ -325,7 +326,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardChoiceItemQuantity6;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplatePoiContinent,
+    FoxyMetadataQuestMessages.questTemplatePoiContinent,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -342,7 +343,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int poiPriority;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardTitle,
+    FoxyMetadataQuestMessages.questTemplateRewardTitle,
     table: 'foxy.dbc_char_titles',
     column: 'ID',
   )
@@ -356,7 +357,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardArenaPoints;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardFactionId1,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionId1,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -364,23 +365,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionValue1,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionValue1,
     description:
-        FoxyMetadataMessages.questTemplateRewardFactionValue1Description,
+        FoxyMetadataQuestMessages.questTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue1')
   final int rewardFactionValue1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionOverride1,
-    description:
-        FoxyMetadataMessages.questTemplateRewardFactionOverride1Description,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionOverride1,
+    description: FoxyMetadataQuestMessages
+        .questTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride1')
   final int rewardFactionOverride1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardFactionId2,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionId2,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -388,23 +389,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionValue2,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionValue2,
     description:
-        FoxyMetadataMessages.questTemplateRewardFactionValue1Description,
+        FoxyMetadataQuestMessages.questTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue2')
   final int rewardFactionValue2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionOverride2,
-    description:
-        FoxyMetadataMessages.questTemplateRewardFactionOverride1Description,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionOverride2,
+    description: FoxyMetadataQuestMessages
+        .questTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride2')
   final int rewardFactionOverride2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardFactionId3,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionId3,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -412,23 +413,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionValue3,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionValue3,
     description:
-        FoxyMetadataMessages.questTemplateRewardFactionValue1Description,
+        FoxyMetadataQuestMessages.questTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue3')
   final int rewardFactionValue3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionOverride3,
-    description:
-        FoxyMetadataMessages.questTemplateRewardFactionOverride1Description,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionOverride3,
+    description: FoxyMetadataQuestMessages
+        .questTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride3')
   final int rewardFactionOverride3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardFactionId4,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionId4,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -436,23 +437,23 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionValue4,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionValue4,
     description:
-        FoxyMetadataMessages.questTemplateRewardFactionValue1Description,
+        FoxyMetadataQuestMessages.questTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue4')
   final int rewardFactionValue4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionOverride4,
-    description:
-        FoxyMetadataMessages.questTemplateRewardFactionOverride1Description,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionOverride4,
+    description: FoxyMetadataQuestMessages
+        .questTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride4')
   final int rewardFactionOverride4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRewardFactionId5,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionId5,
     table: 'foxy.dbc_faction',
     column: 'ID',
   )
@@ -460,35 +461,36 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int rewardFactionId5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionValue5,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionValue5,
     description:
-        FoxyMetadataMessages.questTemplateRewardFactionValue1Description,
+        FoxyMetadataQuestMessages.questTemplateRewardFactionValue1Description,
   )
   @FoxyFullField('RewardFactionValue5')
   final int rewardFactionValue5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateRewardFactionOverride5,
-    description:
-        FoxyMetadataMessages.questTemplateRewardFactionOverride1Description,
+    FoxyMetadataQuestMessages.questTemplateRewardFactionOverride5,
+    description: FoxyMetadataQuestMessages
+        .questTemplateRewardFactionOverride1Description,
   )
   @FoxyFullField('RewardFactionOverride5')
   final int rewardFactionOverride5;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.questTemplateTimeAllowed,
+    FoxyMetadataQuestMessages.questTemplateTimeAllowed,
     specialValues: {
-      0: FoxyMetadataMessages.questTemplateTimeAllowedSpecialValues,
+      0: FoxyMetadataQuestMessages.questTemplateTimeAllowedSpecialValues,
     },
-    description: FoxyMetadataMessages.questTemplateTimeAllowedDescription,
+    description: FoxyMetadataQuestMessages.questTemplateTimeAllowedDescription,
   )
   @FoxyFullField('TimeAllowed')
   final int timeAllowed;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.itemTemplateAllowableRace,
+    FoxyMetadataItemMessages.itemTemplateAllowableRace,
     flags: ItemFlags.allowableRaceOptions,
-    description: FoxyMetadataMessages.questTemplateAllowableRacesDescription,
+    description:
+        FoxyMetadataQuestMessages.questTemplateAllowableRacesDescription,
   )
   @FoxyFullField('AllowableRaces')
   final int allowableRaces;
@@ -498,16 +500,18 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final String logTitle;
 
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.questTemplateLogDescription,
-    description: FoxyMetadataMessages.questTemplateLogDescriptionDescription,
+    FoxyMetadataQuestMessages.questTemplateLogDescription,
+    description:
+        FoxyMetadataQuestMessages.questTemplateLogDescriptionDescription,
   )
   @FoxyFullField('LogDescription')
   final String logDescription;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.questTemplateQuestDescription,
-    description: FoxyMetadataMessages.questTemplateQuestDescriptionDescription,
+    FoxyMetadataQuestMessages.questTemplateQuestDescription,
+    description:
+        FoxyMetadataQuestMessages.questTemplateQuestDescriptionDescription,
   )
   @FoxyFullField('QuestDescription')
   final String questDescription;
@@ -519,7 +523,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final String questCompletionLog;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.questTemplateRequiredNpcOrGo1,
+    FoxyMetadataQuestMessages.questTemplateRequiredNpcOrGo1,
     dependsOn: ['requiredNpcOrGo1'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -527,7 +531,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGo1;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.questTemplateRequiredNpcOrGo2,
+    FoxyMetadataQuestMessages.questTemplateRequiredNpcOrGo2,
     dependsOn: ['requiredNpcOrGo2'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -535,7 +539,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGo2;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.questTemplateRequiredNpcOrGo3,
+    FoxyMetadataQuestMessages.questTemplateRequiredNpcOrGo3,
     dependsOn: ['requiredNpcOrGo3'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -543,7 +547,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGo3;
 
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.questTemplateRequiredNpcOrGo4,
+    FoxyMetadataQuestMessages.questTemplateRequiredNpcOrGo4,
     dependsOn: ['requiredNpcOrGo4'],
     branches: QuestFieldSemantics.requiredNpcOrGo,
   )
@@ -563,7 +567,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredNpcOrGoCount4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredItemId1,
+    FoxyMetadataQuestMessages.questTemplateRequiredItemId1,
     table: 'item_template',
     column: 'entry',
   )
@@ -571,7 +575,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredItemId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredItemId2,
+    FoxyMetadataQuestMessages.questTemplateRequiredItemId2,
     table: 'item_template',
     column: 'entry',
   )
@@ -579,7 +583,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredItemId2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredItemId3,
+    FoxyMetadataQuestMessages.questTemplateRequiredItemId3,
     table: 'item_template',
     column: 'entry',
   )
@@ -587,7 +591,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredItemId3;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredItemId4,
+    FoxyMetadataQuestMessages.questTemplateRequiredItemId4,
     table: 'item_template',
     column: 'entry',
   )
@@ -595,7 +599,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredItemId4;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredItemId5,
+    FoxyMetadataQuestMessages.questTemplateRequiredItemId5,
     table: 'item_template',
     column: 'entry',
   )
@@ -603,7 +607,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final int requiredItemId5;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.questTemplateRequiredItemId6,
+    FoxyMetadataQuestMessages.questTemplateRequiredItemId6,
     table: 'item_template',
     column: 'entry',
   )
@@ -644,8 +648,9 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   final String objectiveText4;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureTemplateVerifiedBuild,
-    description: FoxyMetadataMessages.creatureTemplateVerifiedBuildDescription,
+    FoxyMetadataCreatureMessages.creatureTemplateVerifiedBuild,
+    description:
+        FoxyMetadataCreatureMessages.creatureTemplateVerifiedBuildDescription,
   )
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;

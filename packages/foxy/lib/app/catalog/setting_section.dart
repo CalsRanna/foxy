@@ -1,11 +1,11 @@
 import 'package:foxy_i18n/foxy_i18n.dart';
 
 enum SettingSection {
-  appearance(FoxyMetadataMessages.settingSectionAppearance),
-  environment(FoxyMetadataMessages.settingSectionEnvironment),
-  data(FoxyMetadataMessages.settingSectionData),
-  preferences(FoxyMetadataMessages.settingSectionPreferences),
-  about(FoxyMetadataMessages.settingSectionAbout);
+  appearance(FoxyMetadataAppMessages.settingSectionAppearance),
+  environment(FoxyMetadataAppMessages.settingSectionEnvironment),
+  data(FoxyMetadataAppMessages.settingSectionData),
+  preferences(FoxyMetadataAppMessages.settingSectionPreferences),
+  about(FoxyMetadataAppMessages.settingSectionAbout);
 
   final FoxyMessage label;
 

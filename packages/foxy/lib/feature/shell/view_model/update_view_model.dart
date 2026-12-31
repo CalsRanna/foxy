@@ -187,7 +187,7 @@ class UpdateViewModel {
           : installedUpdater;
       if (!await updaterExe.exists()) {
         errorMessage.value =
-            FoxyMetadataMessages.updateViewModelUpdateProgramFileMissing;
+            FoxyTexts.msg.shell.updateDialog.updateProgramFileMissing;
         LoggerUtil.instance.e(
           'Update helper is missing: ${stagedUpdater.path} and '
           '${installedUpdater.path}',
@@ -208,7 +208,7 @@ class UpdateViewModel {
         _exitProcess(0);
       } catch (error) {
         errorMessage.value =
-            FoxyMetadataMessages.updateViewModelUpdateProgramStartFailed;
+            FoxyTexts.msg.shell.updateDialog.updateProgramStartFailed;
         LoggerUtil.instance.e('Failed to launch update helper: $error');
       }
     } finally {

@@ -15,7 +15,7 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureTextLanguage,
+    FoxyMetadataCreatureMessages.creatureTextLanguage,
     values: GossipMenuOptionConstants.npcTextLanguages,
   )
   @FoxyFullField('LanguageID')
@@ -23,22 +23,23 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.broadcastTextMaleText,
-    description: FoxyMetadataMessages.broadcastTextMaleTextDescription,
+    FoxyMetadataDialogueMessages.broadcastTextMaleText,
+    description: FoxyMetadataDialogueMessages.broadcastTextMaleTextDescription,
   )
   @FoxyFullField('MaleText')
   final String maleText;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.text(
-    FoxyMetadataMessages.broadcastTextFemaleText,
-    description: FoxyMetadataMessages.broadcastTextFemaleTextDescription,
+    FoxyMetadataDialogueMessages.broadcastTextFemaleText,
+    description:
+        FoxyMetadataDialogueMessages.broadcastTextFemaleTextDescription,
   )
   @FoxyFullField('FemaleText')
   final String femaleText;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.broadcastTextEmoteId1,
+    FoxyMetadataDialogueMessages.broadcastTextEmoteId1,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -46,7 +47,7 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
   final int emoteId1;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.broadcastTextEmoteId2,
+    FoxyMetadataDialogueMessages.broadcastTextEmoteId2,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -54,7 +55,7 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
   final int emoteId2;
 
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.broadcastTextEmoteId3,
+    FoxyMetadataDialogueMessages.broadcastTextEmoteId3,
     table: 'foxy.dbc_emotes',
     column: 'ID',
   )
@@ -62,22 +63,25 @@ class BroadcastTextEntity with _BroadcastTextEntityMixin {
   final int emoteId3;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.broadcastTextEmoteDelay1,
-    description: FoxyMetadataMessages.broadcastTextEmoteDelay1Description,
+    FoxyMetadataDialogueMessages.broadcastTextEmoteDelay1,
+    description:
+        FoxyMetadataDialogueMessages.broadcastTextEmoteDelay1Description,
   )
   @FoxyFullField('EmoteDelay1')
   final int emoteDelay1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.broadcastTextEmoteDelay2,
-    description: FoxyMetadataMessages.broadcastTextEmoteDelay2Description,
+    FoxyMetadataDialogueMessages.broadcastTextEmoteDelay2,
+    description:
+        FoxyMetadataDialogueMessages.broadcastTextEmoteDelay2Description,
   )
   @FoxyFullField('EmoteDelay2')
   final int emoteDelay2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.broadcastTextEmoteDelay3,
-    description: FoxyMetadataMessages.broadcastTextEmoteDelay3Description,
+    FoxyMetadataDialogueMessages.broadcastTextEmoteDelay3,
+    description:
+        FoxyMetadataDialogueMessages.broadcastTextEmoteDelay3Description,
   )
   @FoxyFullField('EmoteDelay3')
   final int emoteDelay3;

@@ -14,7 +14,7 @@ class GameObjectEntity with _GameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuGameObjectTemplateTitle,
+    FoxyMetadataMenuMessages.gameObjectTemplateTitle,
     table: 'gameobject_template',
     column: 'entry',
   )
@@ -23,7 +23,7 @@ class GameObjectEntity with _GameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureMapId,
+    FoxyMetadataCreatureMessages.creatureMapId,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -32,7 +32,7 @@ class GameObjectEntity with _GameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuAreaTableTitle,
+    FoxyMetadataMenuMessages.areaTableTitle,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -41,7 +41,7 @@ class GameObjectEntity with _GameObjectEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.creatureAreaId,
+    FoxyMetadataCreatureMessages.creatureAreaId,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )
@@ -49,20 +49,20 @@ class GameObjectEntity with _GameObjectEntityMixin {
   final int areaId;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureSpawnMask,
+    FoxyMetadataCreatureMessages.creatureSpawnMask,
     flags: ConditionValueConfig.conditionSpawnMaskFlags,
-    description: FoxyMetadataMessages.gameObjectSpawnMaskDescription,
+    description: FoxyMetadataWorldMessages.gameObjectSpawnMaskDescription,
   )
   @FoxyFullField('spawnMask')
   final int spawnMask;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creaturePhaseMask,
+    FoxyMetadataCreatureMessages.creaturePhaseMask,
     specialValues: {
-      1: FoxyMetadataMessages.creaturePhaseMaskSpecialValues,
-      65535: FoxyMetadataMessages.creatureVisibleInAllPhases,
+      1: FoxyMetadataCreatureMessages.creaturePhaseMaskSpecialValues,
+      65535: FoxyMetadataCreatureMessages.creatureVisibleInAllPhases,
     },
-    description: FoxyMetadataMessages.gameObjectPhaseMaskDescription,
+    description: FoxyMetadataWorldMessages.gameObjectPhaseMaskDescription,
   )
   @FoxyFullField('phaseMask')
   final int phaseMask;
@@ -80,57 +80,57 @@ class GameObjectEntity with _GameObjectEntityMixin {
   final double positionZ;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureOrientation,
-    description: FoxyMetadataMessages.gameObjectOrientationDescription,
+    FoxyMetadataCreatureMessages.creatureOrientation,
+    description: FoxyMetadataWorldMessages.gameObjectOrientationDescription,
   )
   @FoxyFullField('orientation')
   final double orientation;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.gameObjectRotation0,
-    description: FoxyMetadataMessages.gameObjectRotation0Description,
+    FoxyMetadataWorldMessages.gameObjectRotation0,
+    description: FoxyMetadataWorldMessages.gameObjectRotation0Description,
   )
   @FoxyFullField('rotation0')
   final double rotation0;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.gameObjectRotation1,
-    description: FoxyMetadataMessages.gameObjectRotation1Description,
+    FoxyMetadataWorldMessages.gameObjectRotation1,
+    description: FoxyMetadataWorldMessages.gameObjectRotation1Description,
   )
   @FoxyFullField('rotation1')
   final double rotation1;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.gameObjectRotation2,
-    description: FoxyMetadataMessages.gameObjectRotation2Description,
+    FoxyMetadataWorldMessages.gameObjectRotation2,
+    description: FoxyMetadataWorldMessages.gameObjectRotation2Description,
   )
   @FoxyFullField('rotation2')
   final double rotation2;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.gameObjectRotation3,
-    description: FoxyMetadataMessages.gameObjectRotation3Description,
+    FoxyMetadataWorldMessages.gameObjectRotation3,
+    description: FoxyMetadataWorldMessages.gameObjectRotation3Description,
   )
   @FoxyFullField('rotation3')
   final double rotation3;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureSpawnTimeSecs,
-    description: FoxyMetadataMessages.gameObjectSpawnTimeSecsDescription,
+    FoxyMetadataCreatureMessages.creatureSpawnTimeSecs,
+    description: FoxyMetadataWorldMessages.gameObjectSpawnTimeSecsDescription,
   )
   @FoxyFullField('spawntimesecs')
   final int spawnTimeSecs;
 
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.gameObjectAnimProgress,
-    description: FoxyMetadataMessages.gameObjectAnimProgressDescription,
+    FoxyMetadataWorldMessages.gameObjectAnimProgress,
+    description: FoxyMetadataWorldMessages.gameObjectAnimProgressDescription,
   )
   @FoxyFullField('animprogress')
   final int animProgress;
 
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.gameObjectState,
+    FoxyMetadataWorldMessages.gameObjectState,
     values: GameObjectConstants.stateOptions,
   )
   @FoxyFullField('state')

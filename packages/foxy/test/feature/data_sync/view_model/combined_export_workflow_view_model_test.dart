@@ -118,10 +118,10 @@ void main() {
       );
 
       vm.applyProgress(
-        const DbcSyncCount(
+        DbcSyncCount(
           operation: DbcSyncOperation.export,
           fileName: '',
-          label: FoxyMetadataMessages.dbcImportWorkerScanComplete,
+          label: FoxyTexts.msg.sync.dbcImportWorker.scanComplete,
           completedFiles: 1,
           totalFiles: 3,
           processedRows: 25,
@@ -130,13 +130,13 @@ void main() {
       expect(
         vm.progressTitle(FoxyTexts.chinese),
         FoxyTexts.chinese.resolve(
-          FoxyMetadataMessages.dbcImportWorkerScanComplete,
+          FoxyTexts.msg.sync.dbcImportWorker.scanComplete,
         ),
       );
       expect(
         vm.progressTitle(FoxyTexts.english),
         FoxyTexts.english.resolve(
-          FoxyMetadataMessages.dbcImportWorkerScanComplete,
+          FoxyTexts.msg.sync.dbcImportWorker.scanComplete,
         ),
       );
       expect(vm.progressText(FoxyTexts.english), contains('1 / 3'));

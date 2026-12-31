@@ -130,6 +130,7 @@ extension type AssistantAgentTerms<R>._(_Emit<R> _emit) {
   R get generating => _emit(FoxyMessageId.assistantAgentGenerating);
   R handleMarkdownLinkTap(String label) => _emit(FoxyMessageId.assistantAgentHandleMarkdownLinkTap, [label]);
   R get newChat => _emit(FoxyMessageId.assistantAgentNewChat);
+  R get newSession => _emit(FoxyMessageId.assistantAgentNewSession);
   R get noCallResultsRecorded => _emit(FoxyMessageId.assistantAgentNoCallResultsRecorded);
   R get noPreviousChats => _emit(FoxyMessageId.assistantAgentNoPreviousChats);
   R get noReply => _emit(FoxyMessageId.assistantAgentNoReply);
@@ -330,11 +331,16 @@ extension type FeedbackFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type FeedbackReportTerms<R>._(_Emit<R> _emit) {
   R detailedDescription(String desc) => _emit(FoxyMessageId.feedbackReportDetailedDescription, [desc]);
+  R get disabled => _emit(FoxyMessageId.feedbackReportDisabled);
+  R get disconnected => _emit(FoxyMessageId.feedbackReportDisconnected);
   R get empty => _emit(FoxyMessageId.feedbackReportEmpty);
+  R get enabled => _emit(FoxyMessageId.feedbackReportEnabled);
   R environmentSection({required String appVersion, required String channel, required String databaseLabel, required String dbcStatusLabel, required String localeLabel, required String operatingSystem, required String reportText}) => _emit(FoxyMessageId.feedbackReportEnvironmentSection, [appVersion, channel, databaseLabel, dbcStatusLabel, localeLabel, operatingSystem, reportText]);
   R errorLogMarkdown(String log) => _emit(FoxyMessageId.feedbackReportErrorLogMarkdown, [log]);
   R imported({required String imported, required String total}) => _emit(FoxyMessageId.feedbackReportImported, [imported, total]);
+  R get notChecked => _emit(FoxyMessageId.feedbackReportNotChecked);
   R typeOfFeedback(String label) => _emit(FoxyMessageId.feedbackReportTypeOfFeedback, [label]);
+  R get unknownVersion => _emit(FoxyMessageId.feedbackReportUnknownVersion);
 }
 
 extension type HelpTerms<R>._(_Emit<R> _emit) {
@@ -415,6 +421,7 @@ extension type IntegrityIntegrityCycleCheckTerms<R>._(_Emit<R> _emit) {
 
 extension type IntegrityIntegrityScanRulesTerms<R>._(_Emit<R> _emit) {
   R eventCycle(String node) => _emit(FoxyMessageId.integrityIntegrityScanRulesEventCycle, [node]);
+  R get events => _emit(FoxyMessageId.integrityIntegrityScanRulesEvents);
   R itemNotSyncedDbc(String dbcFile) => _emit(FoxyMessageId.integrityIntegrityScanRulesItemNotSyncedDbc, [dbcFile]);
   R lootGroupChanceExceeded({required String formatted, required String group}) => _emit(FoxyMessageId.integrityIntegrityScanRulesLootGroupChanceExceeded, [formatted, group]);
   R missingCreatureConfigTarget({required FoxyMessage label, required String sourceColumn, required String targetTable, required String value}) => _emit(FoxyMessageId.integrityIntegrityScanRulesMissingCreatureConfigTarget, [label, sourceColumn, targetTable, value]);
@@ -3618,6 +3625,7 @@ extension type ShellBootstrapSimulatorFormTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ShellBootstrapWorkflowTerms<R>._(_Emit<R> _emit) {
+  R get connectingToDatabase => _emit(FoxyMessageId.shellBootstrapWorkflowConnectingToDatabase);
   R connectionSettingsLoadFailed(FoxyMessage reason) => _emit(FoxyMessageId.shellBootstrapWorkflowConnectionSettingsLoadFailed, [reason]);
 }
 
@@ -3791,8 +3799,10 @@ extension type ShellSettingTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type ShellSetupStatusTerms<R>._(_Emit<R> _emit) {
+  R get dbcFilesNotFound => _emit(FoxyMessageId.shellSetupStatusDbcFilesNotFound);
   R directoryNotFound(String trimmed) => _emit(FoxyMessageId.shellSetupStatusDirectoryNotFound, [trimmed]);
   R fieldRequired(FoxyMessage label) => _emit(FoxyMessageId.shellSetupStatusFieldRequired, [label]);
+  R get mpqArchiveNotFound => _emit(FoxyMessageId.shellSetupStatusMpqArchiveNotFound);
 }
 
 extension type ShellSetupWizardDialogTerms<R>._(_Emit<R> _emit) {
@@ -3848,6 +3858,8 @@ extension type ShellUpdateDialogTerms<R>._(_Emit<R> _emit) {
   R get switchToNightlyHint => _emit(FoxyMessageId.shellUpdateDialogSwitchToNightlyHint);
   R get switchToStableHint => _emit(FoxyMessageId.shellUpdateDialogSwitchToStableHint);
   R get upToDate => _emit(FoxyMessageId.shellUpdateDialogUpToDate);
+  R get updateProgramFileMissing => _emit(FoxyMessageId.shellUpdateDialogUpdateProgramFileMissing);
+  R get updateProgramStartFailed => _emit(FoxyMessageId.shellUpdateDialogUpdateProgramStartFailed);
   R get updateReady => _emit(FoxyMessageId.shellUpdateDialogUpdateReady);
   R updateReadyRestartHint(String displayVersion) => _emit(FoxyMessageId.shellUpdateDialogUpdateReadyRestartHint, [displayVersion]);
   R updateSharedDatabaseNotice({required String notice, required String value, required String versionText}) => _emit(FoxyMessageId.shellUpdateDialogUpdateSharedDatabaseNotice, [notice, value, versionText]);
@@ -3873,6 +3885,7 @@ extension type SyncTerms<R>._(_Emit<R> _emit) {
   SyncDbcExportDialogTerms<R> get dbcExportDialog => SyncDbcExportDialogTerms._(_emit);
   SyncDbcExportItemTerms<R> get dbcExportItem => SyncDbcExportItemTerms._(_emit);
   SyncDbcExportSelectionMixinTerms<R> get dbcExportSelectionMixin => SyncDbcExportSelectionMixinTerms._(_emit);
+  SyncDbcExportSharedTerms<R> get dbcExportShared => SyncDbcExportSharedTerms._(_emit);
   SyncDbcExportWorkerTerms<R> get dbcExportWorker => SyncDbcExportWorkerTerms._(_emit);
   SyncDbcExportWorkflowTerms<R> get dbcExportWorkflow => SyncDbcExportWorkflowTerms._(_emit);
   SyncDbcImportDialogTerms<R> get dbcImportDialog => SyncDbcImportDialogTerms._(_emit);
@@ -3918,6 +3931,7 @@ extension type SyncCombinedExportDialogFieldsTerms<R>._(_Emit<R> _emit) {
 extension type SyncCombinedExportWorkflowTerms<R>._(_Emit<R> _emit) {
   R exportError(FoxyMessage reason) => _emit(FoxyMessageId.syncCombinedExportWorkflowExportError, [reason]);
   R prepare(FoxyMessage reason) => _emit(FoxyMessageId.syncCombinedExportWorkflowPrepare, [reason]);
+  R get prepareToExport => _emit(FoxyMessageId.syncCombinedExportWorkflowPrepareToExport);
 }
 
 extension type SyncDbcExportDialogTerms<R>._(_Emit<R> _emit) {
@@ -3939,21 +3953,33 @@ extension type SyncDbcExportDialogTerms<R>._(_Emit<R> _emit) {
 }
 
 extension type SyncDbcExportItemTerms<R>._(_Emit<R> _emit) {
+  R get countingFailed => _emit(FoxyMessageId.syncDbcExportItemCountingFailed);
+  R get emptyTable => _emit(FoxyMessageId.syncDbcExportItemEmptyTable);
   R rule(String count) => _emit(FoxyMessageId.syncDbcExportItemRule, [count]);
 }
 
 extension type SyncDbcExportSelectionMixinTerms<R>._(_Emit<R> _emit) {
   R applyProgress({required String completedFiles, required String rowText, required String totalFiles}) => _emit(FoxyMessageId.syncDbcExportSelectionMixinApplyProgress, [completedFiles, rowText, totalFiles]);
+  R get cancelAll => _emit(FoxyMessageId.syncDbcExportSelectionMixinCancelAll);
+  R get cancelMatch => _emit(FoxyMessageId.syncDbcExportSelectionMixinCancelMatch);
   R okay(String processedRows) => _emit(FoxyMessageId.syncDbcExportSelectionMixinOkay, [processedRows]);
+  R get selectAll => _emit(FoxyMessageId.syncDbcExportSelectionMixinSelectAll);
+  R get selectMatches => _emit(FoxyMessageId.syncDbcExportSelectionMixinSelectMatches);
   R selectedList({required String selectableCount, required String selectedCount}) => _emit(FoxyMessageId.syncDbcExportSelectionMixinSelectedList, [selectableCount, selectedCount]);
   R selectionSummaryWithMatches({required String summary, required String value, required String visibleSelected}) => _emit(FoxyMessageId.syncDbcExportSelectionMixinSelectionSummaryWithMatches, [summary, value, visibleSelected]);
 }
 
+extension type SyncDbcExportSharedTerms<R>._(_Emit<R> _emit) {
+  R get copyingToDbcDirectory => _emit(FoxyMessageId.syncDbcExportSharedCopyingToDbcDirectory);
+}
+
 extension type SyncDbcExportWorkerTerms<R>._(_Emit<R> _emit) {
   R error(String error) => _emit(FoxyMessageId.syncDbcExportWorkerError, [error]);
+  R get preparingForExport => _emit(FoxyMessageId.syncDbcExportWorkerPreparingForExport);
 }
 
 extension type SyncDbcExportWorkflowTerms<R>._(_Emit<R> _emit) {
+  R get export => _emit(FoxyMessageId.syncDbcExportWorkflowExport);
   R exportError(FoxyMessage reason) => _emit(FoxyMessageId.syncDbcExportWorkflowExportError, [reason]);
   R prepare(FoxyMessage reason) => _emit(FoxyMessageId.syncDbcExportWorkflowPrepare, [reason]);
 }
@@ -3975,6 +4001,8 @@ extension type SyncDbcImportWorkerTerms<R>._(_Emit<R> _emit) {
   R processingDbc(String name) => _emit(FoxyMessageId.syncDbcImportWorkerProcessingDbc, [name]);
   R runDbcImportWorker(String name) => _emit(FoxyMessageId.syncDbcImportWorkerRunDbcImportWorker, [name]);
   R runDbcImportWorkerMessage(String directory) => _emit(FoxyMessageId.syncDbcImportWorkerRunDbcImportWorkerMessage, [directory]);
+  R get scanComplete => _emit(FoxyMessageId.syncDbcImportWorkerScanComplete);
+  R get scanningDbcDirectory => _emit(FoxyMessageId.syncDbcImportWorkerScanningDbcDirectory);
   R verifyingDbc(String name) => _emit(FoxyMessageId.syncDbcImportWorkerVerifyingDbc, [name]);
 }
 
@@ -3982,9 +4010,13 @@ extension type SyncDbcImportWorkflowTerms<R>._(_Emit<R> _emit) {
   R applyProgress({required String completedFiles, required String rowText, required String totalFiles}) => _emit(FoxyMessageId.syncDbcImportWorkflowApplyProgress, [completedFiles, rowText, totalFiles]);
   R checkTables(FoxyMessage reason) => _emit(FoxyMessageId.syncDbcImportWorkflowCheckTables, [reason]);
   R dbcSettingsLoadFailed(FoxyMessage reason) => _emit(FoxyMessageId.syncDbcImportWorkflowDbcSettingsLoadFailed, [reason]);
+  R get dbcTableCheckFailed => _emit(FoxyMessageId.syncDbcImportWorkflowDbcTableCheckFailed);
+  R get dbcTableStructureIsIncompatible => _emit(FoxyMessageId.syncDbcImportWorkflowDbcTableStructureIsIncompatible);
+  R get import => _emit(FoxyMessageId.syncDbcImportWorkflowImport);
   R importError(FoxyMessage reason) => _emit(FoxyMessageId.syncDbcImportWorkflowImportError, [reason]);
   R line({required String processedRows, required String totalRows}) => _emit(FoxyMessageId.syncDbcImportWorkflowLine, [processedRows, totalRows]);
   R okay(String processedRows) => _emit(FoxyMessageId.syncDbcImportWorkflowOkay, [processedRows]);
+  R get readyForImport => _emit(FoxyMessageId.syncDbcImportWorkflowReadyForImport);
   R waitTable(String value) => _emit(FoxyMessageId.syncDbcImportWorkflowWaitTable, [value]);
 }
 
@@ -3996,14 +4028,18 @@ extension type SyncDbcSyncSummaryTerms<R>._(_Emit<R> _emit) {
   R join({required FoxyMessage first, required FoxyMessage second}) => _emit(FoxyMessageId.syncDbcSyncSummaryJoin, [first, second]);
   R label({required FoxyMessage top, required FoxyMessage value}) => _emit(FoxyMessageId.syncDbcSyncSummaryLabel, [top, value]);
   R mpqExportFailureSummary(String completed) => _emit(FoxyMessageId.syncDbcSyncSummaryMpqExportFailureSummary, [completed]);
+  R get noMpqPatchesGenerated => _emit(FoxyMessageId.syncDbcSyncSummaryNoMpqPatchesGenerated);
   R sourceError({required FoxyMessage failure, required String source}) => _emit(FoxyMessageId.syncDbcSyncSummarySourceError, [failure, source]);
 }
 
 extension type SyncDbcSyncUtilTerms<R>._(_Emit<R> _emit) {
+  R get dbcTaskRunning => _emit(FoxyMessageId.syncDbcSyncUtilDbcTaskRunning);
   R missingFields(String value) => _emit(FoxyMessageId.syncDbcSyncUtilMissingFields, [value]);
   R startExportMessage(String n) => _emit(FoxyMessageId.syncDbcSyncUtilStartExportMessage, [n]);
   R startImportMessage(String text) => _emit(FoxyMessageId.syncDbcSyncUtilStartImportMessage, [text]);
+  R get unknownWriterError => _emit(FoxyMessageId.syncDbcSyncUtilUnknownWriterError);
   R workerExitedUnexpectedly(String text) => _emit(FoxyMessageId.syncDbcSyncUtilWorkerExitedUnexpectedly, [text]);
+  R get workerExitedWithoutReturningTheResult => _emit(FoxyMessageId.syncDbcSyncUtilWorkerExitedWithoutReturningTheResult);
 }
 
 extension type SyncDbcTableSelectListTerms<R>._(_Emit<R> _emit) {
@@ -4027,6 +4063,7 @@ extension type SyncIconExtractWorkflowTerms<R>._(_Emit<R> _emit) {
   R applyProgress({required String completed, required String total}) => _emit(FoxyMessageId.syncIconExtractWorkflowApplyProgress, [completed, total]);
   R clientSettingsLoadFailed(FoxyMessage reason) => _emit(FoxyMessageId.syncIconExtractWorkflowClientSettingsLoadFailed, [reason]);
   R errorExtracting(FoxyMessage reason) => _emit(FoxyMessageId.syncIconExtractWorkflowErrorExtracting, [reason]);
+  R get readyForExtraction => _emit(FoxyMessageId.syncIconExtractWorkflowReadyForExtraction);
 }
 
 extension type SyncMpqExportDialogTerms<R>._(_Emit<R> _emit) {
@@ -4056,6 +4093,7 @@ extension type SyncMpqExportDialogFieldsTerms<R>._(_Emit<R> _emit) {
 
 extension type SyncMpqExportWorkerTerms<R>._(_Emit<R> _emit) {
   R error(String error) => _emit(FoxyMessageId.syncMpqExportWorkerError, [error]);
+  R get preparingToExportMpq => _emit(FoxyMessageId.syncMpqExportWorkerPreparingToExportMpq);
 }
 
 extension type SyncMpqExportWorkflowTerms<R>._(_Emit<R> _emit) {

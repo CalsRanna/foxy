@@ -12,6 +12,8 @@ abstract final class CatalogSymbols {
     'uiDefaults': 'UiDefault',
   };
 
+  static const _metadataGroupSingular = {'tables': 'Table'};
+
   /// Returns the generated accessor type name for a catalog [groupPath]
   /// (`''` maps to `FoxyMessageAccessors`, nested paths to `<Pascal>Terms`).
   static String accessorTypeOf(String groupPath) => groupPath.isEmpty
@@ -31,6 +33,17 @@ abstract final class CatalogSymbols {
       return (
         className: 'FoxyGame${upper(parts[1])}Messages',
         namespace: 'game.${parts[1]}',
+        member: symbolOf(parts.skip(2).join('.')),
+      );
+    }
+    if (parts.first == 'metadata') {
+      if (parts.length < 3) {
+        throw FormatException('Expected metadata.<group>.<key>: $path');
+      }
+      final group = _metadataGroupSingular[parts[1]] ?? upper(parts[1]);
+      return (
+        className: 'FoxyMetadata${group}Messages',
+        namespace: 'metadata.${parts[1]}',
         member: symbolOf(parts.skip(2).join('.')),
       );
     }

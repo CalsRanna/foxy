@@ -22,6 +22,7 @@ combinedExportDialog:
 combinedExportWorkflow:
   exportError: "Export failed. {reason}"
   prepare: "Could not read DBC table statistics. {reason}"
+  prepareToExport: "Prepare to export"
 dbcExportDialog:
   copiedFiles: "Copied {copied} DBC files."
   dbcExportCancelled: "DBC export cancelled"
@@ -40,16 +41,24 @@ dbcExportDialog:
   table: "Table"
 dbcExportItem:
   rule: "{count} rows"
+  countingFailed: "Counting failed"
+  emptyTable: "Empty Table"
 dbcExportSelectionMixin:
   applyProgress: "{completedFiles} / {totalFiles} files{rowText}"
   okay: ", {processedRows} rows"
   selectedList: "{selectedCount} / {selectableCount} tables selected"
   selectionSummaryWithMatches: "{summary} · {value} matches ({visibleSelected} selected)"
+  cancelAll: "Deselect all"
+  cancelMatch: "Deselect matches"
+  selectAll: "Select all"
+  selectMatches: "Select matches"
 dbcExportWorker:
   error: "Worker error: {error}"
+  preparingForExport: "Preparing for export"
 dbcExportWorkflow:
   exportError: "Export failed. {reason}"
   prepare: "Could not read DBC table statistics. {reason}"
+  export: "Export"
 dbcImportDialog:
   importFailed: "DBC import failed."
   dbcImportCancelled: "DBC import cancelled"
@@ -66,6 +75,8 @@ dbcImportWorker:
   runDbcImportWorker: "Preparing the import table for {name}.dbc"
   runDbcImportWorkerMessage: "No matching DBC files in {directory}."
   verifyingDbc: "Checking {name}.dbc"
+  scanComplete: "Scan complete"
+  scanningDbcDirectory: "Scanning DBC directory"
 dbcImportWorkflow:
   applyProgress: "{completedFiles} / {totalFiles} files, {rowText}"
   checkTables: "Could not check DBC import status. {reason}"
@@ -74,6 +85,10 @@ dbcImportWorkflow:
   line: "{processedRows} / {totalRows} rows"
   okay: "{processedRows} rows"
   waitTable: "\n{value} tables in total"
+  dbcTableCheckFailed: "DBC table check failed"
+  dbcTableStructureIsIncompatible: "DBC table structure is incompatible"
+  import: "Import"
+  readyForImport: "Ready for import"
 dbcSyncSummary:
   sourceError: "{source}: {failure}"
   join: "{first}\n{second}"
@@ -83,11 +98,15 @@ dbcSyncSummary:
   mpqExportFailureSummary: "Copied {completed} DBC files."
   emptyTablesSkipped: "Skipped {skipped} empty tables."
   errorCount: "\n{value} errors in total"
+  noMpqPatchesGenerated: "No MPQ patch was created. Any existing patch was left unchanged."
 dbcSyncUtil:
   missingFields: "Missing columns: {value}"
   startExportMessage: "The following DBC tables lack row order data. Reimport them to preserve the correct order.\n{n}"
   workerExitedUnexpectedly: "Worker stopped unexpectedly. {text}"
   startImportMessage: "Worker stopped unexpectedly. {text}"
+  dbcTaskRunning: "A DBC task is running"
+  unknownWriterError: "Unknown worker error"
+  workerExitedWithoutReturningTheResult: "Worker exited without returning the result"
 dbcTableSelectList:
   file: "File"
   records: "Records"
@@ -105,6 +124,7 @@ iconExtractWorkflow:
   applyProgress: "{completed} / {total} icons"
   errorExtracting: "Extraction failed. {reason}"
   clientSettingsLoadFailed: "Could not load client settings. {reason}"
+  readyForExtraction: "Ready for extraction"
 mpqExportDialog:
   configureClient: "Set the client directory in Settings → Game environment."
   export: "Export"
@@ -127,6 +147,7 @@ mpqExportDialog:
     mpqFilename: "MPQ filename"
 mpqExportWorker:
   error: "Worker error: {error}"
+  preparingToExportMpq: "Preparing to export MPQ"
 mpqExportWorkflow:
   exportError: "Export failed. {reason}"
   prepare: "Could not read DBC table statistics. {reason}"
@@ -140,3 +161,5 @@ skipped:
   existing:
     one: ", skipped {count} existing icon"
     other: ", skipped {count} existing icons"
+dbcExportShared:
+  copyingToDbcDirectory: "Copying to DBC Directory"

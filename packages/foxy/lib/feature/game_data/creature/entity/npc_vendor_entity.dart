@@ -22,43 +22,45 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.npcVendorSlot,
-    specialValues: {0: FoxyMetadataMessages.npcVendorSlotSpecialValues},
-    description: FoxyMetadataMessages.npcVendorSlotDescription,
+    FoxyMetadataCreatureMessages.npcVendorSlot,
+    specialValues: {0: FoxyMetadataCreatureMessages.npcVendorSlotSpecialValues},
+    description: FoxyMetadataCreatureMessages.npcVendorSlotDescription,
   )
   @FoxyFullField('slot')
   final int slot;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.npcVendorItem,
+    FoxyMetadataCreatureMessages.npcVendorItem,
     dependsOn: ['item'],
     branches: NpcVendorFieldSemantics.item,
-    description: FoxyMetadataMessages.npcVendorItemDescription,
+    description: FoxyMetadataCreatureMessages.npcVendorItemDescription,
   )
   @FoxyFullField('item', key: true)
   final int item;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.npcVendorMaxcount,
-    specialValues: {0: FoxyMetadataMessages.npcVendorMaxcountSpecialValues},
-    description: FoxyMetadataMessages.npcVendorMaxcountDescription,
+    FoxyMetadataCreatureMessages.npcVendorMaxcount,
+    specialValues: {
+      0: FoxyMetadataCreatureMessages.npcVendorMaxcountSpecialValues,
+    },
+    description: FoxyMetadataCreatureMessages.npcVendorMaxcountDescription,
   )
   @FoxyFullField('maxcount')
   final int maxcount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.npcVendorIncrtime,
-    description: FoxyMetadataMessages.npcVendorIncrtimeDescription,
+    FoxyMetadataCreatureMessages.npcVendorIncrtime,
+    description: FoxyMetadataCreatureMessages.npcVendorIncrtimeDescription,
   )
   @FoxyFullField('incrtime')
   final int incrtime;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.npcVendorExtendedCost,
+    FoxyMetadataCreatureMessages.npcVendorExtendedCost,
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

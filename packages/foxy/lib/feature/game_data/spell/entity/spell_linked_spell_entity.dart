@@ -13,31 +13,33 @@ part 'spell_linked_spell_entity.g.dart';
 class SpellLinkedSpellEntity with _SpellLinkedSpellEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.spellLinkedSpellSpellTrigger,
+    FoxyMetadataSpellMessages.spellLinkedSpellSpellTrigger,
     negativeMeaning:
-        FoxyMetadataMessages.spellLinkedSpellSpellTriggerNegativeMeaning,
+        FoxyMetadataSpellMessages.spellLinkedSpellSpellTriggerNegativeMeaning,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: FoxyMetadataMessages.spellLinkedSpellSpellTriggerDescription,
+    description:
+        FoxyMetadataSpellMessages.spellLinkedSpellSpellTriggerDescription,
   )
   @FoxyFullField('spell_trigger', key: true)
   final int spellTrigger;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.spellLinkedSpellSpellEffect,
+    FoxyMetadataSpellMessages.spellLinkedSpellSpellEffect,
     negativeMeaning:
-        FoxyMetadataMessages.spellLinkedSpellSpellEffectNegativeMeaning,
+        FoxyMetadataSpellMessages.spellLinkedSpellSpellEffectNegativeMeaning,
     table: 'foxy.dbc_spell',
     column: 'ID',
-    description: FoxyMetadataMessages.spellLinkedSpellSpellEffectDescription,
+    description:
+        FoxyMetadataSpellMessages.spellLinkedSpellSpellEffectDescription,
   )
   @FoxyFullField('spell_effect', key: true)
   final int spellEffect;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.spellLinkedSpellType,
+    FoxyMetadataSpellMessages.spellLinkedSpellType,
     values: SpellEnums.spellLinkedTypeOptions,
   )
   @FoxyFullField('type', key: true)

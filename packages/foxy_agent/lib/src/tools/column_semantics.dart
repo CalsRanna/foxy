@@ -155,7 +155,7 @@ enum ColumnSemanticKind {
 /// full [toJson] on demand so large value tables never bloat every schema
 /// response.
 final class ColumnSemantics {
-  /// Typed localized label, such as `FoxyMetadataMessages.creatureMapId`.
+  /// Typed localized label, such as `FoxyMetadataCreatureMessages.creatureMapId`.
   final FoxyMessage label;
 
   /// Optional concise explanation of units, formulas, special values, or rules.

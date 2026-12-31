@@ -6,16 +6,18 @@ import 'package:foxy_i18n/message.dart';
 /// discovery tool, keeping `router/` independent of `widget/`.
 enum DirectoryConfigTarget {
   clientDir(
-    title: FoxyMetadataMessages.setupStatusViewModelClientDirectory,
-    description: FoxyMetadataMessages.directoryConfigTargetClientDirDescription,
+    title: FoxyMetadataCoreMessages.directoryConfigTargetClientDirTitle,
+    description:
+        FoxyMetadataCoreMessages.directoryConfigTargetClientDirDescription,
   ),
   serverDir(
-    title: FoxyMetadataMessages.setupStatusViewModelServerDirectory,
-    description: FoxyMetadataMessages.directoryConfigTargetServerDirDescription,
+    title: FoxyMetadataCoreMessages.directoryConfigTargetServerDirTitle,
+    description:
+        FoxyMetadataCoreMessages.directoryConfigTargetServerDirDescription,
   );
 
   static const groupLabel =
-      FoxyMetadataMessages.directoryConfigTargetGroupLabel;
+      FoxyMetadataCoreMessages.directoryConfigTargetGroupLabel;
 
   final FoxyMessage title;
   final FoxyMessage description;

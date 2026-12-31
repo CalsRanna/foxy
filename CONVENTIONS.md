@@ -16,7 +16,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 新增产品文案写入 `packages/foxy_i18n/locales/zh-CN/` 和 `en-US/` 的 YAML。中文定义参数类型，英文只写占位符名称。路径、引用和校验规则见[国际化说明](doc/i18n.md)。
 - 在 `packages/foxy_i18n` 运行 `dart run tool/generate_i18n.dart`，提交同步生成的词条 ID、消息常量、访问器和预编译目录。禁止手改生成文件。根目录的 `./check.sh` 校验产物是否同步，并通过 `dart run tool/check_unused_i18n.dart` 拦截未在 `lib/` 引用的死词条。
 - 页面在构建时从 `context.t` 读词。跨层或排队的提示使用 `FoxyTexts.msg` 创建 `FoxyMessage`，仅构造消息的底层代码从 `message.dart` 使用同一实例 `FoxyMessageAccessors.msg`（无参数消息可直接引用分组生成的 `Foxy*Messages` 编译期常量），展示时由 `context.t.resolve` 解析。保留用户输入、游戏数据和历史记录原值。
-- 产品文案统一由 YAML 管理。编译期注解、枚举、菜单、设置项、表显示名和静态游戏定义引用分组生成的 `Foxy*Messages` 常量（如 `FoxyMetadataMessages`、`FoxyFilterMessages`、`FoxyTabMessages`、`FoxyGameItemMessages`，类型为 `FoxyMessage`）；`foxy_ui` 独立使用时使用 `FoxyUiStrings.fallback` 中文兜底，由 `FoxyTextScope` 注入 `FoxyUiLabels` 提供当前译文。静态标签在显示时用 `context.t.resolve` 解析，禁止按译文判断业务逻辑。
+- 产品文案统一由 YAML 管理。编译期注解、枚举、菜单、设置项、表显示名和静态游戏定义引用分组生成的 `Foxy*Messages` 常量（如 `FoxyMetadataMenuMessages`、`FoxyMetadataTableMessages`、`FoxyMetadataCreatureMessages`、`FoxyFilterMessages`、`FoxyTabMessages`、`FoxyGameItemMessages`，类型为 `FoxyMessage`）；`foxy_ui` 独立使用时使用 `FoxyUiStrings.fallback` 中文兜底，由 `FoxyTextScope` 注入 `FoxyUiLabels` 提供当前译文。静态标签在显示时用 `context.t.resolve` 解析，禁止按译文判断业务逻辑。
 - 生成代码引用 `FoxyTexts` / `FoxyMessage` 时，由其 `part` 宿主文件导入 `package:foxy_i18n/foxy_i18n.dart`。生成器只产出 `.g.dart` 片段，不写入 import，宿主文件须自行保证导入。
 - 依赖 UI 组件的 `FoxyTextScope` 放在 `shared/ui`，界面语言偏好枚举 `FoxyLanguageMode` 放在 `shared/state`。
 - `page`、`shared/ui`（`foxy_text_scope.dart` 兜底除外）、`view_model`、`entity`、`picker`、`foxy_ui`（`foxy_ui_labels.dart` 兜底除外）与 `foxy_game` 中禁止直接引用 `FoxyTexts.chinese` 或硬编码中文字符串字面量（含中文/全角标点）—— 由 lint `no_hardcoded_chinese_texts` 强制。面向 LLM 工具/提示词和历史库表快照的规范中文留在非 UI 角色中显式传入。

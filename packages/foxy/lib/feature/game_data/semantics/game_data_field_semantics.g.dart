@@ -10,48 +10,58 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
       ),
       'ItemID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestItemItemId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureQuestItemItemId,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'MailTemplateID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataMailLootTemplateEntry),
+        label: FoxyMessage.of(FoxyMessageId.metadataLootMailLootTemplateEntry),
         reference: ColumnReference(
           table: 'foxy.dbc_mail_template',
           column: 'ID',
         ),
       ),
       'Sender': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementRewardSender),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementRewardSender,
+        ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'TitleA': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementRewardTitleA),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementRewardTitleA,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
       ),
       'TitleH': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementRewardTitleH),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementRewardTitleH,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
       ),
     },
     'areatrigger': {
       'map': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMapId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureMapId),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
     },
     'areatrigger_involvedrelation': {
       'id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTriggerQuestId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTriggerQuestId),
         reference: ColumnReference(table: 'areatrigger', column: 'entry'),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTriggerQuestQuest),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTriggerQuestQuest),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'areatrigger_tavern': {
       'faction': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTriggerTavernFaction),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTriggerTavernFaction,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameAreaTableOptionsAreaTeamOptionsValue0,
@@ -62,67 +72,84 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTriggerQuestId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTriggerQuestId),
         reference: ColumnReference(table: 'areatrigger', column: 'entry'),
       ),
     },
     'areatrigger_teleport': {
       'ID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTriggerQuestId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTriggerQuestId),
         reference: ColumnReference(table: 'areatrigger', column: 'entry'),
       ),
       'target_map': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAreaTriggerTeleportTargetMap,
+          FoxyMessageId.metadataWorldAreaTriggerTeleportTargetMap,
         ),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'target_orientation': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetO),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptTargetO),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataAreaTriggerTeleportTargetOrientationDescription,
+          FoxyMessageId
+              .metadataWorldAreaTriggerTeleportTargetOrientationDescription,
         ),
       ),
     },
     'broadcast_text': {
       'EmoteDelay1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextEmoteDelay1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteDelay1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataBroadcastTextEmoteDelay1Description,
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteDelay1Description,
         ),
       ),
       'EmoteDelay2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextEmoteDelay2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteDelay2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataBroadcastTextEmoteDelay2Description,
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteDelay2Description,
         ),
       ),
       'EmoteDelay3': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextEmoteDelay3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteDelay3,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataBroadcastTextEmoteDelay3Description,
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteDelay3Description,
         ),
       ),
       'EmoteID1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextEmoteId1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteId1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'EmoteID2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextEmoteId2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteId2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'EmoteID3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextEmoteId3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextEmoteId3,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'FemaleText': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextFemaleText),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextFemaleText,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataBroadcastTextFemaleTextDescription,
+          FoxyMessageId.metadataDialogueBroadcastTextFemaleTextDescription,
         ),
       ),
       'LanguageID': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextLanguage),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextLanguage,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -181,15 +208,19 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'MaleText': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataBroadcastTextMaleText),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueBroadcastTextMaleText,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataBroadcastTextMaleTextDescription,
+          FoxyMessageId.metadataDialogueBroadcastTextMaleTextDescription,
         ),
       ),
     },
     'conditions': {
       'ConditionTarget': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionConditionTarget),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleConditionConditionTarget,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameConditionSourceTypesConditionTargetOptionsValue0,
@@ -204,7 +235,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ConditionTypeOrReference': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataConditionConditionTypeOrReference,
+          FoxyMessageId.metadataRuleConditionConditionTypeOrReference,
         ),
         values: {
           1: FoxyMessage.of(
@@ -369,32 +400,39 @@ abstract final class GameDataFieldSemantics {
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataConditionConditionTypeOrReferenceDescription,
+          FoxyMessageId
+              .metadataRuleConditionConditionTypeOrReferenceDescription,
         ),
       ),
       'ConditionValue1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionConditionValue1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleConditionConditionValue1,
+        ),
         dependsOn: ['ConditionTypeOrReference'],
         branches: ConditionFieldSemantics.value1,
       ),
       'ConditionValue2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionConditionValue2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleConditionConditionValue2,
+        ),
         dependsOn: ['ConditionTypeOrReference', 'ConditionValue1'],
         branches: ConditionFieldSemantics.value2,
       ),
       'ConditionValue3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionConditionValue3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleConditionConditionValue3,
+        ),
         dependsOn: ['ConditionTypeOrReference'],
         branches: ConditionFieldSemantics.value3,
       ),
       'ElseGroup': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionElseGroup),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleConditionElseGroup),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataConditionElseGroupDescription,
+          FoxyMessageId.metadataRuleConditionElseGroupDescription,
         ),
       ),
       'ErrorTextId': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionErrorTextId),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleConditionErrorTextId),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId
@@ -751,7 +789,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ErrorType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionErrorType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleConditionErrorType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -1505,34 +1543,38 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'NegativeCondition': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionNegativeCondition),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleConditionNegativeCondition,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataConditionNegativeConditionDescription,
+          FoxyMessageId.metadataRuleConditionNegativeConditionDescription,
         ),
       ),
       'ScriptName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateScriptName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateScriptName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataConditionScriptNameDescription,
+          FoxyMessageId.metadataRuleConditionScriptNameDescription,
         ),
       ),
       'SourceEntry': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionSourceEntry),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleConditionSourceEntry),
         dependsOn: ['SourceTypeOrReferenceId', 'SourceId', 'SourceEntry'],
         branches: ConditionFieldSemantics.sourceEntry,
       ),
       'SourceGroup': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionSourceGroup),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleConditionSourceGroup),
         dependsOn: ['SourceTypeOrReferenceId'],
         branches: ConditionFieldSemantics.sourceGroup,
       ),
       'SourceTypeOrReferenceId': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataConditionSourceTypeOrReferenceId,
+          FoxyMessageId.metadataRuleConditionSourceTypeOrReferenceId,
         ),
         values: {
           1: FoxyMessage.of(
@@ -1645,20 +1687,24 @@ abstract final class GameDataFieldSemantics {
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataConditionSourceTypeOrReferenceIdDescription,
+          FoxyMessageId.metadataRuleConditionSourceTypeOrReferenceIdDescription,
         ),
       ),
     },
     'creature': {
       'CreateObject': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreateObject),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureCreateObject,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
       ),
       'MovementType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMovementType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureMovementType,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameCreatureEnumsMovementTypeOptionsValue0,
@@ -1672,31 +1718,35 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'areaId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAreaId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAreaId),
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'curhealth': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCurHealth),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureCurHealth),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureCurHealthSpecialValues,
+            FoxyMessageId.metadataCreatureCreatureCurHealthSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureCurHealthDescription,
+          FoxyMessageId.metadataCreatureCreatureCurHealthDescription,
         ),
       ),
       'curmana': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCurMana),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureCurMana),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataCreatureCurManaSpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataCreatureCreatureCurManaSpecialValues,
+          ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureCurManaDescription,
+          FoxyMessageId.metadataCreatureCreatureCurManaDescription,
         ),
       ),
       'dynamicflags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureDynamicFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureDynamicFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -1749,15 +1799,17 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'equipment_id': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureEquipmentId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureEquipmentId,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureEquipmentIdSpecialValues,
+            FoxyMessageId.metadataCreatureCreatureEquipmentIdSpecialValues,
           ),
-          0: FoxyMessage.of(FoxyMessageId.metadataCreatureUnarmed),
+          0: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureUnarmed),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipmentIdDescription,
+          FoxyMessageId.metadataCreatureCreatureEquipmentIdDescription,
         ),
       ),
       'id': ColumnSemantics.reference(
@@ -1765,11 +1817,11 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'map': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMapId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureMapId),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'npcflag': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureNpcFlag),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureNpcFlag),
         flags: [
           ColumnFlag(
             value: 1,
@@ -1926,27 +1978,29 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'orientation': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureOrientation),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOrientation,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOrientationDescription,
+          FoxyMessageId.metadataCreatureCreatureOrientationDescription,
         ),
       ),
       'phaseMask': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreaturePhaseMask),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreaturePhaseMask),
         specialValues: {
           1: FoxyMessage.of(
-            FoxyMessageId.metadataCreaturePhaseMaskSpecialValues,
+            FoxyMessageId.metadataCreatureCreaturePhaseMaskSpecialValues,
           ),
           65535: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureVisibleInAllPhases,
+            FoxyMessageId.metadataCreatureCreatureVisibleInAllPhases,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreaturePhaseMaskDescription,
+          FoxyMessageId.metadataCreatureCreaturePhaseMaskDescription,
         ),
       ),
       'spawnMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpawnMask),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureSpawnMask),
         flags: [
           ColumnFlag(
             value: 1,
@@ -1974,17 +2028,19 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureSpawnMaskDescription,
+          FoxyMessageId.metadataCreatureCreatureSpawnMaskDescription,
         ),
       ),
       'spawntimesecs': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpawnTimeSecs),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureSpawnTimeSecs,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureSpawnTimeSecsDescription,
+          FoxyMessageId.metadataCreatureCreatureSpawnTimeSecsDescription,
         ),
       ),
       'unit_flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureUnitFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureUnitFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -2166,9 +2222,11 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'wander_distance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureWanderDistance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureWanderDistance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureWanderDistanceDescription,
+          FoxyMessageId.metadataCreatureCreatureWanderDistanceDescription,
         ),
       ),
       'zoneId': ColumnSemantics.reference(
@@ -2178,7 +2236,7 @@ abstract final class GameDataFieldSemantics {
     },
     'creature_addon': {
       'emote': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonEmote),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAddonEmote),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'guid': ColumnSemantics.reference(
@@ -2186,19 +2244,21 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'creature', column: 'guid'),
       ),
       'mount': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonMount),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAddonMount),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_display_info',
           column: 'ID',
         ),
       ),
       'path_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonPathId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureAddonPathId,
+        ),
         reference: ColumnReference(table: 'waypoint_data', column: 'id'),
       ),
       'visibilityDistanceType': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureAddonVisibilityDistanceType,
+          FoxyMessageId.metadataCreatureCreatureAddonVisibilityDistanceType,
         ),
         values: {
           0: FoxyMessage.of(
@@ -2225,7 +2285,7 @@ abstract final class GameDataFieldSemantics {
     'creature_default_trainer': {
       'CreatureId': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
@@ -2237,44 +2297,50 @@ abstract final class GameDataFieldSemantics {
     'creature_equip_template': {
       'CreatureID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'ItemID1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID1,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID1,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID2,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID2,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID3,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID3,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'creature_formations': {
       'angle': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureFormationAngle),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureFormationAngle,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureFormationAngleDescription,
+          FoxyMessageId.metadataCreatureCreatureFormationAngleDescription,
         ),
       ),
       'dist': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureFormationDist),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureFormationDist,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureFormationDistDescription,
+          FoxyMessageId.metadataCreatureCreatureFormationDistDescription,
         ),
       ),
       'groupAI': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureFormationGroupAI),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureFormationGroupAI,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -2322,42 +2388,48 @@ abstract final class GameDataFieldSemantics {
       ),
       'leaderGUID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureFormationLeaderGuid,
+          FoxyMessageId.metadataCreatureCreatureFormationLeaderGuid,
         ),
         reference: ColumnReference(table: 'creature', column: 'guid'),
       ),
       'memberGUID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureFormationMemberGuid,
+          FoxyMessageId.metadataCreatureCreatureFormationMemberGuid,
         ),
         reference: ColumnReference(table: 'creature', column: 'guid'),
       ),
       'point_1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureFormationPoint1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureFormationPoint1,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureFormationPoint1SpecialValues,
+            FoxyMessageId.metadataCreatureCreatureFormationPoint1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureFormationPoint1Description,
+          FoxyMessageId.metadataCreatureCreatureFormationPoint1Description,
         ),
       ),
       'point_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureFormationPoint2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureFormationPoint2,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureFormationPoint1SpecialValues,
+            FoxyMessageId.metadataCreatureCreatureFormationPoint1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureFormationPoint2Description,
+          FoxyMessageId.metadataCreatureCreatureFormationPoint2Description,
         ),
       ),
     },
     'creature_immunities': {
       'Auras': ColumnSemantics.enumList(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureImmunityAuras),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureImmunityAuras,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -3308,7 +3380,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'DispelTypeMask': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureImmunityDispelTypeMask,
+          FoxyMessageId.metadataCreatureCreatureImmunityDispelTypeMask,
         ),
         flags: [
           ColumnFlag(
@@ -3364,7 +3436,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Effects': ColumnSemantics.enumList(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureImmunityEffects),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureImmunityEffects,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -3857,7 +3931,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'MechanicsMask': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureImmunityMechanicsMask,
+          FoxyMessageId.metadataCreatureCreatureImmunityMechanicsMask,
         ),
         flags: [
           ColumnFlag(
@@ -4100,7 +4174,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SchoolMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureImmunitySchoolMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureImmunitySchoolMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -4135,32 +4211,36 @@ abstract final class GameDataFieldSemantics {
     },
     'creature_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -4207,35 +4287,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -4247,13 +4328,15 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'creature_model_info': {
       'DisplayID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureModelInfoDisplayId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureModelInfoDisplayId,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_display_info',
           column: 'ID',
@@ -4261,7 +4344,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'DisplayID_Other_Gender': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureModelInfoDisplayIdOtherGender,
+          FoxyMessageId.metadataCreatureCreatureModelInfoDisplayIdOtherGender,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_display_info',
@@ -4269,7 +4352,9 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'Gender': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureModelInfoGender),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureModelInfoGender,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnumsMen),
           1: FoxyMessage.of(FoxyMessageId.gameSpellEnumsFemale),
@@ -4282,7 +4367,7 @@ abstract final class GameDataFieldSemantics {
     'creature_movement_override': {
       'Chase': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideChase,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideChase,
         ),
         values: {
           0: FoxyMessage.of(
@@ -4298,7 +4383,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Flight': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideFlight,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideFlight,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
@@ -4312,7 +4397,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Ground': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideGround,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideGround,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
@@ -4326,7 +4411,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Random': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideRandom,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideRandom,
         ),
         values: {
           0: FoxyMessage.of(
@@ -4342,7 +4427,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Rooted': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideRooted,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideRooted,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -4355,7 +4440,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Swim': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideSwim,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideSwim,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -4366,83 +4451,7 @@ abstract final class GameDataFieldSemantics {
     'creature_onkill_reputation': {
       'IsTeamAward1': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationIsTeamAward1,
-        ),
-        values: {
-          0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
-          1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
-        },
-        description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationIsTeamAward1Description,
-        ),
-      ),
-      'IsTeamAward2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationIsTeamAward2,
-        ),
-        values: {
-          0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
-          1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
-        },
-        description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationIsTeamAward2Description,
-        ),
-      ),
-      'MaxStanding1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationMaxStanding1,
-        ),
-        values: {
-          0: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHated),
-          1: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHostile),
-          2: FoxyMessage.of(
-            FoxyMessageId.gameGlossaryReputationRanksUnfriendly,
-          ),
-          3: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksNeutral),
-          4: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksFriendly),
-          5: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHonored),
-          6: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksRevered),
-          7: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksExalted),
-        },
-        description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationMaxStanding1Description,
-        ),
-      ),
-      'MaxStanding2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationMaxStanding2,
-        ),
-        values: {
-          0: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHated),
-          1: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHostile),
-          2: FoxyMessage.of(
-            FoxyMessageId.gameGlossaryReputationRanksUnfriendly,
-          ),
-          3: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksNeutral),
-          4: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksFriendly),
-          5: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHonored),
-          6: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksRevered),
-          7: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksExalted),
-        },
-        description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationMaxStanding2Description,
-        ),
-      ),
-      'RewOnKillRepFaction1': ColumnSemantics.reference(
-        label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationRewOnKillRepFaction1,
-        ),
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'RewOnKillRepFaction2': ColumnSemantics.reference(
-        label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationRewOnKillRepFaction2,
-        ),
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'TeamDependent': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureOnKillReputationTeamDependent,
+          FoxyMessageId.metadataCreatureCreatureOnKillReputationIsTeamAward1,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -4450,12 +4459,94 @@ abstract final class GameDataFieldSemantics {
         },
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataCreatureOnKillReputationTeamDependentDescription,
+              .metadataCreatureCreatureOnKillReputationIsTeamAward1Description,
+        ),
+      ),
+      'IsTeamAward2': ColumnSemantics.enumValues(
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOnKillReputationIsTeamAward2,
+        ),
+        values: {
+          0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
+          1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
+        },
+        description: FoxyMessage.of(
+          FoxyMessageId
+              .metadataCreatureCreatureOnKillReputationIsTeamAward2Description,
+        ),
+      ),
+      'MaxStanding1': ColumnSemantics.enumValues(
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOnKillReputationMaxStanding1,
+        ),
+        values: {
+          0: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHated),
+          1: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHostile),
+          2: FoxyMessage.of(
+            FoxyMessageId.gameGlossaryReputationRanksUnfriendly,
+          ),
+          3: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksNeutral),
+          4: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksFriendly),
+          5: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHonored),
+          6: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksRevered),
+          7: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksExalted),
+        },
+        description: FoxyMessage.of(
+          FoxyMessageId
+              .metadataCreatureCreatureOnKillReputationMaxStanding1Description,
+        ),
+      ),
+      'MaxStanding2': ColumnSemantics.enumValues(
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOnKillReputationMaxStanding2,
+        ),
+        values: {
+          0: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHated),
+          1: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHostile),
+          2: FoxyMessage.of(
+            FoxyMessageId.gameGlossaryReputationRanksUnfriendly,
+          ),
+          3: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksNeutral),
+          4: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksFriendly),
+          5: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHonored),
+          6: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksRevered),
+          7: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksExalted),
+        },
+        description: FoxyMessage.of(
+          FoxyMessageId
+              .metadataCreatureCreatureOnKillReputationMaxStanding2Description,
+        ),
+      ),
+      'RewOnKillRepFaction1': ColumnSemantics.reference(
+        label: FoxyMessage.of(
+          FoxyMessageId
+              .metadataCreatureCreatureOnKillReputationRewOnKillRepFaction1,
+        ),
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewOnKillRepFaction2': ColumnSemantics.reference(
+        label: FoxyMessage.of(
+          FoxyMessageId
+              .metadataCreatureCreatureOnKillReputationRewOnKillRepFaction2,
+        ),
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'TeamDependent': ColumnSemantics.enumValues(
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOnKillReputationTeamDependent,
+        ),
+        values: {
+          0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
+          1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
+        },
+        description: FoxyMessage.of(
+          FoxyMessageId
+              .metadataCreatureCreatureOnKillReputationTeamDependentDescription,
         ),
       ),
       'creature_id': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
@@ -4463,143 +4554,158 @@ abstract final class GameDataFieldSemantics {
     'creature_questender': {
       'id': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'creature_questitem': {
       'CreatureEntry': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'ItemId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestItemItemId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureQuestItemItemId,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'creature_queststarter': {
       'id': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'creature_template': {
       'AIName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateAiName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateAiName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateAiNameDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateAiNameDescription,
         ),
       ),
       'ArmorModifier': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateArmorModifier,
+          FoxyMessageId.metadataCreatureCreatureTemplateArmorModifier,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateArmorModifierDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateArmorModifierDescription,
         ),
       ),
       'BaseAttackTime': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateBaseAttackTime,
+          FoxyMessageId.metadataCreatureCreatureTemplateBaseAttackTime,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateBaseAttackTimeDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateBaseAttackTimeDescription,
         ),
       ),
       'BaseVariance': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateBaseVariance,
+          FoxyMessageId.metadataCreatureCreatureTemplateBaseVariance,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateBaseVarianceDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateBaseVarianceDescription,
         ),
       ),
       'CreatureImmunitiesId': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateCreatureImmunitiesId,
+          FoxyMessageId.metadataCreatureCreatureTemplateCreatureImmunitiesId,
         ),
         reference: ColumnReference(table: 'creature_immunities', column: 'ID'),
       ),
       'DamageModifier': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDamageModifier,
+          FoxyMessageId.metadataCreatureCreatureTemplateDamageModifier,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDamageModifierDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateDamageModifierDescription,
         ),
       ),
       'ExperienceModifier': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateExperienceModifier,
+          FoxyMessageId.metadataCreatureCreatureTemplateExperienceModifier,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateExperienceModifierDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateExperienceModifierDescription,
         ),
       ),
       'HealthModifier': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateHealthModifier,
+          FoxyMessageId.metadataCreatureCreatureTemplateHealthModifier,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateHealthModifierDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateHealthModifierDescription,
         ),
       ),
       'HoverHeight': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateHoverHeight,
+          FoxyMessageId.metadataCreatureCreatureTemplateHoverHeight,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateHoverHeightDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateHoverHeightDescription,
         ),
       ),
       'IconName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateIconName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateIconName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateIconNameDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateIconNameDescription,
         ),
       ),
       'KillCredit1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateKillCredit1,
+          FoxyMessageId.metadataCreatureCreatureTemplateKillCredit1,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateKillCredit1Description,
+          FoxyMessageId.metadataCreatureCreatureTemplateKillCredit1Description,
         ),
       ),
       'KillCredit2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateKillCredit1,
+          FoxyMessageId.metadataCreatureCreatureTemplateKillCredit1,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateKillCredit1Description,
+          FoxyMessageId.metadataCreatureCreatureTemplateKillCredit1Description,
         ),
       ),
       'ManaModifier': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateManaModifier,
+          FoxyMessageId.metadataCreatureCreatureTemplateManaModifier,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateManaModifierDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateManaModifierDescription,
         ),
       ),
       'MovementType': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateMovementType,
+          FoxyMessageId.metadataCreatureCreatureTemplateMovementType,
         ),
         values: {
           0: FoxyMessage.of(
@@ -4615,7 +4721,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'PetSpellDataId': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplatePetSpellDataId,
+          FoxyMessageId.metadataCreatureCreatureTemplatePetSpellDataId,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_spell_data',
@@ -4624,7 +4730,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'RacialLeader': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateRacialLeader,
+          FoxyMessageId.metadataCreatureCreatureTemplateRacialLeader,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -4633,23 +4739,25 @@ abstract final class GameDataFieldSemantics {
       ),
       'RangeAttackTime': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateRangeAttackTime,
+          FoxyMessageId.metadataCreatureCreatureTemplateRangeAttackTime,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateRangeAttackTimeDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateRangeAttackTimeDescription,
         ),
       ),
       'RangeVariance': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateRangeVariance,
+          FoxyMessageId.metadataCreatureCreatureTemplateRangeVariance,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateRangeVarianceDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateRangeVarianceDescription,
         ),
       ),
       'RegenHealth': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateRegenHealth,
+          FoxyMessageId.metadataCreatureCreatureTemplateRegenHealth,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -4657,61 +4765,70 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ScriptName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateScriptName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateScriptName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateScriptNameDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateScriptNameDescription,
         ),
       ),
       'VehicleId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateVehicleId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateVehicleId,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_vehicle', column: 'ID'),
       ),
       'VerifiedBuild': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuild,
+          FoxyMessageId.metadataCreatureCreatureTemplateVerifiedBuild,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuildDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateVerifiedBuildDescription,
         ),
       ),
       'detection_range': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDetectionRange,
+          FoxyMessageId.metadataCreatureCreatureTemplateDetectionRange,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDetectionRangeDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateDetectionRangeDescription,
         ),
       ),
       'difficulty_entry_1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDifficultyEntry1,
+          FoxyMessageId.metadataCreatureCreatureTemplateDifficultyEntry1,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDifficultyEntry1Description,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateDifficultyEntry1Description,
         ),
       ),
       'difficulty_entry_2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDifficultyEntry2,
+          FoxyMessageId.metadataCreatureCreatureTemplateDifficultyEntry2,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDifficultyEntry2Description,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateDifficultyEntry2Description,
         ),
       ),
       'difficulty_entry_3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDifficultyEntry3,
+          FoxyMessageId.metadataCreatureCreatureTemplateDifficultyEntry3,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDifficultyEntry3Description,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateDifficultyEntry3Description,
         ),
       ),
       'dmgschool': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateDamageSchool,
+          FoxyMessageId.metadataCreatureCreatureTemplateDamageSchool,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossarySchoolsPhysical),
@@ -4724,7 +4841,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'dynamicflags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureDynamicFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureDynamicFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -4777,7 +4896,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'exp': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateExp),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateExp,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameCreatureEnumsExpansionOptionsValue0,
@@ -4800,7 +4921,9 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'family': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateFamily),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateFamily,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -4929,7 +5052,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'flags_extra': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateFlagsExtra),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateFlagsExtra,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -5124,33 +5249,41 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
       ),
       'lootid': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateLootId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateLootId,
+        ),
         reference: ColumnReference(
           table: 'creature_loot_template',
           column: 'Entry',
         ),
       ),
       'maxgold': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateMaxGold),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateMaxGold,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateMaxGoldDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateMaxGoldDescription,
         ),
       ),
       'mingold': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateMinGold),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateMinGold,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateMinGoldDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateMinGoldDescription,
         ),
       ),
       'movementId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateMovementId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateMovementId,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_movement_info',
           column: 'ID',
         ),
       ),
       'npcflag': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureNpcFlag),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureNpcFlag),
         flags: [
           ColumnFlag(
             value: 1,
@@ -5308,7 +5441,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'pickpocketloot': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplatePickpocketLoot,
+          FoxyMessageId.metadataCreatureCreatureTemplatePickpocketLoot,
         ),
         reference: ColumnReference(
           table: 'pickpocketing_loot_template',
@@ -5316,7 +5449,9 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'rank': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateRank),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateRank,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameCreatureEnumsRankOptionsValue0),
           1: FoxyMessage.of(FoxyMessageId.gameCreatureEnumsRankOptionsValue1),
@@ -5327,7 +5462,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'skinloot': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateSkinLoot),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateSkinLoot,
+        ),
         reference: ColumnReference(
           table: 'skinning_loot_template',
           column: 'Entry',
@@ -5335,32 +5472,40 @@ abstract final class GameDataFieldSemantics {
       ),
       'speed_flight': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateSpeedFlight,
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedFlight,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateSpeedFlightDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedFlightDescription,
         ),
       ),
       'speed_run': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateSpeedRun),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedRun,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateSpeedRunDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedRunDescription,
         ),
       ),
       'speed_swim': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateSpeedSwim),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedSwim,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateSpeedSwimDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedSwimDescription,
         ),
       ),
       'speed_walk': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateSpeedWalk),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedWalk,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateSpeedWalkDescription,
+          FoxyMessageId.metadataCreatureCreatureTemplateSpeedWalkDescription,
         ),
       ),
       'type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateType,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -5403,7 +5548,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'type_flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateTypeFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateTypeFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -5612,7 +5759,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'unit_class': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateUnitClass),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateUnitClass,
+        ),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryClassesWarrior),
           2: FoxyMessage.of(FoxyMessageId.gameGlossaryClassesPaladin),
@@ -5621,7 +5770,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'unit_flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureUnitFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureUnitFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -5803,7 +5952,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'unit_flags2': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateUnitFlags2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateUnitFlags2,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -5919,7 +6070,7 @@ abstract final class GameDataFieldSemantics {
     },
     'creature_template_addon': {
       'emote': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonEmote),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAddonEmote),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'entry': ColumnSemantics.reference(
@@ -5927,19 +6078,21 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'mount': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonMount),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAddonMount),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_display_info',
           column: 'ID',
         ),
       ),
       'path_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonPathId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureAddonPathId,
+        ),
         reference: ColumnReference(table: 'waypoint_data', column: 'id'),
       ),
       'visibilityDistanceType': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureAddonVisibilityDistanceType,
+          FoxyMessageId.metadataCreatureCreatureAddonVisibilityDistanceType,
         ),
         values: {
           0: FoxyMessage.of(
@@ -5966,7 +6119,7 @@ abstract final class GameDataFieldSemantics {
     'creature_template_model': {
       'CreatureDisplayID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateModelCreatureDisplayID,
+          FoxyMessageId.metadataCreatureCreatureTemplateModelCreatureDisplayID,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_display_info',
@@ -5981,7 +6134,7 @@ abstract final class GameDataFieldSemantics {
     'creature_template_movement': {
       'Chase': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideChase,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideChase,
         ),
         values: {
           0: FoxyMessage.of(
@@ -6001,7 +6154,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Flight': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideFlight,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideFlight,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
@@ -6015,7 +6168,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Ground': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideGround,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideGround,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
@@ -6029,7 +6182,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Random': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideRandom,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideRandom,
         ),
         values: {
           0: FoxyMessage.of(
@@ -6045,7 +6198,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Rooted': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideRooted,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideRooted,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -6054,7 +6207,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Swim': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureMovementOverrideSwim,
+          FoxyMessageId.metadataCreatureCreatureMovementOverrideSwim,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -6065,13 +6218,13 @@ abstract final class GameDataFieldSemantics {
     'creature_template_resistance': {
       'CreatureID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'School': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateResistanceSchool,
+          FoxyMessageId.metadataCreatureCreatureTemplateResistanceSchool,
         ),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossarySchoolsHoly),
@@ -6086,7 +6239,7 @@ abstract final class GameDataFieldSemantics {
     'creature_template_spell': {
       'CreatureID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
@@ -6102,22 +6255,26 @@ abstract final class GameDataFieldSemantics {
       ),
       'CreatureID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureDefaultTrainerCreatureId,
+          FoxyMessageId.metadataCreatureCreatureDefaultTrainerCreatureId,
         ),
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'Duration': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextDuration),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextDuration,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTextDurationDescription,
+          FoxyMessageId.metadataCreatureCreatureTextDurationDescription,
         ),
       ),
       'Emote': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonEmote),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAddonEmote),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Language': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextLanguage),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextLanguage,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -6176,19 +6333,23 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Probability': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextProbability),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextProbability,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTextProbabilityDescription,
+          FoxyMessageId.metadataCreatureCreatureTextProbabilityDescription,
         ),
       ),
       'Text': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextText),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureTextText),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTextTextDescription,
+          FoxyMessageId.metadataCreatureCreatureTextTextDescription,
         ),
       ),
       'TextRange': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextTextRange),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextTextRange,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameCreatureTextTextRangesValue0),
           1: FoxyMessage.of(FoxyMessageId.gameCreatureTextTextRangesValue1),
@@ -6198,7 +6359,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextType),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureTextType),
         values: {
           12: FoxyMessage.of(FoxyMessageId.gameCreatureTextChatTypesValue12),
           13: FoxyMessage.of(FoxyMessageId.gameCreatureTextChatTypesValue13),
@@ -6212,29 +6373,29 @@ abstract final class GameDataFieldSemantics {
     },
     'disables': {
       'entry': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataDisableEntry),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleDisableEntry),
         dependsOn: ['sourceType'],
         branches: DisableFieldSemantics.entry,
       ),
       'flags': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataDisableFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleDisableFlags),
         dependsOn: ['sourceType'],
         branches: DisableFieldSemantics.flags,
       ),
       'params_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataDisableParams0),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleDisableParams0),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDisableParams0Description,
+          FoxyMessageId.metadataRuleDisableParams0Description,
         ),
       ),
       'params_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataDisableParams1),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleDisableParams1),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDisableParams1Description,
+          FoxyMessageId.metadataRuleDisableParams1Description,
         ),
       ),
       'sourceType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDisableSourceType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleDisableSourceType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue0),
           1: FoxyMessage.of(FoxyMessageId.gameDisableOptionsSourceTypesValue1),
@@ -6254,32 +6415,36 @@ abstract final class GameDataFieldSemantics {
     },
     'disenchant_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -6326,35 +6491,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -6366,14 +6532,14 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'dungeon_access_requirements': {
       'dungeon_access_id': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessRequirementDungeonAccessId,
+          FoxyMessageId.metadataWorldDungeonAccessRequirementDungeonAccessId,
         ),
         reference: ColumnReference(
           table: 'dungeon_access_template',
@@ -6381,7 +6547,9 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'faction': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTriggerTavernFaction),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTriggerTavernFaction,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryFactionsAlliance),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryFactionsHorde),
@@ -6390,40 +6558,46 @@ abstract final class GameDataFieldSemantics {
       ),
       'leader_only': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessRequirementLeaderOnly,
+          FoxyMessageId.metadataWorldDungeonAccessRequirementLeaderOnly,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessRequirementLeaderOnlyDescription,
+          FoxyMessageId
+              .metadataWorldDungeonAccessRequirementLeaderOnlyDescription,
         ),
       ),
       'priority': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessRequirementPriority,
+          FoxyMessageId.metadataWorldDungeonAccessRequirementPriority,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessRequirementPriorityDescription,
+          FoxyMessageId
+              .metadataWorldDungeonAccessRequirementPriorityDescription,
         ),
       ),
       'requirement_id': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataConditionConditionTarget),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleConditionConditionTarget,
+        ),
         dependsOn: ['requirement_type'],
         branches: DungeonAccessFieldSemantics.requirementId,
       ),
       'requirement_note': ColumnSemantics.text(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessRequirementRequirementNote,
+          FoxyMessageId.metadataWorldDungeonAccessRequirementRequirementNote,
         ),
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataDungeonAccessRequirementRequirementNoteDescription,
+              .metadataWorldDungeonAccessRequirementRequirementNoteDescription,
         ),
       ),
       'requirement_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementCriteriaType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementCriteriaType,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameDungeonAccessOptionsRequirementTypesValue0,
@@ -6440,7 +6614,7 @@ abstract final class GameDataFieldSemantics {
     'dungeon_access_template': {
       'difficulty': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessTemplateDifficulty,
+          FoxyMessageId.metadataWorldDungeonAccessTemplateDifficulty,
         ),
         values: {
           0: FoxyMessage.of(
@@ -6458,39 +6632,44 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'map_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDungeonAccessTemplateMapId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDungeonAccessTemplateMapId,
+        ),
         reference: ColumnReference(table: 'instance_template', column: 'map'),
       ),
       'max_level': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataActivityLogPresentationMaxLevel,
+          FoxyMessageId.metadataAppActivityLogPresentationMaxLevel,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessTemplateMaxLevelDescription,
+          FoxyMessageId.metadataWorldDungeonAccessTemplateMaxLevelDescription,
         ),
       ),
       'min_avg_item_level': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessTemplateMinAvgItemLevel,
+          FoxyMessageId.metadataWorldDungeonAccessTemplateMinAvgItemLevel,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessTemplateMinAvgItemLevelDescription,
+          FoxyMessageId
+              .metadataWorldDungeonAccessTemplateMinAvgItemLevelDescription,
         ),
       ),
       'min_level': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataActivityLogPresentationMinLevel,
+          FoxyMessageId.metadataAppActivityLogPresentationMinLevel,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataDungeonAccessTemplateMinLevelDescription,
+          FoxyMessageId.metadataWorldDungeonAccessTemplateMinLevelDescription,
         ),
       ),
     },
     'fishing_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'Entry': ColumnSemantics.reference(
@@ -6499,25 +6678,27 @@ abstract final class GameDataFieldSemantics {
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -6564,35 +6745,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -6604,13 +6786,13 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'foxy.dbc_achievement': {
       'Category': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementCategory),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAchievementCategory),
         reference: ColumnReference(
           table: 'foxy.dbc_achievement_category',
           column: 'ID',
@@ -6625,7 +6807,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAchievementFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -6693,26 +6875,30 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'IconID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementIconId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAchievementIconId),
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
       'Instance_ID': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementInstanceId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAchievementInstanceId),
         dependsOn: ['Instance_ID'],
         branches: AchievementFieldSemantics.instanceId,
       ),
       'Shares_criteria': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementSharesCriteria),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementSharesCriteria,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
       ),
       'Supercedes': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementSupercedes),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAchievementSupercedes),
         reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
       ),
     },
     'foxy.dbc_achievement_category': {
       'Parent': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementCategoryParent),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementCategoryParent,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_achievement_category',
           column: 'ID',
@@ -6725,20 +6911,22 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
       ),
       'Asset_ID': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementCriteriaAssetId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementCriteriaAssetId,
+        ),
         dependsOn: ['Type'],
         branches: AchievementFieldSemantics.asset,
       ),
       'Fail_asset': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaFailAsset,
+          FoxyMessageId.metadataWorldAchievementCriteriaFailAsset,
         ),
         dependsOn: ['Fail_event'],
         branches: AchievementFieldSemantics.conditionAsset,
       ),
       'Fail_event': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaFailEvent,
+          FoxyMessageId.metadataWorldAchievementCriteriaFailEvent,
         ),
         values: {
           0: FoxyMessage.of(
@@ -6776,7 +6964,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementCriteriaFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementCriteriaFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -6823,14 +7013,14 @@ abstract final class GameDataFieldSemantics {
       ),
       'Start_asset': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaStartAsset,
+          FoxyMessageId.metadataWorldAchievementCriteriaStartAsset,
         ),
         dependsOn: ['Start_event'],
         branches: AchievementFieldSemantics.conditionAsset,
       ),
       'Start_event': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaStartEvent,
+          FoxyMessageId.metadataWorldAchievementCriteriaStartEvent,
         ),
         values: {
           0: FoxyMessage.of(
@@ -6869,14 +7059,14 @@ abstract final class GameDataFieldSemantics {
       ),
       'Timer_asset_ID': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaTimerAssetId,
+          FoxyMessageId.metadataWorldAchievementCriteriaTimerAssetId,
         ),
         dependsOn: ['Timer_start_event', 'Timer_time'],
         branches: AchievementFieldSemantics.timerAsset,
       ),
       'Timer_start_event': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaTimerStartEvent,
+          FoxyMessageId.metadataWorldAchievementCriteriaTimerStartEvent,
         ),
         values: {
           0: FoxyMessage.of(
@@ -6911,16 +7101,19 @@ abstract final class GameDataFieldSemantics {
       ),
       'Timer_time': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAchievementCriteriaTimerTime,
+          FoxyMessageId.metadataWorldAchievementCriteriaTimerTime,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataAchievementCriteriaTimerTimeSpecialValues,
+            FoxyMessageId
+                .metadataWorldAchievementCriteriaTimerTimeSpecialValues,
           ),
         },
       ),
       'Type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataAchievementCriteriaType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAchievementCriteriaType,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId
@@ -7344,11 +7537,13 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'ContinentID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableContinentId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTableContinentId),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'FactionGroupMask': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableFactionGroupMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTableFactionGroupMask,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameAreaTableOptionsAreaTeamOptionsValue0,
@@ -7359,7 +7554,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTableFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -7544,7 +7739,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'IntroSound': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableIntroSound),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTableIntroSound),
         reference: ColumnReference(
           table: 'foxy.dbc_zone_intro_music_table',
           column: 'ID',
@@ -7555,27 +7750,37 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_light', column: 'ID'),
       ),
       'LiquidTypeID0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableLiquidTypeId0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTableLiquidTypeId0,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
       ),
       'LiquidTypeID1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableLiquidTypeId1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTableLiquidTypeId1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
       ),
       'LiquidTypeID2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableLiquidTypeId2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTableLiquidTypeId2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
       ),
       'LiquidTypeID3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableLiquidTypeId3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTableLiquidTypeId3,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
       ),
       'ParentAreaID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableParentAreaId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldAreaTableParentAreaId),
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'SoundProviderPref': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataAreaTableSoundProviderPref),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldAreaTableSoundProviderPref,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_sound_provider_preferences',
           column: 'ID',
@@ -7583,7 +7788,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'SoundProviderPrefUnderwater': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataAreaTableSoundProviderPrefUnderwater,
+          FoxyMessageId.metadataWorldAreaTableSoundProviderPrefUnderwater,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_sound_provider_preferences',
@@ -7599,7 +7804,9 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_creature_display_info': {
       'ModelID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureDisplayInfoModelId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureDisplayInfoModelId,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_creature_model_data',
           column: 'ID',
@@ -7608,147 +7815,187 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_creature_spell_data': {
       'Spells0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpellDataSpells0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureSpellDataSpells0,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'Spells1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpellDataSpells1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureSpellDataSpells1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'Spells2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpellDataSpells2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureSpellDataSpells2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'Spells3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpellDataSpells3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureSpellDataSpells3,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'foxy.dbc_currency_types': {
       'CategoryID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCurrencyTypeCategoryId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemCurrencyTypeCategoryId),
         reference: ColumnReference(
           table: 'foxy.dbc_currency_category',
           column: 'ID',
         ),
       ),
       'ItemID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCurrencyTypeItemId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemCurrencyTypeItemId),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'foxy.dbc_emotes_text': {
       'EmoteID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAddonEmote),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAddonEmote),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'EmoteText0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText0,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText1,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText10': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText10),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText10,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText11': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText11),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText11,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText12': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText12),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText12,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText13': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText13),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText13,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText14': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText14),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText14,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText15': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText15),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText15,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText2,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText3,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText4,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText5,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText6,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText7),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText7,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText8': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText8),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText8,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
         ),
       ),
       'EmoteText9': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataEmoteTextEmoteText9),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueEmoteTextEmoteText9,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_emotes_text_data',
           column: 'ID',
@@ -7757,12 +8004,14 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_faction': {
       'ParentFactionID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionParentFactionId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionParentFactionId,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'ReputationClassMask0': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationClassMask0,
+          FoxyMessageId.metadataWorldDbcFactionReputationClassMask0,
         ),
         flags: [
           ColumnFlag(
@@ -7809,7 +8058,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationClassMask1': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationClassMask1,
+          FoxyMessageId.metadataWorldDbcFactionReputationClassMask1,
         ),
         flags: [
           ColumnFlag(
@@ -7856,7 +8105,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationClassMask2': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationClassMask2,
+          FoxyMessageId.metadataWorldDbcFactionReputationClassMask2,
         ),
         flags: [
           ColumnFlag(
@@ -7903,7 +8152,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationClassMask3': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationClassMask3,
+          FoxyMessageId.metadataWorldDbcFactionReputationClassMask3,
         ),
         flags: [
           ColumnFlag(
@@ -7949,7 +8198,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ReputationFlags0': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionReputationFlags0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionReputationFlags0,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -8002,7 +8253,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ReputationFlags1': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionReputationFlags1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionReputationFlags1,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -8055,7 +8308,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ReputationFlags2': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionReputationFlags2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionReputationFlags2,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -8108,7 +8363,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ReputationFlags3': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionReputationFlags3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionReputationFlags3,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -8162,7 +8419,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationRaceMask0': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationRaceMask0,
+          FoxyMessageId.metadataWorldDbcFactionReputationRaceMask0,
         ),
         flags: [
           ColumnFlag(
@@ -8209,7 +8466,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationRaceMask1': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationRaceMask1,
+          FoxyMessageId.metadataWorldDbcFactionReputationRaceMask1,
         ),
         flags: [
           ColumnFlag(
@@ -8256,7 +8513,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationRaceMask2': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationRaceMask2,
+          FoxyMessageId.metadataWorldDbcFactionReputationRaceMask2,
         ),
         flags: [
           ColumnFlag(
@@ -8303,7 +8560,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ReputationRaceMask3': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionReputationRaceMask3,
+          FoxyMessageId.metadataWorldDbcFactionReputationRaceMask3,
         ),
         flags: [
           ColumnFlag(
@@ -8351,24 +8608,32 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_faction_template': {
       'Enemies0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateEnemies0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateEnemies0,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'Enemies1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateEnemies1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateEnemies1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'Enemies2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateEnemies2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateEnemies2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'Enemies3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateEnemies3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateEnemies3,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'EnemyGroup': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionTemplateEnemyGroup,
+          FoxyMessageId.metadataWorldDbcFactionTemplateEnemyGroup,
         ),
         flags: [
           ColumnFlag(
@@ -8399,7 +8664,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'FactionGroup': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionTemplateFactionGroup,
+          FoxyMessageId.metadataWorldDbcFactionTemplateFactionGroup,
         ),
         flags: [
           ColumnFlag(
@@ -8425,7 +8690,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -8514,24 +8781,32 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Friend0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateFriend0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateFriend0,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'Friend1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateFriend1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateFriend1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'Friend2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateFriend2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateFriend2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'Friend3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcFactionTemplateFriend3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDbcFactionTemplateFriend3,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'FriendGroup': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataDbcFactionTemplateFriendGroup,
+          FoxyMessageId.metadataWorldDbcFactionTemplateFriendGroup,
         ),
         flags: [
           ColumnFlag(
@@ -8568,7 +8843,7 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'Type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataGemPropertyType),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemGemPropertyType),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryGemColorsMeta),
           2: FoxyMessage.of(FoxyMessageId.gameGlossaryGemColorsRed),
@@ -8592,7 +8867,7 @@ abstract final class GameDataFieldSemantics {
     'foxy.dbc_glyph_properties': {
       'GlyphSlotFlags': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGlyphPropertyGlyphSlotFlags,
+          FoxyMessageId.metadataItemGlyphPropertyGlyphSlotFlags,
         ),
         values: {
           0: FoxyMessage.of(
@@ -8610,13 +8885,15 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellIconID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGlyphPropertySpellIconId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemGlyphPropertySpellIconId,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
     },
     'foxy.dbc_item': {
       'ClassID': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemClassId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemClassId),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameItemEnumsConsumable),
           1: FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue1),
@@ -8642,14 +8919,14 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'DisplayInfoID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemDisplayInfoId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemDisplayInfoId),
         reference: ColumnReference(
           table: 'foxy.dbc_item_display_info',
           column: 'ID',
         ),
       ),
       'InventoryType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemInventoryType),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemInventoryType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameItemEnumsOther),
           1: FoxyMessage.of(
@@ -8731,7 +9008,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Material': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemMaterial),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemMaterial),
         values: {
           -1: FoxyMessage.of(FoxyMessageId.gameItemEnumsConsumable),
           0: FoxyMessage.of(
@@ -8756,7 +9033,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'SheatheType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemSheatheType),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemSheatheType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(FoxyMessageId.gameItemEnumsItemSheathOptionsValue1),
@@ -8769,14 +9046,16 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'SubclassID': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemSubclassId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemSubclassId),
         dependsOn: ['ClassID'],
         branches: ItemFieldSemantics.subclass,
       ),
     },
     'foxy.dbc_item_display_info': {
       'ItemVisual': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemDisplayInfoItemVisual),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemDisplayInfoItemVisual,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_item_visuals',
           column: 'ID',
@@ -8786,7 +9065,7 @@ abstract final class GameDataFieldSemantics {
     'foxy.dbc_item_extended_cost': {
       'ArenaBracket': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemExtendedCostArenaBracket,
+          FoxyMessageId.metadataItemItemExtendedCostArenaBracket,
         ),
         values: {
           0: FoxyMessage.of(
@@ -8799,28 +9078,38 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ItemID0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemExtendedCostItemID0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemExtendedCostItemID0,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemExtendedCostItemID1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemExtendedCostItemID1,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemExtendedCostItemID2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemExtendedCostItemID2,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemExtendedCostItemID3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemExtendedCostItemID3,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemExtendedCostItemID4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemExtendedCostItemID4,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemPurchaseGroup': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemExtendedCostItemPurchaseGroup,
+          FoxyMessageId.metadataItemItemExtendedCostItemPurchaseGroup,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_item_purchase_group',
@@ -8829,63 +9118,74 @@ abstract final class GameDataFieldSemantics {
       ),
       'RequiredArenaRating': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemExtendedCostRequiredArenaRating,
+          FoxyMessageId.metadataItemItemExtendedCostRequiredArenaRating,
         ),
         specialValues: {
           0: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemExtendedCostRequiredArenaRatingSpecialValues,
+                .metadataItemItemExtendedCostRequiredArenaRatingSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemExtendedCostRequiredArenaRatingDescription,
+          FoxyMessageId
+              .metadataItemItemExtendedCostRequiredArenaRatingDescription,
         ),
       ),
     },
     'foxy.dbc_item_purchase_group': {
       'ItemID0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID0,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID1,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID1,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID2,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID2,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID3,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID3,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID4,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID5,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID6,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID7),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID7,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'foxy.dbc_item_random_properties': {
       'Enchantment0': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment0,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment0,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8894,7 +9194,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment1,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment1,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8903,7 +9203,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment2,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment2,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8912,7 +9212,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment3,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment3,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8921,7 +9221,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment4': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment4,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment4,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8932,7 +9232,7 @@ abstract final class GameDataFieldSemantics {
     'foxy.dbc_item_random_suffix': {
       'Enchantment0': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment0,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment0,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8941,7 +9241,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment1,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment1,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8950,7 +9250,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment2,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment2,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8959,7 +9259,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment3,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment3,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8968,7 +9268,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Enchantment4': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemRandomPropertiesEnchantment4,
+          FoxyMessageId.metadataItemItemRandomPropertiesEnchantment4,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
@@ -8978,161 +9278,187 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_item_set': {
       'ItemID0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID0,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID1,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID1,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID10': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId10),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID11': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId11),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId11),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID12': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId12),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId12),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID13': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId13),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId13),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID14': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId14),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId14),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID15': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId15),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId15),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID16': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId16),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId16),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId10SpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataItemItemSetItemId10SpecialValues,
+          ),
         },
       ),
       'ItemID2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID2,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID2,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureEquipTemplateItemID3,
+          FoxyMessageId.metadataCreatureCreatureEquipTemplateItemID3,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID4,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID5,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID6,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemPurchaseGroupItemID7),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemPurchaseGroupItemID7,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID8': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId8),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId8),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemID9': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetItemId9),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetItemId9),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredSkill': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTrainerReqSkillLine),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcTrainerReqSkillLine,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
       ),
       'SetSpellID0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId0),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId0),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId1),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId1),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId2),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId2),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId3),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId3),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId4),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId4),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId5),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId5),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId6),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId6),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SetSpellID7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemSetSetSpellId7),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemSetSetSpellId7),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'foxy.dbc_item_visuals': {
       'Slot0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemVisualsSlot0),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemVisualsSlot0),
         reference: ColumnReference(
           table: 'foxy.dbc_item_visual_effects',
           column: 'ID',
         ),
       ),
       'Slot1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemVisualsSlot1),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemVisualsSlot1),
         reference: ColumnReference(
           table: 'foxy.dbc_item_visual_effects',
           column: 'ID',
         ),
       ),
       'Slot2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemVisualsSlot2),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemVisualsSlot2),
         reference: ColumnReference(
           table: 'foxy.dbc_item_visual_effects',
           column: 'ID',
         ),
       ),
       'Slot3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemVisualsSlot3),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemVisualsSlot3),
         reference: ColumnReference(
           table: 'foxy.dbc_item_visual_effects',
           column: 'ID',
         ),
       ),
       'Slot4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemVisualsSlot4),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemVisualsSlot4),
         reference: ColumnReference(
           table: 'foxy.dbc_item_visual_effects',
           column: 'ID',
@@ -9141,7 +9467,7 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_light': {
       'ContinentID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMapId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureMapId),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
     },
@@ -9153,87 +9479,87 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_lock': {
       'Index0': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex0),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex0),
         dependsOn: ['Type0'],
         branches: LockFieldSemantics.index,
       ),
       'Index1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex1),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex1),
         dependsOn: ['Type1'],
         branches: LockFieldSemantics.index,
       ),
       'Index2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex2),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex2),
         dependsOn: ['Type2'],
         branches: LockFieldSemantics.index,
       ),
       'Index3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex3),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex3),
         dependsOn: ['Type3'],
         branches: LockFieldSemantics.index,
       ),
       'Index4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex4),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex4),
         dependsOn: ['Type4'],
         branches: LockFieldSemantics.index,
       ),
       'Index5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex5),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex5),
         dependsOn: ['Type5'],
         branches: LockFieldSemantics.index,
       ),
       'Index6': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex6),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex6),
         dependsOn: ['Type6'],
         branches: LockFieldSemantics.index,
       ),
       'Index7': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockIndex7),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockIndex7),
         dependsOn: ['Type7'],
         branches: LockFieldSemantics.index,
       ),
       'Skill0': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill0),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill0),
         dependsOn: ['Type0', 'Index0'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill1),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill1),
         dependsOn: ['Type1', 'Index1'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill2),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill2),
         dependsOn: ['Type2', 'Index2'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill3),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill3),
         dependsOn: ['Type3', 'Index3'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill4),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill4),
         dependsOn: ['Type4', 'Index4'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill5),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill5),
         dependsOn: ['Type5', 'Index5'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill6': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill6),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill6),
         dependsOn: ['Type6', 'Index6'],
         branches: LockFieldSemantics.skill,
       ),
       'Skill7': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockSkill7),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockSkill7),
         dependsOn: ['Type7', 'Index7'],
         branches: LockFieldSemantics.skill,
       ),
       'Type0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType0),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType0),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9242,7 +9568,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType1),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9251,7 +9577,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType2),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9260,7 +9586,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type3': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType3),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType3),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9269,7 +9595,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type4': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType4),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType4),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9278,7 +9604,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type5': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType5),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType5),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9287,7 +9613,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type6': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType6),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType6),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9296,7 +9622,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Type7': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataLockType7),
+        label: FoxyMessage.of(FoxyMessageId.metadataReferenceLockType7),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameLockOptionsUnused),
           1: FoxyMessage.of(FoxyMessageId.gameLockOptionsKeyTypesValue1),
@@ -9311,11 +9637,15 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'CorpseMapID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataMapInfoCorpseMapId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataReferenceMapInfoCorpseMapId,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'ExpansionID': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataMapInfoExpansionId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataReferenceMapInfoExpansionId,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameCreatureEnumsExpansionOptionsValue0,
@@ -9332,7 +9662,7 @@ abstract final class GameDataFieldSemantics {
     'foxy.dbc_scaling_stat_distribution': {
       'StatID0': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataScalingStatDistributionStatId0,
+          FoxyMessageId.metadataItemScalingStatDistributionStatId0,
         ),
         values: {
           -1: FoxyMessage.of(
@@ -9406,7 +9736,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'StatID1': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataScalingStatDistributionStatId1,
+          FoxyMessageId.metadataItemScalingStatDistributionStatId1,
         ),
         values: {
           -1: FoxyMessage.of(
@@ -9479,7 +9809,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType2),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType2),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9551,7 +9881,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID3': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType3),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType3),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9623,7 +9953,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID4': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType4),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType4),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9695,7 +10025,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID5': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType5),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType5),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9767,7 +10097,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID6': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType6),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType6),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9839,7 +10169,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID7': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType7),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType7),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9911,7 +10241,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID8': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType8),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType8),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -9983,7 +10313,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StatID9': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType9),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType9),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId
@@ -10057,28 +10387,28 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_skill_line': {
       'CategoryID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineCategoryId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSkillLineCategoryId),
         reference: ColumnReference(
           table: 'foxy.dbc_skill_line_category',
           column: 'ID',
         ),
       ),
       'SkillCostsID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineSkillCostsId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSkillLineSkillCostsId),
         reference: ColumnReference(
           table: 'foxy.dbc_skill_costs_data',
           column: 'ID',
         ),
       ),
       'SpellIconID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineSpellIconId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSkillLineSpellIconId),
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
     },
     'foxy.dbc_skill_line_ability': {
       'AcquireMethod': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSkillLineAbilityAcquireMethod,
+          FoxyMessageId.metadataSpellSkillLineAbilityAcquireMethod,
         ),
         values: {
           0: FoxyMessage.of(
@@ -10093,7 +10423,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ClassMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityClassMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityClassMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10139,7 +10471,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ExcludeClass': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSkillLineAbilityExcludeClass,
+          FoxyMessageId.metadataSpellSkillLineAbilityExcludeClass,
         ),
         flags: [
           ColumnFlag(
@@ -10186,7 +10518,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ExcludeRace': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSkillLineAbilityExcludeRace,
+          FoxyMessageId.metadataSpellSkillLineAbilityExcludeRace,
         ),
         flags: [
           ColumnFlag(
@@ -10232,7 +10564,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'RaceMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityRaceMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityRaceMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10286,14 +10620,16 @@ abstract final class GameDataFieldSemantics {
       ),
       'SupercededBySpell': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSkillLineAbilitySupercededBySpell,
+          FoxyMessageId.metadataSpellSkillLineAbilitySupercededBySpell,
         ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'foxy.dbc_skill_race_class_info': {
       'ClassMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityClassMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityClassMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10338,7 +10674,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'RaceMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityRaceMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityRaceMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10384,7 +10722,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'SkillCostIndex': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSkillRaceClassInfoSkillCostIndex,
+          FoxyMessageId.metadataSpellSkillRaceClassInfoSkillCostIndex,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_skill_costs_data',
@@ -10397,18 +10735,18 @@ abstract final class GameDataFieldSemantics {
       ),
       'SkillTierID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSkillRaceClassInfoSkillTierId,
+          FoxyMessageId.metadataSpellSkillRaceClassInfoSkillTierId,
         ),
         reference: ColumnReference(table: 'foxy.dbc_skill_tiers', column: 'ID'),
       ),
     },
     'foxy.dbc_spell': {
       'ActiveIconID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellActiveIconID),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellActiveIconID),
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
       'Attributes': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributes),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributes),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10599,7 +10937,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesEx': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesEx),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesEx),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10794,7 +11132,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesExB': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesExB),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesExB),
         flags: [
           ColumnFlag(
             value: 1,
@@ -10979,7 +11317,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesExC': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesExC),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesExC),
         flags: [
           ColumnFlag(
             value: 1,
@@ -11176,7 +11514,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesExD': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesExD),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesExD),
         flags: [
           ColumnFlag(
             value: 1,
@@ -11367,7 +11705,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesExE': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesExE),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesExE),
         flags: [
           ColumnFlag(
             value: 1,
@@ -11564,7 +11902,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesExF': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesExF),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesExF),
         flags: [
           ColumnFlag(
             value: 1,
@@ -11761,7 +12099,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AttributesExG': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAttributesExG),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAttributesExG),
         flags: [
           ColumnFlag(
             value: 1,
@@ -11958,7 +12296,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AuraInterruptFlags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAuraInterruptFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellAuraInterruptFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -12144,17 +12484,17 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'BaseLevel': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellBaseLevel),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellBaseLevel),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellBaseLevelDescription,
+          FoxyMessageId.metadataSpellSpellBaseLevelDescription,
         ),
       ),
       'CasterAuraSpell': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCasterAuraSpell),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCasterAuraSpell),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'CasterAuraState': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCasterAuraState),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCasterAuraState),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -12212,25 +12552,29 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'CastingTimeIndex': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCastingTimeIndex),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCastingTimeIndex),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_cast_times',
           column: 'ID',
         ),
       ),
       'CategoryRecoveryTime': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCategoryRecoveryTime),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellCategoryRecoveryTime,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellCategoryRecoveryTimeSpecialValues,
+            FoxyMessageId.metadataSpellSpellCategoryRecoveryTimeSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellCategoryRecoveryTimeDescription,
+          FoxyMessageId.metadataSpellSpellCategoryRecoveryTimeDescription,
         ),
       ),
       'ChannelInterruptFlags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellChannelInterruptFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellChannelInterruptFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 8,
@@ -12246,13 +12590,13 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'CumulativeAura': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCumulativeAura),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCumulativeAura),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellCumulativeAuraDescription,
+          FoxyMessageId.metadataSpellSpellCumulativeAuraDescription,
         ),
       ),
       'DefenseType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellDefenseType),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellDefenseType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(FoxyMessageId.gameSpellEnumsMagic),
@@ -12265,7 +12609,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'DispelType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellDispelType),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellDispelType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(FoxyMessageId.gameSpellEnumsMagic),
@@ -12281,14 +12625,14 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'DurationIndex': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellDurationIndex),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellDurationIndex),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_duration',
           column: 'ID',
         ),
       ),
       'Effect0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffect0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffect0),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -12780,7 +13124,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Effect1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffect1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffect1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -13272,7 +13616,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Effect2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffect2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffect2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -13764,7 +14108,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectAura0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectAura0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectAura0),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -14714,7 +15058,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectAura1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectAura1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectAura1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -15664,7 +16008,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectAura2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectAura2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectAura2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -16614,133 +16958,157 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectAuraPeriod0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectAuraPeriod0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectAuraPeriod0,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectAuraPeriod0Description,
+          FoxyMessageId.metadataSpellSpellEffectAuraPeriod0Description,
         ),
       ),
       'EffectAuraPeriod1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectAuraPeriod1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectAuraPeriod1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectAuraPeriod0Description,
+          FoxyMessageId.metadataSpellSpellEffectAuraPeriod0Description,
         ),
       ),
       'EffectAuraPeriod2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectAuraPeriod2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectAuraPeriod2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectAuraPeriod0Description,
+          FoxyMessageId.metadataSpellSpellEffectAuraPeriod0Description,
         ),
       ),
       'EffectBasePoints0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectBasePoints0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectBasePoints0,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBasePoints0Description,
+          FoxyMessageId.metadataSpellSpellEffectBasePoints0Description,
         ),
       ),
       'EffectBasePoints1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectBasePoints1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectBasePoints1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBasePoints0Description,
+          FoxyMessageId.metadataSpellSpellEffectBasePoints0Description,
         ),
       ),
       'EffectBasePoints2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectBasePoints2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectBasePoints2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBasePoints0Description,
+          FoxyMessageId.metadataSpellSpellEffectBasePoints0Description,
         ),
       ),
       'EffectBonusCoefficient0': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBonusCoefficient0,
+          FoxyMessageId.metadataSpellSpellEffectBonusCoefficient0,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBonusCoefficient0Description,
+          FoxyMessageId.metadataSpellSpellEffectBonusCoefficient0Description,
         ),
       ),
       'EffectBonusCoefficient1': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBonusCoefficient1,
+          FoxyMessageId.metadataSpellSpellEffectBonusCoefficient1,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBonusCoefficient0Description,
+          FoxyMessageId.metadataSpellSpellEffectBonusCoefficient0Description,
         ),
       ),
       'EffectBonusCoefficient2': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBonusCoefficient2,
+          FoxyMessageId.metadataSpellSpellEffectBonusCoefficient2,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectBonusCoefficient0Description,
+          FoxyMessageId.metadataSpellSpellEffectBonusCoefficient0Description,
         ),
       ),
       'EffectChainAmplitude0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectChainAmplitude0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectChainAmplitude0,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectChainAmplitude0Description,
+          FoxyMessageId.metadataSpellSpellEffectChainAmplitude0Description,
         ),
       ),
       'EffectChainAmplitude1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectChainAmplitude1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectChainAmplitude1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectChainAmplitude0Description,
+          FoxyMessageId.metadataSpellSpellEffectChainAmplitude0Description,
         ),
       ),
       'EffectChainAmplitude2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectChainAmplitude2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectChainAmplitude2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectChainAmplitude0Description,
+          FoxyMessageId.metadataSpellSpellEffectChainAmplitude0Description,
         ),
       ),
       'EffectChainTargets0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectChainTargets0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectChainTargets0,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectChainTargets0Description,
+          FoxyMessageId.metadataSpellSpellEffectChainTargets0Description,
         ),
       ),
       'EffectChainTargets1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectChainTargets1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectChainTargets1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectChainTargets0Description,
+          FoxyMessageId.metadataSpellSpellEffectChainTargets0Description,
         ),
       ),
       'EffectChainTargets2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectChainTargets2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectChainTargets2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectChainTargets0Description,
+          FoxyMessageId.metadataSpellSpellEffectChainTargets0Description,
         ),
       ),
       'EffectDieSides0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectDieSides0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectDieSides0),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectDieSides0Description,
+          FoxyMessageId.metadataSpellSpellEffectDieSides0Description,
         ),
       ),
       'EffectDieSides1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectDieSides1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectDieSides1),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectDieSides0Description,
+          FoxyMessageId.metadataSpellSpellEffectDieSides0Description,
         ),
       ),
       'EffectDieSides2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectDieSides2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectDieSides2),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectDieSides0Description,
+          FoxyMessageId.metadataSpellSpellEffectDieSides0Description,
         ),
       ),
       'EffectItemType0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectItemType0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectItemType0),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'EffectItemType1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectItemType1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectItemType1),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'EffectItemType2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectItemType2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectItemType2),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'EffectMechanic0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMechanic0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectMechanic0),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -16850,7 +17218,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectMechanic1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMechanic1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectMechanic1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -16960,7 +17328,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectMechanic2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMechanic2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectMechanic2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -17070,62 +17438,68 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EffectMiscValue0': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMiscValue0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectMiscValue0),
         dependsOn: ['Effect0', 'EffectAura0'],
         branches: SpellFieldSemantics.miscValue,
       ),
       'EffectMiscValue1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMiscValue1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectMiscValue1),
         dependsOn: ['Effect1', 'EffectAura1'],
         branches: SpellFieldSemantics.miscValue,
       ),
       'EffectMiscValue2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMiscValue2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellEffectMiscValue2),
         dependsOn: ['Effect2', 'EffectAura2'],
         branches: SpellFieldSemantics.miscValue,
       ),
       'EffectMiscValueB0': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMiscValueB0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectMiscValueB0,
+        ),
         dependsOn: ['Effect0', 'EffectAura0'],
         branches: SpellFieldSemantics.miscValueB,
       ),
       'EffectMiscValueB1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMiscValueB1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectMiscValueB1,
+        ),
         dependsOn: ['Effect1', 'EffectAura1'],
         branches: SpellFieldSemantics.miscValueB,
       ),
       'EffectMiscValueB2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectMiscValueB2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectMiscValueB2,
+        ),
         dependsOn: ['Effect2', 'EffectAura2'],
         branches: SpellFieldSemantics.miscValueB,
       ),
       'EffectRealPointsPerLevel0': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectRealPointsPerLevel0,
+          FoxyMessageId.metadataSpellSpellEffectRealPointsPerLevel0,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectRealPointsPerLevel0Description,
+          FoxyMessageId.metadataSpellSpellEffectRealPointsPerLevel0Description,
         ),
       ),
       'EffectRealPointsPerLevel1': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectRealPointsPerLevel1,
+          FoxyMessageId.metadataSpellSpellEffectRealPointsPerLevel1,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectRealPointsPerLevel0Description,
+          FoxyMessageId.metadataSpellSpellEffectRealPointsPerLevel0Description,
         ),
       ),
       'EffectRealPointsPerLevel2': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectRealPointsPerLevel2,
+          FoxyMessageId.metadataSpellSpellEffectRealPointsPerLevel2,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectRealPointsPerLevel0Description,
+          FoxyMessageId.metadataSpellSpellEffectRealPointsPerLevel0Description,
         ),
       ),
       'EffectSpellClassMaskA0': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskA0,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskA0,
         ),
         flags: [
           ColumnFlag(
@@ -17324,7 +17698,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskA1': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskA1,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskA1,
         ),
         flags: [
           ColumnFlag(
@@ -17523,7 +17897,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskA2': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskA2,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskA2,
         ),
         flags: [
           ColumnFlag(
@@ -17722,7 +18096,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskB0': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskB0,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskB0,
         ),
         flags: [
           ColumnFlag(
@@ -17921,7 +18295,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskB1': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskB1,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskB1,
         ),
         flags: [
           ColumnFlag(
@@ -18120,7 +18494,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskB2': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskB2,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskB2,
         ),
         flags: [
           ColumnFlag(
@@ -18319,7 +18693,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskC0': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskC0,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskC0,
         ),
         flags: [
           ColumnFlag(
@@ -18518,7 +18892,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskC1': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskC1,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskC1,
         ),
         flags: [
           ColumnFlag(
@@ -18717,7 +19091,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectSpellClassMaskC2': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEffectSpellClassMaskC2,
+          FoxyMessageId.metadataSpellSpellEffectSpellClassMaskC2,
         ),
         flags: [
           ColumnFlag(
@@ -18915,19 +19289,27 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'EffectTriggerSpell0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectTriggerSpell0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectTriggerSpell0,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'EffectTriggerSpell1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectTriggerSpell1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectTriggerSpell1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'EffectTriggerSpell2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEffectTriggerSpell2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEffectTriggerSpell2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'EquippedItemClass': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEquippedItemClass),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEquippedItemClass,
+        ),
         values: {
           -1: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellItemClassOptionsMinus1,
@@ -18972,7 +19354,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'EquippedItemInvTypes': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEquippedItemInvTypes),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEquippedItemInvTypes,
+        ),
         flags: [
           ColumnFlag(
             value: 2,
@@ -19141,19 +19525,21 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'EquippedItemSubclass': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEquippedItemSubclass),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEquippedItemSubclass,
+        ),
         dependsOn: ['EquippedItemClass'],
         branches: SpellFieldSemantics.equippedItemSubclass,
       ),
       'ExcludeCasterAuraSpell': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellExcludeCasterAuraSpell,
+          FoxyMessageId.metadataSpellSpellExcludeCasterAuraSpell,
         ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'ExcludeCasterAuraState': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellExcludeCasterAuraState,
+          FoxyMessageId.metadataSpellSpellExcludeCasterAuraState,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
@@ -19213,13 +19599,13 @@ abstract final class GameDataFieldSemantics {
       ),
       'ExcludeTargetAuraSpell': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellExcludeTargetAuraSpell,
+          FoxyMessageId.metadataSpellSpellExcludeTargetAuraSpell,
         ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'ExcludeTargetAuraState': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellExcludeTargetAuraState,
+          FoxyMessageId.metadataSpellSpellExcludeTargetAuraState,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
@@ -19278,7 +19664,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'FacingCasterFlags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellFacingCasterFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellFacingCasterFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -19289,7 +19677,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ImplicitTargetA0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellImplicitTargetA0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellImplicitTargetA0),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -19607,7 +19995,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ImplicitTargetA1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellImplicitTargetA1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellImplicitTargetA1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -19925,7 +20313,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ImplicitTargetA2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellImplicitTargetA2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellImplicitTargetA2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -20243,7 +20631,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ImplicitTargetB0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellImplicitTargetB0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellImplicitTargetB0),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -20561,7 +20949,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ImplicitTargetB1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellImplicitTargetB1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellImplicitTargetB1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -20879,7 +21267,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ImplicitTargetB2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellImplicitTargetB2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellImplicitTargetB2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -21197,7 +21585,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'InterruptFlags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellInterruptFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellInterruptFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -21238,39 +21626,43 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ManaCost': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellManaCost),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellManaCost),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellManaCostDescription,
+          FoxyMessageId.metadataSpellSpellManaCostDescription,
         ),
       ),
       'ManaCostPct': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellManaCostPct),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellManaCostPct),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellManaCostPctDescription,
+          FoxyMessageId.metadataSpellSpellManaCostPctDescription,
         ),
       ),
       'MaxLevel': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataActivityLogPresentationMaxLevel,
+          FoxyMessageId.metadataAppActivityLogPresentationMaxLevel,
         ),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataSpellMaxLevelSpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataSpellSpellMaxLevelSpecialValues,
+          ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellMaxLevelDescription,
+          FoxyMessageId.metadataSpellSpellMaxLevelDescription,
         ),
       ),
       'MaxTargets': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellMaxTargets),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellMaxTargets),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataSpellMaxTargetsSpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataSpellSpellMaxTargetsSpecialValues,
+          ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellMaxTargetsDescription,
+          FoxyMessageId.metadataSpellSpellMaxTargetsDescription,
         ),
       ),
       'Mechanic': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellMechanic),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellMechanic),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -21381,12 +21773,12 @@ abstract final class GameDataFieldSemantics {
       ),
       'MinFactionID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRequiredMinRepFaction,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRequiredMinRepFaction,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'MinReputation': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellMinReputation),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellMinReputation),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHated),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHostile),
@@ -21401,11 +21793,11 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ModalNextSpell': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellModalNextSpell),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellModalNextSpell),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'PowerType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellPowerType),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellPowerType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellPowerTypeOptionsValue0,
@@ -21435,7 +21827,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'PreventionType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellPreventionType),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellPreventionType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -21447,24 +21839,24 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'ProcChance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcChance),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcChance),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcChanceDescription,
+          FoxyMessageId.metadataSpellSpellProcChanceDescription,
         ),
       ),
       'ProcCharges': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcCharges),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcCharges),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellProcChargesSpecialValues,
+            FoxyMessageId.metadataSpellSpellProcChargesSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcChargesDescription,
+          FoxyMessageId.metadataSpellSpellProcChargesDescription,
         ),
       ),
       'ProcTypeMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcTypeMask),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcTypeMask),
         flags: [
           ColumnFlag(
             value: 1,
@@ -21619,55 +22011,55 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'RangeIndex': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellRangeIndex),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellRangeIndex),
         reference: ColumnReference(table: 'foxy.dbc_spell_range', column: 'ID'),
       ),
       'Reagent0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent0),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent1),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent2),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent3),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent3),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent4),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent4),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent5),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent5),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent6),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent6),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Reagent7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellReagent7),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellReagent7),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RecoveryTime': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellRecoveryTime),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellRecoveryTime),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellRecoveryTimeSpecialValues,
+            FoxyMessageId.metadataSpellSpellRecoveryTimeSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellRecoveryTimeDescription,
+          FoxyMessageId.metadataSpellSpellRecoveryTimeDescription,
         ),
       ),
       'RequiredTotemCategoryID0': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellRequiredTotemCategoryID0,
+          FoxyMessageId.metadataSpellSpellRequiredTotemCategoryID0,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_totem_category',
@@ -21676,7 +22068,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'RequiredTotemCategoryID1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellRequiredTotemCategoryID1,
+          FoxyMessageId.metadataSpellSpellRequiredTotemCategoryID1,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_totem_category',
@@ -21684,14 +22076,18 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'RequiresSpellFocus': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellRequiresSpellFocus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellRequiresSpellFocus,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_focus_object',
           column: 'ID',
         ),
       ),
       'SchoolMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureImmunitySchoolMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureImmunitySchoolMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -21724,7 +22120,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ShapeshiftExclude0': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellShapeshiftExclude0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellShapeshiftExclude0,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -21906,7 +22304,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ShapeshiftExclude1': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellShapeshiftExclude1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellShapeshiftExclude1,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -22103,7 +22503,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ShapeshiftMask0': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellShapeshiftMask0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellShapeshiftMask0),
         flags: [
           ColumnFlag(
             value: 1,
@@ -22285,7 +22685,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ShapeshiftMask1': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellShapeshiftMask1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellShapeshiftMask1),
         flags: [
           ColumnFlag(
             value: 1,
@@ -22482,13 +22882,13 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Speed': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpeed),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpeed),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellSpeedDescription,
+          FoxyMessageId.metadataSpellSpellSpeedDescription,
         ),
       ),
       'SpellClassMask0': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellClassMask0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpellClassMask0),
         flags: [
           ColumnFlag(
             value: 1,
@@ -22685,7 +23085,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellClassMask1': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellClassMask1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpellClassMask1),
         flags: [
           ColumnFlag(
             value: 1,
@@ -22882,7 +23282,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellClassMask2': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellClassMask2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpellClassMask2),
         flags: [
           ColumnFlag(
             value: 1,
@@ -23079,7 +23479,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellClassSet': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellClassSet),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpellClassSet),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellFamilyNameOptionsValue0,
@@ -23107,41 +23507,49 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'SpellIconID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGlyphPropertySpellIconId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemGlyphPropertySpellIconId,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
       'SpellLevel': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellLevel),
-        specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataSpellSpellLevelSpecialValues),
-        },
-        description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellSpellLevelDescription,
-        ),
-      ),
-      'StartRecoveryCategory': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellStartRecoveryCategory),
-        description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellStartRecoveryCategoryDescription,
-        ),
-      ),
-      'StartRecoveryTime': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellStartRecoveryTime),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpellLevel),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellStartRecoveryTimeSpecialValues,
+            FoxyMessageId.metadataSpellSpellSpellLevelSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellStartRecoveryTimeDescription,
+          FoxyMessageId.metadataSpellSpellSpellLevelDescription,
+        ),
+      ),
+      'StartRecoveryCategory': ColumnSemantics.number(
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellStartRecoveryCategory,
+        ),
+        description: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellStartRecoveryCategoryDescription,
+        ),
+      ),
+      'StartRecoveryTime': ColumnSemantics.number(
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellStartRecoveryTime,
+        ),
+        specialValues: {
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataSpellSpellStartRecoveryTimeSpecialValues,
+          ),
+        },
+        description: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellStartRecoveryTimeDescription,
         ),
       ),
       'TargetAuraSpell': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellTargetAuraSpell),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellTargetAuraSpell),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'TargetAuraState': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellTargetAuraState),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellTargetAuraState),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -23199,7 +23607,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'TargetCreatureType': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellTargetCreatureType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellTargetCreatureType,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -23283,7 +23693,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Targets': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellTargets),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellTargets),
         flags: [
           ColumnFlag(
             value: 2,
@@ -23404,75 +23814,77 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Totem0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellTotem0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellTotem0),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'Totem1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellTotem1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellTotem1),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'foxy.dbc_spell_cast_times': {
       'Base': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCastTimeBase),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCastTimeBase),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellCastTimeBaseSpecialValues,
+            FoxyMessageId.metadataSpellSpellCastTimeBaseSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellCastTimeBaseDescription,
+          FoxyMessageId.metadataSpellSpellCastTimeBaseDescription,
         ),
       ),
       'Minimum': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCastTimeMinimum),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCastTimeMinimum),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellCastTimeMinimumDescription,
+          FoxyMessageId.metadataSpellSpellCastTimeMinimumDescription,
         ),
       ),
       'PerLevel': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCastTimePerLevel),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellCastTimePerLevel),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellCastTimePerLevelDescription,
+          FoxyMessageId.metadataSpellSpellCastTimePerLevelDescription,
         ),
       ),
     },
     'foxy.dbc_spell_duration': {
       'Duration': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellDurationDuration),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellDurationDuration),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataSpellDurationDurationSpecialValues,
+            FoxyMessageId.metadataSpellSpellDurationDurationSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellDurationDurationDescription,
+          FoxyMessageId.metadataSpellSpellDurationDurationDescription,
         ),
       ),
       'DurationPerLevel': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellDurationDurationPerLevel,
+          FoxyMessageId.metadataSpellSpellDurationDurationPerLevel,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellDurationDurationPerLevelDescription,
+          FoxyMessageId.metadataSpellSpellDurationDurationPerLevelDescription,
         ),
       ),
       'MaxDuration': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellDurationMaxDuration),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellDurationMaxDuration,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataSpellDurationDurationSpecialValues,
+            FoxyMessageId.metadataSpellSpellDurationDurationSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellDurationMaxDurationDescription,
+          FoxyMessageId.metadataSpellSpellDurationMaxDurationDescription,
         ),
       ),
     },
     'foxy.dbc_spell_item_enchantment': {
       'Condition_ID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionId,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionId,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment_condition',
@@ -23481,7 +23893,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Effect0': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentEffect0,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentEffect0,
         ),
         values: {
           0: FoxyMessage.of(
@@ -23523,7 +23935,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Effect1': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentEffect1,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentEffect1,
         ),
         values: {
           0: FoxyMessage.of(
@@ -23565,7 +23977,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'Effect2': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentEffect2,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentEffect2,
         ),
         values: {
           0: FoxyMessage.of(
@@ -23607,27 +24019,29 @@ abstract final class GameDataFieldSemantics {
       ),
       'EffectArg0': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentEffectArg0,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentEffectArg0,
         ),
         dependsOn: ['Effect0'],
         branches: SpellItemEnchantmentFieldSemantics.argument,
       ),
       'EffectArg1': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentEffectArg1,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentEffectArg1,
         ),
         dependsOn: ['Effect1'],
         branches: SpellItemEnchantmentFieldSemantics.argument,
       ),
       'EffectArg2': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentEffectArg2,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentEffectArg2,
         ),
         dependsOn: ['Effect2'],
         branches: SpellItemEnchantmentFieldSemantics.argument,
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellItemEnchantmentFlags),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellItemEnchantmentFlags,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -23670,13 +24084,13 @@ abstract final class GameDataFieldSemantics {
       ),
       'RequiredSkillID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentRequiredSkillId,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentRequiredSkillId,
         ),
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
       ),
       'Src_itemID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentSrcItemId,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentSrcItemId,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
@@ -23684,7 +24098,8 @@ abstract final class GameDataFieldSemantics {
     'foxy.dbc_spell_item_enchantment_condition': {
       'Lt_operandType0': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionLtOperandType0,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionLtOperandType0,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnchantmentUnused),
@@ -23696,7 +24111,8 @@ abstract final class GameDataFieldSemantics {
       ),
       'Lt_operandType1': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionLtOperandType1,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionLtOperandType1,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnchantmentUnused),
@@ -23708,7 +24124,8 @@ abstract final class GameDataFieldSemantics {
       ),
       'Lt_operandType2': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionLtOperandType2,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionLtOperandType2,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnchantmentUnused),
@@ -23720,7 +24137,8 @@ abstract final class GameDataFieldSemantics {
       ),
       'Lt_operandType3': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionLtOperandType3,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionLtOperandType3,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnchantmentUnused),
@@ -23732,7 +24150,8 @@ abstract final class GameDataFieldSemantics {
       ),
       'Lt_operandType4': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionLtOperandType4,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionLtOperandType4,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnchantmentUnused),
@@ -23744,105 +24163,110 @@ abstract final class GameDataFieldSemantics {
       ),
       'Operator0': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionOperator0,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionOperator0,
         ),
         dependsOn: ['Lt_operandType0'],
         branches: SpellItemEnchantmentFieldSemantics.comparator,
       ),
       'Operator1': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionOperator1,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionOperator1,
         ),
         dependsOn: ['Lt_operandType1'],
         branches: SpellItemEnchantmentFieldSemantics.comparator,
       ),
       'Operator2': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionOperator2,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionOperator2,
         ),
         dependsOn: ['Lt_operandType2'],
         branches: SpellItemEnchantmentFieldSemantics.comparator,
       ),
       'Operator3': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionOperator3,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionOperator3,
         ),
         dependsOn: ['Lt_operandType3'],
         branches: SpellItemEnchantmentFieldSemantics.comparator,
       ),
       'Operator4': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionOperator4,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionOperator4,
         ),
         dependsOn: ['Lt_operandType4'],
         branches: SpellItemEnchantmentFieldSemantics.comparator,
       ),
       'Rt_operand0': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperand0,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionRtOperand0,
         ),
         dependsOn: ['Lt_operandType0', 'Rt_operandType0'],
         branches: SpellItemEnchantmentFieldSemantics.quantity,
       ),
       'Rt_operand1': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperand1,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionRtOperand1,
         ),
         dependsOn: ['Lt_operandType1', 'Rt_operandType1'],
         branches: SpellItemEnchantmentFieldSemantics.quantity,
       ),
       'Rt_operand2': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperand2,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionRtOperand2,
         ),
         dependsOn: ['Lt_operandType2', 'Rt_operandType2'],
         branches: SpellItemEnchantmentFieldSemantics.quantity,
       ),
       'Rt_operand3': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperand3,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionRtOperand3,
         ),
         dependsOn: ['Lt_operandType3', 'Rt_operandType3'],
         branches: SpellItemEnchantmentFieldSemantics.quantity,
       ),
       'Rt_operand4': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperand4,
+          FoxyMessageId.metadataSpellSpellItemEnchantmentConditionRtOperand4,
         ),
         dependsOn: ['Lt_operandType4', 'Rt_operandType4'],
         branches: SpellItemEnchantmentFieldSemantics.quantity,
       ),
       'Rt_operandType0': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperandType0,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionRtOperandType0,
         ),
         dependsOn: ['Lt_operandType0'],
         branches: SpellItemEnchantmentFieldSemantics.rightOperand,
       ),
       'Rt_operandType1': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperandType1,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionRtOperandType1,
         ),
         dependsOn: ['Lt_operandType1'],
         branches: SpellItemEnchantmentFieldSemantics.rightOperand,
       ),
       'Rt_operandType2': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperandType2,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionRtOperandType2,
         ),
         dependsOn: ['Lt_operandType2'],
         branches: SpellItemEnchantmentFieldSemantics.rightOperand,
       ),
       'Rt_operandType3': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperandType3,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionRtOperandType3,
         ),
         dependsOn: ['Lt_operandType3'],
         branches: SpellItemEnchantmentFieldSemantics.rightOperand,
       ),
       'Rt_operandType4': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellItemEnchantmentConditionRtOperandType4,
+          FoxyMessageId
+              .metadataSpellSpellItemEnchantmentConditionRtOperandType4,
         ),
         dependsOn: ['Lt_operandType4'],
         branches: SpellItemEnchantmentFieldSemantics.rightOperand,
@@ -23850,7 +24274,7 @@ abstract final class GameDataFieldSemantics {
     },
     'foxy.dbc_talent': {
       'Flags': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentFlags),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameTalentOptionsTalentAddToSpellBookOptionsValue0,
@@ -23861,65 +24285,65 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'PrereqTalent0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentPrereqTalent0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentPrereqTalent0),
         reference: ColumnReference(table: 'foxy.dbc_talent', column: 'ID'),
       ),
       'PrereqTalent1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentPrereqTalent1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentPrereqTalent1),
         reference: ColumnReference(table: 'foxy.dbc_talent', column: 'ID'),
       ),
       'PrereqTalent2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentPrereqTalent2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentPrereqTalent2),
         reference: ColumnReference(table: 'foxy.dbc_talent', column: 'ID'),
       ),
       'RequiredSpellID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentRequiredSpellId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentRequiredSpellId),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank0),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank0),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank1),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank1),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank2),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank2),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank3),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank3),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank4),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank4),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank5),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank5),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank6),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank6),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank7),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank7),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellRank8': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentSpellRank8),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentSpellRank8),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'TabID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataTalentTabId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellTalentTabId),
         reference: ColumnReference(table: 'foxy.dbc_talent_tab', column: 'ID'),
       ),
     },
     'game_event': {
       'announce': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventAnnounce),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameEventAnnounce),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGameEventOptionsAnnounceModesValue0,
@@ -23933,9 +24357,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'end_time': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventEndTime),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameEventEndTime),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameEventEndTimeDescription,
+          FoxyMessageId.metadataWorldGameEventEndTimeDescription,
         ),
       ),
       'holiday': ColumnSemantics.reference(
@@ -23943,31 +24367,33 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_holidays', column: 'ID'),
       ),
       'holidayStage': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventHolidayStage),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameEventHolidayStage),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameEventHolidayStageDescription,
+          FoxyMessageId.metadataWorldGameEventHolidayStageDescription,
         ),
       ),
       'length': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextDuration),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextDuration,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameEventLengthDescription,
+          FoxyMessageId.metadataWorldGameEventLengthDescription,
         ),
       ),
       'occurence': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventOccurence),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameEventOccurence),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameEventOccurenceDescription,
+          FoxyMessageId.metadataWorldGameEventOccurenceDescription,
         ),
       ),
       'start_time': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventStartTime),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameEventStartTime),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameEventStartTimeDescription,
+          FoxyMessageId.metadataWorldGameEventStartTimeDescription,
         ),
       ),
       'world_event': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGameEventOptionsWorldEventTypesValue0,
@@ -23997,7 +24423,8 @@ abstract final class GameDataFieldSemantics {
           table: 'game_event',
           column: 'eventEntry',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataGameEventCreatureEventEntryNegativeMeaning,
+            FoxyMessageId
+                .metadataWorldGameEventCreatureEventEntryNegativeMeaning,
           ),
         ),
       ),
@@ -24016,7 +24443,9 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
@@ -24027,7 +24456,8 @@ abstract final class GameDataFieldSemantics {
           table: 'game_event',
           column: 'eventEntry',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataGameEventCreatureEventEntryNegativeMeaning,
+            FoxyMessageId
+                .metadataWorldGameEventCreatureEventEntryNegativeMeaning,
           ),
         ),
       ),
@@ -24042,20 +24472,26 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
       ),
       'id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventGameObjectQuestId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameEventGameObjectQuestId,
+        ),
         reference: ColumnReference(
           table: 'gameobject_template',
           column: 'entry',
         ),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'game_event_npc_vendor': {
       'ExtendedCost': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcVendorExtendedCost),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcVendorExtendedCost,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_item_extended_cost',
           column: 'ID',
@@ -24066,11 +24502,15 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
       ),
       'guid': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameEventNpcVendorGuid),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameEventNpcVendorGuid,
+        ),
         reference: ColumnReference(table: 'creature', column: 'guid'),
       ),
       'item': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestItemItemId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureQuestItemItemId,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
@@ -24091,7 +24531,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'prerequisite_event': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGameEventPrerequisitePrerequisiteEvent,
+          FoxyMessageId.metadataWorldGameEventPrerequisitePrerequisiteEvent,
         ),
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
       ),
@@ -24102,25 +24542,29 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
       ),
       'questId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'game_tele': {
       'map': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMapId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureMapId),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
     },
     'gameobject': {
       'animprogress': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectAnimProgress),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectAnimProgress,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectAnimProgressDescription,
+          FoxyMessageId.metadataWorldGameObjectAnimProgressDescription,
         ),
       ),
       'areaId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureAreaId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureAreaId),
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'id': ColumnSemantics.reference(
@@ -24133,55 +24577,57 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'map': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMapId),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureMapId),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'orientation': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureOrientation),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOrientation,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectOrientationDescription,
+          FoxyMessageId.metadataWorldGameObjectOrientationDescription,
         ),
       ),
       'phaseMask': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreaturePhaseMask),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreaturePhaseMask),
         specialValues: {
           1: FoxyMessage.of(
-            FoxyMessageId.metadataCreaturePhaseMaskSpecialValues,
+            FoxyMessageId.metadataCreatureCreaturePhaseMaskSpecialValues,
           ),
           65535: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureVisibleInAllPhases,
+            FoxyMessageId.metadataCreatureCreatureVisibleInAllPhases,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectPhaseMaskDescription,
+          FoxyMessageId.metadataWorldGameObjectPhaseMaskDescription,
         ),
       ),
       'rotation0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectRotation0),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameObjectRotation0),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectRotation0Description,
+          FoxyMessageId.metadataWorldGameObjectRotation0Description,
         ),
       ),
       'rotation1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectRotation1),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameObjectRotation1),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectRotation1Description,
+          FoxyMessageId.metadataWorldGameObjectRotation1Description,
         ),
       ),
       'rotation2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectRotation2),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameObjectRotation2),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectRotation2Description,
+          FoxyMessageId.metadataWorldGameObjectRotation2Description,
         ),
       ),
       'rotation3': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectRotation3),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameObjectRotation3),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectRotation3Description,
+          FoxyMessageId.metadataWorldGameObjectRotation3Description,
         ),
       ),
       'spawnMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpawnMask),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureCreatureSpawnMask),
         flags: [
           ColumnFlag(
             value: 1,
@@ -24209,17 +24655,19 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectSpawnMaskDescription,
+          FoxyMessageId.metadataWorldGameObjectSpawnMaskDescription,
         ),
       ),
       'spawntimesecs': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureSpawnTimeSecs),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureSpawnTimeSecs,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectSpawnTimeSecsDescription,
+          FoxyMessageId.metadataWorldGameObjectSpawnTimeSecsDescription,
         ),
       ),
       'state': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectState),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldGameObjectState),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGameObjectOptionsStateOptionsValue0,
@@ -24242,7 +24690,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'invisibilityType': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectAddonInvisibilityType,
+          FoxyMessageId.metadataWorldGameObjectAddonInvisibilityType,
         ),
         values: {
           0: FoxyMessage.of(
@@ -24284,32 +24732,36 @@ abstract final class GameDataFieldSemantics {
     },
     'gameobject_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -24356,35 +24808,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -24396,207 +24849,275 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'gameobject_questender': {
       'id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectQuestEnderId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestGameObjectQuestEnderId,
+        ),
         reference: ColumnReference(
           table: 'gameobject_template',
           column: 'entry',
         ),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'gameobject_questitem': {
       'GameObjectEntry': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectQuestEnderId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestGameObjectQuestEnderId,
+        ),
         reference: ColumnReference(
           table: 'gameobject_template',
           column: 'entry',
         ),
       ),
       'ItemId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestItemItemId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureQuestItemItemId,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'gameobject_queststarter': {
       'id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectQuestEnderId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestGameObjectQuestEnderId,
+        ),
         reference: ColumnReference(
           table: 'gameobject_template',
           column: 'entry',
         ),
       ),
       'quest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'gameobject_template': {
       'AIName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateAiName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateAiName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateAiNameDescription,
+          FoxyMessageId.metadataWorldGameObjectTemplateAiNameDescription,
         ),
       ),
       'Data0': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData0,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data0,
       ),
       'Data1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData1,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data1,
       ),
       'Data10': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData10),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData10,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data10,
       ),
       'Data11': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData11),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData11,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data11,
       ),
       'Data12': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData12),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData12,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data12,
       ),
       'Data13': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData13),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData13,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data13,
       ),
       'Data14': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData14),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData14,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data14,
       ),
       'Data15': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData15),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData15,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data15,
       ),
       'Data16': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData16),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData16,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data16,
       ),
       'Data17': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData17),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData17,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data17,
       ),
       'Data18': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData18),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData18,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data18,
       ),
       'Data19': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData19),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData19,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data19,
       ),
       'Data2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData2,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data2,
       ),
       'Data20': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData20),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData20,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data20,
       ),
       'Data21': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData21),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData21,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data21,
       ),
       'Data22': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData22),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData22,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data22,
       ),
       'Data23': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData23),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData23,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data23,
       ),
       'Data3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData3,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data3,
       ),
       'Data4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData4,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data4,
       ),
       'Data5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData5,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data5,
       ),
       'Data6': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData6,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data6,
       ),
       'Data7': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData7),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData7,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data7,
       ),
       'Data8': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData8),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData8,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data8,
       ),
       'Data9': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateData9),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateData9,
+        ),
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data9,
       ),
       'IconName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateIconName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateIconName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateIconNameDescription,
+          FoxyMessageId.metadataWorldGameObjectTemplateIconNameDescription,
         ),
       ),
       'ScriptName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateScriptName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateScriptName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateScriptNameDescription,
+          FoxyMessageId.metadataWorldGameObjectTemplateScriptNameDescription,
         ),
       ),
       'VerifiedBuild': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuild,
+          FoxyMessageId.metadataCreatureCreatureTemplateVerifiedBuild,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuildDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateVerifiedBuildDescription,
         ),
       ),
       'castBarCaption': ColumnSemantics.text(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateCastBarCaption,
+          FoxyMessageId.metadataWorldGameObjectTemplateCastBarCaption,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateCastBarCaptionDescription,
+          FoxyMessageId
+              .metadataWorldGameObjectTemplateCastBarCaptionDescription,
         ),
       ),
       'displayId': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateDisplayId,
+          FoxyMessageId.metadataWorldGameObjectTemplateDisplayId,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_game_object_display_info',
@@ -24604,9 +25125,11 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'size': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGameObjectTemplateSize),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldGameObjectTemplateSize,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateSizeDescription,
+          FoxyMessageId.metadataWorldGameObjectTemplateSizeDescription,
         ),
       ),
       'type': ColumnSemantics.enumValues(
@@ -24744,7 +25267,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'flags': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGameObjectTemplateAddonFlags,
+          FoxyMessageId.metadataWorldGameObjectTemplateAddonFlags,
         ),
         flags: [
           ColumnFlag(
@@ -24813,58 +25336,68 @@ abstract final class GameDataFieldSemantics {
     'gossip_menu_option': {
       'ActionMenuID': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionActionMenuId,
+          FoxyMessageId.metadataDialogueGossipMenuOptionActionMenuId,
         ),
         dependsOn: ['OptionType', 'ActionMenuID'],
         branches: GossipMenuOptionFieldSemantics.actionMenuId,
       ),
       'ActionPoiID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionActionPoiId,
+          FoxyMessageId.metadataDialogueGossipMenuOptionActionPoiId,
         ),
         reference: ColumnReference(table: 'points_of_interest', column: 'ID'),
       ),
       'BoxBroadcastTextID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionBoxBroadcastTextId,
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxBroadcastTextId,
         ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BoxCoded': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataGossipMenuOptionBoxCoded),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxCoded,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionBoxCodedDescription,
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxCodedDescription,
         ),
       ),
       'BoxMoney': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataGossipMenuOptionBoxMoney),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxMoney,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionBoxMoneyDescription,
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxMoneyDescription,
         ),
       ),
       'BoxText': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataGossipMenuOptionBoxText),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxText,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionBoxTextDescription,
+          FoxyMessageId.metadataDialogueGossipMenuOptionBoxTextDescription,
         ),
       ),
       'MenuID': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataGossipMenuOptionMenuId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueGossipMenuOptionMenuId,
+        ),
         dependsOn: ['MenuID'],
         branches: GossipMenuOptionFieldSemantics.menuId,
       ),
       'OptionBroadcastTextID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionOptionBroadcastTextId,
+          FoxyMessageId.metadataDialogueGossipMenuOptionOptionBroadcastTextId,
         ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'OptionIcon': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataGossipMenuOptionOptionIcon),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueGossipMenuOptionOptionIcon,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsGossipOptionIconsValue0,
@@ -24927,7 +25460,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'OptionNpcFlag': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionOptionNpcFlag,
+          FoxyMessageId.metadataDialogueGossipMenuOptionOptionNpcFlag,
         ),
         flags: [
           ColumnFlag(
@@ -25085,9 +25618,11 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'OptionText': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataGossipMenuOptionOptionText),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueGossipMenuOptionOptionText,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataGossipMenuOptionOptionTextDescription,
+          FoxyMessageId.metadataDialogueGossipMenuOptionOptionTextDescription,
         ),
       ),
       'OptionType': ColumnSemantics.enumValues(
@@ -25159,71 +25694,81 @@ abstract final class GameDataFieldSemantics {
     },
     'instance_template': {
       'allowMount': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataInstanceTemplateAllowMount),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldInstanceTemplateAllowMount,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
       ),
       'map': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataDungeonAccessTemplateMapId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldDungeonAccessTemplateMapId,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'parent': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataInstanceTemplateParent),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldInstanceTemplateParent,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
     },
     'item_enchantment_template': {
       'chance': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemEnchantmentTemplateChance,
+          FoxyMessageId.metadataItemItemEnchantmentTemplateChance,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemEnchantmentTemplateChanceDescription,
+          FoxyMessageId.metadataItemItemEnchantmentTemplateChanceDescription,
         ),
       ),
       'ench': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemEnchantmentTemplateEnch,
+          FoxyMessageId.metadataItemItemEnchantmentTemplateEnch,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemEnchantmentTemplateEnchDescription,
+          FoxyMessageId.metadataItemItemEnchantmentTemplateEnchDescription,
         ),
       ),
     },
     'item_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'Entry': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemLootTemplateEntry),
+        label: FoxyMessage.of(FoxyMessageId.metadataLootItemLootTemplateEntry),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -25270,35 +25815,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -25310,13 +25856,15 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'item_template': {
       'AllowableClass': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateAllowableClass),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateAllowableClass,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -25361,7 +25909,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'AllowableRace': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateAllowableRace),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateAllowableRace,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -25407,14 +25957,14 @@ abstract final class GameDataFieldSemantics {
       ),
       'ArmorDamageModifier': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateArmorDamageModifier,
+          FoxyMessageId.metadataItemItemTemplateArmorDamageModifier,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateArmorDamageModifierDescription,
+          FoxyMessageId.metadataItemItemTemplateArmorDamageModifierDescription,
         ),
       ),
       'BagFamily': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateBagFamily),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateBagFamily),
         flags: [
           ColumnFlag(
             value: 1,
@@ -25505,29 +26055,31 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'BuyCount': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateBuyCount),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateBuyCount),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateBuyCountDescription,
+          FoxyMessageId.metadataItemItemTemplateBuyCountDescription,
         ),
       ),
       'BuyPrice': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateBuyPrice),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateBuyPrice),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateBuyPriceDescription,
+          FoxyMessageId.metadataItemItemTemplateBuyPriceDescription,
         ),
       ),
       'DisenchantID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateDisenchantId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateDisenchantId,
+        ),
         reference: ColumnReference(
           table: 'disenchant_loot_template',
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateDisenchantIdDescription,
+          FoxyMessageId.metadataItemItemTemplateDisenchantIdDescription,
         ),
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -25724,7 +26276,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'FlagsExtra': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateFlagsExtra),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateFlagsExtra,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -25917,7 +26471,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'FoodType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateFoodType),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateFoodType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -25954,11 +26508,13 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'HolidayId': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateHolidayId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateHolidayId),
         reference: ColumnReference(table: 'foxy.dbc_holidays', column: 'ID'),
       ),
       'InventoryType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateInventoryType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateInventoryType,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameItemEnumsOther),
           1: FoxyMessage.of(
@@ -26041,7 +26597,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ItemLimitCategory': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateItemLimitCategory,
+          FoxyMessageId.metadataItemItemTemplateItemLimitCategory,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_item_limit_category',
@@ -26049,7 +26605,9 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'LanguageID': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextLanguage),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextLanguage,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -26108,12 +26666,12 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'Map': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateMapId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateMapId),
         dependsOn: ['Map'],
         branches: ItemFieldSemantics.mapId,
       ),
       'Material': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemMaterial),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemMaterial),
         values: {
           -1: FoxyMessage.of(FoxyMessageId.gameItemEnumsConsumable),
           0: FoxyMessage.of(
@@ -26138,7 +26696,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'PageMaterial': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplatePageMaterial),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplatePageMaterial,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(
@@ -26169,7 +26729,7 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'page_text', column: 'ID'),
       ),
       'Quality': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateQuality),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateQuality),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameItemQuality0),
           1: FoxyMessage.of(FoxyMessageId.gameItemQuality1),
@@ -26198,34 +26758,37 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'RangedModRange': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateRangedModRange),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateRangedModRange,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateRangedModRangeDescription,
+          FoxyMessageId.metadataItemItemTemplateRangedModRangeDescription,
         ),
       ),
       'RequiredDisenchantSkill': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateRequiredDisenchantSkill,
+          FoxyMessageId.metadataItemItemTemplateRequiredDisenchantSkill,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateRequiredDisenchantSkillSpecialValues,
+                .metadataItemItemTemplateRequiredDisenchantSkillSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateRequiredDisenchantSkillDescription,
+          FoxyMessageId
+              .metadataItemItemTemplateRequiredDisenchantSkillDescription,
         ),
       ),
       'RequiredReputationFaction': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateRequiredReputationFaction,
+          FoxyMessageId.metadataItemItemTemplateRequiredReputationFaction,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RequiredReputationRank': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateRequiredReputationRank,
+          FoxyMessageId.metadataItemItemTemplateRequiredReputationRank,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryReputationRanksHated),
@@ -26241,7 +26804,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'RequiredSkill': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateRequiredSkill),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateRequiredSkill,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
       ),
       'ScalingStatDistribution': ColumnSemantics.reference(
@@ -26255,7 +26820,7 @@ abstract final class GameDataFieldSemantics {
       ),
       'ScalingStatValue': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateScalingStatValue,
+          FoxyMessageId.metadataItemItemTemplateScalingStatValue,
         ),
         flags: [
           ColumnFlag(
@@ -26395,38 +26960,43 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ScriptName': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTemplateScriptName),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTemplateScriptName,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateScriptNameDescription,
+          FoxyMessageId.metadataItemItemTemplateScriptNameDescription,
         ),
       ),
       'SellPrice': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSellPrice),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateSellPrice),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSellPriceSpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSellPriceSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSellPriceDescription,
+          FoxyMessageId.metadataItemItemTemplateSellPriceDescription,
         ),
       ),
       'SoundOverrideSubclass': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSoundOverrideSubclass,
+          FoxyMessageId.metadataItemItemTemplateSoundOverrideSubclass,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateSoundOverrideSubclassSpecialValues,
+                .metadataItemItemTemplateSoundOverrideSubclassSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSoundOverrideSubclassDescription,
+          FoxyMessageId
+              .metadataItemItemTemplateSoundOverrideSubclassDescription,
         ),
       ),
       'TotemCategory': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateTotemCategory),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateTotemCategory,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_totem_category',
           column: 'ID',
@@ -26434,14 +27004,15 @@ abstract final class GameDataFieldSemantics {
       ),
       'VerifiedBuild': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuild,
+          FoxyMessageId.metadataCreatureCreatureTemplateVerifiedBuild,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuildDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateVerifiedBuildDescription,
         ),
       ),
       'ammo_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateAmmoType),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateAmmoType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           2: FoxyMessage.of(FoxyMessageId.gameItemEnumsArrow),
@@ -26449,11 +27020,11 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'area': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateArea),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateArea),
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'bonding': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateBonding),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateBonding),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameItemEnumsItemBondingOptionsValue0,
@@ -26476,7 +27047,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'class': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemClassId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemClassId),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameItemEnumsConsumable),
           1: FoxyMessage.of(FoxyMessageId.gameItemEnumsItemClassOptionsValue1),
@@ -26502,9 +27073,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'delay': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateDelay),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateDelay),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateDelayDescription,
+          FoxyMessageId.metadataItemItemTemplateDelayDescription,
         ),
       ),
       'displayid': ColumnSemantics.reference(
@@ -26515,7 +27086,7 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'dmg_type1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateDmgType1),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateDmgType1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossarySchoolsPhysical),
           1: FoxyMessage.of(FoxyMessageId.gameGlossarySchoolsHoly),
@@ -26527,7 +27098,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'dmg_type2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateDmgType2),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateDmgType2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossarySchoolsPhysical),
           1: FoxyMessage.of(FoxyMessageId.gameGlossarySchoolsHoly),
@@ -26539,18 +27110,20 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'duration': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateDuration),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateDuration),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateDurationSpecialValues,
+            FoxyMessageId.metadataItemItemTemplateDurationSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateDurationDescription,
+          FoxyMessageId.metadataItemItemTemplateDurationDescription,
         ),
       ),
       'flagsCustom': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateFlagsCustom),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateFlagsCustom,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -26577,26 +27150,28 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_item_set', column: 'ID'),
       ),
       'lockid': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateLockid),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateLockid),
         reference: ColumnReference(table: 'foxy.dbc_lock', column: 'ID'),
       ),
       'maxcount': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateMaxcount),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateMaxcount),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateMaxcountSpecialValues,
+            FoxyMessageId.metadataItemItemTemplateMaxcountSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateMaxcountDescription,
+          FoxyMessageId.metadataItemItemTemplateMaxcountDescription,
         ),
       ),
       'requiredspell': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateRequiredSpell),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateRequiredSpell,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'sheath': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemSheatheType),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemSheatheType),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNone),
           1: FoxyMessage.of(FoxyMessageId.gameItemEnumsItemSheathOptionsValue1),
@@ -26609,14 +27184,18 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'socketBonus': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSocketBonus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSocketBonus,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell_item_enchantment',
           column: 'ID',
         ),
       ),
       'socketColor_1': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSocketColor1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSocketColor1,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -26637,7 +27216,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'socketColor_2': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSocketColor2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSocketColor2,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -26658,7 +27239,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'socketColor_3': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSocketColor3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSocketColor3,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -26680,276 +27263,321 @@ abstract final class GameDataFieldSemantics {
       ),
       'spellcategorycooldown_1': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown1,
+          FoxyMessageId.metadataItemItemTemplateSpellCategoryCooldown1,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+                .metadataItemItemTemplateSpellCategoryCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown1Description,
+          FoxyMessageId
+              .metadataItemItemTemplateSpellCategoryCooldown1Description,
         ),
       ),
       'spellcategorycooldown_2': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown2,
+          FoxyMessageId.metadataItemItemTemplateSpellCategoryCooldown2,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+                .metadataItemItemTemplateSpellCategoryCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown1Description,
+          FoxyMessageId
+              .metadataItemItemTemplateSpellCategoryCooldown1Description,
         ),
       ),
       'spellcategorycooldown_3': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown3,
+          FoxyMessageId.metadataItemItemTemplateSpellCategoryCooldown3,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+                .metadataItemItemTemplateSpellCategoryCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown1Description,
+          FoxyMessageId
+              .metadataItemItemTemplateSpellCategoryCooldown1Description,
         ),
       ),
       'spellcategorycooldown_4': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown4,
+          FoxyMessageId.metadataItemItemTemplateSpellCategoryCooldown4,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+                .metadataItemItemTemplateSpellCategoryCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown1Description,
+          FoxyMessageId
+              .metadataItemItemTemplateSpellCategoryCooldown1Description,
         ),
       ),
       'spellcategorycooldown_5': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown5,
+          FoxyMessageId.metadataItemItemTemplateSpellCategoryCooldown5,
         ),
         specialValues: {
           -1: FoxyMessage.of(
             FoxyMessageId
-                .metadataItemTemplateSpellCategoryCooldown1SpecialValues,
+                .metadataItemItemTemplateSpellCategoryCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCategoryCooldown1Description,
+          FoxyMessageId
+              .metadataItemItemTemplateSpellCategoryCooldown1Description,
         ),
       ),
       'spellcharges_1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCharges1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCharges1,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCharges1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCharges1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCharges1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCharges1Description,
         ),
       ),
       'spellcharges_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCharges2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCharges2,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCharges1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCharges1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCharges1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCharges1Description,
         ),
       ),
       'spellcharges_3': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCharges3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCharges3,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCharges1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCharges1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCharges1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCharges1Description,
         ),
       ),
       'spellcharges_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCharges4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCharges4,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCharges1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCharges1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCharges1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCharges1Description,
         ),
       ),
       'spellcharges_5': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCharges5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCharges5,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCharges1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCharges1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCharges1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCharges1Description,
         ),
       ),
       'spellcooldown_1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCooldown1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown1,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCooldown1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCooldown1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown1Description,
         ),
       ),
       'spellcooldown_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCooldown2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown2,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCooldown1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCooldown1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown1Description,
         ),
       ),
       'spellcooldown_3': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCooldown3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown3,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCooldown1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCooldown1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown1Description,
         ),
       ),
       'spellcooldown_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCooldown4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown4,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCooldown1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCooldown1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown1Description,
         ),
       ),
       'spellcooldown_5': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellCooldown5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown5,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataItemTemplateSpellCooldown1SpecialValues,
+            FoxyMessageId.metadataItemItemTemplateSpellCooldown1SpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellCooldown1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellCooldown1Description,
         ),
       ),
       'spellid_1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellId1),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateSpellId1),
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.spell,
       ),
       'spellid_2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellId2),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateSpellId2),
         dependsOn: ['spellid_2'],
         branches: ItemFieldSemantics.spell,
       ),
       'spellid_3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellId3),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateSpellId3),
         dependsOn: ['spellid_1', 'spellid_3'],
         branches: ItemFieldSemantics.spell,
       ),
       'spellid_4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellId4),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateSpellId4),
         dependsOn: ['spellid_1', 'spellid_4'],
         branches: ItemFieldSemantics.spell,
       ),
       'spellid_5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellId5),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateSpellId5),
         dependsOn: ['spellid_1', 'spellid_5'],
         branches: ItemFieldSemantics.spell,
       ),
       'spellppmRate_1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellPpmRate1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellPpmRate1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate1Description,
         ),
       ),
       'spellppmRate_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellPpmRate2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellPpmRate1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate1Description,
         ),
       ),
       'spellppmRate_3': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellPpmRate3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate3,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellPpmRate1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate1Description,
         ),
       ),
       'spellppmRate_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellPpmRate4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate4,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellPpmRate1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate1Description,
         ),
       ),
       'spellppmRate_5': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellPpmRate5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate5,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateSpellPpmRate1Description,
+          FoxyMessageId.metadataItemItemTemplateSpellPpmRate1Description,
         ),
       ),
       'spelltrigger_1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellTrigger1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellTrigger1,
+        ),
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.trigger,
       ),
       'spelltrigger_2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellTrigger2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellTrigger2,
+        ),
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.secondTrigger,
       ),
       'spelltrigger_3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellTrigger3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellTrigger3,
+        ),
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.trigger,
       ),
       'spelltrigger_4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellTrigger4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellTrigger4,
+        ),
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.trigger,
       ),
       'spelltrigger_5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateSpellTrigger5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateSpellTrigger5,
+        ),
         dependsOn: ['spellid_1'],
         branches: ItemFieldSemantics.trigger,
       ),
       'stackable': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStackable),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStackable),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataItemTemplateStackableDescription,
+          FoxyMessageId.metadataItemItemTemplateStackableDescription,
         ),
       ),
       'startquest': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStartquest),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStartquest),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'stat_type1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType1),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType1),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27031,7 +27659,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type10': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType10),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType10),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27113,7 +27741,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType2),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType2),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27195,7 +27823,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type3': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType3),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType3),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27277,7 +27905,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type4': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType4),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType4),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27359,7 +27987,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type5': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType5),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType5),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27441,7 +28069,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type6': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType6),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType6),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27523,7 +28151,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type7': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType7),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType7),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27605,7 +28233,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type8': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType8),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType8),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27687,7 +28315,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'stat_type9': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateStatType9),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemItemTemplateStatType9),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsMana),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryStatsHealth),
@@ -27769,20 +28397,22 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'subclass': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataDbcItemSubclassId),
+        label: FoxyMessage.of(FoxyMessageId.metadataItemDbcItemSubclassId),
         dependsOn: ['class'],
         branches: ItemFieldSemantics.subclass,
       ),
     },
     'mail_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'Entry': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataMailLootTemplateEntry),
+        label: FoxyMessage.of(FoxyMessageId.metadataLootMailLootTemplateEntry),
         reference: ColumnReference(
           table: 'foxy.dbc_mail_template',
           column: 'ID',
@@ -27790,25 +28420,27 @@ abstract final class GameDataFieldSemantics {
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -27855,35 +28487,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -27895,42 +28528,48 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'milling_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'Entry': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataMillingLootTemplateEntry),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootMillingLootTemplateEntry,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -27977,35 +28616,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -28017,333 +28657,365 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'npc_text': {
       'BroadcastTextID0': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId0,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId1,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId2,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId3,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId4,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId5,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID6': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId6,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'BroadcastTextID7': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextBroadcastTextId7),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextBroadcastTextId7,
+        ),
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'Probability0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability0,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability0Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability0Description,
         ),
       ),
       'Probability1': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability1,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability1Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability1Description,
         ),
       ),
       'Probability2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability2,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability2Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability2Description,
         ),
       ),
       'Probability3': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability3,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability3Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability3Description,
         ),
       ),
       'Probability4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability4,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability4Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability4Description,
         ),
       ),
       'Probability5': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability5,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability5Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability5Description,
         ),
       ),
       'Probability6': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability6,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability6Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability6Description,
         ),
       ),
       'Probability7': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextProbability7),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataDialogueNpcTextProbability7,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextProbability7Description,
+          FoxyMessageId.metadataDialogueNpcTextProbability7Description,
         ),
       ),
       'em0_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm00),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm00),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em0_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm01),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm01),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em0_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm02),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm02),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em0_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm03),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm03),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em0_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm04),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm04),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em0_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm05),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm05),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em1_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm10),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm10),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em1_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm11),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm11),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em1_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm12),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm12),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em1_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm13),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm13),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em1_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm14),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm14),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em1_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm15),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm15),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em2_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm20),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm20),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em2_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm21),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm21),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em2_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm22),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm22),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em2_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm23),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm23),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em2_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm24),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm24),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em2_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm25),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm25),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em3_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm30),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm30),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em3_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm31),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm31),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em3_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm32),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm32),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em3_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm33),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm33),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em3_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm34),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm34),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em3_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm35),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm35),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em4_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm40),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm40),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em4_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm41),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm41),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em4_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm42),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm42),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em4_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm43),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm43),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em4_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm44),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm44),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em4_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm45),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm45),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em5_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm50),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm50),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em5_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm51),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm51),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em5_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm52),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm52),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em5_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm53),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm53),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em5_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm54),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm54),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em5_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm55),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm55),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em6_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm60),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm60),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em6_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm61),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm61),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em6_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm62),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm62),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em6_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm63),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm63),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em6_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm64),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm64),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em6_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm65),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm65),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em7_0': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm70),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm70),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em7_1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm71),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm71),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em7_2': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm72),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm72),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em7_3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm73),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm73),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em7_4': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm74),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm74),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextEm00Description,
+          FoxyMessageId.metadataDialogueNpcTextEm00Description,
         ),
       ),
       'em7_5': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextEm75),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextEm75),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'lang0': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang0),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang0),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28402,7 +29074,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang1': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang1),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang1),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28461,7 +29133,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang2': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang2),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang2),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28520,7 +29192,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang3': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang3),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang3),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28579,7 +29251,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang4': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang4),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang4),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28638,7 +29310,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang5': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang5),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang5),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28697,7 +29369,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang6': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang6),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang6),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28756,7 +29428,7 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'lang7': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextLang7),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextLang7),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameGossipMenuOptionOptionsNpcTextLanguagesValue0,
@@ -28815,179 +29487,187 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'text0_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText00),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText00),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text0_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText01),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText01),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText01Description,
+          FoxyMessageId.metadataDialogueNpcTextText01Description,
         ),
       ),
       'text1_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText10),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText10),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text1_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText11),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText11),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText11Description,
+          FoxyMessageId.metadataDialogueNpcTextText11Description,
         ),
       ),
       'text2_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText20),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText20),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text2_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText21),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText21),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText21Description,
+          FoxyMessageId.metadataDialogueNpcTextText21Description,
         ),
       ),
       'text3_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText30),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText30),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text3_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText31),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText31),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText31Description,
+          FoxyMessageId.metadataDialogueNpcTextText31Description,
         ),
       ),
       'text4_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText40),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText40),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text4_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText41),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText41),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText41Description,
+          FoxyMessageId.metadataDialogueNpcTextText41Description,
         ),
       ),
       'text5_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText50),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText50),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text5_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText51),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText51),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText51Description,
+          FoxyMessageId.metadataDialogueNpcTextText51Description,
         ),
       ),
       'text6_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText60),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText60),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text6_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText61),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText61),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText61Description,
+          FoxyMessageId.metadataDialogueNpcTextText61Description,
         ),
       ),
       'text7_0': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText70),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText70),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText00Description,
+          FoxyMessageId.metadataDialogueNpcTextText00Description,
         ),
       ),
       'text7_1': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTextText71),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialogueNpcTextText71),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTextText71Description,
+          FoxyMessageId.metadataDialogueNpcTextText71Description,
         ),
       ),
     },
     'npc_vendor': {
       'ExtendedCost': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcVendorExtendedCost),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcVendorExtendedCost,
+        ),
         reference: ColumnReference(
           table: 'foxy.dbc_item_extended_cost',
           column: 'ID',
         ),
       ),
       'incrtime': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcVendorIncrtime),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureNpcVendorIncrtime),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcVendorIncrtimeDescription,
+          FoxyMessageId.metadataCreatureNpcVendorIncrtimeDescription,
         ),
       ),
       'item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcVendorItem),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureNpcVendorItem),
         dependsOn: ['item'],
         branches: NpcVendorFieldSemantics.item,
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcVendorItemDescription,
+          FoxyMessageId.metadataCreatureNpcVendorItemDescription,
         ),
       ),
       'maxcount': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcVendorMaxcount),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureNpcVendorMaxcount),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataNpcVendorMaxcountSpecialValues,
+            FoxyMessageId.metadataCreatureNpcVendorMaxcountSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcVendorMaxcountDescription,
+          FoxyMessageId.metadataCreatureNpcVendorMaxcountDescription,
         ),
       ),
       'slot': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcVendorSlot),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureNpcVendorSlot),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataNpcVendorSlotSpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataCreatureNpcVendorSlotSpecialValues,
+          ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcVendorSlotDescription,
+          FoxyMessageId.metadataCreatureNpcVendorSlotDescription,
         ),
       ),
     },
     'page_text': {
       'NextPageID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataPageTextNextPageId),
+        label: FoxyMessage.of(FoxyMessageId.metadataDialoguePageTextNextPageId),
         reference: ColumnReference(table: 'page_text', column: 'ID'),
       ),
     },
     'pickpocketing_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -29034,35 +29714,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -29074,14 +29755,14 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'playercreateinfo': {
       'class': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataPlayerCreateInfoActionLabelClass,
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionLabelClass,
         ),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryClassesWarrior),
@@ -29101,7 +29782,9 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'race': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataPlayerCreateInfoActionRace),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionRace,
+        ),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryRacesHuman),
           2: FoxyMessage.of(FoxyMessageId.gameGlossaryRacesOrc),
@@ -29116,21 +29799,21 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'zone': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataPlayerCreateInfoZone),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPlayerCreateInfoZone),
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
     },
     'playercreateinfo_action': {
       'action': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataPlayerCreateInfoActionAction,
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionAction,
         ),
         dependsOn: ['type'],
         branches: PlayerCreateInfoActionFieldSemantics.action,
       ),
       'class': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataPlayerCreateInfoActionLabelClass,
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionLabelClass,
         ),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryClassesWarrior),
@@ -29146,7 +29829,9 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'race': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataPlayerCreateInfoActionRace),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionRace,
+        ),
         values: {
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryRacesHuman),
           2: FoxyMessage.of(FoxyMessageId.gameGlossaryRacesOrc),
@@ -29192,7 +29877,9 @@ abstract final class GameDataFieldSemantics {
     },
     'playercreateinfo_cast_spell': {
       'classMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityClassMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityClassMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29237,7 +29924,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'raceMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityRaceMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityRaceMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29289,7 +29978,7 @@ abstract final class GameDataFieldSemantics {
     'playercreateinfo_item': {
       'class': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataPlayerCreateInfoActionLabelClass,
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionLabelClass,
         ),
         values: {
           0: FoxyMessage.of(
@@ -29309,11 +29998,15 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'itemid': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestItemItemId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureQuestItemItemId,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'race': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataPlayerCreateInfoActionRace),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldPlayerCreateInfoActionRace,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId
@@ -29334,7 +30027,9 @@ abstract final class GameDataFieldSemantics {
     },
     'playercreateinfo_skills': {
       'classMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityClassMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityClassMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29379,7 +30074,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'raceMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityRaceMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityRaceMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29424,7 +30121,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'skill': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataPlayerCreateInfoSkillSkill),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataWorldPlayerCreateInfoSkillSkill,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
       ),
     },
@@ -29434,7 +30133,9 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'classmask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityClassMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityClassMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29479,7 +30180,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'racemask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityRaceMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityRaceMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29526,9 +30229,9 @@ abstract final class GameDataFieldSemantics {
     },
     'pool_creature': {
       'chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataPoolCreatureChance),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPoolCreatureChance),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataPoolCreatureChanceDescription,
+          FoxyMessageId.metadataWorldPoolCreatureChanceDescription,
         ),
       ),
       'guid': ColumnSemantics.reference(
@@ -29542,9 +30245,9 @@ abstract final class GameDataFieldSemantics {
     },
     'pool_gameobject': {
       'chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataPoolCreatureChance),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPoolCreatureChance),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataPoolGameObjectChanceDescription,
+          FoxyMessageId.metadataWorldPoolGameObjectChanceDescription,
         ),
       ),
       'guid': ColumnSemantics.reference(
@@ -29558,23 +30261,25 @@ abstract final class GameDataFieldSemantics {
     },
     'pool_pool': {
       'chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataPoolCreatureChance),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPoolCreatureChance),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataPoolPoolChanceDescription,
+          FoxyMessageId.metadataWorldPoolPoolChanceDescription,
         ),
       ),
       'mother_pool': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataPoolPoolMotherPool),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPoolPoolMotherPool),
         reference: ColumnReference(table: 'pool_template', column: 'entry'),
       ),
       'pool_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataPoolPoolPoolId),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPoolPoolPoolId),
         reference: ColumnReference(table: 'pool_template', column: 'entry'),
       ),
     },
     'pool_quest': {
       'entry': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'pool_entry': ColumnSemantics.reference(
@@ -29584,51 +30289,55 @@ abstract final class GameDataFieldSemantics {
     },
     'pool_template': {
       'max_limit': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataPoolTemplateMaxLimit),
+        label: FoxyMessage.of(FoxyMessageId.metadataWorldPoolTemplateMaxLimit),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataPoolTemplateMaxLimitSpecialValues,
+            FoxyMessageId.metadataWorldPoolTemplateMaxLimitSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataPoolTemplateMaxLimitDescription,
+          FoxyMessageId.metadataWorldPoolTemplateMaxLimitDescription,
         ),
       ),
     },
     'prospecting_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'Entry': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataProspectingLootTemplateEntry,
+          FoxyMessageId.metadataLootProspectingLootTemplateEntry,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -29675,35 +30384,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -29715,25 +30425,25 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'quest_details': {
       'Emote1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote1),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote1),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Emote2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote2),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote2),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Emote3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote3),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote3),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Emote4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote4),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote4),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'ID': ColumnSemantics.reference(
@@ -29743,47 +30453,53 @@ abstract final class GameDataFieldSemantics {
     },
     'quest_offer_reward': {
       'Emote1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote1),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote1),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Emote2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote2),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote2),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Emote3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote3),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote3),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'Emote4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestDetailsEmote4),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestDetailsEmote4),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'ID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'quest_request_items': {
       'EmoteOnComplete': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestRequestItemsEmoteOnComplete,
+          FoxyMessageId.metadataQuestQuestRequestItemsEmoteOnComplete,
         ),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'EmoteOnIncomplete': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestRequestItemsEmoteOnIncomplete,
+          FoxyMessageId.metadataQuestQuestRequestItemsEmoteOnIncomplete,
         ),
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'ID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
     },
     'quest_template': {
       'AllowableRaces': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateAllowableRace),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateAllowableRace,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29827,11 +30543,11 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAllowableRacesDescription,
+          FoxyMessageId.metadataQuestQuestTemplateAllowableRacesDescription,
         ),
       ),
       'Flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataQuestQuestTemplateFlags),
         flags: [
           ColumnFlag(
             value: 1,
@@ -29956,47 +30672,57 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ItemDrop1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateItemDrop1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateItemDrop1,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemDrop2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateItemDrop2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateItemDrop2,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemDrop3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateItemDrop3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateItemDrop3,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'ItemDrop4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateItemDrop4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateItemDrop4,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'LogDescription': ColumnSemantics.text(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateLogDescription,
+          FoxyMessageId.metadataQuestQuestTemplateLogDescription,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateLogDescriptionDescription,
+          FoxyMessageId.metadataQuestQuestTemplateLogDescriptionDescription,
         ),
       ),
       'MinLevel': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataActivityLogPresentationMinLevel,
+          FoxyMessageId.metadataAppActivityLogPresentationMinLevel,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateMinLevelDescription,
+          FoxyMessageId.metadataQuestQuestTemplateMinLevelDescription,
         ),
       ),
       'POIContinent': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplatePoiContinent),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplatePoiContinent,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'QuestDescription': ColumnSemantics.text(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateQuestDescription,
+          FoxyMessageId.metadataQuestQuestTemplateQuestDescription,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateQuestDescriptionDescription,
+          FoxyMessageId.metadataQuestQuestTemplateQuestDescriptionDescription,
         ),
       ),
       'QuestInfoID': ColumnSemantics.reference(
@@ -30004,23 +30730,29 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_quest_info', column: 'ID'),
       ),
       'QuestLevel': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateQuestLevel),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateQuestLevel,
+        ),
         specialValues: {
           -1: FoxyMessage.of(
-            FoxyMessageId.metadataQuestTemplateQuestLevelSpecialValues,
+            FoxyMessageId.metadataQuestQuestTemplateQuestLevelSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateQuestLevelDescription,
+          FoxyMessageId.metadataQuestQuestTemplateQuestLevelDescription,
         ),
       ),
       'QuestSortID': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateQuestSortId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateQuestSortId,
+        ),
         dependsOn: ['QuestSortID'],
         branches: QuestFieldSemantics.questSortId,
       ),
       'QuestType': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateQuestType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateQuestType,
+        ),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameQuestEnumsQuestMethodOptionsValue0,
@@ -30033,278 +30765,298 @@ abstract final class GameDataFieldSemantics {
       ),
       'RequiredFactionId1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredFactionId1,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredFactionId1,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RequiredFactionId2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredFactionId2,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredFactionId2,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RequiredFactionValue1': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredFactionValue1,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredFactionValue1,
         ),
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataQuestTemplateAddonRequiredMinRepValueDescription,
+              .metadataQuestQuestTemplateAddonRequiredMinRepValueDescription,
         ),
       ),
       'RequiredFactionValue2': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredFactionValue2,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredFactionValue2,
         ),
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataQuestTemplateAddonRequiredMinRepValueDescription,
+              .metadataQuestQuestTemplateAddonRequiredMinRepValueDescription,
         ),
       ),
       'RequiredItemId1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredItemId1,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredItemId1,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredItemId2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredItemId2,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredItemId2,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredItemId3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredItemId3,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredItemId3,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredItemId4': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredItemId4,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredItemId4,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredItemId5': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredItemId5,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredItemId5,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredItemId6': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredItemId6,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredItemId6,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RequiredNpcOrGo1': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredNpcOrGo1,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredNpcOrGo1,
         ),
         dependsOn: ['RequiredNpcOrGo1'],
         branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RequiredNpcOrGo2': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredNpcOrGo2,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredNpcOrGo2,
         ),
         dependsOn: ['RequiredNpcOrGo2'],
         branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RequiredNpcOrGo3': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredNpcOrGo3,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredNpcOrGo3,
         ),
         dependsOn: ['RequiredNpcOrGo3'],
         branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RequiredNpcOrGo4': ColumnSemantics.conditional(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRequiredNpcOrGo4,
+          FoxyMessageId.metadataQuestQuestTemplateRequiredNpcOrGo4,
         ),
         dependsOn: ['RequiredNpcOrGo4'],
         branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RewardChoiceItemID1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardChoiceItemId1,
+          FoxyMessageId.metadataQuestQuestTemplateRewardChoiceItemId1,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardChoiceItemID2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardChoiceItemId2,
+          FoxyMessageId.metadataQuestQuestTemplateRewardChoiceItemId2,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardChoiceItemID3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardChoiceItemId3,
+          FoxyMessageId.metadataQuestQuestTemplateRewardChoiceItemId3,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardChoiceItemID4': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardChoiceItemId4,
+          FoxyMessageId.metadataQuestQuestTemplateRewardChoiceItemId4,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardChoiceItemID5': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardChoiceItemId5,
+          FoxyMessageId.metadataQuestQuestTemplateRewardChoiceItemId5,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardChoiceItemID6': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardChoiceItemId6,
+          FoxyMessageId.metadataQuestQuestTemplateRewardChoiceItemId6,
         ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardDisplaySpell': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardDisplaySpell,
+          FoxyMessageId.metadataQuestQuestTemplateRewardDisplaySpell,
         ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardDisplaySpellDescription,
+          FoxyMessageId.metadataQuestQuestTemplateRewardDisplaySpellDescription,
         ),
       ),
       'RewardFactionID1': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionId1,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionId1,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RewardFactionID2': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionId2,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionId2,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RewardFactionID3': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionId3,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionId3,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RewardFactionID4': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionId4,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionId4,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RewardFactionID5': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionId5,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionId5,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RewardFactionOverride1': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride1,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionOverride1,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionOverride1Description,
         ),
       ),
       'RewardFactionOverride2': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride2,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionOverride2,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionOverride1Description,
         ),
       ),
       'RewardFactionOverride3': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride3,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionOverride3,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionOverride1Description,
         ),
       ),
       'RewardFactionOverride4': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride4,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionOverride4,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionOverride1Description,
         ),
       ),
       'RewardFactionOverride5': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride5,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionOverride5,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionOverride1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionOverride1Description,
         ),
       ),
       'RewardFactionValue1': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue1,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionValue1,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionValue1Description,
         ),
       ),
       'RewardFactionValue2': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue2,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionValue2,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionValue1Description,
         ),
       ),
       'RewardFactionValue3': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue3,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionValue3,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionValue1Description,
         ),
       ),
       'RewardFactionValue4': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue4,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionValue4,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionValue1Description,
         ),
       ),
       'RewardFactionValue5': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue5,
+          FoxyMessageId.metadataQuestQuestTemplateRewardFactionValue5,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardFactionValue1Description,
+          FoxyMessageId
+              .metadataQuestQuestTemplateRewardFactionValue1Description,
         ),
       ),
       'RewardItem1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardItem1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardItem1,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardItem2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardItem2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardItem2,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardItem3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardItem3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardItem3,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardItem4': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardItem4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardItem4,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardMoney': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardMoney),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardMoney,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardMoneyDescription,
+          FoxyMessageId.metadataQuestQuestTemplateRewardMoneyDescription,
         ),
       ),
       'RewardMoneyDifficulty': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardMoneyDifficulty,
+          FoxyMessageId.metadataQuestQuestTemplateRewardMoneyDifficulty,
         ),
         values: {
           0: FoxyMessage.literal('0'),
@@ -30321,24 +31073,28 @@ abstract final class GameDataFieldSemantics {
       ),
       'RewardNextQuest': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonNextQuestId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonNextQuestId,
         ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'RewardSpell': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardSpell),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardSpell,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardSpellDescription,
+          FoxyMessageId.metadataQuestQuestTemplateRewardSpellDescription,
         ),
       ),
       'RewardTitle': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateRewardTitle),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateRewardTitle,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
       ),
       'RewardXPDifficulty': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateRewardXpDifficulty,
+          FoxyMessageId.metadataQuestQuestTemplateRewardXpDifficulty,
         ),
         values: {
           0: FoxyMessage.literal('0'),
@@ -30354,45 +31110,53 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'StartItem': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateStartItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateStartItem,
+        ),
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'SuggestedGroupNum': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateSuggestedGroupNum,
+          FoxyMessageId.metadataQuestQuestTemplateSuggestedGroupNum,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataQuestTemplateSuggestedGroupNumSpecialValues,
+            FoxyMessageId
+                .metadataQuestQuestTemplateSuggestedGroupNumSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateSuggestedGroupNumDescription,
+          FoxyMessageId.metadataQuestQuestTemplateSuggestedGroupNumDescription,
         ),
       ),
       'TimeAllowed': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataQuestTemplateTimeAllowed),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestQuestTemplateTimeAllowed,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataQuestTemplateTimeAllowedSpecialValues,
+            FoxyMessageId.metadataQuestQuestTemplateTimeAllowedSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateTimeAllowedDescription,
+          FoxyMessageId.metadataQuestQuestTemplateTimeAllowedDescription,
         ),
       ),
       'VerifiedBuild': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuild,
+          FoxyMessageId.metadataCreatureCreatureTemplateVerifiedBuild,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureTemplateVerifiedBuildDescription,
+          FoxyMessageId
+              .metadataCreatureCreatureTemplateVerifiedBuildDescription,
         ),
       ),
     },
     'quest_template_addon': {
       'AllowableClasses': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataItemTemplateAllowableClass),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataItemItemTemplateAllowableClass,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -30436,128 +31200,136 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonAllowableClassesDescription,
+          FoxyMessageId
+              .metadataQuestQuestTemplateAddonAllowableClassesDescription,
         ),
       ),
       'BreadcrumbForQuestId': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonBreadcrumbForQuestId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonBreadcrumbForQuestId,
         ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataQuestTemplateAddonBreadcrumbForQuestIdDescription,
+              .metadataQuestQuestTemplateAddonBreadcrumbForQuestIdDescription,
         ),
       ),
       'ExclusiveGroup': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonExclusiveGroup,
+          FoxyMessageId.metadataQuestQuestTemplateAddonExclusiveGroup,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataQuestTemplateAddonExclusiveGroupSpecialValues,
+            FoxyMessageId
+                .metadataQuestQuestTemplateAddonExclusiveGroupSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonExclusiveGroupDescription,
+          FoxyMessageId
+              .metadataQuestQuestTemplateAddonExclusiveGroupDescription,
         ),
       ),
       'ID': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureQuestEnderQuest),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataQuestCreatureQuestEnderQuest,
+        ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'MaxLevel': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataActivityLogPresentationMaxLevel,
+          FoxyMessageId.metadataAppActivityLogPresentationMaxLevel,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataQuestTemplateAddonMaxLevelSpecialValues,
+            FoxyMessageId.metadataQuestQuestTemplateAddonMaxLevelSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonMaxLevelDescription,
+          FoxyMessageId.metadataQuestQuestTemplateAddonMaxLevelDescription,
         ),
       ),
       'NextQuestID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonNextQuestId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonNextQuestId,
         ),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonNextQuestIdDescription,
+          FoxyMessageId.metadataQuestQuestTemplateAddonNextQuestIdDescription,
         ),
       ),
       'PrevQuestID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonPrevQuestId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonPrevQuestId,
         ),
         reference: ColumnReference(
           table: 'quest_template',
           column: 'ID',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataQuestTemplateAddonPrevQuestIdNegativeMeaning,
+            FoxyMessageId
+                .metadataQuestQuestTemplateAddonPrevQuestIdNegativeMeaning,
           ),
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonPrevQuestIdDescription,
+          FoxyMessageId.metadataQuestQuestTemplateAddonPrevQuestIdDescription,
         ),
       ),
       'ProvidedItemCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonProvidedItemCount,
+          FoxyMessageId.metadataQuestQuestTemplateAddonProvidedItemCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonProvidedItemCountDescription,
+          FoxyMessageId
+              .metadataQuestQuestTemplateAddonProvidedItemCountDescription,
         ),
       ),
       'RequiredMaxRepFaction': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRequiredMaxRepFaction,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRequiredMaxRepFaction,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RequiredMaxRepValue': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRequiredMaxRepValue,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRequiredMaxRepValue,
         ),
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataQuestTemplateAddonRequiredMaxRepValueDescription,
+              .metadataQuestQuestTemplateAddonRequiredMaxRepValueDescription,
         ),
       ),
       'RequiredMinRepFaction': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRequiredMinRepFaction,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRequiredMinRepFaction,
         ),
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
       'RequiredMinRepValue': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRequiredMinRepValue,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRequiredMinRepValue,
         ),
         description: FoxyMessage.of(
           FoxyMessageId
-              .metadataQuestTemplateAddonRequiredMinRepValueDescription,
+              .metadataQuestQuestTemplateAddonRequiredMinRepValueDescription,
         ),
       ),
       'RequiredSkillID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRequiredSkillId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRequiredSkillId,
         ),
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
       ),
       'RewardMailDelay': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRewardMailDelay,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRewardMailDelay,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRewardMailDelayDescription,
+          FoxyMessageId
+              .metadataQuestQuestTemplateAddonRewardMailDelayDescription,
         ),
       ),
       'RewardMailTemplateID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonRewardMailTemplateId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonRewardMailTemplateId,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_mail_template',
@@ -30566,13 +31338,13 @@ abstract final class GameDataFieldSemantics {
       ),
       'SourceSpellID': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonSourceSpellId,
+          FoxyMessageId.metadataQuestQuestTemplateAddonSourceSpellId,
         ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpecialFlags': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataQuestTemplateAddonSpecialFlags,
+          FoxyMessageId.metadataQuestQuestTemplateAddonSpecialFlags,
         ),
         flags: [
           ColumnFlag(
@@ -30634,32 +31406,36 @@ abstract final class GameDataFieldSemantics {
     },
     'reference_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -30706,35 +31482,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -30746,38 +31523,42 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'skinning_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -30824,35 +31605,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -30864,43 +31646,55 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'smart_scripts': {
       'action_param1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionParam1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptActionParam1,
+        ),
         dependsOn: ['action_type', 'action_param2'],
         branches: SmartScriptFieldSemantics.actionParam1,
       ),
       'action_param2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionParam2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptActionParam2,
+        ),
         dependsOn: ['action_type'],
         branches: SmartScriptFieldSemantics.actionParam2,
       ),
       'action_param3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionParam3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptActionParam3,
+        ),
         dependsOn: ['action_type'],
         branches: SmartScriptFieldSemantics.actionParam3,
       ),
       'action_param4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionParam4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptActionParam4,
+        ),
         dependsOn: ['action_type'],
         branches: SmartScriptFieldSemantics.actionParam4,
       ),
       'action_param5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionParam5),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptActionParam5,
+        ),
         dependsOn: ['action_type'],
         branches: SmartScriptFieldSemantics.actionParam5,
       ),
       'action_param6': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionParam6),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptActionParam6,
+        ),
         dependsOn: ['action_type'],
         branches: SmartScriptFieldSemantics.actionParam6,
       ),
       'action_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptActionType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptActionType),
         values: {
           1: FoxyMessage.of(
             FoxyMessageId.gameSmartScriptOptionsActionTypesValue1,
@@ -31415,21 +32209,23 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'entryorguid': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEntryOrGuid),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEntryOrGuid),
         dependsOn: ['source_type', 'entryorguid'],
         branches: SmartScriptFieldSemantics.entryOrGuid,
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSmartScriptEntryOrGuidDescription,
+          FoxyMessageId.metadataRuleSmartScriptEntryOrGuidDescription,
         ),
       ),
       'event_chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTextProbability),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureTextProbability,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSmartScriptEventChanceDescription,
+          FoxyMessageId.metadataRuleSmartScriptEventChanceDescription,
         ),
       ),
       'event_flags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventFlags),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventFlags),
         flags: [
           ColumnFlag(value: 1, label: FoxyMessage.literal('NOT_REPEATABLE')),
           ColumnFlag(value: 2, label: FoxyMessage.literal('DIFFICULTY_0')),
@@ -31444,37 +32240,39 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'event_param1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventParam1),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventParam1),
         dependsOn: ['event_type'],
         branches: SmartScriptFieldSemantics.eventParam1,
       ),
       'event_param2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventParam2),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventParam2),
         dependsOn: ['event_type'],
         branches: SmartScriptFieldSemantics.eventParam2,
       ),
       'event_param3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventParam3),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventParam3),
         dependsOn: ['event_type'],
         branches: SmartScriptFieldSemantics.eventParam3,
       ),
       'event_param4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventParam4),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventParam4),
         dependsOn: ['event_type'],
         branches: SmartScriptFieldSemantics.eventParam4,
       ),
       'event_param5': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventParam5),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventParam5),
         dependsOn: ['event_type'],
         branches: SmartScriptFieldSemantics.eventParam5,
       ),
       'event_param6': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventParam6),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventParam6),
         dependsOn: ['event_type'],
         branches: SmartScriptFieldSemantics.eventParam6,
       ),
       'event_phase_mask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventPhaseMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptEventPhaseMask,
+        ),
         flags: [
           ColumnFlag(value: 1, label: FoxyMessage.literal('Phase 1')),
           ColumnFlag(value: 2, label: FoxyMessage.literal('Phase 2')),
@@ -31490,11 +32288,11 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 2048, label: FoxyMessage.literal('Phase 12')),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSmartScriptEventPhaseMaskDescription,
+          FoxyMessageId.metadataRuleSmartScriptEventPhaseMaskDescription,
         ),
       ),
       'event_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptEventType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptEventType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSmartScriptOptionsEventTypesValue0,
@@ -31766,16 +32564,18 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'link': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptLink),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptLink),
         specialValues: {
-          0: FoxyMessage.of(FoxyMessageId.metadataSmartScriptLinkSpecialValues),
+          0: FoxyMessage.of(
+            FoxyMessageId.metadataRuleSmartScriptLinkSpecialValues,
+          ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSmartScriptLinkDescription,
+          FoxyMessageId.metadataRuleSmartScriptLinkDescription,
         ),
       ),
       'source_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptSourceType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptSourceType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSmartScriptOptionsSourceTypesValue0,
@@ -31792,33 +32592,41 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'target_o': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetO),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptTargetO),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSmartScriptTargetODescription,
+          FoxyMessageId.metadataRuleSmartScriptTargetODescription,
         ),
       ),
       'target_param1': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetParam1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptTargetParam1,
+        ),
         dependsOn: ['target_type'],
         branches: SmartScriptFieldSemantics.targetParam1,
       ),
       'target_param2': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetParam2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptTargetParam2,
+        ),
         dependsOn: ['target_type'],
         branches: SmartScriptFieldSemantics.targetParam2,
       ),
       'target_param3': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetParam3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptTargetParam3,
+        ),
         dependsOn: ['target_type'],
         branches: SmartScriptFieldSemantics.targetParam3,
       ),
       'target_param4': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetParam4),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataRuleSmartScriptTargetParam4,
+        ),
         dependsOn: ['target_type'],
         branches: SmartScriptFieldSemantics.targetParam4,
       ),
       'target_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSmartScriptTargetType),
+        label: FoxyMessage.of(FoxyMessageId.metadataRuleSmartScriptTargetType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSmartScriptOptionsTargetTypesValue0,
@@ -31937,30 +32745,32 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'aura_spell': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAreaAuraSpell),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAreaAuraSpell),
         reference: ColumnReference(
           table: 'foxy.dbc_spell',
           column: 'ID',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataSpellAreaAuraSpellNegativeMeaning,
+            FoxyMessageId.metadataSpellSpellAreaAuraSpellNegativeMeaning,
           ),
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellAreaAuraSpellDescription,
+          FoxyMessageId.metadataSpellSpellAreaAuraSpellDescription,
         ),
       ),
       'autocast': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAreaAutocast),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAreaAutocast),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellAreaAutocastDescription,
+          FoxyMessageId.metadataSpellSpellAreaAutocastDescription,
         ),
       ),
       'gender': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureModelInfoGender),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureModelInfoGender,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameSpellEnumsMen),
           1: FoxyMessage.of(FoxyMessageId.gameSpellEnumsFemale),
@@ -31970,11 +32780,13 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'quest_end': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAreaQuestEnd),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAreaQuestEnd),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'quest_end_status': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAreaQuestEndStatus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellAreaQuestEndStatus,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32009,11 +32821,13 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'quest_start': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAreaQuestStart),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellAreaQuestStart),
         reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'quest_start_status': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellAreaQuestStartStatus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellAreaQuestStartStatus,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32048,7 +32862,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'racemask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSkillLineAbilityRaceMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSkillLineAbilityRaceMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32092,7 +32908,7 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellAreaRacemaskDescription,
+          FoxyMessageId.metadataSpellSpellAreaRacemaskDescription,
         ),
       ),
       'spell': ColumnSemantics.reference(
@@ -32102,27 +32918,33 @@ abstract final class GameDataFieldSemantics {
     },
     'spell_bonus_data': {
       'ap_bonus': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellBonusDataApBonus),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellBonusDataApBonus),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellBonusDataApBonusDescription,
+          FoxyMessageId.metadataSpellSpellBonusDataApBonusDescription,
         ),
       ),
       'ap_dot_bonus': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellBonusDataApDotBonus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellBonusDataApDotBonus,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellBonusDataApDotBonusDescription,
+          FoxyMessageId.metadataSpellSpellBonusDataApDotBonusDescription,
         ),
       ),
       'direct_bonus': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellBonusDataDirectBonus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellBonusDataDirectBonus,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellBonusDataDirectBonusDescription,
+          FoxyMessageId.metadataSpellSpellBonusDataDirectBonusDescription,
         ),
       ),
       'dot_bonus': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellBonusDataDotBonus),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellBonusDataDotBonus,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellBonusDataDotBonusDescription,
+          FoxyMessageId.metadataSpellSpellBonusDataDotBonusDescription,
         ),
       ),
       'entry': ColumnSemantics.reference(
@@ -32132,7 +32954,9 @@ abstract final class GameDataFieldSemantics {
     },
     'spell_custom_attr': {
       'attributes': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellCustomAttrAttributes),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellCustomAttrAttributes,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32351,15 +33175,15 @@ abstract final class GameDataFieldSemantics {
     'spell_enchant_proc_data': {
       'PPMChance': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEnchantProcDataPpmChance,
+          FoxyMessageId.metadataSpellSpellEnchantProcDataPpmChance,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEnchantProcDataPpmChanceDescription,
+          FoxyMessageId.metadataSpellSpellEnchantProcDataPpmChanceDescription,
         ),
       ),
       'attributeMask': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEnchantProcDataAttributeMask,
+          FoxyMessageId.metadataSpellSpellEnchantProcDataAttributeMask,
         ),
         flags: [
           ColumnFlag(
@@ -32378,15 +33202,17 @@ abstract final class GameDataFieldSemantics {
       ),
       'customChance': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEnchantProcDataCustomChance,
+          FoxyMessageId.metadataSpellSpellEnchantProcDataCustomChance,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellEnchantProcDataCustomChanceSpecialValues,
+            FoxyMessageId
+                .metadataSpellSpellEnchantProcDataCustomChanceSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellEnchantProcDataCustomChanceDescription,
+          FoxyMessageId
+              .metadataSpellSpellEnchantProcDataCustomChanceDescription,
         ),
       ),
       'entry': ColumnSemantics.reference(
@@ -32399,7 +33225,9 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
       'procEx': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEnchantProcDataProcEx),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEnchantProcDataProcEx,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32490,19 +33318,21 @@ abstract final class GameDataFieldSemantics {
     },
     'spell_group': {
       'spell_id': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellGroupSpellId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellGroupSpellId),
         dependsOn: ['spell_id'],
         branches: SpellGroupFieldSemantics.spellId,
       ),
     },
     'spell_group_stack_rules': {
       'group_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellGroupStackRuleGroupId),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellGroupStackRuleGroupId,
+        ),
         reference: ColumnReference(table: 'spell_group', column: 'id'),
       ),
       'stack_rule': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellGroupStackRuleStackRule,
+          FoxyMessageId.metadataSpellSpellGroupStackRuleStackRule,
         ),
         values: {
           0: FoxyMessage.of(
@@ -32526,36 +33356,38 @@ abstract final class GameDataFieldSemantics {
     'spell_linked_spell': {
       'spell_effect': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellLinkedSpellSpellEffect,
+          FoxyMessageId.metadataSpellSpellLinkedSpellSpellEffect,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell',
           column: 'ID',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataSpellLinkedSpellSpellEffectNegativeMeaning,
+            FoxyMessageId
+                .metadataSpellSpellLinkedSpellSpellEffectNegativeMeaning,
           ),
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellLinkedSpellSpellEffectDescription,
+          FoxyMessageId.metadataSpellSpellLinkedSpellSpellEffectDescription,
         ),
       ),
       'spell_trigger': ColumnSemantics.reference(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellLinkedSpellSpellTrigger,
+          FoxyMessageId.metadataSpellSpellLinkedSpellSpellTrigger,
         ),
         reference: ColumnReference(
           table: 'foxy.dbc_spell',
           column: 'ID',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataSpellLinkedSpellSpellTriggerNegativeMeaning,
+            FoxyMessageId
+                .metadataSpellSpellLinkedSpellSpellTriggerNegativeMeaning,
           ),
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellLinkedSpellSpellTriggerDescription,
+          FoxyMessageId.metadataSpellSpellLinkedSpellSpellTriggerDescription,
         ),
       ),
       'type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellLinkedSpellType),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellLinkedSpellType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellLinkedTypeOptionsValue0,
@@ -32571,9 +33403,11 @@ abstract final class GameDataFieldSemantics {
     },
     'spell_loot_template': {
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateChance),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateChance,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateChanceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateChanceDescription,
         ),
       ),
       'Entry': ColumnSemantics.reference(
@@ -32582,25 +33416,27 @@ abstract final class GameDataFieldSemantics {
       ),
       'GroupId': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupId,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupId,
         ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataCreatureLootTemplateGroupIdSpecialValues,
+            FoxyMessageId.metadataLootCreatureLootTemplateGroupIdSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateGroupIdDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateGroupIdDescription,
         ),
       ),
       'Item': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureLootTemplateItem),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataLootCreatureLootTemplateItem,
+        ),
         dependsOn: ['Reference'],
         branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootMode,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootMode,
         ),
         flags: [
           ColumnFlag(
@@ -32647,35 +33483,36 @@ abstract final class GameDataFieldSemantics {
           ),
         ],
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateLootModeDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateLootModeDescription,
         ),
       ),
       'MaxCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMaxCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMaxCountDescription,
         ),
       ),
       'MinCount': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCount,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCount,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateMinCountDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateMinCountDescription,
         ),
       ),
       'QuestRequired': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequired,
+          FoxyMessageId.metadataLootCreatureLootTemplateQuestRequired,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
           1: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonYes),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateQuestRequiredDescription,
+          FoxyMessageId
+              .metadataLootCreatureLootTemplateQuestRequiredDescription,
         ),
       ),
       'Reference': ColumnSemantics.reference(
@@ -32687,13 +33524,15 @@ abstract final class GameDataFieldSemantics {
           column: 'Entry',
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataCreatureLootTemplateReferenceDescription,
+          FoxyMessageId.metadataLootCreatureLootTemplateReferenceDescription,
         ),
       ),
     },
     'spell_proc': {
       'AttributesMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcAttributesMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcAttributesMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32742,36 +33581,36 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'Chance': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcChance),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcChance),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcChanceDescription2,
+          FoxyMessageId.metadataSpellSpellProcChanceDescription2,
         ),
       ),
       'Charges': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcCharges),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcCharges),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellProcChargesSpecialValues2,
+            FoxyMessageId.metadataSpellSpellProcChargesSpecialValues2,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcChargesDescription2,
+          FoxyMessageId.metadataSpellSpellProcChargesDescription2,
         ),
       ),
       'Cooldown': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcCooldown),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcCooldown),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataSpellProcCooldownSpecialValues,
+            FoxyMessageId.metadataSpellSpellProcCooldownSpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcCooldownDescription,
+          FoxyMessageId.metadataSpellSpellProcCooldownDescription,
         ),
       ),
       'DisableEffectsMask': ColumnSemantics.flags(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcDisableEffectsMask,
+          FoxyMessageId.metadataSpellSpellProcDisableEffectsMask,
         ),
         flags: [
           ColumnFlag(
@@ -32798,7 +33637,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'HitMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellEnchantProcDataProcEx),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellEnchantProcDataProcEx,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -32887,7 +33728,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ProcFlags': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcTypeMask),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellProcTypeMask),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33042,13 +33883,17 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'ProcsPerMinute': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcProcsPerMinute),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcProcsPerMinute,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcProcsPerMinuteDescription,
+          FoxyMessageId.metadataSpellSpellProcProcsPerMinuteDescription,
         ),
       ),
       'SchoolMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureImmunitySchoolMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureImmunitySchoolMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33081,7 +33926,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellFamilyMask0': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcSpellFamilyMask0),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcSpellFamilyMask0,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33278,7 +34125,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellFamilyMask1': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcSpellFamilyMask1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcSpellFamilyMask1,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33475,7 +34324,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellFamilyMask2': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcSpellFamilyMask2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcSpellFamilyMask2,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33672,7 +34523,7 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellFamilyName': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellClassSet),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellSpellClassSet),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameSpellEnumsSpellFamilyNameOptionsValue0,
@@ -33705,15 +34556,17 @@ abstract final class GameDataFieldSemantics {
           table: 'foxy.dbc_spell',
           column: 'ID',
           negativeMeaning: FoxyMessage.of(
-            FoxyMessageId.metadataSpellProcSpellIdNegativeMeaning,
+            FoxyMessageId.metadataSpellSpellProcSpellIdNegativeMeaning,
           ),
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataSpellProcSpellIdDescription,
+          FoxyMessageId.metadataSpellSpellProcSpellIdDescription,
         ),
       ),
       'SpellPhaseMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcSpellPhaseMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcSpellPhaseMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33736,7 +34589,9 @@ abstract final class GameDataFieldSemantics {
         ],
       ),
       'SpellTypeMask': ColumnSemantics.flags(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellProcSpellTypeMask),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataSpellSpellProcSpellTypeMask,
+        ),
         flags: [
           ColumnFlag(
             value: 1,
@@ -33761,22 +34616,22 @@ abstract final class GameDataFieldSemantics {
     },
     'spell_ranks': {
       'first_spell_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellRankFirstSpellId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellRankFirstSpellId),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'spell_id': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataSpellRankSpellId),
+        label: FoxyMessage.of(FoxyMessageId.metadataSpellSpellRankSpellId),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'trainer': {
       'Requirement': ColumnSemantics.conditional(
-        label: FoxyMessage.of(FoxyMessageId.metadataTrainerRequirement),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTrainerRequirement),
         dependsOn: ['Type', 'Requirement'],
         branches: TrainerFieldSemantics.requirement,
       ),
       'Type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataTrainerType),
+        label: FoxyMessage.of(FoxyMessageId.metadataCreatureTrainerType),
         values: {
           0: FoxyMessage.of(
             FoxyMessageId.gameTrainerOptionsTrainerTypeOptionsValue0,
@@ -33795,25 +34650,35 @@ abstract final class GameDataFieldSemantics {
     },
     'trainer_spell': {
       'MoneyCost': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTrainerMoneyCost),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcTrainerMoneyCost,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataNpcTrainerMoneyCostDescription,
+          FoxyMessageId.metadataCreatureNpcTrainerMoneyCostDescription,
         ),
       ),
       'ReqAbility1': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTrainerReqAbility1),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcTrainerReqAbility1,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'ReqAbility2': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTrainerReqAbility2),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcTrainerReqAbility2,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'ReqAbility3': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTrainerReqAbility3),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcTrainerReqAbility3,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'ReqSkillLine': ColumnSemantics.reference(
-        label: FoxyMessage.of(FoxyMessageId.metadataNpcTrainerReqSkillLine),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureNpcTrainerReqSkillLine,
+        ),
         reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
       ),
       'SpellId': ColumnSemantics.reference(
@@ -33828,25 +34693,30 @@ abstract final class GameDataFieldSemantics {
     'waypoint_data': {
       'action_chance': ColumnSemantics.number(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataWaypointDataPointActionChance,
+          FoxyMessageId.metadataCreatureWaypointDataPointActionChance,
         ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataWaypointDataPointActionChanceDescription,
+          FoxyMessageId
+              .metadataCreatureWaypointDataPointActionChanceDescription,
         ),
       ),
       'delay': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataWaypointDataPointDelay),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureWaypointDataPointDelay,
+        ),
         specialValues: {
           0: FoxyMessage.of(
-            FoxyMessageId.metadataWaypointDataPointDelaySpecialValues,
+            FoxyMessageId.metadataCreatureWaypointDataPointDelaySpecialValues,
           ),
         },
         description: FoxyMessage.of(
-          FoxyMessageId.metadataWaypointDataPointDelayDescription,
+          FoxyMessageId.metadataCreatureWaypointDataPointDelayDescription,
         ),
       ),
       'move_type': ColumnSemantics.enumValues(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureMovementType),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureMovementType,
+        ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameWaypointOptionsMoveTypesValue0),
           1: FoxyMessage.of(FoxyMessageId.gameWaypointOptionsMoveTypesValue1),
@@ -33855,14 +34725,16 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'orientation': ColumnSemantics.text(
-        label: FoxyMessage.of(FoxyMessageId.metadataCreatureOrientation),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureCreatureOrientation,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataWaypointDataPointOrientationDescription,
+          FoxyMessageId.metadataCreatureWaypointDataPointOrientationDescription,
         ),
       ),
       'smoothTransition': ColumnSemantics.enumValues(
         label: FoxyMessage.of(
-          FoxyMessageId.metadataWaypointDataPointSmoothTransition,
+          FoxyMessageId.metadataCreatureWaypointDataPointSmoothTransition,
         ),
         values: {
           0: FoxyMessage.of(FoxyMessageId.gameGlossaryCommonNo),
@@ -33870,9 +34742,11 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'velocity': ColumnSemantics.number(
-        label: FoxyMessage.of(FoxyMessageId.metadataWaypointDataPointVelocity),
+        label: FoxyMessage.of(
+          FoxyMessageId.metadataCreatureWaypointDataPointVelocity,
+        ),
         description: FoxyMessage.of(
-          FoxyMessageId.metadataWaypointDataPointVelocityDescription,
+          FoxyMessageId.metadataCreatureWaypointDataPointVelocityDescription,
         ),
       ),
     },

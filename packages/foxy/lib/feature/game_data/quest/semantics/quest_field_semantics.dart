@@ -9,10 +9,10 @@ abstract final class QuestFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.questFieldSemanticsPositiveZoneId,
+        label: FoxyMetadataQuestMessages.questFieldSemanticsPositiveZoneId,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.questFieldSemanticsZone,
+          label: FoxyMetadataQuestMessages.questFieldSemanticsZone,
           reference: ColumnReference(
             table: 'foxy.dbc_area_table',
             column: 'ID',
@@ -20,10 +20,11 @@ abstract final class QuestFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.questFieldSemanticsNegativeQuestCategory,
+        label:
+            FoxyMetadataQuestMessages.questFieldSemanticsNegativeQuestCategory,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.menuQuestSortTitle,
+          label: FoxyMetadataMenuMessages.questSortTitle,
           reference: ColumnReference(
             table: 'foxy.dbc_quest_sort',
             column: 'ID',
@@ -39,10 +40,10 @@ abstract final class QuestFieldSemantics {
     final column = dependsOn.single;
     return [
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.questFieldSemanticsPositiveCreatureId,
+        label: FoxyMetadataQuestMessages.questFieldSemanticsPositiveCreatureId,
         when: [ColumnSemanticCondition.greaterThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.questFieldSemanticsRequiredCreature,
+          label: FoxyMetadataQuestMessages.questFieldSemanticsRequiredCreature,
           reference: ColumnReference(
             table: 'creature_template',
             column: 'entry',
@@ -50,10 +51,12 @@ abstract final class QuestFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: FoxyMetadataMessages.questFieldSemanticsNegativeGameObjectId,
+        label:
+            FoxyMetadataQuestMessages.questFieldSemanticsNegativeGameObjectId,
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
-          label: FoxyMetadataMessages.questFieldSemanticsRequiredGameObject,
+          label:
+              FoxyMetadataQuestMessages.questFieldSemanticsRequiredGameObject,
           reference: ColumnReference(
             table: 'gameobject_template',
             column: 'entry',

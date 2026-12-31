@@ -150,7 +150,7 @@ class MpqExportWorkflowViewModel with DbcExportSelectionMixin {
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
     setProgressMessage(
-      FoxyMetadataMessages.combinedExportWorkflowViewModelPrepareToExport,
+      FoxyTexts.msg.sync.combinedExportWorkflow.prepareToExport,
     );
     progressCount.value = null;
     result.value = null;

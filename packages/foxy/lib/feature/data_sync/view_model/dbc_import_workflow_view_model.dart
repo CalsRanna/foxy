@@ -165,9 +165,7 @@ class DbcImportWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    _setProgressMessage(
-      FoxyMetadataMessages.dbcImportWorkflowViewModelReadyForImport,
-    );
+    _setProgressMessage(FoxyTexts.msg.sync.dbcImportWorkflow.readyForImport);
     progressCount.value = null;
     result.value = null;
     try {
@@ -190,7 +188,7 @@ class DbcImportWorkflowViewModel {
         _fail(
           DbcSyncSummary.dbcSyncFailureSummary(
             nextResult,
-            FoxyMetadataMessages.dbcImportWorkflowViewModelImport,
+            FoxyTexts.msg.sync.dbcImportWorkflow.import,
           ),
         );
         status.value = WorkflowStatus.failed;
@@ -258,9 +256,8 @@ class DbcImportWorkflowViewModel {
       (result) => result.state == DbcTableState.incompatible,
     );
     final title = hasIncompatible
-        ? FoxyMetadataMessages
-              .dbcImportWorkflowViewModelDbcTableStructureIsIncompatible
-        : FoxyMetadataMessages.dbcImportWorkflowViewModelDbcTableCheckFailed;
+        ? FoxyTexts.msg.sync.dbcImportWorkflow.dbcTableStructureIsIncompatible
+        : FoxyTexts.msg.sync.dbcImportWorkflow.dbcTableCheckFailed;
     final details = blocking.take(5).map((result) {
       final failure = result.failure;
       if (failure != null) {

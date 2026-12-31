@@ -11,7 +11,7 @@ part 'player_create_info_entity.g.dart';
 class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.playerCreateInfoActionRace,
+    FoxyMetadataWorldMessages.playerCreateInfoActionRace,
     values: PlayerCreateInfoConstants.playerRaceOptions,
   )
   @FoxyFullField('race', key: true)
@@ -19,7 +19,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.playerCreateInfoActionLabelClass,
+    FoxyMetadataWorldMessages.playerCreateInfoActionLabelClass,
     values: PlayerCreateInfoConstants.playerClassOptions,
   )
   @FoxyFullField('class', key: true)
@@ -27,7 +27,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.referencePickerStartingMap,
+    FoxyMetadataReferenceMessages.pickerStartingMap,
     table: 'foxy.dbc_map',
     column: 'ID',
   )
@@ -36,7 +36,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.playerCreateInfoZone,
+    FoxyMetadataWorldMessages.playerCreateInfoZone,
     table: 'foxy.dbc_area_table',
     column: 'ID',
   )

@@ -27,6 +27,7 @@ agent:
   toolsCallNumbers: "工具调用（{callCount} 次{failureSummary}）"
   toolsUnderImplementation: "工具执行中"
   welcomePrompt: "冒险者，你想了解些什么？"
+  newSession: "新会话"
 agentComposer:
   askAboutCurrentRecord: "围绕「{displayLabel}」补充你的问题"
   sendHint: "Enter 发送 · Shift+Enter 换行"

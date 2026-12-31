@@ -9,7 +9,7 @@ part 'game_object_template_addon_entity.g.dart';
 class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuGameObjectTemplateTitle,
+    FoxyMetadataMenuMessages.gameObjectTemplateTitle,
     table: 'gameobject_template',
     column: 'entry',
   )
@@ -18,7 +18,7 @@ class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuDbcFactionTemplateTitle,
+    FoxyMetadataMenuMessages.dbcFactionTemplateTitle,
     table: 'foxy.dbc_faction_template',
     column: 'ID',
   )
@@ -27,7 +27,7 @@ class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.gameObjectTemplateAddonFlags,
+    FoxyMetadataWorldMessages.gameObjectTemplateAddonFlags,
     flags: GameObjectConstants.gameObjectFlagItems,
   )
   @FoxyFullField('flags')

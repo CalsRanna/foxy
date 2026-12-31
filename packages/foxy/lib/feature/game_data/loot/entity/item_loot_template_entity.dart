@@ -16,7 +16,7 @@ part 'item_loot_template_entity.g.dart';
 class ItemLootTemplateEntity with _ItemLootTemplateEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.itemLootTemplateEntry,
+    FoxyMetadataLootMessages.itemLootTemplateEntry,
     table: 'item_template',
     column: 'entry',
   )
@@ -25,7 +25,7 @@ class ItemLootTemplateEntity with _ItemLootTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.conditional(
-    FoxyMetadataMessages.creatureLootTemplateItem,
+    FoxyMetadataLootMessages.creatureLootTemplateItem,
     dependsOn: ['reference'],
     branches: LootFieldSemantics.item,
   )
@@ -34,63 +34,68 @@ class ItemLootTemplateEntity with _ItemLootTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    FoxyMetadataMessages.menuReferenceLootTemplateTitle,
+    FoxyMetadataMenuMessages.referenceLootTemplateTitle,
     table: 'reference_loot_template',
     column: 'Entry',
-    description: FoxyMetadataMessages.creatureLootTemplateReferenceDescription,
+    description:
+        FoxyMetadataLootMessages.creatureLootTemplateReferenceDescription,
   )
   @FoxyFullField('Reference')
   final int reference;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureLootTemplateChance,
-    description: FoxyMetadataMessages.creatureLootTemplateChanceDescription,
+    FoxyMetadataLootMessages.creatureLootTemplateChance,
+    description: FoxyMetadataLootMessages.creatureLootTemplateChanceDescription,
   )
   @FoxyFullField('Chance')
   final double chance;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
-    FoxyMetadataMessages.creatureLootTemplateQuestRequired,
+    FoxyMetadataLootMessages.creatureLootTemplateQuestRequired,
     values: CreatureEnums.booleanOptions,
     description:
-        FoxyMetadataMessages.creatureLootTemplateQuestRequiredDescription,
+        FoxyMetadataLootMessages.creatureLootTemplateQuestRequiredDescription,
   )
   @FoxyFullField('QuestRequired')
   final bool questRequired;
 
   @FoxyFieldMeaning.flags(
-    FoxyMetadataMessages.creatureLootTemplateLootMode,
+    FoxyMetadataLootMessages.creatureLootTemplateLootMode,
     flags: CreatureFlags.lootModeFlagOptions,
-    description: FoxyMetadataMessages.creatureLootTemplateLootModeDescription,
+    description:
+        FoxyMetadataLootMessages.creatureLootTemplateLootModeDescription,
   )
   @FoxyFullField('LootMode')
   final int lootMode;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureLootTemplateGroupId,
+    FoxyMetadataLootMessages.creatureLootTemplateGroupId,
     specialValues: {
-      0: FoxyMetadataMessages.creatureLootTemplateGroupIdSpecialValues,
+      0: FoxyMetadataLootMessages.creatureLootTemplateGroupIdSpecialValues,
     },
-    description: FoxyMetadataMessages.creatureLootTemplateGroupIdDescription,
+    description:
+        FoxyMetadataLootMessages.creatureLootTemplateGroupIdDescription,
   )
   @FoxyFullField('GroupId')
   final int groupId;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureLootTemplateMinCount,
-    description: FoxyMetadataMessages.creatureLootTemplateMinCountDescription,
+    FoxyMetadataLootMessages.creatureLootTemplateMinCount,
+    description:
+        FoxyMetadataLootMessages.creatureLootTemplateMinCountDescription,
   )
   @FoxyFullField('MinCount')
   final int minCount;
 
   @FoxyBriefField()
   @FoxyFieldMeaning.number(
-    FoxyMetadataMessages.creatureLootTemplateMaxCount,
-    description: FoxyMetadataMessages.creatureLootTemplateMaxCountDescription,
+    FoxyMetadataLootMessages.creatureLootTemplateMaxCount,
+    description:
+        FoxyMetadataLootMessages.creatureLootTemplateMaxCountDescription,
   )
   @FoxyFullField('MaxCount')
   final int maxCount;
