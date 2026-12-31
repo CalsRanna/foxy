@@ -58,6 +58,71 @@ void main() {
       expect(lastResults, '2 results');
     },
   );
+
+  testWidgets(
+    'Chinese scope labels stay identical to the foxy_ui fallback strings',
+    (tester) async {
+      late FoxyUiStrings labels;
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: FoxyTextScope(
+            texts: FoxyTexts.chinese,
+            child: Builder(
+              builder: (context) {
+                labels = FoxyUiLabels.of(context);
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        ),
+      );
+
+      const fallback = FoxyUiStrings.fallback;
+      expect(
+        {
+          'back': labels.back,
+          'copy': labels.copy,
+          'create': labels.create,
+          'delete': labels.delete,
+          'edit': labels.edit,
+          'forward': labels.forward,
+          'jump': labels.jump,
+          'newRecord': labels.newRecord,
+          'next': labels.next,
+          'noData': labels.noData,
+          'page': labels.page,
+          'previous': labels.previous,
+          'reset': labels.reset,
+          'search': labels.search,
+        },
+        {
+          'back': fallback.back,
+          'copy': fallback.copy,
+          'create': fallback.create,
+          'delete': fallback.delete,
+          'edit': fallback.edit,
+          'forward': fallback.forward,
+          'jump': fallback.jump,
+          'newRecord': fallback.newRecord,
+          'next': fallback.next,
+          'noData': fallback.noData,
+          'page': fallback.page,
+          'previous': fallback.previous,
+          'reset': fallback.reset,
+          'search': fallback.search,
+        },
+      );
+      expect(
+        [
+          for (final count in [0, 1, 2]) labels.results(count),
+        ],
+        [
+          for (final count in [0, 1, 2]) fallback.results(count),
+        ],
+      );
+    },
+  );
 }
 
 class _LabelSpy extends StatelessWidget {
