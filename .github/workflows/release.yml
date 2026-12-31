@@ -10,7 +10,8 @@ name: Release Windows
 #    recent 3) → publish the GitHub Release.
 #
 # Tests are not part of this workflow; analyze + test run in ci.yml on push
-# and pull requests.
+# and pull requests. The workflow refuses to publish unless the tagged commit
+# has a successful push CI run on main, so wait for CI before pushing the tag.
 #
 # Recovery from a bad release: delete the tag and re-push it, which starts a
 # fresh run (the concurrency group cancels the stale one).
@@ -36,19 +37,40 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
+  actions: read
   contents: write
 
 jobs:
   release-windows:
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+
+      - name: Verify main CI passed for this commit
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          # Use the checked-out commit (the tag's target), not github.sha, so
+          # annotated tags also resolve to the commit CI ran against.
+          $commit = (git rev-parse HEAD).Trim()
+          $ci = gh run list --workflow ci.yml --branch main --event push `
+            --commit $commit --limit 1 --json conclusion --jq '.[0].conclusion'
+          if ($ci -ne 'success') {
+            Write-Output "::error::No successful CI run on main for commit $commit (conclusion: '$ci'). Wait for ci.yml to pass before releasing."
+            exit 1
+          }
+          Write-Output "CI passed for $commit."
 
       - name: Determine version
         id: version
         shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
-          $tag = '${{ github.ref_name }}'
+          $tag = $env:TAG
           $version = $tag.TrimStart('v')
           # Prerelease-suffix handling (consistent with
           # _stripPrereleaseSuffix in make_update_manifest.dart): the zip
@@ -66,6 +88,25 @@ jobs:
           Write-Output "zip-version=$zipVersion" >> $env:GITHUB_OUTPUT
           Write-Output "is-prerelease=$($mainTag -ne $tag)" >> $env:GITHUB_OUTPUT
 
+      - name: Verify tag matches pubspec version
+        working-directory: packages/foxy
+        shell: pwsh
+        env:
+          TAG_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $match = Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)' | Select-Object -First 1
+          if (!$match) {
+            Write-Output '::error::No version field found in packages/foxy/pubspec.yaml.'
+            exit 1
+          }
+          # Drop the "+build" suffix; the release tag carries only the semver part.
+          $pubspecVersion = $match.Matches[0].Groups[1].Value.Split('+')[0]
+          if ($pubspecVersion -ne $env:TAG_VERSION) {
+            Write-Output "::error::Tag version '$env:TAG_VERSION' does not match packages/foxy/pubspec.yaml version '$pubspecVersion'. Bump the version before tagging."
+            exit 1
+          }
+          Write-Output "Tag version $env:TAG_VERSION matches pubspec.yaml."
+
       - uses: ./.github/actions/build-windows
         with:
           zip: foxy-${{ steps.version.outputs.zip-version }}.zip
@@ -73,25 +114,23 @@ jobs:
       - name: Fetch previous manifest (for release history)
         working-directory: packages/foxy
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # Invoke curl.exe explicitly: `curl` in pwsh aliases
-          # Invoke-WebRequest, which does not understand these flags. Also
-          # test $LASTEXITCODE, not `if (curl ...)`: a native command placed
-          # in an if condition evaluates its (empty, due to -o redirect)
-          # stdout, so the condition was always false and history was never
-          # merged (every release ended up with only its own entry).
-          curl.exe -sfL -o existing.yaml `
-            "https://github.com/CalsRanna/foxy/releases/latest/download/latest.yaml"
+          # Download through the authenticated gh CLI so this also works on a
+          # private repository. Test $LASTEXITCODE explicitly: a native
+          # command placed in an if condition evaluates its stdout, not its
+          # exit code.
+          gh release download --pattern latest.yaml --output existing.yaml
           $fetchExit = $LASTEXITCODE
           if ($fetchExit -eq 0) {
             Write-Output "fetched previous manifest"
           } else {
-            Write-Output "no previous manifest (first release); curl exit code: $fetchExit"
-            # curl may have created an empty existing.yaml before failing;
-            # clear it and create a clean placeholder (the manifest script
-            # tolerates a missing existing.yaml, see
-            # make_update_manifest.dart). -Force: New-Item errors when the
-            # file already exists.
+            Write-Output "no previous manifest (first release); gh exit code: $fetchExit"
+            # gh may have created an empty existing.yaml before failing; clear
+            # it and create a clean placeholder (the manifest script tolerates
+            # a missing existing.yaml, see make_update_manifest.dart).
+            # -Force: New-Item errors when the file already exists.
             Remove-Item -Path existing.yaml -Force -ErrorAction SilentlyContinue
             New-Item -ItemType File -Path existing.yaml -Force | Out-Null
           }
@@ -102,10 +141,13 @@ jobs:
       - name: Generate update manifest
         working-directory: packages/foxy
         shell: pwsh
+        env:
+          ZIP_VERSION: ${{ steps.version.outputs.zip-version }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: >-
           dart run tool/release/make_update_manifest.dart
-          --zip foxy-${{ steps.version.outputs.zip-version }}.zip
-          --tag ${{ steps.version.outputs.tag }}
+          --zip "foxy-$env:ZIP_VERSION.zip"
+          --tag $env:TAG
           --out latest.yaml
           --notes-out release_notes.md
           --existing existing.yaml
@@ -114,10 +156,14 @@ jobs:
         working-directory: packages/foxy
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          ZIP_VERSION: ${{ steps.version.outputs.zip-version }}
+          VERSION: ${{ steps.version.outputs.version }}
+          IS_PRERELEASE: ${{ steps.version.outputs.is-prerelease }}
         shell: pwsh
         run: >-
-          gh release create ${{ steps.version.outputs.tag }}
-          foxy-${{ steps.version.outputs.zip-version }}.zip latest.yaml
-          --title "Foxy ${{ steps.version.outputs.version }}"
+          gh release create $env:TAG
+          "foxy-$env:ZIP_VERSION.zip" latest.yaml
+          --title "Foxy $env:VERSION"
           --notes-file release_notes.md
-          $(if ('${{ steps.version.outputs.is-prerelease }}' -eq 'true') { '--prerelease' })
+          $(if ($env:IS_PRERELEASE -eq 'true') { '--prerelease' })
