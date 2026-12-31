@@ -14,5 +14,5 @@ Foxy 的自定义 Dart analyzer plugin，静态守护跨层依赖边界、代码
 
 ```sh
 dart analyze
-dart test -j 1
+dart test
 ```

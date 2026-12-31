@@ -205,7 +205,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - 主应用源码镜像单测（`packages/foxy/test/app/`、`test/shared/`、`test/feature/`）与 `lib/` 分区及各功能目录一一对应。
   - 跨层契约测试（`packages/foxy/test/contract/`）：`contract/game_data/`（游戏定义一致性）、`contract/database_editing/`（编辑与仓储语义）、`contract/identity/`（活动日志/本地化/路由身份保持）、`contract/codegen/`（生成产物行为）、`contract/editor/`（跨页面编辑行为），纯内存。
   - 助手核心测试（`packages/foxy_agent/test/`）：通过公开入口及协议单测验证 Responses 流式协议、只读工具、统计与引用展开，使用纯 Dart 的 `dart test` 运行。
-  - Lint 规则测试（`packages/foxy_lint/test/`）：通过 `analyzer_testing` 框架验证全部自定义规则与 YAML 注释语言约束，使用 `dart test -j 1` 运行。
+  - Lint 规则测试（`packages/foxy_lint/test/`）：通过 `analyzer_testing` 框架验证全部自定义规则与 YAML 注释语言约束，使用 `dart test` 运行。
   - 组件测试（`packages/foxy_ui/test/`）：使用公开入口测试组件、图片缓存与显示；内部 BLP 解码器在同包测试中直接导入，BLP/PNG fixture 随包放置。
   - 游戏定义与资产测试（`packages/foxy_game/test/`）：`test/definition/` 验证枚举、标志位、参数定义和标签展开，`test/asset/` 测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
   - 集成测试（`packages/foxy/test/integration/`，标签 `integration`）：对真实 MySQL 跑应用启动链路与仓储读写。
