@@ -108,7 +108,7 @@ flowchart TB
 - 界面语言（`foxy_i18n`）与游戏数据库/DBC 多语言（`DbcLocale` / `FoxyLocalePicker`）完全正交隔离。
 
 ### 2.6 Lint 与测试立体防线
-- [no_hardcoded_chinese_texts](../packages/foxy_lint/lib/src/rules/no_hardcoded_chinese_texts.dart)：禁止 `page`、`shared/ui`、`view_model`、`entity`、`picker` 直接引用 `FoxyTexts.chinese`，同时保留非 UI 角色（LLM 工具、历史快照）使用规范中文的能力。
+- [no_hardcoded_chinese_texts](../packages/foxy_lint/lib/src/rules/no_hardcoded_chinese_texts.dart)：禁止 `page`、`shared/ui`、`view_model`、`entity`、`picker`、`foxy_ui`（兜底表除外）与 `foxy_game` 直接引用 `FoxyTexts.chinese` 或硬编码中文/全角标点字符串字面量，同时保留非 UI 角色（LLM 工具、历史快照）使用规范中文的能力。
 - [form_item_label_use_i18n](../packages/foxy_lint/lib/src/rules/form_item_label_use_i18n.dart)：跨局部变量、形参、返回值与条件/switch 分支追踪 `FoxyFormItem(label:)` 来源。
 - `standard_input_placeholder`：约束列表筛选框按顺序使用 `FoxyFilterMessages.*`。
 - 自动化测试：[game_localization_test.dart](../packages/foxy_game/test/definition/game_localization_test.dart) 检测英文动态标签残留汉字；[catalog_quality_test.dart](../packages/foxy_i18n/test/l10n/catalog_quality_test.dart) 校验空文案、大小写碰撞与单复数分支。

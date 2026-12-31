@@ -318,14 +318,19 @@ void main() {
     test(
       'When Data contains no MPQs, the error lists the subdirectories checked',
       () {
+        Directory(p.join(clientRoot.path, 'Data', 'enUS'))
+            .createSync(recursive: true);
         Directory(p.join(clientRoot.path, 'Data', 'zhCN'))
             .createSync(recursive: true);
         final result = _extractor(clientRoot, outputDir, const {}).extract();
         expect(result.success, isFalse);
         expect(result.failed, 1);
-        final message = FoxyTexts.chinese.resolve(result.issues.single);
-        expect(message, contains('没有含 MPQ 归档的子目录'));
-        expect(message, contains('zhCN'));
+        final zhMessage = FoxyTexts.chinese.resolve(result.issues.single);
+        expect(zhMessage, contains('没有含 MPQ 归档的子目录'));
+        expect(zhMessage, contains('enUS, zhCN'));
+        final enMessage = FoxyTexts.english.resolve(result.issues.single);
+        expect(enMessage, contains('enUS, zhCN'));
+        expect(enMessage, isNot(contains('、')));
       },
     );
   });

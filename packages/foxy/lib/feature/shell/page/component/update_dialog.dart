@@ -181,7 +181,10 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
               : context.t.shell.updateDialog.stable;
           final versionText = nightly
               ? update.displayVersion
-              : '${update.version}（${update.buildNumber}）';
+              : context.t.common.parenthesized(
+                  label: update.version,
+                  detail: update.buildNumber,
+                );
           final notice = nightly
               ? context.t.shell.updateDialog.switchToNightlyHint
               : context.t.shell.updateDialog.switchToStableHint;

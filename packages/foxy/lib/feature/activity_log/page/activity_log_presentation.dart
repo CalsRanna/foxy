@@ -297,7 +297,11 @@ abstract final class ActivityLogPresentation {
       final label = semantics.valueLabel(stored, texts: texts);
       if (label != null) {
         // Some options already include their ID to distinguish identical labels.
-        if (stored is int && label.endsWith('（$stored）')) return label;
+        final idSuffix = texts.common.parenthesized(
+          label: '',
+          detail: '$stored',
+        );
+        if (stored is int && label.endsWith(idSuffix)) return label;
         return '$label ($stored)';
       }
     }

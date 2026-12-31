@@ -150,6 +150,7 @@ abstract final class FoxyTranslationsZh {
     "下一页",
     "页",
     "上一页",
+    [1,"（",0,"）"],
     "正在准备",
     "重置",
     ["共 ",0," 条"],

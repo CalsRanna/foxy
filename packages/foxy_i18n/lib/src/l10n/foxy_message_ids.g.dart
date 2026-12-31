@@ -149,6 +149,7 @@ enum FoxyMessageId {
   commonPaginationNext("common.pagination.next"),
   commonPaginationPage("common.pagination.page"),
   commonPaginationPrevious("common.pagination.previous"),
+  commonParenthesized("common.parenthesized"),
   commonPreparing("common.preparing"),
   commonReset("common.reset"),
   commonResults("common.results", pluralSlot: 0),

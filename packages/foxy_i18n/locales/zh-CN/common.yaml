@@ -25,6 +25,7 @@ loading: "正在加载"
 newRecord: "新建"
 noData: "暂无数据"
 openSettings: "前往设置"
+parenthesized: "{label}（{detail}）"
 pagination:
   back: "向前跳页"
   forward: "向后跳页"

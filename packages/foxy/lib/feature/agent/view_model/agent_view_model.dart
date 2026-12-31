@@ -258,7 +258,7 @@ class AgentViewModel with FieldControllerMixin {
         contextLabel: contextLabel,
       ),
     );
-    final titleSource = contextLabel == null ? text : '$contextLabel：$text';
+    final titleSource = contextLabel == null ? text : '$contextLabel: $text';
     if (firstMessage) unawaited(_nameSession(session, config, titleSource));
 
     var promptForModel = recordContext == null

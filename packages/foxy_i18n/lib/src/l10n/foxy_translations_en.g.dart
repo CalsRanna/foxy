@@ -150,6 +150,7 @@ abstract final class FoxyTranslationsEn {
     "Next page",
     "Page",
     "Previous page",
+    [1," (",0,")"],
     "Preparing",
     "Reset",
     {"one":[0," result"],"other":[0," results"]},

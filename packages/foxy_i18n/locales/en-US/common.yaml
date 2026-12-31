@@ -25,6 +25,7 @@ loading: "Loading"
 newRecord: "New"
 noData: "No data"
 openSettings: "Open settings"
+parenthesized: "{label} ({detail})"
 pagination:
   back: "Jump back"
   forward: "Jump ahead"

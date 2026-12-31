@@ -131,6 +131,26 @@ void main() {
       expect(conditionalHelp.details, isNotEmpty);
     });
 
+    test('uses English parentheses and list separators in English locale', () {
+      final englishResolver = resolver.localized(FoxyTexts.english);
+      final eventHelp = englishResolver.resolve(
+        'game_event_creature',
+        'eventEntry',
+      );
+      expect(eventHelp, isNotNull);
+      expect(eventHelp!.summary, contains('(game_event.eventEntry)'));
+      expect(eventHelp.summary, isNot(contains('（')));
+
+      final conditionalHelp = englishResolver.resolve(
+        'conditions',
+        'ConditionValue1',
+      );
+      expect(conditionalHelp, isNotNull);
+      expect(conditionalHelp!.summary, contains('(ConditionTypeOrReference)'));
+      expect(conditionalHelp.summary, isNot(contains('（')));
+      expect(conditionalHelp.summary, isNot(contains('、')));
+    });
+
     test('resolves DBC tables with or without the foxy prefix', () {
       final prefixed = resolver.resolve('foxy.dbc_spell', 'EffectMiscValue0');
       final bare = resolver.resolve('dbc_spell', 'effectmiscvalue0');

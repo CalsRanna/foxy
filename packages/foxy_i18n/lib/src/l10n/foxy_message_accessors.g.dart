@@ -212,6 +212,7 @@ extension type CommonTerms<R>._(_Emit<R> _emit) {
   R get noData => _emit(FoxyMessageId.commonNoData);
   R get openSettings => _emit(FoxyMessageId.commonOpenSettings);
   CommonPaginationTerms<R> get pagination => CommonPaginationTerms._(_emit);
+  R parenthesized({required String detail, required String label}) => _emit(FoxyMessageId.commonParenthesized, [detail, label]);
   R get preparing => _emit(FoxyMessageId.commonPreparing);
   R get reset => _emit(FoxyMessageId.commonReset);
   R results(int count) => _emit(FoxyMessageId.commonResults, [count]);

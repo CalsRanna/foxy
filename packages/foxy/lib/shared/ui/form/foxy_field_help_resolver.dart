@@ -86,7 +86,10 @@ class FoxyFieldHelpResolver {
   ) {
     final entry = _columnEntry(tableSemantics, column);
     if (entry == null) return column;
-    return '${_texts.resolve(entry.value.label)}（${entry.key}）';
+    return _texts.common.parenthesized(
+      label: _texts.resolve(entry.value.label),
+      detail: entry.key,
+    );
   }
 
   FoxyFormFieldHelp? _format(
@@ -170,7 +173,9 @@ class FoxyFieldHelpResolver {
     ];
     final fallbackSummary = dependencyLabels.isEmpty
         ? _texts.help.meaningDependsOnOtherFields
-        : _texts.help.dependsOn(dependencyLabels.join('、'));
+        : _texts.help.dependsOn(
+            dependencyLabels.join(_texts.common.listSeparator),
+          );
     final branches = semantics.branches;
     final distinctLabels = <String>{};
     for (final branch in branches) {
@@ -216,7 +221,10 @@ class FoxyFieldHelpResolver {
     final targetLabel = tableLabelOf(reference.table);
     final target = targetLabel == null
         ? '${reference.table}.${reference.column}'
-        : '${_texts.resolve(targetLabel)}（${reference.table}.${reference.column}）';
+        : _texts.common.parenthesized(
+            label: _texts.resolve(targetLabel),
+            detail: '${reference.table}.${reference.column}',
+          );
     return FoxyFormFieldHelp(
       title: _texts.resolve(semantics.label),
       column: column,

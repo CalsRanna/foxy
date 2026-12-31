@@ -370,7 +370,7 @@ class GameIconExtractor {
           ? FoxyMessageAccessors.msg.assets.emptyData(clientDir)
           : FoxyMessageAccessors.msg.assets.noLocaleArchives(
               clientDir: clientDir,
-              folders: subDirs.join('、'),
+              folders: subDirs.join(', '),
             );
     } on FileSystemException catch (error) {
       return FoxyMessageAccessors.msg.assets.unreadableData(

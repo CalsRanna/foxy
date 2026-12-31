@@ -13,6 +13,9 @@ void main() {
     defineReflectiveTests(NoHardcodedChineseTextsSharedUiRuleTest);
     defineReflectiveTests(NoHardcodedChineseTextsScopeExemptionTest);
     defineReflectiveTests(NoHardcodedChineseTextsToolScopeTest);
+    defineReflectiveTests(NoHardcodedChineseTextsFoxyUiRuleTest);
+    defineReflectiveTests(NoHardcodedChineseTextsFoxyUiFallbackExemptionTest);
+    defineReflectiveTests(NoHardcodedChineseTextsFoxyGameRuleTest);
   });
 }
 
@@ -49,6 +52,82 @@ FoxyTexts fallback() => FoxyTexts.chinese;
 }
 
 @reflectiveTest
+class NoHardcodedChineseTextsFoxyGameRuleTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'src/asset/sample_extractor.dart';
+
+  @override
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_game';
+
+  @override
+  void setUp() {
+    rule = NoHardcodedChineseTexts();
+    super.setUp();
+  }
+
+  void test_chineseSeparatorInFoxyGame_reports() async {
+    const source = r'''
+const separator = '、';
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("'、'"), "'、'".length),
+    ]);
+  }
+
+  void test_englishSeparatorInFoxyGame_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+const separator = ', ';
+''');
+  }
+}
+
+@reflectiveTest
+class NoHardcodedChineseTextsFoxyUiFallbackExemptionTest
+    extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'src/foxy_ui_labels.dart';
+
+  @override
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_ui';
+
+  @override
+  void setUp() {
+    rule = NoHardcodedChineseTexts();
+    super.setUp();
+  }
+
+  void test_foxyUiLabelsFallback_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+const fallback = '暂无数据';
+''');
+  }
+}
+
+@reflectiveTest
+class NoHardcodedChineseTextsFoxyUiRuleTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'src/button/foxy_button.dart';
+
+  @override
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_ui';
+
+  @override
+  void setUp() {
+    rule = NoHardcodedChineseTexts();
+    super.setUp();
+  }
+
+  void test_chineseLiteralInFoxyUi_reports() async {
+    const source = r'''
+const label = '确定';
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("'确定'"), "'确定'".length),
+    ]);
+  }
+}
+
+@reflectiveTest
 class NoHardcodedChineseTextsPageRuleTest extends AnalysisRuleTest {
   @override
   String get testFileName => 'feature/game_data/sample/page/sample_page.dart';
@@ -68,6 +147,39 @@ Object build() => FoxyTexts.chinese;
     await assertDiagnostics(source, [
       lint(source.indexOf('FoxyTexts.chinese'), 'FoxyTexts.chinese'.length),
     ]);
+  }
+
+  void test_chineseStringLiteralInPage_reports() async {
+    const source = r'''
+String build() => '保存';
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("'保存'"), "'保存'".length),
+    ]);
+  }
+
+  void test_cjkPunctuationInInterpolation_reports() async {
+    const source = r'''
+String format(String a, String b) => '$a（$b）';
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf(r"'$a（$b）'"), r"'$a（$b）'".length),
+    ]);
+  }
+
+  void test_cjkSeparatorLiteralInPage_reports() async {
+    const source = r'''
+const separator = '、';
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("'、'"), "'、'".length),
+    ]);
+  }
+
+  void test_englishStringLiteralInPage_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+String format(String a, String b) => '$a ($b)';
+''');
   }
 
   void test_explicitTextsParameterInPage_doesNotReport() async {
@@ -174,6 +286,7 @@ class NoHardcodedChineseTextsToolScopeTest extends AnalysisRuleTest {
     await assertNoDiagnostics('''
 $_foxyTextsStub
 Object resolve() => FoxyTexts.chinese;
+String label() => '生物模板';
 ''');
   }
 }
