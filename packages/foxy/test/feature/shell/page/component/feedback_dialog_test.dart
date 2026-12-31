@@ -312,11 +312,24 @@ void main() {
     expect(find.text('问题反馈'), findsOneWidget);
     await tester.tap(find.text('反馈问题'));
     await tester.pump();
-    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+
+    // Diagnostics perform real file IO; yield the real event loop until the
+    // dialog renders the loaded version instead of assuming a single tick.
+    final version = find.textContaining('1.5.4+154');
+    for (
+      var attempt = 0;
+      attempt < 200 && version.evaluate().isEmpty;
+      attempt++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
     await tester.pumpAndSettle();
 
     expect(find.text('在 GitHub 提交'), findsOneWidget);
-    expect(find.textContaining('1.5.4+154'), findsOneWidget);
+    expect(version, findsOneWidget);
     expect(find.textContaining('8.0.36'), findsOneWidget);
   });
 
