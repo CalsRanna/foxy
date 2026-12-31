@@ -48,26 +48,32 @@ void main() {
     }
   });
 
-  test('Original seed names follow the physical table display names', () {
-    for (final (menu, oldName, title) in const [
-      (RouterMenu.creatureLootTemplate, '击杀掉落', '生物击杀掉落'),
-      (RouterMenu.gameObjectLootTemplate, '物体掉落', '游戏对象掉落'),
-      (RouterMenu.itemEnchantmentTemplate, '随机附魔', '物品随机附魔'),
-      (RouterMenu.itemTemplate, '物品', '物品模板'),
-      (RouterMenu.questTemplate, '任务', '任务模板'),
-      (RouterMenu.spellGroup, '法术组', '法术组叠加规则'),
-    ]) {
+  test('Feature preferences only store navigation flags and sort order', () {
+    for (final menu in RouterMenu.modules) {
       final feature = FeatureEntity.fromPreferences(menu, {
-        'name': oldName,
-        'description': '自定义说明',
         'is_pinned': 1,
+        'is_favorite': 0,
+        'sort_order': 3,
       });
-      expect(feature.displayName(FoxyTexts.chinese), title);
-      expect(feature.displayDescription(FoxyTexts.chinese), '自定义说明');
+      for (final texts in [FoxyTexts.chinese, FoxyTexts.english]) {
+        expect(
+          feature.displayName(texts),
+          texts.resolve(menu.title),
+          reason: '${menu.name} title',
+        );
+        expect(
+          feature.displayDescription(texts),
+          texts.resolve(menu.description),
+          reason: '${menu.name} description',
+        );
+      }
       expect(feature.isPinned, isTrue);
+      expect(feature.isFavorite, isFalse);
+      expect(feature.sortOrder, 3);
       expect(
         TableDisplayNames.of(menu.primaryTable, texts: FoxyTexts.chinese),
-        title,
+        FoxyTexts.chinese.resolve(menu.title),
+        reason: menu.name,
       );
     }
     expect(

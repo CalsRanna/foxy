@@ -17,7 +17,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
-  final creature = _module(RouterMenu.creatureTemplate, '生物模板');
+  final creature = _module(RouterMenu.creatureTemplate);
   final tool = FindFoxyFeatureTool([creature]);
 
   group('find_foxy_feature', () {
@@ -26,9 +26,7 @@ void main() {
       final catalog = FindFoxyFeatureTool(
         RouterMenu.values
             .where((menu) => !sidebar.contains(menu))
-            .map(
-              (menu) => _module(menu, '${menu.listTitle(FoxyTexts.chinese)}卡片'),
-            )
+            .map(_module)
             .toList(),
       );
       final registeredRoutes = FoxyRouter.router.routes
@@ -43,7 +41,7 @@ void main() {
               containsPair('path', [
                 if (!sidebar.contains(menu)) ...[
                   RouterMenu.more.listTitle(FoxyTexts.chinese),
-                  '${menu.listTitle(FoxyTexts.chinese)}卡片',
+                  FoxyTexts.chinese.resolve(menu.title),
                 ],
                 menu.listTitle(FoxyTexts.chinese),
               ]),
@@ -66,13 +64,7 @@ void main() {
         final dataMenus = RouterMenu.values
             .where((menu) => !shellMenus.contains(menu))
             .toList();
-        final catalog = FindFoxyFeatureTool(
-          dataMenus
-              .map(
-                (menu) => _module(menu, FoxyTexts.chinese.resolve(menu.title)),
-              )
-              .toList(),
-        );
+        final catalog = FindFoxyFeatureTool(dataMenus.map(_module).toList());
 
         for (final menu in dataMenus) {
           expect(
@@ -134,7 +126,7 @@ void main() {
     test('resolves aliases without repeating template prefixes', () async {
       final catalog = FindFoxyFeatureTool([
         creature,
-        _module(RouterMenu.gameObjectTemplate, '游戏对象模板'),
+        _module(RouterMenu.gameObjectTemplate),
       ]);
       for (final pair in const {
         '生物': '生物模板',
@@ -152,21 +144,21 @@ void main() {
     test(
       'uses the pinned sidebar entry or the actual More card name',
       () async {
-        final gem = _module(RouterMenu.gemProperty, '宝石属性配置');
+        final gem = _module(RouterMenu.gemProperty);
         const query = {'query': 'foxy.dbc_gem_properties'};
         final unpinned = FindFoxyFeatureTool([gem]);
         final pinned = FindFoxyFeatureTool([gem.copyWith(isPinned: true)]);
 
         expect(await unpinned.call(query), {
           'features': [
-            containsPair('path', ['更多', '宝石属性配置', '宝石属性列表']),
+            containsPair('path', ['更多', '宝石属性', '宝石属性列表']),
           ],
         });
         expect(await pinned.call(query), {
           'features': [
             allOf(
               containsPair('path', ['宝石属性列表']),
-              containsPair('steps', startsWith('在侧栏打开「宝石属性配置」。')),
+              containsPair('steps', startsWith('在侧栏打开「宝石属性」。')),
             ),
           ],
         });
@@ -494,7 +486,6 @@ http.Response _completedResponse(List<Map<String, Object?>> output) {
   );
 }
 
-FeatureEntity _module(RouterMenu menu, String name) =>
-    FeatureEntity(name: name, description: '测试模块', menu: menu);
+FeatureEntity _module(RouterMenu menu) => FeatureEntity(menu: menu);
 
 class _UnusedSqlDataSource extends Fake implements ReadOnlyDataSource {}

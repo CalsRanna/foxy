@@ -12,10 +12,10 @@ import 'package:http/testing.dart';
 
 void main() {
   final modules = [
-    _module(RouterMenu.creatureTemplate, '生物模板', isPinned: true),
-    _module(RouterMenu.npcVendor, 'NPC 商人'),
+    _module(RouterMenu.creatureTemplate, isPinned: true),
+    _module(RouterMenu.npcVendor),
     FeatureEntity(menu: RouterMenu.questTemplate),
-    _module(RouterMenu.spell, '法术'),
+    _module(RouterMenu.spell),
   ];
   final catalog = TableCatalog([
     _table('creature_template'),
@@ -257,13 +257,8 @@ http.Response _completedResponse(List<Map<String, Object?>> output) {
   );
 }
 
-FeatureEntity _module(RouterMenu menu, String name, {bool isPinned = false}) =>
-    FeatureEntity(
-      name: name,
-      description: '测试模块',
-      menu: menu,
-      isPinned: isPinned,
-    );
+FeatureEntity _module(RouterMenu menu, {bool isPinned = false}) =>
+    FeatureEntity(menu: menu, isPinned: isPinned);
 
 TableInfo _table(
   String name, {

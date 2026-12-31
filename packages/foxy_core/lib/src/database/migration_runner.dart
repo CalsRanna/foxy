@@ -25,6 +25,7 @@ import 'package:foxy_core/src/database/migration/migration_202612220001.dart';
 import 'package:foxy_core/src/database/migration/migration_202612220002.dart';
 import 'package:foxy_core/src/database/migration/migration_202612220003.dart';
 import 'package:foxy_core/src/database/migration/migration_202612250000.dart';
+import 'package:foxy_core/src/database/migration/migration_202612310000.dart';
 import 'package:foxy_core/src/logging/logger_util.dart';
 import 'package:laconic/laconic.dart';
 
@@ -180,6 +181,7 @@ class MigrationRunner {
       Migration202612220002(),
       Migration202612220003(),
       Migration202612250000(),
+      Migration202612310000(),
     ];
 
     final knownNames = {for (final migration in migrations) migration.name};

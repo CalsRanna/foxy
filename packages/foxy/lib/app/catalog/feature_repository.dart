@@ -8,8 +8,6 @@ class FeatureRepository with RepositoryMixin {
   Future<List<FeatureEntity>> getFeatures() async {
     final rows = await laconic.table(_table).select([
       'router_menu',
-      'name',
-      'description',
       'is_pinned',
       'is_favorite',
       'sort_order',
@@ -46,19 +44,13 @@ class FeatureRepository with RepositoryMixin {
     String field,
     bool value,
   ) async {
-    // Required legacy text columns stay empty for new preferences.
+    // Required legacy icon column stays empty for new preferences.
     final flag = value ? 1 : 0;
     await laconic
         .table(_table)
         .upsert(
           [
-            {
-              'router_menu': menu.name,
-              'name': '',
-              'description': '',
-              'icon': '',
-              field: flag,
-            },
+            {'router_menu': menu.name, 'icon': '', field: flag},
           ],
           uniqueBy: const ['router_menu'],
           update: [field],

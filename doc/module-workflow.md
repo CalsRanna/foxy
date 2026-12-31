@@ -80,7 +80,7 @@
 
 - [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表标题和说明（`FoxyMetadataMenuMessages.…` 常量，词条写入 `metadata/menu.yaml`）、未占用的图标 `icon` 和「更多」分组 `domain`。
 - [ ] 列表页和详情页标题分别使用 `_module.menu.listTitle(context.t)`、`RouterMenu.xxx.detailTitle(context.t)`。生成的主表名决定分类，`foxy.dbc_*` 归为 `dbc`，其余归为 `database`。
-- [ ] 验证模块在没有偏好记录时也能显示。新增入口无需向 `foxy.features` 插入记录。修改旧模块的默认文案时，将历史迁移最终写入的原文分别保留为 `legacyTitle` 或 `legacyDescription`，验证自定义文案仍然生效。
+- [ ] 验证模块在没有偏好记录时也能显示。新增入口无需向 `foxy.features` 插入记录。修改旧模块的默认文案只改 `RouterMenu.module` 和 i18n 词条，无需新增迁移。
 
 ## 6. 一次生成，统一验收
 

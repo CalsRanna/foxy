@@ -818,16 +818,10 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       final feature = featureByMenu[menu];
       final isFixed = fixedMenus.contains(menu);
       final isPinned = isFixed || (feature?.isPinned ?? false);
-      final featureName = feature?.displayName(texts);
-      final title = (featureName != null && featureName.isNotEmpty)
-          ? featureName
-          : texts.resolve(menu.title);
-      final subtitle =
-          feature?.displayDescription(texts) ?? texts.resolve(menu.description);
       return _QuickJumpModuleEntry(
         menu: menu,
-        title: title,
-        subtitle: subtitle,
+        title: texts.resolve(menu.title),
+        subtitle: texts.resolve(menu.description),
         menuLabel: menu.listTitle(texts),
         category: isFixed ? '' : menu.category,
         parentMenu: isPinned ? null : RouterMenu.more,

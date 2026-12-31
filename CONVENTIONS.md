@@ -189,7 +189,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - **连接生命周期**由 [DatabaseSessionViewModel](packages/foxy/lib/feature/shell/view_model/database_session_view_model.dart) 协调。启动工作流确认结果仍有效后，应用多语言设置和功能列表。断开时取消检查、关闭数据库、清理检查和搜索缓存、重置连接状态，保留界面偏好。确认、错误提示和导航由页面处理。
 - **后台任务判断**复用 [DataSyncStateViewModel](packages/foxy/lib/feature/data_sync/view_model/data_sync_state_view_model.dart)。导入导出按钮、一键导出快捷键和退出快捷键检查 DBC 与 MPQ 任务，断开连接还检查图标提取。组合判断前先读取所有相关信号，确保任务结束后按钮及时恢复。
 - **两个命名空间**。AzerothCore 世界库表不带前缀（如 `creature_template`）。应用元库的逻辑表名统一使用 `foxy.*`（如 `foxy.features`、`foxy.migrations`、`foxy.activity_log` 和 `foxy.dbc_*`）。实际元库按渠道区分，稳定版为 `foxy`，Nightly 为 `foxy_nightly`。
-- 功能模块的默认标题、说明、图标和业务分组统一在 `RouterMenu.module` 声明。主表显示名、列表和详情标题从这里派生。`foxy.features` 按 `router_menu` 保存固定、收藏和排序偏好，兼容既有自定义名称和说明。新增模块或修改默认文案无需新增迁移。
+- 功能模块的标题、说明、图标和业务分组统一在 `RouterMenu.module` 声明，显示时按当前语言解析。主表显示名、列表和详情标题从这里派生。`foxy.features` 只按 `router_menu` 保存固定、收藏和排序偏好，不保存名称或说明。新增模块或修改默认文案无需新增迁移。
 - **迁移**：`packages/foxy_core/lib/src/database/migration/migration_YYYYMMDDNNNN.dart`（日期 + 4 位序号），按时间顺序追加到 `packages/foxy_core/lib/src/database/migration_runner.dart` 的列表。Runner 还会强制建 `foxy` 库为 utf8mb4，并幂等地把非 utf8mb4 表转为 utf8mb4。
 - **依赖装配全部显式**：`lib/app/di/`（`di.dart` 汇总 `shared_di.dart`、`feature_di.dart`、`game_data_di.dart`，各游戏数据域再由 `feature/game_data/<domain>/<domain>_di.dart` 注册）用 get_it 显式注册（无服务定位器魔法），生命周期划分统一遵循：Repository 与 UseCase 一律 `registerLazySingleton`；跨页面共享状态与全部导入/导出/图标提取工作流 ViewModel 注册为 `registerSingleton`（页面 `dispose()` 不得销毁全局单例 VM）；页面级交互 ViewModel（列表/详情/子表/对话/仪表盘等）注册为 `registerFactory`。
 - **活动日志**：编辑入口按一次用户操作收集记录变更。在事务中锁定更新前的记录，写入后读回并比较实际变化的列。提交后经 `EventBus` 发布 `EntityWrittenEvent`，由 `ActivityLogListener` 尽力落库。`foxy.activity_log.details` 保存 JSON 文本，包括记录的完整主键与字段旧值、新值。没有实际变化的更新跳过日志。

@@ -454,18 +454,8 @@ void main() {
   ) async {
     final featureState = GetIt.instance.get<FeatureStateViewModel>();
     featureState.replaceFeatures([
-      FeatureEntity(
-        name: '天赋管理',
-        description: '管理职业天赋树',
-        menu: RouterMenu.talent,
-        isPinned: false,
-      ),
-      FeatureEntity(
-        name: '生物模板',
-        description: '管理世界生物',
-        menu: RouterMenu.creatureTemplate,
-        isPinned: true,
-      ),
+      FeatureEntity(menu: RouterMenu.talent),
+      FeatureEntity(menu: RouterMenu.creatureTemplate, isPinned: true),
     ]);
 
     await pumpApp(tester);
@@ -498,7 +488,7 @@ void main() {
     await tester.enterText(search, 'talent');
     await tester.pumpAndSettle();
 
-    expect(find.text('天赋管理'), findsOneWidget);
+    expect(find.text('天赋'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
@@ -537,17 +527,12 @@ void main() {
     expect(find.byIcon(RouterMenu.talent.icon), findsNothing);
 
     featureState.replaceFeatures([
-      FeatureEntity(
-        name: '天赋管理',
-        description: '管理职业天赋树',
-        menu: RouterMenu.talent,
-        isPinned: true,
-      ),
+      FeatureEntity(menu: RouterMenu.talent, isPinned: true),
     ]);
     await tester.pumpAndSettle();
 
     final talent = find.byIcon(RouterMenu.talent.icon);
-    final title = find.text('天赋管理');
+    final title = find.text('天赋');
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     addTearDown(mouse.removePointer);
     await mouse.addPointer(location: Offset.zero);

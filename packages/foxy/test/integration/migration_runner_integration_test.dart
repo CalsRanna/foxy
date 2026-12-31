@@ -130,27 +130,18 @@ void main() {
     expect(await _featureRows(), featuresBefore);
   });
 
-  test('Historical seed names round trip through utf8mb4 unchanged', () async {
-    final names =
-        (await Database.instance.laconic.table('foxy.features').pluck('name'))
+  test('Legacy feature text columns are dropped', () async {
+    final columns =
+        (await Database.instance.laconic
+                .table('information_schema.columns')
+                .select(['column_name'])
+                .where('table_schema', Database.foxySchema)
+                .where('table_name', 'features')
+                .pluck('column_name'))
             .cast<String>();
-    expect(
-      names,
-      containsAll([
-        '生物模板',
-        '生物实例',
-        '游戏对象模板',
-        '游戏对象实例',
-        '物品',
-        '任务',
-        '任务分类',
-        '任务类型',
-        '技能线',
-        'SmartAI 脚本',
-      ]),
-    );
-    expect(names, isNot(contains('生物')));
-    expect(names, isNot(contains('游戏对象')));
+    expect(columns, containsAll(['router_menu', 'is_pinned', 'is_favorite']));
+    expect(columns, isNot(contains('name')));
+    expect(columns, isNot(contains('description')));
   });
 
   test(
@@ -195,7 +186,7 @@ void main() {
     },
   );
 
-  test('Upgrade preserves overrides and saves preferences for an unseeded module', () async {
+  test('Upgrade drops legacy feature text and saves preferences for an unseeded module', () async {
     if (!allowDropFoxyDatabase) {
       markTestSkipped(
         'set FOXY_TEST_MYSQL_ALLOW_DROP=1 to rebuild the test schema',
@@ -208,13 +199,19 @@ void main() {
       await MigrationRunner(db).run();
     });
 
-    // Reconstruct the previous schema with independent customizations and
-    // a retired menu in place of the new module.
+    // Reconstruct the previous schema with stored Chinese defaults, changed
+    // preferences, and a retired menu in place of the new module.
+    await db.statement(
+      'alter table foxy.features '
+      "add column name varchar(100) not null default '', "
+      "add column description varchar(255) not null default ''",
+    );
     await db.statement(
       'alter table foxy.features drop index features_router_menu_unique',
     );
     await db.statement(
-      "delete from foxy.migrations where name = 'migration_202612250000'",
+      "delete from foxy.migrations where name in "
+      "('migration_202612250000', 'migration_202612310000')",
     );
     await db.statement(
       "update foxy.features set name = '我的任务', is_pinned = 0, sort_order = -1 "
@@ -227,32 +224,51 @@ void main() {
     await db.statement(
       "update foxy.features set router_menu = 'retired' where router_menu = 'spellGroup'",
     );
-    final before = await _featureRows();
     await MigrationRunner(db).run();
+
+    final rowsBefore = await _featureRows();
+    for (final row in rowsBefore) {
+      expect(row.containsKey('name'), isFalse);
+      expect(row.containsKey('description'), isFalse);
+    }
+    expect(rowsBefore.map((row) => row['router_menu']), contains('retired'));
 
     final repository = FeatureRepository();
     final features = await repository.getFeatures();
-    expect(await _featureRows(), before);
     expect(
       features.map((f) => f.menu.name),
       unorderedEquals(FoxyFeatureCatalog.modules.keys),
     );
     final quest = features.first;
     expect(quest.menu, RouterMenu.questTemplate);
-    expect(quest.displayName(FoxyTexts.chinese), '我的任务');
+    expect(
+      quest.displayName(FoxyTexts.chinese),
+      FoxyTexts.chinese.resolve(RouterMenu.questTemplate.title),
+    );
     expect(
       quest.displayDescription(FoxyTexts.chinese),
       FoxyTexts.chinese.resolve(RouterMenu.questTemplate.description),
     );
     expect(quest.isPinned, isFalse);
     expect(quest.isFavorite, isTrue);
+    expect(quest.sortOrder, -1);
     final item = features.singleWhere((f) => f.menu == RouterMenu.itemTemplate);
-    expect(item.displayName(FoxyTexts.chinese), '物品模板');
-    expect(item.displayDescription(FoxyTexts.chinese), '自定义说明');
+    expect(
+      item.displayName(FoxyTexts.chinese),
+      FoxyTexts.chinese.resolve(RouterMenu.itemTemplate.title),
+    );
+    expect(
+      item.displayDescription(FoxyTexts.chinese),
+      FoxyTexts.chinese.resolve(RouterMenu.itemTemplate.description),
+    );
+    expect(item.isPinned, isTrue);
     expect(item.isFavorite, isFalse);
     const menu = RouterMenu.spellGroup;
     final added = features.singleWhere((f) => f.menu == menu);
-    expect(added.displayName(FoxyTexts.chinese), '法术组叠加规则');
+    expect(
+      added.displayName(FoxyTexts.chinese),
+      FoxyTexts.chinese.resolve(menu.title),
+    );
     expect(added.isPinned, isFalse);
     expect(added.isFavorite, isFalse);
 
@@ -279,8 +295,8 @@ void main() {
     final row = (await _featureRows()).singleWhere(
       (row) => row['router_menu'] == menu.name,
     );
-    expect(row['name'], isEmpty);
-    expect(row['description'], isEmpty);
+    expect(row.containsKey('name'), isFalse);
+    expect(row.containsKey('description'), isFalse);
     expect(row['icon'], isEmpty);
   });
 }

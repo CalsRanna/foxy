@@ -76,8 +76,6 @@ void main() {
     featureVm = FeatureStateViewModel(repository: FeatureRepository())
       ..replaceFeatures([
         FeatureEntity(
-          name: '生物模板',
-          description: '生物模板管理',
           menu: RouterMenu.creatureTemplate,
           isPinned: true,
           isFavorite: true,

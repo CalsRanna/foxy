@@ -66,30 +66,20 @@ void main() {
     final state = FeatureStateViewModel(repository: _FeatureRepository([]));
     final viewModel = MoreReadViewModel(state.allFeatures);
     addTearDown(viewModel.dispose);
-    final alpha = FeatureEntity(
-      menu: RouterMenu.creatureTemplate,
-      name: 'Alpha',
-    );
-    final beta = FeatureEntity(
-      menu: RouterMenu.itemTemplate,
-      name: 'Beta',
-      description: 'Alpha preview',
-    );
-    final dbc = FeatureEntity(menu: RouterMenu.spell, name: 'Alpha DBC');
+    final alpha = FeatureEntity(menu: RouterMenu.creatureTemplate);
+    final beta = FeatureEntity(menu: RouterMenu.itemTemplate);
+    final dbc = FeatureEntity(menu: RouterMenu.spell);
     state.replaceFeatures([alpha, beta, dbc]);
 
-    viewModel.searchController.init('  aLP  ');
+    viewModel.searchController.init('  模板  ');
     viewModel.search();
     viewModel.setCategory('database');
     expect(viewModel.filtered(FoxyTexts.chinese), [alpha, beta]);
 
     final pinned = beta.copyWith(isPinned: true);
-    state.replaceFeatures([
-      dbc,
-      pinned,
-      FeatureEntity(menu: RouterMenu.questTemplate, name: 'Gamma'),
-    ]);
-    expect(viewModel.filtered(FoxyTexts.chinese), [pinned]);
+    final quest = FeatureEntity(menu: RouterMenu.questTemplate);
+    state.replaceFeatures([dbc, pinned, quest]);
+    expect(viewModel.filtered(FoxyTexts.chinese), [pinned, quest]);
 
     viewModel.reset();
     expect(viewModel.searchController.collect(), isEmpty);
@@ -99,7 +89,7 @@ void main() {
 
   test('StateViewModel updates atomically on success and retains its state on failure', () async {
     final repository = _FeatureRepository([
-      FeatureEntity(menu: RouterMenu.creatureTemplate, name: 'Alpha'),
+      FeatureEntity(menu: RouterMenu.creatureTemplate),
     ]);
     final viewModel = FeatureStateViewModel(repository: repository);
     await viewModel.initSignals();

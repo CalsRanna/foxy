@@ -11,8 +11,6 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 void main() {
   final feature = FeatureEntity(
     menu: RouterMenu.itemTemplate,
-    name: '物品模板',
-    description: '管理游戏内的装备、消耗品与任务物品。',
     isPinned: false,
     isFavorite: false,
     sortOrder: 0,

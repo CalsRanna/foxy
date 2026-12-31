@@ -35,14 +35,12 @@ enum RouterMenu {
   ),
   itemTemplate.module(
     title: FoxyMetadataMenuMessages.itemTemplateTitle,
-    legacyTitle: '物品',
     description: FoxyMetadataMenuMessages.itemTemplateDescription,
     icon: HugeIcons.strokeRoundedSwords,
     domain: FeatureDomain.item,
   ),
   questTemplate.module(
     title: FoxyMetadataMenuMessages.questTemplateTitle,
-    legacyTitle: '任务',
     description: FoxyMetadataMenuMessages.questTemplateDescription,
     icon: HugeIcons.strokeRoundedBadgeQuestionMark,
     domain: FeatureDomain.quest,
@@ -136,7 +134,6 @@ enum RouterMenu {
   questInfo.module(
     title: FoxyMetadataMenuMessages.questInfoTitle,
     description: FoxyMetadataMenuMessages.questInfoDescription,
-    legacyDescription: '维护小队、地下城、团队等任务类型的多语言名称。标题、目标和完成日志在“任务”里编辑。',
     icon: HugeIcons.strokeRoundedInformationCircle,
     domain: FeatureDomain.quest,
   ),
@@ -214,7 +211,6 @@ enum RouterMenu {
   ),
   spellGroup.module(
     title: FoxyMetadataMenuMessages.spellGroupTitle,
-    legacyTitle: '法术组',
     description: FoxyMetadataMenuMessages.spellGroupDescription,
     icon: HugeIcons.strokeRoundedBoxes,
     domain: FeatureDomain.spell,
@@ -227,7 +223,6 @@ enum RouterMenu {
   ),
   itemEnchantmentTemplate.module(
     title: FoxyMetadataMenuMessages.itemEnchantmentTemplateTitle,
-    legacyTitle: '随机附魔',
     description: FoxyMetadataMenuMessages.itemEnchantmentTemplateDescription,
     icon: HugeIcons.strokeRoundedWandSparkles,
     domain: FeatureDomain.item,
@@ -360,7 +355,6 @@ enum RouterMenu {
   ),
   creatureLootTemplate.module(
     title: FoxyMetadataMenuMessages.creatureLootTemplateTitle,
-    legacyTitle: '击杀掉落',
     description: FoxyMetadataMenuMessages.creatureLootTemplateDescription,
     icon: HugeIcons.strokeRoundedSkull,
     domain: FeatureDomain.loot,
@@ -379,7 +373,6 @@ enum RouterMenu {
   ),
   gameObjectLootTemplate.module(
     title: FoxyMetadataMenuMessages.gameObjectLootTemplateTitle,
-    legacyTitle: '物体掉落',
     description: FoxyMetadataMenuMessages.gameObjectLootTemplateDescription,
     icon: HugeIcons.strokeRoundedPackageOpen,
     domain: FeatureDomain.loot,
@@ -394,25 +387,16 @@ enum RouterMenu {
   final IconData icon;
   final FeatureDomain? domain;
 
-  /// Original seed text when it differs from the current default. Other
-  /// nonempty database values are user overrides.
-  final String? legacyTitle;
-  final String? legacyDescription;
-
   const RouterMenu.module({
     required this.title,
     required this.description,
     required this.icon,
     required FeatureDomain this.domain,
-    this.legacyTitle,
-    this.legacyDescription,
   });
 
   const RouterMenu.shell({required this.title, required this.icon})
     : description = const FoxyMessage.literal(''),
-      domain = null,
-      legacyTitle = null,
-      legacyDescription = null;
+      domain = null;
 
   FoxyFeatureModule get catalog => FoxyFeatureCatalog.modules[name]!;
 

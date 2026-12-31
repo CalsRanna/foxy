@@ -43,24 +43,22 @@ void main() {
       expect(FoxyLanguageMode.system.resolve('ja'), same(FoxyTexts.english));
     },
   );
-  test(
-    'menu and filter labels change without translating database overrides',
-    () {
-      final t = FoxyTexts.english;
-      final menu = RouterMenu.itemTemplate;
-      expect(menu.listTitle(t), 'Item template list');
-      expect(menu.detailTitle(t), 'Item template details');
-      expect(FeatureEntity(menu: menu).displayName(t), 'Item template');
-      final custom = FeatureEntity(menu: menu, name: '设置', description: '物品模板');
-      expect(custom.displayName(t), '设置');
-      expect(custom.displayDescription(t), '物品模板');
-      expect(
-        FoxyTexts.chinese.resolve(FoxyFilterMessages.pageTextText),
-        '文本（Text）',
-      );
-      expect(t.resolve(FoxyFilterMessages.pageTextText), 'Text');
-    },
-  );
+  test('menu and filter labels resolve in the active language', () {
+    final t = FoxyTexts.english;
+    final menu = RouterMenu.itemTemplate;
+    expect(menu.listTitle(t), 'Item template list');
+    expect(menu.detailTitle(t), 'Item template details');
+    expect(FeatureEntity(menu: menu).displayName(t), 'Item template');
+    expect(
+      FeatureEntity(menu: menu).displayDescription(t),
+      t.resolve(menu.description),
+    );
+    expect(
+      FoxyTexts.chinese.resolve(FoxyFilterMessages.pageTextText),
+      '文本（Text）',
+    );
+    expect(t.resolve(FoxyFilterMessages.pageTextText), 'Text');
+  });
   test('static option labels and refresh failures resolve at display time', () {
     final label = ItemEnums.itemStatTypeOptions[4]!;
     expect(FoxyTexts.english.resolve(label), 'Strength');

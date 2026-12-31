@@ -434,24 +434,8 @@ void main() {
 
       register(_useCase(_FakeQuery(_lootTable), store: store), facade: facade);
       GetIt.instance.get<FeatureStateViewModel>().replaceFeatures([
-        FeatureEntity(
-          menu: RouterMenu.itemTemplate,
-          name: FoxyTexts.chinese.resolve(RouterMenu.itemTemplate.title),
-          description: FoxyTexts.chinese.resolve(
-            RouterMenu.itemTemplate.description,
-          ),
-          isPinned: true,
-        ),
-        FeatureEntity(
-          menu: RouterMenu.creatureLootTemplate,
-          name: FoxyTexts.chinese.resolve(
-            RouterMenu.creatureLootTemplate.title,
-          ),
-          description: FoxyTexts.chinese.resolve(
-            RouterMenu.creatureLootTemplate.description,
-          ),
-          isPinned: false,
-        ),
+        FeatureEntity(menu: RouterMenu.itemTemplate, isPinned: true),
+        FeatureEntity(menu: RouterMenu.creatureLootTemplate),
       ]);
 
       final language = ValueNotifier(FoxyTexts.chinese);
