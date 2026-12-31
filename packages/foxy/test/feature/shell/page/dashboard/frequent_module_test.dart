@@ -11,12 +11,38 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 void main() {
   final texts = FoxyTexts.chinese;
 
-  List<FeatureEntity> favorites() => [
-    FeatureEntity(menu: RouterMenu.creatureTemplate, isFavorite: true),
-    FeatureEntity(menu: RouterMenu.itemTemplate, isFavorite: true),
-    FeatureEntity(menu: RouterMenu.questTemplate, isFavorite: true),
-    FeatureEntity(menu: RouterMenu.spell, isFavorite: true),
+  List<FeatureEntity> favorites({int count = 4}) => [
+    for (final menu in const [
+      RouterMenu.creatureTemplate,
+      RouterMenu.itemTemplate,
+      RouterMenu.questTemplate,
+      RouterMenu.spell,
+      RouterMenu.gameObjectTemplate,
+    ].take(count))
+      FeatureEntity(menu: menu, isFavorite: true),
   ];
+
+  List<Row> gridRows(WidgetTester tester) => tester
+      .widgetList<Row>(
+        find.descendant(
+          of: find.byType(FrequentModuleComponent),
+          matching: find.byType(Row),
+        ),
+      )
+      .where(
+        (row) =>
+            row.children.length == 3 &&
+            row.children.every((child) => child is Expanded),
+      )
+      .toList();
+
+  Border? cellRightBorder(Widget rowChild) {
+    final cell = ((rowChild as Expanded).child as SizedBox).child;
+    if (cell == null) return null;
+    if (cell is FoxyFeatureCard) return cell.border;
+    final decoration = (cell as DecoratedBox).decoration as BoxDecoration;
+    return decoration.border as Border?;
+  }
 
   Widget wrap(Widget child) {
     return ShadApp(
@@ -74,7 +100,7 @@ void main() {
       expect(find.byType(Divider), findsNWidgets(2));
 
       // Column borders separate neighbouring slots; the rightmost column has
-      // none, and the trailing empty slots draw no vertical rule.
+      // none. Empty trailing slots keep the vertical rules of their columns.
       final colors = FoxyTheme.colorsOf(
         tester.element(find.byType(FrequentModuleComponent)),
       );
@@ -106,4 +132,28 @@ void main() {
       expect(tapped, items.first.menu);
     },
   );
+
+  for (final count in [1, 2, 4, 5]) {
+    testWidgets(
+      'FrequentModuleComponent keeps column rules in every row with $count favorites',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(FrequentModuleComponent(features: favorites(count: count))),
+        );
+
+        final colors = FoxyTheme.colorsOf(
+          tester.element(find.byType(FrequentModuleComponent)),
+        );
+        final columnBorder = Border(right: BorderSide(color: colors.border));
+
+        final rows = gridRows(tester);
+        expect(rows, hasLength((count / 3).ceil()));
+        for (final row in rows) {
+          expect(cellRightBorder(row.children[0]), columnBorder);
+          expect(cellRightBorder(row.children[1]), columnBorder);
+          expect(cellRightBorder(row.children[2]), isNull);
+        }
+      },
+    );
+  }
 }
