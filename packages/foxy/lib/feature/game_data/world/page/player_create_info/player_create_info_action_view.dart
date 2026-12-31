@@ -42,7 +42,6 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
-        card: false,
         onCreate: _showCreateDialog,
         createEnabled: widget.race != null && widget.playerClass != null,
         page: viewModel.page.value,

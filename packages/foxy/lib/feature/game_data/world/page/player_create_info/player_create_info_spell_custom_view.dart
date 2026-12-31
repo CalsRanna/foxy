@@ -46,7 +46,6 @@ class _PlayerCreateInfoSpellCustomViewState
   @override
   Widget build(BuildContext context) => SignalBuilder(
     builder: (_) => FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       createEnabled: widget.race != null && widget.playerClass != null,
       page: viewModel.page.value,

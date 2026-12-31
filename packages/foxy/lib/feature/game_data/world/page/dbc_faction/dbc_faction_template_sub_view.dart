@@ -42,7 +42,6 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
-        card: false,
         onCreate: () => _openDetail(),
         createEnabled: widget.factionId > 0,
         page: viewModel.page.value,

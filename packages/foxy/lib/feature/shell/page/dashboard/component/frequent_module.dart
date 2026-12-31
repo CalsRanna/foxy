@@ -11,6 +11,9 @@ import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 /// favorite list and depends on no ViewModel; filtering and reactivity are
 /// handled by the global Feature state's `computed`.
 class FrequentModuleComponent extends StatelessWidget {
+  static const _totalColumns = 3;
+  static const _tileHeight = 136.0;
+
   final List<FeatureEntity> features;
   final void Function(RouterMenu menu)? onMenuTap;
 
@@ -22,7 +25,6 @@ class FrequentModuleComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const totalColumns = 3;
     final colors = FoxyTheme.colorsOf(context);
 
     if (features.isEmpty) {
@@ -59,42 +61,46 @@ class FrequentModuleComponent extends StatelessWidget {
       );
     }
 
-    final tiles = features.map((feature) {
-      return SizedBox(
-        height: 136,
-        child: FoxyFeatureCard(
-          feature: feature,
-          showStatusIcons: false,
-          onTap: () => onMenuTap?.call(feature.menu),
-        ),
-      );
-    }).toList();
-
     final rows = <Widget>[];
-    for (var i = 0; i < tiles.length; i += totalColumns) {
-      final end = (i + totalColumns > tiles.length)
-          ? tiles.length
-          : i + totalColumns;
-      final rowWidgets = tiles
-          .sublist(i, end)
-          .map((t) => Expanded(child: t))
-          .toList();
-      while (rowWidgets.length < totalColumns) {
-        rowWidgets.add(const Expanded(child: SizedBox()));
+    for (
+      var rowIndex = 0;
+      rowIndex * _totalColumns < features.length;
+      rowIndex++
+    ) {
+      if (rowIndex > 0) {
+        rows.add(const Divider(height: 1));
       }
-      rows.add(Row(spacing: FoxyTheme.spacingMd, children: rowWidgets));
+      final rowChildren = <Widget>[];
+      for (var colIndex = 0; colIndex < _totalColumns; colIndex++) {
+        final index = rowIndex * _totalColumns + colIndex;
+        if (index >= features.length) {
+          rowChildren.add(const Expanded(child: SizedBox(height: _tileHeight)));
+          continue;
+        }
+        final feature = features[index];
+        rowChildren.add(
+          Expanded(
+            child: SizedBox(
+              height: _tileHeight,
+              child: FoxyFeatureCard(
+                feature: feature,
+                seamless: true,
+                showStatusIcons: false,
+                border: colIndex < _totalColumns - 1
+                    ? Border(right: BorderSide(color: colors.border))
+                    : null,
+                onTap: () => onMenuTap?.call(feature.menu),
+              ),
+            ),
+          ),
+        );
+      }
+      rows.add(Row(children: rowChildren));
     }
 
     return DashboardCard(
       title: Text(context.t.shell.frequentModule.commonFunctions),
-      child: Padding(
-        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxyTheme.spacingMd,
-          children: rows,
-        ),
-      ),
+      child: Column(children: rows),
     );
   }
 }

@@ -94,7 +94,6 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
             .where((row) => row.dataId <= 0 || row.data == null)
             .firstOrNull;
         return FoxyTableSection(
-          card: false,
           onCreate: () {
             if (nextEmpty != null) _openSlotDialog(nextEmpty);
           },

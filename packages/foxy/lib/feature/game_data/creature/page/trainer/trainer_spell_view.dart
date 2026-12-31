@@ -169,7 +169,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,

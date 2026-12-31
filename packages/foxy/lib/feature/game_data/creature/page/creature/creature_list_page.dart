@@ -105,7 +105,6 @@ class _CreatureListViewState extends State<CreatureListView>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
-      card: widget.templateId == null,
       onCreate: _openEditor,
       createEnabled: widget.templateId != 0,
       page: viewModel.page.value,

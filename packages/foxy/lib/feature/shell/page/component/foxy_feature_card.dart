@@ -97,7 +97,9 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                 ),
                 decoration: BoxDecoration(
                   border: widget.border,
-                  color: _hovered || cardFocused ? hoverSurface : colors.card,
+                  color: _hovered || cardFocused
+                      ? hoverSurface
+                      : hoverSurface.withValues(alpha: 0),
                 ),
                 foregroundDecoration: cardFocused
                     ? BoxDecoration(

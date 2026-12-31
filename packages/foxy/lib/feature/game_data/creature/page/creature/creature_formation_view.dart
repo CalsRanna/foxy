@@ -144,7 +144,6 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
     final size = viewModel.pageSize;
     final busy = viewModel.submitting.value || viewModel.loading.value;
     return FoxyTableSection(
-      card: false,
       createEnabled: !busy,
       onCreate: () => _openEditor(
         CreatureFormationEntity(

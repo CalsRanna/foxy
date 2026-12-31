@@ -40,7 +40,6 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) => FoxyTableSection(
-        card: false,
         onCreate: () => _openDetail(),
         createEnabled: widget.areaId > 0,
         page: viewModel.page.value,

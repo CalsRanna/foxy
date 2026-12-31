@@ -83,7 +83,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
   Widget _buildList() {
     final options = viewModel.items.value;
     return FoxyTableSection(
-      card: false,
       onCreate: _showCreateDialog,
       page: viewModel.page.value,
       total: viewModel.total.value,
