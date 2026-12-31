@@ -37,7 +37,7 @@ void main() {
   });
 
   ExtractGameIconsUseCase buildUseCase({
-    Duration cancelGraceMs = const Duration(milliseconds: 500),
+    Duration cancelGraceMs = const Duration(milliseconds: 150),
   }) {
     return ExtractGameIconsUseCase(
       configUtil: configUtil,
@@ -52,7 +52,7 @@ void main() {
 
     // Give the isolate 200 ms to report its control port before canceling job A.
     // The scripted worker reports cancellation immediately, so job A ends
-    // while its 500 ms grace timer would still be pending.
+    // while its 150 ms grace timer would still be pending.
     final stopwatch = Stopwatch()..start();
     final first = useCase.execute(
       ExtractGameIconsInput(clientDir: clientRoot.path),
@@ -61,15 +61,15 @@ void main() {
     await useCase.cancel();
     final firstResult = await first;
     expect(firstResult.cancelled, isTrue);
-    // Verify that job A exits on cancel before the 1800 ms slow path.
+    // Verify that job A exits on cancel before the 600 ms slow path.
     // Otherwise the remaining steps would not exercise the intended timing.
     expect(
-      stopwatch.elapsedMilliseconds < 1000,
+      stopwatch.elapsedMilliseconds < 600,
       isTrue,
       reason: '任务 A 应快速退出（control port 未就绪导致 cancel 未送达）',
     );
 
-    // Start job B before the old timer can fire. Its worker completes in 1800 ms.
+    // Start job B before the old timer can fire. Its worker completes in 600 ms.
     // A leftover timer would fire during job B and kill its isolate.
     // The old exit handler left job B's completion future pending.
     final second = useCase.execute(
@@ -108,8 +108,8 @@ void main() {
 }
 
 /// Scripted worker: honours the control protocol, terminates immediately on
-/// 'cancel', otherwise reports a successful result after 1800ms (long
-/// enough to outlive the cancel timer in the tests above).
+/// 'cancel', otherwise reports a successful result after 600ms (long
+/// enough to outlive the 150ms cancel timer in the tests above).
 Future<void> _scriptedWorker(GameIconExtractWorkerArgs args) async {
   final sendPort = args.sendPort;
   final cancelPort = ReceivePort();
@@ -135,7 +135,7 @@ Future<void> _scriptedWorker(GameIconExtractWorkerArgs args) async {
   });
   sendPort.send(('control', cancelPort.sendPort));
 
-  await Future<void>.delayed(const Duration(milliseconds: 1800));
+  await Future<void>.delayed(const Duration(milliseconds: 600));
   sendResult(
     const GameIconExtractResult(
       extracted: 1,

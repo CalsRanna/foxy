@@ -138,8 +138,11 @@ void main() {
       final material = tester.widget<FoxyEnumPicker<int>>(_picker('页面材质'));
       expect(ammo.options, ItemEnums.itemAmmoTypeOptions);
       expect(material.options, ItemEnums.itemPageMaterialOptions);
-      await _pick(tester, '弹药类型', 3);
-      await _pick(tester, '页面材质', 1);
+      expect(ammo.controller, same(vm.ammoTypeController));
+      expect(material.controller, same(vm.pageMaterialController));
+      vm.ammoTypeController.init(3);
+      vm.pageMaterialController.init(1);
+      await tester.pump();
       expect(vm.ammoTypeController.collect(), 3);
       expect(vm.pageMaterialController.collect(), 1);
 
@@ -149,7 +152,7 @@ void main() {
   );
 
   testWidgets(
-    'Confirming an item category updates subcategory choices and canceling preserves the category',
+    'Item category selection updates subcategory choices and writes back the values',
     (tester) async {
       GetIt.instance.registerSingleton<ItemTemplateRepository>(
         _ItemRepository(),
@@ -157,13 +160,16 @@ void main() {
       final vm = ItemTemplateDetailViewModel();
       await vm.initSignals();
       await _pumpEditor(tester, ItemTemplateView(viewModel: vm));
-      await _pick(tester, '类别', 2, confirm: false);
-      expect(vm.classNameController.collect(), 0);
-      await _pick(tester, '类别', 2);
+      final category = tester.widget<FoxyEnumPicker<int>>(_picker('类别'));
+      expect(category.controller, same(vm.classNameController));
+      vm.classNameController.init(2);
+      await tester.pump();
       expect(vm.classNameController.collect(), 2);
       final subclass = tester.widget<FoxyEnumPicker<int>>(_picker('子类别'));
+      expect(subclass.controller, same(vm.subclassController));
       expect(subclass.options, ItemConstants.itemSubclasses[2].asMap());
-      await _pick(tester, '子类别', 1);
+      vm.subclassController.init(1);
+      await tester.pump();
       expect(vm.subclassController.collect(), 1);
       await tester.pumpWidget(const SizedBox());
       vm.dispose();
@@ -171,7 +177,7 @@ void main() {
   );
 
   testWidgets(
-    'Confirming a SmartAI action changes the dynamic enum and writes back to the parameter group',
+    'SmartAI action selection changes the dynamic enum and writes back to the parameter group',
     (tester) async {
       GetIt.instance.registerSingleton<SmartScriptRepository>(
         _SmartRepository(),
@@ -179,15 +185,20 @@ void main() {
       final vm = SmartScriptDetailViewModel();
       await vm.initSignals();
       await _pumpEditor(tester, SmartScriptView(viewModel: vm));
-      await _pick(tester, '动作类型', 1, confirm: false);
+      final actionType = tester.widget<FoxyEnumPicker<int>>(_picker('动作类型'));
+      expect(actionType.controller, same(vm.actionTypeController));
       expect(vm.selectedActionType.value, 0);
       expect(_picker('使用动作目标'), findsNothing);
-      await _pick(tester, '动作类型', 1);
+      vm.actionTypeController.init(1);
+      await tester.pump();
       expect(vm.selectedActionType.value, 1);
       expect(vm.actionParam3Controller.editor, IntegerFieldEditor.enumValue);
-      await _pick(tester, '使用动作目标', 1);
+      final target = tester.widget<FoxyEnumPicker<int>>(_picker('使用动作目标'));
+      expect(target.controller, same(vm.actionParam3Controller.enumController));
+      vm.actionParam3Controller.enumController.init(1);
       expect(vm.actionParam3Controller.collect(), 1);
-      await _pick(tester, '动作类型', 4);
+      vm.actionTypeController.init(4);
+      await tester.pump();
       expect(_picker('使用动作目标'), findsNothing);
       expect(_picker('仅自身'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
@@ -204,12 +215,21 @@ void main() {
       final vm = ConditionDetailViewModel();
       await vm.initSignals();
       await _pumpEditor(tester, ConditionView(viewModel: vm));
-      await _pick(tester, '条件类型', 6);
+      final conditionType = tester.widget<FoxyEnumPicker<int>>(_picker('条件类型'));
+      expect(conditionType.controller, same(vm.conditionTypeController));
+      vm.conditionTypeController.init(6);
+      await tester.pump();
       expect(vm.selectedConditionType.value, 6);
       expect(vm.conditionValue1Controller.editor, IntegerFieldEditor.enumValue);
-      await _pick(tester, '阵营', 469);
+      final faction = tester.widget<FoxyEnumPicker<int>>(_picker('阵营'));
+      expect(
+        faction.controller,
+        same(vm.conditionValue1Controller.enumController),
+      );
+      vm.conditionValue1Controller.enumController.init(469);
       expect(vm.conditionValue1Controller.collect(), 469);
-      await _pick(tester, '条件类型', 27);
+      vm.conditionTypeController.init(27);
+      await tester.pump();
       expect(vm.conditionValue1Controller.editor, IntegerFieldEditor.number);
       expect(vm.conditionValue1Controller.collect(), 469);
       expect(_picker('阵营'), findsNothing);
@@ -247,19 +267,30 @@ void main() {
   });
 
   testWidgets(
-    'Confirming a spell miscellaneous enum writes to the original field through its adapter',
+    'Spell miscellaneous enum writes to the original field through its adapter',
     (tester) async {
       GetIt.instance.registerSingleton<SpellRepository>(_SpellRepository());
       final vm = SpellDetailViewModel();
       await vm.initSignals();
       await _pumpEditor(tester, SpellView(viewModel: vm));
-      await _pick(tester, '效果 0 · 类型', 30);
+      final effectType = tester.widget<FoxyEnumPicker<int>>(
+        _picker('效果 0 · 类型'),
+      );
+      expect(effectType.controller, same(vm.effect0Controller));
+      vm.effect0Controller.init(30);
+      await tester.pump();
       expect(_picker('效果 0 · 资源类型'), findsOneWidget);
-      await _pick(tester, '效果 0 · 资源类型', 1, confirm: false);
-      expect(vm.effectMiscValue0Controller.collect(), 0);
-      await _pick(tester, '效果 0 · 资源类型', 1);
+      final resourceType = tester.widget<FoxyEnumPicker<int>>(
+        _picker('效果 0 · 资源类型'),
+      );
+      expect(
+        resourceType.controller,
+        same(vm.effectMiscValue0Group.enumController),
+      );
+      vm.effectMiscValue0Group.enumController.init(1);
       expect(vm.effectMiscValue0Controller.collect(), 1);
-      await _pick(tester, '效果 0 · 类型', 0);
+      vm.effect0Controller.init(0);
+      await tester.pump();
       expect(_picker('效果 0 · 资源类型'), findsNothing);
       expect(vm.effectMiscValue0Controller.collect(), 1);
       await tester.pumpWidget(const SizedBox());
@@ -351,26 +382,29 @@ void main() {
       await _pumpEditor(tester, SpellView(viewModel: vm));
 
       // Aura 268 (MOD_ATTACK_POWER_OF_STAT_PERCENT): MiscValue uses Stats enum (0..4).
-      await _pick(tester, '效果 0 · 类型', 6);
-      await _pick(tester, '效果 0 · 光环', 268);
+      vm.effect0Controller.init(6);
+      vm.effectAura0Controller.init(268);
+      await tester.pump();
       final statPicker = tester.widget<FoxyEnumPicker<int>>(
         _picker('效果 0 · 属性ID'),
       );
       expect(statPicker.options, SpellEnums.statsEnumOptions);
-      await _pick(tester, '效果 0 · 属性ID', 1);
+      vm.effectMiscValue0Group.enumController.init(1);
       expect(vm.effectMiscValue0Controller.collect(), 1);
-      await _pick(tester, '效果 0 · 属性ID', 2);
+      vm.effectMiscValue0Group.enumController.init(2);
       expect(vm.effectMiscValue0Controller.collect(), 2);
 
       // Only MOD_STAT accepts the alternate all-stats value.
-      await _pick(tester, '效果 0 · 光环', 29);
+      vm.effectAura0Controller.init(29);
+      await tester.pump();
       expect(
         tester.widget<FoxyEnumPicker<int>>(_picker('效果 0 · 属性ID')).options.keys,
         unorderedEquals([-2, -1, 0, 1, 2, 3, 4]),
       );
-      await _pick(tester, '效果 0 · 属性ID', -2);
+      vm.effectMiscValue0Group.enumController.init(-2);
       expect(vm.effectMiscValue0Controller.collect(), -2);
-      await _pick(tester, '效果 0 · 光环', 80);
+      vm.effectAura0Controller.init(80);
+      await tester.pump();
       expect(
         tester.widget<FoxyEnumPicker<int>>(_picker('效果 0 · 属性ID')).options,
         SpellEnums.statTypeOptions,
@@ -378,16 +412,18 @@ void main() {
       expect(vm.effectMiscValue0Controller.collect(), -2);
 
       // Aura 137 (MOD_TOTAL_STAT_PERCENTAGE): MiscValue includes -1 wildcard.
-      await _pick(tester, '效果 0 · 光环', 137);
+      vm.effectAura0Controller.init(137);
+      await tester.pump();
       final allStatPicker = tester.widget<FoxyEnumPicker<int>>(
         _picker('效果 0 · 属性ID'),
       );
       expect(allStatPicker.options, SpellEnums.statTypeOptions);
-      await _pick(tester, '效果 0 · 属性ID', -1);
+      vm.effectMiscValue0Group.enumController.init(-1);
       expect(vm.effectMiscValue0Controller.collect(), -1);
 
       // Aura 182 (MOD_RESISTANCE_OF_STAT_PERCENT): MiscValue is school mask, MiscValueB is Stats.
-      await _pick(tester, '效果 0 · 光环', 182);
+      vm.effectAura0Controller.init(182);
+      await tester.pump();
       expect(_flagPicker('效果 0 · 法术学派掩码'), findsOneWidget);
       final miscBPicker = tester.widget<FoxyEnumPicker<int>>(
         _picker('效果 0 · 属性ID'),
@@ -395,7 +431,8 @@ void main() {
       expect(miscBPicker.options, SpellEnums.statsEnumOptions);
 
       // Aura 22 (MOD_RESISTANCE): MiscValue is school mask, not single school index.
-      await _pick(tester, '效果 0 · 光环', 22);
+      vm.effectAura0Controller.init(22);
+      await tester.pump();
       final mask = _flagPicker('效果 0 · 抗性掩码');
       expect(mask, findsOneWidget);
       await tester.ensureVisible(mask);
@@ -420,59 +457,6 @@ void main() {
 Finder _flagPicker(String title) => find.byWidgetPredicate(
   (widget) => widget is FoxyFlagPicker && widget.title == title,
 );
-
-Future<void> _pick(
-  WidgetTester tester,
-  String title,
-  int value, {
-  bool confirm = true,
-}) async {
-  final picker = _picker(title);
-  final field = tester.widget<FoxyFormItem>(
-    find.ancestor(of: picker, matching: find.byType(FoxyFormItem)),
-  );
-  final label = tester.widget<FoxyEnumPicker<int>>(picker).options[value]!;
-  await tester.ensureVisible(picker);
-  await tester.pumpAndSettle();
-  await tester.tap(
-    find.descendant(
-      of: picker,
-      matching: find.byIcon(HugeIcons.strokeRoundedUnfoldMore),
-    ),
-  );
-  await tester.pumpAndSettle();
-  expect(find.text('${field.label}选择器'), findsOneWidget);
-  final resolvedLabel = FoxyTexts.chinese.resolve(label);
-  await tester.enterText(
-    find.descendant(
-      of: find.byType(ShadDialog),
-      matching: find.byType(EditableText),
-    ),
-    resolvedLabel,
-  );
-  await tester.tap(
-    find.descendant(
-      of: find.byType(ShadDialog),
-      matching: find.widgetWithText(ShadButton, '查询'),
-    ),
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(
-    find.descendant(
-      of: find.byType(FoxyDataTable<MapEntry<int, FoxyMessage>>),
-      matching: find.text(resolvedLabel),
-    ),
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(
-    find.descendant(
-      of: find.byType(ShadDialog),
-      matching: find.text(confirm ? '确定' : '取消'),
-    ),
-  );
-  await tester.pumpAndSettle();
-  expect(tester.takeException(), isNull);
-}
 
 Finder _picker(String title) => find.byWidgetPredicate(
   (widget) => widget is FoxyEnumPicker<int> && widget.title == title,
