@@ -518,6 +518,49 @@ void main() {
     expect(iconColor(RouterMenu.dashboard), inactiveColor);
   });
 
+  testWidgets('Collapsed sidebar highlights are square and match the tile', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final indicator = find.byKey(const ValueKey('foxy-sidebar-indicator'));
+
+    Rect tileBackground(IconData icon) {
+      final container = find
+          .ancestor(of: find.byIcon(icon), matching: find.byType(Container))
+          .first;
+      return tester.getRect(container);
+    }
+
+    final active = tileBackground(RouterMenu.dashboard.icon);
+    expect(active.width, FoxyTheme.buttonSizeLg);
+    expect(active.height, FoxyTheme.buttonSizeLg);
+    expect(tester.getRect(indicator), active);
+
+    final toggle = tileBackground(HugeIcons.strokeRoundedPanelLeftClose);
+    expect(toggle.width, FoxyTheme.buttonSizeLg);
+    expect(toggle.height, FoxyTheme.buttonSizeLg);
+    expect(toggle.center.dx, active.center.dx);
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(tester.getCenter(find.byIcon(RouterMenu.more.icon)));
+    await tester.pumpAndSettle();
+    final hovered = tileBackground(RouterMenu.more.icon);
+    expect(hovered.width, FoxyTheme.buttonSizeLg);
+    expect(hovered.height, FoxyTheme.buttonSizeLg);
+    expect(hovered.center.dx, active.center.dx);
+
+    await mouse.moveTo(Offset.zero);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedPanelLeftClose));
+    await tester.pumpAndSettle();
+    final expanded = tileBackground(RouterMenu.dashboard.icon);
+    expect(expanded.height, FoxyTheme.buttonSizeLg);
+    expect(expanded.width, greaterThan(expanded.height));
+    expect(tester.getRect(indicator), expanded);
+  });
+
   testWidgets('Pinning a feature adds its title to the sidebar and tooltip', (
     tester,
   ) async {

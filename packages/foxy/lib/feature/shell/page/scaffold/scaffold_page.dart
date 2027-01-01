@@ -153,6 +153,13 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 64.0;
   static const _expandedSidebarWidth = 180.0;
+  // Tiles keep the same inset and content padding in both states: the square
+  // in the collapsed rail widens smoothly with the rail while the icon stays
+  // centered on the brand mark.
+  static const _sidebarTileInset =
+      (_collapsedSidebarWidth - FoxyTheme.buttonSizeLg) / 2;
+  static const _sidebarTilePadding =
+      (FoxyTheme.buttonSizeLg - FoxyTheme.iconSizeMd) / 2;
   static const _indicatorBarWidth = 3.0;
   static const _indicatorBarHeight = 18.0;
 
@@ -679,8 +686,8 @@ class _ScaffoldPageState extends State<ScaffoldPage>
             final stack = Stack(
               children: [
                 Positioned(
-                  left: FoxyTheme.spacingMd,
-                  right: FoxyTheme.spacingMd,
+                  left: _sidebarTileInset,
+                  right: _sidebarTileInset,
                   top: indicator.top,
                   height: indicator.height,
                   child: DecoratedBox(
@@ -1170,12 +1177,12 @@ class _SidebarTileState extends State<_SidebarTile> {
               onTap: widget.onPressed,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: FoxyTheme.spacingMd,
+                  horizontal: _ScaffoldPageState._sidebarTileInset,
                 ),
                 child: Container(
                   height: FoxyTheme.buttonSizeLg,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: FoxyTheme.spacingMd,
+                    horizontal: _ScaffoldPageState._sidebarTilePadding,
                   ),
                   decoration: BoxDecoration(
                     color: backgroundColor,
@@ -1326,12 +1333,12 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
               onTap: widget.onPressed,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: FoxyTheme.spacingMd,
+                  horizontal: _ScaffoldPageState._sidebarTileInset,
                 ),
                 child: Container(
                   height: FoxyTheme.buttonSizeLg,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: FoxyTheme.spacingMd,
+                    horizontal: _ScaffoldPageState._sidebarTilePadding,
                   ),
                   decoration: BoxDecoration(
                     color: backgroundColor,
