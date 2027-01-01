@@ -5,7 +5,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
   testWidgets(
-    'List toolbar keeps the header separate and wraps conditions on narrow pages',
+    'List toolbar groups the controls and wraps conditions on narrow pages',
     (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(1100, 600);
@@ -15,8 +15,7 @@ void main() {
       await tester.pumpWidget(
         ShadApp(
           home: Scaffold(
-            body: FoxyListPageScaffold(
-              title: '生物列表',
+            body: FoxyListToolbarScope(
               filterButton: FoxyButton.outline(
                 onPressed: () => filtered++,
                 child: const Text('筛选'),
@@ -41,10 +40,6 @@ void main() {
       final badge = find.widgetWithText(ShadButton, '名称 巡林');
       final pager = find.byType(FoxyPagination);
       expect(find.byType(ShadCard), findsNothing);
-      expect(
-        tester.getBottomLeft(find.text('生物列表')).dy,
-        lessThan(tester.getTopLeft(create).dy),
-      );
       expect(tester.getCenter(filter).dy, tester.getCenter(create).dy);
       expect(tester.getCenter(filter).dy, tester.getCenter(badge).dy);
       expect(tester.getCenter(filter).dy, tester.getCenter(pager).dy);
@@ -137,80 +132,6 @@ void main() {
             .widget<ShadButton>(find.widgetWithText(ShadButton, '开始体检'))
             .enabled,
         isFalse,
-      );
-    },
-  );
-
-  testWidgets(
-    'List titles are centered vertically while detail titles sit close to tabs',
-    (tester) async {
-      tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = const Size(1000, 600);
-      addTearDown(tester.view.reset);
-
-      await tester.pumpWidget(
-        ShadApp(
-          home: Scaffold(
-            body: FoxyListPageScaffold(
-              title: '生物列表',
-              filterButton: const SizedBox(),
-              conditions: const [],
-              child: const SizedBox.expand(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final listHeader = find.byType(FoxyPageHeader);
-      expect(
-        tester.getSize(listHeader).height,
-        FoxyTheme.buttonSizeMd + 2 * FoxyTheme.spacingLg,
-      );
-      expect(
-        tester.getCenter(find.byType(FoxyHeader)).dy,
-        tester.getCenter(listHeader).dy,
-      );
-      final listDecoration =
-          tester
-                  .widget<Container>(
-                    find
-                        .descendant(
-                          of: listHeader,
-                          matching: find.byType(Container),
-                        )
-                        .first,
-                  )
-                  .decoration
-              as BoxDecoration;
-      expect(
-        listDecoration.color,
-        FoxyTheme.colorsOf(tester.element(listHeader)).card,
-      );
-      expect(
-        (listDecoration.border! as Border).bottom.color,
-        FoxyTheme.colorsOf(tester.element(listHeader)).border,
-      );
-
-      await tester.pumpWidget(
-        ShadApp(
-          home: Scaffold(
-            body: FoxyDetailPageLayout(
-              title: '生物详情',
-              persistedKey: 1,
-              recordKey: '#1',
-              child: FoxyTab(
-                tabs: const [Text('基本信息')],
-                contents: const [SizedBox.expand()],
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(
-        tester.getSize(find.byType(FoxyPageHeader)).height,
-        FoxyTheme.spacingLg + FoxyTheme.buttonSizeMd + FoxyTheme.spacingXs,
       );
     },
   );

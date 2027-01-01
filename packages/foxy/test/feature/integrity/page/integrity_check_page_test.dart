@@ -51,6 +51,11 @@ void main() {
     matching: find.byType(ShadInput),
   );
 
+  Finder headerText(String text) => find.descendant(
+    of: find.byType(FoxyPageHeader),
+    matching: find.text(text),
+  );
+
   Future<void> rightClick(WidgetTester tester, Finder target) async {
     final center = tester.getCenter(target);
     final gesture = await tester.startGesture(
@@ -83,6 +88,10 @@ void main() {
       expect(find.byType(FoxyLoadingIndicator), findsNothing);
       expect(find.text('尚未执行数据体检，点击「开始体检」开始扫描'), findsOneWidget);
       expect(find.text('最近扫描'), findsNothing);
+      expect(
+        tester.widget<FoxyPageHeader>(find.byType(FoxyPageHeader)).bottom,
+        isNull,
+      );
     },
   );
 
@@ -128,9 +137,9 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
       expect(find.text('开始体检').hitTestable(), findsOneWidget);
-      expect(find.text('最近扫描'), findsOneWidget);
-      expect(find.text('0 个问题'), findsOneWidget);
-      expect(find.text('已扫描 1 张表 · 1 条规则'), findsOneWidget);
+      expect(headerText('最近扫描'), findsOneWidget);
+      expect(headerText('0 个问题'), findsOneWidget);
+      expect(headerText('已扫描 1 张表 · 1 条规则'), findsOneWidget);
       expect(find.text('最近体检未发现数据问题'), findsOneWidget);
     },
   );
@@ -154,10 +163,15 @@ void main() {
 
       final issue = find.text('掉落物品缺失');
       expect(issue, findsOneWidget);
-      expect(find.text('最近扫描'), findsOneWidget);
-      expect(find.text('1 个错误'), findsOneWidget);
-      expect(find.text('0 个警告'), findsOneWidget);
-      expect(find.text('已扫描 1 张表 · 1 条规则'), findsOneWidget);
+      expect(headerText('最近扫描'), findsOneWidget);
+      expect(headerText('1 个错误'), findsOneWidget);
+      expect(headerText('0 个警告'), findsOneWidget);
+      expect(headerText('已扫描 1 张表 · 1 条规则'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.byType(FoxyTableSection)).dy,
+        tester.getBottomLeft(find.byType(FoxyPageHeader)).dy +
+            FoxyTheme.spacingLg,
+      );
 
       await tester.tap(find.widgetWithText(ShadButton, '筛选'));
       await tester.pumpAndSettle();
@@ -169,7 +183,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(issue, findsNothing);
       expect(find.text('当前筛选条件下无匹配问题'), findsOneWidget);
-      expect(find.text('1 个错误'), findsOneWidget);
+      expect(headerText('1 个错误'), findsOneWidget);
 
       await tester.tap(find.text('关键词 不存在的关键字'));
       await tester.pumpAndSettle();
@@ -454,7 +468,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('已扫描 3 张表 · 2 条规则 · 跳过 1 张未导入 DBC 表'), findsOneWidget);
+      expect(headerText('已扫描 3 张表 · 2 条规则 · 跳过 1 张未导入 DBC 表'), findsOneWidget);
 
       await rightClick(tester, find.text('掉落物品缺失'));
       expect(find.text('前往修复'), findsOneWidget);
@@ -720,6 +734,8 @@ void main() {
 
       expect(vm.currentPage.value, 1);
       expect(find.text('共 2 条'), findsOneWidget);
+      expect(headerText('3 个错误'), findsOneWidget);
+      expect(headerText('2 个警告'), findsOneWidget);
       expect(reasons(), ['警告原因 #1', '警告原因 #2']);
       expect(store.queryCalls.last.query, '警告原因');
       expect(store.queryCalls.last.page, 1);

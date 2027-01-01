@@ -14,7 +14,6 @@ export 'package:foxy_ui/src/layout/foxy_detail_page_layout.dart';
 export 'package:foxy_ui/src/layout/foxy_header.dart';
 export 'package:foxy_ui/src/layout/foxy_kbd.dart';
 export 'package:foxy_ui/src/layout/foxy_lazy_indexed_stack.dart';
-export 'package:foxy_ui/src/layout/foxy_list_page_scaffold.dart';
 export 'package:foxy_ui/src/layout/foxy_loading_indicator.dart';
 export 'package:foxy_ui/src/layout/foxy_page_header.dart';
 export 'package:foxy_ui/src/layout/foxy_tab.dart';

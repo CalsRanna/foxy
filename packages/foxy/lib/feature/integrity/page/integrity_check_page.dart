@@ -46,11 +46,21 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
 
   @override
   Widget build(BuildContext context) {
-    return FoxyListPageLayout(
-      title: context.t.integrity.integrityCheck.integrityCheck,
-      filters: _buildFilters(),
-      onSearch: viewModel.search,
-      child: SignalBuilder(builder: (_) => _buildTable(context)),
+    return SignalBuilder(
+      builder: (context) {
+        final report = viewModel.report.value;
+        return FoxyListPageLayout(
+          title: context.t.integrity.integrityCheck.integrityCheck,
+          headerBottom: report == null
+              ? null
+              : _buildSummaryBar(context, report),
+          filters: _buildFilters(),
+          onSearch: viewModel.search,
+          child: SignalBuilder(
+            builder: (context) => _buildTable(context, report),
+          ),
+        );
+      },
     );
   }
 
@@ -198,11 +208,10 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     );
   }
 
-  Widget _buildTable(BuildContext context) {
+  Widget _buildTable(BuildContext context, IntegrityReport? report) {
     final colors = FoxyTheme.colorsOf(context);
-    final report = viewModel.report.value;
     final issues = viewModel.pagedIssues.value;
-    final section = FoxyTableSection(
+    return FoxyTableSection(
       createLabel: context.t.integrity.integrityCheck.startScan,
       createEnabled: !viewModel.isScanning,
       onCreate: _showScanDialog,
@@ -249,15 +258,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
           ),
         ],
       ),
-    );
-    if (report == null) return section;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxyTheme.spacingSm,
-      children: [
-        _buildSummaryBar(context, report),
-        Expanded(child: section),
-      ],
     );
   }
 

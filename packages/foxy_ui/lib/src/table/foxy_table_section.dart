@@ -1,10 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/button/foxy_button.dart';
 import 'package:foxy_ui/src/foxy_ui_labels.dart';
-import 'package:foxy_ui/src/layout/foxy_list_page_scaffold.dart';
 import 'package:foxy_ui/src/layout/foxy_tab.dart';
 import 'package:foxy_ui/src/table/foxy_pagination.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
+
+/// Supplies the filter controls to a standalone list's [FoxyTableSection].
+class FoxyListToolbarScope extends InheritedWidget {
+  final Widget filterButton;
+  final List<Widget> conditions;
+
+  const FoxyListToolbarScope({
+    super.key,
+    required this.filterButton,
+    required this.conditions,
+    required super.child,
+  });
+
+  @override
+  bool updateShouldNotify(FoxyListToolbarScope oldWidget) =>
+      filterButton != oldWidget.filterButton ||
+      conditions != oldWidget.conditions;
+
+  static FoxyListToolbarScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FoxyListToolbarScope>();
+}
 
 /// Shared table section with a pinned toolbar (create button + pagination)
 /// above a bounded scrollable table.
@@ -12,8 +32,8 @@ import 'package:foxy_ui/src/theme/foxy_theme.dart';
 /// The section renders no card of its own: the toolbar sits directly on the
 /// canvas and only [table] keeps its single frame. Inside a [FoxyTabStyle]
 /// scope (detail-page sub-table tabs) it adds vertical padding because the
-/// tab style supplies horizontal content padding only; standalone list pages
-/// already carry `FoxyListPageScaffold` padding.
+/// tab style supplies only horizontal padding. Standalone lists provide
+/// their own page padding.
 class FoxyTableSection extends StatelessWidget {
   final VoidCallback onCreate;
   final String? createLabel;
@@ -38,7 +58,7 @@ class FoxyTableSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final list = FoxyListPageScaffold.maybeOf(context);
+    final toolbar = FoxyListToolbarScope.maybeOf(context);
     final create = FoxyButton(
       enabled: createEnabled,
       onPressed: onCreate,
@@ -53,7 +73,7 @@ class FoxyTableSection extends StatelessWidget {
     final content = Column(
       spacing: FoxyTheme.spacingLg,
       children: [
-        if (list == null)
+        if (toolbar == null)
           Row(
             spacing: FoxyTheme.spacingMd,
             children: [
@@ -69,8 +89,8 @@ class FoxyTableSection extends StatelessWidget {
         else
           _FoxyListToolbar(
             create: create,
-            filter: list.filterButton,
-            conditions: list.conditions,
+            filter: toolbar.filterButton,
+            conditions: toolbar.conditions,
             pagination: pagination,
           ),
         Expanded(child: table),

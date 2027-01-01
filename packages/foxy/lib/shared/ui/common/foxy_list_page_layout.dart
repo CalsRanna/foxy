@@ -13,10 +13,11 @@ import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 typedef _FilterResult = ({List<String> values, int? submitted});
 
-/// Shares the list toolbar and filter dialog across standalone list pages.
+/// Lays out the pinned header and body of a standalone list page.
 /// Only applied filters live in the view model, including during pagination.
 class FoxyListPageLayout extends StatelessWidget {
   final String title;
+  final Widget? headerBottom;
   final List<FoxyStringInput> filters;
   final VoidCallback onSearch;
   final Widget child;
@@ -24,6 +25,7 @@ class FoxyListPageLayout extends StatelessWidget {
   const FoxyListPageLayout({
     super.key,
     required this.title,
+    this.headerBottom,
     required this.filters,
     required this.onSearch,
     required this.child,
@@ -33,6 +35,35 @@ class FoxyListPageLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final terms = context.t.shared.listFilter;
     void open() => _open(context);
+    final content = ListenableBuilder(
+      listenable: Listenable.merge([
+        for (final field in filters) field.controller.controller,
+      ]),
+      builder: (context, child) {
+        final conditions = <Widget>[];
+        for (final field in filters) {
+          final value = field.controller.controller.text.trim();
+          if (value.isEmpty) continue;
+          final text = terms.condition(
+            label: field.caption.label,
+            value: value,
+          );
+          conditions.add(_condition(context, field, text));
+        }
+        return FoxyListToolbarScope(
+          filterButton: SizedBox(
+            height: FoxyTheme.buttonSizeLg,
+            child: FoxyButton.outline(
+              onPressed: open,
+              child: Text(terms.button),
+            ),
+          ),
+          conditions: conditions,
+          child: child!,
+        );
+      },
+      child: child,
+    );
     return CallbackShortcuts(
       bindings: {
         FoxyShortcut.filterList.activator(isMac: Platform.isMacOS): open,
@@ -40,35 +71,21 @@ class FoxyListPageLayout extends StatelessWidget {
       child: Focus(
         autofocus: true,
         skipTraversal: true,
-        child: ListenableBuilder(
-          listenable: Listenable.merge([
-            for (final field in filters) field.controller.controller,
-          ]),
-          builder: (context, child) {
-            final conditions = <Widget>[];
-            for (final field in filters) {
-              final value = field.controller.controller.text.trim();
-              if (value.isEmpty) continue;
-              final text = terms.condition(
-                label: field.caption.label,
-                value: value,
-              );
-              conditions.add(_condition(context, field, text));
-            }
-            return FoxyListPageScaffold(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FoxyPageHeader(
               title: title,
-              filterButton: SizedBox(
-                height: FoxyTheme.buttonSizeLg,
-                child: FoxyButton.outline(
-                  onPressed: open,
-                  child: Text(terms.button),
-                ),
+              bottom: headerBottom,
+              showBottomBorder: true,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+                child: content,
               ),
-              conditions: conditions,
-              child: child!,
-            );
-          },
-          child: child,
+            ),
+          ],
         ),
       ),
     );
