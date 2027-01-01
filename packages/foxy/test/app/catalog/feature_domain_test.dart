@@ -116,7 +116,7 @@ void main() {
         [FeatureDomain.spell],
       );
 
-      viewModel.reset();
+      viewModel.setCategory(null);
       expect(viewModel.selectedCategory.value, isNull);
       expect(viewModel.filtered(FoxyTexts.chinese), hasLength(3));
     },

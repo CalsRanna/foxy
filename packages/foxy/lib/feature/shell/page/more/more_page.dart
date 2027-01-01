@@ -7,6 +7,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
@@ -16,7 +17,7 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 @RoutePage()
 class MorePage extends StatefulWidget {
@@ -33,26 +34,23 @@ class _MorePageState extends State<MorePage> {
 
   @override
   Widget build(BuildContext context) {
-    final content = Padding(
-      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+    return FoxyListPageLayout(
+      title: context.t.shell.more.moreFeatures,
+      filters: [
+        FoxyStringInput(
+          controller: viewModel.searchController,
+          placeholder: context.t.shell.more.searchByNameOrDescription,
+          onSubmitted: (_) => viewModel.search(),
+        ),
+      ],
+      onSearch: viewModel.search,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         spacing: FoxyTheme.spacingLg,
         children: [
-          _buildSearch(),
+          FoxyListToolbar(trailing: _buildCategoryFilter()),
           Expanded(child: _buildGrid()),
         ],
       ),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FoxyPageHeader(
-          title: context.t.shell.more.moreFeatures,
-          showBottomBorder: true,
-        ),
-        Expanded(child: content),
-      ],
     );
   }
 
@@ -159,36 +157,6 @@ class _MorePageState extends State<MorePage> {
           ],
         );
       },
-    );
-  }
-
-  Widget _buildSearch() {
-    var searchInput = FoxyStringInput(
-      controller: viewModel.searchController,
-      placeholder: context.t.shell.more.searchByNameOrDescription,
-      onChanged: (_) => viewModel.search(),
-      onSubmitted: (_) => viewModel.search(),
-    );
-    var searchButton = FoxyButton(
-      onPressed: viewModel.search,
-      child: Text(context.t.common.search),
-    );
-    var resetButton = FoxyButton.ghost(
-      onPressed: viewModel.reset,
-      child: Text(context.t.common.reset),
-    );
-    return ShadCard(
-      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-      child: Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          SizedBox(width: 300, child: searchInput),
-          searchButton,
-          resetButton,
-          const Spacer(),
-          _buildCategoryFilter(),
-        ],
-      ),
     );
   }
 

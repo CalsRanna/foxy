@@ -8182,7 +8182,7 @@ abstract final class FoxyTranslationsEn {
     "No matching modules",
     "Pin to sidebar",
     "Remove from favorites",
-    "Search by module name or description",
+    "Keyword (Module name or description)",
     "Unpin",
     ["Could not update favorites. ",0],
     ["Could not update the pin. ",0],

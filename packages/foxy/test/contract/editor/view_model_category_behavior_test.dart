@@ -81,9 +81,10 @@ void main() {
     state.replaceFeatures([dbc, pinned, quest]);
     expect(viewModel.filtered(FoxyTexts.chinese), [pinned, quest]);
 
-    viewModel.reset();
-    expect(viewModel.searchController.collect(), isEmpty);
-    expect(viewModel.selectedCategory.value, isNull);
+    viewModel.setCategory(null);
+    expect(viewModel.filtered(FoxyTexts.chinese), [pinned, quest]);
+    viewModel.searchController.init('');
+    viewModel.search();
     expect(viewModel.filtered(FoxyTexts.chinese), state.allFeatures.value);
   });
 

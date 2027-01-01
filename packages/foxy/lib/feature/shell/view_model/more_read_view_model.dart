@@ -28,12 +28,6 @@ class MoreReadViewModel {
     }).toList();
   }
 
-  void reset() {
-    searchController.init('');
-    _query.value = '';
-    selectedCategory.value = null;
-  }
-
   void search() =>
       _query.value = searchController.collect().trim().toLowerCase();
 

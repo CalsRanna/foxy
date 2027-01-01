@@ -5,7 +5,65 @@ import 'package:foxy_ui/src/layout/foxy_tab.dart';
 import 'package:foxy_ui/src/table/foxy_pagination.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
-/// Supplies the filter controls to a standalone list's [FoxyTableSection].
+/// Keeps filters beside the page actions, with paging or categories on the right.
+class FoxyListToolbar extends StatelessWidget {
+  final Widget? leading;
+  final Widget trailing;
+
+  const FoxyListToolbar({super.key, this.leading, required this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = FoxyListToolbarScope.maybeOf(context);
+    final end = Expanded(
+      child: Align(alignment: Alignment.centerRight, child: trailing),
+    );
+    if (scope == null) {
+      return Row(spacing: FoxyTheme.spacingMd, children: [?leading, end]);
+    }
+    final buttons = Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: FoxyTheme.spacingSm,
+      children: [?leading, scope.filterButton],
+    );
+    final applied = Wrap(
+      spacing: FoxyTheme.spacingSm,
+      runSpacing: FoxyTheme.spacingSm,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: scope.conditions,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        // Reserve room for the trailing controls even when values are long.
+        final inline = scope.conditions.isNotEmpty && width >= 680;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: FoxyTheme.spacingMd,
+          children: [
+            Row(
+              spacing: FoxyTheme.spacingLg,
+              children: [
+                buttons,
+                if (inline) ...[
+                  Expanded(child: applied),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: width / 2),
+                    child: trailing,
+                  ),
+                ] else
+                  end,
+              ],
+            ),
+            if (!inline && scope.conditions.isNotEmpty) applied,
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Supplies the filter controls to a standalone page's [FoxyListToolbar].
 class FoxyListToolbarScope extends InheritedWidget {
   final Widget filterButton;
   final List<Widget> conditions;
@@ -58,41 +116,22 @@ class FoxyTableSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final toolbar = FoxyListToolbarScope.maybeOf(context);
-    final create = FoxyButton(
-      enabled: createEnabled,
-      onPressed: onCreate,
-      child: Text(createLabel ?? FoxyUiLabels.of(context).create),
-    );
-    final pagination = FoxyPagination(
-      page: page,
-      pageSize: pageSize,
-      total: total,
-      onChange: onPageChange,
-    );
     final content = Column(
       spacing: FoxyTheme.spacingLg,
       children: [
-        if (toolbar == null)
-          Row(
-            spacing: FoxyTheme.spacingMd,
-            children: [
-              create,
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: pagination,
-                ),
-              ),
-            ],
-          )
-        else
-          _FoxyListToolbar(
-            create: create,
-            filter: toolbar.filterButton,
-            conditions: toolbar.conditions,
-            pagination: pagination,
+        FoxyListToolbar(
+          leading: FoxyButton(
+            enabled: createEnabled,
+            onPressed: onCreate,
+            child: Text(createLabel ?? FoxyUiLabels.of(context).create),
           ),
+          trailing: FoxyPagination(
+            page: page,
+            pageSize: pageSize,
+            total: total,
+            onChange: onPageChange,
+          ),
+        ),
         Expanded(child: table),
       ],
     );
@@ -103,67 +142,5 @@ class FoxyTableSection extends StatelessWidget {
       );
     }
     return content;
-  }
-}
-
-class _FoxyListToolbar extends StatelessWidget {
-  final Widget create;
-  final Widget filter;
-  final List<Widget> conditions;
-  final Widget pagination;
-
-  const _FoxyListToolbar({
-    required this.create,
-    required this.filter,
-    required this.conditions,
-    required this.pagination,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final buttons = Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: FoxyTheme.spacingSm,
-      children: [create, filter],
-    );
-    final applied = Wrap(
-      spacing: FoxyTheme.spacingSm,
-      runSpacing: FoxyTheme.spacingSm,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: conditions,
-    );
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        // Reserve room for paging even when the active values are long.
-        final inline = conditions.isNotEmpty && width >= 680;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxyTheme.spacingMd,
-          children: [
-            Row(
-              spacing: FoxyTheme.spacingLg,
-              children: [
-                buttons,
-                if (inline) ...[
-                  Expanded(child: applied),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: width / 2),
-                    child: pagination,
-                  ),
-                ] else
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: pagination,
-                    ),
-                  ),
-              ],
-            ),
-            if (!inline && conditions.isNotEmpty) applied,
-          ],
-        );
-      },
-    );
   }
 }

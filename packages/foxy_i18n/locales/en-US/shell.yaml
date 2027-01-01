@@ -72,7 +72,7 @@ more:
   noMatchingModules: "No matching modules"
   pinToSidebar: "Pin to sidebar"
   removeFromFavorites: "Remove from favorites"
-  searchByNameOrDescription: "Search by module name or description"
+  searchByNameOrDescription: "Keyword (Module name or description)"
   unpin: "Unpin"
   world: "World"
 quickJumpDialog:

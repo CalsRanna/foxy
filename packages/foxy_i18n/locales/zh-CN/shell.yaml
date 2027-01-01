@@ -72,7 +72,7 @@ more:
   noMatchingModules: "没有匹配的模块"
   pinToSidebar: "钉到侧边栏"
   removeFromFavorites: "取消收藏"
-  searchByNameOrDescription: "搜索模块名称或说明"
+  searchByNameOrDescription: "关键词（模块名称或说明）"
   unpin: "取消固定"
   world: "世界库"
 quickJumpDialog:
