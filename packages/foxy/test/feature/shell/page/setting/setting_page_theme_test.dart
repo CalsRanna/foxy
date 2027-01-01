@@ -25,6 +25,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_language_mode_selector.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
+import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
@@ -137,6 +138,18 @@ void main() {
     await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('Settings titles align above the navigation and content', (
+    tester,
+  ) async {
+    await pumpAppearance(tester);
+    const headerHeight = FoxyTheme.buttonSizeMd + 2 * FoxyTheme.spacingLg;
+    final titles = find.byType(FoxyHeader);
+    expect(titles, findsNWidgets(2));
+    expect(tester.getCenter(titles.first).dy, headerHeight / 2);
+    expect(tester.getCenter(titles.last).dy, headerHeight / 2);
+    expect(tester.getTopLeft(find.byType(SettingGroup).first).dy, headerHeight);
+  });
 
   testWidgets('open settings groups follow the selected edition', (
     tester,

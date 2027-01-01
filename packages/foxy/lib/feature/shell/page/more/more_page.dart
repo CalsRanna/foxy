@@ -33,19 +33,26 @@ class _MorePageState extends State<MorePage> {
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader(context.t.shell.more.moreFeatures),
-      _buildSearch(),
-      Expanded(child: _buildGrid()),
-    ];
-    final column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingLg,
-      children: children,
-    );
-    return Padding(
+    final content = Padding(
       padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-      child: column,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: FoxyTheme.spacingLg,
+        children: [
+          _buildSearch(),
+          Expanded(child: _buildGrid()),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FoxyPageHeader(
+          title: context.t.shell.more.moreFeatures,
+          showBottomBorder: true,
+        ),
+        Expanded(child: content),
+      ],
     );
   }
 

@@ -39,10 +39,6 @@ class FoxyDetailHeaderActionsScope extends InheritedWidget {
 /// [FoxyDetailFormScope] rather than here, keeping page-level chrome distinct
 /// from per-tab actions (form tabs vs. sub-table tabs).
 class FoxyDetailPageLayout extends StatelessWidget {
-  /// Fixed title-row height so loaded-only header actions cannot resize the
-  /// detail header.
-  static const _titleRowHeight = FoxyTheme.buttonSizeMd;
-
   final String title;
 
   /// The last saved key passed through to header actions, null for a new record.
@@ -87,43 +83,15 @@ class FoxyDetailPageLayout extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.fromLTRB(
-            FoxyTheme.spacingLg,
-            FoxyTheme.spacingLg,
-            FoxyTheme.spacingLg,
-            FoxyTheme.spacingXs,
-          ),
-          color: colors.card,
-          child: SizedBox(
-            height: _titleRowHeight,
-            child: Row(
-              spacing: FoxyTheme.spacingSm,
-              children: [
-                Expanded(
-                  child: Row(
-                    spacing: FoxyTheme.spacingSm,
-                    children: [
-                      FoxyHeader(title),
-                      if (persistedKey == null)
-                        const _FoxyNewRecordBadge()
-                      else if (recordKey != null)
-                        _FoxyRecordBadge(
-                          recordKey: recordKey!,
-                          recordName: recordName,
-                        ),
-                    ],
-                  ),
-                ),
-                if (effectiveActions.isNotEmpty)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: FoxyTheme.spacingSm,
-                    children: effectiveActions,
-                  ),
-              ],
-            ),
-          ),
+        FoxyPageHeader(
+          title: title,
+          badges: [
+            if (persistedKey == null)
+              const _FoxyNewRecordBadge()
+            else if (recordKey != null)
+              _FoxyRecordBadge(recordKey: recordKey!, recordName: recordName),
+          ],
+          actions: effectiveActions,
         ),
         Expanded(
           child: FoxyTabStyle(

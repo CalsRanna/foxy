@@ -33,6 +33,10 @@ void main() {
                           size: FoxyIconButtonSize.sm,
                           onPressed: () {},
                         ),
+                        FoxyButton.outline(
+                          onPressed: () {},
+                          child: const Text('查看引用'),
+                        ),
                       ]
                     : const [],
                 child: FoxyTab(
@@ -47,25 +51,24 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    double headerHeight() {
-      final header = find
-          .ancestor(
-            of: find.byType(FoxyHeader),
-            matching: find.byType(Container),
-          )
-          .first;
-      return tester.getSize(header).height;
-    }
-
-    final initialHeight = headerHeight();
+    final header = find.byType(FoxyPageHeader);
+    final headerRect = tester.getRect(header);
+    final tabRect = tester.getRect(find.byType(FoxyTab));
 
     setState(() => key = 42);
     await tester.pumpAndSettle();
-    expect(headerHeight(), initialHeight);
+    expect(tester.getRect(header), headerRect);
 
     setState(() => showActions = true);
     await tester.pumpAndSettle();
-    expect(headerHeight(), initialHeight);
-    expect(find.byType(FoxyIconButton), findsOneWidget);
+    expect(tester.widget<FoxyPageHeader>(header).trailing, isNull);
+    expect(tester.getRect(header), headerRect);
+    expect(tester.getRect(find.byType(FoxyTab)), tabRect);
+    expect(tabRect.width, headerRect.width);
+    final icon = tester.getRect(find.byType(FoxyIconButton));
+    final action = tester.getRect(find.byType(FoxyButton));
+    expect(icon.center.dy, tester.getCenter(find.byType(FoxyHeader)).dy);
+    expect(action.left, icon.right + FoxyTheme.spacingSm);
+    expect(action.right, headerRect.right - FoxyTheme.spacingLg);
   });
 }

@@ -12,9 +12,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
-  testWidgets('More filters live and resets search and category', (
-    tester,
-  ) async {
+  Future<void> pumpMore(WidgetTester tester) async {
     final state = FeatureStateViewModel(repository: FeatureRepository());
     final getIt = GetIt.instance;
     getIt.registerSingleton(state);
@@ -32,6 +30,36 @@ void main() {
     );
     state.replaceFeatures([creature, spell]);
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('More keeps the header and search above the scrolling grid', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1000, 400);
+    addTearDown(tester.view.reset);
+    await pumpMore(tester);
+
+    final header = find.byType(FoxyPageHeader);
+    final search = find.byType(EditableText);
+    final searchTop = tester.getTopLeft(search).dy;
+    final firstItem = find.text('生物模板');
+    final itemTop = tester.getTopLeft(firstItem).dy;
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -80));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(firstItem).dy, lessThan(itemTop));
+    expect(tester.getTopLeft(search).dy, searchTop);
+    expect(tester.getTopLeft(header), Offset.zero);
+    expect(
+      tester.getSize(header).height,
+      FoxyTheme.buttonSizeMd + 2 * FoxyTheme.spacingLg,
+    );
+  });
+
+  testWidgets('More filters live and resets search and category', (
+    tester,
+  ) async {
+    await pumpMore(tester);
     expect(find.text('生物模板'), findsOneWidget);
     expect(find.byIcon(RouterMenu.creatureTemplate.icon), findsOneWidget);
     expect(find.text('法术'), findsOneWidget);

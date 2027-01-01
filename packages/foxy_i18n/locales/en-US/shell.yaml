@@ -23,6 +23,9 @@ bootstrapWorkflow:
 dashboard:
   dashboard: "Dashboard"
   dashboardDataLoadFailed: "Could not load dashboard data. {reason}"
+  numberOfModules: "Number of modules"
+  numberOfUses: "Number of uses"
+  versionSummary: "AzerothCore · 3.3.5 (12340) · MySQL 8.x"
 dbcReminderDialog:
   goToImport: "Open import settings"
   importLatestDbcHint: "Import the latest DBC files in Settings → Data tools."
@@ -225,7 +228,3 @@ version:
   databaseVersion: "Database version"
   softwareVersion: "Software version"
   versionInformation: "Version information"
-welcome:
-  numberOfModules: "Number of modules"
-  numberOfUses: "Number of uses"
-  welcomeToFoxy: "Welcome to Foxy"

@@ -4,12 +4,12 @@ import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/dashboard_statistics.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/frequent_module.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/introduction.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/shortcut_guide.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/trend.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/version.dart';
-import 'package:foxy/feature/shell/page/dashboard/component/welcome.dart';
 import 'package:foxy/feature/shell/view_model/dashboard_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -35,23 +35,34 @@ class _DashboardPageRoute extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: FoxyTheme.spacingLg,
-        children: [
-          FoxyHeader(context.t.shell.dashboard.dashboard),
-          SignalBuilder(
-            builder: (context) => Welcome(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FoxyPageHeader(
+          title: context.t.shell.dashboard.dashboard,
+          showBottomBorder: true,
+          bottom: Text(
+            context.t.shell.dashboard.versionSummary,
+            style: TextStyle(
+              color: FoxyTheme.colorsOf(context).mutedForeground,
+              fontSize: FoxyTheme.fontSizeSmall,
+            ),
+          ),
+          trailing: SignalBuilder(
+            builder: (_) => DashboardStatistics(
               activityLogCount: viewModel.activityCount.value,
               featureCount: featureState.allFeatures.value.length,
               loading: viewModel.loading.value,
             ),
           ),
-          _buildWorkspace(),
-        ],
-      ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+            child: _buildWorkspace(),
+          ),
+        ),
+      ],
     );
   }
 

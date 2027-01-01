@@ -3606,7 +3606,6 @@ extension type ShellTerms<R>._(_Emit<R> _emit) {
   ShellTrendTerms<R> get trend => ShellTrendTerms._(_emit);
   ShellUpdateDialogTerms<R> get updateDialog => ShellUpdateDialogTerms._(_emit);
   ShellVersionTerms<R> get version => ShellVersionTerms._(_emit);
-  ShellWelcomeTerms<R> get welcome => ShellWelcomeTerms._(_emit);
 }
 
 extension type ShellBootstrapTerms<R>._(_Emit<R> _emit) {
@@ -3640,6 +3639,9 @@ extension type ShellBootstrapWorkflowTerms<R>._(_Emit<R> _emit) {
 extension type ShellDashboardTerms<R>._(_Emit<R> _emit) {
   R get dashboard => _emit(FoxyMessageId.shellDashboardDashboard);
   R dashboardDataLoadFailed(FoxyMessage reason) => _emit(FoxyMessageId.shellDashboardDashboardDataLoadFailed, [reason]);
+  R get numberOfModules => _emit(FoxyMessageId.shellDashboardNumberOfModules);
+  R get numberOfUses => _emit(FoxyMessageId.shellDashboardNumberOfUses);
+  R get versionSummary => _emit(FoxyMessageId.shellDashboardVersionSummary);
 }
 
 extension type ShellDbcReminderDialogTerms<R>._(_Emit<R> _emit) {
@@ -3879,12 +3881,6 @@ extension type ShellVersionTerms<R>._(_Emit<R> _emit) {
   R get databaseVersion => _emit(FoxyMessageId.shellVersionDatabaseVersion);
   R get softwareVersion => _emit(FoxyMessageId.shellVersionSoftwareVersion);
   R get versionInformation => _emit(FoxyMessageId.shellVersionVersionInformation);
-}
-
-extension type ShellWelcomeTerms<R>._(_Emit<R> _emit) {
-  R get numberOfModules => _emit(FoxyMessageId.shellWelcomeNumberOfModules);
-  R get numberOfUses => _emit(FoxyMessageId.shellWelcomeNumberOfUses);
-  R get welcomeToFoxy => _emit(FoxyMessageId.shellWelcomeWelcomeToFoxy);
 }
 
 extension type SyncTerms<R>._(_Emit<R> _emit) {

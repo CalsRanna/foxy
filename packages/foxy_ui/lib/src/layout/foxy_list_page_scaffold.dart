@@ -1,5 +1,5 @@
-import 'package:flutter/widgets.dart';
-import 'package:foxy_ui/src/layout/foxy_header.dart';
+import 'package:flutter/material.dart';
+import 'package:foxy_ui/src/layout/foxy_page_header.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Keeps list actions on the table toolbar even when the table is rebuilt
@@ -15,16 +15,17 @@ class FoxyListPageScaffold extends InheritedWidget {
     required this.conditions,
     required Widget child,
   }) : super(
-         child: Padding(
-           padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-           child: Column(
-             crossAxisAlignment: CrossAxisAlignment.start,
-             spacing: FoxyTheme.spacingLg,
-             children: [
-               FoxyHeader(title),
-               Expanded(child: child),
-             ],
-           ),
+         child: Column(
+           crossAxisAlignment: CrossAxisAlignment.stretch,
+           children: [
+             FoxyPageHeader(title: title, showBottomBorder: true),
+             Expanded(
+               child: Padding(
+                 padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+                 child: child,
+               ),
+             ),
+           ],
          ),
        );
 

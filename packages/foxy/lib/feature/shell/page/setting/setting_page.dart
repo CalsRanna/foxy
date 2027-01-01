@@ -105,7 +105,7 @@ class _SettingPageState extends State<SettingPage> {
                       FoxyTheme.spacingMd,
                       FoxyTheme.spacingMd,
                     ),
-                    child: FoxyHeader(context.t.shell.setting.settings),
+                    child: _buildTitle(context.t.shell.setting.settings),
                   ),
                   ...SettingSection.values.map(_buildSectionButton),
                 ],
@@ -131,7 +131,7 @@ class _SettingPageState extends State<SettingPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: FoxyTheme.spacingLg,
                   children: [
-                    FoxyHeader(context.t.resolve(_section.label)),
+                    _buildTitle(context.t.resolve(_section.label)),
                     switch (_section) {
                       SettingSection.environment => _buildEnvironmentSection(),
                       SettingSection.data => _buildDataSection(),
@@ -492,6 +492,13 @@ class _SettingPageState extends State<SettingPage> {
           _ensureFontsLoaded();
         }
       },
+    );
+  }
+
+  Widget _buildTitle(String title) {
+    return SizedBox(
+      height: FoxyTheme.buttonSizeMd,
+      child: Align(alignment: Alignment.centerLeft, child: FoxyHeader(title)),
     );
   }
 

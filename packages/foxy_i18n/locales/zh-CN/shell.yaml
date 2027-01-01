@@ -23,6 +23,9 @@ bootstrapWorkflow:
 dashboard:
   dashboard: "工作台"
   dashboardDataLoadFailed: "加载仪表板数据失败：{reason:message}"
+  numberOfModules: "模块数"
+  numberOfUses: "使用次数"
+  versionSummary: "AzerothCore · 3.3.5 (12340) · MySQL 8.x"
 dbcReminderDialog:
   goToImport: "前往导入"
   importLatestDbcHint: "请前往「设置 → 数据工具」导入最新的 DBC 文件。"
@@ -225,7 +228,3 @@ version:
   databaseVersion: "数据库版本"
   softwareVersion: "软件版本"
   versionInformation: "版本信息"
-welcome:
-  numberOfModules: "模块数"
-  numberOfUses: "使用次数"
-  welcomeToFoxy: "欢迎使用 Foxy"
