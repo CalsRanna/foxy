@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_game/definition.dart';
@@ -52,6 +53,34 @@ void main() {
       expect(group.enumController.collect(), 9);
 
       group.dispose();
+    });
+
+    test('Flag edits sync the value without rewriting the draft or caret', () {
+      final group = IntFieldControllerGroup()..init(7);
+      addTearDown(group.dispose);
+      group.configure(IntegerFieldEditor.flags);
+      final input = group.flagController.controller;
+
+      input.clear();
+      expect(input.text, isEmpty);
+      expect(group.collect(), 0);
+      expect(group.numberController.collect(), 0);
+
+      input.value = const TextEditingValue(
+        text: '012',
+        selection: TextSelection.collapsed(offset: 2),
+      );
+      expect(input.text, '012');
+      expect(input.selection.baseOffset, 2);
+      expect(group.collect(), 12);
+      expect(group.enumController.collect(), 12);
+      expect(group.numberController.collect(), 12);
+
+      input.text = '3 extra';
+      expect(group.collect, throwsFormatException);
+      expect(group.numberController.collect(), 12);
+      group.configure(IntegerFieldEditor.number);
+      expect(group.collect(), 12);
     });
 
     test('collect delegates to the active editor', () {

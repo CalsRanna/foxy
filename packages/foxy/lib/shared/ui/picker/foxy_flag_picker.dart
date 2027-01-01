@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -9,16 +8,8 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// Flag picker: shows the decimal value; clicking the input or the
-/// trailing button opens the searchable edit dialog.
-///
-/// `ShadInput.readOnly` prevents hand-editing the value; all editing goes
-/// through the dialog.
-///
-/// [controller] is initialized by the ViewModel
-/// ([FlagFieldController.init]); after the dialog confirms, the formatted
-/// text is written back. The VM reads it with
-/// [FlagFieldController.collect] on save.
+/// Editable bit mask with a searchable flag dialog on the trailing button.
+/// The dialog starts from the typed value and writes back only on confirmation.
 class FoxyFlagPicker extends StatefulWidget {
   final TextBackedFieldController<int> controller;
   final List<FlagItem> flags;
@@ -209,73 +200,51 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
 }
 
 class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
-  late final _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
   bool _dialogOpen = false;
-
-  int get _currentValue => widget.controller.collect();
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    // Look matches the editable input; the outer MouseRegion guarantees the
-    // hand cursor (with readOnly, ShadInput's internal AbsorbPointer kills
-    // mouseCursor).
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: ShadInput(
-        controller: widget.controller.controller,
-        focusNode: _focusNode,
-        placeholder: Text(widget.placeholder ?? ''),
-        readOnly: true,
-        showCursor: false,
-        enableInteractiveSelection: false,
+    return ShadInput(
+      controller: widget.controller.controller,
+      placeholder: Text(widget.placeholder ?? ''),
+      trailing: FoxyIconButton.ghost(
+        icon: HugeIcons.strokeRoundedSlidersHorizontal,
+        size: FoxyIconButtonSize.xs,
+        semanticLabel: context.t.shared.flagPicker.editFlags,
+        foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
-        trailing: FoxyIconButton.ghost(
-          icon: HugeIcons.strokeRoundedSlidersHorizontal,
-          size: FoxyIconButtonSize.xs,
-          semanticLabel: context.t.shared.flagPicker.editFlags,
-          foregroundColor: colors.mutedForeground,
-          onPressed: _openDialog,
-        ),
       ),
     );
   }
 
-  @override
-  void dispose() {
-    _focusNode.dispose();
-    super.dispose();
-  }
-
-  KeyEventResult _handleKeyEvent(FocusNode _, KeyEvent event) {
-    if (event is KeyDownEvent &&
-        (event.logicalKey == LogicalKeyboardKey.enter ||
-            event.logicalKey == LogicalKeyboardKey.numpadEnter ||
-            event.logicalKey == LogicalKeyboardKey.space)) {
-      _openDialog();
-      return KeyEventResult.handled;
-    }
-    return KeyEventResult.ignored;
-  }
-
   Future<void> _openDialog() async {
     if (_dialogOpen) return;
-    _dialogOpen = true;
-    final result = await DialogUtil.show<int>(
-      context: context,
-      builder: DialogUtil.formPickerBuilder(context, (formTitle) {
-        return _FlagPickerDialog(
-          title: formTitle ?? widget.title,
-          flags: widget.flags,
-          initialValue: _currentValue,
-        );
-      }),
-    );
-    if (!mounted) return;
-    _dialogOpen = false;
-    if (result != null) {
-      widget.controller.init(result);
+    final int currentValue;
+    try {
+      currentValue = widget.controller.collect();
+    } on FormatException catch (error) {
+      DialogUtil.instance.errorMessage(FoxyExceptions.describe(error));
+      return;
     }
-    _focusNode.requestFocus();
+    _dialogOpen = true;
+    try {
+      final result = await DialogUtil.show<int>(
+        context: context,
+        builder: DialogUtil.formPickerBuilder(
+          context,
+          (formTitle) => _FlagPickerDialog(
+            title: formTitle ?? widget.title,
+            flags: widget.flags,
+            initialValue: currentValue,
+          ),
+        ),
+      );
+      if (mounted && result != null) {
+        widget.controller.init(result);
+      }
+    } finally {
+      _dialogOpen = false;
+    }
   }
 }

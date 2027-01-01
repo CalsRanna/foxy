@@ -224,6 +224,30 @@ void main() {
     },
   );
 
+  testWidgets('A typed effect mask saves only after the full input is valid', (
+    tester,
+  ) async {
+    final vm = SpellDetailViewModel();
+    addTearDown(vm.dispose);
+    await vm.initSignals(key: 1);
+    vm.effectAura0Controller.init(174);
+    vm.effect0Controller.init(6);
+    await _pumpEffectSection(tester, vm, index: 0);
+
+    final field = _textFieldIn(_flagPicker('EffectMiscValue0'));
+    await tester.enterText(field, '3 extra');
+    await tester.pump();
+    await expectLater(vm.persist(), throwsFormatException);
+    expect(repository.row.effectMiscValue0, 11);
+
+    await tester.enterText(field, '33');
+    await tester.pump();
+    await vm.persist();
+    expect(repository.row.effectMiscValue0, 33);
+    expect(repository.row.effectMiscValue1, 12);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets(
     'All three effect slots bind independently to their own controller groups',
     (tester) async {

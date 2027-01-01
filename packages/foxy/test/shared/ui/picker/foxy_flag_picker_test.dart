@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -78,11 +80,74 @@ void main() {
     expect(results(), ['标志一', '标志二', '标志三']);
   });
 
-  testWidgets('The trigger disables text selection', (tester) async {
+  testWidgets('The field accepts direct input without opening the dialog', (
+    tester,
+  ) async {
     final controller = FlagFieldController()..init(5);
     await _pumpPicker(tester, controller);
-    final input = tester.widget<ShadInput>(find.byType(ShadInput));
-    expect(input.enableInteractiveSelection, isFalse);
+    final field = find.byType(EditableText);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+    final input = tester.widget<EditableText>(field);
+    expect(input.readOnly, isFalse);
+    expect(input.selectionEnabled, isTrue);
+    await tester.enterText(field, ' 2147483648 ');
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+    expect(controller.collect(), 2147483648);
+    await tester.enterText(field, '');
+    expect(controller.collect(), 0);
+  });
+
+  testWidgets('The dialog edits the typed mask and preserves unknown bits', (
+    tester,
+  ) async {
+    final controller = FlagFieldController()..init(2);
+    await _pumpPicker(tester, controller);
+    await tester.enterText(find.byType(EditableText), '013');
+    final button = find.byIcon(HugeIcons.strokeRoundedSlidersHorizontal);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    final boxes = tester.widgetList<ShadCheckbox>(find.byType(ShadCheckbox));
+    expect(boxes.map((box) => box.value), [true, false, true]);
+    await tester.tap(find.text('标志二'));
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    expect(controller.controller.text, '013');
+
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('标志一'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('确定'));
+    await tester.pumpAndSettle();
+    expect(controller.controller.text, '12');
+    expect(controller.collect(), 12);
+  });
+
+  testWidgets('Invalid input is kept for correction before editing flags', (
+    tester,
+  ) async {
+    final controller = FlagFieldController()..init(5);
+    await _pumpPicker(tester, controller);
+    final field = find.byType(EditableText);
+    final button = find.byIcon(HugeIcons.strokeRoundedSlidersHorizontal);
+    await tester.enterText(field, '5 8');
+    expect(controller.collect, throwsFormatException);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text(FoxyTexts.chinese.errors.format), findsOneWidget);
+    expect(find.byType(ShadCheckbox), findsNothing);
+    await tester.tap(find.text('确定'));
+    await tester.pumpAndSettle();
+    expect(controller.controller.text, '5 8');
+    await tester.enterText(field, '2');
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    final boxes = tester.widgetList<ShadCheckbox>(find.byType(ShadCheckbox));
+    expect(boxes.map((box) => box.value), [false, true, false]);
   });
 
   testWidgets('Cancel discards the Select All draft in a narrow window', (
@@ -124,6 +189,7 @@ Future<void> _pumpPicker(
   });
   await tester.pumpWidget(
     ShadApp(
+      navigatorKey: FoxyRouter.router.navigatorKey,
       home: Scaffold(
         body: FoxyFlagPicker(
           controller: controller,

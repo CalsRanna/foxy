@@ -252,6 +252,8 @@ mixin FieldControllerMixin {
 
 /// Bit-flag field: formats and parses bit-flag values for display.
 class FlagFieldController extends TextBackedFieldController<int> {
+  static final _legacyDisplay = RegExp(r'^(-?\d+) \(0x[0-9a-fA-F]+\)$');
+
   @override
   String format(int value) => formatFlagValue(value);
 
@@ -261,10 +263,11 @@ class FlagFieldController extends TextBackedFieldController<int> {
   /// Formats a flag integer as its decimal value, e.g. `123`.
   static String formatFlagValue(int value) => value.toString();
 
-  /// Parses the display text produced by [formatFlagValue] back into an
-  /// integer.
+  /// Accept the old `9 (0x00000009)` display without ignoring arbitrary suffixes.
   static int parseFlagValue(String text) {
-    return FieldParser.parseIntField(text.split(' ').first);
+    final trimmed = text.trim();
+    final legacy = _legacyDisplay.firstMatch(trimmed);
+    return FieldParser.parseIntField(legacy?.group(1) ?? trimmed);
   }
 }
 
@@ -308,8 +311,11 @@ class IntFieldControllerGroup extends FieldController<int> {
   IntegerFieldEditor get editor => _editor;
 
   int? get _flagValue {
-    final text = flagController.controller.text.trim();
-    return text.isEmpty ? 0 : int.tryParse(text.split(' ').first);
+    try {
+      return flagController.collect();
+    } on FormatException {
+      return null;
+    }
   }
 
   int? get _numberValue {
@@ -401,13 +407,13 @@ class IntFieldControllerGroup extends FieldController<int> {
     _syncFromValue(value);
   }
 
-  void _setAll(int value) {
+  void _setAll(int value, {bool preserveFlagDraft = false}) {
     _lastValidValue = value;
     _syncing = true;
     try {
       numberController.init(value);
       enumController.init(value);
-      flagController.init(value);
+      if (!preserveFlagDraft) flagController.init(value);
     } finally {
       _syncing = false;
     }
@@ -418,7 +424,8 @@ class IntFieldControllerGroup extends FieldController<int> {
   /// valid integers produce no spurious notifications.
   void _syncFromValue(int value) {
     if (value == _lastValidValue) return;
-    _setAll(value);
+    // Rewriting the typed mask would reset the caret and turn a blank into 0.
+    _setAll(value, preserveFlagDraft: _flagValue == value);
     _notify();
   }
 }
