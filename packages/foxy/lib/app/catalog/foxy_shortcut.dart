@@ -19,6 +19,12 @@ enum FoxyShortcut {
     includeRepeats: false,
     showInGuide: true,
   ),
+  filterList(
+    label: FoxyMetadataAppMessages.shortcutFilterListLabel,
+    key: LogicalKeyboardKey.keyF,
+    keyLabel: 'F',
+    includeRepeats: false,
+  ),
   saveForm(
     label: FoxyMetadataAppMessages.shortcutSaveFormLabel,
     key: LogicalKeyboardKey.keyS,

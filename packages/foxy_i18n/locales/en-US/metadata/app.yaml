@@ -113,6 +113,7 @@ shortcut:
   askAgentLabel: "Ask Lorekeeper about this record"
   combinedExportLabel: "Export DBC and MPQ together"
   exitAppLabel: "Quit application"
+  filterListLabel: "Filter the current list"
   newAgentSessionLabel: "New Lorekeeper chat"
   openSettingsLabel: "Open settings"
   quickJumpLabel: "Jump to a module"

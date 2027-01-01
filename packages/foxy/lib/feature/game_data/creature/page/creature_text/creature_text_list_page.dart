@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_text_entity.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_text_list_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
@@ -48,7 +49,6 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
       title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
@@ -65,7 +65,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
     viewModel.initSignals();
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyStringInput(
         controller: viewModel.creatureController,

@@ -113,6 +113,7 @@ shortcut:
   askAgentLabel: "向博学者询问此记录"
   combinedExportLabel: "一键导出 DBC + MPQ"
   exitAppLabel: "退出应用"
+  filterListLabel: "筛选当前列表"
   newAgentSessionLabel: "新建博学者会话"
   openSettingsLabel: "打开设置"
   quickJumpLabel: "快速跳转模块"

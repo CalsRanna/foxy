@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/world/entity/game_object_entity.dart';
 import 'package:foxy/feature/game_data/world/page/game_object/game_object_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_list_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
@@ -64,7 +65,6 @@ class _GameObjectListViewState extends State<GameObjectListView>
       title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
@@ -87,7 +87,7 @@ class _GameObjectListViewState extends State<GameObjectListView>
     viewModel.initSignals();
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyIntFilterInput(
         controller: viewModel.guidController,

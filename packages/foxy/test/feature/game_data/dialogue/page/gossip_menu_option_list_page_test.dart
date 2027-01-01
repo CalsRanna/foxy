@@ -52,7 +52,7 @@ void main() {
   }
 
   testWidgets(
-    'GossipMenuOptionListPage uses FoxyIntFilterInput for MenuID and ActionMenuID and handles invalid, blank, zero, valid, Enter, reset, and pagination',
+    'GossipMenuOptionListPage uses FoxyIntFilterInput for MenuID and ActionMenuID and handles invalid, blank, zero, valid, Enter, and pagination',
     (tester) async {
       tester.view.physicalSize = const Size(1600, 900);
       tester.view.devicePixelRatio = 1;
@@ -71,6 +71,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       expect(find.byType(FoxyIntFilterInput), findsNWidgets(2));
       final textInputs = find.byWidgetPredicate(
         (widget) => widget is FoxyStringInput && widget is! FoxyIntFilterInput,
@@ -105,7 +107,10 @@ void main() {
       expect(queries.first.bindings, [0]);
       queries.clear();
 
+      expect(find.text('目标菜单 ID 0'), findsOneWidget);
       // Valid MenuID, signed ActionMenuID, and OptionText filter + pagination.
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       await tester.enterText(menuIdInput, '15');
       await tester.enterText(actionMenuIdInput, '-1');
       await tester.enterText(optionTextInput, 'hello');
@@ -128,6 +133,8 @@ void main() {
       queries.clear();
 
       // Pasting letters into MenuID blocks queries and opens the error modal.
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       await tester.enterText(menuIdInput, 'abc');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
@@ -137,9 +144,20 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
 
-      // Invalid ActionMenuID blocks pagination and opens the error modal.
+      // Invalid drafts stay in the dialog without replacing applied filters.
       await tester.enterText(menuIdInput, '0');
       await tester.enterText(actionMenuIdInput, 'xyz');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
+      await tester.pumpAndSettle();
+      expect(queries, isEmpty);
+      expect(find.text('错误'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '取消'));
+      await tester.pumpAndSettle();
+      expect(queries, isEmpty);
+      expect(find.text('菜单 ID 15'), findsOneWidget);
+      expect(find.text('目标菜单 ID -1'), findsOneWidget);
       await tester.tap(
         find.descendant(
           of: find.byType(FoxyPagination),
@@ -147,18 +165,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(queries, isEmpty);
-      expect(find.text('错误'), findsOneWidget);
-      await tester.tap(find.widgetWithText(ShadButton, '确定'));
-      await tester.pumpAndSettle();
-
-      // Reset clears all filters and queries page 1 unfiltered.
-      await tester.tap(find.widgetWithText(ShadButton, '重置'));
-      await tester.pumpAndSettle();
-      expect(queries, hasLength(2));
-      expect(queries.first.bindings, isEmpty);
-      expect(queries.last.bindings, [50, 0]);
-      expect(find.text('错误'), findsNothing);
+      expect(queries.last.bindings, [15, -1, '%hello%', 50, 0]);
     },
   );
 

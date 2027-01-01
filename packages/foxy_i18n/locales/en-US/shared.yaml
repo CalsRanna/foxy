@@ -40,6 +40,11 @@ formDialog:
   updating: "Updating"
 itemFieldSemantics:
   subclass: "{value} Subclass"
+listFilter:
+  button: "Filter"
+  title: "Filter {title}"
+  condition: "{label} {value}"
+  remove: "Remove filter {condition}"
 localePicker:
   editTranslations: "Edit translations"
   saveBeforeEditingTranslations: "Save the record before editing translations"

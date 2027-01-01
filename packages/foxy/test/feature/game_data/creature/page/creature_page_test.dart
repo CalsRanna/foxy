@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
@@ -24,6 +28,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_movement_ove
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
 import 'package:foxy/feature/game_data/rule/repository/smart_script_repository.dart';
 import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_model.dart';
+import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
@@ -91,18 +96,113 @@ void main() {
   ) async {
     await _pump(tester, const CreatureListPage());
     expect(find.text('城市卫兵'), findsOneWidget);
+    await _tap(tester, '筛选');
     await tester.enterText(find.byType(FoxyIntFilterInput), '80');
     await tester.enterText(find.byType(FoxyStringInput), '卫兵');
     await _tap(tester, '查询');
     expect(repository.filter.guid, 80);
     expect(repository.filter.templateName, '卫兵');
-    await _tap(tester, '重置');
-    expect(repository.filter.guid, 0);
-    expect(repository.filter.templateName, isEmpty);
     await tester.tap(find.text('新增'));
     final route = router.path.value.last.route as CreatureDetailRoute;
     expect(route.args!.creatureKey, isNull);
   });
+
+  testWidgets(
+    'Filter drafts are isolated and each full badge removes one condition',
+    (tester) async {
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          home: const Scaffold(body: CreatureListPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(FoxyIntFilterInput), findsNothing);
+      final create = find.widgetWithText(ShadButton, '新增');
+      final filter = find.widgetWithText(ShadButton, '筛选');
+      expect(tester.getTopLeft(filter).dy, tester.getTopLeft(create).dy);
+      expect(
+        tester.getBottomLeft(find.byType(FoxyHeader)).dy,
+        lessThan(tester.getTopLeft(filter).dy),
+      );
+      expect(
+        tester.widget<ShadButton>(filter).variant,
+        ShadButtonVariant.outline,
+      );
+      final modifier = Platform.isMacOS
+          ? LogicalKeyboardKey.metaLeft
+          : LogicalKeyboardKey.controlLeft;
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+      expect(find.byType(FoxyDialog), findsOneWidget);
+      expect(find.widgetWithText(FoxyFormItem, '模板名称'), findsOneWidget);
+      await tester.enterText(find.byType(FoxyIntFilterInput), '80');
+      await tester.enterText(find.byType(FoxyStringInput), '卫兵');
+      await _tap(tester, '查询');
+      await _tap(tester, '筛选');
+      await tester.enterText(find.byType(FoxyStringInput), 'other');
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(FoxyDialog), findsNothing);
+      expect(repository.filter.guid, 80);
+      expect(repository.filter.templateName, '卫兵');
+      final guid = find.widgetWithText(ShadButton, 'GUID 80');
+      final name = find.widgetWithText(ShadButton, '模板名称 卫兵');
+      expect(tester.getSize(guid).height, tester.getSize(filter).height);
+      expect(tester.widget<ShadButton>(guid).variant, ShadButtonVariant.ghost);
+      Finder closeIcon(Finder badge) => find.descendant(
+        of: badge,
+        matching: find.byIcon(HugeIcons.strokeRoundedCancel01),
+      );
+      final icon = tester.getRect(closeIcon(guid));
+      expect(
+        find.ancestor(of: guid, matching: find.byType(ShadTooltip)),
+        findsNothing,
+      );
+      final label = tester.getRect(find.text('GUID 80'));
+      expect(label.left - tester.getRect(guid).left, FoxyTheme.spacingLg);
+      expect(icon.left, greaterThan(label.right));
+      expect(tester.getRect(guid).right - icon.right, FoxyTheme.spacingLg);
+
+      final colors = FoxyTheme.colorsOf(tester.element(guid));
+      BoxDecoration surface(Color color) => tester
+          .widgetList<DecoratedBox>(
+            find.descendant(of: guid, matching: find.byType(DecoratedBox)),
+          )
+          .map((box) => box.decoration)
+          .whereType<BoxDecoration>()
+          .firstWhere((decoration) => decoration.color == color);
+      final rest = surface(colors.secondary);
+      expect(rest.borderRadius, BorderRadius.circular(FoxyTheme.radiusMd));
+      expect(rest.border, isNull);
+      final pointer = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(pointer.removePointer);
+      await pointer.addPointer(location: Offset.zero);
+      await tester.pump();
+      await pointer.moveTo(tester.getCenter(guid));
+      await tester.pumpAndSettle();
+      expect(
+        RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
+        SystemMouseCursors.click,
+      );
+      expect(surface(colors.accent).borderRadius, rest.borderRadius);
+      await pointer.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+      expect(surface(colors.secondary), rest);
+      await tester.tapAt(tester.getRect(guid).centerLeft + const Offset(2, 0));
+      await tester.pumpAndSettle();
+      expect(repository.filter.guid, 0);
+      expect(repository.filter.templateName, '卫兵');
+      expect(guid, findsNothing);
+      expect(find.byType(FoxyDialog), findsNothing);
+      await tester.tapAt(tester.getCenter(closeIcon(name)));
+      await tester.pumpAndSettle();
+      expect(repository.filter.templateName, isEmpty);
+      expect(name, findsNothing);
+    },
+  );
 
   testWidgets('template tab creates a spawn in place and refreshes the list', (
     tester,

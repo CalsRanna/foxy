@@ -5,35 +5,72 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
   testWidgets(
-    'FoxyListPageLayout renders header, filter actions, and bounded child',
+    'List toolbar keeps the header separate and wraps conditions on narrow pages',
     (tester) async {
-      var searched = 0;
-      var reset = 0;
-
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1100, 600);
+      addTearDown(tester.view.reset);
+      var filtered = 0;
+      int? jumpedPage;
       await tester.pumpWidget(
         ShadApp(
           home: Scaffold(
-            body: FoxyListPageLayout(
+            body: FoxyListPageScaffold(
               title: '生物列表',
-              filters: const [
-                ShadInput(placeholder: Text('编号（entry）')),
-                ShadInput(placeholder: Text('名称（name）')),
+              filterButton: FoxyButton.outline(
+                onPressed: () => filtered++,
+                child: const Text('筛选'),
+              ),
+              conditions: [
+                FoxyButton.ghost(onPressed: () {}, child: const Text('名称 巡林')),
               ],
-              onSearch: () => searched++,
-              onReset: () => reset++,
-              child: const Center(child: Text('table body')),
+              child: FoxyTableSection(
+                onCreate: () {},
+                page: 1,
+                total: 120,
+                onPageChange: (page) => jumpedPage = page,
+                table: const SizedBox.expand(child: Text('table body')),
+              ),
             ),
           ),
         ),
       );
 
-      expect(find.text('生物列表'), findsOneWidget);
-      expect(find.text('table body'), findsOneWidget);
+      final filter = find.widgetWithText(ShadButton, '筛选');
+      final create = find.widgetWithText(ShadButton, '新增');
+      final badge = find.widgetWithText(ShadButton, '名称 巡林');
+      final pager = find.byType(FoxyPagination);
+      expect(find.byType(ShadCard), findsNothing);
+      expect(
+        tester.getBottomLeft(find.text('生物列表')).dy,
+        lessThan(tester.getTopLeft(create).dy),
+      );
+      expect(tester.getCenter(filter).dy, tester.getCenter(create).dy);
+      expect(tester.getCenter(filter).dy, tester.getCenter(badge).dy);
+      expect(tester.getCenter(filter).dy, tester.getCenter(pager).dy);
+      expect(
+        tester.getTopRight(filter).dx,
+        lessThan(tester.getTopLeft(badge).dx),
+      );
+      expect(
+        tester.getTopRight(badge).dx,
+        lessThan(tester.getTopLeft(pager).dx),
+      );
+      await tester.tap(filter);
+      expect(filtered, 1);
 
-      await tester.tap(find.widgetWithText(ShadButton, '查询'));
-      await tester.tap(find.widgetWithText(ShadButton, '重置'));
-      expect(searched, 1);
-      expect(reset, 1);
+      tester.view.physicalSize = const Size(480, 600);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(badge).dy,
+        greaterThan(tester.getBottomLeft(filter).dy),
+      );
+      expect(
+        tester.getBottomLeft(badge).dy,
+        lessThan(tester.getTopLeft(find.text('table body')).dy),
+      );
+      await tester.tap(find.text('2'));
+      expect(jumpedPage, 2);
     },
   );
 

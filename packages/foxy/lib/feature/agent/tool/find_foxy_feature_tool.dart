@@ -395,6 +395,10 @@ final class FindFoxyFeatureTool extends AgentTool {
         '$combo，展开或收起左侧导航栏。',
         const ['侧边栏', '折叠侧栏', 'Ctrl+B', 'Cmd+B'],
       ),
+      FoxyShortcut.filterList => (
+        '$combo，在列表页打开筛选条件。',
+        const ['筛选', '查询条件', 'Ctrl+F', 'Cmd+F'],
+      ),
       FoxyShortcut.saveForm => (
         '$combo，保存当前详情页表单。',
         const ['保存表单', 'Ctrl+S', 'Cmd+S'],

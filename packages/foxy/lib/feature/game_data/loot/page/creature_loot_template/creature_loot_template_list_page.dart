@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity
 import 'package:foxy/feature/game_data/loot/model/loot_template_row.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/creature_loot_template_global_list_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -53,7 +54,6 @@ class _CreatureLootTemplateListPageState
       title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
@@ -70,7 +70,7 @@ class _CreatureLootTemplateListPageState
     viewModel.initSignals();
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyIntFilterInput(
         controller: viewModel.filterEntryController,

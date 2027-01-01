@@ -108,6 +108,7 @@ abstract final class FoxyMetadataAppMessages {
   static const shortcutAskAgentLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutAskAgentLabel);
   static const shortcutCombinedExportLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutCombinedExportLabel);
   static const shortcutExitAppLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutExitAppLabel);
+  static const shortcutFilterListLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutFilterListLabel);
   static const shortcutNewAgentSessionLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutNewAgentSessionLabel);
   static const shortcutOpenSettingsLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutOpenSettingsLabel);
   static const shortcutQuickJumpLabel = FoxyMessage.of(FoxyMessageId.metadataAppShortcutQuickJumpLabel);

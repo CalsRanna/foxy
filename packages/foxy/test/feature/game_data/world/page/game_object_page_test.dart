@@ -56,18 +56,16 @@ void main() {
   tearDown(() => GetIt.instance.reset());
 
   testWidgets(
-    'standalone list filters by GUID and template name, resets and opens details',
+    'standalone list filters by GUID and template name and opens details',
     (tester) async {
       await _pump(tester, const GameObjectListPage());
       expect(find.text('铁宝箱'), findsOneWidget);
+      await _tap(tester, '筛选');
       await tester.enterText(find.byType(FoxyIntFilterInput), '80');
       await tester.enterText(find.byType(FoxyStringInput), '宝箱');
       await _tap(tester, '查询');
       expect(repository.filter.guid, 80);
       expect(repository.filter.templateName, '宝箱');
-      await _tap(tester, '重置');
-      expect(repository.filter.guid, 0);
-      expect(repository.filter.templateName, isEmpty);
       await tester.tap(find.text('80'));
       await tester.pump(const Duration(milliseconds: 60));
       await _tap(tester, '80');

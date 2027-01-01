@@ -29,8 +29,10 @@ void main() {
       expect(find.text('测试法术'), findsOneWidget);
       expect(find.text('12345'), findsNothing);
 
-      final idInput = find.widgetWithText(ShadInput, '编号（ID）');
-      final spellNameInput = find.widgetWithText(ShadInput, '法术名称（SpellID）');
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
+      final idInput = find.widgetWithText(ShadInput, 'ID');
+      final spellNameInput = find.widgetWithText(ShadInput, 'SpellID');
       await tester.enterText(idInput, '7');
       await tester.enterText(spellNameInput, '火球术');
       queries.clear();
@@ -49,10 +51,11 @@ void main() {
       }
 
       queries.clear();
-      await tester.tap(find.text('重置'));
+      await tester.tap(find.text('法术名称 火球术'));
       await tester.pumpAndSettle();
 
-      expect(spellNameInput, findsOneWidget);
+      expect(find.text('法术名称 火球术'), findsNothing);
+      expect(find.text('编号 7'), findsOneWidget);
       expect(queries, hasLength(2));
       for (final query in queries) {
         expect(query.sql, isNot(contains(zhCondition)));

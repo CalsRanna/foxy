@@ -3442,6 +3442,7 @@ extension type SharedTerms<R>._(_Emit<R> _emit) {
   SharedFlagPickerTerms<R> get flagPicker => SharedFlagPickerTerms._(_emit);
   SharedFormDialogTerms<R> get formDialog => SharedFormDialogTerms._(_emit);
   SharedItemFieldSemanticsTerms<R> get itemFieldSemantics => SharedItemFieldSemanticsTerms._(_emit);
+  SharedListFilterTerms<R> get listFilter => SharedListFilterTerms._(_emit);
   SharedLocalePickerTerms<R> get localePicker => SharedLocalePickerTerms._(_emit);
   SharedLootEntityPickerDelegatesTerms<R> get lootEntityPickerDelegates => SharedLootEntityPickerDelegatesTerms._(_emit);
   SharedMarkdownTerms<R> get markdown => SharedMarkdownTerms._(_emit);
@@ -3521,6 +3522,13 @@ extension type SharedFormDialogTerms<R>._(_Emit<R> _emit) {
 
 extension type SharedItemFieldSemanticsTerms<R>._(_Emit<R> _emit) {
   R subclass(FoxyMessage value) => _emit(FoxyMessageId.sharedItemFieldSemanticsSubclass, [value]);
+}
+
+extension type SharedListFilterTerms<R>._(_Emit<R> _emit) {
+  R get button => _emit(FoxyMessageId.sharedListFilterButton);
+  R condition({required String label, required String value}) => _emit(FoxyMessageId.sharedListFilterCondition, [label, value]);
+  R remove(String condition) => _emit(FoxyMessageId.sharedListFilterRemove, [condition]);
+  R title(String title) => _emit(FoxyMessageId.sharedListFilterTitle, [title]);
 }
 
 extension type SharedLocalePickerTerms<R>._(_Emit<R> _emit) {

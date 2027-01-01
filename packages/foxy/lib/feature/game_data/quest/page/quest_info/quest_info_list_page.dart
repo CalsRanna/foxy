@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/quest/entity/quest_info_entity.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_info_list_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -47,7 +48,6 @@ class _QuestInfoListPageState extends State<QuestInfoListPage>
       title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
@@ -64,7 +64,7 @@ class _QuestInfoListPageState extends State<QuestInfoListPage>
     viewModel.initSignals();
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,

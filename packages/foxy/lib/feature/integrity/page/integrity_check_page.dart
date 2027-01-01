@@ -12,6 +12,7 @@ import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_dialog.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -49,7 +50,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       title: context.t.integrity.integrityCheck.integrityCheck,
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable(context)),
     );
   }
@@ -119,7 +119,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     );
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyStringInput(
         controller: viewModel.searchController,

@@ -34,7 +34,7 @@ void main() {
 
   for (final (kind, pageWidget) in cases) {
     testWidgets(
-      '$kind uses FoxyIntFilterInput for Entry and handles invalid, blank, zero, valid, Enter, reset, and pagination',
+      '$kind uses FoxyIntFilterInput for Entry and handles invalid, blank, zero, valid, Enter, and pagination',
       (tester) async {
         tester.view.physicalSize = const Size(1600, 900);
         tester.view.devicePixelRatio = 1;
@@ -70,6 +70,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+        await tester.pumpAndSettle();
         expect(find.byType(FoxyIntFilterInput), findsOneWidget);
         final textInputs = find.byWidgetPredicate(
           (widget) =>
@@ -100,6 +102,8 @@ void main() {
         queries.clear();
 
         // Explicit 0 Entry + text filter preserves text and omits Entry filter.
+        await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+        await tester.pumpAndSettle();
         await tester.enterText(entryInput, '0');
         await tester.enterText(nameInput, 'sword');
         await tester.testTextInput.receiveAction(TextInputAction.search);
@@ -109,6 +113,8 @@ void main() {
         queries.clear();
 
         // Valid Entry + Enter queries with exact Entry and text filter.
+        await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+        await tester.pumpAndSettle();
         await tester.enterText(entryInput, '42');
         await tester.testTextInput.receiveAction(TextInputAction.search);
         await tester.pumpAndSettle();
@@ -130,6 +136,8 @@ void main() {
         queries.clear();
 
         // Pasting letters and pressing Enter blocks queries and shows error dialog.
+        await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+        await tester.pumpAndSettle();
         await tester.enterText(entryInput, 'abc');
         await tester.testTextInput.receiveAction(TextInputAction.search);
         await tester.pumpAndSettle();
@@ -140,21 +148,17 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('错误'), findsNothing);
 
-        // Turning page while Entry holds invalid text also blocks queries and warns.
-        await tester.tap(
-          find.descendant(
-            of: find.byType(FoxyPagination),
-            matching: find.text('1'),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(queries, isEmpty);
-        expect(find.text('错误'), findsOneWidget);
-        await tester.tap(find.widgetWithText(ShadButton, '确定'));
+        await tester.tap(find.widgetWithText(ShadButton, '取消'));
         await tester.pumpAndSettle();
 
-        // Reset clears both filters and recovers with an unfiltered page 1 query.
-        await tester.tap(find.widgetWithText(ShadButton, '重置'));
+        // Removing one condition returns to page 1 with the other still applied.
+        await tester.tap(find.text('物品名称 sword'));
+        await tester.pumpAndSettle();
+        expect(queries, hasLength(2));
+        expect(queries.last.bindings, [42, 50, 0]);
+        queries.clear();
+
+        await tester.tap(find.text('模板编号 42'));
         await tester.pumpAndSettle();
         expect(queries, hasLength(2));
         expect(queries.first.bindings, isEmpty);

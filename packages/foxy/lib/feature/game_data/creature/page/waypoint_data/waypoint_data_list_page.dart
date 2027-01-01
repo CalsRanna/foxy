@@ -8,9 +8,11 @@ import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entit
 import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_list_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -65,7 +67,6 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
       title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
@@ -88,7 +89,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
     viewModel.initSignals();
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,

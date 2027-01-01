@@ -58,6 +58,8 @@ void main() {
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       final idInput = find.descendant(
         of: find.byType(FoxyIntFilterInput),
         matching: find.byType(EditableText),
@@ -80,6 +82,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Filtering down to 0 rows still keeps create disabled.
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       await tester.enterText(idInput, '3');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
@@ -87,7 +91,7 @@ void main() {
       expect(createButton().enabled, isFalse);
 
       // Reset and delete row 1: capacity reopens create and row copy menu.
-      await tester.tap(find.widgetWithText(ShadButton, '重置'));
+      await tester.tap(find.text('编号 3'));
       await tester.pumpAndSettle();
       await tester.tapAt(
         tester.getCenter(find.text('110')),

@@ -6,8 +6,10 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/entity/scaling_stat_distribution_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_distribution_list_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_list_page_layout.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/foxy_text_scope.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_i18n/foxy_i18n.dart';
@@ -46,7 +48,6 @@ class _ScalingStatDistributionListPageState
       title: _module.menu.listTitle(context.t),
       filters: _buildFilters(),
       onSearch: viewModel.search,
-      onReset: viewModel.reset,
       child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
@@ -85,7 +86,7 @@ class _ScalingStatDistributionListPageState
     return painter.width + FoxyBadge.compactPadding.horizontal;
   }
 
-  List<Widget> _buildFilters() {
+  List<FoxyStringInput> _buildFilters() {
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,

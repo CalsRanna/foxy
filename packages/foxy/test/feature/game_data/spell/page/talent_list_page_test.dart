@@ -30,6 +30,8 @@ void main() {
       const ShadApp(home: Scaffold(body: TalentListPage())),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(FoxyIntFilterInput), '7');
 
     Future<void> search(String spell) async {
@@ -52,6 +54,8 @@ void main() {
       ]);
     }
 
+    await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+    await tester.pumpAndSettle();
     await search(' 12345 ');
     for (final query in queries) {
       expect(query.sql, isNot(contains('like ?')));

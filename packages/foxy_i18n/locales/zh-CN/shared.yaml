@@ -40,6 +40,11 @@ formDialog:
   updating: "更新中"
 itemFieldSemantics:
   subclass: "{value:message}子类别"
+listFilter:
+  button: "筛选"
+  title: "筛选{title}"
+  condition: "{label} {value}"
+  remove: "移除条件 {condition}"
 localePicker:
   editTranslations: "编辑多语言"
   saveBeforeEditingTranslations: "保存记录后可编辑多语言"

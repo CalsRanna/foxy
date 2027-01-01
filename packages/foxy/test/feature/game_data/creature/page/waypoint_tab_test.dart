@@ -159,7 +159,11 @@ void main() {
   ) async {
     await _pump(tester, const WaypointDataListPage());
     expect(points.paths, [0]);
+    expect(find.byType(FoxyIntFilterInput), findsNothing);
+    await _tap(tester, '筛选');
     expect(find.byType(FoxyIntFilterInput), findsNWidgets(3));
+    await _tap(tester, '取消');
+    expect(points.paths, [0]);
     await _tap(tester, '新增');
     expect(router.path.value.last.route, isA<WaypointDataDetailRoute>());
   });

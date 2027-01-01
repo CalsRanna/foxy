@@ -41,7 +41,7 @@
 在业务域的 `page/<module>/` 下实现以下文件。
 
 - [ ] 在 `xxx_list_page.dart` 顶层声明一个 [FoxyListModule 常量](codegen/usage.md#列表页声明)。指定 `RouterMenu.xxx`、主实体类型和按显示顺序排列的筛选消息引用（`FoxyFilterMessages.*`）。列表页与详情页使用相同的类名前缀。
-- [ ] 在列表页用 `@RoutePage`、`FoxyListPageLayout`、`FoxyTableSection` 和 `FoxyDataTable`。筛选控件列表直接写在 `filters`，或由同类方法用 `=> [...]`、`{ return [...]; }` 返回。文本用 `FoxyStringInput`，整数用 `FoxyIntFilterInput`，绑定 `onSubmitted`，`placeholder` 按顺序使用 `context.t.resolve(_module.filters.字段名)`，对应文案在 `filters.yaml` 以 `中文（column）` 格式维护。
+- [ ] 在列表页用 `@RoutePage`、`FoxyListPageLayout`、`FoxyTableSection` 和 `FoxyDataTable`。筛选控件列表（`List<FoxyStringInput>`）直接写在 `filters`，或由同类方法用 `=> [...]`、`{ return [...]; }` 返回。文本用 `FoxyStringInput`，整数用 `FoxyIntFilterInput`，绑定 `onSubmitted`，`placeholder` 按顺序使用 `context.t.resolve(_module.filters.字段名)`，对应文案在 `filters.yaml` 以 `中文（column）` 格式维护。公共列表布局负责拆分标签和列名、编辑草稿以及展示已选条件。整数筛选默认将控制器的回退值视为空条件，若查询明确区分空值与回退值（如对话菜单 ID 为零），用 `includeFallback: true` 保留该条件。
 - [ ] 新增、双击和右键编辑统一调用 `RouterFacade` 实例的 `navigateToDetail`，传 `parentMenu: _module.menu` 和 `route: XxxDetailRoute(xxxKey: key)`。独立列表不弹行编辑框。
 - [ ] 在 `xxx_detail_page.dart` 用 `@RoutePage` 标记详情页，默认构造器接收一个可空的记录键参数 `int? xxxKey` 或 `XxxKey? xxxKey`。用它初始化详情 ViewModel。将 `viewModel.persistedKey.value` 直接传入 `FoxyDetailPageLayout.persistedKey`，新建时为 `null`。仅用 `recordKey` 显示格式化标识。布局内放 `FoxyTab`，首项为 `context.t.common.basicInfo`（基本信息）。
 - [ ] 在 `xxx_view.dart` 用 `FoxyDetailFormScope` 托管加载、保存、取消和离开拦截。直接传入 `onSave: viewModel.persist`，由组件统一显示保存结果。表单占位文字用英文列名。控件与布局见 [UI 约定](../CONVENTIONS.md#6-状态管理与-ui)。

@@ -159,8 +159,10 @@ void main() {
       expect(find.text('0 个警告'), findsOneWidget);
       expect(find.text('已扫描 1 张表 · 1 条规则'), findsOneWidget);
 
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       await tester.enterText(keywordInput(), '不存在的关键字');
-      // Typing in the filter bar does not re-query until search is pressed.
+      // Typing in the dialog does not re-query until search is pressed.
       await tester.pumpAndSettle();
       expect(issue, findsOneWidget);
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
@@ -169,10 +171,12 @@ void main() {
       expect(find.text('当前筛选条件下无匹配问题'), findsOneWidget);
       expect(find.text('1 个错误'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(ShadButton, '重置'));
+      await tester.tap(find.text('关键词 不存在的关键字'));
       await tester.pumpAndSettle();
       expect(issue, findsOneWidget);
 
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       await tester.enterText(keywordInput(), 'creature_loot_template');
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
@@ -195,11 +199,9 @@ void main() {
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 
-    String filter() =>
-        tester.widget<ShadInput>(keywordInput()).controller!.text;
     const keyword = 'creature_loot_template';
     void expectFilteredIssue() {
-      expect(filter(), keyword);
+      expect(find.text('关键词 $keyword'), findsOneWidget);
       expect(
         GetIt.instance.get<IntegrityCheckViewModel>().query.value,
         keyword,
@@ -207,6 +209,8 @@ void main() {
       expect(find.text('掉落物品缺失'), findsOneWidget);
     }
 
+    await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+    await tester.pumpAndSettle();
     await tester.enterText(keywordInput(), keyword);
     await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
@@ -238,12 +242,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
-    expect(filter(), isEmpty);
+    expect(find.text('关键词 $keyword'), findsNothing);
     expect(find.text('最近体检未发现数据问题'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(wrapApp());
     await tester.pumpAndSettle();
-    expect(filter(), isEmpty);
+    expect(find.text('关键词 $keyword'), findsNothing);
     expect(find.text('最近体检未发现数据问题'), findsOneWidget);
   });
 
@@ -708,6 +712,8 @@ void main() {
 
       expect(reasons(), ['错误原因 #3', '警告原因 #1']);
 
+      await tester.tap(find.widgetWithText(ShadButton, '筛选'));
+      await tester.pumpAndSettle();
       await tester.enterText(keywordInput(), '警告原因');
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
@@ -718,7 +724,7 @@ void main() {
       expect(store.queryCalls.last.query, '警告原因');
       expect(store.queryCalls.last.page, 1);
 
-      await tester.tap(find.widgetWithText(ShadButton, '重置'));
+      await tester.tap(find.text('关键词 警告原因'));
       await tester.pumpAndSettle();
 
       expect(vm.currentPage.value, 1);
