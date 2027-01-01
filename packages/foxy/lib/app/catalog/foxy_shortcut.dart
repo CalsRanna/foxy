@@ -24,6 +24,7 @@ enum FoxyShortcut {
     key: LogicalKeyboardKey.keyF,
     keyLabel: 'F',
     includeRepeats: false,
+    showInGuide: true,
   ),
   saveForm(
     label: FoxyMetadataAppMessages.shortcutSaveFormLabel,
