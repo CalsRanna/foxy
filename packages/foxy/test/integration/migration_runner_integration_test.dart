@@ -131,14 +131,13 @@ void main() {
   });
 
   test('Legacy feature text columns are dropped', () async {
-    final columns =
-        (await Database.instance.laconic
-                .table('information_schema.columns')
-                .select(['column_name'])
-                .where('table_schema', Database.foxySchema)
-                .where('table_name', 'features')
-                .pluck('column_name'))
-            .cast<String>();
+    final rows = await Database.instance.laconic
+        .table('information_schema.columns')
+        .select(['column_name as name'])
+        .where('table_schema', Database.foxySchema)
+        .where('table_name', 'features')
+        .get();
+    final columns = rows.map((row) => row['name'] as String);
     expect(columns, containsAll(['router_menu', 'is_pinned', 'is_favorite']));
     expect(columns, isNot(contains('name')));
     expect(columns, isNot(contains('description')));
